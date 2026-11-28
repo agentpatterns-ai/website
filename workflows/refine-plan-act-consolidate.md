@@ -1,0 +1,137 @@
+---
+title: "Refine-Plan-Act-Consolidate (RPAC): A File per Phase, a Fresh Session per Phase"
+term: "Refine-Plan-Act-Consolidate"
+description: "Run a programming task as four phases in fresh sessions joined by markdown files: refine the what, plan the how, act on the plan, then consolidate with a fresh-eyes review and a handover."
+tags:
+  - workflows
+  - agent-design
+  - context-engineering
+  - human-factors
+  - skills
+  - tool-agnostic
+aliases:
+  - RPAC
+  - RPAC workflow
+  - refine plan act pattern
+last_reviewed: 2026-11-28
+maturity: emerging
+---
+
+# Refine-Plan-Act-Consolidate (RPAC)
+
+> Four phases, each started in a fresh session and closed by a file: refine the requirements, plan the implementation, act on the plan, consolidate the result. A misunderstanding surfaces in a document before any code exists, and a failed attempt restarts from the last file instead of from scratch.
+
+Related lesson: [Research, Plan, Implement](https://learn.agentpatterns.ai/workflows/research-plan-implement/) — this concept features in a hands-on lesson with quizzes.
+
+RPAC is a per-task workflow published with the open-source agent-toolkit skill collection ([agent-toolkit docs: Task workflow](https://eai-org.github.io/agent-toolkit-docs/task-workflow/)). It shares its skeleton with [Research-Plan-Implement](research-plan-implement.md) and [Discrete Phase Separation](../patterns/agent-design/discrete-phase-separation.md): phases run in separate sessions and only a file crosses each boundary, never the chat history. Two choices set it apart. The first phase is Refine, an interview that settles what to build with the human, rather than research into how the code works. And the loop does not stop at working code: a fourth phase, Consolidate, reviews the change with a clean context and writes down what the reviewers need to know.
+
+## The phases
+
+```mermaid
+flowchart LR
+    T["Ticket<br>TICKET.md"] --> R["Refine<br>the WHAT"]
+    R -->|REQUIREMENTS.md| P["Plan<br>the HOW"]
+    P -->|PLAN.md| A["Act<br>code + checks"]
+    A -->|changeset| C["Consolidate<br>fresh-eyes review"]
+    C -->|HANDOVER.md| PR([Pull request])
+```
+
+Every phase begins in a new session and reads only the file the previous one wrote ([agent-toolkit docs](https://eai-org.github.io/agent-toolkit-docs/task-workflow/)).
+
+### Ticket: the starting file
+
+The task enters as a self-contained `TICKET.md`, fetched from the tracker with its attachments and linked tickets, or written by hand when there is no tracker. Everything downstream works from this file, so the next phase never needs tracker access.
+
+### Refine: agree on what to build
+
+The agent checks the ticket against the actual codebase, then interviews the human one question at a time, each question paired with a recommended answer. Questions the code can answer go to the code; only genuine decisions reach the human ([agent-toolkit core philosophy](https://github.com/eai-org/agent-toolkit/blob/main/docs/core-philosophy.md)). The output is `REQUIREMENTS.md`: the validated "what", with no silent assumptions left in it. This is the phase where a wrong reading of the ticket is cheapest to kill — it costs an edit to a document, not a revert of a diff. The interview is close to the technique in [Interactive Clarification for Underspecified Tasks](../patterns/agent-design/interactive-clarification-underspecified-tasks.md).
+
+### Plan: decide how to build it
+
+A fresh session studies the code, settles the technical decisions with the human the same way, and writes a self-contained `PLAN.md` that another fresh session can execute without re-deriving anything ([agent-toolkit docs](https://eai-org.github.io/agent-toolkit-docs/task-workflow/)). Two optional steps sit here:
+
+- Harden the document. A sub-agent with a clean context checks `REQUIREMENTS.md` or `PLAN.md` against the ticket, the code and related tickets. The authoring session then tries to disprove each finding, and the human decides the survivors one at a time: fix, dismiss or defer.
+- Split the plan. Break the steps into small tasks, each leaving the build green and the tests passing, grouped into PR-sized batches, with the first batch producing something runnable as early as the plan allows. Each task gets a done check and a suggested commit subject. The plan's own text is left unchanged; the task list is appended.
+
+### Act: build it
+
+With an unsplit plan, no special tooling is needed: open a fresh session, point it at `PLAN.md`, and ask it to run the project's checks as well. With a split plan, run one task per fresh session. The agent implements that task and nothing beyond it, runs the task's done check and the project checks, ticks the task off in the plan, and stops so the human reviews and commits before the next one. Any deviation it had to settle along the way goes into a `DECISIONS.md` next to the plan, with the reason ([agent-toolkit docs](https://eai-org.github.io/agent-toolkit-docs/task-workflow/)).
+
+Because the thinking lives in files, a bad attempt is cheap to throw away: the plan survives and can be tweaked and re-executed ([core philosophy](https://github.com/eai-org/agent-toolkit/blob/main/docs/core-philosophy.md)).
+
+### Consolidate: review and hand over
+
+Consolidate has two steps.
+
+1. Fresh-eyes review. A sub-agent with a clean context reviews the changeset. It gets the changes and a summary of the goal, and is free to read the whole codebase, but it never sees the plan, notes or chat history of the authoring session. Handing it the reasoning that produced a bug makes it likely to miss the bug for the same reason ([agent-toolkit docs: Fresh eyes review](https://eai-org.github.io/agent-toolkit-docs/fresh-eyes-review/)). The findings come back to the authoring session, which knows the task and helps the human judge which ones to address. See [Reviewer Independence](../patterns/multi-agent/context-reset-vs-model-diversity.md) for what a context reset does and does not buy.
+2. Handover. The agent gathers the decisions made along the way, from the ticket to the session, compares the plan with the actual diff, and writes `HANDOVER.md`: a paste-ready PR description with the decisions worth knowing, where to look and what is still open. If the repository has a PR template, it fills that in instead ([agent-toolkit docs](https://eai-org.github.io/agent-toolkit-docs/task-workflow/)).
+
+## Why it works
+
+- Each phase starts at the top of a clean context window. The file replaces the conversation, so the next phase does not inherit the earlier one's dead ends; long multi-turn threads are where models "get lost and do not recover" ([Laban et al., arXiv:2505.06120v1](https://arxiv.org/abs/2505.06120v1)).
+- Errors are caught where they are cheapest. A wrong assumption in `REQUIREMENTS.md` is a paragraph to rewrite; the same assumption in a forty-file diff is a revert ([core philosophy](https://github.com/eai-org/agent-toolkit/blob/main/docs/core-philosophy.md)). This is the cost asymmetry behind [Research-Plan-Implement](research-plan-implement.md#why-this-ordering-matters).
+- The human decides at every boundary. The skills are user-invoked and nothing moves to the next phase on its own; the agent recommends, the human approves ([core philosophy](https://github.com/eai-org/agent-toolkit/blob/main/docs/core-philosophy.md)).
+- The files outlive the task. They are plain markdown any colleague or agent can read, so they double as PR descriptions, ticket comments and documentation, whether or not the rest of the team uses agents ([core philosophy](https://github.com/eai-org/agent-toolkit/blob/main/docs/core-philosophy.md)).
+
+## When this backfires
+
+- Trivial or well-defined changes. When the diff fits in one sentence, the documents restate what everyone already knows. The workflow's own guidance says such tasks may skip phases: the artifacts are a tool, not a ceremony ([core philosophy](https://github.com/eai-org/agent-toolkit/blob/main/docs/core-philosophy.md)).
+- Fast feedback loops. Where tests run in seconds and failures name their own fix, try-and-fix converges before the requirements file is written — the same limit noted for [Research-Plan-Implement](research-plan-implement.md#when-this-backfires).
+- A stale plan. A self-contained `PLAN.md` is authoritative by design. If requirements move mid-build and nobody updates it, the executing session follows the file, not the new intent. Re-plan rather than patching in chat.
+- No measurement. The source is a practitioner write-up with no comparison against unstructured delegation. Treat RPAC as a structure to try, not a measured result.
+
+## Example
+
+Take ticket 1234, a change to the users feature. All planning files for the task live in one folder, named after the ticket ([plans-directory rule](https://github.com/eai-org/agent-toolkit/blob/main/rules/plans-directory.md)):
+
+```text
+.agents/plans/1234-users/
+├── 1234-users.TICKET.md        # fetched from the tracker
+├── 1234-users.REQUIREMENTS.md  # Refine: what the search must do, decisions settled
+├── 1234-users.PLAN.md          # Plan: files, steps, checks; task list appended if split
+├── 1234-users.DECISIONS.md     # Act: deviations from the plan, with reasons
+└── 1234-users.HANDOVER.md      # Consolidate: paste-ready PR description
+```
+
+Each phase is a new session started with one line, for example "execute task 3 of `1234-users.PLAN.md`". If task 3 goes wrong, discard the working-tree changes and run it again from the same file; nothing earlier is lost.
+
+## Reference implementation
+
+agent-toolkit ships one skill per step. They are user-invoked and agent-agnostic, working with Claude Code, Codex, GitHub Copilot, OpenCode and others ([core philosophy](https://github.com/eai-org/agent-toolkit/blob/main/docs/core-philosophy.md)):
+
+| Phase | Skill | Output |
+|-------|-------|--------|
+| Ticket | `fetch-ticket` | `TICKET.md` |
+| Refine | `refine-ticket` | `REQUIREMENTS.md` |
+| Plan | `create-implementation-plan`, optional `harden-artifact` and `split-plan-tasks` | `PLAN.md` |
+| Act | plain prompt, or `execute-plan-tasks` per task | code, `DECISIONS.md` |
+| Consolidate | `fresh-eyes-review` (or `self-review`), then `handover` | `HANDOVER.md` |
+
+The pattern does not depend on these skills: a prompt that produces the same files at the same boundaries gives the same structure.
+
+## Key Takeaways
+
+- Close every phase with a file and start the next one in a fresh session; never carry the chat history across.
+- Refine the "what" with the human before planning the "how": one question at a time, each with a recommended answer.
+- Make the plan self-contained so execution re-derives nothing, and split it into green-build tasks when one sweep would be too big to review.
+- Add a fourth phase after the code works: a review by a context that never saw the plan, and a handover that records the decisions for reviewers.
+- Skip phases on trivial work; the files are a tool, not a ceremony.
+
+## Related
+
+- [The Research-Plan-Implement Pattern](research-plan-implement.md) — the three-phase loop RPAC shares its skeleton with
+- [Discrete Phase Separation](../patterns/agent-design/discrete-phase-separation.md) — why only distilled artifacts should cross phase boundaries
+- [Four-Phase Agent Delegation with Curated Artifacts](four-phase-agent-delegation.md) — a similar phased workflow with a task-definition stage and a task registry
+- [The Plan-First Loop](plan-first-loop.md) — designing before coding inside a single session
+- [Interactive Clarification for Underspecified Tasks](../patterns/agent-design/interactive-clarification-underspecified-tasks.md) — evidence for asking targeted questions before implementing
+- [Reviewer Independence: Context Reset or Model Diversity](../patterns/multi-agent/context-reset-vs-model-diversity.md) — what the fresh-eyes review in Consolidate removes and keeps
+- [PR Description Style as a Lever for Agent PR Merge Rates](../code-review/pr-description-style-lever.md) — why the handover's PR description matters
+
+## Sources
+
+- [Task workflow skills: Refine, Plan, Act, Consolidate](https://eai-org.github.io/agent-toolkit-docs/task-workflow/) — agent-toolkit documentation
+- [Fresh eyes review](https://eai-org.github.io/agent-toolkit-docs/fresh-eyes-review/) — agent-toolkit documentation
+- [agent-toolkit: core philosophy](https://github.com/eai-org/agent-toolkit/blob/main/docs/core-philosophy.md) — the file-based phase handoff and human-in-the-loop principles
+- [The Refine-Plan-Act pattern for agentic AI coding](https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427) — Engineering in the Age of AI
+- [Do not execute the full plan: break it down step by step](https://medium.com/engineering-in-the-age-of-ai/do-not-execute-the-full-plan-break-it-down-step-by-step-2e0ba30ddf73) — Engineering in the Age of AI
+- [LLMs Get Lost In Multi-Turn Conversation (arXiv:2505.06120v1)](https://arxiv.org/abs/2505.06120v1) — Laban, Hayashi, Zhou, and Neville

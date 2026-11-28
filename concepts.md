@@ -1811,6 +1811,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [QA Session to Issues Pipeline for AI Agent Development](workflows/qa-session-to-issues-pipeline.md)
 - [Re-Run an Agent's Speed-Up Claim Before Merging](workflows/rerun-agent-speedup-claims.md)
 - [Reducing Fixed CI Overhead Before Adding Shards](workflows/ci-setup-overhead-before-sharding.md)
+- [Refine-Plan-Act-Consolidate (RPAC): A File per Phase, a Fresh Session per Phase](workflows/refine-plan-act-consolidate.md)
 - [Responding to a Compromised Agent Extension Release](workflows/compromised-agent-extension-response.md)
 - [Review Expectations for an AI Pull-Request Approval Bot](workflows/ai-pr-approval-bot-review-expectations.md)
 - [Routing Dependency Updates to Repair Agents by Budget](workflows/dependency-update-repair-routing.md)
