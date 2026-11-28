@@ -29,11 +29,10 @@ RPAC is a per-task workflow published with the open-source agent-toolkit skill c
 
 ```mermaid
 flowchart LR
-    T["Ticket<br>TICKET.md"] --> R["Refine<br>the WHAT"]
-    R -->|REQUIREMENTS.md| P["Plan<br>the HOW"]
-    P -->|PLAN.md| A["Act<br>code + checks"]
-    A -->|changeset| C["Consolidate<br>fresh-eyes review"]
-    C -->|HANDOVER.md| PR([Pull request])
+    T["Ticket<br>TICKET.md"] --> R["Refine: the what<br>REQUIREMENTS.md"]
+    R --> P["Plan: the how<br>PLAN.md"]
+    P --> A["Act<br>code + checks"]
+    A --> C["Consolidate<br>review + HANDOVER.md"]
 ```
 
 Every phase begins in a new session and reads only the file the previous one wrote ([agent-toolkit docs](https://eai-org.github.io/agent-toolkit-docs/task-workflow/)).
