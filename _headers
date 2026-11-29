@@ -60,6 +60,13 @@
   ! Content-Type
   Content-Type: application/linkset+json
 
+# ARD (Agentic Resource Discovery) capability manifest: explicit JSON media
+# type and CORS wildcard so external registries and browser agents can fetch it.
+/.well-known/ai-catalog.json
+  ! Content-Type
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+
 # Feeds and machine-readable indexes: an hour.
 /feed.xml
   ! Cache-Control

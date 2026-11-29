@@ -58,6 +58,7 @@ nav:
       - code-native-memory-substrates.md
       - cross-cycle-consensus-relay.md
       - cue-anchored-working-memory.md
+      - dual-polarity-procedural-memory.md
       - dual-trace-memory-encoding.md
       - durable-interactive-artifacts.md
       - interactive-canvas-outputs.md
@@ -168,6 +169,7 @@ nav:
       - edit-request-steering-trigger.md
       - scheduled-agent-firing-interval.md
       - proactive-agent-check-in-design.md
+      - mission-agreements-autonomous-swarms.md
   - "Reliability":
       - administrative-effort-ceilings.md
       - agent-circuit-breaker.md
@@ -251,6 +253,7 @@ nav:
       - scout-then-route.md
       - selective-checkpoint-restore.md
       - selective-revalidation-pending-actions.md
+      - local-small-model-legwork.md
       - specialized-slm-as-agent-tool.md
       - cross-model-subagent-effort.md
       - subagent-effort-floor.md
@@ -284,6 +287,7 @@ nav:
       - deferred-permission-pattern.md
       - deny-fallback-unattended-permissions.md
       - unattended-skill-allow-rule.md
+      - mark-relayed-mid-turn-messages-synthetic.md
       - exitworktree-removal-confirmation.md
       - approver-named-permission-answers.md
       - action-class-permission-gates.md

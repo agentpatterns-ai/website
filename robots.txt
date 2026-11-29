@@ -28,3 +28,4 @@ Allow: /
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://agentpatterns.ai/sitemap.xml
+Agentmap: https://agentpatterns.ai/.well-known/ai-catalog.json

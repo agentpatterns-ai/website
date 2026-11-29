@@ -4,6 +4,7 @@ nav:
   - "Fundamentals":
       - context-engineering.md
       - context-quality-audit.md
+      - agent-experience-transcript-scoring.md
       - context-priming.md
       - layered-context-architecture.md
       - context-budget-allocation.md
@@ -98,6 +99,7 @@ nav:
       - runtime-resource-limits-as-prompt-context.md
       - repository-level-retrieval-code-generation.md
       - agent-tuned-code-search.md
+      - server-indexed-code-search-sparse-monorepos.md
       - silent-handoff-failure-delegated-search.md
       - aoci-symbolic-semantic-indexing.md
       - structured-domain-retrieval.md
@@ -133,6 +135,7 @@ nav:
       - generated-questionnaires.md
       - contract-context-over-example-retrieval.md
       - safeguard-aware-context-construction.md
+      - task-described-cli-command-discovery.md
   - "Error Handling & Drift Prevention":
       - context-injected-error-recovery.md
       - error-preservation-in-context.md

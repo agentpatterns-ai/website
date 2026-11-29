@@ -82,6 +82,7 @@ Learn it hands-on: [Capstone — The Workflow Decision Table](https://learn.agen
 - [Plan Mode: Read-Only Exploration Before Implementation](../tools/claude/plan-mode.md) — Restrict agents to read-only operations to surface understanding and correct approach before any code is written
 - [The Research-Plan-Implement Pattern](research-plan-implement.md) — Structure agent work in three explicit phases to avoid context-wasteful rework from premature coding
 - [Four-Phase Agent Delegation with Curated Artifacts](four-phase-agent-delegation.md) — Four phases whose boundaries each replace the conversation with a curated artifact, widening agent authority only as the artifacts firm up
+- [Refine-Plan-Act-Consolidate (RPAC): A File per Phase, a Fresh Session per Phase](refine-plan-act-consolidate.md) — Four phases in fresh sessions joined by markdown files, ending with a fresh-eyes review and a handover written for the PR reviewers
 - [Mise en Place for Agentic Coding](mise-en-place-agentic-coding.md) — Three-phase preparation methodology (contextual grounding, collaborative specification, task decomposition) that front-loads alignment work before parallel agent fan-out
 - [The Plan-First Loop: Design Before Code](plan-first-loop.md) — Summarize, correct, plan, and approve before the agent writes a single line of implementation code
 - [Monitor or Wait: The Supervision Choice During Agent Execution](monitor-or-wait-during-agent-execution.md) — Watching a running agent and leaving it running are separate supervisory stages; price the second on containment and a machine-checkable stop condition
@@ -142,3 +143,5 @@ Learn it hands-on: [Capstone — The Workflow Decision Table](https://learn.agen
 - [Flag Cleanup Grounded in Deployed State](deployed-state-flag-cleanup.md) — Remove a stale feature flag by reading the surviving value from the flag platform's deployed state, confirming intent with the owner, then gating the diff on CI
 - [Per-Job Runner Placement in Agentic Workflows](per-job-runner-placement.md) — A compiled agentic workflow emits several job classes, and `runs-on` moves only the agent job; framework, safe-output, detection, and maintenance jobs read separate fields
 - [From Task Agents to Goal Agents: Harness Additions](task-to-goal-agent-harness-additions.md) — A goal agent picks its own work and runs in the background; one practitioner lists six harness additions that follow, each mapped to existing pages
+
+- [Remote Agent Host Lifecycle: Sandbox Profiles and Cleanup](remote-agent-host-lifecycle.md) — Coordinate host-side sleep holds, per-host sandbox profiles, standalone Dev Containers, and remote worktree cleanup on VS Code Agent Hosts under explicit host and harness limits

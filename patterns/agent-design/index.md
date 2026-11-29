@@ -105,6 +105,7 @@ How agents persist, retrieve, and synthesize information across turns and sessio
 - [Project-Scoped Agent Workspace: Durable Context for Clean-Context Subagents](project-scoped-agent-workspace.md) — A synced project file set is the only durable channel between subagents that start with clean context, so its write policy decides the quality of every future dispatch
 - [Weakest Consistent Learning: What Agent Loops Should Persist](weakest-consistent-learning.md) — Persist the learning that permits the most future cases while staying consistent with what was observed, under three stated conditions
 - [Source-Linked Tool Observations: Repairing Stale Context](source-linked-tool-observations.md) — Store each tool result with the source and span it came from so a later write can repair the context block, because a warning parked beside stale content does not displace it
+- [Dual-Polarity Procedural Memory with Periodic Maintenance](dual-polarity-procedural-memory.md) — Maintain separate capacity-bounded failure and success procedural memory pools under periodic maintenance when recurring multi-tool streams justify extra token cost for broader recall
 
 ## Control & Orchestration
 
@@ -183,6 +184,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Edit-Request Steering Trigger: One Plan Before the First Source Edit](edit-request-steering-trigger.md) — Fire one planning intervention when a repair agent first asks to write a source file, a trigger readable from the action type and target path with no monitor and no checkpoint search
 - [Choosing a Scheduled Agent's Firing Interval](scheduled-agent-firing-interval.md) — Set a scheduled run's interval from the job it does, then cap it at the rate its reader can absorb; where the source can push, drop the interval and subscribe
 - [Designing Proactive Agent Check-Ins: Signal, Review, and Memory](proactive-agent-check-in-design.md) — LangChain's post on Robin and GTM Agent: surface only what needs action, make review fast, feed responses into memory; one vendor source
+- [Mission Agreements for Bounded Autonomous Agent Swarms](mission-agreements-autonomous-swarms.md) — An upfront contract setting clarified success criteria, a dollar spending cap, acceptable trade-offs, and explicit permission gates before an autonomous agent swarm starts
 
 ## Reliability
 
@@ -223,6 +225,7 @@ Making agents robust — backpressure, idempotency, cost awareness, error recove
 - [Escalation Channels: A Reporting Tool Instead of a Reward Hack](escalation-channels-defect-disclosure.md) — Give the agent a structured tool for reporting broken test infrastructure at the point of conflict, paired with a written prohibition on shortcuts — either half alone raised hacking for one model
 - [Evidence-Anchored Handoff for Blocked Coding Agents](evidence-anchored-handoff.md) — On ImpasseBench's persistent barriers, agents reached sufficient evidence at a mean of 7.51 steps then issued a mean of 38.9 more tool calls; adding an escalation tool cut 80-step-limit endings from 34.0% to 6.7%
 - [Evidence-First Reports From Failure-Diagnosis Agents](evidence-first-diagnosis-reports.md) — Engineers named the Evidence section one of the most valuable parts of an agent's failure report whether or not they accepted its root cause; keep the verdict, but put the retrieved logs above it
+- [Delegating Coding Legwork to a Local Small Model](local-small-model-legwork.md) — A frontier lead keeps patch authorship while local workers investigate code and run tests
 - [Gateway Model Routing](gateway-model-routing.md) — Treat an Anthropic-compatible gateway as both inference target and model catalog, so a single config knob controls what the harness can call and what it shows in the picker
 - [Gateway Hint Headers for Routing and Budgeting Agent Calls](gateway-hint-headers.md) — Have the client declare request class, subagent type, tool durations, and compaction state in headers, so a gateway routes and attributes without reading the prompt
 - [Gateway Session Affinity: Read the Pin, Not the Cache Rate](gateway-session-affinity.md) — Gateways pin a session to the provider holding its prompt cache, but defaults, session identity, and precedence over a declared provider order differ between them, so read the outcome the gateway recorded for the request
@@ -308,6 +311,7 @@ The runtime infrastructure that hosts and constrains agent execution.
 - [Deferred Permission Pattern](deferred-permission-pattern.md) — Use PreToolUse hook defer decisions to pause headless Claude Code sessions at tool calls and resume them after out-of-band human approval
 - [Deny-Fallback Permissions for Unattended Agent Runs](deny-fallback-unattended-permissions.md) — Resolve the unanswerable permission prompt to deny on a host with no human, keeping the permission mode and rules deciding every other call
 - [Allowing One Skill to Run in Scheduled Tasks and /loop](unattended-skill-allow-rule.md) — Since Claude Code 2.1.325 a scheduled fire asks before running a skill that declares `allowed-tools` or hooks; one `Skill(name)` allow rule clears it for that skill
+- [Marking Relayed Mid-Turn Messages Synthetic in Claude Code](mark-relayed-mid-turn-messages-synthetic.md) — From Claude Code 2.1.332 on Opus 4.8+, SDK and `claude -p` mid-turn messages count as user input where feature flags are not fetched; mark relayed text `isSynthetic: true` with `origin` unset and `client_composed: true`
 - [Confirming Before an Agent Removes a Worktree With Unsaved Work](exitworktree-removal-confirmation.md) — Since Claude Code 2.1.327 `ExitWorktree` asks before removing a worktree that may hold unsaved work and is refused where nobody can answer unless an allow rule, auto or bypass permissions mode allows it; check `git status --porcelain` before your own scripts remove one
 - [Approver-Named Permission Answers](approver-named-permission-answers.md) — A `tool.check` answer that names who may approve the call instead of the verdict, so one declaration prompts a person on a laptop and refuses where nobody can be asked
 - [Action-Class Permission Gates Leave Task Fit and Reversibility to the Human](action-class-permission-gates.md) — A permission prompt names an action and a target, so whether it fits the task and whether it can be undone are supplied by the person answering it

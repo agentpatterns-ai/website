@@ -37,6 +37,7 @@ nav:
       - next-edit-suggestion-uncurated-context.md
       - temporal-spatial-semantic-evasion-taxonomy.md
       - hidden-ai-directed-text-github.md
+      - workflow-security-downgrade-recovery.md
   - "Prompt Injection":
       - action-selector-pattern.md
       - adaptive-evaluation-out-of-band-defenses.md
@@ -116,6 +117,7 @@ nav:
       - embedding-inversion-vector-store-disclosure.md
       - heartbeat-bound-hierarchical-credentials.md
       - workload-identity-federation-for-agents.md
+      - audited-zdr-and-canary-verification.md
   - "Permissions":
       - approval-laundering-transitive-effects.md
       - authority-set-binding-approvals.md
@@ -239,6 +241,7 @@ nav:
       - workflow-execution-protections.md
       - pull-request-target-default-block.md
       - enterprise-agent-hardening.md
+      - failure-grounded-evolving-security-principles.md
       - inline-lifecycle-safety-harness.md
       - lifecycle-security-architecture.md
       - locked-desktop-agent-safeguards.md

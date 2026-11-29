@@ -17,6 +17,7 @@ Core concepts that define context engineering as a practice and establish the st
 
 - [Context Engineering: The Discipline of Designing Agent Context](context-engineering.md) — Context engineering is the practice of designing what information enters a model's context window, how it is structured, and what is excluded
 - [Context Quality as a Leading Indicator of Agent Reliability](context-quality-audit.md) — Audit an agent's context across seven dimensions to predict where it will drift, hallucinate, misuse tools, or fall to injection before blaming the model
+- [Agent Experience (AX) Transcript Scoring: Measuring Context Health](agent-experience-transcript-scoring.md) — Score coding-agent session transcripts on Clarity, Actionability, Fidelity, and Efficiency to surface context defects, only as a fixed-configuration diagnostic paired with deterministic checks
 - [Context Priming](context-priming.md) — Load relevant context before asking an agent to act; the order information enters the context window shapes the quality of everything that follows
 - [Layered Context Architecture](layered-context-architecture.md) — Ground agents in multiple distinct context sources — schema, code, institutional knowledge, and persistent memory — rather than relying on any single signal
 - [Context Budget Allocation](context-budget-allocation.md) — Context is a finite budget; every token preloaded into the context window displaces a token available for reasoning, tool results, and implementation
@@ -129,6 +130,7 @@ Techniques for getting the right context into an agent on demand, whether from c
 - [Give the Model the Target's Contract, Not Similar Solutions](contract-context-over-example-retrieval.md) — On repository-level tasks, a target function's own test and required helpers beat a retrieved solution to a similar problem
 - [Retrieve Project Safeguards for Security-Sensitive Code](safeguard-aware-context-construction.md) — Functionality-oriented retrieval lifts correctness more than security; put the project's own guards in context and check retrieved siblings for missing checks
 - [Agent-Tuned Code Search](agent-tuned-code-search.md) — A search tool that runs its own loop and returns file paths plus line ranges cuts search latency sharply, but the token win against local grep is modest and bounded by index freshness
+- [Server-Indexed Code Search in Sparse-Checkout Monorepos](server-indexed-code-search-sparse-monorepos.md) — Pair a sparse local checkout with a server-side code-search and SCIP navigation index over MCP so coding agents see callers outside their checked-out slice, bounded by index lag, coverage, and uncommitted-write visibility
 - [Silent Handoff Failure in Delegated Code Search](silent-handoff-failure-delegated-search.md) — For read-only questions over an indexable repository, a pre-built vector index beat a search subagent 65.2% to 46.2%, and 41.8% of the subagent's failures broke silently at the planner handoff
 - [AOCI: Symbolic-Semantic Repository Indexing](aoci-symbolic-semantic-indexing.md) — A persistent, query-independent blueprint pairing architectural coordinates with semantic content — read whole before any task, distinct from on-demand retrieval and token-fitted repo maps
 - [Structured Domain Retrieval](structured-domain-retrieval.md) — Combine hierarchical knowledge graphs with coverage-driven case selection to retrieve domain-specific context that flat vector search misses
@@ -163,6 +165,7 @@ Techniques for getting the right context into an agent on demand, whether from c
 - [Organizational Context Layer for Agents](organizational-context-layer.md) — A shared context layer maps many source systems into one governed store that many agents query; deterministic identity and rebuildable index projections transfer well below that scale
 - [Curator Agent and Missing-Knowledge Flag for Agent Knowledge](curator-agent-knowledge-maintenance.md) — Working agents flag missing or wrong knowledge with a report tool and a background curator agent applies the fixes; the evidence is one vendor post with no reported metrics
 - [Generated Questionnaires: Eliciting Someone Else's Context](generated-questionnaires.md) — Have the agent draft a questionnaire for the one person who holds the missing knowledge, instead of guessing the gap; the technique holds only where that knowledge is statable rather than tacit
+- [Task-Described CLI Command Discovery for Coding Agents](task-described-cli-command-discovery.md) — On large CLIs, pair a plain-language help search subcommand (`--with-help`, `--json`, API placeholders) with a thin routing skill; direct evidence is one vendor announcement with no published benchmarks
 
 ## Error Handling & Drift Prevention
 

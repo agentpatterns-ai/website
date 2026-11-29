@@ -92,6 +92,7 @@ nav:
       - synae-synthetic-eval-quality.md
       - task-alignment-benchmark.md
       - specification-oracle-gap-audit.md
+      - spec-test-coverage-gap-audit.md
   - "Behavioral Testing":
       - behavioral-testing-agents.md
       - behavior-specs.md
@@ -131,6 +132,7 @@ nav:
       - cut-point-replay-agent-regression-tests.md
       - anytime-stop-rule-evaluation.md
       - trajectory-aware-benchmark-subset-selection.md
+      - black-box-test-case-selection.md
       - per-change-deploy-monitors.md
       - harness-change-belief-check.md
   - "Eval-Driven Development":
@@ -152,6 +154,7 @@ nav:
       - tdd-agent-development.md
       - red-green-refactor-agents.md
   - "Review Techniques":
+      - over-edit-audit.md
       - five-pass-blunder-hunt.md
       - pre-completion-checklists.md
       - golden-journeys.md
@@ -220,6 +223,7 @@ nav:
       - enforcement-liveness-evidence.md
       - per-layer-suppression-accounting.md
       - mechanism-class-gate-stacking.md
+      - constant-verdict-substitution-cascades.md
       - source-counted-approval-gates.md
       - slop-detection-as-review-gate.md
       - evidence-conditioned-execution.md
@@ -247,6 +251,7 @@ nav:
       - honesty-harness-fabrication-defense.md
       - layered-oracle-iac-security-repair.md
       - explained-feedback-vulnerability-repair.md
+      - external-checker-deletion-shortcut.md
       - classification-before-repair-analyzer-backlog.md
       - out-of-query-evidence-code-scanning-alerts.md
       - false-pass-liability-harness-triage.md

@@ -67,6 +67,8 @@ After four weeks across an M3 Max (48 GB) and an M5 Pro (64 GB), Böckeler's go-
 
 ## Related
 
+- [Delegating Coding Legwork to a Local Small Model](local-small-model-legwork.md) — a bounded worker role to evaluate alongside standalone coding
+
 - [Managed vs Self-Hosted Agent Harness](managed-vs-self-hosted-harness.md) — the broader deployment decision this factors guide sits inside
 - [Gateway Model Routing](gateway-model-routing.md) — route the harness across a model catalog, including local providers
 - [Auto Model Selection](auto-model-selection.md) — hand per-task model choice to the harness instead of pinning one model
