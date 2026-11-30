@@ -11,7 +11,7 @@ aliases:
   - unbundled decision model orchestration
   - decision model harness load
   - cheap-by-default escalation routing
-last_reviewed: 2026-10-25
+last_reviewed: 2026-11-29
 maturity: emerging
 ---
 
@@ -36,6 +36,8 @@ Vercel AI Gateway reads a confidence condition from `providerOptions.gateway.mod
 LangChain states: "None of this is specific to LLMs. Jev still takes in unstructured text context and returns a judgment, so it needs the same guarantees, and a graph gives them to every node automatically." It claims Jev returns stable answers, based on one early experiment where scores "barely moved across 100 repeated runs" ([LangChain](https://www.langchain.com/blog/building-prod-with-jev-and-langgraph)).
 
 Both multiples are vendor-reported. LangChain measured its own graph: "Jev was 5–6x faster on the classification step across trials" against Sonnet in the judge role. The relayed multiple is TypeSafe's own benchmark, and the source states its baseline and its task scope: "On narrow decision tasks, like the routing and classification steps many agents are built around, TypeSafe's benchmarks show Jev running up to 200x faster and 400x cheaper than leading LLMs" ([LangChain, 25 September 2026](https://www.langchain.com/blog/building-prod-with-jev-and-langgraph)). Neither figure covers a whole request.
+
+Vercel reports in its AI Gateway Production Index: "In six weeks, decision models grew to one in four gateway requests, while accounting for half a cent of every dollar spent." The same index states that decision models cost "about a seventieth as much per request as a language model" ([Vercel, AI Gateway Production Index, November 2026](https://vercel.com/blog/ai-gateway-production-index-november-2026)).
 
 ## Why it works
 

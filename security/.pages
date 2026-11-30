@@ -184,6 +184,7 @@ nav:
       - structural-safeguard-monitoring.md
       - security-audit-harness-composition.md
       - verification-staging-security-audit-skills.md
+      - graph-guided-execution-auditing.md
       - agentic-detection-response-mcp.md
   - "Tool Invocation":
       - behavioral-firewall-tool-call-trajectories.md

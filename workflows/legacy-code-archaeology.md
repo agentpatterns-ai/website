@@ -11,7 +11,7 @@ aliases:
   - code archaeology
   - agent-assisted legacy comprehension
   - archaeologist's copilot
-last_reviewed: 2026-07-18
+last_reviewed: 2026-11-29
 maturity: emerging
 ---
 
@@ -54,7 +54,7 @@ The oracle has to be made honest first. Existing tests can lie: in the worked ca
 
 ### Phase 3: Incremental lift against the oracle
 
-Only now modernize, in small steps, with the compiler and honest tests as ground truth. A tight feedback loop works well: enable strict compiler warnings, feed the agent the exact warning log for a few lines, and have it refactor only those lines, repeating file by file ([martinfowler.com](https://martinfowler.com/articles/archaeologist-copilot.html)). Each step is checkable, so a misread shows up as a failing build rather than a silent semantic regression. The human keeps deciding scope — refactor versus rewrite, and when to abort an over-ambitious change in favor of a pragmatic one.
+Only now modernize, in small steps, with the compiler and honest tests as ground truth. A tight feedback loop works well: enable strict compiler warnings, feed the agent the exact warning log for a few lines, and have it refactor only those lines, repeating file by file ([martinfowler.com](https://martinfowler.com/articles/archaeologist-copilot.html)). Each step is checkable, so a misread shows up as a failing build rather than a silent semantic regression. The human keeps deciding scope — refactor versus rewrite, and when to abort an over-ambitious change in favor of a pragmatic one. On the GitHub Blog, Sam Quakenbush describes a similar evidence-first method: verify what still works to "collect evidence that can act as a regression net for that behavior" while "keeping architectural judgment with the people responsible for the system" ([GitHub Blog](https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/)).
 
 This workflow is tool-agnostic. The leverage is in the prompting discipline and the runnable oracle, not any one agent's features.
 

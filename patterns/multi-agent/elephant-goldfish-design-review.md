@@ -10,7 +10,7 @@ aliases:
   - Elephant-Goldfish Model
   - zero-context design review
   - deep-context drafting with zero-context review
-last_reviewed: 2026-11-03
+last_reviewed: 2026-11-29
 maturity: emerging
 ---
 
@@ -174,6 +174,8 @@ Upstream reports no controlled measurement of design quality, defects, or produc
 
 One design doc calls the review skill's `test_scenarios.yaml` a benchmark of "review precision and recall" ([review.md](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/docs/designs/review.md#L182)). The scenario files in the skills are regex pattern checks, and the only test checks that each file exists and is well formed. Nothing runs the scenarios ([test_scenario_coverage.py](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/tests/unit/test_scenario_coverage.py#L22-L51)). The FAQ states the limit: "Completing the EGM workflow alone does not demonstrate a productivity improvement" ([FAQ](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/docs/faq.md#L45-L46)).
 
+In a benchmark of 47 public design documents with seeded defects and scripted drafting conversations, Sabry E. Farrag found that a fresh reviewer detected 94.8% of omitted decisions when the conversation was presented as its own prior exchange, versus 62.4% for the same model reviewing only the document. With the conversation, the reviewer detected 98.3% of violations of requirements stated only there. Recall for defects visible in the document was 87.5% with the conversation and 88.4% without it, within the study's prespecified 15-percentage-point equivalence margin ([Farrag, arXiv:2611.32668v1](https://arxiv.org/abs/2611.32668v1)).
+
 ## Known upstream gaps
 
 These three issues were open on 2026-11-03:
@@ -226,4 +228,3 @@ Everything below the frontmatter is prompt text. The `tools` list backs its read
 - [Specialized Agent Roles](../agent-design/specialized-agent-roles.md) — specialist writers with exclusive scopes, where EGM's specialists are read-only
 - [Grill Me: Developer-Initiated Plan Interrogation](../agent-design/grill-me-technique.md) — human-facing questioning before a plan is fixed
 - [Convergence Detection in Iterative Agent Refinement](../../loop-engineering/convergence-detection.md) — stop rules based on diff velocity
-- [Plugin and Extension Packaging](../../standards/plugin-packaging.md) — distributing one capability set to several hosts

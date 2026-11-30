@@ -11,7 +11,7 @@ aliases:
   - write-ahead turn log
   - per-call intent and outcome log
   - durable agent turn resume
-last_reviewed: 2026-10-23
+last_reviewed: 2026-11-29
 maturity: emerging
 ---
 
@@ -47,7 +47,7 @@ Splitting one record into two converts a single bit, did this call run, into thr
 
 ## When this backfires
 
-- Short, cheap turns. Two durable writes per call plus a queue backstop recover work a plain retry would redo in seconds. Vercel publishes no overhead figure, so the trade cannot be sized from the source.
+- Short, cheap turns. Two durable writes per call plus a queue backstop recover work a plain retry would redo in seconds. The `durable-harness` post publishes no overhead figure, so the trade cannot be sized directly from it. For its separate Workflow SDK (comparing `5.2.0` to `5.8.0` with speculative execution on idempotent steps), Vercel reports that "p75 step-to-step overhead fell from 85 ms to 7 ms" and that "A five-turn agent loop that streams its tokens through durable streams and calls tools added 0.9 seconds of overhead instead of 3.0 seconds, 3.3× less" ([Vercel Workflows speculative execution](https://vercel.com/changelog/workflows-speculative-execution)); those figures do not measure the two `durable-harness` log writes or compare the harness against a plain retry.
 - A tool call that outlives the backstop. The queue handing off the turn is at-least-once: "Consumer timeouts: If your function processes a message but doesn't acknowledge it before the visibility timeout expires, Vercel assumes the delivery failed and redelivers the message" ([Vercel Queues concepts](https://vercel.com/docs/queues/concepts)). Without a separate ownership or concurrency control, redelivery can overlap a still-running consumer. The intent/outcome log alone does not distinguish that case from a dead process.
 - An interrupted write that is not idempotent. Telling the model a call may have run does not make it recoverable. In Li et al.'s late-commit and redelivery episodes, the frontier models duplicate in 56% and 74% respectively. The authors conclude that "model-side reasoning can at best decline to act (escalate, or report the operation as uncertain); it cannot complete the task exactly once on a key-less write" ([Li, arXiv:2609.29095v1](https://arxiv.org/abs/2609.29095v1)). The same study reports that "agents reported success in 90% of the episodes in which they had duplicated an effect", so a reported success is not reliable evidence against duplication. What moved the rate was the contract: given a write that accepts an idempotency key, "agents attach them in 98% of episodes and the duplicate rate falls from 28% to 4% with no other change". Which layer owns that gap is covered in [Exactly-Once Enforcement Layer](exactly-once-enforcement-layer.md).
 - A deploy between the crash and the resume. The log was written against one tool set and is replayed against another. Replay compatibility must survive the change: "The Workflow Definition can change in very limited ways once there is a Workflow Execution depending on it" ([Temporal workflow definition](https://docs.temporal.io/workflow-definition)).

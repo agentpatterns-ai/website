@@ -7,7 +7,7 @@ tags:
   - human-factors
   - workflows
   - tool-agnostic
-last_reviewed: 2026-08-09
+last_reviewed: 2026-11-29
 maturity: established
 ---
 
@@ -32,6 +32,8 @@ Codex PRs close ten times faster than human PRs. But the best-performing agent s
 
 One developer submitted 164 Codex-assisted PRs in three days, nearly matching the 176 human-authored PRs produced over 3.5 years. The volume is real. Whether it delivers proportional engineering value is the open question.
 
+Among respondents at AI-using organizations in Sourcegraph's 2026 Big Code survey, "79% report moderate, considerable or intense pressure to demonstrate a return on their AI investment" ([Sourcegraph Big Code Report 2026](https://sourcegraph.com/blog/big-code-report-2026)). In the same survey, "54% estimate that more than 60% of AI-generated engineering work needs significant human rework before release" ([Sourcegraph Big Code Report 2026](https://sourcegraph.com/blog/big-code-report-2026)).
+
 ## Structural simplicity
 
 Only 9.1% of Codex-assisted PRs changed cyclomatic complexity, compared with 23.3% for human PRs. Agents tend toward simpler, boilerplate-style changes — routine fixes, documentation, and scaffolding rather than architectural work.
@@ -55,6 +57,8 @@ Documentation is the clearest agent strength. Codex (88.6%) and Claude Code (85.
 ## The review burden shift
 
 Bots make up 20% of reviewers on agent PRs, compared with 10% for human PRs. Agent-authored code increasingly passes through automated review before, or instead of, human review. Teams adopting agents at scale need a review triage strategy — see [tiered code review](tiered-code-review.md).
+
+In November 2026, GitHub reported platform-wide volume: "This October, GitHub saw more than 1.2 billion commits in one week—over 400% more than a year earlier" ([GitHub Blog: Beyond code generation](https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/)). The same post notes that "a Faros AI study found that pull requests spent 441% longer in review when teams went from low to high AI adoption" ([GitHub Blog: Beyond code generation](https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/)).
 
 As volume rises, the value shifts from writing code to judging it. [Addy Osmani argues that code review becomes the highest-value engineering skill](https://addyo.substack.com/p/agentic-code-review) as agent output grows, because deciding what to merge increasingly outweighs writing the change.
 
@@ -102,10 +106,8 @@ Not on its own. A study of 1,210 merged agent-generated bug-fix PRs found that m
 
 - [Agent-Authored PR Integration](agent-authored-pr-integration.md) — collaboration signals that predict merge success for agent PRs
 - [PR Description Style as a Lever](pr-description-style-lever.md) — how description structure affects agent PR merge rates
-- [Tiered Code Review](tiered-code-review.md) — routing review effort by risk level
 - [Signal Over Volume in AI Review](signal-over-volume-in-ai-review.md) — designing high-signal review feedback
 - [Human-AI Review Synergy](human-ai-review-synergy.md) — empirical evidence on complementary strengths of human and AI reviewers
-- [Agent-Assisted Code Review](agent-assisted-code-review.md) — using agents as a mechanical first pass before human review
 - [Predicting Which AI-Generated Functions Will Be Deleted](predicting-reviewable-code.md) — structural signals that predict which agent-generated code survives review
 - [CRA-Only Review and the Merge Rate Gap](cra-merge-rate-gap.md) — empirical merge rate gap (45% vs 68%) when CRAs review without human involvement
 - [Interaction-Pattern Evaluation for Agentic PRs](interaction-pattern-evaluation.md) — the interaction-signal complement to these outcome rates, since merge/reject labels misclassify most rejected agentic PRs
@@ -119,6 +121,8 @@ Not on its own. A study of 1,210 merged agent-generated bug-fix PRs found that m
 - [arXiv:2606.13468](https://arxiv.org/abs/2606.13468v1) — empirical study of agent-authored fixes: 46.41% rejected, with a taxonomy of 14 rejection reasons across four categories
 - [Agentic Code Review (Addy Osmani)](https://addyo.substack.com/p/agentic-code-review) — review becomes the highest-value engineering skill as agent output volume rises
 - [GitHub Changelog: pull request limits](https://github.blog/changelog/2026-08-06-set-pull-request-limits-at-the-organization-level) — GitHub adds organization-level pull request limits (2026-08-06)
+- [GitHub Blog: Beyond code generation](https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/) — October 2026 platform-wide commit volume above 1.2 billion in one week, and cites a Faros AI study finding pull requests spent 441% longer in review with high AI adoption
+- [Sourcegraph Big Code Report 2026](https://sourcegraph.com/blog/big-code-report-2026) — survey findings on ROI pressure and human rework of AI-generated engineering work
 
 > Headline acceptance-rate figures derive primarily from the AIDev snapshot. Treat them as initial benchmarks corroborated by independent integration and post-merge-quality evidence, not as settled industry averages.
 

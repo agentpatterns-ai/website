@@ -140,6 +140,7 @@ nav:
       - skill-lift.md
       - skill-use-gate-decomposition.md
       - configuration-specific-skill-utility.md
+      - auditing-skill-lift-benchmarks.md
       - emulated-apis-for-skill-evals.md
       - local-git-remote-eval-fixtures.md
       - replay-pull-requests-as-eval-fixtures.md
@@ -175,6 +176,7 @@ nav:
       - evidence-chain-run-logs.md
       - evidence-bundled-agent-prs.md
       - claim-to-evidence-trace-graphs.md
+      - claim-obligation-certificates.md
       - check-agent-work-reports-against-records.md
       - post-merge-fix-signals-agent-merges.md
       - named-check-over-evaluation-confidence.md

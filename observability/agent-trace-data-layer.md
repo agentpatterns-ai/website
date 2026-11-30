@@ -9,7 +9,7 @@ tags:
 aliases:
   - agent observability storage layer
   - agent trace store
-last_reviewed: 2026-11-26
+last_reviewed: 2026-11-29
 maturity: established
 ---
 
@@ -67,6 +67,8 @@ A general backend optimizes for "fetch this trace by ID, drill into spans," but 
 Sources for each row: [LangChain SmithDB](https://www.langchain.com/blog/introducing-smithdb), [Langfuse ClickHouse docs](https://langfuse.com/self-hosting/deployment/infrastructure/clickhouse).
 
 The wire format above the storage layer is converging on OpenTelemetry's GenAI semantic conventions — `gen_ai.*` attributes, `invoke_agent` and `execute_tool` span types, `gen_ai.evaluation.result` events ([OTel GenAI agent spans semconv](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/)), adopted by Datadog, Honeycomb, and New Relic ([Datadog adoption post](https://www.datadoghq.com/blog/llm-otel-semantic-convention/)). A purpose-built layer differs in storage architecture, not protocol.
+
+LangChain's [Agent Lake](https://www.langchain.com/blog/the-agent-lake) pairs SmithDB trace storage with "intelligent compute" to query and analyze traces. Online evaluators add feedback to traces, and AI Search applies a semantic filter to natural-language searches. LangSmith Engine groups recurring failures. With a repository connected, Engine diagnoses the root cause and proposes a fix as a pull request. [LangChain reports](https://www.langchain.com/blog/the-agent-lake) that Engine has analyzed "more than 60 million production traces" across LangChain's customer base. SmithTune fine-tunes models on selected trajectories.
 
 ## Why it works
 

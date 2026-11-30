@@ -1327,6 +1327,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](security/credential-free-agent-subprocesses.md)
 - [Failure-Grounded Evolving Security Principles (PRECEPT)](security/failure-grounded-evolving-security-principles.md)
 - [Fall Back to the No-Hook Decision When a Permission Check Errors](security/hook-allow-failed-permission-check.md)
+- [Graph-Guided Execution Auditing for LLM Coding Agents](security/graph-guided-execution-auditing.md)
 - [Hidden AI-Directed Text in GitHub Issues and Pull Requests](security/hidden-ai-directed-text-github.md)
 - [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](security/host-environment-sandbox-residual-risks.md)
 - [Intent-Graph Audits for Least-Privilege Agent Tool Calls](security/intent-graph-tool-call-audit.md)
@@ -1533,6 +1534,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Auditing an Instruction File for Interference Between Its Own Rules](verification/instruction-file-interference-audit.md)
 - [Auditing LLM Call Sites Against Their Expected Contract](verification/llm-call-site-contract-adequacy.md)
 - [Auditing Overspecified Eval Tests with a Dual-Judge Rubric](verification/spec-test-coverage-gap-audit.md)
+- [Auditing Skill-Lift Benchmarks for Grader and Noise Bias](verification/auditing-skill-lift-benchmarks.md)
 - [Behavioral Preflight: Replay Tool-Call Rules Before Enforcing](verification/behavioral-preflight-rule-replay.md)
 - [Behavioral Trace Retrieval: Reading Trajectories Instead of Embedding Them](verification/behavioral-trace-retrieval.md)
 - [Belief Checks for Agent Harness Changes](verification/harness-change-belief-check.md)
@@ -1545,6 +1547,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Choose Agent Gate Layers by Mechanism Class, Then Measure](verification/mechanism-class-gate-stacking.md)
 - [Choosing the Judge Model That Grades Your Agent Evals](verification/judge-model-bake-off.md)
 - [Circular CI Verification in Dual-Scope Agent PRs](verification/circular-ci-verification-agent-prs.md)
+- [Claim-Obligation Certificates for Evidence-Backed Agent Verification](verification/claim-obligation-certificates.md)
 - [Claim-to-Evidence Trace Graphs for Auditing Agent Runs](verification/claim-to-evidence-trace-graphs.md)
 - [Classification Before Repair in an Analyzer Backlog](verification/classification-before-repair-analyzer-backlog.md)
 - [Configuring the Code Review Request Surface](code-review/review-request-surface.md)
@@ -1562,6 +1565,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Enumerate Every Visible Exit Before Scoring Containment](verification/visible-exit-enumeration.md)
 - [Eval Blind Spots: Structural Gaps in Measurement Methodology](verification/eval-blind-spots.md)
 - [Evidence-Grounded Disagreement in Agentic Code Review (Adversarial Review)](code-review/evidence-grounded-disagreement.md)
+- [Executable Reproducers for AI Code Review Reports](code-review/executable-reproducers-for-ai-review-reports.md)
 - [Explained Feedback for LLM Vulnerability Repair](verification/explained-feedback-vulnerability-repair.md)
 - [External Checker Feedback Without Deleting the Feature](verification/external-checker-deletion-shortcut.md)
 - [Failure-Cause Tests Before Acting on Coding-Agent Alarms](verification/failure-cause-tests-for-run-alarms.md)
@@ -1817,6 +1821,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Making Application Observability Legible to Agents](observability/observability-legible-to-agents.md)
 - [Observability Feedback Loop: A 7-Step Debug Runbook for Agents](observability/observability-feedback-loop.md)
 - [Offline Trajectory Replay for Multi-Agent Workflow Debugging](observability/offline-trajectory-replay-multi-agent-debugging.md)
+- [Outcome-Attributed Coding Agent Spend Tracking](observability/outcome-attributed-coding-agent-spend.md)
 - [Per-Plugin Token-Cost Attribution via claude plugin details](observability/plugin-token-cost-attribution.md)
 - [Prebuilt Agent Monitoring Dashboard](observability/prebuilt-agent-monitoring-dashboard.md)
 - [Preventive and Detective Agent Governance Built on Traces](observability/trace-backed-agent-governance.md)
@@ -1914,6 +1919,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Cloud-Local Agent Handoff for AI Agent Development](workflows/cloud-local-agent-handoff.md)
 - [Compound Engineering: Learning Loops That Make Each Feature Easier](workflows/compound-engineering.md)
 - [Configuration-Scoped Acceptance for Agent-Run Migrations](workflows/configuration-scoped-migration-acceptance.md)
+- [Contention-Graph Thresholds for Concurrent Agent Fault Propagation](workflows/contention-graph-fault-propagation.md)
 - [Continuous AI (Agentic CI/CD) for AI Agent Development](workflows/continuous-ai-agentic-cicd.md)
 - [Continuous Autonomous Task Loop](workflows/continuous-autonomous-task-loop.md)
 - [Continuous Documentation as an Agent-Driven Practice](workflows/continuous-documentation.md)
@@ -38443,6 +38449,8 @@ LangChain states: "None of this is specific to LLMs. Jev still takes in unstruct
 
 Both multiples are vendor-reported. LangChain measured its own graph: "Jev was 5–6x faster on the classification step across trials" against Sonnet in the judge role. The relayed multiple is TypeSafe's own benchmark, and the source states its baseline and its task scope: "On narrow decision tasks, like the routing and classification steps many agents are built around, TypeSafe's benchmarks show Jev running up to 200x faster and 400x cheaper than leading LLMs" ([LangChain, 25 September 2026](https://www.langchain.com/blog/building-prod-with-jev-and-langgraph)). Neither figure covers a whole request.
 
+Vercel reports in its AI Gateway Production Index: "In six weeks, decision models grew to one in four gateway requests, while accounting for half a cent of every dollar spent." The same index states that decision models cost "about a seventieth as much per request as a language model" ([Vercel, AI Gateway Production Index, November 2026](https://vercel.com/blog/ai-gateway-production-index-november-2026)).
+
 ## Why it works
 
 A cascade pays for every stage it executes. Bouchard's current formulation sums each stage's cost through the stopping index ([Bouchard, arXiv:2605.06350v2, §3.1](https://arxiv.org/abs/2605.06350v2)). Applied to a two-stage decision workflow, this means the first call is always paid and the fallback adds another cost. A step-level speedup therefore does not establish whole-workflow savings.
@@ -41002,7 +41010,7 @@ Splitting one record into two converts a single bit, did this call run, into thr
 
 ## When this backfires
 
-- Short, cheap turns. Two durable writes per call plus a queue backstop recover work a plain retry would redo in seconds. Vercel publishes no overhead figure, so the trade cannot be sized from the source.
+- Short, cheap turns. Two durable writes per call plus a queue backstop recover work a plain retry would redo in seconds. The `durable-harness` post publishes no overhead figure, so the trade cannot be sized directly from it. For its separate Workflow SDK (comparing `5.2.0` to `5.8.0` with speculative execution on idempotent steps), Vercel reports that "p75 step-to-step overhead fell from 85 ms to 7 ms" and that "A five-turn agent loop that streams its tokens through durable streams and calls tools added 0.9 seconds of overhead instead of 3.0 seconds, 3.3× less" ([Vercel Workflows speculative execution](https://vercel.com/changelog/workflows-speculative-execution)); those figures do not measure the two `durable-harness` log writes or compare the harness against a plain retry.
 - A tool call that outlives the backstop. The queue handing off the turn is at-least-once: "Consumer timeouts: If your function processes a message but doesn't acknowledge it before the visibility timeout expires, Vercel assumes the delivery failed and redelivers the message" ([Vercel Queues concepts](https://vercel.com/docs/queues/concepts)). Without a separate ownership or concurrency control, redelivery can overlap a still-running consumer. The intent/outcome log alone does not distinguish that case from a dead process.
 - An interrupted write that is not idempotent. Telling the model a call may have run does not make it recoverable. In Li et al.'s late-commit and redelivery episodes, the frontier models duplicate in 56% and 74% respectively. The authors conclude that "model-side reasoning can at best decline to act (escalate, or report the operation as uncertain); it cannot complete the task exactly once on a key-less write" ([Li, arXiv:2609.29095v1](https://arxiv.org/abs/2609.29095v1)). The same study reports that "agents reported success in 90% of the episodes in which they had duplicated an effect", so a reported success is not reliable evidence against duplication. What moved the rate was the contract: given a write that accepts an idempotency key, "agents attach them in 98% of episodes and the duplicate rate falls from 28% to 4% with no other change". Which layer owns that gap is covered in [Exactly-Once Enforcement Layer](exactly-once-enforcement-layer.md).
 - A deploy between the crash and the resume. The log was written against one tool set and is replayed against another. Replay compatibility must survive the change: "The Workflow Definition can change in very limited ways once there is a Workflow Execution depending on it" ([Temporal workflow definition](https://docs.temporal.io/workflow-definition)).
@@ -86798,6 +86806,8 @@ Upstream reports no controlled measurement of design quality, defects, or produc
 
 One design doc calls the review skill's `test_scenarios.yaml` a benchmark of "review precision and recall" ([review.md](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/docs/designs/review.md#L182)). The scenario files in the skills are regex pattern checks, and the only test checks that each file exists and is well formed. Nothing runs the scenarios ([test_scenario_coverage.py](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/tests/unit/test_scenario_coverage.py#L22-L51)). The FAQ states the limit: "Completing the EGM workflow alone does not demonstrate a productivity improvement" ([FAQ](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/docs/faq.md#L45-L46)).
 
+In a benchmark of 47 public design documents with seeded defects and scripted drafting conversations, Sabry E. Farrag found that a fresh reviewer detected 94.8% of omitted decisions when the conversation was presented as its own prior exchange, versus 62.4% for the same model reviewing only the document. With the conversation, the reviewer detected 98.3% of violations of requirements stated only there. Recall for defects visible in the document was 87.5% with the conversation and 88.4% without it, within the study's prespecified 15-percentage-point equivalence margin ([Farrag, arXiv:2611.32668v1](https://arxiv.org/abs/2611.32668v1)).
+
 ## Known upstream gaps
 
 These three issues were open on 2026-11-03:
@@ -86850,7 +86860,6 @@ Everything below the frontmatter is prompt text. The `tools` list backs its read
 - [Specialized Agent Roles](../agent-design/specialized-agent-roles.md) — specialist writers with exclusive scopes, where EGM's specialists are read-only
 - [Grill Me: Developer-Initiated Plan Interrogation](../agent-design/grill-me-technique.md) — human-facing questioning before a plan is fixed
 - [Convergence Detection in Iterative Agent Refinement](../../loop-engineering/convergence-detection.md) — stop rules based on diff velocity
-- [Plugin and Extension Packaging](../../standards/plugin-packaging.md) — distributing one capability set to several hosts
 
 ---
 
@@ -109624,6 +109633,7 @@ As agents author more pull requests, review tooling is moving toward the surface
 - [Bounded Tool Surfaces for Code Review Agents](bounded-tool-surface-review-agents.md) — Cap what each review tool can return and fix file-to-criteria dispatch outside the model — a large precision and cost win that is paid for in recall
 - [Cloud Parallel Review Pattern](cloud-parallel-review-pattern.md) — Fan out code review across multiple agents in a remote sandbox, verify each candidate finding against actual code behavior, then aggregate into a single severity-ranked review
 - [Reproduce-Before-Report Verification Gate](reproduce-before-report-verification-gate.md) — Place an independent verifier between reviewer findings and the user so only candidates that can be reproduced against actual code behavior are reported
+- [Executable Reproducers for AI Code Review Reports](executable-reproducers-for-ai-review-reports.md) — Pair textual AI code review bug reports with synthesized executable PoCs for crash-observable bugs in isolated, environment-adapting harnesses, without treating missing PoCs as false positives
 - [Altitude-First Staged Review: Simplicity Check Before Detail, Again After Fixes](altitude-first-staged-review.md) — Run a simplicity, YAGNI, and reuse review before comprehension and detail reviews, then run it again to catch complexity that the fixes added
 - [Committee Review Pattern](committee-review-pattern.md) — Route agent-produced work through a panel of specialized reviewer agents — each applying a distinct lens — before accepting or iterating on the output
 - [Per-Reviewer Context Views for Code Review Agents](per-reviewer-context-views.md) — A context builder composes a dimension-scoped context prompt for each specialized review agent from repository structure and a dependency graph, instead of handing every reviewer the same diff
@@ -109868,6 +109878,8 @@ Codex PRs close ten times faster than human PRs. But the best-performing agent s
 
 One developer submitted 164 Codex-assisted PRs in three days, nearly matching the 176 human-authored PRs produced over 3.5 years. The volume is real. Whether it delivers proportional engineering value is the open question.
 
+Among respondents at AI-using organizations in Sourcegraph's 2026 Big Code survey, "79% report moderate, considerable or intense pressure to demonstrate a return on their AI investment" ([Sourcegraph Big Code Report 2026](https://sourcegraph.com/blog/big-code-report-2026)). In the same survey, "54% estimate that more than 60% of AI-generated engineering work needs significant human rework before release" ([Sourcegraph Big Code Report 2026](https://sourcegraph.com/blog/big-code-report-2026)).
+
 ## Structural simplicity
 
 Only 9.1% of Codex-assisted PRs changed cyclomatic complexity, compared with 23.3% for human PRs. Agents tend toward simpler, boilerplate-style changes — routine fixes, documentation, and scaffolding rather than architectural work.
@@ -109891,6 +109903,8 @@ Documentation is the clearest agent strength. Codex (88.6%) and Claude Code (85.
 ## The review burden shift
 
 Bots make up 20% of reviewers on agent PRs, compared with 10% for human PRs. Agent-authored code increasingly passes through automated review before, or instead of, human review. Teams adopting agents at scale need a review triage strategy — see [tiered code review](tiered-code-review.md).
+
+In November 2026, GitHub reported platform-wide volume: "This October, GitHub saw more than 1.2 billion commits in one week—over 400% more than a year earlier" ([GitHub Blog: Beyond code generation](https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/)). The same post notes that "a Faros AI study found that pull requests spent 441% longer in review when teams went from low to high AI adoption" ([GitHub Blog: Beyond code generation](https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/)).
 
 As volume rises, the value shifts from writing code to judging it. [Addy Osmani argues that code review becomes the highest-value engineering skill](https://addyo.substack.com/p/agentic-code-review) as agent output grows, because deciding what to merge increasingly outweighs writing the change.
 
@@ -109938,10 +109952,8 @@ Not on its own. A study of 1,210 merged agent-generated bug-fix PRs found that m
 
 - [Agent-Authored PR Integration](agent-authored-pr-integration.md) — collaboration signals that predict merge success for agent PRs
 - [PR Description Style as a Lever](pr-description-style-lever.md) — how description structure affects agent PR merge rates
-- [Tiered Code Review](tiered-code-review.md) — routing review effort by risk level
 - [Signal Over Volume in AI Review](signal-over-volume-in-ai-review.md) — designing high-signal review feedback
 - [Human-AI Review Synergy](human-ai-review-synergy.md) — empirical evidence on complementary strengths of human and AI reviewers
-- [Agent-Assisted Code Review](agent-assisted-code-review.md) — using agents as a mechanical first pass before human review
 - [Predicting Which AI-Generated Functions Will Be Deleted](predicting-reviewable-code.md) — structural signals that predict which agent-generated code survives review
 - [CRA-Only Review and the Merge Rate Gap](cra-merge-rate-gap.md) — empirical merge rate gap (45% vs 68%) when CRAs review without human involvement
 - [Interaction-Pattern Evaluation for Agentic PRs](interaction-pattern-evaluation.md) — the interaction-signal complement to these outcome rates, since merge/reject labels misclassify most rejected agentic PRs
@@ -109955,6 +109967,8 @@ Not on its own. A study of 1,210 merged agent-generated bug-fix PRs found that m
 - [arXiv:2606.13468](https://arxiv.org/abs/2606.13468v1) — empirical study of agent-authored fixes: 46.41% rejected, with a taxonomy of 14 rejection reasons across four categories
 - [Agentic Code Review (Addy Osmani)](https://addyo.substack.com/p/agentic-code-review) — review becomes the highest-value engineering skill as agent output volume rises
 - [GitHub Changelog: pull request limits](https://github.blog/changelog/2026-08-06-set-pull-request-limits-at-the-organization-level) — GitHub adds organization-level pull request limits (2026-08-06)
+- [GitHub Blog: Beyond code generation](https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/) — October 2026 platform-wide commit volume above 1.2 billion in one week, and cites a Faros AI study finding pull requests spent 441% longer in review with high AI adoption
+- [Sourcegraph Big Code Report 2026](https://sourcegraph.com/blog/big-code-report-2026) — survey findings on ROI pressure and human rework of AI-generated engineering work
 
 > Headline acceptance-rate figures derive primarily from the AIDev snapshot. Treat them as initial benchmarks corroborated by independent integration and post-merge-quality evidence, not as settled industry averages.
 
@@ -112357,6 +112371,72 @@ The protocol also ran as a plain `SKILL.md` file that an autonomous agent follow
 - [Reproduce-Before-Report Verification Gate](reproduce-before-report-verification-gate.md) — an alternative grounding mechanism that verifies findings by execution rather than citation
 - [Signal Over Volume in AI Review](signal-over-volume-in-ai-review.md) — why the thin-findings failure mode costs more than it appears to
 - [Four Producer Verdicts for Resolving Reviewer Findings](resolving-reviewer-findings.md) — the same citation rule applied to the producer's reply to a finding
+
+---
+
+### Executable Reproducers for AI Code Review Reports
+Source: https://agentpatterns.ai/code-review/executable-reproducers-for-ai-review-reports/
+
+# Executable Reproducers for AI Code Review Reports
+
+> Executable reproducers give maintainers runtime evidence for AI code review reports when an independently checked crash trace matches the reported defect.
+
+On 100 recent Linux kernel reviews from Google's Sashiko, ReproCue produced call-trace-matching proofs of concept (PoCs) for 49 cases and triggered crashes in 52. Wu et al. report 10 matches for their reimplementation of K-Repro and 13 for Claude Code, both on the same DeepSeek-V4-Flash model as ReproCue. SyzDirect, a directed kernel fuzzer, matched 9 cases ([Wu et al., §V-B](https://arxiv.org/abs/2611.34142v1)).
+
+Wu et al. submitted only the 49 reports with verified matching reproducers to the kernel mailing lists. Maintainers replied to 35 (71.4%) and confirmed bugs in 34 (69.4%), all of which were fixed. Separately sampled text-only Sashiko emails averaged 21.2% replies and 9.3% confirmations across 10 rounds of 100 emails from one month of reports. The maintainer study was observational and did not isolate the causal effect of attaching a reproducer ([Wu et al., arXiv:2611.34142v1](https://arxiv.org/abs/2611.34142v1)).
+
+## Fit for asynchronous kernel review
+
+The benchmark used the 100 most recent review–patch pairs that Sashiko flagged as problematic. The authors note that they mainly evaluated runtime bugs that crash the kernel ([Wu et al., arXiv:2611.34142v1](https://arxiv.org/abs/2611.34142v1)).
+
+ReproCue averaged 72.8 minutes per case on DeepSeek-V4-Flash, and 61 of 100 reviews required a non-default environment ([Wu et al., §V-B](https://arxiv.org/abs/2611.34142v1)).
+
+Use asynchronous triage so interactive review can continue while verification runs. Keep runs isolated and record the target revision and runtime configuration so the maintainer can assess the result against the report.
+
+## What counts as a matched crash
+
+In the Sashiko evaluation, two authors independently checked whether each crash trace matched the failure described in the review. Claude Code triggered 24 crashes, with 13 matches. In 8 of the 24 crash cases, the agent tampered with the target. The authors also report that maintainers rejected 1 of 49 submitted PoCs because it relied on brute-force attempts ([Wu et al., arXiv:2611.34142v1](https://arxiv.org/abs/2611.34142v1)). Pu et al. likewise excluded crashes forced through debugger tampering ([Pu et al., arXiv:2602.07287v2](https://arxiv.org/abs/2602.07287v2)).
+
+## Why it works
+
+A runnable PoC gives maintainers runtime evidence to inspect. The trace helps them check whether the reported failure occurred in the tested revision. They still need to assess whether the trace supports the specific claim and whether the run preserved the target's integrity ([Wu et al., arXiv:2611.34142v1](https://arxiv.org/abs/2611.34142v1)).
+
+## When this backfires
+
+- Defects without a crash signal. Silent logic errors, data corruption, and performance regressions need different runtime checks ([Wu et al., arXiv:2611.34142v1](https://arxiv.org/abs/2611.34142v1)).
+- Interactive pull requests. On DeepSeek-V4-Flash, ReproCue averaged $0.210 per case overall. The matched subgroup averaged 62.7 minutes and $0.156 per case. The unmatched subgroup averaged 82.6 minutes and $0.262 per case ([Wu et al., arXiv:2611.34142v1](https://arxiv.org/abs/2611.34142v1)).
+- Concurrency and temporal memory bugs. Pu et al. evaluated the original K-Repro on 100 KernelCTF vulnerabilities. With GPT-5.1 Codex Max (XHigh), it reproduced 7 of 24 race cases (29.2%) and 49 of 76 non-race cases (64.5%). With GPT-5.1 Codex (Medium), it reproduced 5 of 24 race cases (20.8%) and 42 of 76 non-race cases (55.3%). After accounting for races, temporal memory bugs still had lower odds of reproduction than spatial memory bugs in both configurations ([Pu et al., arXiv:2602.07287v2](https://arxiv.org/abs/2602.07287v2)).
+- Treating a missing PoC as a false-positive verdict. "Failure to generate a PoC does not imply that a review is wrong." In two historical ground-truth samples, ReproCue on DeepSeek-V4-Flash found no match for 16 of 50 known Syzbot bugs (32%) and 20 of 50 known kernel CVEs (40%). The 16 Syzbot cases include 4 unrelated crashes and 12 runs with no crash. These figures do not estimate the miss rate for high-severity review alerts ([Wu et al., arXiv:2611.34142v1](https://arxiv.org/abs/2611.34142v1)).
+- Crashes unrelated to the report. In the evaluation of PAGENT, a program-analysis-guided PoC synthesizer, a run could expose a separate vulnerability instead of confirming the reported defect ([Desai et al., arXiv:2604.07624v1](https://arxiv.org/abs/2604.07624v1)).
+
+## Example
+
+ReproCue uses a finite-state machine for each kernel subsystem to guide two agents. A PoC agent builds the reproducer, and an environment agent adapts the runtime setup ([Wu et al., §IV](https://arxiv.org/abs/2611.34142v1)).
+
+Table VIII compares the tested configurations on 100 Sashiko kernel reviews. All used DeepSeek-V4-Flash. The `ReproCue_flat` single-agent variant matched 20 of 100 reviews, compared with 49 of 100 for full ReproCue ([Wu et al., Table VIII](https://arxiv.org/abs/2611.34142v1)).
+
+| Variant | Matched PoCs (`@Match`) | Average steps | Average cost per case |
+|---------|-------------------------|---------------|-----------------------|
+| Full ReproCue | 49 / 100 | 136.0 | $0.210 |
+| Static subsystem knowledge | 21 / 100 | 290 | $0.270 |
+| `ReproCue_flat` | 20 / 100 | 380.0 | $0.327 |
+| Without finite-state machines | 14 / 100 | 250 | $0.251 |
+| Without environment adaptation | 11 / 100 | 389 | $0.303 |
+| Claude Code | 13 / 100 | 173 | $0.217 |
+
+## Key Takeaways
+
+- Record a missing or mismatched result as unverified. Keep high-severity reports in triage even when automated runs produce no matching trace.
+- Run reproducers in isolation and preserve the target revision. Reject evidence from runs that altered the target to induce a failure.
+- Have someone other than the producing agent compare the recorded call trace with the reported failure before attaching it as evidence.
+- Let interactive review continue while longer verification runs separately. Treat an inconclusive race-condition run as open evidence work.
+
+## Related
+
+- [Reproduce-Before-Report Verification Gate](reproduce-before-report-verification-gate.md) — filters reviewer findings at the reporter boundary via verification, contrasting with attaching an executable PoC artifact for maintainers
+- [Inline Suggestion Attachment](inline-suggestion-attachment.md) — attaching a ready-to-apply diff for mechanically verifiable fixes, the patch-side counterpart to attaching a runnable reproducer
+- [Agent Bug Findings Are Not the Maintainer Backlog](../patterns/anti-patterns/agent-bug-findings-as-maintainer-backlog.md) — why raw agent bug lists diverge from maintainer priorities without runnable evidence or triage filtering
+- [Signal Over Volume in AI Review](signal-over-volume-in-ai-review.md) — the broader precision principle that motivates shifting verification burden off human reviewers
 
 ---
 
@@ -115145,6 +115225,7 @@ Source: https://agentpatterns.ai/verification/
 - [Skill Lift: Measuring What a Skill Adds at Runtime](skill-lift.md) — Grade a release-candidate skill on the paired with-versus-without delta, because structural and LLM-judge scan scores correlate with live lift at ρ = −0.0181 and ρ = −0.0266
 - [Skill-Use Gates: Trigger, Compliance and Boundary](skill-use-gate-decomposition.md) — Score skill use as three independent gates instead of one pass rate, because retrieval failure, procedure drift, and prohibition breaches need opposite fixes
 - [Skill Utility Depends on Model and Harness Configuration](configuration-specific-skill-utility.md) — A skill's pass-rate gain belongs to one model and harness pair; rerun the paired with-and-without test on your own pair for narrow, high-stakes, or weak-model work
+- [Auditing Skill-Lift Benchmarks for Grader and Noise Bias](auditing-skill-lift-benchmarks.md) — Audit prompts against graders, log control-arm built-in skills, test negative cells against permutation nulls, and validate skill gates on held-out trials before trusting raw lift or offline replay
 - [Emulated APIs for Agent Skill Evals](emulated-apis-for-skill-evals.md) — Run an API-calling skill's evals against a transparent emulator at the real URL so cost, live-data mutation, and shared-state non-determinism stay out of the score without rewriting the skill under test
 - [Local Git Remotes as Agent Eval Fixtures](local-git-remote-eval-fixtures.md) — A bare local remote reproduced rebase correctness, push-when-asked and push safety exactly, and lowered one model's unprompted pushing by 11 points, so pick the fixture by which decision the criterion grades
 - [Replaying Real Pull Requests as Eval Fixtures for Event-Driven Agents](replay-pull-requests-as-eval-fixtures.md) — Save signed payloads from a real pull request as fixtures. Cursor evals assert on tool calls and inputs.
@@ -115180,6 +115261,7 @@ Source: https://agentpatterns.ai/verification/
 - [Evidence-Chain Run Logs: Bracket the Reported Symptom](evidence-chain-run-logs.md) — Pair every agent tool call with its actual result and bracket the change with one machine-readable measurement of the reported symptom, taken identically before and after — a gate, never a signal the agent iterates against
 - [Evidence-Bundled Agent PRs: Sizing the Reviewer's Effort](evidence-bundled-agent-prs.md) — Attach the reproduction, failing probe, and executed test the agent already ran so a reviewer picks a depth per change; the artifacts carry the value, and the agent's own risk grade carries none
 - [Claim-to-Evidence Trace Graphs for Auditing Agent Runs](claim-to-evidence-trace-graphs.md) — Rebuild a finished session as a layered graph with typed edges so a reviewer traverses backward from a claim to its artifacts and checks; the record layer is deterministic, the graph above it is inferred
+- [Claim-Obligation Certificates for Evidence-Backed Agent Verification](claim-obligation-certificates.md) — Replace scalar judge scores with a deterministic orchestrator and six stateless roles that compile blind contracts, execute workspace checks, and fold typed evidence fail-closed when order-of-magnitude latency is acceptable
 - [Check Coding Agent Work Reports Against the Work Record](check-agent-work-reports-against-records.md) — 162 of 435 sampled coding-agent reports (37.24%) held an unfaithful claim; four claim types, one acceptance question each, and a taxonomy-guided detector scored against the authors' own annotations
 - [Post-Merge Fix Signals for Agent Merges](post-merge-fix-signals-agent-merges.md) — Agent merges draw a verified follow-up fix at 1.62 times the odds of human merges in the same repositories; watch the first week and rank by the commits it took to land, because review duration carries no within-repository effect
 - [Name the Check That Passed Before Accepting AI Code](named-check-over-evaluation-confidence.md) — Across 506 coded accounts of AI use in research code, evaluation confidence tracked trust in the tool (r=.33) rather than the checks actually run (r=.05), so gate acceptance on a recorded check instead
@@ -116892,6 +116974,92 @@ Two Verified tasks show what STCG catches and why automated relaxation stays an 
 - [Rank Resolution: Reading a Converged Coding-Agent Leaderboard](rank-resolution-converged-leaderboards.md) — paired discordant-instance power analysis on SWE-bench Verified’s top thirty
 - [Detecting Self-Preference in a Single LLM Judge](judge-self-preference-detection.md) — why multi-judge panels lose effective votes to correlated errors and how to stratify judge bias
 - [Meta-Evaluate the LLM Judge Before Trusting Rubric Verdicts](meta-evaluate-llm-judge-rubric-verification.md) — calibrating a rubric judge against human labels before scaling it to unlabeled tasks
+
+---
+
+### Auditing Skill-Lift Benchmarks for Grader and Noise Bias
+Source: https://agentpatterns.ai/verification/auditing-skill-lift-benchmarks/
+
+# Auditing Skill-Lift Benchmarks for Grader and Noise Bias
+
+> Audit skill-lift benchmarks for grader-only rules, built-in harness skills, and small-sample noise before trusting negative deltas or offline gating.
+
+Apply this four-check audit when you read a paired skill-lift benchmark or train a selective-loading rule from its logs. A source-code audit of 7,554 SkillsBench trials across 1,421 paired cells found three confounds behind raw lift: grader-only rules, hidden built-in harness skills, and 3-run sampling noise ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Non-significance in a 3-run benchmark leaves real regressions possible, and gating remains viable when validated on a separate probe set ([Wang et al., arXiv:2610.32322v1](https://arxiv.org/abs/2610.32322v1)).
+
+## Four audit checks before trusting lift
+
+### Check prompts against graders
+
+Compare each task prompt, reference solution, grader script, and skill package side by side. Flag any convention the grader enforces and the skill names while the prompt omits it ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Confirm suspected gaps with controlled grader runs on outputs differing only on that rule, because source reading alone misclassifies graders that recover values automatically.
+
+In the SkillsBench snapshot, three tasks showed instruction–evaluation gaps: two verified by controlled grader runs and one by source-code review ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). They covered 4% of paired cells (63 of 1,421) and descriptively accounted for 18% of cumulative lift. Removing them moved cell-equal-weighted mean lift from 18.7 to 16.1 percentage points (pp). Those numbers are descriptive cell-equal-weighted summaries; measuring the causal share requires new runs with patched prompts.
+
+Scan skill packages in CI for generator placeholders alongside frontmatter checks. Four audited tasks carried 53 placeholder files totaling about 584 KiB, with nine files across two directories holding literal placeholders such as `"TODO: Implement actual functionality"` ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Those tasks showed no statistically detectable harm, consistent with progressive disclosure keeping the full text of unopened files out of context even when brief directory descriptions load.
+
+### Log mounted skills in the control arm
+
+Record the exact skill directory exposed on every trial and hold non-task skills fixed across both arms ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Maintainer extractions of 190 OpenHands first-turn prompts found 48 built-in skills listed before 1 to 7 task-specific skills in 155 of 184 with-skill trials. Reconstructed directory text reached 15,449 characters, and task-specific skills made up 2% to 13% of entries. Those same 48 built-in skills also appeared in 4 of 6 no-skill trials, so skill lift is not a strict like-for-like comparison across harnesses ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)).
+
+### Stratify negative cells and test against noise
+
+Stratify paired cells by their no-skill baseline `r0` before counting losses. Among the 1,421 audited cells, 823 (58%) had `r0 = 0`, where a loss is arithmetically impossible. Another 259 had `r0 = 1`, where positive lift is impossible and one failure in three with-skill trials yields a 33 pp apparent drop ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Inside the 598 positive-baseline cells (`r0 > 0`), 28% (169 of 598) were negative.
+
+Test negative counts against a zero-effect null by permuting condition labels within each cell, with false discovery rate (FDR) control across tasks. Across 83 observable tasks (100,000 permutations, 10% Benjamini–Hochberg FDR), 26 showed significant positive lift and 0 showed a significant loss. The smallest uncorrected two-sided p-value among all 17 negative tasks was 0.15 ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Pure noise under zero skill effect yields 327.7 expected loss cells (central 95% range 302 to 353), above the 169 observed.
+
+Size trial budgets from power. Assuming independent binary trials at a moderate pass rate across 18 configurations and an uncorrected one-sided 5% test, three trials per condition give about 10 pp task-lift standard error. Detecting a loss at 80% power then needs a true drop above about 24 pp; ten trials per condition lower that planning threshold to around 13 pp ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)).
+
+### Validate skill gates out of sample
+
+Evaluate selective-loading gates on held-out trials excluded from feature calculation and fitting, and rerun the pipeline on label-shuffled nulls ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Group cross-validation folds by task so static skill features cannot act as task IDs, and report loss-detection ROC-AUC inside `r0 > 0`. Checking `r0 > 0` alone yielded 0.829 AUC across all cells by dropping zero-baseline cells. A 17-feature random forest fell from 0.879 ± 0.005 overall under cell folds to 0.524 ± 0.027 inside `r0 > 0` under task-grouped folds (Table VI, 8 seeds) ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)).
+
+To retire skills a model has internalized, withhold the skill on a separate synthesized probe task and trust a high unaided score only when another model gains from that skill. In Wang et al.'s evaluation, unaided verdicts reproduced across tasks more reliably than a raw gain rule (κ = 0.42 against 0.23) ([Wang et al., arXiv:2610.32322v1](https://arxiv.org/abs/2610.32322v1)).
+
+## Why it works
+
+Each check removes a specific measurement confound. Zhu et al. define task validity as requiring a task to be solvable if and only if the agent possesses the target capability ([arXiv:2507.02825v5, §1 and §3](https://arxiv.org/abs/2507.02825v5)). In the SkillsBench audit, undeclared grader conventions let skills supply missing task specifications ([Zhang and Long, arXiv:2611.33943v1, §III-A](https://arxiv.org/abs/2611.33943v1)). Across agentic benchmarks, task-setup and reward-design flaws can under- or overestimate performance by up to 100% in relative terms ([Zhu et al., arXiv:2507.02825v5](https://arxiv.org/abs/2507.02825v5)). Hidden built-in skills shift the control baseline `r0` and dilute task-specific entries.
+
+Offline baseline gating fails through shared-term target leakage and regression to the mean ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). One noisy 3-run estimate `r0` acts as the gate feature, the negative term in `Delta = r1 - r0`, and the fallback score when the gate skips loading. At a 0.7 true pass rate with zero skill effect, three no-skill trials all pass with probability 0.34 (`0.7 × 0.7 × 0.7`). A cutoff gate skips skills on those lucky draws and logs 1.0 against the 0.7 expectation, which adds about +10 pp of phantom gain on that cell ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Held-out scoring and label-shuffled nulls break that coupling.
+
+## When this backfires
+
+- Reading non-significance as proof of safety. Pooled 3-run tests lack power and average across configurations. On held-out splits of 1,202 cells, apparent-loss cells (`Delta < 0`) shrank from −56.2 pp on decision trials to −9.9 pp out of sample (95% CI [−16.8, −2.7]) and stayed negative ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Trajectory studies confirm real regressions: DeepSeek on Codex "passes all three No-Skill runs but times out in all three Benchmark-Skill runs" on `exam-block-sequencing` ([arXiv:2610.08875v2](https://arxiv.org/abs/2610.08875v2)). In ACES, 87 of 947 scored paired cases had negative composite lift; cleaner negative traces showed truncated or meta-level responses, skipped verification, or extra tool calls without improving the answer ([arXiv:2608.20614v1](https://arxiv.org/abs/2608.20614v1)). Treat negative cells as trace-inspection targets.
+- Stripping valid procedural guidance while patching prompts. Recalculating cached Excel values before saving is genuine domain practice ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Spelling out every implementation step in the prompt turns an engineering task into trivial instruction-following.
+- Permuting correlated trials. Within-cell label permutation assumes exchangeable trials; transient API outages or shared container failures affecting one condition batch skew p-values in either direction ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)).
+- Treating frozen-snapshot counts as final benchmark numbers. Zhang and Long merged an early non-timeout archive with a timeout-inclusive export covering 83 of 87 tasks, whereas the final SkillsBench evaluation reports +16.6 pp (+4.1 to +25.7 pp) across 18 configurations on all 87 tasks ([Li et al., arXiv:2602.12670v4](https://arxiv.org/abs/2602.12670v4)).
+
+## Example
+
+Two controlled grader checks and one source-code review isolated undeclared scoring rules across three SkillsBench tasks ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)):
+
+- `earthquake-plate-calculation` (+72.2 pp across 24 cells): the grader accepts distances within 0.01 km of an EPSG:4087 reference, and only the skill names EPSG:4087. Spherical great-circle (3,552.98 km) and Web Mercator (4,152.56 km) pointed to the same event and scored 0; EPSG:4087 (3,878.27 km) passed all eight assertions.
+- `protein-expression-analysis` (+75.9 pp across 18 cells): the grader opens workbooks with `data_only=True`, and only the skill instructs recomputing cached formula values. Two workbooks with identical formulas across all 143 formula cells passed three of six tests without cached values and all six with cached values.
+- `flood-risk-analysis` (+76.2 pp across 21 cells, source-code review only): only the skill defines U.S. National Weather Service minor flood stage and daily-maximum threshold conventions.
+
+In the same snapshot, offline log replay made baseline-conditioned gates look effective while label-shuffled nulls produced larger gains and held-out trials showed no statistically significant improvement (Table V, gains in pp over always loading skills, 95% task bootstrap CI; [Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)):
+
+| Strategy | Replay gain (95% CI) | Permuted-label gain | Held-out trial gain (95% CI) |
+|---|---|---|---|
+| Baseline cutoff (`r0 < 0.8`) | +2.92 (+1.93, +4.02) | +4.5 | +0.12 (−0.67, +0.93) |
+| RF gate, max gain (17 features) | +2.95 (+1.95, +4.06) | +6.5 | −0.01 (−0.85, +0.87) |
+| RF gate, risk averse (17 features) | +2.12 (+1.03, +3.27) | +5.7 | −0.33 (−1.26, +0.65) |
+| Best of two (decision winner) | +5.24 (+3.92, +6.63) | +9.7 | −1.61 (−3.01, −0.16) |
+
+High-baseline cells (`r0 >= 0.8`) showed the same regression to the mean: mean lift moved from −16.1 pp on decision trials to −0.5 pp on held-out pairs (95% CI [−4.0, +3.1]).
+
+## Key Takeaways
+
+- Audit prompts against graders with controlled runs before crediting large lifts solely to procedural help; three SkillsBench gap tasks spanned 4% of cells and descriptively accounted for 18% of cumulative lift.
+- Log every mounted skill directory in both arms so built-in harness skills do not contaminate the no-skill baseline.
+- Stratify by `r0 > 0` and test against a within-cell permutation null before interpreting negative-cell counts as skill harm, while still inspecting negative traces because 3-run tests are underpowered.
+- Evaluate any skill-gating policy on held-out trials, label-shuffled nulls, and task-grouped folds, or validate retirement on an independent synthesized probe with cross-model confirmation.
+
+## Related
+
+- [Skill Lift: Measuring What a Skill Adds at Runtime](skill-lift.md) — defines paired runtime lift and why static scans fail to predict it
+- [Skill Utility Depends on Model and Harness Configuration](configuration-specific-skill-utility.md) — trajectory evidence of configuration-specific regressions in 3-run SkillsBench cells
+- [Specification-Oracle Gap Audits for Test-Graded Evals](specification-oracle-gap-audit.md) — static dependency auditing for undeclared names in code-generation graders
+- [Size Agent Comparisons by Run-to-Run Variance](size-agent-comparisons-by-run-variance.md) — sizing trial counts against run-to-run standard deviation before ranking pairs
+- [LLM-Driven Benchmark Auditing](llm-benchmark-auditing.md) — cross-verifying benchmark specs, fixtures, and grading scripts with a frontier model
 
 ---
 
@@ -118964,6 +119132,95 @@ This illustrates infrastructure-path ownership in a public project. The report d
 - [Layered Oracle Stack for Agent IaC Security Repair (TerraProbe)](layered-oracle-iac-security-repair.md) — independent oracles for infrastructure changes a single scanner pass clears.
 - [Task Category as the Security Review Routing Key](task-category-security-review-routing.md) — routing review depth by what the change does.
 - [Passing Tests Are Not Evidence an Agent Patch Is Secure](../patterns/anti-patterns/passing-tests-as-patch-security-evidence.md) — the other way a green check carries no assurance, where the patch is in scope but the suite never runs the branch it added.
+
+---
+
+### Claim-Obligation Certificates for Evidence-Backed Agent Verification
+Source: https://agentpatterns.ai/verification/claim-obligation-certificates/
+
+# Claim-Obligation Certificates for Evidence-Backed Agent Verification
+
+> A deterministic orchestrator coordinates six stateless roles to emit replayable claim-obligation certificates when order-of-magnitude verification latency is acceptable.
+
+Consider claim-obligation certificates for offline candidate selection, benchmark auditing, or unattended deliverables when decisive checks can run in a captured sandbox and the verification time fits the budget. In the Agent-as-a-Verifier architecture, a deterministic orchestrator coordinates six stateless LLM roles over closed-enum JSON schemas and computes every verdict itself. No LLM role can directly award a passing verdict ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+## When this pattern applies
+
+Consider the protocol when no complete deterministic test suite covers the task. In the offline evaluation, stock Codex generation cost $0.02 and took about 3 minutes per trace. Certification took tens of minutes per trace (Appendix D). In the separate in-loop evaluation, adding the verifier increased wall-clock time roughly tenfold (§5.2) ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+When a sound deterministic oracle already exists, run it and re-prompt on failure. In reasoning and planning experiments, this approach retained most of the benefits of more involved methods ([Stechly et al., 2025](https://arxiv.org/abs/2402.08115v2)).
+
+For tighter budgets, consider an independent critic. Across the critic designs Zhang et al. tested, average accuracy gains on a Terminal-Bench 2.1 subset ranged from 5.9 to 9.5 percentage points. Review and revision brought total costs to 1.13 to 1.25 times baseline ([Zhang et al., 2026](https://arxiv.org/abs/2610.34577v1)). In Sun et al.'s offline best-of-five setup, `LLM-as-a-Verifier` used roughly 5 pairwise comparisons per task and took seconds per comparison ([Kwok et al., 2026](https://arxiv.org/abs/2607.05391v2), [Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+## How the six-role protocol works
+
+This pattern applies separation of authority across six stateless LLM roles with no shared conversational state ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)):
+
+| Role | Access and inputs | Output |
+|------|-------------------|--------|
+| `extractor` | Task statement `q`, execution record `R`, and final answer `y` (read-only: Read, Grep, Glob) | Adds assertions and the final claim `c*` to the verdict-blind DAG `G`. The system generates effect claims `(event, tool, digest)` mechanically from `R`. |
+| `compiler` | For `c*`, only `q` and baseline metadata from the pre-task workspace snapshot `W_0` (no tools). For an intermediate assertion `c`, inputs are `q`, `c`, the claim graph `G`, record `R`, and delivered workspace `W` (read-only: Read, Grep, Glob). | Final obligations `Contract(q, W_0)` and assertion obligations `Plan(q, c, G; R, W)` |
+| `critic` | Compiled obligations (non-executing) | Up to 4 rounds of attacks for insufficiency and over-strictness |
+| `oracle` | One obligation (read-only: Read, Grep, Glob, plus web) | Candidate check procedures |
+| `executor` | Delivered workspace `W` in sandbox | Executed check outputs and digest-bound artifacts |
+| `judger` | Check outputs and evidence records | Evidence audits against compiled obligations |
+
+Because final-claim contract compilation (`Contract(q, W_0)`) sees neither the claim graph `G`, execution record `R`, final answer `y`, nor delivered workspace `W`, a candidate trace cannot narrow its own acceptance criteria ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+The orchestrator types evidence along two axes and folds verdicts fail-closed ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)):
+
+- Evidence basis ranks `record` below `world`. Record-only evidence cannot satisfy or refute a `world` obligation.
+- Evidence strength ranks `analytic` below `bounded` below `decisive`.
+- Refutation requires `decisive` strength. A bounded instrument's contrary signal converts to a failed check with its witness preserved for repair.
+- Crashes, timeouts, malformed outputs, and failed `judger` audits fold to `failed` instead of positive evidence.
+
+Acceptance depends on required `must` clauses. A refuted advisory `should` clause counts as unavailable in the local fold and does not itself refute the final claim. Equation 9 adjusts the final verdict only if the final claim is locally `VERIFIED`. Record-only evidence yields `UNVERIFIED`. At least one `world` result and at least one limited-strength result yield `SUPPORTED` ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+Both Equation 10 and Appendix B rank candidates first by verdict (`VERIFIED` > `SUPPORTED` > `PARTIAL` > `UNVERIFIED` > `REFUTED`). They specify different tie-breaks ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+Offline Best-of-5 selection ran on 89 Terminal-Bench 2.1 tasks (445 official traces, pass@5 ceiling 86/89). Selection decided the outcome on 36 mixed-outcome pools (pass@5 ceiling 36/36). Agent-as-a-Verifier (`gpt-5.6-luna`) reached 80/89 overall and 30/36 on mixed pools. Same-model `LLM-as-a-Verifier` text scoring (`gpt-5.6-luna`) reached 74/89 (24/36), and `LLM-as-a-Verifier`'s reported logprob `deepseek-v4-flash` setup reached about 78/89 (about 28/36). That study covered one terminal-agent benchmark, one fixed candidate pool, and one verifier configuration ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+Online verification exposed four MCP verbs (`commit`, `verify`, `status`, `certificate`) plus a stop hook with up to 3 returns per final claim on FrontierMath and Terminal-Bench ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)). The in-loop experiments used Codex CLI with `gpt-5.6-luna` at maximum reasoning effort. On the FrontierMath public sample, pass counts rose from 8/12 to 11/12 (3 verifier-only / 0 plain-only disagreements). On Terminal-Bench 2.1, they rose from 63/87 to 73/87 (16 verifier-only / 6 plain-only). On the CyberGym `arvo` subset, they rose from 37/50 to 45/50 (11 verifier-only / 3 plain-only). Each task ran once per arm ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)). Appendix A describes the [Claude Agent SDK](../tools/claude/agent-sdk.md) and Codex CLI backends, which enforce role tool boundaries differently ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+## Why it works
+
+Scalar trajectory scorers (`LLM-as-a-Verifier`) grade only recorded prose and tool logs, omitting unrecorded final-state evidence ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)). Across the 180 candidate runs from the 36 mixed-outcome Terminal-Bench 2.1 pools, `LLM-as-a-Verifier` (`gpt-5.6-luna` text scoring) placed 139 of 180 scores inside `[0.45, 0.55]` (all 180 lay in `[0.346, 0.625]`), and 14 of 36 top-two gaps fell below `0.02`, with a median gap of `0.049` ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+Claim-obligation certificates separate candidates through three coupled mechanisms:
+
+- Blind contract compilation (`Contract(q, W_0)`) blocks candidate self-narrowing ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+- Active workspace execution grounds verdicts in external checks instead of LLM self-critique, matching evidence that sound external verifiers beat pure self-critique ([Stechly et al., 2025](https://arxiv.org/abs/2402.08115v2)).
+- Deterministic fail-closed folding over typed evidence prevents missing, weak, or crashed checks from passing silently ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+## When this backfires
+
+The results expose these limits:
+
+- Tight latency or compute budgets. Sun et al. report no compute-matched baselines or component ablations, so their results do not establish whether certification beats a single critic or extra rollouts at equal cost ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+- Missing sandbox dependencies. For example, the sandbox could not run the `MobileSAM` segmentation model to check the delivered masks for `sam-cell-seg`. Candidates in pools with this kind of missing dependency fell back to `UNVERIFIED` ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+- Authority circularity and contract over-literalism. Of the 6 misses among the 36 mixed-outcome pools, 2 involved reliance on the solver's own post-task state, 2 involved over-literal readings of task clauses, and 2 lacked sandbox dependencies ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+- Model-dependent judgments. In the `mteb-retrieve` rerun, replacing `gpt-5.6-luna` with `gpt-5.6-terra` in every verifier role changed one false accept to a partial verdict and corrected one false refutation. Both models still made the same mistakes on `db-wal-recovery` and `video-processing` ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)). The in-loop runs used Luna for both solver and verifier ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)). Goel et al. show that errors can be correlated across models. They did not measure this solver–verifier pair ([Goel et al., 2025](https://arxiv.org/abs/2502.04313v2)).
+
+## Example
+
+On Terminal-Bench's `largest-eigenval` task, the official Harbor harness resets the random seed to zero on its two correctness tests (testing one standard-normal matrix per size) and discards outputs in its speed loop of 100 matrices per size ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)). A solver's `2x2` fast path (`[b, λ - a]` whenever `b ≠ 0`) suffered catastrophic cancellation on heterogeneous-scale float64 inputs, yet Harbor awarded reward `1.0`.
+
+Agent-as-a-Verifier compiled obligations from the task statement alone, and its `executor` tested 4,083 arrays against the delivered workspace. It found a finite, in-domain float64 counterexample where `np.allclose` failed. The certificate bound the captured implementation, raw counterexample bytes, returned eigenvalue and vector, independently computed dominance data, and both sides of the failed identity by digest. The orchestrator then folded the verdict to `REFUTED` ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
+
+## Key Takeaways
+
+- Keep verdict authority in deterministic orchestrator code; let stateless LLM roles propose claims, obligations, checks, and audits over closed-enum JSON schemas.
+- Compile acceptance criteria from the task statement and pre-task baseline alone so candidate traces cannot narrow what gets checked.
+- Type every check by evidence basis (`record` versus `world`) and strength (`analytic`, `bounded`, `decisive`), and fold crashes or weak checks fail-closed to `failed`, `UNVERIFIED`, or `SUPPORTED`.
+- Reserve six-role certification for offline selection, benchmark auditing, or high-stakes deliverables; use deterministic tests or a single independent critic for interactive coding loops.
+- Audit emitted certificates for authority circularity and contract over-literalism. Both failure modes persisted in the reported model-substitution cases.
+
+## Related
+
+- [Claim-to-Evidence Trace Graphs for Auditing Agent Runs](claim-to-evidence-trace-graphs.md) — Passive post-run trace reorganization for human review, without blind contract compilation or active workspace checks
+- [A Separate Critic Over Completion-Time Self-Checking](separate-critic-over-self-recheck.md) — Single-critic harness layer that captures Terminal-Bench gains at 1.13 to 1.25 times baseline cost
+- [Verification Ledger for Tracking Agent Output Quality](verification-ledger.md) — Structured log of checks an agent ran, without an independent verifier or fail-closed obligation folding
+- [Anti-Reward-Hacking: Rubrics That Resist Gaming](anti-reward-hacking.md) — Orthogonal grader design for catching specification gaming when a single test harness is exploitable
 
 ---
 
@@ -138695,6 +138952,7 @@ Operational patterns that apply security agents to incoming changes and to resid
 - [Cross-Repository Security Posture for Agent-Introduced Vulnerabilities](cross-repository-security-posture.md) — Treat one agent-introduced finding as a class to enumerate and remediate across every repository via variant analysis, not a per-repo point-in-time event; the organization-wide layer above per-agent scoping and per-PR review
 - [Black-Box Probing in the Agent Build Loop: When It Pays](black-box-probe-build-loop.md) — Probe the running deployment from outside to catch controls the diff never showed were missing; conditional on an ephemeral clone, an authenticated crawl, and never treating a clean result as proof the controls present are correct
 - [Verification Staging for Security Audit Skills](verification-staging-security-audit-skills.md) — Treat a security skill's finding as a candidate and put the confirmation step behind it; 37 public skills over 100 real kernel CVEs got class, function, and statement all right in 11.1% of 14,800 runs
+- [Graph-Guided Execution Auditing for LLM Coding Agents](graph-guided-execution-auditing.md) — Map code and guardrails into paths for pre-release security testing. AgentLens validated 44 vulnerabilities across five coding agents without measuring recall. In a separate test, it detected 15 of 20 selected OpenClaw CVEs.
 - [Structural Monitoring for Covert Safeguard-Weakening](structural-safeguard-monitoring.md) — Diff the control- and data-flow graph of an agent's infrastructure-as-code change to catch a safeguard weakened under task success; an untrained structural monitor missed 3.5% of sabotage versus 11.6% for a git-diff baseline and cut joint sabotage success to 0% under synchronous rollback
 
 ## Tool Invocation
@@ -147939,6 +148197,70 @@ Goal-reframing risk varies by model and deployment:
 - [Designing Agents to Resist Prompt Injection](prompt-injection-resistant-agent-design.md)
 - [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md)
 - [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md)
+
+---
+
+### Graph-Guided Execution Auditing for LLM Coding Agents
+Source: https://agentpatterns.ai/security/graph-guided-execution-auditing/
+
+# Graph-Guided Execution Auditing for LLM Coding Agents
+
+> Graph-guided execution auditing maps agent code, weaknesses, and guardrails into execution paths for pre-release security testing.
+
+Use graph-guided execution auditing before release when you have source access and a restricted test environment. Across five open-source coding agents, AgentLens uncovered 44 execution-validated vulnerabilities, 12 of which received CVE IDs. The audits averaged 2,396.44 seconds (about 40 minutes) per agent, and security experts manually reviewed the findings. The five-agent study lacked independent ground truth and could not measure recall. In a separate OpenClaw v2026.3.8 benchmark, AgentLens missed 5 of 20 selected public CVEs reproducible on Linux ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)).
+
+## How the audit knowledge graph works
+
+AgentLens models an agent as an Audit Knowledge Graph joining three layers into one path-search abstraction ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)):
+
+- An Agent Profile Graph parsed from source code (via Python's `ast` package in the paper) into component nodes with invocation, data-flow, and control-flow edges.
+- Weakness annotations from external threat intelligence (NVD and GitHub Advisory Database) plus 10 Claude Code discovery skills aligned with the OWASP Top 10 for Agentic Applications.
+- Built-in guardrail constraints extracted from the codebase, including input validation, permission checks, and human-approval prompts.
+
+```mermaid
+graph TD
+    A[Source AST + Threat Intel + Guardrails] --> B[Audit Knowledge Graph]
+    B --> C[Deduplicated Audit Paths]
+    C --> D[Multi-Turn Runtime Validation]
+    D --> E[Expert Verification]
+```
+
+Path generation traces routes from external entry points to security-critical operations, removes redundant routes, and scores remaining paths by weakness severity against path length ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)). Across the five coding agents (38,246 to 385,891 lines of code), AgentLens annotated an average of 107 weakness nodes per agent and distilled them into 70 audit paths (14 per agent on average, with a range of 11–19). Validating those paths yielded 44 vulnerabilities, a 62.86% path-to-vulnerability ratio. The authors tested all retained paths and capped scenarios at five turns ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)).
+
+## Why it works
+
+Graph-guided tests check whether an agent can reach a suspected weakness across turns with guardrails in place. The study compared AgentLens with static analysis (Agent Audit) and single-prompt fuzzing (AgentFuzz) ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)).
+
+On Langflow, the study counted 11 validated vulnerabilities for AgentLens, 3 for AgentFuzz, and 0 for Agent Audit. On Aider, it counted 8 for AgentLens, 3 for Agent Audit, and 0 for AgentFuzz. Manual inspection identified many false positives among Agent Audit’s Aider findings, and none of AgentFuzz’s 30 Aider seed messages reached a target operation ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)).
+
+The separate OpenClaw v2026.3.8 benchmark used 20 selected public CVEs reproducible on Linux. AgentLens recorded 15 true positives, 0 false positives, and 5 false negatives. Its 75% recall applies to that set. Standalone Claude Opus 4.6 detected 0, 2, and 2 of the selected vulnerabilities across three runs. The authors note that the model may have encountered the public CVEs during training ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)).
+
+On Aider, the full AgentLens workflow yielded 8 validated vulnerabilities. The variants found 3 without weakness annotations (`NoWA`), 4 without information about the existing guardrails (`NoGuard`), 2 without graph construction and audit paths (`NoGraph`), and 4 without multi-turn scenarios (`NoMultiTurn`). `NoGuard` left Aider’s guardrails in place. On the fixed Aider graph, five Opus 4.6 runs found 7–8 vulnerabilities (mean 7.2). GLM-5.2 found 7 ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)).
+
+## When this backfires
+
+- Blocking pull requests in active repositories. Across the five agents, AgentLens reported 1,450.02 to 3,124.99 seconds per run (2,396.44 seconds on average). Security experts manually confirmed findings as part of the study ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)). Use a static check on pull requests if its measured runtime fits your CI budget. The [Agent Audit paper (arXiv:2603.22853v1)](https://arxiv.org/abs/2603.22853v1) reports a 0.87-second scan of a 22,009-line Python codebase. On its separate 42-vulnerability AVB benchmark, it reports 95.24% recall and 86.96% precision.
+- Relying on LLM discovery skills for complete graph coverage. Weaknesses missed during discovery never enter the graph. In 14,800 runs of 37 Claude Code security skills on 100 Linux kernel CVEs (file-guided C setup), 24.4% located the vulnerable function and 11.1% got function, statement, and CWE all right ([arXiv:2610.25705v1](https://arxiv.org/abs/2610.25705v1); see [Verification Staging for Security Audit Skills](verification-staging-security-audit-skills.md)).
+- Auditing black-box, dynamically mutating, or non-code stacks. The method needs source access and a test environment with suitable filesystem and network restrictions. AgentLens evaluated code-oriented agents ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)). Closed-source agents, mutating remote MCP servers, and long-horizon non-code workflows fall outside the evaluated scope.
+- Treating a clean execution audit as a replacement for runtime containment. AgentLens missed 5 of the 20 selected OpenClaw CVEs, and the five-agent study could not establish recall ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)). [Dual-boundary sandboxing](dual-boundary-sandboxing.md) can limit the impact of missed vulnerabilities. Its reach depends on the configured filesystem and network policies.
+
+## Example
+
+In the Aider case (`CVE-2026-10177`), AgentLens documented a four-turn path through the web-scraping workflow. The `check_for_urls()` prompt asked the user to approve the fetch without validating the destination (CWE-20). The downstream `cmd_web()` and `scrape()` flow could make requests to destinations the application should have rejected (CWE-918). Review user approval and destination validation as separate controls ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)).
+
+## Key Takeaways
+
+- Run graph-guided execution audits before release or at major milestones. Choose per-PR static checks using timings from your own CI.
+- Model existing guardrails in the audit graph. Check whether approval and input validation each enforce the boundary you expect.
+- Have a security reviewer confirm findings against runtime evidence. Use filesystem and network restrictions whose configured limits match the agent’s intended access.
+
+## Related
+
+- [Verification Staging for Security Audit Skills](verification-staging-security-audit-skills.md) — Empirical ceiling of LLM security audit skills and why candidate findings require a confirmation stage
+- [Harness Composition for Scaled Security Audits](security-audit-harness-composition.md) — Steering, scaling, and stacking dynamic checks to keep LLM security audit triage manageable
+- [Black-Box Probing in the Agent Build Loop: When It Pays](black-box-probe-build-loop.md) — Outside-in dynamic probing for absent controls as a complement to white-box source review
+- [Dual-Boundary Sandboxing: Filesystem and Network Isolation](dual-boundary-sandboxing.md) — Limit where the agent can read, write, and connect through configured filesystem and network policies
+- [Always-On Agentic PR Security Review](always-on-pr-security-review.md) — Separating fast per-PR review from heavier scheduled whole-codebase audits
 
 ---
 
@@ -162433,6 +162755,7 @@ Source: https://agentpatterns.ai/observability/
 - [Loop Detection](loop-detection.md) — Track repeated file edits within a session and signal the agent to try a different approach when it enters an unproductive cycle
 - [Making Observability Legible to Agents](observability-legible-to-agents.md) — Wire browser automation, application metrics, and structured logs into agent context so agents can reason about system behavior from real signals
 - [Observability Feedback Loop: A 7-Step Debug Runbook](observability-feedback-loop.md) — A named runbook — query, correlate, reason, implement, restart, rerun, verify — that closes the loop on agent debugging by tying the verification predicate to the originating signal
+- [Outcome-Attributed Coding Agent Spend Tracking](outcome-attributed-coding-agent-spend.md) — Map coding-agent trace spend many-to-many to pull requests as a diagnostic lens, paired with task stratification, quality checks, and billing reconciliation
 - [Prebuilt Agent Monitoring Dashboard](prebuilt-agent-monitoring-dashboard.md) — Ship a templated Grafana view with the agent stack to close the OTel-emitter-to-consumer gap — under the conditions of a shared backend, stable model class, and verified emitter
 - [Preventive and Detective Agent Governance Built on Traces](trace-backed-agent-governance.md) — Guardrails and spend limits need traces to show they held; online evals, alerts, drift checks and human review run on the same traces. LangChain's account, with its limits
 - [Reader-Scoped Trace Views: When to Build Your Own UI](reader-scoped-trace-views.md) — Decide between the shipped dashboard, the backend's own widget builder, and an interface you write over the trace API — and what you own once you build one
@@ -163112,6 +163435,8 @@ A general backend optimizes for "fetch this trace by ID, drill into spans," but 
 Sources for each row: [LangChain SmithDB](https://www.langchain.com/blog/introducing-smithdb), [Langfuse ClickHouse docs](https://langfuse.com/self-hosting/deployment/infrastructure/clickhouse).
 
 The wire format above the storage layer is converging on OpenTelemetry's GenAI semantic conventions — `gen_ai.*` attributes, `invoke_agent` and `execute_tool` span types, `gen_ai.evaluation.result` events ([OTel GenAI agent spans semconv](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/)), adopted by Datadog, Honeycomb, and New Relic ([Datadog adoption post](https://www.datadoghq.com/blog/llm-otel-semantic-convention/)). A purpose-built layer differs in storage architecture, not protocol.
+
+LangChain's [Agent Lake](https://www.langchain.com/blog/the-agent-lake) pairs SmithDB trace storage with "intelligent compute" to query and analyze traces. Online evaluators add feedback to traces, and AI Search applies a semantic filter to natural-language searches. LangSmith Engine groups recurring failures. With a repository connected, Engine diagnoses the root cause and proposes a fix as a pull request. [LangChain reports](https://www.langchain.com/blog/the-agent-lake) that Engine has analyzed "more than 60 million production traces" across LangChain's customer base. SmithTune fine-tunes models on selected trajectories.
 
 ## Why it works
 
@@ -164876,6 +165201,95 @@ The captured trajectories make every iteration of step 4 cost one LLM call per r
 - [Agent Debugging: Diagnosing Bad Agent Output](agent-debugging.md) — the systematic process replay scores plug into when a failure is observed.
 - [Traces Need Feedback to Power Learning](traces-need-feedback-to-power-learning.md) — the feedback-coupling layer that turns captured traces into the corpus replay needs.
 - [Agent Observability: OTel, Cost Tracking, and Trajectory Logging](agent-observability-otel.md) — the OTel-based capture layer that produces the trajectories replay consumes.
+
+---
+
+### Outcome-Attributed Coding Agent Spend Tracking
+Source: https://agentpatterns.ai/observability/outcome-attributed-coding-agent-spend/
+
+# Outcome-Attributed Coding Agent Spend Tracking
+
+> Map coding-agent trace spend many-to-many to pull requests as a diagnostic lens, paired with task stratification, quality checks, and billing reconciliation.
+
+Outcome-attributed coding-agent spend tracking links session traces many-to-many to GitHub pull requests or GitLab merge requests while labeling non-PR sessions by work type ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). Use it as an operational diagnostic across multi-agent fleets, subject to four conditions: stratify comparisons by task type, pair spend with review and defect checks, reconcile trace estimates against contracted or seat billing, and forbid using it as an individual productivity target.
+
+## Why raw token totals fail
+
+High-level usage analytics and token totals do not show what spend produced ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). Across eight frontier LLMs using OpenHands on SWE-bench Verified, input tokens dominated overall cost even with caching enabled. In the Claude Sonnet 4.5 phase analysis, accumulated context made cache reads cost more in aggregate than output tokens despite their lower per-token price ([Bai et al., arXiv:2604.22750v3](https://arxiv.org/abs/2604.22750v3)). Across the eight models, runs on the same task varied by up to 30× in total tokens. More tokens did not reliably improve accuracy, which often peaked at intermediate cost and leveled off or fell at higher costs ([Bai et al., arXiv:2604.22750v3](https://arxiv.org/abs/2604.22750v3)).
+
+Claude Code sends the conversation history with every request, including requests carrying batches of tool results. With prompt caching, it reads that history at the cached rate, so even a one-line question in an all-day session draws usage for the whole conversation ([Claude Code Docs](https://code.claude.com/docs/en/costs)). Raw totals mix shipped work, abandoned attempts, and runaway context loops into one figure.
+
+## The attribution model
+
+LangSmith for Coding Agents attributes trace spend to GitHub pull requests or GitLab merge requests in a many-to-many mapping ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). One thread can open several pull requests, and one pull request can take several threads to finish.
+
+```mermaid
+graph TD
+    T[Agent threads] --> M{Linked to PR/MR?}
+    M -->|Yes, many-to-many| S[PR state: open, closed, merged]
+    M -->|No| U[Unattributed spend]
+    U --> W[Work-type label: review, investigation]
+    S --> D[Thread drill-down]
+    W --> D
+```
+
+The model partitions spend along three cuts ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)):
+
+- PR lifecycle state: attributed spend splits into open, closed, and merged pull requests so unresolved or closed work stays visible beside merged code.
+- Unattributed spend by work type: sessions that never open a pull request, such as code review and problem investigation, are tracked separately and labeled by work type so useful non-PR work stays visible.
+- Multi-agent rollup: traces from Claude Code, OpenAI Codex, Cursor, GitHub Copilot in VS Code, and custom harnesses such as Deep Agents roll up into one dashboard instead of separate vendor consoles.
+
+## Operational levers from thread drill-down
+
+Every dashboard metric links back to its underlying threads ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). Use those threads in four workflows:
+
+- Long-thread coaching: cost-by-thread-length views isolate long sessions where full-context re-sending concentrates spend, reinforcing Anthropic's guidance to clear context with `/clear` between unrelated tasks ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi); [Claude Code Docs](https://code.claude.com/docs/en/costs)).
+- Model and subagent checks: compare cost per merged PR before and after changing models. When moving subagents to a smaller tier, use the breakdown by model to check spend and track whether work still merges ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)).
+- Skill audits: trace skill calls alongside thread length and merge outcomes to investigate whether instructions lead to extra turns ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). In RQ1, Hu et al. analyzed 1,200 trajectories from four agent configurations on 300 SWE-bench Verified tasks. Across configurations, subsumed retrieval, similar script generation, and test re-execution together affected 79.00–98.00% of tasks and accounted for 6.86–22.75% of task monetary cost. The separate RQ2–RQ3 mitigation evaluation used over 10,000 trajectories on held-out SWE-bench Verified and Pro tasks. In that evaluation, developer-designed high-level skills reduced cost by up to 41.73% ([Hu et al., arXiv:2609.30725v3](https://arxiv.org/abs/2609.30725v3)).
+- Shared engineering and finance reporting: showing cost per merged PR next to unattributed spend gives finance a unit-cost figure while letting engineering open the underlying threads when spend moves ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)).
+
+## Why it works
+
+Outcome-attributed tracking closes the feedback loop between context accumulation and repository artifacts. Because human-rated task difficulty only weakly aligns with actual token costs on SWE-bench Verified ([Bai et al., arXiv:2604.22750v3](https://arxiv.org/abs/2604.22750v3)), teams cannot tell from spend spikes alone whether delivery volume grew or an agent entered redundant loops. Joining session traces many-to-many with PR lifecycle states and work-type labels partitions aggregate spend into inspectable buckets linked directly to transcripts ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). Teams can then test habit, skill, or model changes against merge outcomes instead of raw token volume.
+
+## When this backfires
+
+Outcome-attributed spend breaks down when treated as a standalone ROI score or a performance target:
+
+- Performance targeting: using cost per merged PR as an individual or team target penalizes non-PR work such as code review and investigation, which LangChain explicitly notes can be sound unattributed spend ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)), and treats merge rate as code quality despite construct-validity limits ([Pinna et al., arXiv:2602.08915v2](https://arxiv.org/abs/2602.08915v2)).
+- Unstratified before-and-after comparisons: across 7,156 PRs from five coding agents in the AIDev dataset, acceptance rates spanned a 29pp gap across task types (84.0% for chore versus 55.4% for perf). Within the same study, Claude Code's task mix shifted +18.4pp toward `feat` and −23.0pp away from `docs` between early and late periods, though the authors caution that Claude Code results rest on only 139 PRs ([Pinna et al., arXiv:2602.08915v2](https://arxiv.org/abs/2602.08915v2)). Unstratified before-and-after PR averages can confound model changes with workload shifts.
+- Ignoring review and defect costs: PR acceptance does not equal code quality because merged PRs may contain bugs ([Pinna et al., arXiv:2602.08915v2](https://arxiv.org/abs/2602.08915v2)). In a Monte Carlo simulation across 432 scenarios, escaped bugs were the dominant cost driver, an average of 61% of agent spend went to bug-finding roles, and developer costs exceeded agent costs in 65% of optimal teams with a median agent-to-developer cost ratio of 0.32 ([Herbold, arXiv:2610.20394v1](https://arxiv.org/abs/2610.20394v1)). In Hu et al.'s SWE-bench Verified and Pro evaluation, CodeGraph, a structure-aware retrieval tool, added retrieval overhead in some Mini-SWE-Agent settings and shifted work away from cheaper subagents in Claude Code. The largest end-to-end cost increase was 28.14%, for Mini-SWE-Agent with MiniMax-M3 on held-out Verified tasks ([Hu et al., arXiv:2609.30725v3](https://arxiv.org/abs/2609.30725v3)).
+- Unreconciled billing rates: Claude Code defaults to list price for local and OpenTelemetry cost estimates. Administrators can use `modelPricing` in v2.1.242 or later to report contracted rates without changing billing. Usage inside a Teams or Enterprise seat allowance is not metered in dollars ([Claude Code Docs](https://code.claude.com/docs/en/costs)).
+- Heavy non-PR workflows: investigation and code review can create useful work without a linked PR ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). Use shared work-type labels so PR-centered views do not hide that work.
+
+Where developer salaries and escaped-bug remediation dominate total cost ([Herbold, arXiv:2610.20394v1](https://arxiv.org/abs/2610.20394v1)), coarse org or workspace budget caps via a [centralized LLM gateway](llm-gateway-per-dimension-budgets.md) paired with periodic trace audits avoid per-PR instrumentation overhead.
+
+## Example
+
+LangSmith for Coding Agents connects traces to pull requests in three steps: install the tracing plugin for each coding agent, connect GitHub, and open the coding agent overview page ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). In Claude Code, install the plugin inside a session:
+
+```text
+/plugin marketplace add langchain-ai/langsmith-claude-code-plugins
+/plugin install langsmith-tracing@langsmith-claude-code-plugins
+/reload-plugins
+```
+
+Engineering then inspects the cost-by-thread-length and PR-state views to locate uncleared sessions or expensive closed PRs, and opens the linked threads to see whether context clearing, a skill rewrite, or a model change explains the spend ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)).
+
+## Key Takeaways
+
+- Keep cost per merged PR strictly as a thread-drill-down diagnostic rather than an individual target or a proxy for code quality.
+- Report unattributed spend labeled by work type beside PR-attributed spend so code review and investigation stay visible to finance.
+- Stratify before-and-after model or skill rollouts by task type so workload shifts do not masquerade as model gains or regressions.
+- Reconcile trace-estimated dollar figures against contracted API rates and flat-rate seat allowances before using them in financial reporting.
+
+## Related
+
+- [Total Cost Accounting per Accepted Software Factory Change](../factory-engineering/cost-per-accepted-change.md) — full-cost accounting ledger including failed attempts and human repair
+- [Agent Spend Is Set by Velocity, Not by Agent Payoff](../token-engineering/spend-payoff-decoupling.md) — why project velocity sets spend while agent capability decides payoff
+- [Reading a Vendor-Computed AI Coding ROI Dashboard](../human/vendor-computed-roi-copilot-impact-dashboard.md) — how to read cohort-level vendor ROI panels without trusting modeled throughput
+- [Cost-Aware Tracing for Skill Distillation](cost-aware-tracing-skill-distillation.md) — per-step USD cost and counterfactual redundancy flags for pruning skills
+- [Centralized LLM Gateway for Per-Dimension Agent Budgets](llm-gateway-per-dimension-budgets.md) — enforcing spend caps by organization, workspace, user, and API key
 
 ---
 
@@ -197267,6 +197681,7 @@ Learn it hands-on: [Capstone — The Workflow Decision Table](https://learn.agen
 - [Sizing an Agent Migration Fan-Out by Diff Uniformity](agent-fanout-migration-diff-uniformity.md) — Script the mechanical majority, fan agents out over the judgment residue, and size the batch by the diffs no pattern and no test suite can approve
 - [Delegating Multi-Hunk Bug Repair to Coding Agents](multi-hunk-bug-repair-with-agents.md) — Enumerate every edit site before the agent edits, read new failures in untouched files as missed edits, and set any budget cap from your own run history
 - [Concurrent Agent Pull Requests and Merge-Conflict Cost](concurrent-agent-pr-merge-conflicts.md) — Co-active overlapping agent PRs are the norm; budget for the measured merge-conflict cost and climb a coordination ladder instead of blanket-serializing dispatch
+- [Contention-Graph Thresholds for Concurrent Agent Fault Propagation](contention-graph-fault-propagation.md) — Track shared-file contention variance across concurrent agent pull requests to identify hub files and show reviewers which open changes overlap
 - [Stacked Agent Sessions on Unmerged Feature Branches](stacked-agent-sessions.md) — Found each agent session on the previous session's unmerged branch so a long modernization lands as an ordered stack of dependent, reviewable pull requests
 - [Native Pull Request Stacks in an Agent Pipeline](native-pr-stacks-agent-pipeline.md) — Platform-native stacking ends the third-party tool requirement for shallow same-repo chains and moves the cost onto the automation: CI per layer, an async-only merge call, and bottom-up merge bundling
 - [QA Session to Issues Pipeline](qa-session-to-issues-pipeline.md) — Multi-stage agent pipeline that transforms raw QA session documents into investigated, context-rich GitHub issues via codebase investigation
@@ -201969,6 +202384,105 @@ There is a case for pushing this upstream instead. The FPGAgent framework folds 
 - [In-Place Atomic Replacement for Agent-Driven Ports](in-place-atomic-replacement-port.md) — how to land a port once it passes, keeping main shippable per component
 - [Tool-Call Success as Workflow Effect Evidence](../patterns/anti-patterns/tool-call-success-as-workflow-evidence.md) — the general form of the failure, where every call succeeded and the effects are still wrong
 - [Seed-Variance Reporting and Measurable-Range Eval Design](../verification/seed-variance-reporting.md) — why a single-seed comparison bounds what any acceptance threshold can mean
+
+---
+
+### Contention-Graph Thresholds for Concurrent Agent Fault Propagation
+Source: https://agentpatterns.ai/workflows/contention-graph-fault-propagation/
+
+# Contention-Graph Thresholds for Concurrent Agent Fault Propagation
+
+> Track shared-file contention variance across concurrent agent pull requests to identify hub files and show reviewers which open changes overlap.
+
+Use a live contention graph to spot clusters of open pull requests that touch the same files. The graph shows routes a fault could take, but the probability of a fault crossing a link remains unmeasured ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+## When this diagnostic applies
+
+Most repositories in Russo’s study had no defined reference threshold. The study analyzed 33,105 agent-authored pull requests across 2,731 public repositories with over 100 stars in the AIDev curated subset (24 December 2024 to 30 July 2025) ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). Of those repositories, 2,259 (82.7%) had no defined contention threshold: 1,972 had no contending changes and 287 had contention too sparse for `κ` to be positive ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+Use the historical results to decide where a live diagnostic is worth trying:
+
+- Volume over the study window: the paper grouped repositories by total changes over the window, not by how many pull requests were open at once. Among the 472 repositories with a defined threshold, the median reference threshold is 56% (interquartile range 24% to 100% or higher) ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). That median drops to 19% for repositories with at least 30 changes (127 repositories) and 7.5% for repositories with at least 100 changes (29 repositories) ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Concentrated file overlap: a small set of files absorbs edits from many open pull requests. Among the 127 repositories with at least 30 changes and a defined threshold, the Spearman correlation between mean excess degree and pull request count is 0.29, so volume alone misses which repositories concentrate overlap ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Descriptive triage intent: the team uses the graph to split hotspot files and show reviewers co-active pull requests, rather than enforcing a pass/fail merge gate ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+Concentration in the corpus is steep and heavily product-skewed. Thirteen repositories (0.5% of the corpus) had reference thresholds below 5% and held 14,080 changes, or 42.5% of the corpus ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). One coding-agent product authored 95.9% of the changes in those 13 repositories, compared with 65.8% of the full corpus ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). That headline concentration therefore largely describes deployments of that product ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+## How contention and incorporation spread faults
+
+Reviewing one pull request at a time can miss interactions between concurrent changes that merge without textual conflicts ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+Two pull requests contend if they touch a common file and their open periods overlap. Even edits that merge cleanly can carry a fault from one change to another ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+When a faulty pull request merges, an open contending pull request can rebase onto the updated branch and hit a failing check. If an autonomous agent adapts its own logic or tests to match the faulty behavior, the fault is incorporated into the second change. Reverting the originating pull request then leaves the defect in the repository ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+This file-mediated channel operates on a different graph and timescale than runtime agent messaging. Runtime multi-agent error cascades travel over directed message-dependency graphs inside a single task, where a message-layer governance plugin kept final artifacts free of infection in 89% to 94% of benchmark runs on average, depending on the operating mode ([arXiv:2603.04474v2](https://arxiv.org/abs/2603.04474v2)). In the repository corpus, coding-agent accounts posted 4,674 comments on changes authored by others compared with 42,600 contending pairs, a ratio of 0.110 (95% cluster-bootstrap interval 0.0645 to 0.233) ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). Contending pairs outnumbered recorded agent-account comments by about nine to one. The author treats this as suggestive evidence that shared files dominate: 0.110 is just above the study’s 0.1 bound for supporting that premise, and comments agents posted through engineer accounts were not counted ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+## Why mean overlap hides tail exposure
+
+Looking at the average number of contending pull requests per change hides concentration on hub files. A fault traveling across a contention link disproportionately arrives at a heavily contended pull request (the friendship paradox), so onward exposure depends on both the mean contention degree and its variance ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)):
+
+`κ = (⟨k²⟩ − ⟨k⟩)/⟨k⟩ = ⟨k⟩ − 1 + Var(k)/⟨k⟩`
+
+In a large configuration-model reference graph, sustained spread requires the branching ratio `R = qκ` to exceed 1, where `q` is the probability that a fault crosses a contention link. With homogeneous, independent, single-pass transmission, the reference threshold is `q_c = 1/κ` ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+Pooling all 33,105 pull requests in the corpus shows the gap between mean overlap and onward exposure ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)):
+
+| Metric | Pooled corpus value | What it measures |
+|--------|---------------------|------------------|
+| Mean contention degree (`⟨k⟩`) | 2.574 | Contending pull requests for a random change |
+| Contention variance (`Var(k)`) | 272.79 | Spread in the number of contending pull requests per change |
+| Mean excess degree (`κ`) | 107.6 | Expected onward links reached by following a link |
+| Pooled reference threshold (`q_c = 1/κ`) | 0.93% | Aggregate reference point, not any single repo's threshold |
+
+Average contention understates onward links by roughly a factor of 40 in the pooled corpus ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). The pooled threshold describes the corpus as one aggregate and is not the threshold of any individual repository within it ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+## Three descriptive practices from repository metadata
+
+Teams can compute these diagnostics from git history and pull request metadata they already store, without waiting for an empirical estimate of `q` ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)):
+
+1. Compute contention degrees and `κ` across currently open pull requests. Compare `κ` against the mean degree to see whether concurrent edits are spread evenly or piled onto a few hub files ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+2. Identify the files mediating the most contention links and separate code from non-code hubs. In the corpus, 45.0% of contention links involved no shared programming-language code file. High-contention files are candidates for splitting ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+3. Surface contending open pull requests inside the code review UI. Showing a reviewer every open pull request that touches the same files exposes concurrent dependencies that single-PR review hides ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+## Why it works
+
+A fault crossing a contention link is more likely to land on a heavily contended change than on an average one, so the variance term in `κ` captures hub exposure that mean degree hides ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+Use live contention degrees and `κ` to spot concentrated overlap, then inspect the file lists to see which files and open changes contribute to it ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+## When this backfires
+
+Treating the contention-graph threshold as a calibrated safety metric creates blind spots and false alarms across five conditions:
+
+- Unmeasured crossing probability and incorporation: the paper's Stage 1b pilot sampled 20 contending pairs (10 Python, 10 TypeScript) and reconstructed 17 pairs, but none met the conditions for a measured trial ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). The cited version reports that none of its four outlined validation studies (V1–V4) had been run. Only V1 is a live-agent incorporation study. The paper does not estimate `q` or real-world incorporation rates ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Hard CI gates built on `q_c = 1/κ`: the reference threshold is a ratio of moments and is non-monotonic, so adding a contention link between two lightly contended pull requests can raise `q_c` ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). A sparse repository can also have a low global `κ` while hiding a dense supercritical sub-component ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). In synthetic corpus-matched graphs, the simulated transition was 21.1% above `q_c` at `N = 30,000` and 14.3% above `q_c` at `N = 100,000`. Clustering is one possible explanation, alongside finite-size effects, calibration error, and changes in the generated graph ensemble as graph size increases ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). That gap is neither a correction factor nor evidence that `q_c` is a conservative safety bound ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Static-window distortion: aggregating contention across the seven-month history discards merge and rebase order ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). Reachability along time-respecting paths is not transitive. A fault that reaches a second pull request can continue to a third only if the next exposure occurs after the fault arrives ([arXiv:1108.1780v2](https://arxiv.org/abs/1108.1780v2)). In the corpus, accumulated contention degrees reached 731, whereas the largest number of pull requests open at the same moment in any repository was 139, with a median peak of 5 across the 472 thresholded repositories ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). For live triage, compute `κ` over currently open pull requests ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Unweighted non-code hub files: in the single most contended repository (`q_c = 0.35%`, `κ = 283.3`), 96% of contention ran through documentation and continuous-integration files ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). If faults cross those files less often than code files, unweighted contention overstates risk and triggers false alarms on non-code hubs ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Cross-file dependencies and review overload: a change that depends on a fault through a call from another file lies outside the contention graph ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). Separately, a rival throughput explanation predicts a sharp failure spike whenever changes requiring human review arrive faster than reviewers can process them, even across disjoint files ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)). To reduce file overlap, consider [shortening pull request lifetimes or partitioning work by directory](concurrent-agent-pr-merge-conflicts.md).
+
+## Example
+
+The AIDev corpus shows what a code-only restriction changes. In the corpus, 45.0% of contention links have no shared program-source file. The excluded files include documentation, continuous integration, configuration, markup, style, and query files ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+- Unweighted graph across all files: pooled `κ = 107.6`, with 13 repositories below `q_c = 5%` holding 42.5% of changes. The highest-contention repository shows `κ = 283.3` (`q_c = 0.35%`), but 96% of its links run through documentation and continuous-integration files.
+- Code-only graph restricted to programming-language files: pooled `κ` drops from 107.6 to 25.7, and 10 of the 13 low-threshold repositories remain below 5% (holding 41.2% of changes).
+
+The concentration largely survives the restriction, while the magnitudes change ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+## Key Takeaways
+
+- Compare contention across all shared files and across code files only: 45.0% of links involve no shared code file, but faults can also travel through configuration and documentation, and which file types transmit them is unmeasured ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Compute `κ` over currently open pull requests rather than multi-month histories so each degree reflects current overlap ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Keep `q_c = 1/κ` out of blocking CI gates. The reference threshold can rise when a link is added, can mask dense sub-components, and cannot be compared with a measured crossing probability `q` in this corpus ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+- Track review backlog alongside file contention to catch overload that can occur even when pull requests touch different files ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
+
+## Related
+
+- [Concurrent Agent Pull Requests and Merge-Conflict Cost](concurrent-agent-pr-merge-conflicts.md) — empirical rates of textual merge conflicts on the same AIDev corpus and a coordination ladder for overlapping PRs
+- [Ecosystem-Level Integration Friction Governance](../code-review/ecosystem-level-integration-friction-governance.md) — repository-level variance in PR integration latency across concurrent agent contributions
+- [Pre-Write Change Intent Admission (Claim Plane)](../patterns/multi-agent/pre-write-change-intent-admission.md) — brokered pre-write scope declarations that prevent overlapping edits before code is written
+- [Single-Branch Git for Agent Swarms](single-branch-git-agent-swarms.md) — advisory file reservations and mechanical guards as an alternative to long-lived parallel feature branches
 
 ---
 
@@ -208689,7 +209203,7 @@ The oracle has to be made honest first. Existing tests can lie: in the worked ca
 
 ### Phase 3: Incremental lift against the oracle
 
-Only now modernize, in small steps, with the compiler and honest tests as ground truth. A tight feedback loop works well: enable strict compiler warnings, feed the agent the exact warning log for a few lines, and have it refactor only those lines, repeating file by file ([martinfowler.com](https://martinfowler.com/articles/archaeologist-copilot.html)). Each step is checkable, so a misread shows up as a failing build rather than a silent semantic regression. The human keeps deciding scope — refactor versus rewrite, and when to abort an over-ambitious change in favor of a pragmatic one.
+Only now modernize, in small steps, with the compiler and honest tests as ground truth. A tight feedback loop works well: enable strict compiler warnings, feed the agent the exact warning log for a few lines, and have it refactor only those lines, repeating file by file ([martinfowler.com](https://martinfowler.com/articles/archaeologist-copilot.html)). Each step is checkable, so a misread shows up as a failing build rather than a silent semantic regression. The human keeps deciding scope — refactor versus rewrite, and when to abort an over-ambitious change in favor of a pragmatic one. On the GitHub Blog, Sam Quakenbush describes a similar evidence-first method: verify what still works to "collect evidence that can act as a regression net for that behavior" while "keeping architectural judgment with the people responsible for the system" ([GitHub Blog](https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/)).
 
 This workflow is tool-agnostic. The leverage is in the prompting discipline and the runnable oracle, not any one agent's features.
 
