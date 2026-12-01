@@ -9,13 +9,13 @@ tags:
 aliases:
   - Client ID Metadata Documents
   - OAuth CIMD
-last_reviewed: 2026-05-27
+last_reviewed: 2026-11-30
 maturity: adopted
 ---
 
 # OAuth Client ID Metadata Documents (CIMD) for MCP Servers
 
-> CIMD makes an OAuth `client_id` a URL that dereferences to a JSON metadata document — so any MCP client can authenticate to any MCP-exposing auth server without a prior registration step.
+> CIMD makes an OAuth `client_id` a URL for a JSON metadata document, so MCP clients need no prior registration with supporting authorization servers.
 
 ## The M×N registration problem
 
@@ -55,7 +55,7 @@ Anthropic recommends CIMD as the default for new MCP server implementations and 
 
 CIMD anchors client identity to DNS and TLS: whoever controls the domain controls the `client_id`. That is a smaller leap than it sounds — the AS already trusts DNS+TLS for HTTPS itself — but it shifts the threats:
 
-- Domain control is not trustworthiness. CIMD proves the app controls its hosting origin; it does not prove the app is safe. Authorization servers still need domain reputation checks, allowlists, and unknown-domain warnings ([MCP Authorization spec §Client ID Metadata Document Security](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)).
+- Domain control is not trustworthiness. CIMD proves the app controls its hosting origin; it does not prove the app is safe. Authorization servers still need domain reputation checks, allowlists, and unknown-domain warnings ([MCP Authorization spec §Client ID Metadata Document Security](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)). Vercel MCP shows one way to surface this. Its consent screen names the hostname that serves a CIMD client's metadata document, and such clients get no verified badge, "so the hostname is what you're trusting when you approve" ([Vercel changelog](https://vercel.com/changelog/vercel-mcp-now-supports-client-id-metadata-documents)).
 - Localhost impersonation is unsolved. A malicious app on `http://localhost` can impersonate a legitimate desktop client using the same redirect. The MCP working group is layering [Software Statements (RFC 7591 §2.3)](https://datatracker.ietf.org/doc/html/rfc7591) on top of CIMD for non-web clients ([MCP blog: Evolving OAuth Client Registration](https://blog.modelcontextprotocol.io/posts/client_registration/)).
 - SSRF is a new risk. The AS must now make outbound HTTPS fetches at auth time. The IETF draft requires blocking private and loopback addresses, and caps response size at 5 KB ([§6.5, §6.6](https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-00.html)).
 - Metadata hosting becomes an auth dependency. If the metadata document is unreachable, the AS SHOULD abort the authorization request (§4.3). DCR-registered clients are not affected by their own hosting outages.

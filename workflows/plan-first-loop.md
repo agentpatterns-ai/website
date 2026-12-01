@@ -8,7 +8,7 @@ tags:
   - workflows
   - cost-performance
   - tool-agnostic
-last_reviewed: 2026-06-12
+last_reviewed: 2026-11-30
 maturity: established
 ---
 
@@ -58,6 +58,8 @@ Ask the agent to produce a written plan specifying:
 - What the success criteria are
 
 The plan works as a mini design document. Reviewing it answers the question "does the agent understand the task?" before you spend implementation effort. [OpenAI's Sora team](https://openai.com/index/shipping-sora-for-android-with-codex/) said this felt similar to how "a good design document gives a tech lead confidence in a project."
+
+A counterbalanced within-subjects study (N=16) compared Waypoint, which uses structured, editable plans, with the native plan modes of Claude Code and Codex. With Waypoint, developers rated their control higher (4.13 against 3.25 on a five-point scale). The review and revision loop also ran longer, 18.0 minutes against 8.2 ([arXiv:2611.36197v1](https://arxiv.org/abs/2611.36197v1)). Both conditions used a plan, and they also differed in generation, review, authorization and execution support. The result therefore does not isolate plan format.
 
 ### Step 4: Implement against the plan
 

@@ -161379,7 +161379,7 @@ The bounds add real cost (config surface, false-positive risk, debugging difficu
 - Single-shot or batch-of-one agents — a CLI one-shot summarizer has no loop to bound and no fan-out to throttle, so `max_iterations=15` is unused machinery. The bounds pay off only across repeated invocations.
 - Trusted internal-only deployments — when callers are first-party services behind authn, the denial-of-wallet vector collapses, and infra-level rate limits already cover availability. Avoid duplicating controls.
 - Fixed thresholds without cost-velocity telemetry — "100 calls/min" misses the 'Continual Inconspicuous DoW' pattern (low and slow over hours), which is "difficult to distinguish from legitimate traffic patterns" ([arxiv:2508.19284](https://arxiv.org/html/2508.19284v1)). It also over-triggers on legitimate bursty workflows: a document-summarization task that does file retrieval, chunking, three LLM calls, and storage will trip a tight bucket, so "one rogue script blocks all the user's legitimate work, including the work they need to debug the rogue script" ([Pignati, 2026](https://medium.com/@alessandro.pignati/ai-agent-rate-limiting-is-broken-7eacc83a4129)). Tuple-keyed limits on `(user, repo, model)` plus rolling-average velocity beat fixed absolutes.
-- Tool-chain amplification outside the model's token counter — per-call `max_tokens` does not see chains. arxiv:2601.10955 demonstrates 658x cost amplification and trajectories exceeding 60,000 tokens against a model with a 4K per-call cap, by manipulating tool responses to coerce verbose multi-turn chains ([arxiv:2601.10955](https://arxiv.org/abs/2601.10955v2)). The per-task and cost-velocity bounds are the chain-level controls; per-call caps alone are blind.
+- Tool-chain amplification outside the model's token counter — per-call `max_tokens` does not see chains. arxiv:2601.10955 demonstrates 658x cost amplification and trajectories exceeding 60,000 tokens against a model with a 4K per-call cap, by manipulating tool responses to coerce verbose multi-turn chains ([arxiv:2601.10955](https://arxiv.org/abs/2601.10955v2)). The per-task and cost-velocity bounds are the chain-level controls; per-call caps alone are blind. The tool registry is a cost surface too. A study added 14 cycle-inducing tool configurations to a 44-tool registry in the Qwen-Code coding agent, with built-in loop detection off. On the full HumanEval benchmark, token usage rose 4.3 to 20.3 times across six models. Lightweight guards reduced usage in some cases but "do not reliably restore" the compute-accuracy trade-off ([arxiv:2602.14798v2](https://arxiv.org/abs/2602.14798v2)).
 - Bounds enforced by brittle classifiers — when an LLM-based safeguard sits in the bounding path, the safeguard itself becomes a DoS vector. A 30-character adversarial suffix universally blocks over 97% of legitimate requests on Llama Guard 3 ([arxiv:2410.02916](https://arxiv.org/html/2410.02916v3)). Deterministic counters (tokens, iterations, dollars) belong in the enforcement path; semantic checks belong in detection only.
 
 ## Example
@@ -168243,7 +168243,7 @@ Source: https://agentpatterns.ai/standards/oauth-client-id-metadata-documents/
 
 # OAuth Client ID Metadata Documents (CIMD) for MCP Servers
 
-> CIMD makes an OAuth `client_id` a URL that dereferences to a JSON metadata document — so any MCP client can authenticate to any MCP-exposing auth server without a prior registration step.
+> CIMD makes an OAuth `client_id` a URL for a JSON metadata document, so MCP clients need no prior registration with supporting authorization servers.
 
 ## The M×N registration problem
 
@@ -168283,7 +168283,7 @@ Anthropic recommends CIMD as the default for new MCP server implementations and 
 
 CIMD anchors client identity to DNS and TLS: whoever controls the domain controls the `client_id`. That is a smaller leap than it sounds — the AS already trusts DNS+TLS for HTTPS itself — but it shifts the threats:
 
-- Domain control is not trustworthiness. CIMD proves the app controls its hosting origin; it does not prove the app is safe. Authorization servers still need domain reputation checks, allowlists, and unknown-domain warnings ([MCP Authorization spec §Client ID Metadata Document Security](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)).
+- Domain control is not trustworthiness. CIMD proves the app controls its hosting origin; it does not prove the app is safe. Authorization servers still need domain reputation checks, allowlists, and unknown-domain warnings ([MCP Authorization spec §Client ID Metadata Document Security](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)). Vercel MCP shows one way to surface this. Its consent screen names the hostname that serves a CIMD client's metadata document, and such clients get no verified badge, "so the hostname is what you're trusting when you approve" ([Vercel changelog](https://vercel.com/changelog/vercel-mcp-now-supports-client-id-metadata-documents)).
 - Localhost impersonation is unsolved. A malicious app on `http://localhost` can impersonate a legitimate desktop client using the same redirect. The MCP working group is layering [Software Statements (RFC 7591 §2.3)](https://datatracker.ietf.org/doc/html/rfc7591) on top of CIMD for non-web clients ([MCP blog: Evolving OAuth Client Registration](https://blog.modelcontextprotocol.io/posts/client_registration/)).
 - SSRF is a new risk. The AS must now make outbound HTTPS fetches at auth time. The IETF draft requires blocking private and loopback addresses, and caps response size at 5 KB ([§6.5, §6.6](https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-00.html)).
 - Metadata hosting becomes an auth dependency. If the metadata document is unreachable, the AS SHOULD abort the authorization request (§4.3). DCR-registered clients are not affected by their own hosting outages.
@@ -216501,6 +216501,8 @@ Ask the agent to produce a written plan specifying:
 - What the success criteria are
 
 The plan works as a mini design document. Reviewing it answers the question "does the agent understand the task?" before you spend implementation effort. [OpenAI's Sora team](https://openai.com/index/shipping-sora-for-android-with-codex/) said this felt similar to how "a good design document gives a tech lead confidence in a project."
+
+A counterbalanced within-subjects study (N=16) compared Waypoint, which uses structured, editable plans, with the native plan modes of Claude Code and Codex. With Waypoint, developers rated their control higher (4.13 against 3.25 on a five-point scale). The review and revision loop also ran longer, 18.0 minutes against 8.2 ([arXiv:2611.36197v1](https://arxiv.org/abs/2611.36197v1)). Both conditions used a plan, and they also differed in generation, review, authorization and execution support. The result therefore does not isolate plan format.
 
 ### Step 4: Implement against the plan
 
