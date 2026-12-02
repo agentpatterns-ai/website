@@ -145,6 +145,7 @@ nav:
       - permission-reply-policy-updates.md
       - plan-scoped-production-access.md
       - policy-gate-rule-examples-counterexamples.md
+      - authorization-scope-for-permission-checkers.md
       - pre-execution-command-risk-classification.md
       - proof-of-presence-step-up-authentication.md
       - request-integrity-across-compaction.md

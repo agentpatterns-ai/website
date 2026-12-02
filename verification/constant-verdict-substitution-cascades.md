@@ -139,3 +139,4 @@ The gate fails on the constant check: the positive constant beats the arbitrator
 - [Choose Agent Gate Layers by Mechanism Class, Then Measure](mechanism-class-gate-stacking.md) — measures error independence between stacked layers where this technique measures whether a downstream layer's verdicts are reachable
 - [Mutation Testing as a Quality Gate for AI-Generated Test Suites](mutation-testing-quality-gate.md) — the source-level mutation framework that Algorithm 1 lifts to stage-level constant and random verdict mutants
 - [Lifecycle-Integrated Security Architecture for Agent Harnesses](../security/lifecycle-security-architecture.md) — documents SafeHarness, the independently built routed defense whose regex-flagged LLM stage illustrates an empty admissible set for the detection flag
+- [Read-Only Substitutes for Tool Ablation Tests](read-only-substitute-tool-ablation.md) — substitution beside removal where the tool is also the agent's view

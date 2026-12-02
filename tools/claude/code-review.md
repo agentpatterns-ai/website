@@ -6,7 +6,7 @@ tags:
   - code-review
   - claude
 applies_to: "claude-code@2.x"
-last_reviewed: 2026-11-26
+last_reviewed: 2026-12-01
 status: current
 ---
 
@@ -24,17 +24,17 @@ An Owner of your Claude organization [turns it on](https://code.claude.com/docs/
 
 Several agents [examine the diff and the surrounding code](https://code.claude.com/docs/en/code-review#how-reviews-work) in parallel. A verification step checks the candidate findings against the code and filters out false positives. The remaining findings are deduplicated and ranked by severity. The review posts inline comments, a summary, and a check run named Claude Code Review. It reads code without building or running it.
 
-By default the focus is correctness: bugs that would break production, not formatting preferences or missing test coverage.
+By default the focus is correctness: bugs that would break production.
 
 Findings carry [one of three severity levels](https://code.claude.com/docs/en/code-review-pull-requests#severity-levels):
 
 | Marker | Level | Meaning |
 |--------|-------|---------|
 | 🔴 | Important | A bug that should be fixed before merging |
-| 🟡 | Nit | A minor issue, worth fixing but not blocking |
+| 🟡 | Nit | A minor issue, worth fixing |
 | 🟣 | Pre-existing | A bug in the codebase that this PR did not introduce |
 
-Code Review has [no flat per-review price](https://code.claude.com/docs/en/code-review-costs). It bills token usage through usage credits, separately from your plan's included usage. Cost scales with the review level, the size of the change, the complexity of the surrounding code, and the number of candidate issues to verify. The levels are Quick, Standard (the default), and Deep.
+Code Review has [no flat per-review price](https://code.claude.com/docs/en/code-review-costs). It bills token usage through usage credits, separately from your plan's included usage. Cost scales with the review level, the size of the change, the complexity of the surrounding code, and the number of candidate issues to verify. The [review levels](https://code.claude.com/docs/en/code-review#review-levels) are Quick, Standard (the default), and Deep.
 
 ## Setup
 
@@ -50,12 +50,16 @@ Automatic reviews skip drafts and pull requests from forks. After some pushes, C
 
 Code Review reads [two kinds of file](https://code.claude.com/docs/en/code-review-customize):
 
-- `CLAUDE.md`: project context, read from the repository root and the parent directories of each changed file. A violation becomes a finding at whichever severity level fits the issue.
+- `CLAUDE.md`: project context, read from the repository root and the parent directories of each changed file. When a change clearly breaks one of its rules, the review can flag it at whichever severity level fits the issue.
 - `REVIEW.md`: review-only instructions at the repository root. On a protected branch, you can also add one in most subdirectories.
 
 Code Review reads `REVIEW.md` [from the base or default branch](https://code.claude.com/docs/en/code-review-customize#which-branch-review-md-is-read-from), never from the pull request's own changes. When it reads the root file from a protected default branch, it honors instructions there that lower severity, exclude findings, or cap nits.
 
-The local [`/code-review`](https://code.claude.com/docs/en/code-review-local#what-the-review-reads-and-edits) command follows your `CLAUDE.md` but does not read `REVIEW.md`. Put guidance meant for both in `CLAUDE.md`.
+Claude Code 2.1.333 (November 30, 2026) added `REVIEW.md` support to the local `/code-review` command. The changelog says [local reviews "now follow the root REVIEW.md on your repository's default branch"](https://code.claude.com/docs/en/changelog#2-1-333). Two docs pages, read December 1, 2026, say the command does not read `REVIEW.md`: the [local-review page](https://code.claude.com/docs/en/code-review-local#what-the-review-reads-and-edits) and the [customization page](https://code.claude.com/docs/en/code-review-customize#use-review-md-for-review-only-rules). Both say it reads your `CLAUDE.md`. Check your version, and keep must-have shared rules in `CLAUDE.md` until you have confirmed that local runs apply `REVIEW.md`.
+
+One root file does not make the two reviewers match. When a pull request targets a non-default branch that a ruleset protects, the managed service [reads that base branch](https://code.claude.com/docs/en/code-review-customize#which-branch-review-md-is-read-from). The two can then follow different text. The managed service also reads most subdirectory files and [`@` includes](https://code.claude.com/docs/en/code-review-customize#include-other-files-in-review-md) from protected branches. The changelog entry mentions neither for local runs.
+
+On this site's reading, an edit to `REVIEW.md` on a feature branch should not change that branch's own local review. That keeps one rubric [out of the change's control](../../patterns/agent-design/protect-the-oracle-from-the-agent.md). It does not cover the other inputs. Claude Code [loads `CLAUDE.md` from your working directory and above](https://code.claude.com/docs/en/memory), and a project skill named `code-review` [replaces the command](https://code.claude.com/docs/en/code-review-local#change-or-build-on-the-review). By inference, a branch you check out can carry changes to either one.
 
 ## The @claude PR tagging pattern
 
@@ -85,14 +89,14 @@ Finding and checking are separate steps, so a false positive has to get past [ve
 
 ## When this backfires
 
-- Push-heavy branches: After every push [multiplies cost by the number of pushes](https://code.claude.com/docs/en/code-review-costs#how-often-reviews-run). Use Once after PR creation or Manual for high-churn branches.
+- Push-heavy branches: After every push [multiplies cost by the number of pushes](https://code.claude.com/docs/en/code-review-costs#how-often-reviews-run). For a repository with high-churn branches, use Once after PR creation or Manual.
 - Exhausted budget: Code Review [skips reviews](https://code.claude.com/docs/en/code-review-costs#limit-your-spend) when a spend limit or the usage credit balance runs out, and comments on the pull request.
 - Ignored findings: you can [merge without responding](https://code.claude.com/docs/en/code-review-pull-requests#respond-to-findings) unless your repository rules require it.
 - Other plans: without Team or Enterprise, run `/code-review` locally or build [DIY subagent review](../../code-review/agent-assisted-code-review.md).
 
 ## Example
 
-The customization docs give [this `REVIEW.md`](https://code.claude.com/docs/en/code-review-customize#example-review-md) for a backend service. It redefines Important, caps nits, skips generated files, and adds repository checks. The severity, skip, and cap instructions depend on the protected default branch described above.
+The customization docs give [this `REVIEW.md`](https://code.claude.com/docs/en/code-review-customize#example-review-md) for a backend service. It redefines Important, caps nits, skips generated files, and adds repository checks. In managed Code Review, the severity, skip, and cap instructions depend on the protected default branch described above.
 
 ```markdown
 # Review instructions
@@ -126,7 +130,7 @@ Report at most five Nits per review.
 
 - Check the repository's Review runs setting before assuming a pull request was reviewed; drafts and forks need a comment command
 - Budget by repository average, because there is no flat price and review after every push multiplies it
-- A rule written only in `REVIEW.md` is missing from your local `/code-review` runs; move it to `CLAUDE.md` if both need it
+- Merge a `REVIEW.md` change to the default branch before you expect local `/code-review` to follow it, and confirm that it does, because two docs pages said otherwise on December 1, 2026
 - A review alone neither approves nor blocks, so read your Claude Approvals policy and branch rules to know what its result changes
 - With write access, use `@claude review` for one review and `@claude review always` to subscribe the pull request
 

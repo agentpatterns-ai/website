@@ -90,3 +90,4 @@ Under KL-regularized control the optimal policy is a softmax over action scores.
 - [Belief Checks for Agent Harness Changes](harness-change-belief-check.md) — a component-level diff for a harness change that terminal success misses
 - [Attempt-Budget Sweep for Harness Changes](attempt-budget-sweep-harness-gains.md) — the other axis along which a harness comparison reverses
 - [Model-Set Parity: Reading Harness Efficiency Claims](../patterns/agent-design/model-set-parity-harness-claims.md) — the matching rule for reading somebody else's cross-harness figure
+- [Read-Only Substitutes for Tool Ablation Tests](read-only-substitute-tool-ablation.md) — splitting a tool-removal drop into two terms

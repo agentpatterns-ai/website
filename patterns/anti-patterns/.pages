@@ -190,8 +190,10 @@ nav:
       - per-action-approval-as-episode-authorization.md
       - destructive-mcp-calls-neither-side-confirms.md
       - risky-fallback-crosses-action-boundary.md
+      - recovery-hints-on-denials.md
   - "Injection & Untrusted Input":
       - single-layer-injection-defence.md
+      - untested-injection-defense-stacking.md
       - direct-prompt-injection-collaboration.md
       - external-artifacts-as-data.md
       - step-zero-opening-untrusted-input.md

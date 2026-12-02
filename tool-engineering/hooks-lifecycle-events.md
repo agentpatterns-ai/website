@@ -73,7 +73,7 @@ Hooks receive event-context JSON on stdin:
 }
 ```
 
-The model sees the `permissionDecisionReason`, so write it as a redirect.
+The model sees the `permissionDecisionReason`. This rule bans a method, so write the reason as a redirect. When a rule forbids the result itself, [leave the alternative out](../patterns/anti-patterns/recovery-hints-on-denials.md).
 
 ## Scoping
 

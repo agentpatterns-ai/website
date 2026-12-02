@@ -21,6 +21,7 @@ nav:
       - attempt-budget-sweep-harness-gains.md
       - budget-matched-best-of-n-baseline.md
       - fixed-model-harness-comparison.md
+      - read-only-substitute-tool-ablation.md
       - markov-chain-agent-reliability.md
       - sampling-state-agent-variability-layers.md
       - size-agent-comparisons-by-run-variance.md
