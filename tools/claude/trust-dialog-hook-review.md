@@ -73,6 +73,7 @@ The same release adds a warning in the conversation when hooks in managed settin
 ## Related
 
 - [Pre-Trust Execution Surface in Coding Agent Harnesses](../../security/pre-trust-execution-surface.md)
+- [Untrusted Workspace Settings Boundary](../../security/untrusted-workspace-settings-boundary.md) — the self-hosted runner and VS Code case, where repository settings cannot disable your hooks
 - [Claude Code `--bare` Flag](bare-mode.md)
 - [Hooks & Lifecycle](hooks-lifecycle.md)
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md)

@@ -88,5 +88,6 @@ The third is over-reliance on agent judgment for domain correctness. The pattern
 - [Human-in-the-Loop Confirmation Gates](../../security/human-in-the-loop-confirmation-gates.md)
 - [Agent Backpressure](agent-backpressure.md)
 - [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md)
+- [Verify the User's Stated Reason Before an Agent Acts](verify-user-reasons-before-acting.md) — a measured case: checking the reason a user gives for picking one of the agent's options
 - [Steering Running Agents](steering-running-agents.md)
 - [Grill Me Technique](grill-me-technique.md)

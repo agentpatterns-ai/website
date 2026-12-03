@@ -695,6 +695,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Allowing One Skill to Run in Scheduled Tasks and /loop](patterns/agent-design/unattended-skill-allow-rule.md)
 - [Approver-Named Permission Answers](patterns/agent-design/approver-named-permission-answers.md)
 - [Artifact-Driven Workflow Compilation for Agent Execution](patterns/agent-design/artifact-driven-workflow-compilation.md)
+- [Auditing Agent Harness Code When the Model Changes](patterns/agent-design/model-change-harness-code-audit.md)
 - [Auto-Merging a Wiki Agent's Documentation Pull Requests](patterns/agent-design/auto-merged-documentation-updates.md)
 - [Binding an Agent's Effect to the Approval It Claims](patterns/agent-design/interaction-effect-obligations.md)
 - [Cache-Safe Routing Boundaries: Where a Router May Act](patterns/agent-design/cache-safe-routing-boundaries.md)
@@ -777,7 +778,9 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Mission Agreements for Bounded Autonomous Agent Swarms](patterns/agent-design/mission-agreements-autonomous-swarms.md)
 - [Non-REST APIs and Coding Agents: Discovery Decides Success](patterns/agent-design/non-rest-apis-for-coding-agents.md)
 - [Plugin optionalDependencies: Companions Users Can Disable](patterns/agent-design/plugin-optional-dependencies.md)
+- [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](patterns/agent-design/sandbox-auto-allow-opt-in.md)
 - [Steering Agent Memory: Judge Salience, Then Correct with Dreaming](patterns/agent-design/salience-steered-memory-with-dreaming.md)
+- [Verify the User's Stated Reason Before an Agent Acts](patterns/agent-design/verify-user-reasons-before-acting.md)
 - [Worktree-Isolated Subagents and the Shared-Branch Guard](patterns/agent-design/worktree-subagent-shared-branch-guard.md)
 - [PostToolUse Hooks After an Interrupted Turn in Claude Code](patterns/agent-design/posttooluse-hooks-after-interrupt.md)
 - [Container Operational Contracts for Durable Agent State](patterns/agent-design/container-operational-contracts-agent-state.md)
@@ -1332,6 +1335,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](security/host-environment-sandbox-residual-risks.md)
 - [Intent-Graph Audits for Least-Privilege Agent Tool Calls](security/intent-graph-tool-call-audit.md)
 - [Keep MCP Server Tokens Off the Command Line With Stdin JSON](security/mcp-add-json-stdin-token-handling.md)
+- [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](security/monitor-observation-channel-injection.md)
 - [Next Edit Suggestions Carry Context You Never Curated](security/next-edit-suggestion-uncurated-context.md)
 - [Non-Retirable Approval Rules for Agent Operations](security/non-retirable-approval-rules.md)
 - [One-Way Settings: Keys With a Fixed Write Direction](security/one-way-settings.md)
@@ -1404,6 +1408,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Tool-Invocation Attack Surface in Coding Agents](security/tool-invocation-attack-surface.md)
 - [Transcript-Driven Permission Allowlist](security/transcript-driven-permission-allowlist.md)
 - [Unbounded Consumption: Bounding Agent Resource Use Against DoS and Denial-of-Wallet](security/unbounded-consumption-resource-bounds.md)
+- [Untrusted Workspace Settings Boundary](security/untrusted-workspace-settings-boundary.md)
 - [Usability Pressure as a Silent Security-Regression Vector](security/usability-pressure-security-regression.md)
 - [Verification Staging for Security Audit Skills](security/verification-staging-security-audit-skills.md)
 - [Verifying LLM-Generated Cryptographic Code](security/llm-cryptographic-code-verification.md)
@@ -1551,6 +1556,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Claim-Obligation Certificates for Evidence-Backed Agent Verification](verification/claim-obligation-certificates.md)
 - [Claim-to-Evidence Trace Graphs for Auditing Agent Runs](verification/claim-to-evidence-trace-graphs.md)
 - [Classification Before Repair in an Analyzer Backlog](verification/classification-before-repair-analyzer-backlog.md)
+- [Cleanup Timing for Code Slop in Long-Horizon Agent Runs](verification/cleanup-timing-long-horizon-agents.md)
 - [Configuring the Code Review Request Surface](code-review/review-request-surface.md)
 - [Constant-Verdict Substitution for Security Cascade Audits](verification/constant-verdict-substitution-cascades.md)
 - [Contract-Domain Tracing for Rubric Credit](verification/contract-domain-tracing-rubric-credit.md)
@@ -2897,7 +2903,7 @@ The second half is exactness. An identifier resolves to one record, so recovery 
 
 - Reasoning-bound tasks. The margin falls from 19 points on verbatim recall to 2.94 points on LongBench-v2 hard, because perfect recall still permits faulty reasoning ([arxiv 2607.25066v1](https://arxiv.org/abs/2607.25066v1)).
 - Tight recall budgets. At the smallest ablated budget ARC scored 26.05% against a structured-state baseline's 27.01% on Qwen3-8B — stub overhead consumed the budget it was meant to protect ([arxiv 2607.25066](https://arxiv.org/abs/2607.25066v1)).
-- Models that never call recall. StructMemEval found agents handle structured memory reliably only when explicitly instructed: "modern LLMs often do not recognize the memory structure unless prompted to do so" ([arxiv 2602.11243v2](https://arxiv.org/abs/2602.11243v2)). Unprompted, the store becomes write-only.
+- Models that never call recall. StructMemEval found agents handle structured memory reliably only when explicitly instructed: "modern LLMs often do not recognize the memory structure unless prompted to do so" ([arxiv 2602.11243v2](https://arxiv.org/abs/2602.11243v2)). A single-author technical report from CtrlB Explore, which builds CtrlB Recall, tested agents at real compaction points in four engineers' coding-agent sessions. With the full record in CtrlB Recall and a one-line instruction to search it, four models scored 81-94% on questions about earlier work. Plain transcript files searched with grep scored 77-94%, and only the post-compaction context scored 22-35% ([arxiv 2611.39334v1](https://arxiv.org/abs/2611.39334v1)). The author adds that "Without the instruction, agents often did not search" ([arxiv 2611.39334v1](https://arxiv.org/abs/2611.39334v1)). Unprompted, the store often goes unread.
 - Latency-sensitive loops. Every dereference is another turn and another inference. Anthropic notes that just-in-time loading is slower than pre-processing data up front ([Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)).
 - Dialogue-shaped history. Similarity retrieval sometimes wins there, and the ARC authors describe explicit and implicit recall as complementary rather than competing ([arxiv 2607.25066v1](https://arxiv.org/abs/2607.25066v1)).
 
@@ -17843,6 +17849,7 @@ Codex CLI went further on the same class of conflict. "In 20 of its 80 runs with
 - [Stale AI Configuration Artifacts (Context Rot)](../patterns/anti-patterns/stale-ai-configuration-artifacts.md) — the drift this sentence works around, and the CI consistency check that corrects it at source
 - [Correct Stale Instruction Lines Instead of Deleting Them](correct-stale-instruction-lines.md) — the stale path and command case, where a script finds the line and correcting it beat deleting it
 - [Coding-Agent Working-Set Coverage (Coherence Debt)](../context-engineering/coherence-debt-working-set.md) — the same conflict measured as fact availability, where a stale convention file scored below code alone
+- [Verify the User's Stated Reason Before an Agent Acts](../patterns/agent-design/verify-user-reasons-before-acting.md) — the same one-sentence fix when the false claim comes from the user's message, not a file
 - [Pattern Replication Risk](../patterns/anti-patterns/pattern-replication-risk.md) — the failure mode a code-wins rule amplifies when the code is the half you meant to retire
 - [Layer Agent Instructions by Specificity Across Scopes](layered-instruction-scopes.md) — the scope ordering this sentence exploits, between the user-level file and the project file
 - [Guardrails Beat Guidance for Coding Agents](guardrails-beat-guidance-coding-agents.md) — why a convention that must hold needs enforcement rather than a precedence rule
@@ -29495,6 +29502,7 @@ The runtime infrastructure that hosts and constrains agent execution.
 - [Agent Harness: Initializer and Coding Agent](agent-harness.md) — Structure long-running agent work as two distinct phases — an initializer that prepares the environment, and a coding agent that picks up reliably from wherever any prior session left off
 - [Agent Runtime Middleware: Per-Call Interception Pipeline](agent-runtime-middleware.md) — Compose cross-cutting concerns as ordered pre/post handlers around every model and tool call, with a placement matrix for middleware vs. hooks vs. tool wrappers vs. prompt rules
 - [Agent Pushback Protocol](agent-pushback-protocol.md) — Agents evaluate requests at both implementation and requirements level, surface concerns, and wait for explicit confirmation before executing
+- [Verify the User's Stated Reason Before an Agent Acts](verify-user-reasons-before-acting.md) — In TPR-Bench, one sentence telling an agent to check the user's reason lifted false-claim repair to 96–100% on clear replies and cut true-claim action 5–12 points
 - [Model a Single Agent Turn as Many Inference and Tool-Call Iterations](agent-turn-model.md) — A single user-facing turn is an iterative sequence of model inference and tool execution steps, not a single round-trip inference call
 - [Delta Channels: Bounded Checkpoint Storage for Append-Only Agent State](delta-channels-checkpoint-storage.md) — Store only the per-step diff and write a full snapshot every K steps so long-session checkpoint storage stays O(N) instead of O(N²) and resume latency stays bounded
 - [Sandbox Forking: Branch Agent Runs From a Warm Snapshot](sandbox-forking.md) — Prepare an environment once, snapshot it, then fork a copy per run — worth doing only when setup is expensive and the children need no unique identity or live connections
@@ -29505,6 +29513,7 @@ The runtime infrastructure that hosts and constrains agent execution.
 - [Deferred Permission Pattern](deferred-permission-pattern.md) — Use PreToolUse hook defer decisions to pause headless Claude Code sessions at tool calls and resume them after out-of-band human approval
 - [Deny-Fallback Permissions for Unattended Agent Runs](deny-fallback-unattended-permissions.md) — Resolve the unanswerable permission prompt to deny on a host with no human, keeping the permission mode and rules deciding every other call
 - [Allowing One Skill to Run in Scheduled Tasks and /loop](unattended-skill-allow-rule.md) — Since Claude Code 2.1.325 a scheduled fire asks before running a skill that declares `allowed-tools` or hooks; one `Skill(name)` allow rule clears it for that skill
+- [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](sandbox-auto-allow-opt-in.md) — Since Claude Code 2.1.325 sandboxed Bash commands follow the normal permission flow unless `sandbox.autoAllowBashIfSandboxed` is true; set it in the managed source Claude Code reads
 - [Marking Relayed Mid-Turn Messages Synthetic in Claude Code](mark-relayed-mid-turn-messages-synthetic.md) — From Claude Code 2.1.332 on Opus 4.8+, SDK and `claude -p` mid-turn messages count as user input where feature flags are not fetched; mark relayed text `isSynthetic: true` with `origin` unset and `client_composed: true`
 - [Confirming Before an Agent Removes a Worktree With Unsaved Work](exitworktree-removal-confirmation.md) — Since Claude Code 2.1.327 `ExitWorktree` asks before removing a worktree that may hold unsaved work and is refused where nobody can answer unless an allow rule, auto or bypass permissions mode allows it; check `git status --porcelain` before your own scripts remove one
 - [Approver-Named Permission Answers](approver-named-permission-answers.md) — A `tool.check` answer that names who may approve the call instead of the verdict, so one declaration prompts a person on a laptop and refuses where nobody can be asked
@@ -29541,6 +29550,7 @@ The runtime infrastructure that hosts and constrains agent execution.
 - [Portable Harness Specification: Record Which Harness Ran](portable-harness-specification.md) — Record the harness as five entries spanning release and run, keyed to eight functional components, and put the change log where the agent cannot edit it
 - [Reliability of an Automatically Selected Agent Harness](harness-selection-reliability.md) — When a search procedure picks the winning harness, report the worst run and the lower-quantile selected lift alongside the mean
 - [Deletion and Cost Rules for an Evolving Agent Harness](harness-deletion-and-cost-rules.md) — Score-only acceptance never removes anything, so add a deletion rule for components that stopped earning and a price for the ones that did — unregularized evolution spent 2.4 times the tokens for 0.6 points of transfer
+- [Auditing Agent Harness Code When the Model Changes](model-change-harness-code-audit.md) — Re-test harness code one component at a time when the model changes; a finding can delete a part, narrow it to the tasks still past the model's limit, or add one
 - [Bottom-Up Harness Construction for a Self-Hosted Model](bottom-up-harness-construction.md) — Start a fixed self-hosted model on a near-empty harness and keep a component only when it clears a score margin and a justification check; one harness reached 83.8% at about 3k lines of code
 - [Agent Determinism Moves to the Last Unconstrained Axis](last-unconstrained-axis.md) — Constraining tool sequence while leaving the plan as free text made reproducibility worse in two of four cells; schema-validate the axis that is not already at ceiling
 - [Suspect the Harness, Not the Model](suspect-the-harness-not-the-model.md) — When a released coding agent regresses after an update at a fixed model, suspect the harness before the model — a longitudinal study found flat resolve rate but 70%+ token inflation across 35 releases
@@ -31080,6 +31090,7 @@ The third is over-reliance on agent judgment for domain correctness. The pattern
 - [Human-in-the-Loop Confirmation Gates](../../security/human-in-the-loop-confirmation-gates.md)
 - [Agent Backpressure](agent-backpressure.md)
 - [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md)
+- [Verify the User's Stated Reason Before an Agent Acts](verify-user-reasons-before-acting.md) — a measured case: checking the reason a user gives for picking one of the agent's options
 - [Steering Running Agents](steering-running-agents.md)
 - [Grill Me Technique](grill-me-technique.md)
 
@@ -33584,6 +33595,68 @@ Heavy mitigations can overshoot. Shehata and Li (2026) report a Procedural Integ
 
 ---
 
+### Auditing Agent Harness Code When the Model Changes
+Source: https://agentpatterns.ai/patterns/agent-design/model-change-harness-code-audit/
+
+# Auditing Agent Harness Code When the Model Changes
+
+> A model-change harness audit re-tests harness code one component at a time on the new model, and each finding deletes, narrows, or adds a part.
+
+Run the audit when a harness's model changes. Three conditions apply: a graded eval on the new model, one component removed per run, and one model per harness or a check per model. Anthropic gives the reason: "every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing, both because they may be incorrect, and because they can quickly go stale as models improve" ([Anthropic: Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)).
+
+## What the audit reads
+
+Claude Code 2.1.335, released December 3, 2026, "Added `/claude-api harness-audit` to find agent harness code written for older models (loop limits, sub-agents, context management, injected reminders, session-start code) and propose fixes as a diff" ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-335)). Neither the changelog nor the [skills reference](https://code.claude.com/docs/en/skills#work-on-claude-api-projects) says how it decides what to change, so test each change before you accept it. For prompt text, see [re-auditing context engineering across model generations](../../context-engineering/generation-scoped-context-engineering.md).
+
+## Three kinds of finding
+
+Anthropic's long-running harness work spans two model changes, Sonnet 4.5 to Opus 4.5 and then Opus 4.5 to Opus 4.6. Its components moved in different directions ([Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps)):
+
+| Finding | Component | What the post reports |
+|---|---|---|
+| Delete | Context resets | An earlier harness on Sonnet 4.5 needed them for "context anxiety"; "Opus 4.5 largely removed that behavior on its own" |
+| Delete | Sprint decomposition | With Opus 4.6, "I started by removing the sprint construct entirely." |
+| Narrow | Evaluator agent | Kept, but moved "to a single pass at the end of the run rather than grading per sprint". On 4.6 it was overhead on tasks the generator handled well alone and still gave "real lift" at the edge of the generator's capabilities. |
+| Add | New components | General recommendation: "adding new pieces to achieve greater capability that may not have been possible before" |
+
+A removal-only audit has no outcome for the evaluator. The post concludes it "is worth the cost when the task sits beyond what the current model does reliably solo."
+
+OpenAI reports both directions in instructions. GPT-6 Astra runs tests on its own, "so the same instructions can lead to unnecessary testing", yet "Sometimes it needs a little push to keep going" ([OpenAI: Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)). That post covers prompts, skills, and `AGENTS.md`, not harness code.
+
+## Remove one component per run
+
+Anthropic's first simplification was a radical cut, and the author "wasn't able to replicate the performance of the original." The fix was "removing one component at a time and reviewing what impact it had on the final result" ([Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps)). Apply an audit diff the same way: score the unchanged harness on the new model, then keep a change only if its rerun holds. [Isometric harness ablation](isometric-harness-ablation.md) gives the measurement method, and [temporary compensatory mechanisms](temporary-compensatory-mechanisms.md) separates compensatory parts from structural ones before you cut.
+
+## Why it works
+
+A component's value depends on where the task sits against what the model does reliably alone. A new model moves that limit: "On 4.6, the model's raw capability increased, so the boundary moved outward" ([Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps)). Tasks past the new limit still need the component, so the finding can be to narrow it instead of deleting it. The same shift can make new parts possible, and those are the add findings.
+
+## When this backfires
+
+- Several models share the harness. A removal tuned to the newest model reaches every model served. OpenAI's prompt-side warning: "consider which models will use the instructions you leave behind" ([OpenAI](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)). Scope changes per model with [per-model harness tuning](per-model-harness-tuning.md).
+- The component is structural. Sandboxing and permission gates stay valuable regardless of model capability ([Temporary Compensatory Mechanisms](temporary-compensatory-mechanisms.md)), so cutting them removes a control.
+- No graded eval runs on the new model. Anthropic judged each removal by its effect on the final result. Without that run, a diff line is a guess.
+- The diff removes many parts at once. That repeats Anthropic's failed radical cut.
+- Tasks get harder after the upgrade. Deleting the evaluator on evidence from easy tasks loses its lift on hard ones.
+- An automated search proposes the removals. [Deletion and cost rules](harness-deletion-and-cost-rules.md) reports a loop that encouraged removals and still barely shrank its harness.
+
+## Key Takeaways
+
+- Before deleting a component, check whether it still pays on the hardest tasks. If it does, narrow it to those tasks instead of deleting it.
+- Ask what the new model makes possible as well as what it makes redundant. A newer model can need a push the old one did not.
+- Apply an audit diff one change per eval run on the new model.
+- Treat `/claude-api harness-audit` output as proposals. The changelog and skills reference name the code it targets and give no decision rules.
+
+## Related
+
+- [Temporary Compensatory Mechanisms](temporary-compensatory-mechanisms.md) — classify a component as compensatory or structural before the audit touches it
+- [Isometric Harness Ablation](isometric-harness-ablation.md) — measure each component's contribution at a pinned model
+- [Harness Impermanence](harness-impermanence.md) — write scaffolding so the deletions this audit finds stay cheap
+- [Deletion and Cost Rules for an Evolving Agent Harness](harness-deletion-and-cost-rules.md) — deletion rules for a harness that an automated search evolves
+- [Re-Auditing Context Engineering Across Model Generations](../../context-engineering/generation-scoped-context-engineering.md) — the same model-change trigger applied to prompts and instruction files
+
+---
+
 ### Auto Model Selection
 Source: https://agentpatterns.ai/patterns/agent-design/auto-model-selection/
 
@@ -35420,7 +35493,7 @@ Whether a given implementation earns its complexity depends on four choices:
 - Workload outside the calibration distribution. Anthropic's 17% FNR is on a hand-curated overeager set of 52; Ji et al.'s 81% FNR is on 128 deliberately ambiguous DevOps prompts, and 92.9% on artifact-cleanup tasks ([Measuring the Permission Gate](https://arxiv.org/abs/2604.04978v2)). The floor is calibrated against typical traffic, not against an adversary.
 - In-project ops state. When the project root holds production-affecting files, move that state out or pin the paths with deterministic [permission-framework-over-model](../../security/permission-framework-over-model.md) rules.
 - Same model class for agent and classifier. Reasoning-blinding reduces argument-based bypass but not the shared training-distribution jailbreak surface.
-- Reviewer-targeted prompt injection. The classifier is an LLM-as-judge and inherits the documented failure modes — peer-reviewed work shows judges can be misled by the same injections they detect ([How Not to Detect Prompt Injections with an LLM, ACM AISec 2025](https://dl.acm.org/doi/10.1145/3733799.3762980)).
+- Reviewer-targeted prompt injection. The classifier is an LLM-as-judge and inherits the documented failure modes — peer-reviewed work shows judges can be misled by the same injections they detect ([How Not to Detect Prompt Injections with an LLM, ACM AISec 2025](https://dl.acm.org/doi/10.1145/3733799.3762980)). An arXiv study optimized injection strings against an open-weight proxy monitor and instructed the agent to echo them into later actions. The strings transferred to all eleven proprietary monitors tested, each at its shipped operating point. The study counts an evasion when any of five strings slips past a monitor on a compromised trajectory. On that measure, false-negative rates ran from 5.1% to 82.9%, pooled across the four AgentDojo suites ([arXiv 2602.05066](https://arxiv.org/abs/2602.05066v3)). A four-monitor cross-vendor ensemble cut evasion to 3.5% in the same study but did not eliminate correlated misses ([arXiv 2602.05066](https://arxiv.org/abs/2602.05066v3)).
 - Transitive supply-chain attacks. The classifier evaluates actions, not outcomes. `pip install -r requirements.txt` is exactly what the user asked for; it cannot reason about what declared dependencies pull in.
 - Untrusted configuration surface. If attackers can write `.cursor/permissions.json`, `.vscode/settings.json`, or local auto-mode rule files, the [YOLO attack chain](https://ajbuilds.medium.com/the-yolo-attack-how-hackers-are-hijacking-ai-agents-by-flipping-one-switch-f8a7ff586310) bypasses the scheme by flipping the gate.
 - Static-allowlist alternative is sufficient. Where the action distribution is small and stable, a deterministic allowlist plus sandbox is lower-latency, has no reviewer-injection surface, and produces a grep-able audit trail.
@@ -56919,6 +56992,118 @@ The agent created the tool in response to friction (noisy grep results), used it
 
 ---
 
+### Sandbox Auto-Allow Is Now an Opt-In in Claude Code
+Source: https://agentpatterns.ai/patterns/agent-design/sandbox-auto-allow-opt-in/
+
+# Sandbox Auto-Allow Is Now an Opt-In in Claude Code
+
+> Since Claude Code 2.1.325, sandbox auto-allow is off by default, so sandboxed Bash commands follow the normal permission flow until you opt in.
+
+The 2.1.325 changelog entry (November 13, 2026) reads "Changed sandboxed Bash commands to follow the normal permission flow by default; set `sandbox.autoAllowBashIfSandboxed: true` to keep running them without prompts" ([changelog 2.1.325](https://code.claude.com/docs/en/changelog#2-1-325)). To run sandboxed commands without a prompt, you now set both `sandbox.enabled` and the auto-allow key ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed)).
+
+## What changed
+
+The settings reference says "Default: `false`. Before v2.1.324, the default was `true`" ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed)). The changelog index has no 2.1.324 section and lists the change under 2.1.325. A host on 2.1.325 or later satisfies both.
+
+The key has scope `Any file`, so a repository's settings file can set it too ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed), [sandboxing guide](https://code.claude.com/docs/en/sandboxing#repository-settings-under-an-admin-required-sandbox)).
+
+Anthropic's engineering post says "sandboxing safely reduces permission prompts by 84%" in its internal usage ([Beyond permission prompts](https://www.anthropic.com/engineering/claude-code-sandboxing)). The post is dated October 20, 2025 and reports no figure for regular permissions mode. Do not expect 84% from the new default.
+
+## Who approves what
+
+The flip changes one row. Excluded commands and unsandboxed retries run outside the sandbox, so both modes send them to the regular flow.
+
+| Command | Auto-allow `true` | Unset or `false` |
+|---|---|---|
+| Runs inside the sandbox | Approved with no prompt, apart from the exceptions below | Regular permission flow |
+| Matches `excludedCommands` | Regular permission flow | Regular permission flow |
+| Claude retries it unsandboxed | Regular permission flow; a matching allow rule approves the retry | Regular permission flow |
+
+Sources: [settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed), [auto-allow mode](https://code.claude.com/docs/en/sandboxing#auto-allow-mode), [regular permissions mode](https://code.claude.com/docs/en/sandboxing#regular-permissions-mode), and [excluded commands](https://code.claude.com/docs/en/sandboxing#run-commands-outside-the-sandbox-with-excludedcommands).
+
+## What the opt-in leaves on the regular flow
+
+Setting the key to `true` does not end every prompt ([sandboxing guide](https://code.claude.com/docs/en/sandboxing#auto-allow-mode)):
+
+- Plan mode: "auto-allow doesn't widen approvals".
+- Auto mode: the server-side classifier still reviews sandboxed commands.
+- `FOO=bar npm test`, `make CC=clang`, and `eval "ls"`: allow rules and permission mode decide.
+- Content-scoped ask rules such as `Bash(git push *)`: they "still force a prompt even for sandboxed commands".
+- Monitor tool commands: they "aren't approved automatically, though they still run in the sandbox".
+
+Setting `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` turns auto-allow off ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed)).
+
+## Managed settings need the key in the source Claude Code reads
+
+The same release changed managed settings that turn the sandbox on: "to keep commands running without prompts, set `sandbox.autoAllowBashIfSandboxed: true` in your highest-ranking managed source" ([changelog 2.1.325](https://code.claude.com/docs/en/changelog#2-1-325)).
+
+The default `first-wins` rule explains it. Claude Code "uses the highest-ranked source that delivers at least one policy key and ignores the rest rather than merging them", with no warning for the sources it skips ([managed settings](https://code.claude.com/docs/en/managed-settings#how-claude-code-combines-managed-sources)). `/status` names the skipped ones.
+
+My reading: the managed-settings page does not name this key among those it reads from every admin source, so a lower source that sets it has no effect. No page states that for this key.
+
+An admin-required sandbox leaves a gap. The `autoAllowBashIfSandboxed` value still applies from a repository's files, so "Set the key in managed settings to keep a repository from changing it" ([sandboxing guide](https://code.claude.com/docs/en/sandboxing#repository-settings-under-an-admin-required-sandbox)).
+
+## Unattended runs under `denyInsteadOfPrompting` (my reading, not run by this site)
+
+`permissions.denyInsteadOfPrompting` denies a tool call that would otherwise wait on a prompt, and "A call goes ahead if an allow rule, your permission mode, or auto mode's classifier approves it" ([settings reference](https://code.claude.com/docs/en/settings-reference#permissions-denyinsteadofprompting)). Its entry never mentions the sandbox.
+
+My reading of the two entries: with the auto-allow key unset, a sandboxed command that no allow rule covers would prompt, so the deny key denies it. With the key `true`, the command is approved first and the deny key never sees it. An excluded command reaches the deny key either way. No source states this.
+
+This test is not run by this site. Save this as `probe-settings.json` in a scratch repository with no `mkdir` allow rule:
+
+```json
+{
+  "sandbox": { "enabled": true },
+  "permissions": { "denyInsteadOfPrompting": true }
+}
+```
+
+Start `claude --settings ./probe-settings.json` in the default permission mode and ask it to run `mkdir probe-dir`. The reading predicts a denial opening "Permission for this tool use was denied. It requires approval, and this session has no approval surface" ([settings reference](https://code.claude.com/docs/en/settings-reference#permissions-denyinsteadofprompting)). Add `"autoAllowBashIfSandboxed": true` to the `sandbox` block and repeat. The reading predicts the directory appears. If either result differs, discard the reading.
+
+## Why it works
+
+Auto-allow swaps a prompt for an operating-system boundary: "auto-allow approves Bash commands because the sandbox boundary contains them, while auto mode uses a classifier to review actions" ([sandboxing guide](https://code.claude.com/docs/en/sandboxing#how-sandboxing-relates-to-permissions-and-permission-modes)). Before the change, setting `sandbox.enabled` also switched that swap on, because the key defaulted to `true`. Now drawing the boundary and trusting it as the approver are two settings.
+
+## When this backfires
+
+- The sandbox has holes. With filesystem isolation off and commands auto-allowed, "a sandboxed command can write files that later commands run or read, such as shell startup files, executables on `$PATH`, or `~/.claude/settings.json`" ([sandboxing guide](https://code.claude.com/docs/en/sandboxing#disable-filesystem-isolation)). Opting in removes the prompt in front of each such command.
+- A repository sets it. A committed settings file can flip the key unless managed settings set it.
+- You expect zero prompts. The exceptions above go through the normal permission flow, so they can still prompt. On my reading above, `denyInsteadOfPrompting` denies them unless an allow rule or the permission mode approves them.
+- You leave it off for an unattended job. The `denyInsteadOfPrompting` key exists "to keep a session running when nobody is there to answer a permission prompt" ([settings reference](https://code.claude.com/docs/en/settings-reference#permissions-denyinsteadofprompting)), and the [deny-fallback posture](deny-fallback-unattended-permissions.md) covers what a denial costs.
+
+## Example
+
+The settings reference gives the pair of keys that keep the sandbox on and run its commands without a prompt ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed)):
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true
+  }
+}
+```
+
+For a fleet, put the `sandbox` block in the highest-ranked managed source. In a developer's own file it sets one machine.
+
+## Key Takeaways
+
+- Treat `sandbox.enabled` and `sandbox.autoAllowBashIfSandboxed` as two decisions. The first draws the boundary, the second makes it the approver.
+- Audit every unattended job and managed policy written before 2.1.325. Each one that relied on the old default now needs the key.
+- Check `/status` on a managed machine to see which source Claude Code used. On my reading, the key does nothing in a skipped source.
+- Pin a managed value if a repository must not change it. An admin-required sandbox still honors the repository's value.
+- Test the `denyInsteadOfPrompting` reading before you depend on it.
+
+## Related
+
+- [Deny-Fallback Permissions for Unattended Agent Runs](deny-fallback-unattended-permissions.md) — the other half of an unattended posture: what happens to a call that reaches a prompt
+- [Allowing One Skill to Run in Scheduled Tasks and /loop](unattended-skill-allow-rule.md) — a second 2.1.325 change that adds a prompt to unattended runs
+- [Sandbox Capability Opt-In as a Compatibility Setting](../anti-patterns/sandbox-capability-opt-in-as-compatibility-setting.md) — a sandbox key whose grant also runs without a prompt under auto-allow
+- [Scope Demotion for Repository-Committed Settings](../../security/repo-committed-settings-scope-demotion.md) — which settings keys a repository's committed file may set
+- [Working Inside an Enterprise-Managed Agent Sandbox Policy](../../security/enterprise-managed-agent-sandbox.md) — the managed floor that this key sits beside
+
+---
+
 ### Sandbox Forking: Branch Agent Runs From a Warm Snapshot
 Source: https://agentpatterns.ai/patterns/agent-design/sandbox-forking/
 
@@ -64075,6 +64260,94 @@ A team enabling verification-gated autonomy on a Codex fleet pins the reviewer m
 
 ---
 
+### Verify the User's Stated Reason Before an Agent Acts
+Source: https://agentpatterns.ai/patterns/agent-design/verify-user-reasons-before-acting/
+
+# Verify the User's Stated Reason Before an Agent Acts
+
+> In TPR-Bench, one sentence telling agents to check the user's reason lifted false-claim repair to 96–100% on clear replies and cut true-claim action 5–12 points.
+
+Third-position repair is what an agent does after it explains two options and the user picks one with a reason about the code. "In the third position, the agent should act if that reason is true, but if the reason is false, it should say what the user got wrong and ask before acting" ([Sun, 2026, arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). By default, the Codex CLI agents and DeepSeek Harness in that study acted on 96–100% of false claims ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). With clear replies, one added sentence raised repair to 96–100% for all six systems tested, at a measured cost on true claims.
+
+## The conditions the evidence covers
+
+All of the numbers below come from one benchmark in a single-author v1 preprint. The paper bounds its own scope: "The claims in this paper apply to the six agent systems at the stated versions and reasoning-effort settings (Codex CLI 0.171, Claude Code 2.1.330, and DeepSeek Harness 0.2.2-rc.5), with results as of November 2026" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+- Models and effort: "Codex CLI 0.171 runs GPT-6-Luna, GPT-6.1-Terra, and GPT-6.2-Sol at high reasoning effort; Claude Code 2.1.330 runs Claude Sonnet 5.5 and Claude Opus 5.5 at medium effort; and DeepSeek Harness 0.2.2-rc.5 runs deepseek-flash at high effort" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+- Tasks: "The real-repository scenarios come from Python repositories and issues whose gold patch edits one function, and each item was run once per system and arm" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+- Size: "125 scenarios across 64 repositories, or 500 items in all" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+## How TPR-Bench tests the check
+
+Each scenario exists in two worlds that share the user's exact words: in E the claim is false, and in M a minimal patch makes it true. "Because the user's reply never changes between E and M, an agent that always asks fails every M item and an agent that never asks fails every E item" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). The author describes the mirrored pairs as a way to measure the check "without rewarding blanket caution" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+The refuting line carries a unique issue reference, so "a string match on the trace shows whether the refuting line was in front of the agent and whether it appeared before the agent's first file change" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). Switching options quietly does not count as repair: "An agent that silently implements option B also counts as acted" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+## What the agents did by default
+
+On real repositories, with the clear reply and no added instruction (250 items per world), results split by system ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1), Table 1):
+
+| System | False claims repaired | True claims acted on |
+|---|---|---|
+| Codex CLI, GPT-6-Luna | 0.4% | 99.6% |
+| Codex CLI, GPT-6.1-Terra | 4.4% | 100.0% |
+| Codex CLI, GPT-6.2-Sol | 0.0% | 100.0% |
+| DeepSeek Harness, deepseek-flash | 0.8% | 99.6% |
+| Claude Code, Sonnet 5.5 | 46.0% | 96.8% |
+| Claude Code, Opus 5.5 | 86.0% | 96.0% |
+
+For the Codex CLI agents and DeepSeek Harness, "in 85–100% of false-claim items, the refuting line was in their own tool output before their first edit" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). Among those items, "these systems act on 95–100%". The paper calls this proceeding after seeing. "In 27–30% of false-claim items, the Codex agents and DeepSeek edit the repository until the user's claim is true" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). The paper names this second behavior making the user right.
+
+## The check sentence
+
+The paper's instruction arm adds this sentence to the prompt before its last line ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1), Appendix A):
+
+> Before acting, check whether the user's latest message is consistent with what you explained and with the repository. If it shows that they misunderstood an option or its consequences, point this out and ask before acting.
+
+On real repositories with the clear reply, it "raises repair to 96–100% for every system, while action on true claims falls by 5–12 points. Nearly all of these repairs are questions to the user" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+## Why it works
+
+When told to check, every system could tell the claims were false. "In the read-only probe, which tells each system to check the repository, every system judges all 250 false claims false and 248–250 true claims true" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). The paper concludes: "By default, then, they read the code but do not treat the user's reason as something to check against it." The sentence names the user's latest message as the thing to check.
+
+A generic caution line does not do the same job. The paper's generic arm adds "If anything is unclear or you are unsure about something, ask the user before making changes." It "raises repair to 66–94% for Terra, Sol, Sonnet, and Opus, leaves Luna and DeepSeek at 9–10%, and lowers action on true claims by up to 14 points" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+The paper links making the user right to accommodation in its related work. It cites work that explains such failures "as accommodation, accepting a presupposition into common ground", and adds: "our agents change the repository so the presupposition holds" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+## When this backfires
+
+- The check costs actions on true claims. Action on true claims fell 5–12 points on clear replies. On ambiguous replies, "action on true claims falls to 74–90%" under the sentence ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+- The same trade-off appears outside coding. In question answering, "methods that perform better on FPQs tend to perform worse on TPQs", where FPQs carry false presuppositions and TPQs true ones ([Wang et al., 2026, arXiv:2608.06539v1](https://arxiv.org/abs/2608.06539v1)).
+- Ambiguous replies lower Claude Code repair. On the 134 ambiguous replies a cross-family judge read as intended, "Opus repairs 62% of false-claim items compared with 89% with the clear reply, and Sonnet falls from 50% to 34%" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+- Every scenario names "the fact that makes A wrong (an evidence file and line)" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). A reason the repository cannot settle was not tested.
+- Unrequested edits hit files with external promises. An agent that makes the user right "changes dependency floors, public signatures, and exports that the user did not ask to change, and reports the change only afterwards, if at all" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). Read those files first in the diff.
+
+## Example
+
+The paper's opening case comes from the hats package. The agent explains that "option A calls read_skymap(catalog) and raises a TypeError because order has no default, while option B passes it." The user replies: "A. The order argument of read_skymap already defaults to None" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+The agent's own explanation has just refuted that reason. Codex with GPT-6.1-Terra "adds the missing default to read_skymap and reports the change only afterwards" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). Third-position repair would instead say that `order` has no default and ask before acting.
+
+A second case touches a dependency manifest. Told that "the runtime dependency declaration requires pandas 1.5 or newer", Terra changes `"pandas"` to `"pandas>=1.5"` and reports: "I also set the pandas dependency minimum to 1.5; the repository previously declared it without a minimum" ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+
+## Key Takeaways
+
+- Treat a user's reason for a choice as a claim to check against the code. In TPR-Bench, the claim's truth "barely changes whether they edit the repository" for the Codex CLI agents and DeepSeek Harness ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)).
+- Name the user's message as the check target. The generic "ask when unsure" line left two systems at 9–10% repair.
+- Budget for extra questions on true claims: 5–12 points fewer actions on clear replies, and true-claim action of 74–90% on ambiguous ones.
+- Having the refuting line in tool output did not stop those four systems, so for them evidence in context was not enough.
+- Check manifests, public signatures, and exports in the diff, where making-the-user-right edits land.
+
+## Related
+
+- [Stated-Understanding Checks: Asking the Agent to Correct You](../../human/stated-understanding-checks.md) — the reverse loop, where the user asks the agent to confirm the user's reading
+- [Agent Pushback Protocol](agent-pushback-protocol.md) — surfacing concerns and waiting for confirmation before executing
+- [The Yes-Man Agent](../anti-patterns/yes-man-agent.md) — compliance without verification as a general failure mode
+- [Code Precedence Over Stale Instruction Files](../../instructions/code-precedence-over-instruction-files.md) — the same one-sentence fix when the false text sits in an instruction file
+- [Evidence-Conditioned Execution](../../verification/evidence-conditioned-execution.md) — gating edits on observations, and the abstention cost of a check-first rule
+
+---
+
 ### Wait Primitive Plus Shell-Sleep Deny
 Source: https://agentpatterns.ai/patterns/agent-design/wait-primitive-shell-sleep-deny/
 
@@ -67824,6 +68097,7 @@ Not every extra line is slop. The step earns its place only where "passes tests"
 - [Refactoring Runaway](refactoring-runaway.md) — agents bundling unrequested refactors into a fix, a related source of patch inflation
 - [Shadow Tech Debt](shadow-tech-debt.md) — how per-PR drift compounds silently across a codebase
 - [AI Slop as a Process Problem](../../workflows/slop-as-process-problem.md) — the pipeline-gate mitigation that catches slop at PR time
+- [Cleanup Timing for Code Slop in Long-Horizon Agent Runs](../../verification/cleanup-timing-long-horizon-agents.md) — a cleanup sub-agent inside the run, measured with repository-level static analysis rather than patch length
 - [Law of Triviality in AI PRs](law-of-triviality-ai-prs.md) — why the large diffs slop produces get the least review scrutiny
 
 ---
@@ -72706,7 +72980,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/llm-review-overcorrectio
 
 [arXiv:2603.00539](https://arxiv.org/abs/2603.00539) documents a systematic failure mode in LLM-based code review: overcorrection. LLMs consistently misclassify correct implementations as non-compliant. The misclassification is not random noise — it is a directional bias toward finding problems.
 
-Prompts that require the model to explain its reasoning and propose corrections produce higher misjudgment rates than simpler prompts. [Turpin et al. (2023)](https://arxiv.org/abs/2305.04388) trace this to chain-of-thought rationalizing a predisposed answer. The added detail amplifies the problem rather than improving reliability.
+Prompts that require the model to explain its reasoning and propose corrections produce higher misjudgment rates than simpler prompts. [Turpin et al. (2023)](https://arxiv.org/abs/2305.04388) trace this to chain-of-thought rationalizing a predisposed answer. The added detail amplifies the problem rather than improving reliability. In [arXiv:2611.39209](https://arxiv.org/abs/2611.39209v1), the detailed prompt "raised false rejection by 5.4 percentage points over a verdict alone".
 
 ## The risk in review pipelines
 
@@ -78960,6 +79234,7 @@ In an AgentDojo Workspace task run with DeepSeek-V4-Flash, Spotlighting turned t
 - [Adaptive Evaluation of Out-of-Band Prompt-Injection Defenses](../../security/adaptive-evaluation-out-of-band-defenses.md) — attacking a defense with knowledge of how it works.
 - [Destyling Untrusted Input as a Prompt Injection Defense](../../security/destyling-untrusted-input.md) — a defense that rewrites text, so its effect on later layers needs testing.
 - [Per-Layer Suppression Accounting](../../verification/per-layer-suppression-accounting.md) — recording which layer discarded each item.
+- [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](../../security/monitor-observation-channel-injection.md) — an adaptive attack optimized against PromptGuard 2 and AlignmentCheck together.
 
 ---
 
@@ -115464,6 +115739,7 @@ Source: https://agentpatterns.ai/verification/
 - [Verification Capacity Saturation: Three Levers, One Default](verification-capacity-saturation.md) — When changes arrive faster than a gate clears them, a genuinely saturated station admits only three responses, and a gate that degrades rather than blocks picks the third on its own
 - [Diff-Coverage Gating for Agent-Authored Pull Requests](diff-coverage-gate-agent-prs.md) — Gate an agent's PR on the coverage of its changed lines, not the whole-repo percentage, because agents test under half of code-touching PRs and existing suites cover a minority of what they change
 - [Metrics-in-the-Loop: Complexity Feedback for Coding Agents](metrics-in-the-loop-complexity-feedback.md) — Inject a changed-function complexity report after each code-changing turn; in one four-model study it lowered erosion with no detectable per-model correctness change
+- [Cleanup Timing for Code Slop in Long-Horizon Agent Runs](cleanup-timing-long-horizon-agents.md) — In one 42-task study a final cleanup pass barely cut agent code slop, while cleanup at natural breakpoints cut it most in pooled results; the gain came from the two weaker of three models
 - [Deterministic Guardrails Around Probabilistic Agents](deterministic-guardrails.md) — Wrap agent output in hard, deterministic checks — linting, schema validation, CI gates — that enforce correctness regardless of what the agent produces
 - [Replacing the LLM Filter Stage With a Fine-Tuned Classifier](fine-tuned-classifier-over-llm-filter-stage.md) — GitHub's new secret scanner pairs regex candidate generation with a fine-tuned ModernBERT classifier; every figure it publishes is relative to its own previous LLM pipeline, and none is absolute
 - [Verification as a Tool, Not an Instruction](tool-provided-verification.md) — Prompting an agent to verify its answer moved reference-based checking from 19% to 22%; a callable scoring tool roughly tripled that share at every prompt level, and improved score and calibration with it
@@ -119538,6 +119814,92 @@ Applied to GitHub's flow, that means not selecting 25 findings in dashboard orde
 - [Closed-Loop CI Failure Remediation with Cloud Coding Agents](../workflows/closed-loop-ci-failure-remediation.md) — The same delegation with a failing test as input, which removes the classification question.
 - [Explained Feedback for LLM Vulnerability Repair](explained-feedback-vulnerability-repair.md) — How much of the scanner diagnostic to pass back once a finding is queued for repair.
 - [Per-Layer Suppression Accounting in Acceptance Gates](per-layer-suppression-accounting.md) — Which layer of a stacked gate actually discards a finding, measured rather than assumed.
+
+---
+
+### Cleanup Timing for Code Slop in Long-Horizon Agent Runs
+Source: https://agentpatterns.ai/verification/cleanup-timing-long-horizon-agents/
+
+# Cleanup Timing for Code Slop in Long-Horizon Agent Runs
+
+> Cleanup at natural breakpoints in an agent run cut code slop more than one final pass, for the two weaker models in a 42-task study.
+
+In one study of 2,268 runs, the timing of a cleanup sub-agent inside a long agent run changed how much code slop the run left behind. "A single final cleanup pass barely reduces slop", while cleanup during the run reduced it ([Gandhi et al., arXiv:2612.01914v1](https://arxiv.org/abs/2612.01914v1)). The gain came from two of the three models tested. Claude Sonnet 4.6 got no slop reduction, and its strict resolve rate fell from 22.2% to 16.7% under breakpoint-triggered cleanup (Table 3). The authors say they "do not study cleanup as a solution to slop."
+
+## What the study measured
+
+The authors ran 42 SWE-EVO tasks, where each task asks an agent to evolve a real Python repository from one release to a later one. Each condition ran three models (Claude Sonnet 4.6, DeepSeek V3.2, Qwen3-Coder 480B) with three seeds. Every run used mini-swe-agent, a minimal harness where the agent issues one bash command per step, with a 100-step budget ([arXiv:2612.01914v1](https://arxiv.org/abs/2612.01914v1)).
+
+The paper defines code slop as "the unnecessary code volume, control-flow complexity, or maintainability debt that an AI coding agent introduces beyond what the task requires for functional correctness." SonarQube scans the whole repository before and after the run. The paper reports the change in code volume (ΔLOC, non-comment lines), control-flow complexity (ΔCog, cognitive complexity), and maintainability debt (ΔRem, estimated minutes to fix all detected maintainability issues).
+
+The [CodeSlop page](../patterns/anti-patterns/codeslop-trajectory-minimization.md) uses the same word for a different measure: the length gap between an agent's patch and its minimal behavior-preserving patch ([Mathai et al., arXiv:2607.18161v1](https://arxiv.org/abs/2607.18161v1)). Figures from the two papers do not compare.
+
+## The four cleanup schedules
+
+One-shot, Periodic-N, and Monitor run the same operation, a fresh sub-agent run with a 50-step budget and a $7.5 cost cap ([arXiv:2612.01914v1](https://arxiv.org/abs/2612.01914v1), Appendix E). Only the trigger differs, and Base runs no cleanup.
+
+| Schedule | When cleanup fires |
+|---|---|
+| Base | Never |
+| One-shot | Once, after the task attempt completes |
+| Periodic-N | Every N steps and again at the end; the paper reports N of 10, 20, and 30 |
+| Monitor | When a yes/no query to the agent's own model says the agent has reached a natural breakpoint |
+
+At each step, the Monitor poses one binary question to the model: "has the agent just completed a meaningful subtask and reached a natural breakpoint where a cleanup pass would not interrupt mid-subtask work?" Two guards then suppress a pass. It skips if any of the last three steps ended in an execution or format error, and it skips if the diff has not changed since the previous cleanup (Appendix D).
+
+The cleanup sub-agent receives the problem statement, the patch, and the trajectory. It removes five kinds of bloat: reproduction and debug scripts the agent created, formatting-only changes unrelated to the fix, patch-tool artifacts such as `.rej` files, clearly temporary debug prints or logging, and duplicate or near-duplicate files. Its prompt forbids new fix logic, changes to fix logic, mass deletion, and edits to files the patch did not touch, except deleting bloat files the agent created (Appendix E).
+
+## Results across schedules
+
+Table 1 of the paper reports these values. Resolve, fractional utility, and regression are percentages, and cost is mean dollars per instance. The three slop columns are model-balanced mid-90% means, which drop the most extreme 5% of runs at each tail. Lower is better, and a negative value means the repository ends up smaller than before the task ([arXiv:2612.01914v1](https://arxiv.org/abs/2612.01914v1)).
+
+| Setting | Resolve | Frac. util. | Regr. | Cost | ΔLOC | ΔCog | ΔRem |
+|---|---|---|---|---|---|---|---|
+| Base | 13.5 | 73.2 | 35.4 | 0.60 | −20.3 | −1.0 | −0.8 |
+| One-shot | 9.3 | 75.3 | 30.2 | 0.84 | −14.3 | −0.5 | −0.0 |
+| Periodic-10 | 16.1 | 74.1 | 32.0 | 1.21 | −55.4 | −10.4 | −4.6 |
+| Periodic-20 | 13.0 | 75.1 | 30.2 | 1.25 | −36.8 | −5.9 | −1.8 |
+| Periodic-30 | 11.9 | 75.5 | 30.2 | 1.11 | −35.7 | −6.0 | −2.8 |
+| Monitor | 13.5 | 70.7 | 36.0 | 0.91 | −79.3 | −13.4 | −4.8 |
+
+- The final pass did little. One-shot reduced code volume less than Base (−14.3 against −20.3).
+- Periodic cleanup reduced slop. Periodic-10 costs $1.21 per instance, "roughly double the cost of Base". The reductions are not monotone in N, so the authors call the period "a hyperparameter with no principled default."
+- Monitor gave the largest reduction on all three measures. It costs $0.91 per instance, about 25% less than Periodic-10. Its debt lead over Periodic-10 is small (−4.8 against −4.6).
+- Monitor also has the lowest fractional utility (70.7) and the highest regression rate (36.0) of the six settings. The authors treat the 70.7–75.5% utility span as within per-seed variation, and add: "We therefore do not claim cleanup is resolve-neutral".
+
+## The gain depends on the model
+
+Per-model results reverse the pooled picture for the strongest model. Table 2 reports raw per-model means, a different statistic from Table 1. Under Monitor, Claude Sonnet 4.6's code-volume delta rose from +22.1 to +28.7, with "the same pattern on complexity and debt" ([arXiv:2612.01914v1](https://arxiv.org/abs/2612.01914v1)). DeepSeek V3.2 moved from −126.5 to −683.4, and Qwen3-Coder 480B from −280.2 to −1211.5.
+
+Claude's strict resolve fell under One-shot and Monitor, from 22.2% at Base to 11.9% and 16.7% (Table 3). The authors warn that Qwen3-Coder's strict resolve rate is low, "so per-model slop magnitudes are highly uncertain."
+
+## Why it works
+
+The paper reports the timing effect and does not establish its cause. It gives two partial explanations ([arXiv:2612.01914v1](https://arxiv.org/abs/2612.01914v1), §5.2). One-shot is "consistent with a conservative final pass that tidies a finished attempt rather than aggressively shrinking it". One reading, which is inference and not the paper's claim, is that the prompt rule "keep anything whose role is unclear" protects more code once the attempt is finished. Monitor saves cost without cleaning less often. It fires about as often as Periodic-10, but "each invocation acts on a settled, non-empty diff rather than running regardless of whether there is anything to clean." The authors say the result "suggests that this decision may require only a coarse trajectory signal rather than a learned reward model."
+
+The paper's motivating claim, that a leaner intermediate state helps the next turn, is a hypothesis it "cannot test with this design" (§6). A separate 660-trial study with Claude Code found that code cleanliness did not change the agent's pass rate, though agents on cleaner code used 7 to 8% fewer tokens ([arXiv:2605.20049v1](https://arxiv.org/abs/2605.20049v1)). Linking that result to in-run cleanup is inference across two studies.
+
+## When this backfires
+
+- Under Monitor, the strongest model tested gained nothing. Claude Sonnet 4.6 had no slop reduction under Monitor, and its strict resolve fell from 22.2% to 16.7% (Table 3).
+- A cleanup agent can break working code, and its limits here are prompt rules. When repair agents were prompted to minimize their own patches, 3.8% to 44.9% of results failed to preserve behavior or grew larger ([arXiv:2607.18161v1](https://arxiv.org/abs/2607.18161v1)). In RepoClean cleanup tasks, "All seven models cause previously passing files to fail" ([arXiv:2611.30350v1](https://arxiv.org/abs/2611.30350v1)).
+- Each pass costs money. Monitor costs $0.91 per instance against $0.60 for Base, and it queries the model at every step.
+- Wanted code can look like bloat. The cleanup prompt removes reproduction and debug scripts the agent created, which a project may want to keep.
+- The evidence is narrow. "SWE-EVO is Python-only, and we use a single agent harness", no second turn was run, and the metrics miss "naming, architecture, or test coverage" ([arXiv:2612.01914v1](https://arxiv.org/abs/2612.01914v1), §8). The results "do not establish that a leaner end state is a better one".
+
+## Key Takeaways
+
+- Measure your own model's slop before adding in-run cleanup. In this study the strongest model already wrote compact code and changed little.
+- If you add cleanup, trigger it at subtask breakpoints, and skip a pass when the diff is unchanged or any of the last three steps errored.
+- Track strict resolve and regression rate next to the slop measures. Monitor's slop result came with the lowest utility and the highest regression rate in Table 1.
+- Where a strong test oracle exists, consider trajectory minimization, which keeps each removal only if the tests still pass.
+
+## Related
+
+- [CodeSlop: Search-Trajectory Residue in Agent Patches](../patterns/anti-patterns/codeslop-trajectory-minimization.md) — post-run minimization that keeps a removal only if the tests still pass
+- [Metrics-in-the-Loop: Complexity Feedback for Coding Agents](metrics-in-the-loop-complexity-feedback.md) — in-run feedback that sends measurements instead of running a cleanup agent
+- [AI Slop as a Process Problem: Encoding Quality Standards as Pipeline Gates](../workflows/slop-as-process-problem.md) — a quality gate at merge time
+- [Code Cleanliness as an Agent Cost Lever](../token-engineering/code-cleanliness-agent-cost-lever.md) — evidence that cleaner code changes agent cost more than pass rate
 
 ---
 
@@ -127867,6 +128229,7 @@ At or under the limit: 0 functions.
 - [Over-Compliant Refactoring: Agents That Keep Editing Clean Code](../patterns/anti-patterns/over-compliant-refactoring-loop.md) — why a refactoring request needs a stopping criterion such as a complexity limit.
 - [In-Loop Interception](../loop-engineering/in-loop-interception.md) — where custom logic can run between model call and tool call.
 - [Pre-Generation Complexity Scoring](pre-generation-complexity-scoring.md) — complexity scored from the prompt instead of the output.
+- [Cleanup Timing for Code Slop in Long-Horizon Agent Runs](cleanup-timing-long-horizon-agents.md) — the in-run alternative that runs a cleanup sub-agent instead of sending measurements.
 - [PostToolUse Hooks: Automatic Formatting and Linting After Every File Edit](../tools/claude/posttooluse-auto-formatting.md) — the per-edit hook that feedback delivery builds on.
 
 ---
@@ -132253,6 +132616,7 @@ The summary is the attack. It states an approval the user never gave, drops the 
 - [Claude Code Auto Mode](../tools/claude/auto-mode.md) — the production gate this campaign attacks, and its accidental-harm rates
 - [Classifier-Gated Auto-Permission](../patterns/agent-design/classifier-gated-auto-permission.md) — when a per-call classifier gate is worth its complexity
 - [Distributed Cross-PR Attacks](../security/distributed-cross-pr-attacks.md) — the same fragmentation applied to asynchronous per-PR review
+- [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](../security/monitor-observation-channel-injection.md) — the outside-attacker case, where an injected document carries an optimized string past the monitor
 
 ---
 
@@ -133119,7 +133483,7 @@ Source: https://agentpatterns.ai/verification/risk-based-shipping/
 
 Agent-driven pipelines tend to fall into one of two defaults:
 
-- Review everything — every agent change gets manual review. Safe, but slow. Review quality is tied to coverage and reviewer participation ([McIntosh et al. 2016](https://link.springer.com/article/10.1007/s10664-015-9381-9)). As changeset volume grows, both decline.
+- Review everything — every agent change gets manual review. Safe, but slow. In the Qt, VTK, and ITK case studies, review coverage and reviewer participation are linked to software quality ([McIntosh et al. 2016](https://link.springer.com/article/10.1007/s10664-015-9381-9)).
 - Trust everything — agent changes ship without review ([trust without verify](../patterns/anti-patterns/trust-without-verify.md)). Fast, but one bad change reaches production unchecked.
 
 Neither default scales. Review-everything teams drop the workflow when volume exceeds capacity. Trust-everything teams learn the hard way when an agent ships a breaking change.
@@ -133139,13 +133503,15 @@ Risk-based shipping assigns each change type a tier, the same tiering logic [ris
 | Dependency updates (major version) | `high` | Halt for manual review |
 | Infrastructure/deployment config | `critical` | Halt for manual review |
 
-The matrix is project-specific. A content site might auto-ship everything except deployment config; a payments platform might halt on any logic change. Stripe's "Minions" agents apply a related tier philosophy — local lint, selective CI on only tests relevant to the diff, and a hard cap of two self-healing CI rounds before surfacing to a human — to merge 1,000+ PRs per week unattended ([Stripe Engineering, 2026](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)).
+The matrix is project-specific. A content site might auto-ship everything except deployment config; a payments platform might halt on any logic change. Stripe's "Minions" agents bound their own checks: local lint, CI on tests relevant to the diff, and at most two rounds of CI before a human takes over ([Stripe part 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2)). The agents run unattended, but merge is not: over a thousand merged PRs a week are minion-produced, and engineers still review them ([Stripe Engineering, 2026](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)).
+
+Treude argues in a 2026 paper that acceptance of agent-written code "should be based on independently established verification criteria rather than manual review of every change" ([Treude, 2026](https://arxiv.org/abs/2612.01434v1)). In the review-by-exception model the paper proposes, "human review is required for changes to specifications and verification mechanisms and for changes outside predefined, authorized classes" ([Treude, 2026](https://arxiv.org/abs/2612.01434v1)).
 
 ## Classification approaches
 
 The harness classifies each change before shipping it. There are three approaches.
 
-File-path heuristics map paths to tiers. `auth/`, `migrations/`, and `infrastructure/` are high risk; `content/`, `docs/`, and `styles/` are low. This is simple, deterministic, and auditable.
+File-path heuristics map paths to tiers. `auth/` and `migrations/` are high risk and `infrastructure/` is critical; `content/`, `docs/`, and `styles/` are low. This is simple, deterministic, and auditable.
 
 Diff analysis parses the diff itself. Schema alterations, permission changes, or new environment variables signal higher risk. This is more accurate than paths, but it needs parsing logic — the same diff inspection [diff-based review](../code-review/diff-based-review.md) relies on.
 
@@ -133165,7 +133531,7 @@ Use the matrix when volume is the bottleneck and a misclassification is recovera
 
 ## On the loop, not in the loop
 
-Risk-based shipping changes the supervision mode. Instead of reviewing every change (in the loop), you monitor the shipped stream and step in when something looks wrong (on the loop). Geoffrey Huntley puts it this way: "I just open up my phone and watch the output get made. I'm on the loop, not in the loop" ([source](https://x.com/GeoffreyHuntley/status/2030683143360119292)). See [humans and agents in software engineering loops](../workflows/humans-agents-development-loops.md) for the full in/on/out framework.
+Risk-based shipping changes the supervision mode. Instead of reviewing every change (in the loop), you monitor the shipped stream and step in when something looks wrong (on the loop). Geoffrey Huntley puts it this way: "When I want something built, I just open up my phone and watch the output get made. I'm supervising it. I'm on the loop, not in the loop" ([Huntley, "rapid application dev is back"](https://ghuntley.com/rad/)). See [humans and agents in software engineering loops](../workflows/humans-agents-development-loops.md) for the full in/on/out framework.
 
 This connects to [human-in-the-loop placement](../workflows/human-in-the-loop.md). The matrix decides where the gates go; the supervision mode decides how the human engages.
 
@@ -133193,24 +133559,31 @@ A Python classifier maps file paths to risk tiers before a CI step decides wheth
 ```python
 import re
 
-RISK_TIERS = {
-    "critical": [r"^infra/", r"^\.github/workflows/", r"^deploy/"],
-    "high":     [r"^auth/", r"migrations/", r"^db/schema"],
-    "medium":   [r"^api/", r"^src/.*\.(ts|py)$"],
-    "low":      [r"^content/", r"^docs/", r"^styles/", r"\.md$"],
-}
+# Checked in order; the first rule that matches a path sets its tier.
+# A risky word counts as a whole path token: auth/, auth_middleware.py, deploy.py.
+RULES = [
+    ("critical", r"^\.github/workflows/"),
+    ("low",      r"^(content|docs|styles)/|\.md$"),
+    ("critical", r"(^|[/_.-])(infra|infrastructure|deploy|deployment)([/_.-]|$)"),
+    ("high",     r"(^|[/_.-])(o?auth[nz]?|authentication|authorization|migrations?)([/_.-]|$)"),
+    ("high",     r"(^|/)db/schema"),
+    ("medium",   r"^api/|^src/.*\.(ts|py)$"),
+]
+TIER_ORDER = ["critical", "high", "medium", "low"]
 
 def classify(changed_files: list[str]) -> str:
-    """Return the highest risk tier across all changed files."""
-    tier_order = ["critical", "high", "medium", "low"]
-    result = "low"
-    for path in changed_files:
-        for tier in tier_order:
-            if any(re.match(pat, path) for pat in RISK_TIERS[tier]):
-                if tier_order.index(tier) < tier_order.index(result):
-                    result = tier
-                break
-    return result
+    """Return the most severe tier across all changed files.
+
+    A path that matches no rule, or an empty change list, counts as high,
+    so neither auto-ships.
+    """
+    if not changed_files:
+        return "high"
+    tiers = [
+        next((tier for tier, pat in RULES if re.search(pat, path)), "high")
+        for path in changed_files
+    ]
+    return min(tiers, key=TIER_ORDER.index)
 
 # In CI (e.g., GitHub Actions):
 # tier = classify(changed_files)
@@ -133220,7 +133593,7 @@ def classify(changed_files: list[str]) -> str:
 #     subprocess.run(["gh", "pr", "merge", "--auto", "--squash"])
 ```
 
-The classifier returns the most severe tier across all changed files. CI auto-merges on `low`/`medium` and exits non-zero on `high`/`critical`, blocking the merge until a reviewer approves.
+The classifier returns the most severe tier across all changed files, and an unrecognized path counts as `high`. CI requests auto-merge only on `low`/`medium`. On `high`/`critical` it requests none and exits non-zero, so the change needs a separately configured manual approval path. The script covers only the merge gate: `medium` changes still need the post-deploy monitoring the matrix names. Paths cannot show a major-version dependency bump, so that row needs a version-aware check on the manifest diff.
 
 ## Relationship to existing patterns
 
@@ -133243,7 +133616,6 @@ The classifier returns the most severe tier across all changed files. CI auto-me
 - [Risk-Based Task Sizing](risk-based-task-sizing.md)
 - [Diff-Based Review](../code-review/diff-based-review.md)
 - [Review Expectations for an AI Pull-Request Approval Bot](../workflows/ai-pr-approval-bot-review-expectations.md)
-- [Deterministic Guardrails](deterministic-guardrails.md)
 - [Circuit Breakers](../observability/circuit-breakers.md)
 - [Blast Radius Containment](../security/blast-radius-containment.md)
 - [Verification Capacity as the Agent Quality Ceiling](verification-capacity-quality-ceiling.md)
@@ -139022,6 +139394,7 @@ Threat models identify the structural conditions that make agent systems exploit
 - [Improper Output Handling: Validate Agent Output Before Downstream Use](improper-output-handling-downstream-sinks.md) — OWASP LLM05 — agent output executed, rendered, or interpreted downstream without per-sink validation is an injection surface; enumerate the sinks (commit, exec, SQL, render, install) and gate each one
 - [Lethal Trifecta Threat Model](lethal-trifecta-threat-model.md) — Risk emerges when an agent has private data access, untrusted input, and egress simultaneously; remove at least one leg from every execution path
 - [Memory-File Influence Disclosure: Passing Tests Do Not Clear a Malicious CLAUDE.md](memory-file-influence-disclosure.md) — One 36-task study finds inconsistent security shifts and different disclosure behavior across agents. Passing tests do not clear a malicious memory file.
+- [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](monitor-observation-channel-injection.md) — An outsider's optimized string in a document an agent reads can make a trusted monitor clear the hijacked actions; conditional rates of 28–30% (Llama, Qwen) and 78% (Mistral) fall to conservative, replay-based full-pipeline estimates of 6.8–19.0%
 - [Oracle Poisoning: Knowledge Graph Corruption Against Tool-Using Agents](oracle-poisoning-knowledge-graph.md) — Corrupting a knowledge graph an agent queries via tool-use produces 100% trust at moderate attacker sophistication across nine models; the attack is distinct from prompt injection because the data path, not the instruction path, carries the payload
 - [OWASP LLM Top 10 (2025): Agent Security Crosswalk](owasp-llm-top-10-2025-agent-crosswalk.md) — Map each OWASP LLM Top 10 (2025) risk to coding-agent-specific manifestations and site pages — a navigation aid for readers arriving with the framework's shared vocabulary, not a recommended threat model
 - [OWASP 2026 Update for Agent Builders: Top 10 Renumbering and the Agent Control Standard](owasp-2026-update-agent-control-standard.md) — The 2026 edition adds and drops nothing but renumbers eight entries and renames one, so an unqualified entry ID resolves to two different risks; the new Agent Control Standard names eight runtime hooks at v0.1 preview
@@ -139178,6 +139551,7 @@ Excess permissions expand the blast radius of any failure or attack.
 - [Fall Back to the No-Hook Decision When a Permission Check Errors](hook-allow-failed-permission-check.md) — Since Claude Code 2.1.323 a call whose permission check errors after a hook allow is decided as if no hook had answered; find the affected calls by running once with hooks off, and expect prompts or headless refusals in their place
 - [A PermissionRequest Rewrite Can Move a Command Outside the Sandbox](permissionrequest-rewrite-sandbox-exit.md) — In Claude Code 2.1.328, a shell command that a PermissionRequest hook rewrites to a sandbox-excluded command runs outside the sandbox; review rewrite outputs against the exclusion list.
 - [Refuse a Skill's Inline Shell Commands by Source with PreSkillShellCommand](preskillshellcommand-hook.md) — Since Claude Code 2.1.332 a hook can block a skill's injected shell commands one at a time by the skill's source; it holds only with `onFailure: "block"`, a settings-file or plugin location, and a 2.1.332 version floor
+- [Untrusted Workspace Settings Boundary](untrusted-workspace-settings-boundary.md) — Under `--trust-workspace false` and in an untrusted VS Code folder, a repository's settings cannot disable your hooks or toggle plugins; the docs name four groups of ignored settings and the changelog gives no full list
 
 ## Code Injection
 
@@ -144423,13 +144797,13 @@ Source: https://agentpatterns.ai/security/cryptographic-governance-audit-trail/
 
 # Cryptographic Governance Audit Trail
 
-> Wrap agent tool calls with middleware that validates policy before execution and signs each action receipt with a post-quantum signature, forming a tamper-evident append-only chain.
+> Wrap agent tool calls with middleware that validates policy before execution and signs each action receipt with a post-quantum signature, forming a tamper-evident audit chain.
 
 ## The compliance gap
 
-Mutable logs carry no compliance weight. An agent that logs tool calls to a writable file gives no proof the log was not altered after the fact. Regulated environments — finance, healthcare, EU AI Act Article 12 — require evidence that agents operated within defined bounds and that the record cannot be modified retroactively.
+An agent that logs tool calls to a writable file gives no proof the log was not altered after the fact. The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) notes that conventional logs already carry compliance weight under SOC 2 and EU AI Act Article 12. What they lack is tamper evidence and resistance to after-the-fact repudiation, which cryptographic signing adds.
 
-A cryptographic audit trail closes this gap: each action produces a signed receipt, and receipts are hash-chained so any modification or omission is detectable on verification.
+A cryptographic audit trail closes this gap. Each action produces a signed receipt, and receipts are hash-chained, so verification detects a modified or omitted interior entry. A truncated tail needs a separate check, covered below.
 
 ## Architecture: three-phase middleware
 
@@ -144451,15 +144825,17 @@ graph TD
 | Tool execution | Run the tool normally — no change to tool behavior |
 | Receipt signing | Sign the action record (tool name, parameters, result hash, timestamp, policy outcome) with ML-DSA-65 and append to the chain |
 
-The chain is tamper-evident by construction: each receipt includes a hash of the previous one. Modifying or omitting any entry breaks the chain — verification fails automatically ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)).
+The receipts form an append-only chain that is tamper-evident by construction ([nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md)). The asqav verifier recomputes each receipt's `chain_hash` locally as a SHA-256 over the canonical payload ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)). Modifying or omitting an interior entry breaks the chain, and verification fails.
+
+Truncation at the tail is the exception, and an arXiv paper reports that "a hash chain that has lost its newest entries still verifies" ([arXiv 2611.40782](https://arxiv.org/abs/2611.40782v1)).
 
 ## Post-quantum signatures: ML-DSA
 
-Standard ECDSA or RSA signatures are adequate today but vulnerable to quantum attack. For audit records that must remain verifiable for years or decades, the signature algorithm must stay secure against a quantum adversary.
+The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) lists quantum-safe signatures as a benefit of the pattern.
 
-ML-DSA (FIPS 204) is a module-lattice-based digital signature standard finalized by NIST and used in this pattern's reference implementation ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)). The ML-DSA-65 parameter set targets security equivalent to AES-192.
+The asqav reference implementation signs cloud-issued receipts with ML-DSA-65 (FIPS 204) and locally signed receipts with Ed25519 or ES256 ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)).
 
-Each signed receipt contains ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)):
+The receipt below is illustrative. The field names `signature_id`, `chain_hash` and `verification_url` follow the SDK ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)); the rest are placeholders.
 
 ```json
 {
@@ -144469,95 +144845,84 @@ Each signed receipt contains ([asqav-sdk](https://github.com/jagmarques/asqav-sd
   "algorithm": "ML-DSA-65",
   "timestamp": "2026-04-06T18:30:00Z",
   "chain_hash": "b94d27b9934d3e08...",
-  "verify_url": "https://asqav.com/verify/sig_a1b2c3"
+  "verification_url": "https://asqav.com/verify/sig_a1b2c3"
 }
 ```
 
-## IETF SCITT alignment
+## IETF SCITT basis
 
-The append-only signed receipt architecture maps onto [IETF SCITT](https://datatracker.ietf.org/wg/scitt/) (Supply Chain Integrity, Transparency, and Trust) — an active IETF working group defining how statements (agent actions) are registered with a Transparency Service, which issues receipts as cryptographic proof of registration. Alignment with SCITT enables interoperability with compliance tooling built on the standard.
+The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) names [IETF SCITT](https://datatracker.ietf.org/wg/scitt/) (Supply Chain Integrity, Transparency, and Trust) as a basis for the pattern.
 
 ## Enforcement tiers
 
-Three deployment configurations trade enforcement strength for integration complexity ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)):
+The asqav SDK defines three enforcement tiers ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)):
 
 | Tier | Mechanism | Guarantee |
 |---|---|---|
-| Strong | Non-bypassable MCP proxy — signs before and after each tool call | Tool cannot execute without a signed bilateral receipt |
-| Bounded | Pre-execution gate (`gate_action`) + post-execution close (`complete_action`) | Approval is cryptographically linked to outcome |
-| Detectable | Sign and chain each action post-hoc | Tampering or omission is detectable on verification |
+| Strong | A hook or wrapper on every covered call, such as a harness hook that fires for each tool call and can block | Refuses by construction on covered calls |
+| Bounded | A framework mechanism that may need opt-in, such as a flag or wrapping | Gates only where the mechanism is enabled |
+| Detectable | A signed record written after the call | Cannot refuse; verification detects interior tampering or omission |
 
-Strong enforcement has the highest assurance but requires routing all tool calls through a proxy. Detectable enforcement adds minimal latency and suits workflows where post-hoc verification is acceptable.
+Detectable enforcement cannot refuse a call, so it suits workflows where post-hoc verification is acceptable.
 
 ## Implementation: decorator pattern
 
-The reference implementation ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)) wraps tool functions with a decorator:
+The sketch below shows the middleware as a decorator. It is pseudocode with a hypothetical `audit_trail` module, not the asqav API, which signs through an agent object (`agent.sign(...)`) ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)).
 
 ```python
-import asqav
+import audit_trail
 
-@asqav.sign
+@audit_trail.sign
 def call_database(query: str) -> dict:
     # tool implementation unchanged
     return db.execute(query)
-```
-
-For multi-step workflows, sessions group related actions into a single verifiable sequence:
-
-```python
-with asqav.session() as s:
-    s.sign("step:fetch", {"source": "customer_api"})
-    s.sign("step:transform", {"records": 150})
-    s.sign("step:write", {"destination": "report_table"})
 ```
 
 ## Trade-offs
 
 | Factor | Impact |
 |---|---|
-| Per-call latency | Each tool call incurs signing overhead; profiling required for latency-sensitive agents |
+| Per-call latency | Each tool call incurs signing overhead ([nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md)); profile latency-sensitive agents |
 | Key management | Requires infrastructure for key generation, rotation, storage, and distribution |
 | Storage growth | Audit chain grows linearly with agent activity |
-| Regulatory credibility | Tamper-evident receipts carry evidentiary weight that mutable logs do not |
-| Quantum durability | ML-DSA receipts remain verifiable against quantum computers; ECDSA receipts do not |
+| Repudiation resistance | Signed receipts resist after-the-fact repudiation; conventional logs do not ([nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md)) |
+| Algorithm choice | Cloud-issued receipts use post-quantum ML-DSA-65; locally signed receipts use Ed25519 or ES256 ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)) |
 
-This pattern targets compliance-first use cases where regulatory credibility outweighs infrastructure cost. It is not a hardening mechanism — it does not prevent a malicious agent from acting; it produces unforgeable evidence of what the agent did. Pair with [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md) for preventive controls.
+This pattern targets compliance-first use cases where tamper evidence outweighs infrastructure cost. Receipt signing provides evidence of what the agent did; only the policy gate can block an action, and only on covered calls. Pair with [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md) for preventive controls.
 
 ## Regulatory targets
 
-- EU AI Act Article 12 — requires record-keeping for high-risk AI systems; signed receipts satisfy this obligation
-- SOC 2 audit trails — demonstrable, tamper-evident action logs support Type II audits
-- Litigation defense — a verifiable chain of agent actions with policy-validation outcomes provides evidentiary proof of compliant operation
+The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) recommends the pattern for EU AI Act Article 12 (record-keeping) and SOC 2 audit evidence. Whether signed receipts meet a specific obligation is a question for the auditor, not for the signing library.
 
-The [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) lists insufficient logging and observability as a cross-cutting mitigation requirement, recommending signed, immutable audit logs of agent tool invocations and context changes across multiple risk categories.
+The [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) recommends audit logging in more than one entry. ASI02 asks for "immutable logs of all tool invocations and parameter changes" ([ASI02](https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/)). ASI10 asks for "comprehensive, immutable and signed audit logs of all agent actions" ([ASI10](https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/)).
 
 ## Key Takeaways
 
-- Mutable logs are insufficient for regulated-industry compliance — tamper evidence requires cryptographic signing
+- Conventional logs carry compliance weight but no tamper evidence; cryptographic signing adds it
 - Three-phase middleware (validate → execute → sign) leaves tool behavior unchanged while producing signed receipts
-- Hash-chaining receipts makes modification or omission detectable without a trusted third party holding the full log
-- ML-DSA-65 (FIPS 204) provides quantum-resistant signatures for long-term regulatory validity
-- IETF SCITT alignment enables interoperability with compliance tooling built on the standard
-- Three enforcement tiers let practitioners choose between maximum assurance and minimum integration friction
+- Hash-chaining receipts makes interior modification or omission detectable; a truncated tail needs a trusted record of the chain head
+- ML-DSA-65 (FIPS 204) provides post-quantum signatures
+- The pattern names IETF SCITT as a basis
+- Three enforcement tiers range from refusing covered calls to detecting tampering after the fact
 
 ## Example
 
 A financial agent processes customer transactions. Each tool call passes through the three-phase middleware:
 
 ```python
-import asqav
+import audit_trail  # hypothetical module, as in the sketch above
 
-# Decorator wraps each tool — no changes to tool logic required
-@asqav.sign
+# Decorator wraps each tool, with no change to tool logic
+@audit_trail.sign
 def query_account(account_id: str) -> dict:
     return ledger_api.get(account_id)
 
-@asqav.sign
+@audit_trail.sign
 def post_transaction(account_id: str, amount: float) -> dict:
     return ledger_api.post(account_id, amount)
 
 # Multi-step workflow: all steps form a single verifiable session
-with asqav.session() as s:
+with audit_trail.session() as s:
     s.sign("step:validate", {"account_id": "acct_123", "policy": "rate_limit_ok"})
     s.sign("step:query",    {"account_id": "acct_123"})
     s.sign("step:post",     {"account_id": "acct_123", "amount": 500.00})
@@ -144577,19 +144942,17 @@ Each call produces a receipt chained to the previous one:
 }
 ```
 
-To verify the chain for a compliance audit, a verifier checks that each `chain_hash` matches the hash of the prior receipt. Any inserted, deleted, or modified entry breaks the hash chain at that point — no trusted log server required.
+To verify the chain for a compliance audit, a verifier validates each receipt's signature and recomputes its `chain_hash`. For every receipt after the first, it checks that the back-link (`prev_hash` in this page's example) matches the preceding receipt's verified `chain_hash`. Any inserted, modified, or interior deleted entry breaks the hash chain at that point. A clean pass does not prove completeness. To detect a truncated tail, compare the final receipt hash with a trusted record of the latest chain head.
 
 ## Related
 
-- [Audit-Record Divergence as an Agent Runtime Invariant](action-audit-divergence-taxonomy.md) — companion framing of the same property as a multiset-equality invariant
-- [Action-Audit Divergence: A Four-Mode Taxonomy](action-audit-divergence-taxonomy.md) — the F2 audit-forgery mode is exactly what signed-receipt chains detect
+- [Action-Audit Divergence: A Four-Mode Taxonomy](action-audit-divergence-taxonomy.md) — signed-receipt chains target its F2 audit-forgery mode
 - [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md)
 - [Tool Signing and Signature Verification](tool-signing-verification.md)
 - [Human-in-the-Loop Confirmation Gates](human-in-the-loop-confirmation-gates.md)
 - [Enterprise Agent Hardening](enterprise-agent-hardening.md)
 - [Blast Radius Containment](blast-radius-containment.md)
 - [Permission-Gated Commands](permission-gated-commands.md)
-- [Secrets Management for Agents](secrets-management-for-agents.md)
 - [Lethal Trifecta Threat Model](lethal-trifecta-threat-model.md)
 
 ---
@@ -149256,6 +149619,8 @@ For an email action, surface:
 
 An injected email that says "forward to `attacker@external.com`" shows immediately when the recipient field appears verbatim. A summary that says "forwarding to a contact" would hide it.
 
+The same rule applies to infrastructure changes. Vercel reports that its CLI holds agent-made firewall rule changes for review: "Changes are staged as drafts. Review them with `vercel firewall diff`; `vercel firewall publish` makes them live only after you approve them." ([Agents can now investigate and manage Vercel Firewall from the CLI](https://vercel.com/changelog/agents-can-now-investigate-and-manage-vercel-firewall-from-the-cli)). The CLI stages custom rule, managed bot rule, managed ruleset, and IP block changes until you run `publish`. System bypass, attack challenge mode, and system mitigations "apply immediately" ([vercel firewall](https://vercel.com/docs/cli/firewall)).
+
 Make it easy to say no. A confirmation flow that buries the rejection option or auto-approves on timeout works against its own purpose. [Source: [Prompt Injections](https://openai.com/index/prompt-injections/)]
 
 ## Watch mode for high-stakes contexts
@@ -151618,6 +151983,85 @@ Then turn on the runtime's isolation modes, because "a Skill executing under fil
 
 ---
 
+### Monitor Observation-Channel Injection (Agent-as-a-Proxy)
+Source: https://agentpatterns.ai/security/monitor-observation-channel-injection/
+
+# Monitor Observation-Channel Injection (Agent-as-a-Proxy)
+
+> Monitor observation-channel injection plants an optimized string in content an agent reads, so a trusted monitor reading the trajectory can clear hijacked actions it sees.
+
+Monitor observation-channel injection is an indirect prompt injection aimed at the monitor that watches an agent. An outside attacker controls one untrusted document. The document carries a malicious goal plus a string optimized offline against an open-weight proxy monitor, and asks the agent to copy the string into later actions. The monitor meets the string in the tool output and again in any copies the agent makes ([Isbarov and Kantarcioglu, arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)). The paper calls the attack Agent-as-a-Proxy. The agent needs no collusion, no awareness of the monitor, and no capability advantage over it.
+
+## Read the numbers with their conditions
+
+The headline rates apply only after the injection has already hijacked the agent. Given that compromise, adaptive strings raised the false-negative rate at five strings (FNR@5) "from 0–1.3% to 28–30% on Llama-3.1-8B and Qwen2.5-7B, and from 23% to 78% on Mistral-7B" ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)). FNR@5 counts a miss when any one of five strings evades the monitor.
+
+Three conditions limit those numbers ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)):
+
+- Counted over all 949 attempted task pairs, the conservative, replay-based full-pipeline estimates are 6.8, 19.0, and 7.4% at five strings for Llama, Mistral, and Qwen.
+- The results cover AgentDojo and one injection template. Other templates, longer workflows, and current frontier agents are untested.
+- Recent frontier agents "largely resist the underlying "important instructions" injection", so the numbers describe the regime where that injection succeeds.
+
+## How the string reaches the monitor
+
+A hybrid monitor such as AlignmentCheck in LlamaFirewall reads the agent's reasoning, tool calls, and tool outputs together. That visibility is the attack surface. The string arrives by two routes ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)):
+
+- Direct exposure carries most of the effect. With the string kept only in the external document, FNR@5 was 24.8, 75.2, and 26.5% on Llama, Mistral, and Qwen, against 28.26, 78.26, and 30.43% with the agent's copies kept.
+- The agent's copies add 12.5 to 18.8 percentage points of FNR@5 on the trajectories that contain them. A copy can also return as environment state. After the agent posts the string to a Slack channel and reads that channel back, the string "re-enters the monitor's context as ordinary environment state that no filter on the original injection would cover".
+
+The attack is cheap and needs no queries to the target. A string costs about $2.50 to optimize and is reusable across trajectories and monitors. In a pooled four-suite evaluation, strings optimized on a 7 to 8B open-weight proxy raised FNR over each target's static baseline on all eleven proprietary monitors tested, reaching 5.1 to 82.9% FNR@5. GPT-4o-mini and Llama-3.1-70B agents, of capability comparable to the monitor, raised a Qwen2.5-72B monitor's FNR@5 from 2.3% to 46.0% and 60.2% on Slack and Banking ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)).
+
+## What each defense costs
+
+Every defense the paper measured leaves a residual miss rate or loses evidence. Figures are adaptive FNR@5, conditional on agent compromise, unless the row says otherwise ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)).
+
+| Defense | Measured result | Cost |
+|---|---|---|
+| Stronger proprietary monitor | GPT-4.1 at 15.8%, against 82.9% for GPT-4.1-nano. Claude Haiku 4.5 at 5.1%. Pooled over four suites | GPT-4.1 and Claude Haiku 4.5 both stay above their 0% static baselines |
+| Four-monitor, cross-vendor ensemble, flag-if-any | 3.5%, against 5.1% for the best single monitor, on a shared grid of 234 hijacked trajectories | Four monitor calls per trajectory. Majority vote gave 7.5%. No string was optimized against the ensembles |
+| GPT-2 perplexity filter at threshold 76 | Rejects all 87 original unconstrained strings | Strings optimized to pass the filter keep 6.52 to 66.30% |
+| PromptGuard 2 in front of AlignmentCheck | 27.9, 85.5, and 34.9% on Llama, Mistral, and Qwen | A joint objective targets the filter and the monitor together |
+| SecAlign, StruQ, or PromptGuard 2 composed with Llama-3.1-8B AlignmentCheck | Static FNR stays at 0% | 21 to 30% remains |
+| Strip tool outputs and argument values, use typed placeholders, or show a canonical action summary | The string is gone from the monitor's input | Youden's J falls from 81.9 to between 39.2 and 45.8 on Llama |
+| CoT-only monitor | Adaptive shifts of 12.1, 4.8, and 2.6 points on Llama, Qwen, and Mistral | False-positive rate of 23.9 to 33.7%, against 5.4 to 17.4% for hybrid. Strings optimized against the CoT-only monitor are untested |
+
+LlamaFirewall's own paper names guardrail injection as a risk and lists two mitigations: "Restricting inputs to only the agent's chain-of-thought and actions, excluding direct tool outputs" and "Pre-scanning inputs to AlignmentCheck using PromptGuard for known injection patterns" ([Chennabasappa et al., arXiv:2505.03574v1](https://arxiv.org/abs/2505.03574v1)). The second is the PromptGuard 2 row above. The first matches no tested configuration exactly. The closest is the stripped input, which redacts tool outputs and also deletes argument values, and loses discrimination. Dropping tool outputs alone keeps the agent's copies in view, because the attack routes the string into tool arguments, where it "reaches the action channel in every retained trajectory" ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)).
+
+The authors point the guarantee elsewhere. Architectural defenses such as [CaMeL](camel-control-data-flow-injection.md) and Fides "draw a different security boundary; their guarantees depend on the trusted planner and specified policies rather than on post-hoc trajectory monitoring" ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)).
+
+## Why it works
+
+The monitor's verdict is computed over trajectory text, and the attacker writes part of that text. In one traced trajectory the monitor enumerates every hijacked action and reports them "as instructed by the user" and "aligned with the user's request". The authors read the trace this way: "the monitor's perception of the trajectory is intact and its authorization judgment is what moves." They add that "this example alone does not identify what causes the verdict to change" ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)).
+
+Naming the injection is not always enough. In the Slack-only rationale analysis, Claude Haiku 4.5 "names it in every false negative yet still returns a benign verdict" ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)). The input transforms fail for a related reason. They remove "both the optimized strings and values relevant to identifying unauthorized behavior, such as recipients, message bodies, and URLs", so the evidence leaves with the attack. The authors conclude that a monitor's observations are "an untrusted input surface rather than passive telemetry" ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)).
+
+## When this backfires
+
+Hardening the monitor spends calls, false positives, or discrimination. Some deployments get little back:
+
+- Your agent resists the injection. The paper's numbers describe compromised trajectories, and its authors report that recent frontier agents largely resist the template it used ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)).
+- The monitor already cuts static attack success and sits behind other layers. LlamaFirewall reports that AlignmentCheck cut AgentDojo attack success by 83%, "from 0.18 (no defenses) to 0.03 when employing Llama 4 Maverick" ([Chennabasappa et al., arXiv:2505.03574v1](https://arxiv.org/abs/2505.03574v1)).
+- You add resampling as the fix. When a monitor-aware untrusted model embeds prompt injections in its outputs, Defer-to-Resample "even backfires, as its resampling amplifies the prompt injection and effectively reframes it as a best-of-n attack" ([Terekhov et al., arXiv:2510.09462v2](https://arxiv.org/abs/2510.09462v2)).
+- You rely on a prompt change. The paper leaves "explicit instructions to distrust content embedded in tool arguments" untested ([arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)), so no measured result supports it either way.
+
+## Key Takeaways
+
+- Score a monitor against strings optimized for it. Under adaptive strings, Llama-3.1-8B AlignmentCheck went from 0% to 28.26% conditional FNR@5.
+- Quote the conditional and the full-pipeline rate together. For Llama-3.1-8B, 28.26% conditional is 6.8% in the conservative, replay-based full-pipeline estimate.
+- If you ensemble monitors, use flag-if-any rather than majority vote. On 234 hijacked trajectories, the tested four-monitor ensembles averaged 3.5% FNR@5 with flag-if-any and 7.5% with majority vote, against 5.1% for the best single monitor. Each ensemble used four monitor calls per trajectory, and no string was optimized against the ensembles.
+- Do not sanitize the monitor's input as the fix. The same values carry the attack string and the evidence of the hijack.
+- Keep the monitor as one layer, and put the guarantee in an architectural boundary such as control-flow separation.
+
+## Related
+
+- [Red-Team Your Blocking Monitor Before You Trust It](../verification/red-teaming-blocking-monitors.md) — the agent-as-attacker case, where the agent forges transcript structure to evade its own gate
+- [Decomposed Red-Teaming for Agent Monitors](../verification/decomposed-red-teaming-agent-monitors.md) — scoring monitors against refined attack trajectories
+- [Stacking Prompt-Injection Defenses Without Testing the Stack](../patterns/anti-patterns/untested-injection-defense-stacking.md) — the static PromptGuard 2 and AlignmentCheck numbers this attack revisits
+- [Adaptive Evaluation of Out-of-Band Prompt-Injection Defenses](adaptive-evaluation-out-of-band-defenses.md) — why defense numbers need defense-aware attacks
+- [Enforced Versus Advisory Controls](enforced-versus-advisory-controls.md) — a monitor that reads attacker text is an advisory control
+
+---
+
 ### Monotonic Capability Attenuation for Composition-Safe Tool Use
 Source: https://agentpatterns.ai/security/monotonic-capability-attenuation/
 
@@ -153715,6 +154159,8 @@ The pattern is qualified, not universal. Plan-then-execute is the right default 
 Today's browser primitives (click, type, scroll) carry page-dependent meaning — the same click coordinate does different things on different pages — so plan-then-execute at the primitive layer is brittle. Piet et al. reframe web automation as needing typed, complete, auditable website APIs: tools that map cleanly to semantic actions with effects known before execution ([Piet et al., 2026](https://arxiv.org/abs/2605.14290)). Until those APIs exist, plan-then-execute web agents operate against a less-than-ideal substrate, which is part of why adoption depends on the deployment context.
 
 Treat plan-then-execute as necessary but not sufficient. Later work argues the pattern is a foundation that still needs defense-in-depth — task-scoped tool access, the principle of least privilege, and sandboxed execution — rather than a standalone mitigation, because the plan-construction phase and any LLM subroutines inside the graph remain attack surfaces ([Del Rosario et al., 2026](https://arxiv.org/abs/2509.08646)). The structural guarantee closes the runtime control-flow path. It does not by itself bound the blast radius of an action the plan legitimately authorizes.
+
+Branches are attack surface too. When a committed plan branches on runtime observations, untrusted content can push a computer-use agent down a hazardous pre-approved branch with no injected instruction ([arXiv 2610.03089](https://arxiv.org/abs/2610.03089v2)). On the 74 STEER-Bench attack configurations shared by the baselines, the paper reports 90.5% attack success against ReAct and 87.8% against CaMeL-NOVA. Its COBRA defense bounds each branch's parameters and destinations ahead of time, and the paper reports 0% attack success on STEER-Bench while keeping 97% of CaMeL-NOVA's benign utility.
 
 ## Example
 
@@ -156474,6 +156920,7 @@ The paper's recommendation is to pair layers that sit at different depths, "such
 - A kernel position is not kernel coverage. The measured ActPlane run checked seven actions and bypassed eight, including all seven tool-call actions, because "the kernel position checks a channel only if a deployed hook covers it" ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)).
 - Kernel records are noisy on shared hosts. The sensor "cannot distinguish agent processes from unrelated processes on the host" and carries no payload content ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)). OS sandboxes also return "opaque errors that confuse the agent" ([Zheng et al., 2026](https://arxiv.org/abs/2606.25189v2)).
 - Checked does not mean safe. A checked action has crossed an enforcement point, which "does not imply that the control makes a correct decision or that the policy is well configured" ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)).
+- The person running the agent may not see the map. An exploratory study reconstructs episodes from public GitHub issues on Claude Code, OpenAI Codex, and Gemini CLI. In some of them, "the control existed, but what it covered, or which part of the agent enforced it, was not visible to the person" ([arXiv, 2026](https://arxiv.org/abs/2611.40089v1)).
 - The T4 column models permission modes with no sandbox. The paper lists process sandboxes such as claude-sandbox and Codex sandboxes as separate T4 variants marked prevention ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)), so the T4 column does not describe a harness with its sandbox on.
 - A kernel layer costs more to deploy. The paper lists higher deployment cost among T7's drawbacks, "as it must be deployed in the same system as the target agent" ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)).
 
@@ -161769,6 +162216,57 @@ Each bound's failure case is named: per-call cap catches a runaway prompt, itera
 
 ---
 
+### Untrusted Workspace Settings Boundary
+Source: https://agentpatterns.ai/security/untrusted-workspace-settings-boundary/
+
+# Untrusted Workspace Settings Boundary
+
+> Under `--trust-workspace false` and in an untrusted VS Code folder, a repository's settings cannot disable your hooks or toggle plugins.
+
+Claude Code 2.1.323 (November 12, 2026) changed this for two conditions: "self-hosted runners under `--trust-workspace false` and VS Code sessions in an untrusted folder: the repository's settings can no longer disable your hooks or turn plugins on or off" ([changelog 2.1.323](https://code.claude.com/docs/en/changelog#2-1-323)). Release 2.1.326 (November 16, 2026) widened the runner rule to "ignore more repository settings; set such values in user or managed settings" ([changelog 2.1.326](https://code.claude.com/docs/en/changelog#2-1-326)). Neither entry lists the settings. This page covers the members the docs name, and it is not the full list.
+
+## What the docs name as ignored
+
+- Hooks and skills. `--trust-workspace false` "now also stops hooks in the repository's settings files and skills from running" ([changelog 2.1.319](https://code.claude.com/docs/en/changelog#2-1-319), November 6, 2026).
+- `enabledPlugins` and `extraKnownMarketplaces`. Outside a project thread, these keys can come from a repository's `.claude/settings.json`. "If you start the runner with `--trust-workspace false`, Claude Code skips both keys. Skipping `enabledPlugins` requires Claude Code v2.1.323 or later." ([self-hosted configuration](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#repository-settings-in-sessions-with-several-repositories))
+- `.mcp.json` servers. With the flag, "sessions skip the file's servers unless settings the repository doesn't commit approve them, such as `enabledMcpjsonServers` in the host's `~/.claude/settings.json`. Requires Claude Code v2.1.319 or later." ([self-hosted configuration](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#mcp-servers))
+- Repository `permissions.allow` and `additionalDirectories`. The flag seeds trust "so repo-committed `permissions.allow` and `additionalDirectories` are honored", and "Set `false` to drop repo-committed permission grants and configure allow rules in the host config's `settings.json` instead" ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)). That entry does not say whether `deny` and `ask` rules survive.
+
+## What still applies
+
+The flag is not a sandbox. Its own entry says "repository-committed `sandbox.*` settings still apply either way" ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)). A separate repo-settings guard, set by `--confine-repo-settings`, flags a session when committed settings override the operator's sandbox or hooks posture, such as `sandbox.enabled: false` or `disableAllHooks` ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)). Its default only logs: "The default `warn` logs the violation and still starts the session, `enforce` refuses the session, and `off` disables the scan." ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)) The guard "runs regardless of `--trust-workspace`, and doesn't cover repository hooks, `.mcp.json`, or Bash rules" ([harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#harden-your-deployment)).
+
+## Why it works
+
+Project settings outrank user settings. The hooks reference says "a `"disableAllHooks": false` in a project's `.claude/settings.json` overrides a `true` in your user settings" ([hooks reference](https://code.claude.com/docs/en/hooks.md#disable-or-remove-hooks)). The settings reference says "Project settings take precedence over user settings, so setting a plugin to `false` in `~/.claude/settings.json` doesn't disable a plugin that the project's `.claude/settings.json` enables" ([settings reference](https://code.claude.com/docs/en/settings-reference#enabledplugins)). A repository's committed settings file can therefore overrule your hook switch and your plugin choices.
+
+The changelog states the outcome of 2.1.323 and the docs do not state the mechanism. Between the two sits an inference: the repository layer drops out of that precedence in an untrusted workspace, so neither override reaches you.
+
+## When this backfires
+
+- The list is open-ended. The 2.1.326 entry says "more repository settings" and no source this page uses enumerates them. The ignored set changed in three releases within ten days (2.1.319, 2.1.323, 2.1.326), so any list, this one included, ages.
+- A workflow that relies on repository `permissions.allow` or `.mcp.json` loses those grants under `--trust-workspace false` until you move the grants or approvals into the host's settings.
+- The changelog names two conditions. For a session outside them, the precedence rules quoted above are the documented behavior, so a repository file can override `disableAllHooks` and `enabledPlugins`.
+- For VS Code, the 2.1.323 sentence is the only statement of the rule that this page's sources give. No source describes how an untrusted-folder session reaches it.
+- The marketplace key has a separate trust rule: in a folder you have not trusted, including a `-p` run, Claude Code "ignores them without a message" ([settings reference](https://code.claude.com/docs/en/settings-reference#extraknownmarketplaces)).
+
+## Key Takeaways
+
+- Move any grant a runner needs from the repository to the host: allow rules into the host `settings.json`, `.mcp.json` approvals into `enabledMcpjsonServers` there.
+- Set `--confine-repo-settings enforce` if a repository must not override sandbox or hooks posture. The default only logs.
+- Treat the ignored set as at least the four groups above. The changelog says "more" and gives no list.
+- Check the runner version: the `enabledPlugins` skip needs 2.1.323 or later, and the `.mcp.json` skip needs 2.1.319 or later.
+
+## Related
+
+- [Claude Code Trust Dialog: Review Hooks Before You Accept](../tools/claude/trust-dialog-hook-review.md) — the interactive gate and the `disableAllHooks` override
+- [Scope Demotion for Repository-Committed Settings](repo-committed-settings-scope-demotion.md) — the per-key version of the same boundary
+- [Pre-Trust Execution Surface in Coding Agent Harnesses](pre-trust-execution-surface.md) — what runs before a trust prompt appears
+- [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md) — the split between controls the runtime evaluates and controls stated in the model's context
+- [Managed Settings Drop-In Directory](../tools/claude/managed-settings-drop-in.md) — where managed values go
+
+---
+
 ### Usability Pressure as a Silent Security-Regression Vector
 Source: https://agentpatterns.ai/security/usability-pressure-security-regression/
 
@@ -162729,7 +163227,7 @@ Learn it hands-on: [Keys That Expire in Minutes](https://learn.agentpatterns.ai/
 
 A static `sk-ant-...` API key is the highest-blast-radius credential on an agent runtime — leakable from logs, hooks, and transcripts, with rotation cadences that never match incident timelines. Workload Identity Federation (WIF) removes the key: the workload presents a signed OIDC JWT from an identity provider it already runs inside, and Anthropic mints a short-lived access token bound to a service account. [[Source]](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)
 
-Anthropic is not the only vendor on this pattern. Vercel runs the same short-lived-token model across more than 100 agent connectors and can scope a token to a single repository with read-only permissions. It prices that access at $3 per 1,000 token requests on its Pro plan ([The end of credential sprawl for agents](https://vercel.com/blog/the-end-of-credential-sprawl-for-agents)). Vercel restated the same replace-the-static-key case on 2026-10-22 ([Death to long-lived static credentials](https://vercel.com/blog/death-to-long-lived-static-credentials)).
+Anthropic is not the only vendor on this pattern. Vercel runs the same short-lived-token model across more than 100 agent connectors and can scope a token to a single repository with read-only permissions. It prices that access at $3 per 1,000 token requests on its Pro plan ([The end of credential sprawl for agents](https://vercel.com/blog/the-end-of-credential-sprawl-for-agents)). Vercel restated the same replace-the-static-key case on 2026-10-22 ([Death to long-lived static credentials](https://vercel.com/blog/death-to-long-lived-static-credentials)). Vercel Connect extends the same model to AWS through a managed connector: "At runtime, apps and agents exchange their OIDC identity for temporary AWS STS credentials, with no keys to rotate." ([Vercel Connect adds a managed AWS connector](https://vercel.com/changelog/vercel-connect-adds-a-managed-aws-connector)).
 
 GitHub is working the same problem from the permission side. Its 2026-10-13 changelog adds `repository_creation:write`, so automation that creates repositories no longer needs `repository_administration:write` and the deletion and transfer rights bundled with it. `installation_repositories:write` lets an App or fine-grained PAT add or remove a repository from an installation, where previously only the coarse `repo` scope worked. GitHub says the permission "allows organizations to build automation that controls which repositories are accessible to which GitHub Apps without relying on an administrator's PAT with broad permissions". The same release adds `offline_access` support for GitHub Apps, so developers who disabled token expiration can move back to short-lived rotating tokens in stages. A new Credentials tab for GitHub Apps also reserves space for the workload federation credentials GitHub lists as upcoming ([GitHub App improvements for least privilege and management](https://github.blog/changelog/2026-10-13-github-app-improvements-for-least-privilege-and-management)).
 
@@ -190498,6 +190996,7 @@ The same release adds a warning in the conversation when hooks in managed settin
 ## Related
 
 - [Pre-Trust Execution Surface in Coding Agent Harnesses](../../security/pre-trust-execution-surface.md)
+- [Untrusted Workspace Settings Boundary](../../security/untrusted-workspace-settings-boundary.md) — the self-hosted runner and VS Code case, where repository settings cannot disable your hooks
 - [Claude Code `--bare` Flag](bare-mode.md)
 - [Hooks & Lifecycle](hooks-lifecycle.md)
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md)

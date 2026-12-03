@@ -17,6 +17,7 @@ nav:
       - improper-output-handling-downstream-sinks.md
       - lethal-trifecta-threat-model.md
       - memory-file-influence-disclosure.md
+      - monitor-observation-channel-injection.md
       - oracle-poisoning-knowledge-graph.md
       - owasp-llm-top-10-2025-agent-crosswalk.md
       - owasp-2026-update-agent-control-standard.md
@@ -153,6 +154,7 @@ nav:
       - enrolled-identity-peer-routing.md
       - safe-outputs-pattern.md
       - repo-committed-settings-scope-demotion.md
+      - untrusted-workspace-settings-boundary.md
       - one-way-settings.md
       - session-only-allow-rules.md
       - static-first-shell-command-gating.md

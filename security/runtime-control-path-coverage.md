@@ -11,7 +11,7 @@ aliases:
   - action path coverage map
   - enforcement point coverage
   - agent gateway coverage gap
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-02
 maturity: emerging
 ---
 
@@ -64,6 +64,7 @@ The paper's recommendation is to pair layers that sit at different depths, "such
 - A kernel position is not kernel coverage. The measured ActPlane run checked seven actions and bypassed eight, including all seven tool-call actions, because "the kernel position checks a channel only if a deployed hook covers it" ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)).
 - Kernel records are noisy on shared hosts. The sensor "cannot distinguish agent processes from unrelated processes on the host" and carries no payload content ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)). OS sandboxes also return "opaque errors that confuse the agent" ([Zheng et al., 2026](https://arxiv.org/abs/2606.25189v2)).
 - Checked does not mean safe. A checked action has crossed an enforcement point, which "does not imply that the control makes a correct decision or that the policy is well configured" ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)).
+- The person running the agent may not see the map. An exploratory study reconstructs episodes from public GitHub issues on Claude Code, OpenAI Codex, and Gemini CLI. In some of them, "the control existed, but what it covered, or which part of the agent enforced it, was not visible to the person" ([arXiv, 2026](https://arxiv.org/abs/2611.40089v1)).
 - The T4 column models permission modes with no sandbox. The paper lists process sandboxes such as claude-sandbox and Codex sandboxes as separate T4 variants marked prevention ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)), so the T4 column does not describe a harness with its sandbox on.
 - A kernel layer costs more to deploy. The paper lists higher deployment cost among T7's drawbacks, "as it must be deployed in the same system as the target agent" ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)).
 

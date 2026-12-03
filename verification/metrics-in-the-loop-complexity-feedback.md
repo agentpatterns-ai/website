@@ -109,4 +109,5 @@ At or under the limit: 0 functions.
 - [Over-Compliant Refactoring: Agents That Keep Editing Clean Code](../patterns/anti-patterns/over-compliant-refactoring-loop.md) — why a refactoring request needs a stopping criterion such as a complexity limit.
 - [In-Loop Interception](../loop-engineering/in-loop-interception.md) — where custom logic can run between model call and tool call.
 - [Pre-Generation Complexity Scoring](pre-generation-complexity-scoring.md) — complexity scored from the prompt instead of the output.
+- [Cleanup Timing for Code Slop in Long-Horizon Agent Runs](cleanup-timing-long-horizon-agents.md) — the in-run alternative that runs a cleanup sub-agent instead of sending measurements.
 - [PostToolUse Hooks: Automatic Formatting and Linting After Every File Edit](../tools/claude/posttooluse-auto-formatting.md) — the per-edit hook that feedback delivery builds on.

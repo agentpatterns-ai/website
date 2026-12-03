@@ -220,6 +220,7 @@ nav:
       - verification-capacity-saturation.md
       - diff-coverage-gate-agent-prs.md
       - metrics-in-the-loop-complexity-feedback.md
+      - cleanup-timing-long-horizon-agents.md
       - deterministic-guardrails.md
       - fine-tuned-classifier-over-llm-filter-stage.md
       - tool-provided-verification.md

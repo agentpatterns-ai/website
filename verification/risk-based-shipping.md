@@ -7,7 +7,7 @@ tags:
   - testing-verification
   - tool-agnostic
   - code-review
-last_reviewed: 2026-06-12
+last_reviewed: 2026-12-03
 maturity: established
 ---
 
@@ -19,7 +19,7 @@ maturity: established
 
 Agent-driven pipelines tend to fall into one of two defaults:
 
-- Review everything — every agent change gets manual review. Safe, but slow. Review quality is tied to coverage and reviewer participation ([McIntosh et al. 2016](https://link.springer.com/article/10.1007/s10664-015-9381-9)). As changeset volume grows, both decline.
+- Review everything — every agent change gets manual review. Safe, but slow. In the Qt, VTK, and ITK case studies, review coverage and reviewer participation are linked to software quality ([McIntosh et al. 2016](https://link.springer.com/article/10.1007/s10664-015-9381-9)).
 - Trust everything — agent changes ship without review ([trust without verify](../patterns/anti-patterns/trust-without-verify.md)). Fast, but one bad change reaches production unchecked.
 
 Neither default scales. Review-everything teams drop the workflow when volume exceeds capacity. Trust-everything teams learn the hard way when an agent ships a breaking change.
@@ -39,13 +39,15 @@ Risk-based shipping assigns each change type a tier, the same tiering logic [ris
 | Dependency updates (major version) | `high` | Halt for manual review |
 | Infrastructure/deployment config | `critical` | Halt for manual review |
 
-The matrix is project-specific. A content site might auto-ship everything except deployment config; a payments platform might halt on any logic change. Stripe's "Minions" agents apply a related tier philosophy — local lint, selective CI on only tests relevant to the diff, and a hard cap of two self-healing CI rounds before surfacing to a human — to merge 1,000+ PRs per week unattended ([Stripe Engineering, 2026](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)).
+The matrix is project-specific. A content site might auto-ship everything except deployment config; a payments platform might halt on any logic change. Stripe's "Minions" agents bound their own checks: local lint, CI on tests relevant to the diff, and at most two rounds of CI before a human takes over ([Stripe part 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2)). The agents run unattended, but merge is not: over a thousand merged PRs a week are minion-produced, and engineers still review them ([Stripe Engineering, 2026](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)).
+
+Treude argues in a 2026 paper that acceptance of agent-written code "should be based on independently established verification criteria rather than manual review of every change" ([Treude, 2026](https://arxiv.org/abs/2612.01434v1)). In the review-by-exception model the paper proposes, "human review is required for changes to specifications and verification mechanisms and for changes outside predefined, authorized classes" ([Treude, 2026](https://arxiv.org/abs/2612.01434v1)).
 
 ## Classification approaches
 
 The harness classifies each change before shipping it. There are three approaches.
 
-File-path heuristics map paths to tiers. `auth/`, `migrations/`, and `infrastructure/` are high risk; `content/`, `docs/`, and `styles/` are low. This is simple, deterministic, and auditable.
+File-path heuristics map paths to tiers. `auth/` and `migrations/` are high risk and `infrastructure/` is critical; `content/`, `docs/`, and `styles/` are low. This is simple, deterministic, and auditable.
 
 Diff analysis parses the diff itself. Schema alterations, permission changes, or new environment variables signal higher risk. This is more accurate than paths, but it needs parsing logic — the same diff inspection [diff-based review](../code-review/diff-based-review.md) relies on.
 
@@ -65,7 +67,7 @@ Use the matrix when volume is the bottleneck and a misclassification is recovera
 
 ## On the loop, not in the loop
 
-Risk-based shipping changes the supervision mode. Instead of reviewing every change (in the loop), you monitor the shipped stream and step in when something looks wrong (on the loop). Geoffrey Huntley puts it this way: "I just open up my phone and watch the output get made. I'm on the loop, not in the loop" ([source](https://x.com/GeoffreyHuntley/status/2030683143360119292)). See [humans and agents in software engineering loops](../workflows/humans-agents-development-loops.md) for the full in/on/out framework.
+Risk-based shipping changes the supervision mode. Instead of reviewing every change (in the loop), you monitor the shipped stream and step in when something looks wrong (on the loop). Geoffrey Huntley puts it this way: "When I want something built, I just open up my phone and watch the output get made. I'm supervising it. I'm on the loop, not in the loop" ([Huntley, "rapid application dev is back"](https://ghuntley.com/rad/)). See [humans and agents in software engineering loops](../workflows/humans-agents-development-loops.md) for the full in/on/out framework.
 
 This connects to [human-in-the-loop placement](../workflows/human-in-the-loop.md). The matrix decides where the gates go; the supervision mode decides how the human engages.
 
@@ -93,24 +95,31 @@ A Python classifier maps file paths to risk tiers before a CI step decides wheth
 ```python
 import re
 
-RISK_TIERS = {
-    "critical": [r"^infra/", r"^\.github/workflows/", r"^deploy/"],
-    "high":     [r"^auth/", r"migrations/", r"^db/schema"],
-    "medium":   [r"^api/", r"^src/.*\.(ts|py)$"],
-    "low":      [r"^content/", r"^docs/", r"^styles/", r"\.md$"],
-}
+# Checked in order; the first rule that matches a path sets its tier.
+# A risky word counts as a whole path token: auth/, auth_middleware.py, deploy.py.
+RULES = [
+    ("critical", r"^\.github/workflows/"),
+    ("low",      r"^(content|docs|styles)/|\.md$"),
+    ("critical", r"(^|[/_.-])(infra|infrastructure|deploy|deployment)([/_.-]|$)"),
+    ("high",     r"(^|[/_.-])(o?auth[nz]?|authentication|authorization|migrations?)([/_.-]|$)"),
+    ("high",     r"(^|/)db/schema"),
+    ("medium",   r"^api/|^src/.*\.(ts|py)$"),
+]
+TIER_ORDER = ["critical", "high", "medium", "low"]
 
 def classify(changed_files: list[str]) -> str:
-    """Return the highest risk tier across all changed files."""
-    tier_order = ["critical", "high", "medium", "low"]
-    result = "low"
-    for path in changed_files:
-        for tier in tier_order:
-            if any(re.match(pat, path) for pat in RISK_TIERS[tier]):
-                if tier_order.index(tier) < tier_order.index(result):
-                    result = tier
-                break
-    return result
+    """Return the most severe tier across all changed files.
+
+    A path that matches no rule, or an empty change list, counts as high,
+    so neither auto-ships.
+    """
+    if not changed_files:
+        return "high"
+    tiers = [
+        next((tier for tier, pat in RULES if re.search(pat, path)), "high")
+        for path in changed_files
+    ]
+    return min(tiers, key=TIER_ORDER.index)
 
 # In CI (e.g., GitHub Actions):
 # tier = classify(changed_files)
@@ -120,7 +129,7 @@ def classify(changed_files: list[str]) -> str:
 #     subprocess.run(["gh", "pr", "merge", "--auto", "--squash"])
 ```
 
-The classifier returns the most severe tier across all changed files. CI auto-merges on `low`/`medium` and exits non-zero on `high`/`critical`, blocking the merge until a reviewer approves.
+The classifier returns the most severe tier across all changed files, and an unrecognized path counts as `high`. CI requests auto-merge only on `low`/`medium`. On `high`/`critical` it requests none and exits non-zero, so the change needs a separately configured manual approval path. The script covers only the merge gate: `medium` changes still need the post-deploy monitoring the matrix names. Paths cannot show a major-version dependency bump, so that row needs a version-aware check on the manifest diff.
 
 ## Relationship to existing patterns
 
@@ -143,7 +152,6 @@ The classifier returns the most severe tier across all changed files. CI auto-me
 - [Risk-Based Task Sizing](risk-based-task-sizing.md)
 - [Diff-Based Review](../code-review/diff-based-review.md)
 - [Review Expectations for an AI Pull-Request Approval Bot](../workflows/ai-pr-approval-bot-review-expectations.md)
-- [Deterministic Guardrails](deterministic-guardrails.md)
 - [Circuit Breakers](../observability/circuit-breakers.md)
 - [Blast Radius Containment](../security/blast-radius-containment.md)
 - [Verification Capacity as the Agent Quality Ceiling](verification-capacity-quality-ceiling.md)

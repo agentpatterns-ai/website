@@ -1,7 +1,7 @@
 ---
 title: "Cryptographic Governance Audit Trail for AI Agents"
 term: "Cryptographic Governance Audit Trail"
-description: "Wrap agent tool calls with policy validation and post-quantum receipt signing to produce a tamper-evident, append-only action log that satisfies regulated-industry compliance requirements."
+description: "Wrap agent tool calls with policy validation and post-quantum receipt signing to produce a tamper-evident, append-only action log for regulated-industry audit evidence."
 tags:
   - security
   - agent-design
@@ -10,19 +10,19 @@ aliases:
   - tamper-evident agent logs
   - agent audit chain
   - cryptographic agent receipts
-last_reviewed: 2026-05-27
+last_reviewed: 2026-12-02
 maturity: established
 ---
 
 # Cryptographic Governance Audit Trail
 
-> Wrap agent tool calls with middleware that validates policy before execution and signs each action receipt with a post-quantum signature, forming a tamper-evident append-only chain.
+> Wrap agent tool calls with middleware that validates policy before execution and signs each action receipt with a post-quantum signature, forming a tamper-evident audit chain.
 
 ## The compliance gap
 
-Mutable logs carry no compliance weight. An agent that logs tool calls to a writable file gives no proof the log was not altered after the fact. Regulated environments — finance, healthcare, EU AI Act Article 12 — require evidence that agents operated within defined bounds and that the record cannot be modified retroactively.
+An agent that logs tool calls to a writable file gives no proof the log was not altered after the fact. The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) notes that conventional logs already carry compliance weight under SOC 2 and EU AI Act Article 12. What they lack is tamper evidence and resistance to after-the-fact repudiation, which cryptographic signing adds.
 
-A cryptographic audit trail closes this gap: each action produces a signed receipt, and receipts are hash-chained so any modification or omission is detectable on verification.
+A cryptographic audit trail closes this gap. Each action produces a signed receipt, and receipts are hash-chained, so verification detects a modified or omitted interior entry. A truncated tail needs a separate check, covered below.
 
 ## Architecture: three-phase middleware
 
@@ -44,15 +44,17 @@ graph TD
 | Tool execution | Run the tool normally — no change to tool behavior |
 | Receipt signing | Sign the action record (tool name, parameters, result hash, timestamp, policy outcome) with ML-DSA-65 and append to the chain |
 
-The chain is tamper-evident by construction: each receipt includes a hash of the previous one. Modifying or omitting any entry breaks the chain — verification fails automatically ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)).
+The receipts form an append-only chain that is tamper-evident by construction ([nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md)). The asqav verifier recomputes each receipt's `chain_hash` locally as a SHA-256 over the canonical payload ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)). Modifying or omitting an interior entry breaks the chain, and verification fails.
+
+Truncation at the tail is the exception, and an arXiv paper reports that "a hash chain that has lost its newest entries still verifies" ([arXiv 2611.40782](https://arxiv.org/abs/2611.40782v1)).
 
 ## Post-quantum signatures: ML-DSA
 
-Standard ECDSA or RSA signatures are adequate today but vulnerable to quantum attack. For audit records that must remain verifiable for years or decades, the signature algorithm must stay secure against a quantum adversary.
+The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) lists quantum-safe signatures as a benefit of the pattern.
 
-ML-DSA (FIPS 204) is a module-lattice-based digital signature standard finalized by NIST and used in this pattern's reference implementation ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)). The ML-DSA-65 parameter set targets security equivalent to AES-192.
+The asqav reference implementation signs cloud-issued receipts with ML-DSA-65 (FIPS 204) and locally signed receipts with Ed25519 or ES256 ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)).
 
-Each signed receipt contains ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)):
+The receipt below is illustrative. The field names `signature_id`, `chain_hash` and `verification_url` follow the SDK ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)); the rest are placeholders.
 
 ```json
 {
@@ -62,95 +64,84 @@ Each signed receipt contains ([asqav-sdk](https://github.com/jagmarques/asqav-sd
   "algorithm": "ML-DSA-65",
   "timestamp": "2026-04-06T18:30:00Z",
   "chain_hash": "b94d27b9934d3e08...",
-  "verify_url": "https://asqav.com/verify/sig_a1b2c3"
+  "verification_url": "https://asqav.com/verify/sig_a1b2c3"
 }
 ```
 
-## IETF SCITT alignment
+## IETF SCITT basis
 
-The append-only signed receipt architecture maps onto [IETF SCITT](https://datatracker.ietf.org/wg/scitt/) (Supply Chain Integrity, Transparency, and Trust) — an active IETF working group defining how statements (agent actions) are registered with a Transparency Service, which issues receipts as cryptographic proof of registration. Alignment with SCITT enables interoperability with compliance tooling built on the standard.
+The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) names [IETF SCITT](https://datatracker.ietf.org/wg/scitt/) (Supply Chain Integrity, Transparency, and Trust) as a basis for the pattern.
 
 ## Enforcement tiers
 
-Three deployment configurations trade enforcement strength for integration complexity ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)):
+The asqav SDK defines three enforcement tiers ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)):
 
 | Tier | Mechanism | Guarantee |
 |---|---|---|
-| Strong | Non-bypassable MCP proxy — signs before and after each tool call | Tool cannot execute without a signed bilateral receipt |
-| Bounded | Pre-execution gate (`gate_action`) + post-execution close (`complete_action`) | Approval is cryptographically linked to outcome |
-| Detectable | Sign and chain each action post-hoc | Tampering or omission is detectable on verification |
+| Strong | A hook or wrapper on every covered call, such as a harness hook that fires for each tool call and can block | Refuses by construction on covered calls |
+| Bounded | A framework mechanism that may need opt-in, such as a flag or wrapping | Gates only where the mechanism is enabled |
+| Detectable | A signed record written after the call | Cannot refuse; verification detects interior tampering or omission |
 
-Strong enforcement has the highest assurance but requires routing all tool calls through a proxy. Detectable enforcement adds minimal latency and suits workflows where post-hoc verification is acceptable.
+Detectable enforcement cannot refuse a call, so it suits workflows where post-hoc verification is acceptable.
 
 ## Implementation: decorator pattern
 
-The reference implementation ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)) wraps tool functions with a decorator:
+The sketch below shows the middleware as a decorator. It is pseudocode with a hypothetical `audit_trail` module, not the asqav API, which signs through an agent object (`agent.sign(...)`) ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)).
 
 ```python
-import asqav
+import audit_trail
 
-@asqav.sign
+@audit_trail.sign
 def call_database(query: str) -> dict:
     # tool implementation unchanged
     return db.execute(query)
-```
-
-For multi-step workflows, sessions group related actions into a single verifiable sequence:
-
-```python
-with asqav.session() as s:
-    s.sign("step:fetch", {"source": "customer_api"})
-    s.sign("step:transform", {"records": 150})
-    s.sign("step:write", {"destination": "report_table"})
 ```
 
 ## Trade-offs
 
 | Factor | Impact |
 |---|---|
-| Per-call latency | Each tool call incurs signing overhead; profiling required for latency-sensitive agents |
+| Per-call latency | Each tool call incurs signing overhead ([nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md)); profile latency-sensitive agents |
 | Key management | Requires infrastructure for key generation, rotation, storage, and distribution |
 | Storage growth | Audit chain grows linearly with agent activity |
-| Regulatory credibility | Tamper-evident receipts carry evidentiary weight that mutable logs do not |
-| Quantum durability | ML-DSA receipts remain verifiable against quantum computers; ECDSA receipts do not |
+| Repudiation resistance | Signed receipts resist after-the-fact repudiation; conventional logs do not ([nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md)) |
+| Algorithm choice | Cloud-issued receipts use post-quantum ML-DSA-65; locally signed receipts use Ed25519 or ES256 ([asqav-sdk](https://github.com/jagmarques/asqav-sdk)) |
 
-This pattern targets compliance-first use cases where regulatory credibility outweighs infrastructure cost. It is not a hardening mechanism — it does not prevent a malicious agent from acting; it produces unforgeable evidence of what the agent did. Pair with [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md) for preventive controls.
+This pattern targets compliance-first use cases where tamper evidence outweighs infrastructure cost. Receipt signing provides evidence of what the agent did; only the policy gate can block an action, and only on covered calls. Pair with [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md) for preventive controls.
 
 ## Regulatory targets
 
-- EU AI Act Article 12 — requires record-keeping for high-risk AI systems; signed receipts satisfy this obligation
-- SOC 2 audit trails — demonstrable, tamper-evident action logs support Type II audits
-- Litigation defense — a verifiable chain of agent actions with policy-validation outcomes provides evidentiary proof of compliant operation
+The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) recommends the pattern for EU AI Act Article 12 (record-keeping) and SOC 2 audit evidence. Whether signed receipts meet a specific obligation is a question for the auditor, not for the signing library.
 
-The [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) lists insufficient logging and observability as a cross-cutting mitigation requirement, recommending signed, immutable audit logs of agent tool invocations and context changes across multiple risk categories.
+The [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) recommends audit logging in more than one entry. ASI02 asks for "immutable logs of all tool invocations and parameter changes" ([ASI02](https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/)). ASI10 asks for "comprehensive, immutable and signed audit logs of all agent actions" ([ASI10](https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/)).
 
 ## Key Takeaways
 
-- Mutable logs are insufficient for regulated-industry compliance — tamper evidence requires cryptographic signing
+- Conventional logs carry compliance weight but no tamper evidence; cryptographic signing adds it
 - Three-phase middleware (validate → execute → sign) leaves tool behavior unchanged while producing signed receipts
-- Hash-chaining receipts makes modification or omission detectable without a trusted third party holding the full log
-- ML-DSA-65 (FIPS 204) provides quantum-resistant signatures for long-term regulatory validity
-- IETF SCITT alignment enables interoperability with compliance tooling built on the standard
-- Three enforcement tiers let practitioners choose between maximum assurance and minimum integration friction
+- Hash-chaining receipts makes interior modification or omission detectable; a truncated tail needs a trusted record of the chain head
+- ML-DSA-65 (FIPS 204) provides post-quantum signatures
+- The pattern names IETF SCITT as a basis
+- Three enforcement tiers range from refusing covered calls to detecting tampering after the fact
 
 ## Example
 
 A financial agent processes customer transactions. Each tool call passes through the three-phase middleware:
 
 ```python
-import asqav
+import audit_trail  # hypothetical module, as in the sketch above
 
-# Decorator wraps each tool — no changes to tool logic required
-@asqav.sign
+# Decorator wraps each tool, with no change to tool logic
+@audit_trail.sign
 def query_account(account_id: str) -> dict:
     return ledger_api.get(account_id)
 
-@asqav.sign
+@audit_trail.sign
 def post_transaction(account_id: str, amount: float) -> dict:
     return ledger_api.post(account_id, amount)
 
 # Multi-step workflow: all steps form a single verifiable session
-with asqav.session() as s:
+with audit_trail.session() as s:
     s.sign("step:validate", {"account_id": "acct_123", "policy": "rate_limit_ok"})
     s.sign("step:query",    {"account_id": "acct_123"})
     s.sign("step:post",     {"account_id": "acct_123", "amount": 500.00})
@@ -170,17 +161,15 @@ Each call produces a receipt chained to the previous one:
 }
 ```
 
-To verify the chain for a compliance audit, a verifier checks that each `chain_hash` matches the hash of the prior receipt. Any inserted, deleted, or modified entry breaks the hash chain at that point — no trusted log server required.
+To verify the chain for a compliance audit, a verifier validates each receipt's signature and recomputes its `chain_hash`. For every receipt after the first, it checks that the back-link (`prev_hash` in this page's example) matches the preceding receipt's verified `chain_hash`. Any inserted, modified, or interior deleted entry breaks the hash chain at that point. A clean pass does not prove completeness. To detect a truncated tail, compare the final receipt hash with a trusted record of the latest chain head.
 
 ## Related
 
-- [Audit-Record Divergence as an Agent Runtime Invariant](action-audit-divergence-taxonomy.md) — companion framing of the same property as a multiset-equality invariant
-- [Action-Audit Divergence: A Four-Mode Taxonomy](action-audit-divergence-taxonomy.md) — the F2 audit-forgery mode is exactly what signed-receipt chains detect
+- [Action-Audit Divergence: A Four-Mode Taxonomy](action-audit-divergence-taxonomy.md) — signed-receipt chains target its F2 audit-forgery mode
 - [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md)
 - [Tool Signing and Signature Verification](tool-signing-verification.md)
 - [Human-in-the-Loop Confirmation Gates](human-in-the-loop-confirmation-gates.md)
 - [Enterprise Agent Hardening](enterprise-agent-hardening.md)
 - [Blast Radius Containment](blast-radius-containment.md)
 - [Permission-Gated Commands](permission-gated-commands.md)
-- [Secrets Management for Agents](secrets-management-for-agents.md)
 - [Lethal Trifecta Threat Model](lethal-trifecta-threat-model.md)

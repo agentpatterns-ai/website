@@ -73,6 +73,7 @@ Codex CLI went further on the same class of conflict. "In 20 of its 80 runs with
 - [Stale AI Configuration Artifacts (Context Rot)](../patterns/anti-patterns/stale-ai-configuration-artifacts.md) — the drift this sentence works around, and the CI consistency check that corrects it at source
 - [Correct Stale Instruction Lines Instead of Deleting Them](correct-stale-instruction-lines.md) — the stale path and command case, where a script finds the line and correcting it beat deleting it
 - [Coding-Agent Working-Set Coverage (Coherence Debt)](../context-engineering/coherence-debt-working-set.md) — the same conflict measured as fact availability, where a stale convention file scored below code alone
+- [Verify the User's Stated Reason Before an Agent Acts](../patterns/agent-design/verify-user-reasons-before-acting.md) — the same one-sentence fix when the false claim comes from the user's message, not a file
 - [Pattern Replication Risk](../patterns/anti-patterns/pattern-replication-risk.md) — the failure mode a code-wins rule amplifies when the code is the half you meant to retire
 - [Layer Agent Instructions by Specificity Across Scopes](layered-instruction-scopes.md) — the scope ordering this sentence exploits, between the user-level file and the project file
 - [Guardrails Beat Guidance for Coding Agents](guardrails-beat-guidance-coding-agents.md) — why a convention that must hold needs enforcement rather than a precedence rule

@@ -12,7 +12,7 @@ tags:
   - anti-pattern
   - code-review
   - arxiv
-last_reviewed: 2026-06-12
+last_reviewed: 2026-12-02
 maturity: established
 ---
 
@@ -24,7 +24,7 @@ maturity: established
 
 [arXiv:2603.00539](https://arxiv.org/abs/2603.00539) documents a systematic failure mode in LLM-based code review: overcorrection. LLMs consistently misclassify correct implementations as non-compliant. The misclassification is not random noise — it is a directional bias toward finding problems.
 
-Prompts that require the model to explain its reasoning and propose corrections produce higher misjudgment rates than simpler prompts. [Turpin et al. (2023)](https://arxiv.org/abs/2305.04388) trace this to chain-of-thought rationalizing a predisposed answer. The added detail amplifies the problem rather than improving reliability.
+Prompts that require the model to explain its reasoning and propose corrections produce higher misjudgment rates than simpler prompts. [Turpin et al. (2023)](https://arxiv.org/abs/2305.04388) trace this to chain-of-thought rationalizing a predisposed answer. The added detail amplifies the problem rather than improving reliability. In [arXiv:2611.39209](https://arxiv.org/abs/2611.39209v1), the detailed prompt "raised false rejection by 5.4 percentage points over a verdict alone".
 
 ## The risk in review pipelines
 

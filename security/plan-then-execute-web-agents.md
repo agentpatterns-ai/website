@@ -10,7 +10,7 @@ tags:
 aliases:
   - plan then execute web agents
   - pre-committed program web automation
-last_reviewed: 2026-06-03
+last_reviewed: 2026-12-02
 maturity: emerging
 ---
 
@@ -64,6 +64,8 @@ The pattern is qualified, not universal. Plan-then-execute is the right default 
 Today's browser primitives (click, type, scroll) carry page-dependent meaning — the same click coordinate does different things on different pages — so plan-then-execute at the primitive layer is brittle. Piet et al. reframe web automation as needing typed, complete, auditable website APIs: tools that map cleanly to semantic actions with effects known before execution ([Piet et al., 2026](https://arxiv.org/abs/2605.14290)). Until those APIs exist, plan-then-execute web agents operate against a less-than-ideal substrate, which is part of why adoption depends on the deployment context.
 
 Treat plan-then-execute as necessary but not sufficient. Later work argues the pattern is a foundation that still needs defense-in-depth — task-scoped tool access, the principle of least privilege, and sandboxed execution — rather than a standalone mitigation, because the plan-construction phase and any LLM subroutines inside the graph remain attack surfaces ([Del Rosario et al., 2026](https://arxiv.org/abs/2509.08646)). The structural guarantee closes the runtime control-flow path. It does not by itself bound the blast radius of an action the plan legitimately authorizes.
+
+Branches are attack surface too. When a committed plan branches on runtime observations, untrusted content can push a computer-use agent down a hazardous pre-approved branch with no injected instruction ([arXiv 2610.03089](https://arxiv.org/abs/2610.03089v2)). On the 74 STEER-Bench attack configurations shared by the baselines, the paper reports 90.5% attack success against ReAct and 87.8% against CaMeL-NOVA. Its COBRA defense bounds each branch's parameters and destinations ahead of time, and the paper reports 0% attack success on STEER-Bench while keeping 97% of CaMeL-NOVA's benign utility.
 
 ## Example
 

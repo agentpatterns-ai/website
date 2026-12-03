@@ -62,4 +62,5 @@ Not every extra line is slop. The step earns its place only where "passes tests"
 - [Refactoring Runaway](refactoring-runaway.md) — agents bundling unrequested refactors into a fix, a related source of patch inflation
 - [Shadow Tech Debt](shadow-tech-debt.md) — how per-PR drift compounds silently across a codebase
 - [AI Slop as a Process Problem](../../workflows/slop-as-process-problem.md) — the pipeline-gate mitigation that catches slop at PR time
+- [Cleanup Timing for Code Slop in Long-Horizon Agent Runs](../../verification/cleanup-timing-long-horizon-agents.md) — a cleanup sub-agent inside the run, measured with repository-level static analysis rather than patch length
 - [Law of Triviality in AI PRs](law-of-triviality-ai-prs.md) — why the large diffs slop produces get the least review scrutiny

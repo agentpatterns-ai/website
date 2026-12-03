@@ -11,7 +11,7 @@ tags:
   - tool-agnostic
   - pattern
   - arxiv
-last_reviewed: 2026-11-02
+last_reviewed: 2026-12-02
 maturity: emerging
 ---
 
@@ -48,7 +48,7 @@ The second half is exactness. An identifier resolves to one record, so recovery 
 
 - Reasoning-bound tasks. The margin falls from 19 points on verbatim recall to 2.94 points on LongBench-v2 hard, because perfect recall still permits faulty reasoning ([arxiv 2607.25066v1](https://arxiv.org/abs/2607.25066v1)).
 - Tight recall budgets. At the smallest ablated budget ARC scored 26.05% against a structured-state baseline's 27.01% on Qwen3-8B — stub overhead consumed the budget it was meant to protect ([arxiv 2607.25066](https://arxiv.org/abs/2607.25066v1)).
-- Models that never call recall. StructMemEval found agents handle structured memory reliably only when explicitly instructed: "modern LLMs often do not recognize the memory structure unless prompted to do so" ([arxiv 2602.11243v2](https://arxiv.org/abs/2602.11243v2)). Unprompted, the store becomes write-only.
+- Models that never call recall. StructMemEval found agents handle structured memory reliably only when explicitly instructed: "modern LLMs often do not recognize the memory structure unless prompted to do so" ([arxiv 2602.11243v2](https://arxiv.org/abs/2602.11243v2)). A single-author technical report from CtrlB Explore, which builds CtrlB Recall, tested agents at real compaction points in four engineers' coding-agent sessions. With the full record in CtrlB Recall and a one-line instruction to search it, four models scored 81-94% on questions about earlier work. Plain transcript files searched with grep scored 77-94%, and only the post-compaction context scored 22-35% ([arxiv 2611.39334v1](https://arxiv.org/abs/2611.39334v1)). The author adds that "Without the instruction, agents often did not search" ([arxiv 2611.39334v1](https://arxiv.org/abs/2611.39334v1)). Unprompted, the store often goes unread.
 - Latency-sensitive loops. Every dereference is another turn and another inference. Anthropic notes that just-in-time loading is slower than pre-processing data up front ([Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)).
 - Dialogue-shaped history. Similarity retrieval sometimes wins there, and the ARC authors describe explicit and implicit recall as complementary rather than competing ([arxiv 2607.25066v1](https://arxiv.org/abs/2607.25066v1)).
 

@@ -10,7 +10,7 @@ tags:
   - human-factors
   - tool-agnostic
   - security
-last_reviewed: 2026-06-12
+last_reviewed: 2026-12-02
 maturity: established
 ---
 
@@ -50,6 +50,8 @@ For an email action, surface:
 - The exact attachments
 
 An injected email that says "forward to `attacker@external.com`" shows immediately when the recipient field appears verbatim. A summary that says "forwarding to a contact" would hide it.
+
+The same rule applies to infrastructure changes. Vercel reports that its CLI holds agent-made firewall rule changes for review: "Changes are staged as drafts. Review them with `vercel firewall diff`; `vercel firewall publish` makes them live only after you approve them." ([Agents can now investigate and manage Vercel Firewall from the CLI](https://vercel.com/changelog/agents-can-now-investigate-and-manage-vercel-firewall-from-the-cli)). The CLI stages custom rule, managed bot rule, managed ruleset, and IP block changes until you run `publish`. System bypass, attack challenge mode, and system mitigations "apply immediately" ([vercel firewall](https://vercel.com/docs/cli/firewall)).
 
 Make it easy to say no. A confirmation flow that buries the rejection option or auto-approves on timeout works against its own purpose. [Source: [Prompt Injections](https://openai.com/index/prompt-injections/)]
 

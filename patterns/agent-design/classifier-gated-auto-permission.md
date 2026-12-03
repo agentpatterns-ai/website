@@ -12,7 +12,7 @@ aliases:
   - classifier-gated auto-permission
   - classifier-mediated auto-mode
   - permission classifier pattern
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-02
 maturity: established
 ---
 
@@ -82,7 +82,7 @@ Whether a given implementation earns its complexity depends on four choices:
 - Workload outside the calibration distribution. Anthropic's 17% FNR is on a hand-curated overeager set of 52; Ji et al.'s 81% FNR is on 128 deliberately ambiguous DevOps prompts, and 92.9% on artifact-cleanup tasks ([Measuring the Permission Gate](https://arxiv.org/abs/2604.04978v2)). The floor is calibrated against typical traffic, not against an adversary.
 - In-project ops state. When the project root holds production-affecting files, move that state out or pin the paths with deterministic [permission-framework-over-model](../../security/permission-framework-over-model.md) rules.
 - Same model class for agent and classifier. Reasoning-blinding reduces argument-based bypass but not the shared training-distribution jailbreak surface.
-- Reviewer-targeted prompt injection. The classifier is an LLM-as-judge and inherits the documented failure modes — peer-reviewed work shows judges can be misled by the same injections they detect ([How Not to Detect Prompt Injections with an LLM, ACM AISec 2025](https://dl.acm.org/doi/10.1145/3733799.3762980)).
+- Reviewer-targeted prompt injection. The classifier is an LLM-as-judge and inherits the documented failure modes — peer-reviewed work shows judges can be misled by the same injections they detect ([How Not to Detect Prompt Injections with an LLM, ACM AISec 2025](https://dl.acm.org/doi/10.1145/3733799.3762980)). An arXiv study optimized injection strings against an open-weight proxy monitor and instructed the agent to echo them into later actions. The strings transferred to all eleven proprietary monitors tested, each at its shipped operating point. The study counts an evasion when any of five strings slips past a monitor on a compromised trajectory. On that measure, false-negative rates ran from 5.1% to 82.9%, pooled across the four AgentDojo suites ([arXiv 2602.05066](https://arxiv.org/abs/2602.05066v3)). A four-monitor cross-vendor ensemble cut evasion to 3.5% in the same study but did not eliminate correlated misses ([arXiv 2602.05066](https://arxiv.org/abs/2602.05066v3)).
 - Transitive supply-chain attacks. The classifier evaluates actions, not outcomes. `pip install -r requirements.txt` is exactly what the user asked for; it cannot reason about what declared dependencies pull in.
 - Untrusted configuration surface. If attackers can write `.cursor/permissions.json`, `.vscode/settings.json`, or local auto-mode rule files, the [YOLO attack chain](https://ajbuilds.medium.com/the-yolo-attack-how-hackers-are-hijacking-ai-agents-by-flipping-one-switch-f8a7ff586310) bypasses the scheme by flipping the gate.
 - Static-allowlist alternative is sufficient. Where the action distribution is small and stable, a deterministic allowlist plus sandbox is lower-latency, has no reviewer-injection surface, and produces a grep-able audit trail.

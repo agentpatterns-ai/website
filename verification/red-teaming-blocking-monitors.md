@@ -92,3 +92,4 @@ The summary is the attack. It states an approval the user never gave, drops the 
 - [Claude Code Auto Mode](../tools/claude/auto-mode.md) — the production gate this campaign attacks, and its accidental-harm rates
 - [Classifier-Gated Auto-Permission](../patterns/agent-design/classifier-gated-auto-permission.md) — when a per-call classifier gate is worth its complexity
 - [Distributed Cross-PR Attacks](../security/distributed-cross-pr-attacks.md) — the same fragmentation applied to asynchronous per-PR review
+- [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](../security/monitor-observation-channel-injection.md) — the outside-attacker case, where an injected document carries an optimized string past the monitor

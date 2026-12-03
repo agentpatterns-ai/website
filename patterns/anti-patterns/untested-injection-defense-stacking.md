@@ -89,3 +89,4 @@ In an AgentDojo Workspace task run with DeepSeek-V4-Flash, Spotlighting turned t
 - [Adaptive Evaluation of Out-of-Band Prompt-Injection Defenses](../../security/adaptive-evaluation-out-of-band-defenses.md) — attacking a defense with knowledge of how it works.
 - [Destyling Untrusted Input as a Prompt Injection Defense](../../security/destyling-untrusted-input.md) — a defense that rewrites text, so its effect on later layers needs testing.
 - [Per-Layer Suppression Accounting](../../verification/per-layer-suppression-accounting.md) — recording which layer discarded each item.
+- [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](../../security/monitor-observation-channel-injection.md) — an adaptive attack optimized against PromptGuard 2 and AlignmentCheck together.

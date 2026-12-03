@@ -276,6 +276,7 @@ nav:
       - agent-harness.md
       - agent-runtime-middleware.md
       - agent-pushback-protocol.md
+      - verify-user-reasons-before-acting.md
       - agent-turn-model.md
       - browser-wait-tuning.md
       - browser-as-agent-action-space.md
@@ -287,6 +288,7 @@ nav:
       - deferred-permission-pattern.md
       - deny-fallback-unattended-permissions.md
       - unattended-skill-allow-rule.md
+      - sandbox-auto-allow-opt-in.md
       - mark-relayed-mid-turn-messages-synthetic.md
       - exitworktree-removal-confirmation.md
       - approver-named-permission-answers.md
@@ -328,6 +330,7 @@ nav:
       - portable-harness-specification.md
       - harness-selection-reliability.md
       - harness-deletion-and-cost-rules.md
+      - model-change-harness-code-audit.md
       - bottom-up-harness-construction.md
       - last-unconstrained-axis.md
       - suspect-the-harness-not-the-model.md
