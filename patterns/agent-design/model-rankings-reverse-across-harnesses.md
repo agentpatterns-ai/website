@@ -12,7 +12,7 @@ tags:
   - tool-agnostic
   - arxiv
   - benchmarks
-last_reviewed: 2026-10-03
+last_reviewed: 2026-12-04
 maturity: emerging
 ---
 
@@ -48,7 +48,7 @@ Harness-Bench reaches the same conclusion about the reporting unit from 5,194 ex
 
 ## When this backfires
 
-- Two studies measured the harness term much smaller. On a 50-task Terminal-Bench Pro subset with two models and three harnesses, "paired within-model pass-rate differences remain 0–8 percentage points (95% paired-task bootstrap CIs include zero except for the largest gap)" ([Vats and Golev, arXiv:2607.22585v1](https://arxiv.org/abs/2607.22585v1)). On Agents' Last Exam, "model choice moves the score more than harness choice": the model sweep under a fixed OpenClaw harness spans 18.0 points, against harness sweeps of 6.0 points for GPT-5.5 and 5.3 for Claude Opus 4.7 ([Huang and Sun, 11 June 2026](https://agents-last-exam.org/blogs/harness-matters)). Where one of those settings is yours, it governs.
+- Two studies measured the harness term much smaller. On a 50-task Terminal-Bench Pro subset with two models and three harnesses, "paired within-model pass-rate differences remain 0–8 percentage points (95% paired-task bootstrap CIs include zero except for the largest gap)" ([Vats and Golev, arXiv:2607.22585v1](https://arxiv.org/abs/2607.22585v1)). On Agents' Last Exam, "model choice moves the score more than harness choice": the model sweep under a fixed OpenClaw harness spans 18.0 points, against harness sweeps of 6.0 points for GPT-5.5 and 5.3 for Claude Opus 4.7 ([Huang and Sun, 11 June 2026](https://agents-last-exam.org/blogs/harness-matters)). A third study moves the harness term from score to spend: "For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax". It names the source of that cost: "On short tasks, instructions and tool definitions usually drive the extra cost, including definitions for tools the model never calls" ([arXiv:2612.05657v1](https://arxiv.org/abs/2612.05657v1)). Where one of those settings is yours, it governs.
 - One counted run per task. The authors state the limit: "Model settings, tools, and execution budgets are not uniformly matched, so the observed differences do not isolate the causal effect of any single component, and run-to-run variance is not measured" ([arXiv:2610.00917v1](https://arxiv.org/abs/2610.00917v1)). A reversal reproduced once is not yet a result.
 - A benchmark winner can lose your domain. Within ALE-CLI, and for Kimi K3 alone, "openJiuwen leads PI by 24.83 points over 19 life-science tasks and by 11.99 points over 12 business/finance tasks, but trails by 2.32 points over 18 computing/math tasks" ([arXiv:2610.00917v1](https://arxiv.org/abs/2610.00917v1)).
 - The grid costs real money. Claude Opus 5 over the 99 ALE-CLI tasks cost $498.26 under OpenHands and $323.34 under PI ([arXiv:2610.00917v1](https://arxiv.org/abs/2610.00917v1)). At a few tasks a day, four arms on one model and one benchmark are unlikely to repay themselves.

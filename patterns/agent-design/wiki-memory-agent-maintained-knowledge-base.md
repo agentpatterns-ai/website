@@ -10,7 +10,7 @@ tags:
 aliases:
   - agent-maintained wiki knowledge base
   - LLM wiki knowledge base
-last_reviewed: 2026-11-02
+last_reviewed: 2026-12-04
 maturity: emerging
 ---
 
@@ -58,6 +58,8 @@ The graph gives paragraphs identifiers and turns citations and document referenc
 
 Use three checks before adoption: separate lookup and cross-source workloads, score citation consistency separately from accuracy, and include compilation and maintenance costs. The reported answer costs exclude both; reuse must repay them ([cost limits](https://www.langchain.com/blog/building-agent-memory-openwiki-graphs)).
 
+A second vendor benchmark, [LangChain's WikiBench evaluation of OpenWiki](https://www.langchain.com/blog/evaluating-openwiki-with-wikibench), compares the wiki alone, the source alone, and both together. LangChain reports that "Combining the wiki with the source produces the highest mean score at a lower cost than using the source alone". It adds that "The wiki alone performed much worse, suggesting that it works best as a guide rather than a replacement for the source".
+
 ## When this backfires
 
 - Fast-changing sources with slow maintenance: the wiki drifts from ground truth and becomes a confident source of wrong answers. DeepWiki's auto-generated docs falsely claimed LibreOffice used Buck as its build system and omitted LLVM's TableGen — plausible synthesis that did not match the code ([BigGo Finance, 2025](https://finance.biggo.com/news/202508270142_DeepWiki_Accuracy_Concerns)).
@@ -80,7 +82,6 @@ Use three checks before adoption: separate lookup and cross-source workloads, sc
 - [Memory Synthesis from Execution Logs](memory-synthesis-execution-logs.md) — the narrower sibling that mines causal lessons from execution traces rather than arbitrary sources
 - [Code-Native Memory Substrates](code-native-memory-substrates.md) — structured memory rooted in codebase artifacts, the code-specific counterpart to a general wiki
 - [Agent Memory Patterns: Learning Across Conversations](agent-memory-patterns.md) — the scope-and-temporal taxonomy this durable-knowledge layer slots into
-- [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — the query-time retrieval side that wiki memory precomputes away
 - [Organizing Filesystem Agent Memory for Retrieval Cost](filesystem-memory-organization.md) — measured evidence on what organizing a file-based store actually buys, and the store size at which it starts paying
 - [Auto-Merging a Wiki Agent's Documentation Pull Requests](auto-merged-documentation-updates.md) — one named production deployment of this pattern, and what removing review from the maintenance loop costs
 - [Citation-Derived Evidence Graphs for Agent Memory](citation-derived-evidence-graphs.md) — the navigation layer built from a wiki's own citations, measured where compiled synthesis raised accuracy and left evidence retrieval unstable

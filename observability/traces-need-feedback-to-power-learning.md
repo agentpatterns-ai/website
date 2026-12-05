@@ -11,7 +11,7 @@ aliases:
   - trace-feedback coupling
   - feedback-attached traces
   - trace as eval corpus
-last_reviewed: 2026-11-06
+last_reviewed: 2026-12-04
 maturity: established
 ---
 
@@ -39,6 +39,8 @@ Use the following review contract to avoid treating every signal as an equivalen
 | Deterministic rule | Schema failure or frustration-word match | Name exactly what matched; do not infer correctness from vocabulary |
 
 A frustration match can select a trace for review without proving the agent was wrong. Keep a signal's origin visible when promoting it into a training or regression label.
+
+LangChain describes an outcome signal attached directly to traces. It says that recording a LangSmith Engine Goal's metric on individual traces "connects your agent's behavior to the outcomes your team cares about" ([LangSmith Engine Goals](https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine)). With that metric in place, "Engine can group similar requests and compare the execution paths that produced published content with those that did not". The post is a vendor worked example, with no independent measurement.
 
 ## Review the conversation, then reuse the judgment
 

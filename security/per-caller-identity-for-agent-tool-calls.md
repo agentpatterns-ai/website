@@ -93,4 +93,5 @@ Swapping `"user"` for `"agent"` moves the call to a different cell of the table 
 - [Treating Agent Delegation as Routing, Not Authorization](../patterns/anti-patterns/agent-delegation-as-routing.md) — the same question one hop further out, where the caller is another agent
 - [Whose Permissions a Self-Scheduled Agent Run Carries](self-scheduled-run-authority.md) — the same question after the conversation ends, where the agent writes the schedule and nobody is present when it fires
 - [Tool Availability by Conversation Visibility](../patterns/agent-design/conversation-visibility-tool-availability.md) — whether to offer a caller-scoped tool at all, once other people can read the conversation it is called from
+- [MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant](mcp-tool-call-over-reach.md) — what the caller's own identity still leaves open, when the backend returns related objects outside the agent's grant
 - [Human-Only Approval Rights at the Agent Merge Gate](../verification/human-only-approval-rights.md) — what an attributed write costs a review gate, once the logged actor is a person whose account an agent holds

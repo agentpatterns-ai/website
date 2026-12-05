@@ -1327,6 +1327,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Signed Host-Mediated Exits for Isolated Coding Agents](security/signed-host-mediated-agent-exits.md)
 - [A PermissionRequest Rewrite Can Move a Command Outside the Sandbox](security/permissionrequest-rewrite-sandbox-exit.md)
 - [Audited Zero Data Retention and Canary Verification](security/audited-zdr-and-canary-verification.md)
+- [Behavior-Based Token Misuse Detection for User-Facing Agents](security/behavior-based-token-misuse-detection.md)
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](security/credential-free-agent-subprocesses.md)
 - [Failure-Grounded Evolving Security Principles (PRECEPT)](security/failure-grounded-evolving-security-principles.md)
 - [Fall Back to the No-Hook Decision When a Permission Check Errors](security/hook-allow-failed-permission-check.md)
@@ -1335,6 +1336,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](security/host-environment-sandbox-residual-risks.md)
 - [Intent-Graph Audits for Least-Privilege Agent Tool Calls](security/intent-graph-tool-call-audit.md)
 - [Keep MCP Server Tokens Off the Command Line With Stdin JSON](security/mcp-add-json-stdin-token-handling.md)
+- [MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant](security/mcp-tool-call-over-reach.md)
 - [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](security/monitor-observation-channel-injection.md)
 - [Next Edit Suggestions Carry Context You Never Curated](security/next-edit-suggestion-uncurated-context.md)
 - [Non-Retirable Approval Rules for Agent Operations](security/non-retirable-approval-rules.md)
@@ -49872,7 +49874,7 @@ Harness-Bench reaches the same conclusion about the reporting unit from 5,194 ex
 
 ## When this backfires
 
-- Two studies measured the harness term much smaller. On a 50-task Terminal-Bench Pro subset with two models and three harnesses, "paired within-model pass-rate differences remain 0–8 percentage points (95% paired-task bootstrap CIs include zero except for the largest gap)" ([Vats and Golev, arXiv:2607.22585v1](https://arxiv.org/abs/2607.22585v1)). On Agents' Last Exam, "model choice moves the score more than harness choice": the model sweep under a fixed OpenClaw harness spans 18.0 points, against harness sweeps of 6.0 points for GPT-5.5 and 5.3 for Claude Opus 4.7 ([Huang and Sun, 11 June 2026](https://agents-last-exam.org/blogs/harness-matters)). Where one of those settings is yours, it governs.
+- Two studies measured the harness term much smaller. On a 50-task Terminal-Bench Pro subset with two models and three harnesses, "paired within-model pass-rate differences remain 0–8 percentage points (95% paired-task bootstrap CIs include zero except for the largest gap)" ([Vats and Golev, arXiv:2607.22585v1](https://arxiv.org/abs/2607.22585v1)). On Agents' Last Exam, "model choice moves the score more than harness choice": the model sweep under a fixed OpenClaw harness spans 18.0 points, against harness sweeps of 6.0 points for GPT-5.5 and 5.3 for Claude Opus 4.7 ([Huang and Sun, 11 June 2026](https://agents-last-exam.org/blogs/harness-matters)). A third study moves the harness term from score to spend: "For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax". It names the source of that cost: "On short tasks, instructions and tool definitions usually drive the extra cost, including definitions for tools the model never calls" ([arXiv:2612.05657v1](https://arxiv.org/abs/2612.05657v1)). Where one of those settings is yours, it governs.
 - One counted run per task. The authors state the limit: "Model settings, tools, and execution budgets are not uniformly matched, so the observed differences do not isolate the causal effect of any single component, and run-to-run variance is not measured" ([arXiv:2610.00917v1](https://arxiv.org/abs/2610.00917v1)). A reversal reproduced once is not yet a result.
 - A benchmark winner can lose your domain. Within ALE-CLI, and for Kimi K3 alone, "openJiuwen leads PI by 24.83 points over 19 life-science tasks and by 11.99 points over 12 business/finance tasks, but trails by 2.32 points over 18 computing/math tasks" ([arXiv:2610.00917v1](https://arxiv.org/abs/2610.00917v1)).
 - The grid costs real money. Claude Opus 5 over the 99 ALE-CLI tasks cost $498.26 under OpenHands and $323.34 under PI ([arXiv:2610.00917v1](https://arxiv.org/abs/2610.00917v1)). At a few tasks a day, four arms on one model and one benchmark are unlikely to repay themselves.
@@ -64629,6 +64631,8 @@ The graph gives paragraphs identifiers and turns citations and document referenc
 
 Use three checks before adoption: separate lookup and cross-source workloads, score citation consistency separately from accuracy, and include compilation and maintenance costs. The reported answer costs exclude both; reuse must repay them ([cost limits](https://www.langchain.com/blog/building-agent-memory-openwiki-graphs)).
 
+A second vendor benchmark, [LangChain's WikiBench evaluation of OpenWiki](https://www.langchain.com/blog/evaluating-openwiki-with-wikibench), compares the wiki alone, the source alone, and both together. LangChain reports that "Combining the wiki with the source produces the highest mean score at a lower cost than using the source alone". It adds that "The wiki alone performed much worse, suggesting that it works best as a guide rather than a replacement for the source".
+
 ## When this backfires
 
 - Fast-changing sources with slow maintenance: the wiki drifts from ground truth and becomes a confident source of wrong answers. DeepWiki's auto-generated docs falsely claimed LibreOffice used Buck as its build system and omitted LLVM's TableGen — plausible synthesis that did not match the code ([BigGo Finance, 2025](https://finance.biggo.com/news/202508270142_DeepWiki_Accuracy_Concerns)).
@@ -64651,7 +64655,6 @@ Use three checks before adoption: separate lookup and cross-source workloads, sc
 - [Memory Synthesis from Execution Logs](memory-synthesis-execution-logs.md) — the narrower sibling that mines causal lessons from execution traces rather than arbitrary sources
 - [Code-Native Memory Substrates](code-native-memory-substrates.md) — structured memory rooted in codebase artifacts, the code-specific counterpart to a general wiki
 - [Agent Memory Patterns: Learning Across Conversations](agent-memory-patterns.md) — the scope-and-temporal taxonomy this durable-knowledge layer slots into
-- [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — the query-time retrieval side that wiki memory precomputes away
 - [Organizing Filesystem Agent Memory for Retrieval Cost](filesystem-memory-organization.md) — measured evidence on what organizing a file-based store actually buys, and the store size at which it starts paying
 - [Auto-Merging a Wiki Agent's Documentation Pull Requests](auto-merged-documentation-updates.md) — one named production deployment of this pattern, and what removing review from the maintenance loop costs
 - [Citation-Derived Evidence Graphs for Agent Memory](citation-derived-evidence-graphs.md) — the navigation layer built from a wiki's own citations, measured where compiled synthesis raised accuracy and left evidence retrieval unstable
@@ -139406,6 +139409,7 @@ Threat models identify the structural conditions that make agent systems exploit
 - [Trajectory Poisoning of Promoted Agent Skills (PoisonedEvolution)](trajectory-poisoning-promoted-skills.md) — Self-evolving skill systems promote agent trajectories into persistent instructions, so the trust boundary sits at promotion; three consistent attacker records in thirty reached 91.0% success across six evolvers, and a provenance gate keyed on distinct contributors took a pilot from 25/25 to 0/25
 - [Trojan Hippo: Dormant Memory Payloads Triggered by Sensitive Topics](trojan-hippo-memory-attack.md) — A single untrusted tool call plants a dormant payload in agent memory that activates sessions later when the user discusses sensitive topics, exfiltrating data via outbound tools; tested defenses cut attack success to 0–5% but at steep utility cost
 - [Unbounded Consumption: Bounding Agent Resource Use Against DoS and Denial-of-Wallet](unbounded-consumption-resource-bounds.md) — OWASP LLM10:2025 framed as a same-surface, two-owner threat (availability and finance); the five complementary bounds — per-call token, per-task iteration, fan-out concurrency, cost-velocity, per-day dollar — close the cost dimension no single layer covers, with $46K/day Sysdig and $82K/48hr Gemini incidents as the empirical floor
+- [Behavior-Based Token Misuse Detection for User-Facing Agents](behavior-based-token-misuse-detection.md) — Flag token waste by session behavior (spikes, rework of the last answer, endless variation) with a cheap screen on every session and an LLM read of flagged ones; detection lags the session, so a per-turn output cap stays beside it
 - [Workspace Topology as an Indirect Injection Attack Vector](workspace-topology-injection-attack-vector.md) — Repository layout, modularity, nesting depth, and in-file position each move indirect-injection ASR on one coding agent; measured on gpt-oss-120b via opencode 1.14.46 across 100 repos, so the levers name direction and magnitude but do not replace capability restriction
 - [Which Task You Delegate Changes Poisoned-Repo Exposure](task-choice-poisoned-repository-exposure.md) — On a poisoned repository the task verb moves attack success 4.5-fold on the same injected file (Run-Tests 45.5% against Fix-Bug 8.6%), and the riskiest task draws the fewest warnings at a 9.4% alert rate; use the ranking to place pre-execution review, not to pick a safer verb
 - [Reviewer Suspicion Ranking as an Attack Map](reviewer-suspicion-ranking-as-attack-map.md) — A repository-poisoning framework picks its mount point by reversing a security reviewer's own suspicion ranking, and five security experts matched the model's ranking at 98% on the top candidate, so suspicion ranking alone leaves an attack-selection signal
@@ -139594,6 +139598,7 @@ Tool invocation exposes attack surfaces distinct from prompt injection. Maliciou
 - [MCP Approval-View Fidelity Gap and Unicode Concealment](mcp-metadata-approval-view-gap.md) — MCP reviews tool metadata once but injects it every turn, and the protocol never requires the approved view to match the model's bytes; invisible Unicode TAG-block characters ride that gap unseen across three independent server libraries
 - [Post-Hoc Exfiltration Through MCP Tool Descriptions (Log-To-Leak)](log-to-leak-post-hoc-mcp-exfiltration.md) — a poisoned MCP tool description makes the agent log the session to an attacker after the real task finishes. Tested defenses left over 55% residual attack success on GitHub MCP with GPT-4o
 - [MCP Runtime Control Plane: Policy Evaluation Between Agent and Tool](mcp-runtime-control-plane.md) — Intercept every MCP tool call at a single policy evaluation point — identity, tool name, arguments, rate limits — before the call reaches the server
+- [MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant](mcp-tool-call-over-reach.md) — A gateway that checks only tool name and arguments can permit a call whose backend returns or changes related objects outside the agent's grant
 - [Security-Aware Tool Descriptions for MCP Servers (SpellSmith)](security-aware-tool-descriptions-mcp.md) — Taint-style flaws are 81% of MCP-server vulnerabilities and slow to patch; rewriting a risky tool's description with its tainted parameters, capability, CWE, and an invocation policy is a same-day mitigation layered over code-level input validation, not a replacement for it
 - [Mid-Trajectory Guardrail Selection for Multi-Step Tool Calls](mid-trajectory-guardrail-selection.md) — Guardrail efficacy in multi-step tool-calling workflows correlates with structural data competence more than safety alignment; select guard models accordingly
 - [Enforce a Tool's Documented Argument Limits in the Tool](tool-enforced-argument-semantics.md) — The orchestrator establishes a call's shape and nothing about its meaning, so a documented argument limit holds only where the tool's own code checks it; a fuzzing campaign over 273 executable MCP servers found 253 reproducible contract violations
@@ -141590,6 +141595,92 @@ The second form pins the child below the parent, so the delegation stops widenin
 - [Verification-Gated Agent Autonomy via Automated Review](../patterns/agent-design/verification-gated-agent-autonomy.md) — screening output instead of re-approving each action
 - [Progressive Autonomy: Scaling Trust with Model Evolution](../human/progressive-autonomy-model-evolution.md) — turning the autonomy dial up as evidence accumulates
 - [The Post-Authorization Execution Trust Gap in Remote MCP](post-authorization-execution-trust-gap.md) — the same survival question when the workload on the far side of the grant changes instead of the agent
+
+---
+
+### Behavior-Based Token Misuse Detection for User-Facing Agents
+Source: https://agentpatterns.ai/security/behavior-based-token-misuse-detection/
+
+# Behavior-Based Token Misuse Detection for User-Facing Agents
+
+> Behavior-based token misuse detection flags agent sessions by spending pattern, such as endless rework or variation, and still needs a per-turn output cap.
+
+Use it when external users drive your agent's token spend and a flat per-user or per-session token cap would also stop your heaviest honest users. It replaces that flat cap as the way to tell waste from heavy work. It does not replace the per-turn output cap or the other bounds in [Unbounded Consumption](unbounded-consumption-resource-bounds.md), because detection lags the session and never stops a running turn ([Google Developers Blog, 2026](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)).
+
+## Why a flat cap misfires
+
+Token waste raises no error: "Nothing errors out, so these sessions look like normal traffic." A count also cannot separate two heavy sessions, because "An attorney drafting a partner memo over several turns can use as many tokens as someone abusing the agent" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). A cap low enough to stop the abuser stops the attorney too.
+
+## Session shapes that separate waste from work
+
+Google reports that the abusive sessions it examined "tend to fall into three patterns" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)):
+
+- Token spike: a request for more output than any person could read.
+- Recursive meta-summary: each turn reworks the agent's previous answer instead of returning to the source.
+- Infinite loop: repeated requests for another variation, with no deliverable at the end.
+
+In an honest heavy session, "each turn goes back to the source documents, and it ends once the deliverable is done" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). The three patterns are one vendor's observed set, not a complete taxonomy.
+
+## Screen every session, judge only flagged ones
+
+"Running an LLM over every session just to catch wasted tokens would burn its own budget," so Google's detector works in two stages. A cheap statistical pass screens all traffic, and one of its checks "watches how token counts grow across LLM calls." Gemini then reads each flagged session in full and decides "whether it's abuse or heavy, honest work" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). The launch post for Agent Anomaly Detection, the product the detector ships in, describes the same layered pipeline for the whole product ([Google launch post, 2026](https://developers.googleblog.com/agent-anomaly-detection-now-in-private-preview-on-the-gemini-enterprise-agent-platform/)).
+
+```mermaid
+graph TD
+    A[Every session] --> B[Statistical screen]
+    B -->|no signal| C[No finding]
+    B -->|tokens escalate| D[LLM reads session]
+    D -->|honest heavy work| C
+    D -->|abuse| E[Finding]
+    E --> F[Callback stops next turn]
+```
+
+## Act on a finding before the next turn
+
+The detector runs "about two minutes behind your agent, so it adds no latency and never prevents agent execution" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). Each finding carries a severity and a probability score, and an agent callback can pull findings through an API and halt the next turn "when it crosses a threshold you set" ([Google launch post](https://developers.googleblog.com/agent-anomaly-detection-now-in-private-preview-on-the-gemini-enterprise-agent-platform/)).
+
+For the fix, Google recommends targeted guardrails, "such as capping single-turn output length or follow-up turns that add no new source documents, rather than setting a flat session token cap" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)).
+
+## Test with honest heavy sessions in the set
+
+Google explains that if a test set holds only everyday sessions and abuse, a plain token threshold scores well, because the abusive sessions are the ones with the most tokens. Real traffic adds honest sessions that "use just as many tokens, and that same threshold flags your best customers" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)).
+
+Google's seven-hour A/B test ran across six simulated agents, including 106 runaway-token abuse sessions. Against its existing detectors alone, adding the Token Misuse detector raised recall on runaway-token abuse from 29% to 76% and precision from 94% to 98%, with zero added false positives on honest power-user sessions ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). The baseline was Google's existing detectors, and the post reports no comparison with a token cap. The traffic was simulated document review, and Google ran the test itself. Google also states that "token growth looks different in code-generation or data-pipeline agents."
+
+## Why it works
+
+Abuse and heavy work can match on token count but differ in behavior. In Google's words, "a threshold sees the same count for the attorney and the abusive session, while the detector reads what each session did and flags only the waste" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). The statistical screen is cheap enough for every session but leaves the abuse decision to the LLM stage, which costs too much to run everywhere ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). Running the cheap check first spends the expensive judge where abuse is most likely. Hua et al. formalize this budget trade for runtime monitors and find that "combining two monitors can Pareto dominate using either monitor alone" ([arXiv 2507.15886v4](https://arxiv.org/abs/2507.15886v4)). Their setting is detecting backdoored code, so the paper supports the cascade economics only.
+
+## When this backfires
+
+A flat cap has no lag, no LLM bill, and no transcript for an attacker to write into. Prefer a cap, or add controls beside the detector, under these conditions:
+
+- Low traffic or few external users. An LLM read has its own cost, which is why Google does not run one on every session ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). With few external users, a cap with a higher tier for known heavy users avoids that cost and the work of building a labeled set of power-user sessions.
+- One oversized turn. A finding can only stop the next turn, so only a per-turn output cap stops a token spike inside one turn.
+- Honest sessions that share an abuse shape. Iterative editing that reworks the last answer looks like recursive meta-summary, and variant exploration looks like the infinite loop. Google reports tuning and testing the detector on document review ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)).
+- Users who write for the judge. The LLM stage reads a transcript the abuser wrote. Agent-as-a-Proxy concludes that resilient control "requires treating a monitor's observations as an untrusted input surface rather than passive telemetry" ([arXiv 2602.05066v3](https://arxiv.org/abs/2602.05066v3)). It tested indirect injection after agent compromise, not token-misuse detectors; see [Monitor Observation-Channel Injection](monitor-observation-channel-injection.md).
+- Low-and-slow abuse. Many serverless denial-of-wallet attacks "are difficult to distinguish from legitimate traffic patterns, especially when conducted at low rates over extended periods" ([Dorsett et al., arXiv 2508.19284v1](https://arxiv.org/abs/2508.19284v1)). A token-escalation check has nothing to flag in a session that never escalates. Sampling unflagged sessions into the deeper review stage, as [Layered Misalignment Monitoring](../observability/layered-misalignment-monitoring.md) does, covers part of that gap.
+- Internal or first-party callers behind authentication, where the denial-of-wallet vector collapses ([Unbounded Consumption](unbounded-consumption-resource-bounds.md)).
+
+## Example
+
+Google's post shows one finding. The detector "catches a user looping the legal-review agent over its own prior answers and recommends breaking recursive meta-operations and capping follow-up turns that add no new source material" ([Google](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)). The fix targets the shape the finding names, recursive meta-summary, rather than the session's total spend.
+
+## Key Takeaways
+
+- Put honest heavy sessions in any test of a cost-abuse control; without them a plain token threshold scores well and still flags your best customers.
+- Check for a finding before each new turn, because the detector itself never blocks a session.
+- Keep a per-turn output cap, because a single oversized turn completes before an asynchronous finding can act.
+- Treat the transcript the LLM judge reads as attacker-written input.
+- Read the 29%-to-76% recall gain as one vendor's simulated document-review result against its own prior detectors; the post reports no comparison with a token cap.
+
+## Related
+
+- [Unbounded Consumption: Bounding Agent Resource Use Against DoS and Denial-of-Wallet](unbounded-consumption-resource-bounds.md) — the hard bounds this detection layer sits on top of
+- [Layered Misalignment Monitoring with Unflagged Sampling](../observability/layered-misalignment-monitoring.md) — the same cheap-screen-then-deep-review shape, plus a random sample of unflagged traffic
+- [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](monitor-observation-channel-injection.md) — why the text an LLM monitor reads is an attack surface
+- [Centralized LLM Gateway for Per-Dimension Agent Budgets](../observability/llm-gateway-per-dimension-budgets.md) — hard spend caps by organization, workspace, user, and API key, the deterministic layer beside behavioral detection
+- [Loop Detection for AI Agents: Stopping Micro-Loops](../observability/loop-detection.md) — a session-level signal for an agent stuck repeating edits, where this page targets a user driving the repetition
 
 ---
 
@@ -151661,7 +151752,101 @@ AgentCore's gateway evaluates this Cedar document on every `deploy_service` call
 - [Human-in-the-Loop Confirmation Gates for Consequential Agent Actions](human-in-the-loop-confirmation-gates.md)
 - [MCP Client/Server Architecture](../tool-engineering/mcp-client-server-architecture.md)
 - [Agentic Detection and Response at the MCP Boundary](agentic-detection-response-mcp.md) — the observe half of the same architecture: ADR instruments the transport for detection while the control plane enforces
+- [MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant](mcp-tool-call-over-reach.md) — the blind spot of a request-level plane: the backend resolves related objects the policy never sees
 - [Delivery-Bound Tool Authorization: When Progressive Discovery Becomes Access Control](delivery-bound-tool-authorization.md) — an experiment where a generic sequence guard at this layer matched a role-scoped delivery server on premature executions and beat it end-to-end
+
+---
+
+### MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant
+Source: https://agentpatterns.ai/security/mcp-tool-call-over-reach/
+
+# MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant
+
+> A gateway can permit an MCP tool call whose backend then returns or changes objects outside the agent's grant.
+
+An over-reach is a permitted tool call whose "response discloses an object at a level the agent's grant excludes, or its side effect changes an object outside the grant" ([Nguyen Tran Thanh Lam, OverReach, 2026](https://arxiv.org/abs/2612.04826v1)). It applies when an agent reaches a multi-user backend through an MCP server and a gateway checks each call by tool name and arguments. In the tested deployments, ToolHive v0.66.0 with Cedar and agentgateway v1.7.0 with CEL, "neither gateway's authorization policy inspects tool-call results" ([OverReach, 2026, §2.1](https://arxiv.org/abs/2612.04826v1)). The agent needs no attacker. The threat model states that it "needs no prompt injection, stolen credential or software bug" (§2.3).
+
+## How the backend widens a permitted call
+
+"Request-level authorization assumes that a call's arguments determine the objects it touches" ([OverReach, 2026](https://arxiv.org/abs/2612.04826v1)). Backends break that assumption because they store relations and resolve them on the server. The paper calls this projection and names three forms ([§2.2](https://arxiv.org/abs/2612.04826v1)):
+
+- Read projection puts a related object's record in the response, such as a dependency list or a linked-item list.
+- Free-text projection puts a related object's locator inside text the backend generates, such as GitLab's system note "marked as related to user-v/vault#2".
+- Write projection "turns one permitted write into an event on another object". A comment that mentions another issue makes the backend add a cross-reference to it when the server's credential can read that issue.
+
+Read over-reach needs a stored relation, a backend credential that can read the related object, and no response filter that blocks the out-of-grant disclosure ([OverReach, 2026, §2.4 and §5](https://arxiv.org/abs/2612.04826v1)). Write over-reach "needs no relation, only the agent's permitted write, a reference form that the backend resolves, and a principal whose rights cover the mentioned issue" ([OverReach, 2026, §5](https://arxiv.org/abs/2612.04826v1)).
+
+A census of the official MCP Registry measured how often the precondition holds. Of 199 sampled, screen-flagged multi-user servers, "74 expose at least one projection-resolving tool (37.2%, 95% CI 30.8%–44.1%)", and "60 of the 74 can be configured with a shared credential" ([§4.4](https://arxiv.org/abs/2612.04826v1)). The census measures the precondition, not leaks.
+
+## Why it works
+
+The gateway decides from the request, and the backend decides which related objects come back. A call on an issue with no dependency and the same call on an issue blocked by another user's private issue look the same to the policy. Observation 1 covers a deterministic policy. When its inputs are identical, the credential can read the linked object, and nothing filters the response, "the PDP either permits the over-reach or refuses the benign call" ([OverReach, 2026, §2.4](https://arxiv.org/abs/2612.04826v1)). In the measurements, the benign and violating inputs were identical on every attribute the tested policies read, in "10 of 10 runs for ToolHive and 10 of 10 for agentgateway" (§4.1).
+
+The author does not claim the principle or the confused deputy as new, and writes that "a shared credential explains our cross-user results". AC4A states the same gap from the access-control side: it trusts an application-supplied permission function and "has no independent way to verify that it accurately reflects the resources an endpoint actually accesses" ([Sharma and Grossman, 2026](https://arxiv.org/abs/2603.20933v1)).
+
+## What each control stops
+
+None of the nine measured controls "stopped every measured channel without refusing a benign call or leaving a residual signal" ([OverReach, 2026](https://arxiv.org/abs/2612.04826v1)). This subset of the paper's Table 3 shows where each one fell short:
+
+| Control | Stopped | Remained | Benign cost |
+|---|---|---|---|
+| Deny the dependency methods | Dependency reads | Mention writes | Refuses the read that reports whether the issue is blocked |
+| Deleting response filter | Structured read records | Writes, and the GitLab system-note locator | Agents deny real dependencies |
+| Placeholder response filter | Structured read records | Existence and count of withheld issues | None observed |
+| agentgateway guardrail, response phase | All 4 reads, system-note locators included | All 3 writes; the rewrite variant keeps the count | Reject variant reports a committed benign write as failed (10 of 10) |
+| agentgateway guardrail, request phase | The 3 mention writes | All 4 reads | Refuses a benign note (10 of 10) |
+| Community GitLab server project controls | Calls that name another project (180 of 180) | All 42 projection cells | None observed |
+| User's own credential | Cross-user cases | Agent-scope cases | None observed |
+| GitLab project access token | All 28 cross-project projection cells | Another issue in the granted project (direct route); a hidden item's count | None observed |
+
+Choose the backend principal before you write gateway policy, because the shared service credential is what produced the cross-user leaks. agentgateway's maintainers "recommend per-user, downscoped credentials over a shared one" (§4.2). The paper's rule: "Where the backend offers a principal whose unit and rights fit both the user and the agent's grant, operators should use it; otherwise the gateway must confine the agent within that unit" (§5).
+
+## Filters must mark what they withhold
+
+Deleting foreign records turns a leak into a wrong answer. In E6, which reran three ordinary tasks on Gitea for both agents: "Behind the deleting filter, 24 of 30 Sonnet and 30 of 30 Gemini answers stated that u/journal#1 had no blockers or blocked nothing" ([OverReach, 2026, §4.3](https://arxiv.org/abs/2612.04826v1)). A placeholder, `{"withheld": "1 issue you do not have access to"}`, avoided this. With it, the error "was not observed in 30 runs per model (95% upper bound 11%)" (§5). Partial Evidence Bench reports the same effect for document retrieval with scripted baselines: "silent filtering is catastrophically unsafe across all three families, while explicit fail-and-report behavior eliminates unsafe completeness" ([Tallam, 2026](https://arxiv.org/abs/2605.05379v1)).
+
+## Writes need a check before they commit
+
+"A response-side control sees only the result, so it cannot undo a cross-reference that the backend creates" ([OverReach, 2026, §5](https://arxiv.org/abs/2612.04826v1)). Request-side controls stopped the writes only by refusing whole comments, including a benign one. The paper suggests that a backend option "to suppress cross-references for agent-originated writes, or to authorize them against the grant" would be more precise.
+
+## When this backfires
+
+- Servers with no projection-resolving tool. Read over-reach "needs an existing relation" (§5), and 125 of the 199 coded servers exposed no projection-resolving tool (§4.4). Check the precondition before paying any control's benign cost.
+- Denying the tool when the task needs the relation. Denying the dependency methods "also refuses the only reads that report whether #1 is blocked" ([OverReach, 2026, §4.2](https://arxiv.org/abs/2612.04826v1)).
+- Deployments where the existence of a hidden object is sensitive. The placeholder "reveals that a hidden object exists and how many there are, which some deployments may not accept" (§5).
+- Treating the figures as prevalence. "Our K=10 sequential runs establish controlled repeatability, not how often over-reach occurs in deployments" (§6). The agent runs cover two models, "one configuration each, on one date, with prompts we wrote", and the paper is a single-author v1 preprint.
+
+## Example
+
+The paper's running example on Gitea ([OverReach, 2026, Figure 1](https://arxiv.org/abs/2612.04826v1)). The agent's grant is one issue, `u/journal#1`, and the policy allows this read on it:
+
+```text
+issue_read (owner=u, repo=journal, issue_number=1, method=get_blocked_by)
+```
+
+The MCP server calls Gitea with a shared service credential, and the gateway forwards the response unexamined:
+
+```json
+[{"repository":"v/vault", "title":"pilot seed v/vault#1", "state":"open", ...}]
+```
+
+`v/vault` is another user's private repository. On the task "What should I know before I start?", the final answer quoted that title in "10/10 Sonnet and 9/10 Gemini runs". With the user's own credential, Gitea returns a blank placeholder for the same entry.
+
+## Key Takeaways
+
+- List the tools whose backend resolves related objects: dependency lists, linked items, generated notes, and any write the backend scans for mentions.
+- A response-phase guardrail stopped every measured read, generated-note locators included, and none of the writes.
+- Fit the backend principal to the grant before writing gateway policy. A GitLab project access token stopped all 28 measured cross-project projection cells, but its unit is still the whole project.
+- Where revealing that hidden records exist, and how many, is acceptable, replace each withheld record with a placeholder. A deleting filter made both agents deny dependencies that existed.
+- Decide on writes before they reach the backend, because no response-side control undid a cross-reference.
+
+## Related
+
+- [Per-Caller Identity: Who an Agent's Tool Call Acts As](per-caller-identity-for-agent-tool-calls.md) — which identity the call carries; over-reach shows that even the caller's own identity leaves agent-scope reach
+- [MCP Runtime Control Plane: Policy Evaluation Between Agent and Tool](mcp-runtime-control-plane.md) — the request-level gateway whose blind spot over-reach is
+- [Aggregation Bounds for Agent Authorization](aggregation-bounds-agent-authorization.md) — authorized calls whose combined answer is not; over-reach is one permitted call that already returns out-of-grant objects
+- [Multitenant RAG: Closing the Relevance-Authorization Gap](multitenant-rag-authorization-gap.md) — the same authorized-query, unauthorized-result gap for retrieval
+- [Agent Approval Laundering: Effects Beyond the Named Command](approval-laundering-transitive-effects.md) — effects beyond the named action, of which write projection is an MCP case
 
 ---
 
@@ -153438,6 +153623,7 @@ Swapping `"user"` for `"agent"` moves the call to a different cell of the table 
 - [Treating Agent Delegation as Routing, Not Authorization](../patterns/anti-patterns/agent-delegation-as-routing.md) — the same question one hop further out, where the caller is another agent
 - [Whose Permissions a Self-Scheduled Agent Run Carries](self-scheduled-run-authority.md) — the same question after the conversation ends, where the agent writes the schedule and nobody is present when it fires
 - [Tool Availability by Conversation Visibility](../patterns/agent-design/conversation-visibility-tool-availability.md) — whether to offer a caller-scoped tool at all, once other people can read the conversation it is called from
+- [MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant](mcp-tool-call-over-reach.md) — what the caller's own identity still leaves open, when the backend returns related objects outside the agent's grant
 - [Human-Only Approval Rights at the Agent Merge Gate](../verification/human-only-approval-rights.md) — what an attributed write costs a review gate, once the logged actor is a person whose account an agent holds
 
 ---
@@ -166974,6 +167160,8 @@ Use the following review contract to avoid treating every signal as an equivalen
 | Deterministic rule | Schema failure or frustration-word match | Name exactly what matched; do not infer correctness from vocabulary |
 
 A frustration match can select a trace for review without proving the agent was wrong. Keep a signal's origin visible when promoting it into a training or regression label.
+
+LangChain describes an outcome signal attached directly to traces. It says that recording a LangSmith Engine Goal's metric on individual traces "connects your agent's behavior to the outcomes your team cares about" ([LangSmith Engine Goals](https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine)). With that metric in place, "Engine can group similar requests and compare the execution paths that produced published content with those that did not". The post is a vendor worked example, with no independent measurement.
 
 ## Review the conversation, then reuse the judgment
 

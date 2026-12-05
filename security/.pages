@@ -29,6 +29,7 @@ nav:
       - trajectory-poisoning-promoted-skills.md
       - trojan-hippo-memory-attack.md
       - unbounded-consumption-resource-bounds.md
+      - behavior-based-token-misuse-detection.md
       - workspace-topology-injection-attack-vector.md
       - task-choice-poisoned-repository-exposure.md
       - reviewer-suspicion-ranking-as-attack-map.md
@@ -201,6 +202,7 @@ nav:
       - mcp-metadata-approval-view-gap.md
       - log-to-leak-post-hoc-mcp-exfiltration.md
       - mcp-runtime-control-plane.md
+      - mcp-tool-call-over-reach.md
       - security-aware-tool-descriptions-mcp.md
       - mid-trajectory-guardrail-selection.md
       - tool-enforced-argument-semantics.md
