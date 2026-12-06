@@ -44,6 +44,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Plugin-Activated Main-Agent Override and Bin/ PATH Injection](plugin-main-agent-override-and-path-injection.md) — Plugin `settings.json` swaps the main thread agent; `bin/` injects executables onto the Bash tool's PATH for the plugin's enabled lifetime
 - [Channels Permission Relay](channels-permission-relay.md) — Forward tool-use approval prompts to your phone for unattended agent runs
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — Deploy independent policy fragments per team without merge conflicts
+- [Claude Code Enterprise Admin Console Settings and Hooks](enterprise-admin-console-settings.md) — From 2.1.336, console hooks and a status line can apply at sign-in, subject to machine policy and gateway configuration
 - [PowerShell Tool](powershell-tool.md) — Native Windows shell for Claude Code via PowerShell instead of Git Bash
 - [Skill disallowed-tools Frontmatter](skill-disallowed-tools.md) — Skill-layer tool denial: remove tools from the model while a skill is active, the deny-side complement to allowed-tools
 - [Local Plugin Scaffolding (`claude plugin init`)](local-plugin-scaffolding.md) — Auto-load plugins from `.claude/skills/<name>/.claude-plugin/plugin.json` and scaffold the layout in one command — when the manifest earns its keep over a loose skill, and when it does not

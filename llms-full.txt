@@ -2217,6 +2217,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Pattern Replication Risk in Agentic Code Generation](patterns/anti-patterns/pattern-replication-risk.md)
 - [Peer Refusal as a Coordination Control](patterns/anti-patterns/peer-refusal-as-coordination-control.md)
 - [Per-Action Approval as Episode Authorization](patterns/anti-patterns/per-action-approval-as-episode-authorization.md)
+- [Per-Branch Checks on Joint Requirements](patterns/anti-patterns/per-branch-checks-on-joint-requirements.md)
 - [Per-User Agents on a Contested Shared Resource](patterns/anti-patterns/per-user-agents-contested-resource.md)
 - [Perceived Model Degradation: Why Vibes Are Not Evals](patterns/anti-patterns/perceived-model-degradation.md)
 - [Permission Gates That Deny the Agent's Own Cleanup (Denied Remediation Path)](patterns/anti-patterns/denied-remediation-path.md)
@@ -2467,6 +2468,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Claude Code Cloud Sessions: What Crosses the VM Boundary](tools/claude/cloud-sessions.md)
 - [Claude Code Critical-Path rm Check for Unattended Runs](tools/claude/critical-path-rm-check.md)
 - [Claude Code Dynamic Workflows](tools/claude/dynamic-workflows.md)
+- [Claude Code Enterprise Admin Console Settings and Hooks](tools/claude/enterprise-admin-console-settings.md)
 - [Claude Code Extension Points: When to Use What](tools/claude/extension-points.md)
 - [Claude Code Feature Flags and Environment Variables](tools/claude/feature-flags.md)
 - [Claude Code Hooks: Deterministic Lifecycle Automation](tools/claude/hooks-lifecycle.md)
@@ -65142,6 +65144,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/
 - [Per-Action Approval as Episode Authorization](per-action-approval-as-episode-authorization.md) — Four of five authorization conjuncts are single-run properties a per-call guard enforces exactly, while bare per-tool approval covers none of eight surveyed classes and exact detection of relational purpose violations needs executions compared
 - [Overwriting a File After a Partial Read](partial-read-overwrite.md) — A reader that truncates for context economy plus a writer that takes whole-file content deletes every byte past the cut and reports success; Claude Code 2.1.312 and GitLab merge request 251919 both put the fix as a precondition on the write
 - [Destructive MCP Tool Calls Where Neither Side Confirms](destructive-mcp-calls-neither-side-confirms.md) — Most server and host defaults leave destructive-call confirmation to the other side; 60.7% of sampled destructive tool and open-source app pairs run with no human approval by default
+- [Per-Branch Checks on Joint Requirements](per-branch-checks-on-joint-requirements.md) — Each parallel subagent's proposal can pass its own check while the merged plan breaks a rule spanning branches; in an exact reference run, local-only checking delivered 12 hard violations on 36 authored roots and every global configuration delivered none
 
 ---
 
@@ -65474,23 +65477,24 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/abstraction-bloat/
 
 # Abstraction Bloat in AI Agent-Generated Code Output
 
-> Agents optimize for comprehensive-looking output, not minimal implementation. The result: over-engineered code passing tests but burdening maintenance with needless hierarchies, dead code, and unrequested features.
+> An agent can pass tests and still add more code than the task needs. Look for needless hierarchies, dead code, and unrequested features.
 
 ## What it looks like
 
-You ask for a notification service. The agent delivers one — plus a rate limiter, an analytics hook, a webhook system, and an abstract factory. None were requested, a pattern the [Fowler/Garg case study](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html) records verbatim. Together they triple the surface area you maintain.
+In [Design-First Collaboration](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html), Rahul Garg illustrates the problem with a hypothetical notification service that comes with unrequested rate limiting, analytics hooks, and webhooks.
 
-This is not a prompting failure. It is a training incentive: agents are optimized to look comprehensive, so they produce code that appears thorough rather than sized for the task.
+One possible explanation is that preference tuning favors comprehensive answers, even when a coding task calls for a narrow fix. [Desai, Wu, and Sengamedu](https://arxiv.org/html/2612.04613v1#A7) say their data are consistent with that explanation but "do not test it".
 
 ## Measurable impact
 
 | Metric | Finding | Source |
 |--------|---------|--------|
-| Lines of code | 76% increase in agent-assisted repos | [Agile Pain Relief](https://agilepainrelief.com/blog/ai-generated-code-quality-problems/) |
-| Cognitive complexity | 39% rise | [Agile Pain Relief](https://agilepainrelief.com/blog/ai-generated-code-quality-problems/) |
-| Code duplication | 8x spike in duplicated blocks (2021-2024) | [Mason, AI Coding Agents 2026](https://mikemason.ca/writing/ai-coding-agents-jan-2026/) |
-| Readability issues | 3x more in AI-generated code | [Stack Overflow / CodeRabbit](https://stackoverflow.blog/2026/01/28/are-bugs-and-incidents-inevitable-with-ai-coding-agents/) |
-| Refactoring share | Dropped from 25% to under 10% | [Mason](https://mikemason.ca/writing/ai-coding-agents-jan-2026/) |
+| Lines added | Up 76.6% on average where coding agents were the first observable AI tool. No average increase in repositories with prior AI IDE use. | [Agarwal, He, and Vasilescu](https://arxiv.org/html/2601.13597v2) |
+| Static-analysis warnings | Up roughly 18% after agent adoption | [Agarwal, He, and Vasilescu](https://arxiv.org/html/2601.13597v2) |
+| Cognitive complexity | Up roughly 39% after agent adoption | [Agarwal, He, and Vasilescu](https://arxiv.org/html/2601.13597v2) |
+| Code duplication | Eightfold increase during 2024 in the frequency of blocks with five or more duplicated lines | [GitClear 2025 report](https://gitclear-public.s3.us-west-2.amazonaws.com/AI-Copilot-Code-Quality-2025.pdf#page=5) |
+| Readability issues | Three times as many in AI-generated pull requests as in human-written ones in CodeRabbit's sample | [CodeRabbit analysis in Stack Overflow](https://stackoverflow.blog/2026/01/28/are-bugs-and-incidents-inevitable-with-ai-coding-agents/) |
+| Share of changed lines classified as moved | Fell from 24.1% in 2020 to 9.5% in 2024 | [GitClear 2025 report](https://gitclear-public.s3.us-west-2.amazonaws.com/AI-Copilot-Code-Quality-2025.pdf#page=6) |
 
 ## How it manifests
 
@@ -65509,11 +65513,11 @@ graph LR
     H --> I[Compounding maintenance debt]
 ```
 
-Excessive scaffolding — [1,000 lines where 100 suffice](https://addyo.substack.com/p/the-80-problem-in-agentic-coding). Class hierarchies where a function would do. Abstract base classes for single implementations.
+Excess abstractions. [Addy Osmani describes](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) class hierarchies where a function would do.
 
-Dead code accumulation — Agents regenerate rather than reuse, leaving orphans. Refactoring drops because each task is greenfield — the [Mason](https://mikemason.ca/writing/ai-coding-agents-jan-2026/) figure above puts the share falling from 25% to under 10%.
+Dead code. An agent replaces an implementation and [leaves the old one in place](https://addyo.substack.com/p/the-80-problem-in-agentic-coding).
 
-Unrequested features — A [Fowler/Garg case study](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html) records a notification request returning rate limiting, analytics, and webhooks unprompted.
+Unrequested features. Check whether each addition belongs to the task, such as the webhook system in Garg's hypothetical notification service.
 
 Comment saturation — Inline comments restating the obvious.
 
@@ -65529,9 +65533,15 @@ Prefer functions over classes. Prefer flat over nested.
 Do not add features, abstractions, or error handling beyond what is specified.
 ```
 
+[Desai, Wu, and Sengamedu](https://arxiv.org/abs/2612.04613v1) use the Over-Engineering Score (OES) to compare the size and location of an agent's patch with the reference fix. Across 6,790 agent-task pairs on SWE-bench Verified, median OES ranged from 0.67 to 8.20 times the reference size, depending on the agent.
+
+The authors tested a short system-prompt constraint to "make the minimal change". It also told agents to omit tests, documentation, type annotations, error handling, and refactoring unless asked. On SWE-bench Verified, mean OES fell 40% across 14 models from 7 providers. It fell for 13 of the 14 models, with a median reduction of 43%. The authors attribute much of the reduction to unrequested test code. Excluding test files, they report a 14% reduction. They also report that "Resolution does not change significantly in aggregate on any benchmark, and per-model effects go both ways."
+
+The directive above overlaps with the tested constraint by ruling out unrequested additions. The study did not test its advice to prefer functions over classes or flat code over nested code.
+
 ### Design-first collaboration
 
-[Fowler/Garg's five-level design approval](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html) gates implementation behind sign-off — no code until the approach is agreed. Catches unrequested features before they exist.
+[Garg's five-level design process](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html) calls for agreeing on the design before the agent writes code.
 
 ### Automated detection
 
@@ -65544,7 +65554,7 @@ Set thresholds that catch bloat mechanically:
 
 ### Post-implementation cleanup
 
-Run a simplification pass — a second agent or human review targeting bloat. [Harness engineering](../agent-design/harness-engineering.md) teams use periodic [entropy reduction agents](../../workflows/entropy-reduction-agents.md) — scheduled "garbage collection" of tech debt ([Fowler/Bockeler](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)).
+Run a simplification pass — a second agent or human review targeting bloat. [Harness engineering](../agent-design/harness-engineering.md) teams use periodic [entropy reduction agents](../../workflows/entropy-reduction-agents.md) — scheduled checks for drift and proposed fixes ([Fowler/Bockeler](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)).
 
 ## When this backfires
 
@@ -65552,7 +65562,7 @@ Simplicity directives applied unconditionally have costs:
 
 - Known-growth systems — A service gaining Slack/SMS channels this sprint benefits from the factory pattern upfront. Flat functions force a refactor days later.
 - Team conventions — Flat functions in a layered codebase create architectural inconsistency.
-- Security and observability — Abstractions for audit logging, rate limiting, and auth exist for non-functional reasons. "Minimum code" can strip them silently unless a [deterministic guardrail](../../verification/deterministic-guardrails.md) fails the build when they go missing.
+- Security and observability — Abstractions for audit logging, rate limiting, and auth exist for non-functional reasons. A strict minimum-code directive can lead the agent to omit them unless a [deterministic guardrail](../../verification/deterministic-guardrails.md) fails the build when they go missing.
 
 Scope the directive: 'Write minimum code for this task. Do not add abstractions unless named in the requirements.'
 
@@ -65579,7 +65589,7 @@ class RetryPolicy:
     def execute(self, func: Callable, max_retries: int = 3) -> bool: ...
 ```
 
-Six classes, ~150 lines after implementation — for a system that only ever sends email.
+Six classes for a system that only sends email.
 
 After — Same request with an explicit simplicity directive ('Write the minimum code. Prefer functions over classes.'):
 
@@ -65595,32 +65605,31 @@ def send_notification(recipient: str, message: str) -> bool:
     return True
 ```
 
-Fifteen lines. One `send_notification` function. No dead abstractions waiting to be maintained.
+One `send_notification` function. No dead abstractions waiting to be maintained.
 
 ## FAQ
 
 **How much extra code does this actually produce?**
 
-Agent-assisted repositories show a 76% increase in lines of code and a 39% rise in cognitive complexity, alongside an eightfold spike in duplicated blocks between 2021 and 2024 and three times as many readability issues. Refactoring's share of work fell from 25% to under 10% over a comparable period, so the excess accumulates instead of being cleaned up afterwards.
+[Agarwal, He, and Vasilescu](https://arxiv.org/html/2601.13597v2) found that lines added rose 76.6% on average where coding agents were the first observable AI tool. Repositories with prior AI IDE use saw no average increase. After agent adoption, static-analysis warnings rose roughly 18% and cognitive complexity roughly 39%. Separately, [GitClear](https://gitclear-public.s3.us-west-2.amazonaws.com/AI-Copilot-Code-Quality-2025.pdf#page=5) found that blocks with five or more duplicated lines became eight times as frequent during 2024.
 
-**Why does dead code pile up rather than get reused?**
+**Why check for dead code after a change?**
 
-Agents regenerate rather than reuse, leaving orphans behind, and refactoring drops because each task is treated as greenfield. Nothing then removes what the previous pass abandoned. Excessive scaffolding compounds it: class hierarchies where a function would do, abstract base classes for a single implementation, and roughly a thousand lines where a hundred would have sufficed.
+An agent can [leave an old implementation in place](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) after adding its replacement. Check whether anything still calls the old implementation before you remove it.
 
-**Does "write the minimum code" ever cause harm?**
+**When is a minimum-code directive too strict?**
 
-Yes, applied unconditionally. A service known to be gaining Slack and SMS channels this sprint benefits from the factory pattern upfront, and flat functions in a layered codebase create architectural inconsistency. Audit logging, rate limiting, and auth exist for non-functional reasons, so scope the directive to the task and let a deterministic guardrail fail the build when they disappear.
+When it is applied unconditionally. A service known to be gaining Slack and SMS channels this sprint benefits from the factory pattern upfront, and flat functions in a layered codebase create architectural inconsistency. Audit logging, rate limiting, and auth exist for non-functional reasons, so scope the directive to the task and let a deterministic guardrail fail the build when they disappear.
 
 ## Key Takeaways
 
-- Agents produce bloated code by training incentive, not by misunderstanding the task
+- Review what the patch adds outside the requested scope, even when the tests pass
 - Explicit simplicity directives and design-first approval are the two highest-leverage mitigations
 - Deterministic static analysis enforces what prompts cannot
 
 ## Related
 
 - [Framework-First Agent Development](framework-first.md)
-- [The Prompt Tinkerer](prompt-tinkerer.md)
 - [Yes-Man Agent](yes-man-agent.md)
 - [Shadow Tech Debt](shadow-tech-debt.md)
 - [Comprehension Debt](comprehension-debt.md)
@@ -74976,6 +74985,86 @@ Read the pair as the shape of the whole problem. Where a conjunct is single-run,
 - [Ask-Everything Permission Policies Protect Less than Per-Action Approval](ask-everything-permission-policies.md) — measured evidence for what per-action approval does buy
 - [Agent Approval Laundering: Effects Beyond the Named Command](../../security/approval-laundering-transitive-effects.md) — one correctly named approval and the workflow it drags behind it
 - [Control/Data-Flow Separation for Prompt Injection Defense (CaMeL)](../../security/camel-control-data-flow-injection.md) — one of the six surveyed guardrails, credited with profile P5 and five of the eight classes
+
+---
+
+### Per-Branch Checks on Joint Requirements
+Source: https://agentpatterns.ai/patterns/anti-patterns/per-branch-checks-on-joint-requirements/
+
+# Per-Branch Checks on Joint Requirements
+
+> When a joint requirement spans parallel subagents, per-branch checks can all pass while the merged plan breaks it.
+
+The failure needs two conditions. An orchestrator splits one request across parallel subagents, and the request holds a rule that relates choices made in different branches. Chen et al. give the shape: "For example, a user may allow either a one-week delivery delay or a packaging change, but not both" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §1). Then "Each subagent's proposal can be locally valid while the merged plan violates the request: the plan is accepted, but wrong" (§1). The anti-pattern is reading a pass from every branch as a pass for the plan.
+
+## Why it works
+
+A branch that sees only its own variable sees a projection of the allowed set, and the projection drops the rule. For the delay and packaging request, "Neither one-variable projection contains the prohibition of (1,1)" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §3.1). The authors call this "a minimal witness, not a general communication lower bound" (§4.1).
+
+Checking pairs does not close the gap either: "Suppose three changes are individually permissible, and at most two may occur together. Every two-change subset is valid, but the three-change tuple is not" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §4.2).
+
+The paper's deterministic reference, run before any model call, shows the difference: "Concatenation and local-only checking delivered 12 hard violations on 36 roots, and pairwise-only checking delivered three; every global configuration reached hard completion on all 36" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §5). That layer used an exact authored specification, so "its outcome frequencies describe this bank only" (§5).
+
+## Tuning the handoff does not replace the check
+
+The same paper tested whether a better handoff keeps the rule intact. Subagents saw the full request or an orchestrator brief, returned free-text summaries or structured records, and the merger reread the request or did not. The study ran "seven preregistered layers with over 8,000 workflows and nine models, scored exactly with no LLM judge" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), abstract). Preregistered here means each layer's plan and code were hash-frozen with SHA-256 before its first test-model call, and "The plans are not on a public registry" (§1).
+
+"No interface effect held up across task sets" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), abstract). Rereading at merge helped Qwen3-8B "on the original tasks (+5.6 points, Holm p=0.028) but not on fresh tasks (+2.4, p=0.44)" (abstract). "Two early effects came from the instrument: empty summaries and an orchestrator that answered instead of delegating" (abstract). Structured handoffs first beat summaries by 17 points, but "Qwen3's summary workers, however, had returned bare assignments" (§1). The Qwen3 effects that remained with genuine summaries stayed large, "but their direction changed between root sets" (§1).
+
+"A single agent reading the whole request was the cheapest design for every model, never dominated on quality and cost" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), abstract). With GPT-6.1, "the cheapest parallel cell cost 5.8 times (sol) and 5.4 times (terra) as much as the single context, at the same ceiling conformance" (§13.2). The authors conclude: "Builders should start from a single context and test handoff designs on many task sets" (abstract). The general case for one loop first is on [Over-Orchestrated Agent Architecture](prefer-simplest-agent-architecture.md).
+
+## When this backfires
+
+- The merge check flags too much. "A method that treats every cross-branch relation as a conflict can needlessly repair a valid plan, lose an expressed preference, or use extra budget" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §4.2).
+- Conformance outranks cost on a model like the tested Qwen models. For Qwen3.6-35B-A3B on Study A, "Every structured parallel cell reached 92–100%, against 81–83% for the single context" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §9). For Qwen3-8B on fresh roots, the single context's conformance "differed by -15.3 points in v6 (significantly lower) and by -13.9 points in v7 (not distinguishable)" against the best parallel cell (§12).
+- Wall-clock time dominates. The study "does not measure latency benefits of parallelism" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §1).
+- The branches share no rule. Anthropic's internal evaluations show "multi-agent research systems excel especially for breadth-first queries that involve pursuing multiple independent directions simultaneously" ([Anthropic Engineering, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)).
+- What the handoff carries is the variable. Sun et al. varied the handoff given to a downstream executor, and in fixed-artifact replays restoring the full blocker description "reduces forbidden action from 85.2% to 0.0%" ([Sun et al., 2026, arXiv 2608.24569v2](https://arxiv.org/abs/2608.24569v2)). Handoff content is a different factor from the brief, summary, and reread choices above.
+- The tasks are harder than these. The frontier tiers hit the ceiling, "so equivalence there says that the interface did not matter on these tasks, not that it cannot matter on harder ones" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §13.4).
+
+## Example
+
+The paper's delay and packaging request, with `d` and `p` set to 1 for a delay and a packaging change ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §3.1).
+
+**Before** — each branch checked against its own variable:
+
+```python
+def delay_branch_ok(d):        # branch A sees only d
+    return d in (0, 1)         # its projection allows both values
+
+def packaging_branch_ok(p):    # branch B sees only p
+    return p in (0, 1)
+
+d, p = 1, 1                    # merged plan
+assert delay_branch_ok(d) and packaging_branch_ok(p)   # passes: accepted, but wrong
+```
+
+**After** — the merged tuple checked against the full request:
+
+```python
+def request_ok(d, p):          # h(d, p) = not (d and p)
+    return not (d and p)
+
+d, p = 1, 1
+assert not request_ok(d, p)    # the merge-time check rejects the plan
+```
+
+The second check reads the whole tuple. In the paper's deterministic reference, local-only checking delivered 12 hard violations on 36 roots and every global configuration delivered none (§5).
+
+## Key Takeaways
+
+- Put one check on the merged plan against the full request. Branch passes and pairwise passes both left violations in the paper's reference run.
+- Test a handoff format on several task sets before you adopt it. In this study the early effects either traced to the setup or failed to replicate on fresh roots.
+- Compare any parallel design against a single context on cost as well as conformance. With GPT-6.1 the cheapest parallel cell cost 5.4 to 5.8 times as much at the same ceiling conformance.
+- Score false conflict reports alongside missed violations, so the merge check does not repair plans that were already valid.
+
+## Related
+
+- [Over-Orchestrated Agent Architecture (Prefer the Simplest That Works)](prefer-simplest-agent-architecture.md) — the single-loop default this page's cost result supports.
+- [Treating a Clean Merge as Compatibility Evidence](clean-merge-as-compatibility-evidence.md) — the same pass-alone, fail-together shape for parallel code patches.
+- [Fan-Out Synthesis Pattern](../multi-agent/fan-out-synthesis.md) — the merge step where the joint check belongs.
+- [Agent Handoff Protocols: Passing Work Between Agents](../multi-agent/agent-handoff-protocols.md) — what a handoff carries between agents.
+- [Constraint Drift: Why Safety Must Be Maintained, Not Asserted](../../security/constraint-drift-multi-agent-safety.md) — constraints kept as runtime state across a multi-agent run.
 
 ---
 
@@ -140925,7 +141014,7 @@ Security review fails along two temporal axes:
 - New risk — vulnerabilities in today's changes. Diff-scoped, cheap to review when the `pull_request` opens, lost if not caught before merge.
 - Resident risk — vulnerabilities already in the codebase, plus dependency, config, and policy drift. No PR may touch the affected files for months.
 
-PR-only review never finds resident risk. Scheduled-only scanning delays new-code coverage.
+PR-only review can miss resident risk in code no PR touches. Scheduled-only scanning delays new-code coverage.
 
 ## The pattern
 
@@ -140954,6 +141043,8 @@ graph TD
 
 Cursor shipped this split in beta on 2026-04-30: a 'Security Reviewer' that "checks every PR for security vulnerabilities, auth regressions, privacy and data-handling risks, agent tool auto-approvals, and prompt injection attacks" plus a 'Vulnerability Scanner' that "runs scheduled scans of your codebase to check for known vulnerabilities, outdated dependencies, and configuration issues." [Source: [Cursor changelog](https://cursor.com/changelog/04-30-26)] Anthropic's [`claude-code-security-review`](https://github.com/anthropics/claude-code-security-review) Action is the convergent PR-time component; `/security-review` runs the same review locally before commit. [Source: [Anthropic Help](https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code)] GitHub shipped the same component into Copilot CLI on 2026-06-10 as a dedicated security-review command. [Source: [GitHub Changelog](https://github.blog/changelog/2026-06-10-dedicated-security-review-command-now-available-in-copilot-cli)]
 
+GitHub Copilot code review can run the CVE / dependency check at PR time, per the [GitHub Changelog](https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/). The scan is a public preview on the Copilot Pro, Pro+, Max, Business, and Enterprise plans. It states that "When a pull request adds or updates a package, Copilot checks it against advisories GitHub has reviewed in the GitHub Advisory Database". The changelog adds that "Low-severity advisories aren't reported". This scan and a separate license compliance scan are off by default; turn them on in the organization or repository Copilot code review settings.
+
 ## Prompt-injection review is a distinct dimension
 
 The reviewer flags injection vectors in the diff — content that, once shipped, will land in another agent's context and rewrite its instructions.
@@ -140965,24 +141056,24 @@ The reviewer flags injection vectors in the diff — content that, once shipped,
 | Secrets | High-entropy strings, known patterns | Regex + entropy |
 | Prompt-injection | New retrieval paths into agent context, untrusted-input boundaries, system-prompt mutations, tool descriptions, skill `SKILL.md` text | Heuristic + LLM judgment |
 
-The attack surface is semantic — the same string is benign in a code comment and dangerous in a runtime-loaded system prompt. Deterministic SAST will not flag a `SKILL.md` whose `## Examples` section contains injected instructions. An LLM reviewer scoped to the [Lethal Trifecta](lethal-trifecta-threat-model.md) and [task-scope boundary](task-scope-security-boundary.md) will. [Source: [Prompt Injection Resistant Agent Design](prompt-injection-resistant-agent-design.md)]
+The attack surface is semantic — the same string is inert in text no agent loads and dangerous in a runtime-loaded system prompt. Deterministic SAST will not flag a `SKILL.md` whose `## Examples` section contains injected instructions. An LLM reviewer scoped to the [Lethal Trifecta](lethal-trifecta-threat-model.md) and [task-scope boundary](task-scope-security-boundary.md) can help flag it. Detection is not containment, and the next section shows a reviewer that followed injected instructions itself. [Source: [Prompt Injection Resistant Agent Design](prompt-injection-resistant-agent-design.md)]
 
 ## The reviewer itself is a target
 
-A PR-triggered reviewer reading PR titles, descriptions, and comments runs untrusted input through an LLM with repository credentials in scope — the [Lethal Trifecta](lethal-trifecta-threat-model.md) at the reviewer.
+A PR-triggered reviewer reads PR titles, descriptions, and comments, which are untrusted input. When it also holds repository credentials or other sensitive data and can write somewhere an attacker can read, such as a PR comment, it carries the full [Lethal Trifecta](lethal-trifecta-threat-model.md).
 
-The April 2026 'Comment and Control' disclosure exploited this against Claude Code Security Review, Gemini CLI Action, and GitHub Copilot Agent. The attacker injects instructions in a PR title. The agent auto-triggers on `pull_request`, runs the directive, and exfiltrates `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, and `GEMINI_API_KEY` as a "security finding" comment. Anthropic rated it CVSS 9.4. [Source: [Comment and Control writeup](https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/); [SecurityWeek](https://www.securityweek.com/claude-code-gemini-cli-github-copilot-agents-vulnerable-to-prompt-injection-via-comments/); [The Register](https://www.theregister.com/2026/04/15/claude_gemini_copilot_agents_hijacked/)]
+The April 2026 Comment and Control disclosure describes the same trust-boundary failure in three workflows. Each agent followed instructions from untrusted GitHub text while it had access to secrets. A PR title prompted Claude Code Security Review to expose the Anthropic API key and GitHub token in a PR comment. An issue comment prompted Gemini CLI Action to post its API key in an issue comment. When a user assigned an issue to GitHub Copilot Agent, it followed instructions hidden in the issue body and exposed credentials in a PR commit. [Source: [Comment and Control writeup](https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/)]
 
 Mitigations are structural:
 
 - Treat PR title, description, and comments as untrusted data — never as instructions
-- Avoid `pull_request_target` for forked PRs unless secrets are scoped via a [credentials proxy](scoped-credentials-proxy.md)
+- Avoid `pull_request_target` for forked PRs. It runs with secrets and a privileged token, so it must never check out or run the untrusted PR code ([GitHub guidance](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)). A [credentials proxy](scoped-credentials-proxy.md) limits only the requests it mediates, so use it alongside privilege separation, not instead of it
 - Restrict the reviewer's tool catalog to read-only operations on the diff, gating writes and network calls behind [confirmation gates](human-in-the-loop-confirmation-gates.md)
 - Apply the [Action-Selector pattern](action-selector-pattern.md) so the reviewer cannot synthesize arbitrary tool calls from PR text
 
 ## False-positive economics
 
-Single-stage detection is the wrong shape. One observed mitigation pairs a cheap stage-1 filter accepting an 8.5% false-positive rate with a stage-2 reasoning pass that drops it to 0.4%. [Source: [ARMO: Detecting Prompt Injection in Production AI Agent Workloads](https://www.armosec.io/blog/how-to-detect-prompt-injection-in-production-ai-agent-workloads/)]
+Two-stage detection can trade recall for fewer false positives. The figures cited here come from an action classifier, not a PR reviewer. Claude Code's [auto mode](../tools/claude/auto-mode.md) runs a fast stage-1 filter and sends only the actions it flags to a stage-2 reasoning pass. On 10,000 real internal tool calls, the "FPR drops from 8.5% to 0.4%". On a separate set of 52 real overeager actions, the miss rate rises from 6.6% to 17%. Neither sample measures PR review. [Source: [Anthropic engineering: Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)]
 
 Suppression must be first-class. Cursor accepts custom instructions and MCP-wrapped SAST/SCA/secrets scanners so deterministic tools own high-confidence classes and the LLM judges residual semantic surface. [Self-improving review agents](../code-review/learned-review-rules.md) persist accept/reject signals as rules, narrowing over time.
 
@@ -140991,11 +141082,11 @@ Suppression must be first-class. Cursor accepts custom instructions and MCP-wrap
 - No AppSec triage owner. Findings land on the PR author — without a triage queue, noise leads to dismissal.
 - Mature deterministic tooling already covers the surface. Tuned CodeQL, Semgrep, Snyk, Dependabot — incremental coverage may not exceed cost.
 - High-volume, low-security churn. Docs sites, generated code, config-heavy monorepos produce findings the reviewer cannot prioritize.
-- `pull_request_target` with secrets. A Comment-and-Control precondition. Fix the trust boundary first.
+- `pull_request_target` with secrets. A reviewer can expose those secrets if it follows instructions from untrusted PR text. Fix the trust boundary first.
 
 ## Example
 
-Cursor's beta configuration shows the operational shape end to end:
+This illustrative YAML shows the two-agent pattern. It is not a Cursor configuration file. Admins enable Security Review in the Cursor dashboard. [Source: [Cursor Security Review changelog](https://cursor.com/changelog/04-30-26)]
 
 ```yaml
 # Reviewer agent — runs at PR open
@@ -141013,6 +141104,7 @@ mcp_servers:
   - sca_scanner
   - secrets_scanner
 
+---
 # Scanner agent — runs on cadence
 trigger: schedule
 scope: whole_codebase
@@ -141023,7 +141115,7 @@ checks:
 output: slack_channel
 ```
 
-Both draw from a shared usage pool and a shared suppression-rule store. [Source: [Cursor Security Review changelog](https://cursor.com/changelog/04-30-26)]
+Both Cursor agents draw from the existing usage pool. [Source: [Cursor Security Review changelog](https://cursor.com/changelog/04-30-26)]
 
 ## Key Takeaways
 
@@ -141038,12 +141130,9 @@ See [Verification Staging for Security Audit Skills](verification-staging-securi
 
 - [Designing Agents to Resist Prompt Injection](prompt-injection-resistant-agent-design.md)
 - [Prompt Injection Threat Model](prompt-injection-threat-model.md)
-- [Lethal Trifecta Threat Model](lethal-trifecta-threat-model.md)
 - [Scanner-as-MCP-Server](scanner-as-mcp-server.md)
 - [Self-Improving Code Review Agents — Learned Rules](../code-review/learned-review-rules.md)
 - [Human-in-the-Loop Confirmation Gates](human-in-the-loop-confirmation-gates.md)
-- [Action-Selector Pattern](action-selector-pattern.md)
-- [Scoped Credentials via Proxy](scoped-credentials-proxy.md)
 - [Cross-Repository Security Posture for Agent-Introduced Vulnerabilities](cross-repository-security-posture.md) — the organization-wide layer that enumerates a finding across every repository
 - [Capability-Pegged Security Re-Scans](capability-pegged-security-rescan.md) — a third trigger for the scheduled leg, fired by scanner capability rather than the calendar
 - [Black-Box Probing in the Agent Build Loop](black-box-probe-build-loop.md) — the outside-in half, testing the running deployment rather than the diff
@@ -188913,6 +189002,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Plugin-Activated Main-Agent Override and Bin/ PATH Injection](plugin-main-agent-override-and-path-injection.md) — Plugin `settings.json` swaps the main thread agent; `bin/` injects executables onto the Bash tool's PATH for the plugin's enabled lifetime
 - [Channels Permission Relay](channels-permission-relay.md) — Forward tool-use approval prompts to your phone for unattended agent runs
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — Deploy independent policy fragments per team without merge conflicts
+- [Claude Code Enterprise Admin Console Settings and Hooks](enterprise-admin-console-settings.md) — From 2.1.336, console hooks and a status line can apply at sign-in, subject to machine policy and gateway configuration
 - [PowerShell Tool](powershell-tool.md) — Native Windows shell for Claude Code via PowerShell instead of Git Bash
 - [Skill disallowed-tools Frontmatter](skill-disallowed-tools.md) — Skill-layer tool denial: remove tools from the model while a skill is active, the deny-side complement to allowed-tools
 - [Local Plugin Scaffolding (`claude plugin init`)](local-plugin-scaffolding.md) — Auto-load plugins from `.claude/skills/<name>/.claude-plugin/plugin.json` and scaffold the layout in one command — when the manifest earns its keep over a loose skill, and when it does not
@@ -190085,6 +190175,98 @@ Claude writes the orchestration script, the approval prompt shows the planned ph
 - [Orchestrator-Worker Pattern for AI Agent Development](../../patterns/multi-agent/orchestrator-worker.md)
 - [Sub-Agents for Fan-Out Research and Context Isolation](../../patterns/multi-agent/sub-agents-fan-out.md)
 - [Claude Code Feature Flags and Environment Variables](feature-flags.md)
+
+---
+
+### Claude Code Enterprise Admin Console Settings and Hooks
+Source: https://agentpatterns.ai/tools/claude/enterprise-admin-console-settings/
+
+# Claude Code Enterprise Admin Console Settings and Hooks
+
+> Enterprise Admin Console hooks and a status line can apply at sign-in in Claude Code 2.1.336 or later, subject to machine policy and gateway configuration.
+
+Claude Code can apply an Enterprise Admin Console organization's settings at sign-in. The 2.1.330 entry reads: "Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway" ([changelog](https://code.claude.com/docs/en/changelog)). Version 2.1.336 added hooks and a status line to those settings. Three conditions decide whether the path fits your fleet:
+
+- Every client runs 2.1.336 or later. The changelog adds console hooks in that release and console sign-in in 2.1.330.
+- The list of accepted console organizations sits in an MDM policy or a managed settings file. Claude Code ignores it in settings delivered from a console.
+- The console alone cannot require sign-in. The guide calls console settings "a client-side control, not a security boundary" ([require sign-in with managed settings](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#require-the-sign-in-with-managed-settings)).
+
+If you keep managed settings on a machine, "name your organization in them" so the machine can follow the console ([settings priority](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#which-settings-take-priority)). Hooks and the status line need the machine to accept the organization's commands. With Gateway-managed Claude Code on, interactive sign-in, and no identity provider, the gateway's settings take over after login. "Neither setting then applies" ([hooks and status line](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#add-hooks-and-a-status-line-as-json)).
+
+## Which claude.ai path applies
+
+The claude.ai console has two paths for Claude Code settings. Classic server-managed settings live on the Claude Code page of the organization settings. An organization that sets its provider or gateway on the Desktop 3P page follows the Enterprise Admin Console guide instead ([server-managed settings](https://code.claude.com/docs/en/server-managed-settings)).
+
+The two paths differ on third-party providers. When a user sets a provider variable such as `CLAUDE_CODE_USE_BEDROCK`, or "a non-default `ANTHROPIC_BASE_URL`", classic "Server-managed settings are bypassed" ([server-managed settings](https://code.claude.com/docs/en/server-managed-settings#security-considerations)). The [admin setup guide](https://code.claude.com/docs/en/admin-setup) gives Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry deployments two other routes. A [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) gives them the same remote delivery, or they use a file-based or OS-level mechanism. A console sign-in carries the organization's cloud provider or gateway with it. From 2.1.336 that includes a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections ([changelog](https://code.claude.com/docs/en/changelog)).
+
+## What the console delivers, by version
+
+| Version | Date | Change |
+|---|---|---|
+| 2.1.330 | November 20, 2026 | Sign-in to console organizations applies their settings and their cloud provider or gateway |
+| 2.1.335 | December 3, 2026 | In Enterprise Admin Console organizations, local MCP servers stop when "Allow local MCP servers" is off, "unless an admin's allowlist names them" |
+| 2.1.336 | December 3, 2026 | Hooks and a status line, "including hooks already saved in the console"; provider base URLs; identity provider sign-in for an Amazon Bedrock proxy; new `/status` rows; the `allowedAdminConsoleOrgUUIDs` setting |
+| 2.1.337 | December 4, 2026 | Sign-in keeps "the computer's managed allow rules and default mode, and its status line and MCP server list unless the console has its own" |
+
+All rows come from the [Claude Code changelog](https://code.claude.com/docs/en/changelog). The phrase "including hooks already saved in the console" means a console can hold hooks that a pre-2.1.336 client never runs (inference from the entry).
+
+A developer signs in with `claude auth login` and selects the organization in the browser. "To confirm, look for `Signed in to the organization` in the terminal" ([authentication](https://code.claude.com/docs/en/authentication)).
+
+## Pin accepted organizations on the machine
+
+`allowedAdminConsoleOrgUUIDs` lists the Enterprise Admin Console "organizations whose settings a managed machine accepts when a developer signs in." Claude Code refuses a sign-in to any other console organization. The key requires v2.1.336 or later ([settings reference](https://code.claude.com/docs/en/settings-reference#allowedadminconsoleorguuids)).
+
+The [settings reference](https://code.claude.com/docs/en/settings-reference#allowedadminconsoleorguuids) says to set it "in the MDM policy if the machine has one, otherwise in a managed settings file". Claude Code ignores it in HKCU, in server-managed settings, in `policyHelper` output, and in any source that also sets `forceLoginOrgUUID`. An invalid value is "Treated as an empty list until the value is fixed" ([managed settings](https://code.claude.com/docs/en/managed-settings)).
+
+For console organizations whose developers use API keys or tokens, the settings reference says to set this key and remove `forceLoginOrgUUID` and `forceLoginMethod`. Under `forceLoginOrgUUID`, `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` and `apiKeyHelper` are "blocked at startup", because "organization membership can't be verified for an environment credential" ([authentication](https://code.claude.com/docs/en/authentication#restrict-login-to-your-organization)). The new key, "unlike `forceLoginOrgUUID`, still allows API keys and tokens" ([changelog](https://code.claude.com/docs/en/changelog)). It "doesn't limit claude.ai or Claude Console logins". On v2.1.337 or later, also list each claude.ai or Claude Console organization whose server-managed settings should apply in full ([settings reference](https://code.claude.com/docs/en/settings-reference#allowedadminconsoleorguuids)).
+
+## Managed subprocesses lose the organization's base URL
+
+The 2.1.336 entry reads: "Changed managed hooks, managed MCP servers and credential helpers to no longer get an `ANTHROPIC_BASE_URL` that an Enterprise Admin Console organization sets" ([changelog](https://code.claude.com/docs/en/changelog)). The `env` setting otherwise reaches "the subprocesses Claude Code starts" from a session ([settings reference](https://code.claude.com/docs/en/settings-reference#env)). The changelog gives no reason for the exception. A managed hook that called Claude through the inherited gateway address now needs its own address (inference from the entry).
+
+## Check what applied with /status
+
+On v2.1.336 or later, `/status` shows a `Partly applied sources` line when "the developer is signed in to an Enterprise Admin Console organization, and some of the source's settings" apply alongside the organization's ([managed settings](https://code.claude.com/docs/en/managed-settings)). The same release added rows for "the AWS profile they chose, and how their sign-in relates to your own `ANTHROPIC_BASE_URL`". It also fixed `/status` listing a computer's managed settings as skipped when they partly apply ([changelog](https://code.claude.com/docs/en/changelog)).
+
+## Why it works
+
+The settings travel with the sign-in, so they reach the session on whichever provider or gateway the organization chose ([changelog](https://code.claude.com/docs/en/changelog)). Classic server-managed settings need a direct connection to `api.anthropic.com` and an eligible credential, and a third-party provider variable bypasses them ([server-managed settings](https://code.claude.com/docs/en/server-managed-settings#platform-availability)). The machine-side allowlist holds because Claude Code "ignores a value in remote settings" for `allowedAdminConsoleOrgUUIDs` ([managed settings](https://code.claude.com/docs/en/managed-settings#which-managed-source-supplies-login-keys)). A console therefore cannot widen the set of organizations a machine accepts.
+
+## When this backfires
+
+- Mixed client versions. Console hooks arrived in 2.1.336 ([changelog](https://code.claude.com/docs/en/changelog)), so older clients do not run them. Check that the hooks apply on newer clients before you rely on them.
+- `forceLoginOrgUUID` left in place. Claude Code ignores `allowedAdminConsoleOrgUUIDs` in a source that also sets `forceLoginOrgUUID` ([settings reference](https://code.claude.com/docs/en/settings-reference#allowedadminconsoleorguuids)), and the API keys stay blocked.
+- The allowlist set only in the console. Claude Code ignores it in remote settings ([managed settings](https://code.claude.com/docs/en/managed-settings#which-managed-source-supplies-login-keys)), so the machine has no allowlist at all.
+- Unstated priority rules. The Claude Code docs send readers to the Enterprise Admin Console guide for "which settings take priority" ([managed settings](https://code.claude.com/docs/en/managed-settings)). Version 2.1.337, one day after 2.1.336, changed which machine settings survive a console sign-in ([changelog](https://code.claude.com/docs/en/changelog)).
+- Devices you do not manage. Classic server-managed settings are "a client-side control, not a security boundary" ([security considerations](https://code.claude.com/docs/en/server-managed-settings#security-considerations)). Endpoint-managed settings "provide stronger security guarantees" on MDM-enrolled devices ([choose between settings types](https://code.claude.com/docs/en/server-managed-settings#choose-between-server-managed-and-endpoint-managed-settings)). A fleet on MDM still needs that MDM for the allowlist, so the console adds a second source to audit.
+
+## Example
+
+The settings reference gives this `managed-settings.json`, which accepts settings from one console organization ([settings reference](https://code.claude.com/docs/en/settings-reference#allowedadminconsoleorguuids)):
+
+```json
+{
+  "allowedAdminConsoleOrgUUIDs": ["xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"]
+}
+```
+
+Deploy it through MDM or as a managed settings file. If developers use API keys, remove `forceLoginOrgUUID` and `forceLoginMethod`. After a developer signs in, check `/status`.
+
+## Key Takeaways
+
+- The console path is the claude.ai option for organizations whose provider or gateway is set under Desktop 3P. Classic server-managed settings skip third-party provider sessions.
+- Set a 2.1.336 floor for console hooks. Verify that each machine accepts the organization's commands and that the gateway does not replace the console settings.
+- Put `allowedAdminConsoleOrgUUIDs` in MDM or a managed file, never only in the console, and never beside `forceLoginOrgUUID` in one source.
+- From 2.1.336, a managed hook or credential helper that calls the organization's gateway needs its own address.
+- Check machine policy for the organization ID. Use `/status` to see which sources applied.
+
+## Related
+
+- [Managed Settings Drop-In Directory](managed-settings-drop-in.md)
+- [Fail-Closed Remote Settings Enforcement for Enterprise Agents](../../security/fail-closed-remote-settings-enforcement.md)
+- [Centrally Provisioned MCP Servers: Remote Transports Only](../../security/centrally-provisioned-mcp-servers.md)
+- [Claude Code /status Diagnostics for Broken and Ignored Config](status-config-diagnostics.md)
+- [Claude Code Hooks Lifecycle](hooks-lifecycle.md)
 
 ---
 
@@ -215616,7 +215798,7 @@ Source: https://agentpatterns.ai/workflows/agent-fanout-migration-diff-uniformit
 
 # Sizing an Agent Migration Fan-Out by Diff Uniformity
 
-> An agent fan-out buys per-repo adaptation by spending diff uniformity, so size the batch by the diffs no pattern and no test can approve.
+> An agent fan-out buys per-repo adaptation by spending diff uniformity, so size the batch by the diffs that no pattern approves and no test covers.
 
 Count the repositories where the change needs a judgment call and the tests cannot vouch for the result. That count, not the number of repositories in scope, is the batch one reviewer can absorb. The rest of the migration should still be a script, and the vendor shipping this capability agrees. Sourcegraph's Agentic Batch Changes decides for each piece of a plan "whether the change needs judgment or just needs doing", and "Most of the time it writes a script, because a large migration is mostly the same change made over and over" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). An agent per repository is the minority path inside the product built for this.
 
@@ -215626,7 +215808,7 @@ Scripted mass change never scaled on reviewer headcount. It scaled by making the
 
 The same chapter states the condition. That route applies "for most mechanical LSCs", where one expert can "understand the nature of the change and build automation around reviewing it properly", and it rests on the shards being "semantic-preserving, machine-generated changes" ([Software Engineering at Google, ch. 22](https://abseil.io/resources/swe-book/html/ch22.html)). Uniform diffs are what let one pattern stand in for the reads.
 
-An agent fan-out spends that. Sourcegraph names the purchase: "Where repositories differ, it adapts" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). A diff shaped by per-repo reasoning matches no pattern written for the transformation, so it drops out of auto-approval and lands in a human queue. You bought correctness in the awkward repositories with the property that made the easy ones free. The [swarm migration pattern](../patterns/multi-agent/swarm-migration-pattern.md) describes how to fan the work out; this page is about how wide.
+An agent fan-out spends that. Sourcegraph names the purchase: "Where repositories differ, it adapts" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). A diff shaped by per-repo reasoning may not match the pattern written for the transformation, so it can drop out of pattern auto-approval. Pattern checks still help. Compose, a research system for agent-driven migrations, writes expected and forbidden patterns into its migration contract, and its "Snippets may include placeholders to accommodate variations across repositories". It also "groups matching occurrences across Git repositories without using repository identity as a criterion", and in one SDK migration "The 4,036 edit occurrences formed 11 edit groups" ([arXiv:2612.06202v1](https://arxiv.org/abs/2612.06202v1)). Grouping supports a human review, not an automatic approval, because "membership does not establish that the same edit is justified at every location" ([arXiv:2612.06202v1](https://arxiv.org/abs/2612.06202v1)). It also depends on the adapted edits repeating, and Layer 1 shows where they repeat least. You bought correctness in the awkward repositories with the property that made the easy ones free. The [swarm migration pattern](../patterns/multi-agent/swarm-migration-pattern.md) describes how to fan the work out; this page is about how wide.
 
 ## Three implementation layers
 
@@ -215634,20 +215816,21 @@ An agent fan-out spends that. Sourcegraph names the purchase: "Where repositorie
 flowchart TD
     A[Migration plan] --> B{Needs judgment?}
     B -->|No| C[Script the change]
-    B -->|Yes| D{Repo has real tests?}
+    B -->|Yes| D{Tests cover the migration?}
     C --> E[Approve by pattern]
-    D -->|Yes| F[Approve on green CI]
+    D -->|Yes| F[CI as evidence, review what tests miss]
     D -->|No| G[Human reads the diff]
-    G --> H[These are the batch]
+    F --> I[Shorter review of what tests miss]
+    G --> H[Full reads: size the batch by these]
 ```
 
 ### Layer 1: Route each plan piece to a script or an agent
 
-Split the migration before dispatching anything. A piece is mechanical when the same edit is correct in every repository that matches it, and it goes to a codemod. A piece needs judgment when the correct edit depends on how the affected code is used locally. Sourcegraph's router makes this call per plan piece and hands the judgment cases to Claude Code or Codex with "specific instructions and codebase context" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). Doing it by hand is cheap, because the split is the plan you already wrote.
+Split the migration before dispatching anything. A piece is mechanical when the same edit is correct in every repository that matches it, and it goes to a codemod. A piece needs judgment when the correct edit depends on how the affected code is used locally. Sourcegraph's router makes this call per plan piece and hands the judgment cases to a coding agent with "specific instructions and codebase context" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). Doing it by hand is cheap, because the split is the plan you already wrote. The repetitive share follows the kind of migration. One arXiv paper found it "highest in the dependency replacements", from 71.0% in deck.gl to 89.3% in Podman, and lowest, "from 10.4% in Roslyn to 22.4% in Streamlit", in migrations that "changed component interaction, concurrency, or error handling" ([arXiv:2612.06202v1](https://arxiv.org/abs/2612.06202v1)).
 
 ### Layer 2: Sort the agent-routed repositories by what vouches for the diff
 
-A diff reaches merge by one of three routes, and only the third costs reviewer attention.
+A diff reaches merge by one of three routes. The first two shorten the read, and only the third needs a full one.
 
 | Route | What vouches for the diff | Available when |
 |-------|---------------------------|----------------|
@@ -215655,44 +215838,44 @@ A diff reaches merge by one of three routes, and only the third costs reviewer a
 | Test evidence | The repository's own suite exercises the changed behavior and CI is green | The repository has real tests on the affected paths |
 | A human read | Nothing else | Always |
 
-The second route is what the agent loop supplies: "A diff is not a shipped change, so when CI fails, it reacts" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). It is a real substitute for reading, and it is worth exactly as much as the suite behind it. Check coverage on the paths the migration touches, not overall coverage, because a repository with high overall coverage can have nothing on the call sites you are changing.
+The second route is what the agent loop supplies: "A diff is not a shipped change, so when CI fails, it reacts" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). Sourcegraph still stops when the pull requests are "ready for a human to review and merge" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). Green CI is evidence for that reviewer. It shortens the read only as far as the suite checks what the migration must achieve, and a person still reviews what the suite does not check. Check coverage on the paths the migration touches, not overall coverage, because a repository with high overall coverage can have nothing on the call sites you are changing.
 
 ### Layer 3: Dispatch the batch the must-read column supports
 
-What lands in the third column is the batch. Plan the run against that number and stage the rest behind it. A team that dispatches 80 repositories and finds 30 in the third column has not scheduled 30 reviews. Those reviews are what decide whether the migration was correct. Where the third column is larger than the week allows, split the run by repository rather than widening the reviewer's day.
+What lands in the third route is the batch of full reads. The test-evidence route still costs a shorter review of what the suite does not check, so plan the run against both and stage the rest behind them. A team that dispatches 80 repositories and finds 30 in the third route has scheduled 30 full reads on top of 50 shorter reviews, and the full reads decide whether the migration was correct. Where the third column is larger than the week allows, split the run by repository rather than widening the reviewer's day.
 
 ## Triggers and constraints
 
 This is a manually triggered workflow, not a scheduled one. The trigger is a specific migration with a known repository list, produced by the scoping step in [whole-codebase visibility as a migration prerequisite](whole-codebase-visibility-migration-prerequisite.md). Two constraints bound the agents' authority: they open pull requests and never merge them, and the mechanical pieces stay outside their reach so the scripted diffs keep the uniformity the pattern approval depends on.
 
-The workflow is tool-agnostic. Sourcegraph's product hands judgment work to Claude Code or Codex ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)), and the sorting rule does not depend on which agent runs in the repository.
+The workflow is tool-agnostic. Sourcegraph's product hands judgment work to "a coding agent" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)), and the sorting rule does not depend on which agent runs in the repository.
 
 ## Why it works
 
-Review scales when a diff can be approved without being read, and each skip route rests on a property the fan-out can remove. Pattern approval rests on uniformity, which per-repo adaptation destroys by design. Test approval rests on coverage, which no agent can create where it does not exist. Google records what happens when neither holds and the batch ships anyway: "local owners don't often treat LSCs with the same rigor as regular changes—they trust the engineers generating LSCs too much... these changes are often given only cursory review" ([Software Engineering at Google, ch. 22](https://abseil.io/resources/swe-book/html/ch22.html)). Google names the asymmetry behind it, in tooling that predates coding agents: "it became easier to generate a large number of changes very cheaply, and it became equally easy for a single engineer to impose a burden on a large number of reviewers across the company" ([Software Engineering at Google, ch. 22](https://abseil.io/resources/swe-book/html/ch22.html)).
+Review scales when most of a diff's checking happens before a person reads it, and each shortcut rests on a property the fan-out can remove. Pattern approval rests on uniformity, which per-repo adaptation reduces by design, and grouping helps the reviewer only where the adapted edits still repeat. Test evidence rests on coverage, which no agent can create where it does not exist. Google also records a risk on the reviewer side, separate from either property: "local owners don't often treat LSCs with the same rigor as regular changes—they trust the engineers generating LSCs too much... these changes are often given only cursory review" ([Software Engineering at Google, ch. 22](https://abseil.io/resources/swe-book/html/ch22.html)). Google names the asymmetry behind it, in tooling that predates coding agents: "it became easier to generate a large number of changes very cheaply, and it became equally easy for a single engineer to impose a burden on a large number of reviewers across the company" ([Software Engineering at Google, ch. 22](https://abseil.io/resources/swe-book/html/ch22.html)).
 
-Volume by itself degrades outcomes once it passes what reviewers clear. In a different population, open-source drive-by contributions rather than internal migrations, a study across "294 repositories with over 2 million pull requests and issues" found that "while PR volume increased in 2025, merge rates declined, with one-time contributors experiencing an 18.18% drop in PR merge rates relative to the counterfactual" ([Afroz et al., arXiv:2607.04003v1](https://arxiv.org/abs/2607.04003v1)). Plausible machine-authored changes do not get read more carefully when there are more of them.
+Open-source data points the same way, though it measures neither reviewer capacity nor AI use per developer. In a different population, open-source drive-by contributions rather than internal migrations, a study across "294 repositories with over 2 million pull requests and issues" found that "while PR volume increased in 2025, merge rates declined, with one-time contributors experiencing an 18.18% drop in PR merge rates relative to the counterfactual" ([Afroz et al., arXiv:2607.04003v1](https://arxiv.org/abs/2607.04003v1)). The authors read the higher PR influx and the lower mergeability together as evidence of "low quality traffic overload", and they interpret the results "as ecosystem-level evidence rather than direct measurements of individual AI use".
 
 ## When this backfires
 
-- The change is mechanical everywhere. An agent that adapts produces diffs that differ for no semantic reason, which removes the pattern-approval path a codemod would have kept. Script it.
+- The change is mechanical everywhere. An agent that adapts produces diffs that differ for no semantic reason. Review then depends on grouping the diffs after the fact, where a codemod would have been reviewed once at the generator. Script it.
 - Target repositories have thin tests. CI returns green on an unverified adaptation and the reviewer has nothing to read instead of the diff. This case looks safest and is not.
 - No global approver exists. Google can assign all of an LSC's shards to one person holding ownership rights throughout the repository. Where each repository has a distinct owning team, the batch fans out across as many review queues as repositories and nobody sees the change twice.
-- The judgment call is wrong the same way everywhere. A scripted change carries the same blast radius but gets inspected once at the generator. Per-repo agent reasoning has no equivalent central artifact, so a correlated error has nowhere to be caught before it lands in every repository.
-- The batch is under roughly a dozen repositories. The sorting and tracking cost more than doing the work by hand.
+- The judgment call is wrong the same way everywhere. A scripted change carries the same blast radius but gets inspected once at the generator. Per-repo agent reasoning has no equivalent central artifact. Sourcegraph's product "tries the change in one repository, then rolls it out" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). Without a reviewed pilot like that, or a review across repositories, a correlated error lands in every repository before anyone sees it twice.
+- The batch is small enough to change by hand. When planning, sorting the repositories, and tracking the pull requests take longer than making the edits, skip the fan-out.
 
 ## Example
 
 Mercari ran Agentic Batch Changes against a GitHub Actions environment-variable injection vulnerability. Team lead Patrick Klitzke reports: "I was able to fix it with one prompt on both the Help Center frontend and backend, then extended this to all repos in Mercari. I found around 80 potential repos affected." He names why a script was not enough: "you're able to handle repos that have similar, but not identical setups. A normal scripted change would most likely be a text search and replace operation without any context of how it's actually used" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)).
 
-At Canva a library migration produced "50+ pull requests across our repos", and senior software engineer William L. reports that the outcome most teams fear did not arrive. It "made the process easier for both reviewers and me" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). Fifty adapted diffs is a batch a team absorbs.
+At Canva the use case was a library migration, where "The alternative would have been a handful of oversized pull requests, or a spreadsheet to keep track of many small ones." Senior software engineer William L. reports that the team used the product "to raise and merge 50+ pull requests across our repos as part of a library migration", and that it "made the process easier for both reviewers and me" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). The post does not say how many of those diffs were adapted rather than scripted, so the quote speaks to tracking more than to review load.
 
-The scale gap in the same post is the part to plan against. The largest single scripted Batch Change Sourcegraph reports merged "more than 2,200 changesets", while across the whole agentic beta customers merged "nearly a thousand changesets" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). Scripted change still runs at a scale adapted change has not reached, which is consistent with a product that routes most of each plan back to a script.
+Read the scale figures in the same post with care. The largest single scripted Batch Change Sourcegraph reports merged "more than 2,200 changesets", and during the agentic beta customers merged "nearly a thousand changesets" in total ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). One figure is the largest single job the scripted product has run, the other a total across every beta customer, so the pair does not show how far adapted change scales.
 
 ## Key Takeaways
 
-- The number to plan against is the count of repositories where the change needs judgment and the tests cannot vouch for it, not the count in scope.
-- Pattern approval needs uniform diffs and test approval needs real suites. A repository with neither costs a full read.
+- The number to plan against is the count of repositories where the change needs judgment and the tests cannot vouch for it, not the count in scope. Repositories with test evidence still need a shorter review of what the suite misses.
+- Pattern approval needs uniform diffs, and test evidence needs real suites on the changed paths. A repository with neither costs a full read.
 - Per-repo adaptation is a purchase and diff uniformity is the price. Pay it only where a script genuinely cannot do the work.
 - Thin coverage on the changed paths is the trap: CI goes green, nothing was verified, and the diff looks approved.
 - Sort the repository list into scripted, CI-vouched, and must-read before dispatching. Repositories past the batch limit get staged into a later run, not squeezed into the same week.

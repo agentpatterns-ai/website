@@ -69,6 +69,7 @@ nav:
       - declared-peer-consensus-agent-context.md
       - peer-refusal-as-coordination-control.md
       - seller-written-listings-as-capability-signal.md
+      - per-branch-checks-on-joint-requirements.md
   - "Cost & Efficiency":
       - reasoning-overuse.md
       - deliberation-inducing-prompt-cues.md

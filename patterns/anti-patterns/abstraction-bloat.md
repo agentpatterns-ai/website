@@ -1,7 +1,7 @@
 ---
 title: "Abstraction Bloat in AI Agent-Generated Code Output"
 term: "Abstraction Bloat"
-description: "Agents optimize for comprehensive output, not minimal implementation. Over-engineered code with unnecessary hierarchies and unrequested features."
+description: "Coding agents can pass tests while adding unnecessary hierarchies, dead code, and unrequested features."
 tags:
   - agent-design
   - tool-agnostic
@@ -10,29 +10,30 @@ aliases:
   - over-engineering
   - gold-plating
   - code bloat
-last_reviewed: 2026-06-12
+last_reviewed: 2026-12-05
 maturity: established
 ---
 
 # Abstraction Bloat in AI Agent-Generated Code Output
 
-> Agents optimize for comprehensive-looking output, not minimal implementation. The result: over-engineered code passing tests but burdening maintenance with needless hierarchies, dead code, and unrequested features.
+> An agent can pass tests and still add more code than the task needs. Look for needless hierarchies, dead code, and unrequested features.
 
 ## What it looks like
 
-You ask for a notification service. The agent delivers one — plus a rate limiter, an analytics hook, a webhook system, and an abstract factory. None were requested, a pattern the [Fowler/Garg case study](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html) records verbatim. Together they triple the surface area you maintain.
+In [Design-First Collaboration](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html), Rahul Garg illustrates the problem with a hypothetical notification service that comes with unrequested rate limiting, analytics hooks, and webhooks.
 
-This is not a prompting failure. It is a training incentive: agents are optimized to look comprehensive, so they produce code that appears thorough rather than sized for the task.
+One possible explanation is that preference tuning favors comprehensive answers, even when a coding task calls for a narrow fix. [Desai, Wu, and Sengamedu](https://arxiv.org/html/2612.04613v1#A7) say their data are consistent with that explanation but "do not test it".
 
 ## Measurable impact
 
 | Metric | Finding | Source |
 |--------|---------|--------|
-| Lines of code | 76% increase in agent-assisted repos | [Agile Pain Relief](https://agilepainrelief.com/blog/ai-generated-code-quality-problems/) |
-| Cognitive complexity | 39% rise | [Agile Pain Relief](https://agilepainrelief.com/blog/ai-generated-code-quality-problems/) |
-| Code duplication | 8x spike in duplicated blocks (2021-2024) | [Mason, AI Coding Agents 2026](https://mikemason.ca/writing/ai-coding-agents-jan-2026/) |
-| Readability issues | 3x more in AI-generated code | [Stack Overflow / CodeRabbit](https://stackoverflow.blog/2026/01/28/are-bugs-and-incidents-inevitable-with-ai-coding-agents/) |
-| Refactoring share | Dropped from 25% to under 10% | [Mason](https://mikemason.ca/writing/ai-coding-agents-jan-2026/) |
+| Lines added | Up 76.6% on average where coding agents were the first observable AI tool. No average increase in repositories with prior AI IDE use. | [Agarwal, He, and Vasilescu](https://arxiv.org/html/2601.13597v2) |
+| Static-analysis warnings | Up roughly 18% after agent adoption | [Agarwal, He, and Vasilescu](https://arxiv.org/html/2601.13597v2) |
+| Cognitive complexity | Up roughly 39% after agent adoption | [Agarwal, He, and Vasilescu](https://arxiv.org/html/2601.13597v2) |
+| Code duplication | Eightfold increase during 2024 in the frequency of blocks with five or more duplicated lines | [GitClear 2025 report](https://gitclear-public.s3.us-west-2.amazonaws.com/AI-Copilot-Code-Quality-2025.pdf#page=5) |
+| Readability issues | Three times as many in AI-generated pull requests as in human-written ones in CodeRabbit's sample | [CodeRabbit analysis in Stack Overflow](https://stackoverflow.blog/2026/01/28/are-bugs-and-incidents-inevitable-with-ai-coding-agents/) |
+| Share of changed lines classified as moved | Fell from 24.1% in 2020 to 9.5% in 2024 | [GitClear 2025 report](https://gitclear-public.s3.us-west-2.amazonaws.com/AI-Copilot-Code-Quality-2025.pdf#page=6) |
 
 ## How it manifests
 
@@ -51,11 +52,11 @@ graph LR
     H --> I[Compounding maintenance debt]
 ```
 
-Excessive scaffolding — [1,000 lines where 100 suffice](https://addyo.substack.com/p/the-80-problem-in-agentic-coding). Class hierarchies where a function would do. Abstract base classes for single implementations.
+Excess abstractions. [Addy Osmani describes](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) class hierarchies where a function would do.
 
-Dead code accumulation — Agents regenerate rather than reuse, leaving orphans. Refactoring drops because each task is greenfield — the [Mason](https://mikemason.ca/writing/ai-coding-agents-jan-2026/) figure above puts the share falling from 25% to under 10%.
+Dead code. An agent replaces an implementation and [leaves the old one in place](https://addyo.substack.com/p/the-80-problem-in-agentic-coding).
 
-Unrequested features — A [Fowler/Garg case study](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html) records a notification request returning rate limiting, analytics, and webhooks unprompted.
+Unrequested features. Check whether each addition belongs to the task, such as the webhook system in Garg's hypothetical notification service.
 
 Comment saturation — Inline comments restating the obvious.
 
@@ -71,9 +72,15 @@ Prefer functions over classes. Prefer flat over nested.
 Do not add features, abstractions, or error handling beyond what is specified.
 ```
 
+[Desai, Wu, and Sengamedu](https://arxiv.org/abs/2612.04613v1) use the Over-Engineering Score (OES) to compare the size and location of an agent's patch with the reference fix. Across 6,790 agent-task pairs on SWE-bench Verified, median OES ranged from 0.67 to 8.20 times the reference size, depending on the agent.
+
+The authors tested a short system-prompt constraint to "make the minimal change". It also told agents to omit tests, documentation, type annotations, error handling, and refactoring unless asked. On SWE-bench Verified, mean OES fell 40% across 14 models from 7 providers. It fell for 13 of the 14 models, with a median reduction of 43%. The authors attribute much of the reduction to unrequested test code. Excluding test files, they report a 14% reduction. They also report that "Resolution does not change significantly in aggregate on any benchmark, and per-model effects go both ways."
+
+The directive above overlaps with the tested constraint by ruling out unrequested additions. The study did not test its advice to prefer functions over classes or flat code over nested code.
+
 ### Design-first collaboration
 
-[Fowler/Garg's five-level design approval](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html) gates implementation behind sign-off — no code until the approach is agreed. Catches unrequested features before they exist.
+[Garg's five-level design process](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html) calls for agreeing on the design before the agent writes code.
 
 ### Automated detection
 
@@ -86,7 +93,7 @@ Set thresholds that catch bloat mechanically:
 
 ### Post-implementation cleanup
 
-Run a simplification pass — a second agent or human review targeting bloat. [Harness engineering](../agent-design/harness-engineering.md) teams use periodic [entropy reduction agents](../../workflows/entropy-reduction-agents.md) — scheduled "garbage collection" of tech debt ([Fowler/Bockeler](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)).
+Run a simplification pass — a second agent or human review targeting bloat. [Harness engineering](../agent-design/harness-engineering.md) teams use periodic [entropy reduction agents](../../workflows/entropy-reduction-agents.md) — scheduled checks for drift and proposed fixes ([Fowler/Bockeler](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)).
 
 ## When this backfires
 
@@ -94,7 +101,7 @@ Simplicity directives applied unconditionally have costs:
 
 - Known-growth systems — A service gaining Slack/SMS channels this sprint benefits from the factory pattern upfront. Flat functions force a refactor days later.
 - Team conventions — Flat functions in a layered codebase create architectural inconsistency.
-- Security and observability — Abstractions for audit logging, rate limiting, and auth exist for non-functional reasons. "Minimum code" can strip them silently unless a [deterministic guardrail](../../verification/deterministic-guardrails.md) fails the build when they go missing.
+- Security and observability — Abstractions for audit logging, rate limiting, and auth exist for non-functional reasons. A strict minimum-code directive can lead the agent to omit them unless a [deterministic guardrail](../../verification/deterministic-guardrails.md) fails the build when they go missing.
 
 Scope the directive: 'Write minimum code for this task. Do not add abstractions unless named in the requirements.'
 
@@ -121,7 +128,7 @@ class RetryPolicy:
     def execute(self, func: Callable, max_retries: int = 3) -> bool: ...
 ```
 
-Six classes, ~150 lines after implementation — for a system that only ever sends email.
+Six classes for a system that only sends email.
 
 After — Same request with an explicit simplicity directive ('Write the minimum code. Prefer functions over classes.'):
 
@@ -137,32 +144,31 @@ def send_notification(recipient: str, message: str) -> bool:
     return True
 ```
 
-Fifteen lines. One `send_notification` function. No dead abstractions waiting to be maintained.
+One `send_notification` function. No dead abstractions waiting to be maintained.
 
 ## FAQ
 
 **How much extra code does this actually produce?**
 
-Agent-assisted repositories show a 76% increase in lines of code and a 39% rise in cognitive complexity, alongside an eightfold spike in duplicated blocks between 2021 and 2024 and three times as many readability issues. Refactoring's share of work fell from 25% to under 10% over a comparable period, so the excess accumulates instead of being cleaned up afterwards.
+[Agarwal, He, and Vasilescu](https://arxiv.org/html/2601.13597v2) found that lines added rose 76.6% on average where coding agents were the first observable AI tool. Repositories with prior AI IDE use saw no average increase. After agent adoption, static-analysis warnings rose roughly 18% and cognitive complexity roughly 39%. Separately, [GitClear](https://gitclear-public.s3.us-west-2.amazonaws.com/AI-Copilot-Code-Quality-2025.pdf#page=5) found that blocks with five or more duplicated lines became eight times as frequent during 2024.
 
-**Why does dead code pile up rather than get reused?**
+**Why check for dead code after a change?**
 
-Agents regenerate rather than reuse, leaving orphans behind, and refactoring drops because each task is treated as greenfield. Nothing then removes what the previous pass abandoned. Excessive scaffolding compounds it: class hierarchies where a function would do, abstract base classes for a single implementation, and roughly a thousand lines where a hundred would have sufficed.
+An agent can [leave an old implementation in place](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) after adding its replacement. Check whether anything still calls the old implementation before you remove it.
 
-**Does "write the minimum code" ever cause harm?**
+**When is a minimum-code directive too strict?**
 
-Yes, applied unconditionally. A service known to be gaining Slack and SMS channels this sprint benefits from the factory pattern upfront, and flat functions in a layered codebase create architectural inconsistency. Audit logging, rate limiting, and auth exist for non-functional reasons, so scope the directive to the task and let a deterministic guardrail fail the build when they disappear.
+When it is applied unconditionally. A service known to be gaining Slack and SMS channels this sprint benefits from the factory pattern upfront, and flat functions in a layered codebase create architectural inconsistency. Audit logging, rate limiting, and auth exist for non-functional reasons, so scope the directive to the task and let a deterministic guardrail fail the build when they disappear.
 
 ## Key Takeaways
 
-- Agents produce bloated code by training incentive, not by misunderstanding the task
+- Review what the patch adds outside the requested scope, even when the tests pass
 - Explicit simplicity directives and design-first approval are the two highest-leverage mitigations
 - Deterministic static analysis enforces what prompts cannot
 
 ## Related
 
 - [Framework-First Agent Development](framework-first.md)
-- [The Prompt Tinkerer](prompt-tinkerer.md)
 - [Yes-Man Agent](yes-man-agent.md)
 - [Shadow Tech Debt](shadow-tech-debt.md)
 - [Comprehension Debt](comprehension-debt.md)
