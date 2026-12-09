@@ -132,6 +132,7 @@ nav:
       - static-skill-defect-count-as-runtime-risk.md
       - protected-replay-success-as-retry-restraint.md
       - doc-co-change-as-merge-gate.md
+      - cleared-lint-warning-as-fix-evidence.md
   - "Testing & Evaluation":
       - happy-path-bias.md
       - lazy-generation.md
@@ -160,6 +161,7 @@ nav:
       - trigger-conditioned-skill-comparisons.md
       - pass-only-grading-lucky-pass.md
       - passing-tests-as-performance-evidence.md
+      - passing-tests-as-system-correctness-evidence.md
       - compaction-tolerant-benchmarks-as-policy-evidence.md
       - agent-bug-findings-as-maintainer-backlog.md
       - single-tree-crash-verdict-as-execution-understanding.md
@@ -216,6 +218,7 @@ nav:
       - cleared-review-comment-as-fix.md
       - static-clean-as-security-evidence.md
       - passing-tests-as-patch-security-evidence.md
+      - review-agent-approval-as-security-evidence.md
       - bundled-bytecode-cache-as-build-artifact.md
       - cumulative-best-hides-repair-regressions.md
       - edge-case-handling-as-security-signal.md

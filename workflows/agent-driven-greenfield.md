@@ -1,6 +1,6 @@
 ---
 title: "Agent-Driven Greenfield Product Development from Scratch"
-description: "Build a new product agent-first: define agent roles and skills, decompose work to context-window-safe tasks, and execute with human review at PR boundaries."
+description: "Build a new product agent-first: define skills and AGENTS.md, decompose work to context-window-safe tasks, and execute with human review at PR boundaries."
 term: "Agent-Driven Greenfield Product Development"
 aliases:
   - Greenfield Agent Bootstrap
@@ -16,7 +16,7 @@ maturity: emerging
 
 # Agent-Driven Greenfield Product Development
 
-> Build a new product agent-first: define agent roles as the architecture, decompose work to context-safe tasks, and execute through agent loops reviewed at PR boundaries.
+> Build a new product agent-first: define skills and instructions, decompose work to context-safe tasks, and execute through agent loops reviewed at PR boundaries.
 
 ## Why greenfield is different
 
@@ -40,6 +40,9 @@ graph TD
 ```
 
 ### Phase 1: define agents before code
+
+!!! warning "Deprecated in Claude 5.x"
+    Anthropic now advises against fixed sub-agent roles ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)), because a single agent using skills often outperformed a pre-defined team of specialists ([Mis-calibrated sub-agents](https://claude.dev/blog/unhobbling-agent-harnesses/#mis-calibrated-sub-agents)).
 
 Start by identifying what agents will do, not what code they will produce. Map discrete task types to [agent definitions](../patterns/agent-design/agent-first-software-design.md):
 
@@ -184,7 +187,7 @@ Step 5 — iterate on infrastructure. The first round of PRs reveals that the `i
 
 ## Key Takeaways
 
-- In greenfield projects, define agent roles, skills, and AGENTS.md before writing product code — the agent topology shapes the architecture
+- In greenfield projects, define skills and AGENTS.md before writing product code; see the Claude 5.x notice under Phase 1 before fixing agent roles in advance
 - Shape epics interactively with agents and persist decisions in issue comments, not conversation history
 - Decompose tasks until each fits within the model's effective context range — the [dumb zone](../context-engineering/context-window-dumb-zone.md) makes oversized tasks unreliable
 - Execute through [fresh-context loops](../loop-engineering/loop-strategy-spectrum.md) with human review at PR boundaries, not mid-implementation

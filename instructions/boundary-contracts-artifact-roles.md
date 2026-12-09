@@ -83,4 +83,4 @@ Without roles, the agent must infer edit scope, companion files, and frozen file
 - [Restraint Rules Need External Enforcement](restraint-rules-need-external-enforcement.md) — why "do not edit" rules fail as prose
 - [Negative Space Instructions: What NOT to Do](negative-space-instructions.md) — scope exclusions as greppable rules
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](../security/enforced-versus-advisory-controls.md) — where a protected list must live to hold
-- [Write Boundaries Ship as a Setting, Read Boundaries as a Prompt](../patterns/agent-design/write-boundary-as-setting.md) — a runtime write fence in Claude Code
+- [Read and Write Boundaries Ship as Settings Keys](../patterns/agent-design/write-boundary-as-setting.md) — a runtime write fence in Claude Code

@@ -142,6 +142,7 @@ nav:
       - non-retirable-approval-rules.md
       - org-membership-gated-agent-entitlement.md
       - parser-versus-shell-permission-evasion.md
+      - identity-in-shared-agent-sessions.md
       - per-caller-identity-for-agent-tool-calls.md
       - permission-gated-commands.md
       - permission-reply-policy-updates.md
@@ -173,6 +174,7 @@ nav:
       - skill-tool-grant-travels-with-hooks.md
       - hook-allow-failed-permission-check.md
       - permissionrequest-rewrite-sandbox-exit.md
+      - auto-mode-review-of-hook-rewritten-input.md
       - preskillshellcommand-hook.md
   - "Code Injection":
       - code-injection-multi-agent-defence.md

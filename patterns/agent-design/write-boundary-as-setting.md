@@ -1,7 +1,7 @@
 ---
-title: "Write Boundaries Ship as a Setting, Read Boundaries as a Prompt"
+title: "Read and Write Boundaries Ship as Settings Keys"
 term: "Declared Write Boundary"
-description: "Claude Code 2.1.314 fences Write, Edit and NotebookEdit outside the working directories through a documented settings key with no prompt, while the read fence on the same boundary is negotiated four ways."
+description: "Two Claude Code settings keys make the file tools refuse reads or writes outside the working directories. Shell commands follow different rules under each key."
 tags:
   - agent-design
   - claude
@@ -17,11 +17,11 @@ maturity: emerging
 status: current
 ---
 
-# Write Boundaries Ship as a Setting, Read Boundaries as a Prompt
+# Read and Write Boundaries Ship as Settings Keys
 
-> Claude Code 2.1.314 fences three file tools, not the filesystem, with a settings key and no prompt; the read fence is negotiated four ways.
+> Two settings keys make Claude Code's file tools refuse reads or writes outside the working directories, in every permission mode.
 
-Three tools, every permission mode, no prompt. Claude Code 2.1.314, released October 30, 2026, "Added `permissions.blockWritesOutsideWorkingDirectories`: Write, Edit and NotebookEdit refuse paths outside the working directories in every permission mode" ([changelog](https://code.claude.com/docs/en/changelog#2-1-314)). The phrase "in every permission mode" is the half that matters: `acceptEdits`, auto mode, and `bypassPermissions` do not relax the refusal. The release ships no prompt, so there is also no answer that clears a single write.
+Both sides of the working-directory boundary are settings keys. `permissions.blockReadsOutsideWorkingDirectories` covers reads by Claude's file tools and requires Claude Code v2.1.257 or later ([settings reference](https://code.claude.com/docs/en/settings-reference#permissions-blockreadsoutsideworkingdirectories)). Claude Code 2.1.314, released October 30, 2026, "Added `permissions.blockWritesOutsideWorkingDirectories`: Write, Edit and NotebookEdit refuse paths outside the working directories in every permission mode" ([changelog](https://code.claude.com/docs/en/changelog#2-1-314)). The phrase "in every permission mode" is the half that matters: `acceptEdits`, auto mode, and `bypassPermissions` do not relax the refusal.
 
 ## The write key documents what the read key does
 
@@ -36,24 +36,26 @@ Both keys have a full [settings reference](https://code.claude.com/docs/en/setti
 
 Claude Code refuses writes to its own settings files whatever you add, "because a settings file can lift the block", and it refuses an `isolation: worktree` subagent's edits when that worktree sits outside the working directories ([settings reference](https://code.claude.com/docs/en/settings-reference#what-the-write-block-refuses-and-what-stays-writable)).
 
-What the write side still lacks is a discovery route. Answer "No, and block reads outside the working directories from now on" on [auto mode's read prompt](one-shot-permission-answers.md) and Claude Code sets the read key "in your user settings, which makes the file tools refuse such reads in every later session and every permission mode" ([Permission modes](https://code.claude.com/docs/en/permission-modes#first-read-outside-the-working-directories)). That setting lands on machines whose operator never opened a settings file. The write block has no permission prompt that offers to enable it. User, repository, or managed settings can enable it.
+From Claude Code 2.1.339, auto mode by default does not ask first when the read key is unset, network paths aside: "In auto mode, Claude reads files outside your working directories without a prompt by default, apart from files on network paths" ([Permission modes](https://code.claude.com/docs/en/permission-modes#first-read-outside-the-working-directories)). That release removed the [one-time question](one-shot-permission-answers.md) auto mode asked before its first such read, and the key "still blocks such reads" ([changelog](https://code.claude.com/docs/en/changelog#2-1-339)).
 
 ## Where the fence stops
 
 The release names Write, Edit and NotebookEdit. It does not name Bash, and Claude Code's file rules already reach only part of what a shell command does. Claude Code's redirection rules, which predate this key, already check a `> file` target: "the check covers your `Edit` allow and deny rules, [protected paths], and the [working directories]". Nothing checks a subprocess. The rules do not apply "to arbitrary subprocesses that read or write files indirectly, like a Python or Node script that opens files itself. For OS-level enforcement that blocks all processes from accessing a path, [enable the sandbox]" ([Configure permissions](https://code.claude.com/docs/en/permissions#file-permission-rules)).
 
-A one-line Python script still writes wherever the process can reach. The documented filesystem fence is the sandbox, whose write default is "The working directory, a per-user temp directory, and [directories you've added]", with protected paths staying write-denied ([Sandboxing](https://code.claude.com/docs/en/sandboxing)). The file-tool key has its own exemptions (plan files, the scratchpad), but it exempts no general temp directory.
+A one-line Python script still writes wherever the process can reach. The documented filesystem fence is the sandbox, whose write default is "The working directory, a per-user temp directory, and [directories you've added]", with protected paths staying write-denied ([Sandboxing](https://code.claude.com/docs/en/sandboxing)). The write key has its own exemptions (plan files, the scratchpad), but it exempts no general temp directory.
+
+The read key reaches further into the shell. While it is on and a command reads outside the working directories, "recognized file-reading Bash commands prompt even in auto mode and `bypassPermissions` mode" ([Permission modes](https://code.claude.com/docs/en/permission-modes#actions-no-mode-auto-approves)). With sandboxing on, sandboxed commands also lose read access to your home directory and the other roots that hold user files, such as `/home` and `/mnt`, apart from the paths Claude Code re-opens, such as the working directories. That coverage drops when `sandbox.filesystem.disabled` turns filesystem isolation off, when `allowManagedReadPathsOnly` is set, or when the start directory's path contains a glob character ([settings reference](https://code.claude.com/docs/en/settings-reference#sandboxed-commands-under-the-block)).
 
 ## Why it works
 
-Reversibility sets the risk tier, and the tier decides whether a control is negotiated or declared in advance. Iyer and Suresh Babu rank tool risk from a rubric of "reversibility, external observability, and value transfer", reserving their top tier for tools "that are irreversible, externally observable, or value-transferring" ([Iyer and Suresh Babu, 2026](https://arxiv.org/abs/2606.13884v1)). They put that label in the tool contract rather than at the moment of the call: "The taxonomy is part of the tool contract and is the unit a reviewer audits." A write outside the tree sits in the top tier under that rubric, and a settings key is where a contract field lives.
+Reversibility sets the risk tier, and a tier can be declared before any call is made. Iyer and Suresh Babu rank tool risk from a rubric of "reversibility, external observability, and value transfer", reserving their top tier for tools "that are irreversible, externally observable, or value-transferring" ([Iyer and Suresh Babu, 2026](https://arxiv.org/abs/2606.13884v1)). They put that label in the tool contract rather than at the moment of the call: "The taxonomy is part of the tool contract and is the unit a reviewer audits." A write outside the tree sits in the top tier under that rubric, and a settings key is where a contract field lives.
 
 Their evidence is synthetic and they say so: "The benchmark is synthetic and deterministically mocked; it isolates exposure behavior but does not capture real API failures, latency, or ambiguous observations." Take the rubric and none of the figures. They also say per-tool tiers miss risk that is "sequence-dependent".
 
 ## When this backfires
 
 - Your own tooling writes outside the tree. The scratchpad is exempt, so scratch files do not trip the key. A cache, an artifact directory, or a subagent worktree outside the working directories is not exempt.
-- A team reads the key as a filesystem boundary. A build script, a formatter, or any subprocess that opens a file itself sits outside the file-rule system, which is why the docs point at the sandbox for that case.
+- A team reads the write key as a filesystem boundary. A build script, a formatter, or any subprocess that opens a file itself sits outside the file-rule system, which is why the docs point at the sandbox for that case.
 - A CI or headless run that must write past the checkout. "In every permission mode" means `bypassPermissions` will not rescue it, and no prompt means no per-call override. Add the directory in user or managed settings, or the run fails.
 - A repository tries to arm the block for its own contributors. A `true` in any file applies, so this works for the repository. The reverse fails: a repository cannot add a directory that lifts the block for itself. In a cloud session the key may not apply at all.
 
@@ -76,14 +78,14 @@ The first refuses Write, Edit and NotebookEdit past the boundary in every mode. 
 
 ## Key Takeaways
 
-- Setting the key buys three tools in every permission mode. It buys nothing against a subprocess that opens a file itself, so pair it with the sandbox.
-- The write block has no permission prompt that offers to enable it. User, repository, or managed settings can enable it.
+- Setting the write key buys three tools in every permission mode. It buys nothing against a subprocess that opens a file itself, so pair it with the sandbox.
+- From Claude Code 2.1.339, an unset read key leaves auto mode reading past the boundary without a prompt by default, network paths aside. Set it where Claude's file tools must refuse those reads.
 - Scratchpad writes pass without any directory added. For other legitimate external writes, add the directory in user or managed settings; repository settings cannot lift the block.
 - Quote the read key's documented behavior as the read key's and the write key's as the write key's. The two entries now match on default, scope, and added directories, but their carve-outs differ.
 
 ## Related
 
-- [One-Shot Permission Answers for Out-of-Directory Reads](one-shot-permission-answers.md) — the read half of this boundary, where four prompt answers vary on whether the read runs and whether the answer persists
+- [One-Shot Permission Answers for Out-of-Directory Reads](one-shot-permission-answers.md) — archived history of auto mode's question before an outside read, removed in 2.1.339
 - [Out-of-Workspace Writes as the Agent Backup Trigger](out-of-workspace-backup-trigger.md) — the same predicate used to fire a backup rather than to refuse the call
 - [Judging a Write by Its Spelled Path (Spelled-Path Scope)](../anti-patterns/spelled-path-permission-scope.md) — why a path-string check and the filesystem can disagree about where a write lands
 - [Dual-Boundary Sandboxing: Filesystem and Network Isolation](../../security/dual-boundary-sandboxing.md) — the OS-level enforcement this key defers to for subprocess writes

@@ -106,3 +106,4 @@ An end line on the `Ctrl+Enter` run means the key did not end the turn. Check wh
 - [PostToolUse continueOnBlock: Refusal With a Load-Bearing Reason](../../tool-engineering/posttooluse-continue-on-block.md)
 - [Per-Surface Hook Matchers for Shell-Starting Tools](shell-surface-hook-matcher-coverage.md)
 - [StopFailure Hook: Observability for API Error Termination](../../tool-engineering/stopfailure-hook.md)
+- [Interrupt Hook: Cleanup and Who Stopped a Claude Code Turn](../../tool-engineering/interrupt-hook-event.md)

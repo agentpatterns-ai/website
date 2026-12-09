@@ -1,7 +1,7 @@
 ---
 title: "Runtime Workflow Selection Across Models (Project HydraFusion)"
 term: "Runtime Workflow Selection"
-description: "Pick the orchestration shape per request (single call, cascade, or cross-family critique) instead of pinning one model. The published payoff is cost at parity, not better answers."
+description: "Pick the orchestration shape per request (single call, cascade, or cross-family critique) instead of pinning one model. GitHub reports a 1-point index lead for one configuration."
 tags:
   - multi-agent
   - agent-design
@@ -12,39 +12,74 @@ aliases:
   - runtime orchestration shape selection
   - per-request workflow routing
   - compound model workflow selection
-last_reviewed: 2026-10-31
+last_reviewed: 2026-12-08
 maturity: emerging
 ---
 
 # Runtime Workflow Selection Across Models (Project HydraFusion)
 
-> Runtime workflow selection picks the orchestration shape for each request: one model, a cheap-first cascade, or a cross-family critique loop.
+> Runtime workflow selection picks the orchestration shape for each request: one model, a cheap-first cascade, or a cross-family critique.
 
-Runtime workflow selection moves a hand-made decision into the harness: draft with one model, ask a second to review, escalate the hard cases. A selection layer makes that choice per request. In GitHub's September preview evaluation the payoff is cost, at roughly equal quality. GitHub's Project HydraFusion began as a research preview in Copilot CLI on 4 September 2026. Against a Claude Opus 5 baseline it cut estimated workflow cost by 36% to 67% across three agentic coding benchmarks. It improved quality on one of the three ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)). The preview reached Visual Studio Code and the GitHub Copilot app on 30 September 2026 ([GitHub Changelog, 2026-09-30](https://github.blog/changelog/2026-09-30-hydrafusion-in-vs-code-and-the-github-copilot-app)). On 28 October 2026 GitHub announced that "GitHub Copilot Fusion is generally available". The release "brings together Project HydraFusion's multi-model orchestration" with Copilot auto model selection ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)). Each client exposes a different slice of the routing decision ([Per-Surface Routing Visibility in Copilot (HydraFusion)](../agent-design/per-surface-routing-visibility.md)).
+Runtime workflow selection moves a hand-made decision into the harness: draft with one model, ask a second to review, escalate the hard cases ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)). GitHub reports that multi-model workflows pay off on long, verifiable tasks. On multi-turn conversational tasks, it reports that no workflow beat the best single model ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
+
+GitHub's Project HydraFusion began as a research preview in Copilot CLI on 4 September 2026 ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)). It reached Visual Studio Code and the GitHub Copilot app on 30 September ([GitHub Changelog, 2026-09-30](https://github.blog/changelog/2026-09-30-hydrafusion-in-vs-code-and-the-github-copilot-app)). On 28 October GitHub announced that "GitHub Copilot Fusion is generally available". The release "brings together Project HydraFusion's multi-model orchestration" with Copilot auto model selection ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)). [Per-surface routing visibility](../agent-design/per-surface-routing-visibility.md) covers what each preview client showed of a routing decision.
 
 ## The three shapes
 
-The preview chose one of three execution patterns for each request ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)):
+Copilot Fusion picks one of three shapes for each turn ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)):
 
-- Single: one selected model solves the task directly.
-- Cascade: an efficient model drafts a solution, and a quality gate decides whether to accept it or escalate to a stronger model. The GA entry words this step as "A quality check determines whether to accept it or escalate to a stronger model."
-- Critique: one model drafts a result, an independent read-only critic from a different model family reviews it, and the drafting model revises once.
+- Single: one model handles the turn. Most turns end here.
+- Cascade: an efficient model attempts the task, and a read-only judge scores the result from 1 to 5. A score of 3 or more accepts the draft. Anything lower goes to a stronger model for repair.
+- Critique: one model drafts, up to three critics from a different model family review the draft, and the original model revises.
 
-Each shape already has a name in practice. The selection layer is the new part. The harness reads capability signals for reasoning, code generation, debugging, and tool use, then picks the least complex shape expected to clear the quality bar. GitHub fitted that policy with beam search against a frozen baseline rather than hand-tuned thresholds. Review steps run in tool-less contexts, so a critic cannot touch the repository. Each model is billed at its standard rate, so the saving comes from calling the expensive model less often ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)).
+The September preview described one independent read-only critic, and the drafting model revised once. GitHub built that preview's routing policy with beam search against a frozen baseline. Review steps ran in tool-less contexts, so a critic could not modify the repository ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)).
+
+Each shape already has a name in practice. The selection layer is the new part. Fusion "scores the turn's requirements and walks an ordered decision table to pick the plan", including a model and a reasoning effort for each role ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
 
 ## What changed at general availability
 
-Copilot Fusion appears in the model picker as a system, not a model. The developer picks an effort level, and Copilot picks the models and the shape ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)):
+You select a system in the model picker, then an effort level ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)):
 
 - Fusion Standard: "Prioritizes versatile models for everyday coding."
 - Fusion High: "Prioritizes capable models for challenging tasks and deeper reasoning."
 - Fusion Max: "Prioritizes the most capable models for the most demanding tasks and complex reasoning."
 
-The entry lists Visual Studio Code, the GitHub Copilot app, GitHub Copilot CLI, and JetBrains IDEs, on all Copilot plans. Participants who enabled HydraFusion or HydraFusion Max in the preview move to the matching Fusion effort level.
+The [Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) say Standard "selects one model for each task". Fusion is on all Copilot plans, but High and Max are not included in Free, Student, or Pro. The docs list it as generally available in Visual Studio Code, Visual Studio, Copilot CLI, the Copilot app, JetBrains IDEs, Copilot in the cloud on GitHub.com, and GitHub Mobile.
 
-Administrators bound the choice: "Copilot Fusion only uses the models that are enabled in your enterprise and organization model policies." Billing stays per model at each model's standard rate. The GA entry adds that "for a limited time, users on paid Copilot plans will receive a 30% discount on model costs when using Copilot Fusion." That discount is not in the 36% to 67% figures below. Those figures come from the September evaluation, and the GA entry does not restate them.
+Preview users of HydraFusion or HydraFusion Max move to the matching effort level. Administrators bound the choice: "Copilot Fusion only uses the models that are enabled in your enterprise and organization model policies" ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)). If Max is missing from your picker, a model it requires may be disabled ([Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)).
+
+Each model is billed at its standard rate. Until 31 December 2026, paid plans get 30% off those model costs ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
 
 ## What the published numbers support
+
+GitHub reports that Fusion Max ranks first on two agent leaderboards. On the Artificial Analysis index, the lead over the next agent is 1 point.
+
+### December 2026 results
+
+The [December post](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) cites the Artificial Analysis Coding Agent Index v2.1 as of 4 December 2026. The index scores complete agents (model plus harness) and weights Terminal-Bench 4.1, FrontierCode-AA 2.0, and SWE-Atlas-QnA-AA equally. These are the top five of 17 agents:
+
+| Agent | Index | Cost per task | Time per task |
+|---|---|---|---|
+| GitHub Copilot Fusion Max | 60 | $4.13 | 30 min |
+| Antigravity CLI, Gemini 4 Neon (xhigh) | 59 | $6.86 | 31 min |
+| Claude Code, Claude Fable 5.2 (xhigh) | 58 | $15.47 | 53 min |
+| Devin Fusion, Claude Opus 5.5 (max) + GPT-6 Luna (high) | 58 | $8.75 | 55 min |
+| Claude Code, Claude Opus 5.5 (max) | 58 | $12.61 | 66 min |
+
+The post's "about a third of the cost per task" is against Claude Code with Claude Opus 5.5 (max). Against second-placed Antigravity, Fusion Max costs about 40% less ($4.13 against $6.86). GitHub also reports first place on the Terminal-Bench 4.1 leaderboard at 71.2%. That is 5.4 points ahead of Claude Code with Opus 5.5 (max) or Fable 5.2 (max), for $2.0k in total evaluation cost against $4.7k and $16.5k. GitHub says Fusion Max's edge "comes from terminal work".
+
+Read these limits with the figures:
+
+- They are GitHub's reports of third-party leaderboards, for Fusion Max. The index run used Copilot CLI.
+- Costs are list API prices, without promotional discounts or subscription plans.
+- Each rival named is a different agent product, so the gap mixes harness, model choice, and orchestration.
+- The post's text gives no error bars and no separate scores for the other two index benchmarks.
+
+The GA entry carries its own index result and names no version. It says Fusion Max "scored 60, within two points of Claude Code with Opus 5.5 Max", at about half the average API cost per task ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)).
+
+### September preview
+
+GitHub's best tuned preview configuration compared with Claude Opus 5 as follows ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)):
 
 | Benchmark | Cost vs Opus 5 | Quality vs Opus 5 |
 |---|---|---|
@@ -52,35 +87,36 @@ Administrators bound the choice: "Copilot Fusion only uses the models that are e
 | DeepSWE | 36% lower | -1.5 points |
 | CheckpointBench | 65% lower | -0.1 points |
 
-Read the quality column first. Two of the three benchmarks came in below the pinned frontier model. GitHub's own summary is the accurate one: HydraFusion "matched or exceeded the evaluated Opus 5 baseline while reducing estimated workflow cost." The post then discounts its single quality win, noting that TerminalBench 2.1's "relative saturation makes broader validation important" ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)).
-
-Two scope limits travel with those figures. The runs are controlled offline evaluations tied to fixed benchmark revisions, workflow configurations, model pool, and pricing assumptions. Every model ran at the same medium reasoning level. The claim to carry forward is parity at 36% to 67% lower cost; a quality gain is not yet established.
+Each policy used the same task inputs, tools, and execution limits. Two of the three benchmarks came in below Opus 5 on quality. The post notes that TerminalBench 2.1's "relative saturation makes broader validation important". These were offline runs tied to fixed benchmark revisions, workflow configurations, model pool, and pricing assumptions, with every model at medium reasoning.
 
 ## Why it works
 
-The cost mechanism is cascade economics. Most requests are solvable by the cheaper model, so the expensive one is invoked only on the residual that fails the acceptance gate, and spend tracks the escalation rate rather than the request count. FrugalGPT formalized this and matched the best individual LLM of its day at up to 98% lower cost ([arxiv 2305.05176v1](https://arxiv.org/abs/2305.05176v1)). The wider design space is mapped in [Dynamic Model Routing and Cascading for Efficient LLM Inference (arxiv 2603.04445v3)](https://arxiv.org/abs/2603.04445v3).
+The cost mechanism is selective spending. In a cascade, the stronger model runs only when the judge scores the draft below 3, and most turns run as Single ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)). FrugalGPT's learned cascade matched the best individual LLM with up to 98% lower cost in its experiments ([arxiv 2305.05176v1](https://arxiv.org/abs/2305.05176v1)). The wider design space is mapped in [Dynamic Model Routing and Cascading for Efficient LLM Inference (arxiv 2603.04445v3)](https://arxiv.org/abs/2603.04445v3).
 
-The quality mechanism rests on independence, not on extra calls. A model reviewing its own output has no external signal, and intrinsic self-correction degrades reasoning: LLMs "struggle to self-correct their responses without external feedback, and at times, their performance even degrades after self-correction" ([arxiv 2310.01798v2](https://arxiv.org/abs/2310.01798v2)). Drawing the critic from a different model family, in a context with no tools and no repository access, is what supplies that missing signal.
+The prompt cache is a second cost factor. Providers bill cached reads at about a tenth of the fresh price, and moving a long session to another model re-bills its history. Fusion therefore lets one root model own the conversation, while judges and critics return feedback to it. On a follow-up turn it prefers the closest plan that keeps the current root model and workflow shape, and it re-routes when the task has changed ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
+
+The quality mechanism is outside feedback. In reasoning tasks, LLMs "struggle to self-correct their responses without external feedback, and at times, their performance even degrades after self-correction" ([arxiv 2310.01798v2](https://arxiv.org/abs/2310.01798v2)). The same paper counts input from other models as external feedback, which is what a cross-family critic supplies. GitHub saves cascade and critique for "work where a check changes the outcome" ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
 
 ## When this backfires
 
-- Quality is the binding constraint. On DeepSWE, which covers repository-level work, the trade was 1.5 points of verified task quality for 36% off the bill. Where one missed fix costs more than a month of inference, that trade is backwards.
-- The loop is interactive. Cascade and critique add serial model calls, and the preview holds intermediate drafts back until a final result is ready. GitHub calls the resulting wait "a real trade-off for developers" ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)).
-- Sessions are multi-turn. The preview was scoped to first-turn, single-prompt coding tasks, and strong multi-turn performance was named as future work. The GA entry does not say whether that changed ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)).
-- The critic cannot outrank the drafter. Cross-model exchange is not free improvement. Debate "can lead to a decrease in accuracy over time", with models shifting "from correct to incorrect answers in response to peer reasoning, favoring agreement over challenging flawed reasoning" ([arxiv 2509.05396v2](https://arxiv.org/abs/2509.05396v2)). The drafter performs the revise step, which is exactly where that failure lands.
-- You cannot measure quality per request. The cost dashboard turns green on day one. Without a quality signal per shape, a routing regression stays invisible for months, which is the failure documented in [Cost-Driven Model Routing Without Quality Monitoring](../anti-patterns/cost-routing-without-quality-monitoring.md).
+- Your sessions are conversational. GitHub's "no workflow beat the best single model" result covers multi-turn conversational tasks, and the post gives no figures for it ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
+- Quality on repository work is the binding constraint. On DeepSWE, the preview traded 1.5 points of verified task quality against Opus 5 for 36% lower estimated cost ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)). The December post's text reports no DeepSWE result.
+- The loop is interactive. "Cascade and critique take longer because they include model calls for review", and you can follow each step but see only the final response ([Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)).
+- A discarded draft touched your files. Its workspace changes, such as file edits, "aren't undone automatically" ([Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)).
+- The drafter accepts a wrong objection. Multi-agent debate "can lead to a decrease in accuracy over time", with models shifting "from correct to incorrect answers in response to peer reasoning, favoring agreement over challenging flawed reasoning" ([arxiv 2509.05396v2](https://arxiv.org/abs/2509.05396v2)). That study covers debate, so treat its bearing on a revise step as a risk to test.
+- You cannot measure quality per request. A cost dashboard can look healthy while routing quality regresses, the failure documented in [Cost-Driven Model Routing Without Quality Monitoring](../anti-patterns/cost-routing-without-quality-monitoring.md).
 
 ## Key Takeaways
 
-- Adopt shape selection to spend less at the same quality. Adopting it to raise quality is not supported by the published evidence.
+- Before you credit the router with a quality gain, run it against a pinned model in the same client on your own tasks. The December comparisons do not hold the harness fixed.
 - Log which shape ran and grade quality per shape. Aggregate cost tells you nothing about whether the gate is accepting bad drafts.
-- Keep a pinned frontier model available for work where a 1.5-point quality drop costs more than the inference it saves.
-- The critic must come from a different model family and hold no tools. A same-family or self-review step removes the mechanism the pattern depends on.
+- Keep a pinned model available for conversational sessions and for repository work where a missed fix is expensive.
+- If you build the critique shape yourself, take the critic from a different model family and give it no tools.
 
 ## Related
 
 - [Within-Task Model Cascade: Designing the Escalation Gate](../../loop-engineering/within-task-model-cascade.md) — how to build the acceptance gate the cascade shape depends on.
-- [Adversarial Multi-Model Development Pipeline (VSDD)](adversarial-multi-model-pipeline.md) — the critique shape run to convergence instead of for a single revision.
+- [Adversarial Multi-Model Development Pipeline (VSDD)](adversarial-multi-model-pipeline.md) — the critique shape run to convergence.
 - [Auto Model Selection](../agent-design/auto-model-selection.md) — the earlier Copilot layer that picks a model per request rather than a workflow.
 - [Routing Break-Even: When a Cheaper Model Actually Pays](../agent-design/routing-break-even.md) — the arithmetic deciding whether the gate's own cost is affordable.
 - [Cost-Driven Model Routing Without Quality Monitoring](../anti-patterns/cost-routing-without-quality-monitoring.md) — what happens when the cost win is measured and the quality cost is not.

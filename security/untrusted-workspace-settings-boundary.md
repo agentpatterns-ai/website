@@ -1,6 +1,6 @@
 ---
 title: "Untrusted Workspace Settings Boundary"
-description: "Under --trust-workspace false and in an untrusted VS Code folder, Claude Code ignores repository settings that would disable your hooks or toggle plugins. The changelog names no full list."
+description: "Repository settings cannot disable your hooks under --trust-workspace false or in an untrusted VS Code folder. Runners with that flag need host setup for 2.1.339."
 tags:
   - security
   - claude
@@ -10,7 +10,7 @@ aliases:
   - untrusted workspace repository settings
   - trust-workspace false ignored settings
 applies_to: "claude-code@2.x"
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-09
 status: current
 ---
 
@@ -27,9 +27,17 @@ Claude Code 2.1.323 (November 12, 2026) changed this for two conditions: "self-h
 - `.mcp.json` servers. With the flag, "sessions skip the file's servers unless settings the repository doesn't commit approve them, such as `enabledMcpjsonServers` in the host's `~/.claude/settings.json`. Requires Claude Code v2.1.319 or later." ([self-hosted configuration](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#mcp-servers))
 - Repository `permissions.allow` and `additionalDirectories`. The flag seeds trust "so repo-committed `permissions.allow` and `additionalDirectories` are honored", and "Set `false` to drop repo-committed permission grants and configure allow rules in the host config's `settings.json` instead" ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)). That entry does not say whether `deny` and `ask` rules survive.
 
+## Move settings to the host before 2.1.339
+
+Claude Code 2.1.339 (December 7, 2026) carries a breaking change for self-hosted runners: "Changed (breaking) `--trust-workspace false`: before you update, put the allow rules, folders (full paths), sandbox hosts and model that sessions need in the host's `settings.json`" ([changelog 2.1.339](https://code.claude.com/docs/en/changelog#2-1-339)). The entry names no setting keys.
+
+After you edit the file, restart the runner. Each session's config is "seeded from a snapshot of the host's `~/.claude/` that the runner captures once at startup", and a change on a running host "takes effect only after you restart the runner" ([self-hosted configuration](https://code.claude.com/docs/en/self-hosted-environments-configuration#how-each-session%E2%80%99s-config-is-assembled)). If you set `SELF_HOSTED_RUNNER_HOST_CONFIG_DIR`, the runner seeds from that path instead.
+
 ## What still applies
 
-The flag is not a sandbox. Its own entry says "repository-committed `sandbox.*` settings still apply either way" ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)). A separate repo-settings guard, set by `--confine-repo-settings`, flags a session when committed settings override the operator's sandbox or hooks posture, such as `sandbox.enabled: false` or `disableAllHooks` ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)). Its default only logs: "The default `warn` logs the violation and still starts the session, `enforce` refuses the session, and `off` disables the scan." ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)) The guard "runs regardless of `--trust-workspace`, and doesn't cover repository hooks, `.mcp.json`, or Bash rules" ([harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#harden-your-deployment)).
+The flag is not a sandbox. As read on December 9, 2026, its reference entry says "repository-committed `sandbox.*` settings still apply either way" ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)). The 2.1.339 changelog entry tells you to put the sandbox hosts that sessions need on the host. Neither text says how the two fit together, or which `sandbox.*` settings "sandbox hosts" covers. Put the sandbox hosts in the host's `settings.json`, and still treat a repository's sandbox settings as able to apply.
+
+A separate repo-settings guard, set by `--confine-repo-settings`, flags a session when committed settings override the operator's sandbox or hooks posture, such as `sandbox.enabled: false` or `disableAllHooks` ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)). Its default only logs: "The default `warn` logs the violation and still starts the session, `enforce` refuses the session, and `off` disables the scan." ([runner CLI flags](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)) The guard "runs regardless of `--trust-workspace`, and doesn't cover repository hooks, `.mcp.json`, or Bash rules" ([harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#harden-your-deployment)).
 
 ## Why it works
 
@@ -39,7 +47,7 @@ The changelog states the outcome of 2.1.323 and the docs do not state the mechan
 
 ## When this backfires
 
-- The list is open-ended. The 2.1.326 entry says "more repository settings" and no source this page uses enumerates them. The ignored set changed in three releases within ten days (2.1.319, 2.1.323, 2.1.326), so any list, this one included, ages.
+- The list is open-ended. The 2.1.326 entry says "more repository settings" and no source this page uses enumerates them. The ignored set changed in three releases within ten days (2.1.319, 2.1.323, 2.1.326), and 2.1.339 made a breaking change to the flag three weeks later. Any list, this one included, ages.
 - A workflow that relies on repository `permissions.allow` or `.mcp.json` loses those grants under `--trust-workspace false` until you move the grants or approvals into the host's settings.
 - The changelog names two conditions. For a session outside them, the precedence rules quoted above are the documented behavior, so a repository file can override `disableAllHooks` and `enabledPlugins`.
 - For VS Code, the 2.1.323 sentence is the only statement of the rule that this page's sources give. No source describes how an untrusted-folder session reaches it.
@@ -47,9 +55,10 @@ The changelog states the outcome of 2.1.323 and the docs do not state the mechan
 
 ## Key Takeaways
 
-- Move any grant a runner needs from the repository to the host: allow rules into the host `settings.json`, `.mcp.json` approvals into `enabledMcpjsonServers` there.
+- Before you update a `--trust-workspace false` runner to 2.1.339, put the allow rules, full folder paths, sandbox hosts and model that sessions need in the host `settings.json`, then restart the runner.
+- Approve the `.mcp.json` servers you need on the host too, for example with `enabledMcpjsonServers`.
 - Set `--confine-repo-settings enforce` if a repository must not override sandbox or hooks posture. The default only logs.
-- Treat the ignored set as at least the four groups above. The changelog says "more" and gives no list.
+- Treat the four ignored groups above as a minimum. 2.1.326 says "more repository settings" without a list, and 2.1.339 names no setting keys.
 - Check the runner version: the `enabledPlugins` skip needs 2.1.323 or later, and the `.mcp.json` skip needs 2.1.319 or later.
 
 ## Related

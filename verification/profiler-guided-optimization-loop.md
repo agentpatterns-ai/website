@@ -9,7 +9,7 @@ tags:
 aliases:
   - "profiler-in-the-loop optimization"
   - "profiler-guided iterative refinement"
-last_reviewed: 2026-07-27
+last_reviewed: 2026-12-07
 maturity: emerging
 ---
 
@@ -49,6 +49,7 @@ The controller also converts a one-shot submission into a search that only ever 
 Profiler output is evidence, not ground truth, and the loop inherits every way that evidence misleads.
 
 - Profilers disagree about the hot method. Four mature Java profilers frequently disagree on which method is hottest, and a profiler can send an analyst to optimize a method that is not hot at all ([Mytkowicz et al., 2010](https://dl.acm.org/doi/10.1145/1806596.1806618)).
+- A one-off profile may not help. An arXiv preprint on six open-weight models reports that "Providing the original profile did not measurably improve independent rewrites". In feedback loops, updated profiles improved speed by 1.20× on hidden bottlenecks, with no comparable gain on visible ones ([arXiv:2612.06881](https://arxiv.org/abs/2612.06881v1)).
 - Hot is not the same as high-payoff. Conventional profilers report where time is spent, not where optimization pays off, and in concurrent and asynchronous programs those differ ([Curtsinger and Berger, 2016](https://arxiv.org/abs/1608.03676)).
 - The gate alone makes things worse. Loop plus tests scored 24.5% on GSO against loop-only's 33.3% ([Deng et al., 2026](https://arxiv.org/abs/2607.19653v1)); a gate with no hotspot evidence steers the agent toward safe, shallow edits.
 - One workload is a narrow measurement. Performance is measured on a single provided workload, and a patch fast on it need not generalize ([Deng et al., 2026](https://arxiv.org/abs/2607.19653)).

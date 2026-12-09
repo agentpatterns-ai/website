@@ -11,7 +11,7 @@ aliases:
   - Jira agent dispatch
   - Linear agent dispatch
   - ticket-as-prompt
-last_reviewed: 2026-06-03
+last_reviewed: 2026-12-07
 maturity: established
 ---
 
@@ -31,6 +31,8 @@ Adopt this dispatch surface only when all four conditions hold. Missing one turn
 | Explicit assignment-vs-mention convention | Assignment starts a new session scoped to the ticket; in-comment `@mention` resumes or refines an existing session. Teams without a convention create duplicate parallel sessions racing on the same branch. ([Atlassian: Cursor in Jira](https://www.atlassian.com/blog/company-news/cursor-in-jira), [GitHub Blog](https://github.blog/ai-and-ml/github-copilot/assigning-and-completing-issues-with-coding-agent-in-github-copilot/)) |
 | Status-echo gating | Every progress update posted as a new comment buries the original requirements; the `hide-older-comments: true` knob in `gh-aw` exists because the spam pattern was severe enough to standardize. ([github.github.com gh-aw](https://github.github.com/gh-aw/reference/safe-outputs/)) |
 | Opt-in pickup filter (label, template, or assignee gate) | The same source reports that the 4-to-17M PR surge surfaced agent-PR signal-to-noise problems severe enough that GitHub introduced a kill switch; gating by `agent-ready` label or template tag bounds the blast radius before scale forces a hard cutoff. ([danilchenko.dev](https://www.danilchenko.dev/posts/2026-04-11-github-ai-agents-pull-requests/)) |
+
+LangChain says a system where humans create tickets and agents do them "works best when you have many similar, independent tasks that are easy for humans to enumerate and verify" ([LangChain: ticketing systems for agents](https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents)). The post makes that point about enterprise internal processes such as customer support, not coding work.
 
 ## The contract
 

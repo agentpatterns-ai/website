@@ -68,6 +68,9 @@ Self-review [reduces back-and-forth by roughly a third](https://github.blog/ai-a
 
 ## Implementing the pattern
 
+!!! warning "Deprecated in Claude 5.x"
+    From Opus 5, Claude checks its own work without being asked, so a separate self-review pass like step 1, including the review subagent in step 4, is redundant ([Verification rituals](https://claude.dev/blog/unhobbling-agent-harnesses/#verification-rituals), [Opus 5 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification)), while running checks and limiting retries, as in steps 2 and 3, still apply ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)).
+
 For agents without built-in self-review:
 
 1. Add a review step before PR creation. After the agent finishes code generation, run a separate review prompt or subagent against the diff. Use `git diff` to scope the review to changes only.

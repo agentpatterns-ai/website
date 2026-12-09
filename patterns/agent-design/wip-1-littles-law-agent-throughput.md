@@ -34,6 +34,9 @@ The harness controls `L` directly through a work-in-progress (WIP) cap. The user
 
 ## The WIP=1 rule
 
+!!! warning "Deprecated in Claude 5.x"
+    In Anthropic's game maker harness, one-feature-at-a-time sprints kept Opus 4.5 coherent on long builds ([Fixed process guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#fixed-process-guidance)), and Anthropic removed them from that harness with Opus 4.6 ([harness design post](https://www.anthropic.com/engineering/harness-design-long-running-apps)), while clear completion criteria still apply ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)).
+
 WIP limits come from Kanban, where they expose flow problems and shorten lead time. For a single coding agent, the safest default is `WIP=1`: at most one task may be in `active` state. A new task cannot enter `active` until the current one's status flips to `passing` against its acceptance criteria — the contract from [Feature List Files](../../instructions/feature-list-files.md).
 
 Anthropic's harness team reports the same rule from production agent work: "the next iteration of the coding agent was then asked to work on only one feature at a time. This incremental approach turned out to be critical" ([Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)). The failure mode it prevents — "the agent tended to try to do too much at once—essentially to attempt to one-shot the app" — is the same overreach Little's Law predicts when L grows.
@@ -79,7 +82,7 @@ The agent reads `features.json`, picks `feat-1: user registration`, implements i
 ## Key Takeaways
 
 - Little's Law (`L = λ × W`) gives a quantitative reason for capping agent WIP: lowering L forces cycle time down.
-- WIP=1 is the safe default for a single coding agent — `active` cardinality of exactly one, gated on verified completion.
+- WIP=1 holds `active` cardinality at exactly one, gated on verified completion; see the Claude 5.x notice under The WIP=1 rule before applying it to Claude.
 - `blocked` keeps the WIP slot held; only `passing` releases it. That is what makes the [backpressure](agent-backpressure.md) signal load-bearing.
 - Track Verified Completion Rate, not lines-of-code or features-started.
 - Parallelism belongs at the orchestrator level across sub-agents; each sub-agent's stream still runs WIP=1.

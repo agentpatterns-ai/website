@@ -200,3 +200,4 @@ An external cron job polls `~/agent-failures.jsonl`. When it finds a `rate_limit
 - [Circuit Breakers for Agent Loops](../observability/circuit-breakers.md)
 - [Trajectory Logging via Progress Files and Git History](../observability/trajectory-logging-progress-files.md)
 - [PreCompact Hook Compaction Veto](precompact-hook-compaction-veto.md)
+- [Interrupt Hook: Cleanup and Who Stopped a Claude Code Turn](interrupt-hook-event.md)

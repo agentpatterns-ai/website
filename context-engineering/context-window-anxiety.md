@@ -1,7 +1,7 @@
 ---
 title: "Context Window Anxiety: Countering Premature Task Closure"
 term: "Context Window Anxiety"
-description: "Advanced models exhibit behavioral shortcuts as context limits approach — strategic buffers, counter-prompting, and token budget transparency counteract premature task closure."
+description: "Advanced models exhibit behavioral shortcuts as context limits approach — counter-prompting and token budget transparency counteract premature task closure."
 tags:
   - context-engineering
   - tool-agnostic
@@ -16,7 +16,7 @@ maturity: established
 
 # Context Window Anxiety: Countering Premature Task Closure
 
-> Advanced models exhibit behavioral shortcuts as context limits approach — strategic buffers, counter-prompting, and token budget transparency counteract premature task closure.
+> Advanced models exhibit behavioral shortcuts as context limits approach — counter-prompting and token budget transparency counteract premature task closure.
 
 Learn it hands-on: [The Anxious Agent](https://learn.agentpatterns.ai/context-engineering/the-anxious-agent/) — guided lesson with quizzes.
 
@@ -45,6 +45,9 @@ This is distinct from the [context window dumb zone](context-window-dumb-zone.md
 
 ### 1. Context buffer allocation
 
+!!! warning "Deprecated in Claude 5.x"
+    Hiding the real cap from the model is retired, because Anthropic now advises showing Claude the real token limits it should plan around, while keeping hard limits as backstops ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)).
+
 Set up a larger context window than you need, then cap actual usage well below it. [Cognition reports](https://cognition.ai/blog/devin-sonnet-4-5-lessons-and-challenges) that enabling Claude's 1M-token beta mode while capping Devin's use at 200K "convinced the model it had plenty of runway" and restored normal behavior.
 
 This is an architectural decision, not a per-request one. It applies when you control the API parameters or harness configuration.
@@ -61,9 +64,15 @@ abbreviate reasoning, or summarize prematurely. Complete every sub-task
 fully before declaring the work done.
 ```
 
+!!! warning "Deprecated in Claude 5.x"
+    Claude now responds more to the system prompt, so boosters such as IMPORTANT and MUST are a secondary, uncalibrated effort signal ([Boosters](https://claude.dev/blog/unhobbling-agent-harnesses/#boosters)).
+
 The instruction mirrors how Anthropic's best-practices documentation recommends using emphasis for compliance-critical rules: "IMPORTANT" and "YOU MUST" phrasing improves adherence when standard instructions are ignored.
 
 ### 3. Token budget transparency
+
+!!! warning "Deprecated in Claude 5.x"
+    Only the padded estimate is retired: Anthropic now advises showing Claude the real token limits it should plan around ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)).
 
 Tell the model explicitly how many tokens remain. A model that underestimates available space acts on that underestimate. Communicating the actual budget (or a deliberately padded estimate) corrects the trigger.
 
@@ -91,7 +100,7 @@ It is less relevant for short, single-turn interactions where context fill is no
 | Counter-prompting | Adds tokens to every prompt | Long system prompts can cause rule-compliance drop-off per Anthropic guidance |
 | Budget transparency | Harness complexity; stale values if not updated | Incorrect budget values may worsen the problem |
 
-Each mitigation reduces the likelihood of the behavior; none eliminates it. Where completeness is critical, combine all three and verify output against a checklist rather than relying on model self-reporting.
+Each mitigation reduces the likelihood of the behavior; none eliminates it. Where completeness is critical, combine counter-prompting with real budget figures and verify output against a checklist rather than relying on model self-reporting.
 
 ## Key Takeaways
 

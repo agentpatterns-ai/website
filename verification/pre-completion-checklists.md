@@ -41,6 +41,9 @@ Each phase must finish before the next begins. The checklist is not a suggestion
 
 ### As a mandatory final step in agent instructions
 
+!!! warning "Deprecated in Claude 5.x"
+    From Opus 5, Claude checks its own work without being asked, and Anthropic recommends removing verification instructions from the prompt ([Verification rituals](https://claude.dev/blog/unhobbling-agent-harnesses/#verification-rituals)).
+
 Add this to the system prompt: "Before completing any task, you must explicitly work through this checklist. Do not declare the task done until each item passes."
 
 ### As a PostToolUse hook
@@ -136,7 +139,7 @@ Pre-completion checklists introduce risk in several conditions:
 
 **Why implement the checklist as a hook rather than a prompt instruction?**
 
-Hooks run outside the LLM's reasoning chain, so they fire even when the agent forgets the instruction under context pressure or in a long session. [Prompt-based instructions achieve 70 to 90% compliance, while hooks achieve near-100% because they run at the system level](https://www.dotzlaw.com/insights/claude-hooks/). Pairing both is stronger still: the hook enforces the gate, the prompt explains it.
+Hooks run outside the LLM's reasoning chain, so they fire even when the agent forgets the instruction under context pressure or in a long session. [Prompt-based instructions achieve 70 to 90% compliance, while hooks achieve near-100% because they run at the system level](https://www.dotzlaw.com/insights/claude-hooks/). For Claude Opus 5 and later, leave the prompt copy out; Anthropic recommends removing verification instructions from the prompt.
 
 **What makes a checklist item effective?**
 
@@ -150,7 +153,7 @@ The gate becomes a deadlock. If the agent cannot make a failing test pass — be
 
 - Agents stop when output looks plausible, not when it is verified correct — without intervention
 - Self-verification was a high-impact component in harness changes that improved task scores from 52.8% to 66.5% in LangChain benchmark experiments
-- Implement the checklist as a hook or middleware, not just a prompt instruction — hooks execute at the system level and are not subject to context pressure that degrades prompt compliance
+- Implement the checklist as a hook or middleware rather than a prompt instruction — hooks execute at the system level and are not subject to context pressure that degrades prompt compliance
 - Checklist items must be specific and verifiable; vague items are not executed meaningfully
 - The verification sequence has four phases: planning, building, verification, fixing
 

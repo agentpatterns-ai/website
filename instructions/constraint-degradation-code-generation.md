@@ -96,6 +96,9 @@ Reserve prompt-based constraints for requirements that cannot be checked mechani
 
 ### Verify after generation
 
+!!! warning "Deprecated in Claude 5.x"
+    From Opus 5, Claude checks its own work without being asked, and Anthropic recommends removing verification instructions from the prompt ([Verification rituals](https://claude.dev/blog/unhobbling-agent-harnesses/#verification-rituals)).
+
 Add a verification pass that checks each constraint explicitly:
 
 ```text
@@ -118,7 +121,7 @@ These methods require token-level logit access, so they apply only to open-weigh
 ## Key Takeaways
 
 - Beyond ~4 simultaneous constraints, expect partial compliance — the model will silently drop requirements
-- Stack mitigations: schemas and linters enforce structural constraints mechanically, turn decomposition isolates behavioral constraints, and a verification pass catches what slips through
+- Stack mitigations: schemas and linters enforce structural constraints mechanically, turn decomposition isolates behavioral constraints, and checks on the finished code catch what slips through (see the Claude 5.x notice under Verify after generation before prompting Claude to check itself)
 - Reserve prompt-based constraints for requirements that no tool can check — the fewer constraints competing during generation, the more reliably each is followed
 - Decoding-level fixes (intent amplification) exist but require open-weight models with logit access
 

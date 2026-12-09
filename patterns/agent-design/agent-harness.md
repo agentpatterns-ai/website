@@ -76,6 +76,9 @@ LangChain's build-your-own walkthrough traces the same primitives — the loop, 
 
 The agent tries to do too much in one session — it exhausts context mid-feature and leaves partial work.
 
+!!! warning "Deprecated in Claude 5.x"
+    In Anthropic's game maker harness, one-feature-at-a-time sprints kept Opus 4.5 coherent on long builds ([Fixed process guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#fixed-process-guidance)), and Anthropic removed them from that harness with Opus 4.6 ([harness design post](https://www.anthropic.com/engineering/harness-design-long-running-apps)).
+
 Fix: tell the coding agent to do one feature per session. Anthropic's engineering practice confirms this constraint [prevents context mid-feature exhaustion](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents).
 
 The agent declares completion too early — it marks a feature done before tests pass.
@@ -139,7 +142,7 @@ In three cases. A task that fits in a single context window needs no initializer
 
 **Why limit the coding agent to one feature per session?**
 
-Because an agent that tries to do too much in one session exhausts context mid-feature and leaves partial work behind. Anthropic's engineering practice confirms that the one-feature constraint [prevents context mid-feature exhaustion](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). The session then ends on a clean commit and an accurate progress file rather than a half-state the next session has to reconstruct.
+Because an agent that tries to do too much in one session exhausts context mid-feature and leaves partial work behind. Anthropic's engineering practice confirms that the one-feature constraint [prevents context mid-feature exhaustion](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). The session then ends on a clean commit and an accurate progress file rather than a half-state the next session has to reconstruct. Check the Claude 5.x notice under Failure modes and fixes before applying this limit to Claude.
 
 **What happens inside a single execution cycle?**
 

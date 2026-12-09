@@ -26,6 +26,9 @@ Without explicit criteria agreed before generation, evaluation becomes after-the
 
 ## Structure
 
+!!! warning "Deprecated in Claude 5.x"
+    Scoring every sprint is retired: with Opus 4.6, Anthropic moved the evaluator in its game maker harness to a single check of the final application ([Redundant review steps](https://claude.dev/blog/unhobbling-agent-harnesses/#redundant-review-steps)), and clear completion criteria still apply ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)).
+
 The pattern uses three agent roles, each with a distinct session and context boundary ([Anthropic Engineering, March 2026](https://www.anthropic.com/engineering/harness-design-long-running-apps)):
 
 - Planner — expands a brief into a spec, scopes one sprint chunk, writes the contract, and hands it to the evaluator before the generator starts.

@@ -97,3 +97,4 @@ Both suites pass on the original code and both catch a duplicated `getObject` ca
 - [Test Oracles That Read Their Expectation From the Code](state-anchored-test-oracles.md) — an oracle that cannot fail because expectation and measurement move together
 - [Generating Tests From Agent-Written Code (Code-First Oracle Bias)](code-first-test-oracle-bias.md) — tests derived from the code inherit its faults instead of catching them
 - [Overtrusting Human Sign-Off on Generated Assertions](generated-assertion-signoff.md) — why a reviewer reading the repaired assertion is a weaker gate than it feels
+- [Treating a Cleared Lint Warning as a Fixed Bug](cleared-lint-warning-as-fix-evidence.md) — the same green-runner shortcut applied to an exception handler instead of a test

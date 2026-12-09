@@ -92,7 +92,7 @@ flowchart LR
     D --> E["Agent reads error,<br/>self-corrects, retries"]
 ```
 
-Protocol errors (JSON-RPC codes) are for the client. Tool execution errors (`isError: true`) are for the agent. The spec states these should contain "actionable feedback that language models can use to self-correct and retry."
+Protocol errors (JSON-RPC codes) are for the client. Tool execution errors (`isError: true`) are for the agent. The spec states these should contain "actionable feedback that language models can use to self-correct and retry." A framework converter can still [lose that failed status](../verification/failure-status-conversion-tests.md) after the server sets it.
 
 ### Actionable error pattern
 

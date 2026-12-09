@@ -64,6 +64,9 @@ response = client.messages.create(
 # no improvement and burns tokens on unnecessary reflection.
 ```
 
+!!! warning "Deprecated in Claude 5.x"
+    From Claude 4, interleaved thinking lets Claude reason between tool calls natively, so a dedicated think tool is unnecessary in most cases ([Reasoning scaffolds](https://claude.dev/blog/unhobbling-agent-harnesses/#reasoning-scaffolds)).
+
 ```python
 # Appropriate: sequential dependent calls — reasoning helps re-evaluate after each result
 response = client.messages.create(

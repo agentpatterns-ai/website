@@ -12,7 +12,7 @@ aliases:
   - unenforced security rule
   - CLAUDE.md security rule coverage gap
   - do not is not deny
-last_reviewed: 2026-08-28
+last_reviewed: 2026-12-08
 maturity: emerging
 ---
 
@@ -58,6 +58,8 @@ Take each security rule you have written and decide what could enforce it.
 | The information is not observable | state the enforcement point cannot see | change the rule or change the design |
 
 The custom-code bucket is the largest of the three, and it is the one the paper's number hides. Yan excludes hooks from the control set because they require author-written executable logic, so a team that enforces its rules through hooks scores near zero on this metric while being well enforced. Keep the prose line in every case. It still shapes what the agent attempts.
+
+Do not count on that line for compliance, even while it is still in context. A preprint on arXiv tested owner rules, such as asking before deleting files, with gpt-oss-120b in OpenClaw on Python repositories ([arXiv:2612.09551v1](https://arxiv.org/abs/2612.09551v1)). The tasks were built to invite violations, so these are not field rates. The agent "broke a rule that sat about 27.4k tokens back in its input in 33% of runs". The same rule restated just before the task "was broken in under 2% of runs". The paper also reports: "Context compaction raises violations to 49% and then 84%, close to the 90% seen with no rule at all".
 
 ## When this backfires
 

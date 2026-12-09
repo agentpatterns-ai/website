@@ -35,13 +35,16 @@ The same placement is the price. "Mods aren't sandboxed". The sharpest consequen
 
 ## The three reload paths
 
-Mods get described as hot-reloading, which holds for two of the three ways one reaches a session.
+Mods get described as hot-reloading, which holds for the first two of the three ways one reaches a session. The third, a marketplace, treats a new install differently from an auto-update or a shell update.
 
 | How the mod is loaded | What picks up a change |
 |---|---|
 | `--plugin-dir ./my-mod` | Claude Code "watches a directory loaded with `--plugin-dir` and hot-reloads the hooks module when a file in it changes" ([Create a mod](https://code.claude.com/docs/en/plugins/mods/create)) |
 | Written by Claude in-session | "the mods in the session's mods folder load when the turn ends, and reload at the end of each turn that changes them" ([Create a mod](https://code.claude.com/docs/en/plugins/mods/create)) |
-| Installed from a marketplace | "If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it" ([Mods overview](https://code.claude.com/docs/en/plugins/mods/overview)) |
+| Installed from a marketplace | Nothing to run from 2.1.339, which "Changed open sessions to load newly installed plugins on their own, instead of asking or waiting for `/reload-plugins`" ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-339)) |
+| Updated by auto-update or `claude plugin update` | You still run the command. For auto-update, "When you see `Plugin updated: <name> · Run /reload-plugins to apply`, run `/reload-plugins` in that session" ([Plugin loading](https://code.claude.com/docs/en/plugins/loading)). For the shell command, "The new version loads in your next session, or after you run `/reload-plugins` in a running one" ([CLI reference](https://code.claude.com/docs/en/plugins/cli-reference#plugin-update)) |
+
+An install now changes what an already open session runs. The [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview), read on 9 December 2026, still asks for `/reload-plugins` after a shell install or update, so on installs it trails the changelog. The update row does not cover plugins with a `command` source, which follow [their own re-run rules](https://code.claude.com/docs/en/plugins/loading#when-a-command-source-re-runs).
 
 Reloading costs you module scope. "Each reload runs `register` again, so `calls` resets to `0`" ([Create a mod](https://code.claude.com/docs/en/plugins/mods/create)). Put a counter or a history in `$.state` instead, declared in the manifest's type contract. A directory passed to `--plugin-dir` is also a protected path, "so in `default` and `acceptEdits` modes you're asked to approve each of Claude's edits to the mod". Skills reload by a separate mechanism, covered in [reloading skills mid-session](reload-skills-mid-session.md).
 

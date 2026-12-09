@@ -9,6 +9,7 @@ nav:
       - advanced-tool-use.md
   - "Tool Design":
       - designing-for-agent-consumers.md
+      - contradictory-product-docs.md
       - agent-computer-interface.md
       - tool-architecture-consistency-lever.md
       - tool-schema-bias.md
@@ -26,6 +27,7 @@ nav:
       - graceful-tool-output-truncation.md
       - llm-edit-format-selection.md
       - openapi-documentation-smells.md
+      - one-allowed-tool-list-three-channels.md
   - "MCP":
       - mcp-client-server-architecture.md
       - mcp-client-design.md
@@ -45,6 +47,7 @@ nav:
       - mcp-capability-readiness.md
       - mcp-cli-cost-ratio-scaffolding-bound.md
       - skill-or-mcp-server-delivery-selection.md
+      - delegated-run-state-tool-responses.md
   - "Skills":
       - skill-as-knowledge.md
       - cli-first-skill-design.md
@@ -71,6 +74,7 @@ nav:
       - on-demand-skill-hooks.md
       - posttooluse-bsd-gnu-detection.md
       - stopfailure-hook.md
+      - interrupt-hook-event.md
       - precompact-hook-compaction-veto.md
       - posttooluse-continue-on-block.md
       - terminal-output-compression.md

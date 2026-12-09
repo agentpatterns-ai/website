@@ -45,6 +45,9 @@ Read `git log --oneline -20` and any progress file (a markdown or JSON file upda
 
 ### 3. Select the highest-priority incomplete feature
 
+!!! warning "Deprecated in Claude 5.x"
+    In Anthropic's game maker harness, one-feature-at-a-time sprints kept Opus 4.5 coherent on long builds ([Fixed process guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#fixed-process-guidance)), and Anthropic removed them from that harness with Opus 4.6 ([harness design post](https://www.anthropic.com/engineering/harness-design-long-running-apps)).
+
 Pick one feature from the incomplete list and commit to it for the session. Multi-tasking fragments context and produces incomplete output. Anthropic's [harness engineering practice](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) found this "incremental approach turned out to be critical to addressing the agent's tendency to do too much at once."
 
 ### 4. Run baseline tests
@@ -188,7 +191,7 @@ The ritual adds overhead at session start — when that cost outweighs the benef
 - Run `pwd` first — wrong working directory causes silent failures.
 - Read git log and a progress file before touching code — establish completed and remaining work.
 - Run baseline tests before implementing — catch bugs from previous sessions early.
-- Select one feature per session and finish it — no multi-tasking within a session, the [WIP=1](wip-1-littles-law-agent-throughput.md) discipline applied at session scope.
+- One feature per session is the [WIP=1](wip-1-littles-law-agent-throughput.md) discipline applied at session scope; see the Claude 5.x notice under step 3 before applying it to Claude.
 - Enforce the ritual via system prompt instructions, not agent discretion.
 - Write a Bootstrap Contract — a fresh session must answer "can I start, test, see progress, pick up next steps" from repo contents alone.
 - Track TTFV across sessions — rising time-to-first-verification is the earliest signal that init quality is regressing.

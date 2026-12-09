@@ -64,5 +64,5 @@ Git splits state per worktree: `HEAD` and the index belong to each tree, and `re
 
 - [Treating a Worktree as a Safety Boundary](../anti-patterns/worktree-as-safety-boundary.md) — why a worktree separates code, not authority
 - [Worktree Isolation: Parallel Agent Sessions in Safe Sandboxes](../../workflows/worktree-isolation.md) — the base workflow this guard tightens
-- [Write Boundaries Ship as a Setting, Read Boundaries as a Prompt](write-boundary-as-setting.md) — another Claude Code fence that covers some tools, not the filesystem
+- [Read and Write Boundaries Ship as Settings Keys](write-boundary-as-setting.md) — another Claude Code fence that covers some tools, not the filesystem
 - [Claude Code Sub-Agents for Delegating Complex Tasks](../../tools/claude/sub-agents.md) — `isolation: worktree` and other subagent fields

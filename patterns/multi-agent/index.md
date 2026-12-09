@@ -43,6 +43,7 @@ Strategies for splitting work across parallel agents — and controlling the bla
 - [Adaptive Sandbox Fan-Out Controller](adaptive-sandbox-fanout-controller.md) — Start with a small parallel batch, monitor quality signals, then scale up, stop early, refine the prompt, or decompose — rather than committing to a fixed N upfront
 - [Swarm Migration Pattern](swarm-migration-pattern.md) — Coordinate 10–20 parallel subagents to migrate large codebases atomically, achieving 6–10x speedup for qualifying file-independent transformations
 - [The Model Economics of Agent Swarms](model-economics-agent-swarms.md) — Swarm width is capped first by task decomposability, then by the planner-worker model mix that dominates cost — not by fan-out alone
+- [Sparse Visibility for Agent Swarms Searching One Problem](sparse-visibility-agent-swarms.md) — In one 32-agent study, full visibility led early, then stalled and spread overfit code, yet its final held-out score stayed close to the sparse networks
 - [Bounded Batch Dispatch](bounded-batch-dispatch.md) — Process large agent workloads without hitting API rate limits by dispatching work in sequential batches of fixed size
 - [Staggered Agent Launch](staggered-agent-launch.md) — Launch parallel agents 30 seconds apart to break the thundering-herd dynamic so each agent claims work before the next reads the queue
 - [Cache-Prefix Staggering for Sibling Agent Fan-Out](cache-prefix-staggering.md) — Delay each sibling until the first response begins so later siblings read the shared prompt prefix from cache instead of each writing their own entry
@@ -87,7 +88,7 @@ Patterns that leverage multiple distinct models — using diversity of reasoning
 - [Multi-Model Plan Synthesis](multi-model-plan-synthesis.md) — Get independent plans from multiple frontier models, then synthesize a hybrid architecture from the strongest ideas of each before writing code
 - [Voting / Ensemble Pattern](voting-ensemble-pattern.md) — Run the same task N times in parallel, then aggregate results through voting to trade compute for confidence
 - [Opponent Processor / Multi-Agent Debate](opponent-processor-debate.md) — Deploy two agents with structurally opposed incentives to independently critique each other's reasoning, then synthesize into a higher-quality decision
-- [Runtime Workflow Selection Across Models (Project HydraFusion)](runtime-workflow-selection-hydrafusion.md) — Pick the orchestration shape per request (single call, cascade, or cross-family critique) instead of pinning one model; the published payoff is cost at parity, not better answers
+- [Runtime Workflow Selection Across Models (Project HydraFusion)](runtime-workflow-selection-hydrafusion.md) — Pick the orchestration shape per request (single call, cascade, or cross-family critique) instead of pinning one model; GitHub reports a 1-point index lead for one configuration
 - [Reviewer Independence: Context Reset or Model Diversity](context-reset-vs-model-diversity.md) — Reviewer independence comes from a fresh context, a different model family, or evidence the author never read, and each misses a different class of error
 
 ## Operational

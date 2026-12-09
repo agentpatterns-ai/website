@@ -68,6 +68,7 @@ nav:
       - executable-memory-user-as-code.md
       - compiled-specialist-agents.md
       - git-bound-memory.md
+      - ticket-queue-agent-work-state.md
       - generative-agents-memory-stream.md
       - handoff-skill-context-transfer.md
       - layered-mutability.md
@@ -287,6 +288,7 @@ nav:
       - dual-write-append-mirror-transcript.md
       - deferred-permission-pattern.md
       - deny-fallback-unattended-permissions.md
+      - unchecked-action-fails-the-run.md
       - unattended-skill-allow-rule.md
       - sandbox-auto-allow-opt-in.md
       - mark-relayed-mid-turn-messages-synthetic.md

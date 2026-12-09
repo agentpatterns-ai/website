@@ -69,3 +69,4 @@ Same task, same swarm shape, similar quality — an eightfold cost gap driven en
 - [Cost-Aware Agent Design](../../token-engineering/cost-aware-agent-design.md) — the per-task model-routing rule that generalizes the planner-worker mix.
 - [Parallel Agent Sessions](../../workflows/parallel-agent-sessions.md) — human review as the separate throughput ceiling above swarm economics.
 - [Cohesion-Aware Task Partitioning](cohesion-aware-task-partitioning.md) — how to test decomposability before fanning out.
+- [Sparse Visibility for Agent Swarms Searching One Problem](sparse-visibility-agent-swarms.md) — in one 32-agent study, swarms where every agent saw every attempt lost diversity and late held-out gains.

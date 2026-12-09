@@ -42,6 +42,9 @@ Check each source as you cite it, not after you write the whole document. A hall
 
 ### Agent workflows: stage gates
 
+!!! warning "Deprecated in Claude 5.x"
+    Anthropic now advises against redundant intermediate quality review steps ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)), and with Opus 4.6 it moved the evaluator in its game maker harness to a single final check ([Redundant review steps](https://claude.dev/blog/unhobbling-agent-harnesses/#redundant-review-steps)).
+
 Agent pipelines should include explicit verification steps between stages, not just at the end. A research, draft, then review pipeline with no verification between research and draft means the draft may build on unverified claims. This is the case for [layered accuracy defense](layered-accuracy-defense.md).
 
 ```mermaid

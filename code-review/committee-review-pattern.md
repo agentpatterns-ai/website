@@ -22,6 +22,8 @@ maturity: established
 
 The committee review pattern routes agent-produced work through multiple specialized reviewer agents running in parallel, each evaluating a single dimension (correctness, security, test coverage). An orchestrator aggregates structured verdicts and either accepts the output or routes feedback to the implementer for revision.
 
+For same-task reviewers, see [reviewer aggregation](independent-reviewer-aggregation.md).
+
 ## Structure
 
 The pattern has three roles:

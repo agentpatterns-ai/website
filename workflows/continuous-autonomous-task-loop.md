@@ -46,6 +46,9 @@ Rate-limit handling — when the agent hits an API rate limit, the loop waits us
 
 Git automation — a post-task safety net commits changes after each task completes. Whether the agent committed or not, the safety net guarantees a clean commit history per task. This is the same [post-loop safety-net](../loop-engineering/agent-loop-middleware.md) pattern used in other harness designs. [Source: [Agent Loop Middleware](../loop-engineering/agent-loop-middleware.md)]
 
+!!! warning "Deprecated in Claude 5.x"
+    In Anthropic's game maker harness, one-feature-at-a-time sprints kept Opus 4.5 coherent on long builds ([Fixed process guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#fixed-process-guidance)), and Anthropic removed them from that harness with Opus 4.6 ([harness design post](https://www.anthropic.com/engineering/harness-design-long-running-apps)).
+
 Anthropic's two-agent harness independently validates the same structure: an initializer agent populates a feature list; the coding agent runs one item per session, commits, updates the progress file, and stops — letting the outer loop restart with fresh context. [Source: [Anthropic: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)]
 
 Linear's Loops feature applies the pattern inside a work tracker. It runs recurring agent workflows for bug triage, request routing, and documentation updates. Each run stays visible to the humans who own the work. [Source: [Linear: Introducing Loops](https://linear.app/now/introducing-loops)]

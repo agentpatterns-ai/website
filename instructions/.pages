@@ -5,6 +5,7 @@ nav:
       - claude-md-convention.md
       - instruction-file-ecosystem.md
       - cross-format-instruction-divergence.md
+      - cross-tool-instruction-conflict-triage.md
       - agents-md-design-patterns.md
       - agents-md-as-table-of-contents.md
       - agents-md-distributed-conventions.md

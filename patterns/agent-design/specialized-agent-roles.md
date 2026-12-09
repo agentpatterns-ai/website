@@ -36,6 +36,9 @@ In [Anthropic's C compiler case study](https://www.anthropic.com/engineering/bui
 
 ## Defining roles
 
+!!! warning "Deprecated in Claude 5.x"
+    Anthropic now advises against fixed sub-agent roles ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)), because a single agent using skills often outperformed a pre-defined team of specialists ([Mis-calibrated sub-agents](https://claude.dev/blog/unhobbling-agent-harnesses/#mis-calibrated-sub-agents)).
+
 You define roles in the system prompt. Each agent receives instructions scoped to its responsibility:
 
 - Deduplication agent — identify and merge redundant code, remove dead code, consolidate repeated patterns
@@ -163,7 +166,7 @@ On a small codebase that fits entirely in one context window, a single agent cov
 - Each role should have one domain and a scope exclusive from other roles
 - Agents self-direct within their domain — roles set boundaries, not micro-instructions
 - Specialization reduces but does not eliminate file conflicts; combine with file-based coordination
-- The combination of specialized agents produces improvement breadth no single agent or unspecialized team achieves
+- Distinct roles split improvement work across parallel agents; see the Claude 5.x notice under Defining roles before fixing roles in advance
 
 ## Related
 

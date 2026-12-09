@@ -49,7 +49,7 @@ A single agent commits to one set of decisions. Parallel agents with identical i
 
 ## Why it works
 
-The mechanism is ensemble variance reduction applied to generative outputs. A single LLM call samples the output distribution once. N independent calls sample N times with different starting conditions, so they cover more of the solution space. Synthesis selects the highest-quality elements from each sample. It exploits the variance rather than averaging it away. This mirrors ensemble methods in classical machine learning, where combining diverse weak learners beats any individual learner ([Dietterich, 2000 — Ensemble Methods in Machine Learning](https://link.springer.com/chapter/10.1007/3-540-45014-9_1)). The condition that matters is genuine diversity: if the agents converge, there is nothing to exploit.
+The mechanism is ensemble variance reduction applied to generative outputs. A single LLM call samples the output distribution once. N independent calls sample N times with different starting conditions, so they cover more of the solution space. Synthesis selects the highest-quality elements from each sample. It exploits the variance rather than averaging it away. This mirrors ensemble methods in classical machine learning, where combining diverse weak learners beats any individual learner ([Dietterich, 2000 — Ensemble Methods in Machine Learning](https://link.springer.com/chapter/10.1007/3-540-45014-9_1)). The condition that matters is genuine diversity: if the agents converge, there is nothing to exploit ([sparse visibility](sparse-visibility-agent-swarms.md)).
 
 ## Diversity mechanisms
 

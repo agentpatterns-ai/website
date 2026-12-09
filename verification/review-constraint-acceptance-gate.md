@@ -11,7 +11,7 @@ aliases:
   - review constraint gate
   - constraint compliance test suite
   - hidden failure rate
-last_reviewed: 2026-09-06
+last_reviewed: 2026-12-07
 maturity: emerging
 ---
 
@@ -22,6 +22,8 @@ maturity: emerging
 A functional suite built from a bug report checks that the reported behavior is fixed, and nothing else. What a maintainer raises in review sits outside it: preserving backward compatibility, maintaining established exception semantics, following repository-specific implementation conventions ([arXiv:2609.04167v1](https://arxiv.org/abs/2609.04167v1)). Run those as a second executable suite, scored separately, and they become a gate instead of a comment. On the SWE-Gate benchmark, 644 agent patches passed the functional tests and only 423 passed both suites. The other 221, 34.3% of every functional success, would have cleared a protocol watching only the functional side ([arXiv:2609.04167v1](https://arxiv.org/abs/2609.04167v1), Table 3).
 
 Take 34.3% as evidence the gap exists, not as a rate for your codebase. The 303 instances span 75 Python repositories, the bugs are injected mutants, and the pipeline "mitigates direct solution memorization without claiming to eliminate all training-data contamination" ([arXiv:2609.04167v1](https://arxiv.org/abs/2609.04167v1)). Selecting instances for separability pushes the rate up by construction.
+
+An arXiv paper reports that "51.9% of test-passing patches fail maintainability review" ([arXiv:2612.07307v1](https://arxiv.org/abs/2612.07307v1)). It ran 13 models on 100 code-review tasks. A test-passing patch failed unless "three LLM judges from distinct model families" all approved it. Of 1,171 such patches, 608 failed. Do not read that figure as a failure rate for an executable constraint suite.
 
 ## Conditions this holds under
 

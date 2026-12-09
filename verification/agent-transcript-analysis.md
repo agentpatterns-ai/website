@@ -52,6 +52,9 @@ What to ask for:
 - Concrete proposed rewrites, not just observations
 - Whether any tools should be merged, split, or removed
 
+!!! warning "Deprecated in Claude 5.x"
+    With Opus 5.5, instructions that ask Claude to write out its reasoning may cause a request to be declined ([Reasoning scaffolds](https://claude.dev/blog/unhobbling-agent-harnesses/#reasoning-scaffolds)), and on Opus 5 the same can happen to requests for reasoning verbatim or in a fixed format ([Opus 5 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#reasoning-in-the-response)).
+
 What to ask for to trigger deeper analysis: tell the agent to output its reasoning before each proposed change. Anthropic's tool guidance recommends reasoning blocks before tool calls, and the same principle here separates diagnosis from prescription. [Source: [Writing Tools for Agents](https://www.anthropic.com/engineering/writing-tools-for-agents)]
 
 ## Interpreting the output
@@ -118,7 +121,7 @@ The key instruction is to reason through the root cause before proposing a rewri
 ## Key Takeaways
 
 - Agents can analyze their own evaluation transcripts and surface tool design issues at scale
-- Ask for reasoning before each proposed change to trigger deeper analysis
+- Ask for a short explanation of each proposed change; see the Claude 5.x notice under Setup before asking Claude to write out its reasoning
 - Use agent analysis to identify issue classes; use human review to validate root cause and proposed fixes
 - Apply changes as targeted hypotheses, then re-run evaluations to confirm resolution and check for regressions
 - Validate improvements against a held-out test set to avoid overfitting to development transcripts

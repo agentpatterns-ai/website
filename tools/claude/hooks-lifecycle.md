@@ -44,6 +44,7 @@ Claude Code fires 25+ hook events across session, prompt, tool, subagent, task, 
 | `SubagentStart` / `SubagentStop` | Around subagent runs |
 | `TaskCreated` / `TaskCompleted` | Around task-tool lifecycle |
 | `Stop` / [`StopFailure`](../../tool-engineering/stopfailure-hook.md) | Turn ends cleanly or via API error |
+| [`Interrupt`](../../tool-engineering/interrupt-hook-event.md) | Turn is interrupted, and the event says whether a person, another session or the system stopped it ([changelog, 2.1.335](https://code.claude.com/docs/en/changelog#2-1-335)) |
 | `ConfigChange` | Settings change during a session |
 | [`CwdChanged` / `FileChanged`](../../tool-engineering/reactive-environment-hooks.md) | Working dir or watched file changes |
 | `WorktreeCreate` / `WorktreeRemove` | Around worktree operations |

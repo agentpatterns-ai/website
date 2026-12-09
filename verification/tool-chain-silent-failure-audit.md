@@ -78,6 +78,7 @@ Auditing the chain checks whether the output preserves what the authors call con
 
 ## Related
 
+- [Testing That Failed Tool Calls Stay Failed Across Converters](failure-status-conversion-tests.md) — the neighboring fault, where the tool reports a failure and a converter loses the status
 - [Silent-Failure Mechanism Taxonomy in Production Agent Runtimes](../patterns/anti-patterns/silent-failure-mechanism-taxonomy.md) — the competing cut of the same problem, by mechanism rather than by location, drawn from incidents rather than documentation
 - [Data Fidelity Guardrails](data-fidelity-guardrails.md) — the complementary case, where the tool returned the right data and the agent altered it on the way out
 - [Graceful Tool Output Truncation](../tool-engineering/graceful-tool-output-truncation.md) — the wrapper-side fix for one point in the chain, a partial marker and a continuation handle instead of a quiet cut

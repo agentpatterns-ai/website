@@ -98,6 +98,9 @@ Note: this three-tier format is a community convention. The AGENTS.md spec itsel
 
 ## Pattern 4 — specialist personas
 
+!!! warning "Deprecated in Claude 5.x"
+    Anthropic now advises against fixed sub-agent roles ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)), because a single agent using skills often outperformed a pre-defined team of specialists ([Mis-calibrated sub-agents](https://claude.dev/blog/unhobbling-agent-harnesses/#mis-calibrated-sub-agents)).
+
 Define narrow, named agents with explicit scope exclusions rather than one generalist. Start with one and expand based on observed mistakes.
 
 ```markdown

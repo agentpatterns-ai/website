@@ -64,7 +64,7 @@ Run these once per repository, then after any change to `.claude/`:
 
 ## Related
 
-- [One-Shot Permission Answers for Out-of-Directory Reads](../patterns/agent-design/one-shot-permission-answers.md) — another answer that saves no rule, chosen by the user instead of the harness
+- [One-Shot Permission Answers for Out-of-Directory Reads](../patterns/agent-design/one-shot-permission-answers.md) — archived history of a user-chosen answer that allowed one read and still asked about later ones, gone since Claude Code 2.1.339
 - [Scope Demotion for Repository-Committed Settings](repo-committed-settings-scope-demotion.md) — what a committed settings file may not grant
 - [Protecting Sensitive Files from Agent Context](protecting-sensitive-files.md) — deny rules that keep credential files out of reach
 - [Secrets Management for Agent Workflows](secrets-management-for-agents.md) — getting tokens into a session without putting them in commands

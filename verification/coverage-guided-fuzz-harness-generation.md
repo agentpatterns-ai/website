@@ -9,7 +9,7 @@ tags:
 aliases:
   - "fuzz target generation"
   - "automated harness generation"
-last_reviewed: 2026-06-12
+last_reviewed: 2026-12-08
 maturity: adopted
 ---
 
@@ -40,6 +40,8 @@ graph TD
 ```
 
 When a harness fails to reach new code paths, the agent receives that signal and generates a revised harness — adjusting parameter values, reordering calls, or adding setup state. This is the same signal human harness authors use, but applied automatically.
+
+A related approach runs no fuzzing engine. SWE-Fuzz ([arXiv:2612.11350](https://arxiv.org/abs/2612.11350v1)) "directly leverages off-the-shelf coding agents (such as Codex CLI or Claude Code) for coverage-guided fuzzing". The agent generates the inputs itself and runs the program on them. Its authors report that it "has so far found 339 previously unknown bugs, with 126 reported, 120 confirmed by the maintainers, and 96 already fixed".
 
 ## What the agent reasons about
 

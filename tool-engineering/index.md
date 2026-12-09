@@ -26,6 +26,7 @@ Core principles for designing agent tools that are discoverable, unambiguous, an
 Structural patterns for tool interfaces, schemas, error handling, and output formatting.
 
 - [Designing for Agent Consumers (Agent Experience)](designing-for-agent-consumers.md) — Treat the agent as a first-class consumer of your public SDK, CLI, API, and docs; the AX discipline that routes the surface-design tactics, distinct from harness engineering
+- [Contradictory Product Docs and What They Cost Coding Agents](contradictory-product-docs.md) — In one Microsoft test, agents often noticed two pages disagreed and still followed the wrong one first; update every page when a name changes
 - [Agent-Computer Interface (ACI)](agent-computer-interface.md) — Tools are the agent's UI; the same principles that make human interfaces usable make agent tools effective
 - [Tool Architecture Moves Consistency, Not Resolve Rate](tool-architecture-consistency-lever.md) — Holding capabilities constant and changing only how tools are organized shifts run-to-run consistency, while the task resolve rate stays flat
 - [Tool-Schema Bias: Measure the Interface Before You Ship](tool-schema-bias.md) — Functionally equivalent tool schemas move agent success by most of the scale; which operators matter, and what measuring a candidate schema costs
@@ -39,6 +40,7 @@ Structural patterns for tool interfaces, schemas, error handling, and output for
 - [Headless-First Services: APIs for Agent Consumers](headless-first-services.md) — Expose the full product surface through API, MCP, and CLI so agents acting on behalf of users can complete any flow the GUI supports
 - [Tool Necessity Probing](tool-necessity-probing.md) — Read tool-call decisions from the pre-generation hidden state with a linear probe — AUROC 0.89–0.96, 48% fewer tool calls at 1.7% accuracy loss
 - [Chance-Corrected Shortlist Depth Sizing](chance-corrected-shortlist-depth-sizing.md) — Bits-over-Random measures whether retrieval at depth K beats random at depth K; the missing chance-corrected metric for sizing fixed or adaptive tool-retrieval shortlists
+- [One Allowed-Tool List, Three Channels (TagOut)](one-allowed-tool-list-three-channels.md) — Derive the tool schemas, a redirect notice, and the dispatcher guard from one allowed-tool list; on two Gemma 4 models it showed zero leaked calls and zero false promises on the restricted requests tested
 
 ## MCP (Model Context Protocol)
 
@@ -60,8 +62,9 @@ Architecture and design guidance for MCP servers and clients -- the open protoco
 - [Push-Event MCP Channels: Inverting the Pull-Tool Polarity](push-event-mcp-channels.md) — An MCP server that declares `claude/channel` flips the polarity from pull-on-demand to push-when-it-happens, gated by sender allowlist and an always-open session — useful when warm context is worth keeping
 - [Auth-Isolation as the MCP-vs-CLI Selection Heuristic](mcp-auth-isolation-vs-cli-selection.md) — Reach for MCP when authenticated access needs its credentials kept out of the agent's context window; choose a CLI when there is no auth boundary to protect
 - [Judging MCP Capability Readiness by Client Adoption](mcp-capability-readiness.md) — A spec capability is dependable once a client you can target ships it; read support at connect time, then write the degradation path for clients that lack it
-- [MCP-vs-CLI Cost Ratios Are a Property of the Scaffolding](mcp-cli-cost-ratio-scaffolding-bound.md) — Paired MCP-to-CLI cost ratios span 0.43x to 29x across scaffoldings, so measure the delta in your own harness instead of borrowing a published multiplier
+- [MCP-vs-CLI Cost Ratios Depend on Interface and Scaffolding](mcp-cli-cost-ratio-scaffolding-bound.md) — On one software task, paired MCP-to-CLI cost ratios spanned 0.43x to 29x across seven scaffoldings and five models, so measure the delta in your own harness instead of borrowing a published multiplier
 - [Skill or MCP Server: Choosing a Capability's Delivery Mechanism](skill-or-mcp-server-delivery-selection.md) — Four measurable inputs decide the fork per capability: standing token cost, credential location, enforcement strength, and revocation path
+- [Delegated Run State in MCP Tool Responses](delegated-run-state-tool-responses.md) — A delegating MCP tool takes a request key, returns a state version, ranked failures, and stop status so a model that polls picks its next call, and the MCP Tasks extension covers overlapping ground when the client drives polling
 
 ## Skills
 
@@ -94,6 +97,7 @@ Deterministic interception points that enforce policy, automate side effects, an
 - [On-Demand Skill Hooks](on-demand-skill-hooks.md) — Register PreToolUse hooks through a skill invocation to arm strict guardrails for a single session without imposing friction on every workflow
 - [PostToolUse BSD/GNU Detection](posttooluse-bsd-gnu-detection.md) — Catch BSD/GNU CLI incompatibilities at runtime with a PostToolUse hook, feed fixes back via additionalContext, and persist knowledge to CLAUDE.md
 - [StopFailure Hook: Observability for API Error Termination](stopfailure-hook.md) — The StopFailure hook fires when a Claude Code turn ends due to an API error, giving harnesses a deterministic signal to log failures, alert operators, and feed external recovery workflows
+- [Interrupt Hook: Cleanup and Who Stopped a Claude Code Turn](interrupt-hook-event.md) — Claude Code 2.1.335 fires `Interrupt` when a turn is interrupted and says whether a person, another session or the system stopped it, and its input schema is not yet documented
 - [PreCompact Hook: Vetoing Compaction at Lifecycle Boundaries](precompact-hook-compaction-veto.md) — Claude Code's PreCompact hook can now block compaction outright, deferring context compression until the agent reaches a safer checkpoint
 - [PostToolUse continueOnBlock: Refusal With a Load-Bearing Reason](posttooluse-continue-on-block.md) — Feed a hook's rejection reason back to the agent as a continuation signal instead of stopping the turn, turning routable policy violations into guided corrections
 - [Terminal Tool Output Compression](terminal-output-compression.md) — Harness-side post-processing collapses predictable shell-output noise (lockfile diffs, `ls -l`, `npm install` progress, unchanged diff hunks) before the model sees it, with a banner that lets the agent opt out per call

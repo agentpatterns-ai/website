@@ -11,7 +11,7 @@ tags:
 aliases:
   - failed tool call echo
   - failure record anchoring
-last_reviewed: 2026-08-28
+last_reviewed: 2026-12-08
 maturity: emerging
 ---
 
@@ -39,6 +39,7 @@ That split predicts which fixes work. Substituting a runtime-generated descripti
 
 - Clearing the context is worse, not safer. Deleting the failed step restores the exact context that produced the failure, and exact repeats rise from 31% to 80%. The paper bounds this itself: "with temperature sampling, resampling would supply the variation the context no longer does" ([Gumaan, 2026](https://arxiv.org/abs/2608.23651v1)). If your harness samples, the finding does not reach you.
 - The scale extrapolation will not hold your weight. The study tops out at 1.7B; its log-linear fit crosses zero at 37.6B, a number the paper reports "in order to argue against it", because holding each checkpoint out in turn moves that crossing between 20B and 79B ([Gumaan, 2026](https://arxiv.org/abs/2608.23651v1)). A separate study measures gains over single-shot generation in models of 8B and above ([Arimbur, 2026](https://arxiv.org/abs/2604.10508v1)). That comparison does not measure the effect of verbatim records or establish a scale threshold.
+- Model size may not tell you whether yours repeats. An arXiv preprint on 15 open-weight models of 0.36B to 8B parameters reports that exact repetition, where repeating is incorrect, "followed family more closely than size: at about 1.7B, SmolLM2 repeated 38% of such failures and Qwen 0%" ([arXiv:2612.08648](https://arxiv.org/abs/2612.08648v1)). A probability replay in the same preprint covered six of those models (SmolLM2-360M, the four Qwen2.5 models and Qwen3-8B). There the failure record "raised the probability of the failed call up to 1.5B and lowered it from 3B, but did not predict observed repetition".
 - A human debugging the run needs the exact string. Keep the verbatim call in a log the model never reads.
 - The description comes from the same harness that let the call through. On a schema violation nobody anticipated it degrades to "the call failed", which carries less than the error did.
 - Only typed tool calling and single-function repair were measured ([Gumaan, 2026](https://arxiv.org/abs/2608.23651v1)). Multi-file edits and long-horizon planning are untested.

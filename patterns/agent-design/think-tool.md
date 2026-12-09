@@ -17,6 +17,9 @@ maturity: adopted
 
 > The think tool is a mid-stream reasoning checkpoint between tool calls, giving agents space to reflect on tool output before deciding the next action.
 
+!!! warning "Deprecated in Claude 5.x"
+    From Claude 4, interleaved thinking lets Claude reason between tool calls natively, so a dedicated think tool is unnecessary in most cases ([Reasoning scaffolds](https://claude.dev/blog/unhobbling-agent-harnesses/#reasoning-scaffolds)).
+
 Related lesson: [Reasoning Budget — The Sandwich](https://learn.agentpatterns.ai/harness-engineering/reasoning-budget/) covers this concept in a hands-on lesson with quizzes.
 
 ## What the think tool does

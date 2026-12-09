@@ -51,6 +51,7 @@ nav:
       - executed-prefill-accounting.md
       - model-qualification-self-managed-compaction.md
       - per-agent-compaction-window.md
+      - auto-compact-window-default-400k.md
       - injected-context-cost-attribution.md
       - working-memory-evaluation-levels.md
       - prompt-caching-architectural-discipline.md

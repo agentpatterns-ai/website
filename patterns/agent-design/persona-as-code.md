@@ -15,6 +15,9 @@ maturity: adopted
 
 > Encode each agent's domain, responsibilities, constraints, output artifacts, and scope exclusions as a Markdown file so roles are explicit, auditable, and composable.
 
+!!! warning "Deprecated in Claude 5.x"
+    Anthropic now advises against fixed sub-agent roles ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)), because a single agent using skills often outperformed a pre-defined team of specialists ([Mis-calibrated sub-agents](https://claude.dev/blog/unhobbling-agent-harnesses/#mis-calibrated-sub-agents)).
+
 Persona-as-Code is a design practice where each agent's role is expressed as a structured Markdown file — domain, responsibilities, output artifacts, constraints, and scope exclusions — rather than buried inside a monolithic system prompt. The file is both the agent's operating specification and the contract governing handoffs to other agents.
 
 ## The problem with implicit roles

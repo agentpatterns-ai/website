@@ -19,6 +19,7 @@ nav:
       - comparative-judging-config-ranking.md
       - pass-at-k-t-agentic-rl-eval.md
       - attempt-budget-sweep-harness-gains.md
+      - stopped-state-scoring-step-limits.md
       - budget-matched-best-of-n-baseline.md
       - fixed-model-harness-comparison.md
       - read-only-substitute-tool-ablation.md
@@ -60,6 +61,7 @@ nav:
       - multi-turn-conversation-evaluation.md
       - perceived-error-conversation-evidence.md
       - stateful-agent-state-and-transition-evals.md
+      - long-horizon-simulation-evals.md
       - macro-evals-agentic-systems.md
       - variance-based-rl-sample-selection.md
       - adaptive-validation-task-selection.md
@@ -77,6 +79,7 @@ nav:
       - asr-comparability-audit.md
       - request-vs-commit-safety-readouts.md
       - claim-matched-eval-design.md
+      - safety-evals-in-deployed-harness.md
       - injection-failure-composition.md
       - judge-instrument-stability-check.md
       - judge-agreement-is-not-correctness.md
@@ -112,6 +115,7 @@ nav:
       - route-parity-safeguard-auditing.md
       - timeout-oracles-agent-written-code.md
       - tool-chain-silent-failure-audit.md
+      - failure-status-conversion-tests.md
       - red-teaming-blocking-monitors.md
       - component-isolated-memory-stress-testing.md
       - coverage-guided-fuzz-harness-generation.md

@@ -62,6 +62,8 @@ Voting works best on tasks with discrete, verifiable outputs where the correct a
 
 Voting adds little value for creative synthesis, open-ended generation, or real-time responses where latency matters more than marginal accuracy.
 
+For merging lists of code review findings, see [Aggregating Independent Reviewers in AI Code Review](../../code-review/independent-reviewer-aggregation.md).
+
 ## Choosing N
 
 The original self-consistency paper ([Wang et al. 2023](https://arxiv.org/abs/2203.11171v4)) showed +17.9% accuracy on GSM8K by majority-voting over sampled reasoning paths. But more is not always better.

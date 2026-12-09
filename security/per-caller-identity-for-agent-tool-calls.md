@@ -91,6 +91,7 @@ Swapping `"user"` for `"agent"` moves the call to a different cell of the table 
 - [Authorization Continuity Across Agent Mutation](authorization-continuity-across-agent-mutation.md) — what happens to a grant when the subject it names changes
 - [Deep Agent Runtime: The Layer Beneath the Harness](../patterns/agent-design/deep-agent-runtime.md) — the runtime layer that attaches caller identity to a run
 - [Treating Agent Delegation as Routing, Not Authorization](../patterns/anti-patterns/agent-delegation-as-routing.md) — the same question one hop further out, where the caller is another agent
+- [Identity in Shared Agent Sessions](identity-in-shared-agent-sessions.md) — the same question when the person asking changes between messages in one running environment
 - [Whose Permissions a Self-Scheduled Agent Run Carries](self-scheduled-run-authority.md) — the same question after the conversation ends, where the agent writes the schedule and nobody is present when it fires
 - [Tool Availability by Conversation Visibility](../patterns/agent-design/conversation-visibility-tool-availability.md) — whether to offer a caller-scoped tool at all, once other people can read the conversation it is called from
 - [MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant](mcp-tool-call-over-reach.md) — what the caller's own identity still leaves open, when the backend returns related objects outside the agent's grant

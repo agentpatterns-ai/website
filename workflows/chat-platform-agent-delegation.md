@@ -126,6 +126,7 @@ Skip it when the agent's IDE or PR-comment entry point already covers the workfl
 - [Public-Channel Agent Work](public-channel-agent-work.md) — the visibility policy layered on top of chat delegation to force conversations to channels everyone can read
 - [In-Thread Side-Channel](in-thread-side-channel.md) — adjacent same-session bounded sub-conversation, orthogonal mechanism
 - [Lethal Trifecta Threat Model](../security/lethal-trifecta-threat-model.md) — the threat model this pattern concentrates
+- [Identity in Shared Agent Sessions](../security/identity-in-shared-agent-sessions.md) — whose identity each message acts under once several people steer one thread
 - [Agent Governance Policies](agent-governance-policies.md) — enterprise-level controls for chat-platform agent surfaces
 - [GitHub Copilot Cloud Agent](../tools/copilot/coding-agent.md) — the GitHub-native cloud agent surface chat delegation often targets
 - [Agent Status Signals as Inference](../patterns/agent-design/agent-status-signals-as-inference.md) — what the acknowledgment and loading state in the thread may honestly claim
