@@ -170,6 +170,7 @@ nav:
       - edit-request-steering-trigger.md
       - scheduled-agent-firing-interval.md
       - proactive-agent-check-in-design.md
+      - persistent-agents.md
       - mission-agreements-autonomous-swarms.md
   - "Reliability":
       - administrative-effort-ceilings.md
@@ -247,6 +248,7 @@ nav:
       - context-step-model-split.md
       - atomic-task-routing-checks.md
       - task-distribution-router-fit.md
+      - pool-bound-router-results.md
       - per-stage-model-assignment.md
       - cloud-routed-local-inference.md
       - per-surface-routing-visibility.md
@@ -290,6 +292,7 @@ nav:
       - deny-fallback-unattended-permissions.md
       - unchecked-action-fails-the-run.md
       - unattended-skill-allow-rule.md
+      - accept-edits-mv-allow-rule.md
       - sandbox-auto-allow-opt-in.md
       - mark-relayed-mid-turn-messages-synthetic.md
       - exitworktree-removal-confirmation.md

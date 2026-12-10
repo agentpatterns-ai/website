@@ -138,3 +138,4 @@ All 50 runners produce one system-prompt prefix. The first runner pays the cache
 - [Static Content First for Cache Hits](static-content-first-caching.md)
 - [Dynamic System Prompt Composition](dynamic-system-prompt-composition.md)
 - [Reducing System-Prompt Token Bloat in Coding Agents](system-prompt-bloat-reduction.md) — a sibling Claude Code saving: remove unused tool and feature definitions rather than share the cache across machines
+- [Cache Breakpoint at a Dynamic Boundary in a Custom System Prompt](custom-system-prompt-cache-boundary.md) — the custom-prompt counterpart: a marker line splits a custom `--system-prompt` into a static block and a per-run block

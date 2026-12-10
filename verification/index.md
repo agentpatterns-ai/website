@@ -145,6 +145,7 @@ last_reviewed: 2026-05-27
 - [Black-Box Test Case Selection for Agent Evaluations](black-box-test-case-selection.md) — Pick one objective before cutting a zero-history eval subset: Category Partition or Adaptive Random for pass-rate estimates, Factor-Based LLM-as-Judge for early failure detection
 - [Per-Change Deploy Monitors: Report the Verdict, Don't Act on It](per-change-deploy-monitors.md) — Attach a monitor to each pull request, derive its checks from that diff, report health per environment in three states, and keep it off the rollback control because attribution is weaker than detection
 - [Belief Checks for Agent Harness Changes](harness-change-belief-check.md) — Change one harness component and the agent's reading of the task can move while terminal success shows nothing, so diff the two readings on a matched pair
+- [Shadow Production Traffic as the Verifier for a Migration](shadow-production-traffic-migration-verifier.md) — Replay production requests through old and new code so the live system verifies an agent-driven migration, as in Anthropic's Messages API move from Python to Rust
 
 ## Eval-Driven Development
 

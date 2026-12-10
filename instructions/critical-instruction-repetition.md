@@ -90,6 +90,9 @@ Repetition consumes context budget: a 20-token rule stated twice costs 40 tokens
 
 A code-generation agent system prompt that repeats the single most critical safety constraint at both ends:
 
+!!! warning "Deprecated in Claude 5.x"
+    Claude now responds more to the system prompt, so boosters such as IMPORTANT and MUST are a secondary, uncalibrated effort signal ([Boosters](https://claude.dev/blog/unhobbling-agent-harnesses/#boosters)). That covers the `CRITICAL:` label in this example, not the repetition at both ends.
+
 ```
 CRITICAL: Do not read, write, or delete any file outside the /workspace directory.
 

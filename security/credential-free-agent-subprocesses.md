@@ -98,3 +98,4 @@ codex --config 'shell_environment_policy.include_only=["PATH","HOME"]'
 - [System Prompt Delivery Channels on Shared Runners](system-prompt-delivery-channel.md) — why a same-UID neighbor reads the environment block anyway
 - [Sandbox Credential Masking](sandbox-credential-masking.md) — the option when a tool must read the credential
 - [Secrets Management for Agent Workflows](secrets-management-for-agents.md) — how credentials reach the agent process in the first place
+- [Claude Code Sign-In File Write Refusal](claude-code-sign-in-file-write-refusal.md) — the file-write path to the login file, which this page does not cover

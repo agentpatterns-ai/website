@@ -154,7 +154,7 @@ One `send_notification` function. No dead abstractions waiting to be maintained.
 
 **Why check for dead code after a change?**
 
-An agent can [leave an old implementation in place](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) after adding its replacement. Check whether anything still calls the old implementation before you remove it.
+An agent can [leave an old implementation in place](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) after adding its replacement, and the tests can still pass. Check whether anything still calls the old implementation before you remove it. Dead code detection via static analysis flags the leftovers mechanically. A post-implementation cleanup pass by a second agent or a human reviews the output for bloat.
 
 **When is a minimum-code directive too strict?**
 

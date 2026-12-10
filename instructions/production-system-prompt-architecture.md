@@ -100,6 +100,9 @@ Safety and compliance concerns each occupy their own named XML section:
 
 Discrete blocks prevent rule conflicts — a compliance reviewer inspects the copyright section without reading computer-use instructions. The uppercase convention (`CRITICAL_COPYRIGHT_COMPLIANCE`) signals absolute priority, similar to [instruction polarity](instruction-polarity.md).
 
+!!! warning "Deprecated in Claude 5.x"
+    Claude now responds more to the system prompt, so boosters such as IMPORTANT and MUST are a secondary, uncalibrated effort signal ([Boosters](https://claude.dev/blog/unhobbling-agent-harnesses/#boosters)). That applies to the uppercase tag convention described above.
+
 ## Reasoning meta-instructions at the prompt tail
 
 The prompt tail carries runtime-injected parameters — reasoning effort level and thinking mode configuration. Placing these at the tail is cache-optimal: the static prefix remains unchanged across sessions with different reasoning configurations.

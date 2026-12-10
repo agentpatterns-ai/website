@@ -108,16 +108,7 @@ Do not declare the task done until all four items report PASS." >&2
 fi
 ```
 
-When the hook exits with code `2`, the agent receives the checklist as stderr feedback and must work through it before the completion signal is accepted. The system prompt addition reinforces this with an explicit gate:
-
-```markdown
-<!-- In CLAUDE.md or system prompt -->
-## Completion Gate
-Before declaring any task done, you must explicitly work through the pre-completion checklist.
-Run `npm test` and paste the result. Do not summarize — show the actual output.
-```
-
-This combination — a `PostToolUse` hook plus an explicit system prompt instruction — ensures the checklist runs even when the agent does not remember the instruction from earlier in the conversation.
+When the hook exits with code `2`, the agent receives the checklist as stderr feedback and must work through it before the completion signal is accepted. The hook runs the checklist whatever the agent remembers from earlier in the conversation, so the example adds no `CLAUDE.md` or system prompt copy.
 
 ## Why it works
 

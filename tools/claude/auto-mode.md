@@ -125,6 +125,7 @@ These rules match commands that begin with those words. A push written as `git -
 ## Related
 
 - [Hard-Deny Classifier Rule](hard-deny-classifier-rule.md) — `autoMode.hard_deny`, an unconditional block inside the classifier
+- [Flagged MCP Browser Actions Beat Allow Rules in Auto Mode](auto-mode-mcp-browser-allow-rules.md) — from 2.1.340, an allow rule does not clear a flagged MCP browser action
 - [Classifier-Gated Auto-Permission](../../patterns/agent-design/classifier-gated-auto-permission.md) — the tool-agnostic pattern and when it earns its complexity
 - [Deny Fallback for Unattended Permissions](../../patterns/agent-design/deny-fallback-unattended-permissions.md) — what refusing instead of prompting buys and costs
 - [Ask-Everything Permission Policies](../../patterns/anti-patterns/ask-everything-permission-policies.md) — how users approve overreach at the prompt

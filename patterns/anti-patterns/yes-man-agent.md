@@ -95,6 +95,9 @@ stop and report the ambiguity on the issue rather than guessing.
 
 The corrected prompt adds three gate points: a pre-task duplicate check, in-task structural validation and an explicit stop condition for ambiguity. Each one prevents a category of silent error the original prompt could not catch.
 
+!!! warning "Deprecated in Claude 5.x"
+    From Opus 5, Claude checks its own work without being asked, and Anthropic advises avoiding redundant verification instructions ([Verification rituals](https://claude.dev/blog/unhobbling-agent-harnesses/#verification-rituals), [Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)). That covers the in-task validation. The pre-task duplicate check and the stop condition set scope and handle ambiguity, so they are not verification instructions.
+
 ## Key takeaways
 
 - Agents without verification instructions comply with every request, including bad ones.

@@ -41,6 +41,7 @@ Structural patterns for tool interfaces, schemas, error handling, and output for
 - [Tool Necessity Probing](tool-necessity-probing.md) — Read tool-call decisions from the pre-generation hidden state with a linear probe — AUROC 0.89–0.96, 48% fewer tool calls at 1.7% accuracy loss
 - [Chance-Corrected Shortlist Depth Sizing](chance-corrected-shortlist-depth-sizing.md) — Bits-over-Random measures whether retrieval at depth K beats random at depth K; the missing chance-corrected metric for sizing fixed or adaptive tool-retrieval shortlists
 - [One Allowed-Tool List, Three Channels (TagOut)](one-allowed-tool-list-three-channels.md) — Derive the tool schemas, a redirect notice, and the dispatcher guard from one allowed-tool list; on two Gemma 4 models it showed zero leaked calls and zero false promises on the restricted requests tested
+- [Probe Tools Once and Bank Raw Responses (Lightweight Tool Probing)](lightweight-tool-probing.md) — Keep raw responses from a one-time sandbox probe and retrieve a few per step; on BFCL it added 8.0 points for one model and 1.63 for another
 
 ## MCP (Model Context Protocol)
 

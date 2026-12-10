@@ -97,6 +97,7 @@ nav:
   - "Data Protection":
       - credential-hygiene-agent-skills.md
       - credential-free-agent-subprocesses.md
+      - claude-code-sign-in-file-write-refusal.md
       - browser-credential-handoff.md
       - internal-hostname-disclosure-agent-context.md
       - pii-tokenization-in-agent-context.md

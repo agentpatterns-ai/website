@@ -28,6 +28,7 @@ nav:
       - llm-edit-format-selection.md
       - openapi-documentation-smells.md
       - one-allowed-tool-list-three-channels.md
+      - lightweight-tool-probing.md
   - "MCP":
       - mcp-client-server-architecture.md
       - mcp-client-design.md

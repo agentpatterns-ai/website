@@ -104,6 +104,9 @@ Model IDs have finite lifespans. `claude-3-haiku-20240307` is deprecated and ret
 
 [Claude Code uses the `description` field for delegation decisions](https://code.claude.com/docs/en/sub-agents). A [community analysis](https://claudelog.com/mechanics/agent-engineering) calls this "Tool SEO."
 
+!!! warning "Deprecated in Claude 5.x"
+    Anthropic now advises avoiding mandatory delegation ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)) and describes Claude as delegating to sub-agents without being told ([Mis-calibrated sub-agents](https://claude.dev/blog/unhobbling-agent-harnesses/#mis-calibrated-sub-agents)), so a "use PROACTIVELY" keyword may add little.
+
 Activation keywords that improve delegation reliability:
 
 - "use PROACTIVELY" — triggers delegation without explicit request

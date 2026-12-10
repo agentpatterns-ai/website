@@ -140,6 +140,7 @@ nav:
       - black-box-test-case-selection.md
       - per-change-deploy-monitors.md
       - harness-change-belief-check.md
+      - shadow-production-traffic-migration-verifier.md
   - "Eval-Driven Development":
       - skill-evals.md
       - skill-lift.md

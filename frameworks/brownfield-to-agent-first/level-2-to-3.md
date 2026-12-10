@@ -185,6 +185,9 @@ Tests passing: 12 unit (window boundary, reset, overflow)
 Next: Apply RateLimiter to /api/upload endpoint (see .progress/rate-limiting.md)
 ```
 
+!!! warning "Deprecated in Claude 5.x"
+    In Anthropic's game maker harness, one-feature-at-a-time sprints kept Opus 4.5 coherent on long builds ([Fixed process guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#fixed-process-guidance)), and Anthropic removed them from that harness with Opus 4.6 ([harness design post](https://www.anthropic.com/engineering/harness-design-long-running-apps)), while clear completion criteria still apply ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)).
+
 One task per session:
 
 Decompose large features into single-session units with verifiable outcomes. A session should end when a specific test passes or a specific file is in a correct state — not "I finished as much as I could." Clean sessions prevent context rot from compounding across a long task.

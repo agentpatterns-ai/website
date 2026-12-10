@@ -30,6 +30,8 @@ After that denial, Claude can issue the changed call again so the server reviews
 
 Some rewrites avoid the denial in those same sessions. A `command` hook in settings or a plugin's hooks file can change Bash, PowerShell, Monitor, Edit, Write, and NotebookEdit calls without it. The denial can still appear, "such as when any hook changed an earlier call in the same Claude response or a Bash command asks to run outside the sandbox" ([hooks reference](https://code.claude.com/docs/en/hooks#pretooluse-updatedinput-in-auto-mode)). That section does not say what reviews the exempt calls.
 
+Claude Code 2.1.340 (December 8, 2026) fixed "auto mode refusing many actions that one of your hooks had changed" ([changelog](https://code.claude.com/docs/en/changelog#2-1-340)). The entry does not say which actions or hooks it covers. Test your rewrite hooks on 2.1.340 or later before you rely on the denial behavior above.
+
 ## Who decides each kind of rewrite
 
 | Hook output | What the vendor documents |

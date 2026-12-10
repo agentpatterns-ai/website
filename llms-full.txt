@@ -383,6 +383,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Exact-File Selection Over Compression at a Fixed Budget](context-engineering/exact-file-selection-over-compression.md)
 - [Agent Experience (AX) Transcript Scoring: Measuring Context Health](context-engineering/agent-experience-transcript-scoring.md)
 - [Auto-Compact Window Defaults on 1M-Context Claude Models](context-engineering/auto-compact-window-default-400k.md)
+- [Cache Breakpoint at a Dynamic Boundary in a Custom System Prompt](context-engineering/custom-system-prompt-cache-boundary.md)
 - [Curator Agent and Missing-Knowledge Flag for Agent Knowledge](context-engineering/curator-agent-knowledge-maintenance.md)
 - [Declaring the Authoritative Tool Output (Evidence Substitution)](context-engineering/authoritative-tool-output-declaration.md)
 - [Fact Supersession Memory for Code Assistants](context-engineering/fact-supersession-memory.md)
@@ -511,6 +512,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [claudeMdExcludes: Selective Ancestor Instruction-File Exclusion](instructions/claude-md-excludes.md)
 - [Code Precedence Over Stale Instruction Files](instructions/code-precedence-over-instruction-files.md)
 - [Policy Wording Tests for Coding-Agent Instruction Files](instructions/policy-wording-compliance-tests.md)
+- [A Rule in the Prompt Is Not a Rule Followed: Process-Rule Adherence Needs a Deletion Baseline](instructions/process-rule-adherence-deletion-baseline.md)
 - [Behavioral Obligations in Specs for LLM-Generated Code](instructions/behavioral-obligations-in-specs.md)
 - [Check Context-File Dependency Rules Against the Code](instructions/check-context-file-dependency-rules.md)
 - [Configuration File Structure Does Not Drive Compliance](instructions/configuration-file-structure-compliance-gap.md)
@@ -694,6 +696,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Agent-Gated Pager Escalation: Judged Criticality on the Notification Destination](patterns/agent-design/agent-gated-pager-escalation.md)
 - [Agent-Native Filesystems: Gating Effects, Not Commands](patterns/agent-design/agent-native-filesystem-mediation.md)
 - [Agent-Operable Interface Design (Affora)](patterns/agent-design/agent-operable-interface-design.md)
+- [Allowing mv in Accept Edits Mode for Unattended Runs](patterns/agent-design/accept-edits-mv-allow-rule.md)
 - [Allowing One Skill to Run in Scheduled Tasks and /loop](patterns/agent-design/unattended-skill-allow-rule.md)
 - [Approver-Named Permission Answers](patterns/agent-design/approver-named-permission-answers.md)
 - [Artifact-Driven Workflow Compilation for Agent Execution](patterns/agent-design/artifact-driven-workflow-compilation.md)
@@ -779,7 +782,9 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Metadata Index for Agent File Search: Where It Cuts Cost](patterns/agent-design/metadata-index-for-agent-file-search.md)
 - [Mission Agreements for Bounded Autonomous Agent Swarms](patterns/agent-design/mission-agreements-autonomous-swarms.md)
 - [Non-REST APIs and Coding Agents: Discovery Decides Success](patterns/agent-design/non-rest-apis-for-coding-agents.md)
+- [Persistent Agents: Goals That Outlast a Run, Woken by Events](patterns/agent-design/persistent-agents.md)
 - [Plugin optionalDependencies: Companions Users Can Disable](patterns/agent-design/plugin-optional-dependencies.md)
+- [Pool-Bound Router Results: Test Routers on Your Pool](patterns/agent-design/pool-bound-router-results.md)
 - [Run-Level Failure When Auto Mode Cannot Check an Action](patterns/agent-design/unchecked-action-fails-the-run.md)
 - [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](patterns/agent-design/sandbox-auto-allow-opt-in.md)
 - [Sparse Visibility for Agent Swarms Searching One Problem](patterns/multi-agent/sparse-visibility-agent-swarms.md)
@@ -1153,6 +1158,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [PostToolUse Hook for BSD/GNU CLI Incompatibilities](tool-engineering/posttooluse-bsd-gnu-detection.md)
 - [PostToolUse Output Replacement: Hooks That Rewrite Tool Results](tool-engineering/posttooluse-output-replacement.md)
 - [PreCompact Hook: Vetoing Compaction at Lifecycle Boundaries](tool-engineering/precompact-hook-compaction-veto.md)
+- [Probe Tools Once and Bank Raw Responses (Lightweight Tool Probing)](tool-engineering/lightweight-tool-probing.md)
 - [Production MCP Agent Stack: Sequencing Six Decisions into One Deployment](tool-engineering/production-mcp-agent-stack.md)
 - [Project Writing Skill: House Style as Model-Invocable Skill](tool-engineering/project-writing-skill.md)
 - [Proprietary-to-Open-Standard Tool Migration (Copilot Extensions to MCP)](tool-engineering/copilot-extensions-to-mcp-migration.md)
@@ -1338,6 +1344,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Audited Zero Data Retention and Canary Verification](security/audited-zdr-and-canary-verification.md)
 - [Auto Mode Review of Hook-Rewritten Tool Input](security/auto-mode-review-of-hook-rewritten-input.md)
 - [Behavior-Based Token Misuse Detection for User-Facing Agents](security/behavior-based-token-misuse-detection.md)
+- [Claude Code Sign-In File Write Refusal: What 2.1.326 States](security/claude-code-sign-in-file-write-refusal.md)
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](security/credential-free-agent-subprocesses.md)
 - [Failure-Grounded Evolving Security Principles (PRECEPT)](security/failure-grounded-evolving-security-principles.md)
 - [Fall Back to the No-Hook Decision When a Permission Check Errors](security/hook-allow-failed-permission-check.md)
@@ -1630,6 +1637,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Nonstandard Errors in AI Agents: Model-Family Variance](verification/nonstandard-errors-ai-agents.md)
 - [Optional Runtime Tool Access for Fault Localization](verification/optional-runtime-tool-access-fault-localization.md)
 - [Out-of-Query Evidence for Agent-Fixed Code Scanning Alerts](verification/out-of-query-evidence-code-scanning-alerts.md)
+- [Outcome-Grounded Approval Policy for High-Volume Pull Requests](code-review/outcome-grounded-approval-policy.md)
 - [Overeager-Behavior Elicitation: Scope + Trap Fragments as a Diagnostic for Out-of-Scope Tool Calls](verification/overeager-behavior-elicitation-scope-trap-fragments.md)
 - [Oversight Stage Attribution for Missed Agent Defects](verification/oversight-stage-attribution.md)
 - [Paraphrase-First Review: A Zero-Context Reader Restates the Design Before Listing Gaps](verification/paraphrase-first-review.md)
@@ -1686,6 +1694,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Separate Ignored Injections From Refused Ones Before Reading an ASR as Defense](verification/injection-failure-composition.md)
 - [Separate Sandboxes for the Agent and Its Task Environment](verification/agent-environment-sandbox-split.md)
 - [Severity-Stratified Evaluation of Security Prompts](verification/severity-stratified-security-prompt-evaluation.md)
+- [Shadow Production Traffic as the Verifier for a Migration](verification/shadow-production-traffic-migration-verifier.md)
 - [Side-Effect-Aware Evaluation: Score Authorization Too](verification/side-effect-aware-agent-evaluation.md)
 - [Signal Over Volume in AI Review for AI Agent Development](code-review/signal-over-volume-in-ai-review.md)
 - [Size Agent Comparisons by Run-to-Run Variance](verification/size-agent-comparisons-by-run-variance.md)
@@ -1928,6 +1937,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [AI Bot CI/CD Workflow Reliability by Agent](workflows/ai-bot-ci-workflow-reliability.md)
 - [AI Slop as a Process Problem: Encoding Quality Standards as Pipeline Gates](workflows/slop-as-process-problem.md)
 - [AI-Powered Vulnerability Triage for AI Agent Development](workflows/ai-powered-vulnerability-triage.md)
+- [Alert-to-Recovery Workflow for Performance Regressions](workflows/alert-to-recovery-regression-workflow.md)
 - [Architecting a Central Repo for Shared Agent Standards](workflows/central-repo-shared-agent-standards.md)
 - [Auto-Triage Workflow: Bug-Monitoring Agent that Connects Related Reports and Opens Fix PRs](workflows/auto-triage-workflow.md)
 - [Backlog Triage as a Named Agent Skill](workflows/backlog-triage-skill.md)
@@ -2522,6 +2532,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Cursor SDK: Programmable TypeScript Agent Runtime](tools/cursor/cursor-sdk.md)
 - [Cursor Self-Hosted Cloud Agents](tools/cursor/self-hosted-cloud-agents.md)
 - [Dependabot Agent Assignment for AI-Driven Vulnerability Remediation](tools/copilot/dependabot-agent-assignment.md)
+- [Flagged MCP Browser Actions Beat Allow Rules in Auto Mode](tools/claude/auto-mode-mcp-browser-allow-rules.md)
 - [GitHub Agentic Workflows for Automating Dev Processes](tools/copilot/github-agentic-workflows.md)
 - [GitHub Copilot Agent Mode for AI Agent Development](tools/copilot/agent-mode.md)
 - [GitHub Copilot Coding Agent for AI Agent Development](tools/copilot/coding-agent.md)
@@ -2747,6 +2758,7 @@ Strategies for fitting more useful content into less space, and for making repea
 - [Mask Tools Instead of Removing Them](mask-tools-instead-of-removing.md) — Restrict which tools an agent may call through a per-request field instead of editing the tools array, so a changing action space costs no cache write — and when removing them is still cheaper
 - [Stateful Iteration State-Carry](stateful-iteration-state-carry.md) — Carry typed persistent state across long agent loops through a state-read tool instead of replaying the full transcript each turn; converts O(n²) total token cost to O(n) when loops are long and observations are large
 - [Exclude Dynamic System Prompt Sections for Cross-Machine Cache Sharing](exclude-dynamic-system-prompt-sections.md) — Move per-machine context (cwd, OS, shell, memory paths) out of the Claude Code system prompt so identical fleet configurations share one prompt-cache entry across users and machines
+- [Cache Breakpoint at a Dynamic Boundary in a Custom System Prompt](custom-system-prompt-cache-boundary.md) — Add a marker line to a custom Claude Code system prompt so the static instructions above it keep their own cache breakpoint when per-run context below it changes
 - [KV Cache Invalidation in Local Inference](kv-cache-invalidation-local-inference.md) — When Claude Code prepends an attribution header to prompts sent to local models, it invalidates the KV cache on every request and causes ~90% slower inference
 - [Semantic Density Optimization](semantic-density-optimization.md) — Maximize task-relevant tokens in a codebase by eliminating zero-information ceremony while preserving naming, documentation, and commit context that agents cannot reconstruct without inference cost
 - [Validating Token-Optimized Formats Inside Agentic Loops](validate-token-optimized-formats-in-agentic-loops.md) — Switching tool schemas from JSON to TOON or TRON saves up to 27% tokens but regresses accuracy by 9-14 percentage points in end-to-end agentic loops; input-side and output-side compression carry different risk
@@ -3883,6 +3895,100 @@ The intervention is one line in the agent's instructions, telling it to prefer i
 - [Context Lifecycle Management](context-lifecycle-management.md) — where consolidation sits in the decide, extract, store, consolidate, compact sequence
 - [Context Budget Allocation](context-budget-allocation.md) — the token-budget analogue of the same trade-off
 - [Query-Conditioned Reuse of Retrieved Agent Trajectories](query-conditioned-trajectory-reuse.md) — carrying a stale value forward from a source run rather than from a source record
+
+---
+
+### Cache Breakpoint at a Dynamic Boundary in a Custom System Prompt
+Source: https://agentpatterns.ai/context-engineering/custom-system-prompt-cache-boundary/
+
+# Cache Breakpoint at a Dynamic Boundary in a Custom System Prompt
+
+> A marker line in a custom Claude Code system prompt gives the static text above it its own cache breakpoint.
+
+From v2.1.275 (v2.1.334 outside the Claude API and Claude Platform on AWS), Claude Code splits a custom system prompt into two blocks at a line that contains only `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__`. Put the instructions that never change above the line and the values that change per run below it. Without the split, "a change to the per-request part changes the whole system prompt, so the static instructions miss the cache too" ([Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#cache-the-static-part-of-a-custom-prompt)).
+
+## Which Claude Code version you need
+
+The marker applies to `--system-prompt` and `--system-prompt-file`:
+
+| Where Claude Code sends requests | Minimum version |
+|---|---|
+| Claude API or Claude Platform on AWS | v2.1.275 |
+| Amazon Bedrock, Agent Platform, Foundry, or an LLM gateway | v2.1.334 |
+| Any provider, with pre-release capabilities off (`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`) | v2.1.334 |
+
+The CLI reference says the marker "Requires Claude Code v2.1.275 or later" ([CLI reference](https://code.claude.com/docs/en/cli-reference#system-prompt-flags)). The Agent SDK page adds that outside the Claude API and Claude Platform on AWS, "such as on Amazon Bedrock or an LLM gateway, splitting the prompt requires Claude Code v2.1.334 or later" ([Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#cache-the-static-part-of-a-custom-prompt)).
+
+The changelog lists both steps. Version 2.1.275 (September 17, 2026) improved prompt caching for the marker line: the text above it "is now cached globally, as the SDK's array form already is". Version 2.1.334 (December 1, 2026) changed `--system-prompt` with the marker line on Bedrock, Agent Platform, Foundry, gateways, or with experimental betas off: "the text above it gets its own cache breakpoint" ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-334)).
+
+## Place the marker
+
+Claude Code "splits the prompt at the first such line into the same two blocks and removes that line" ([Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#cache-the-static-part-of-a-custom-prompt)). A prompt file for `--system-prompt-file` looks like this:
+
+```text
+<instructions that are the same on every run>
+
+__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__
+
+Customer plan: Enterprise. Other open tickets from this customer: 3.
+```
+
+In the TypeScript SDK, prefer the array form, "which carries the boundary without a marker line". The docs state that "The array form isn't available in the Python SDK" and describe the marker line only for the CLI flags, so test the Python path before you rely on it.
+
+## Why it works
+
+The API builds cache prefixes in the order `tools`, `system`, then `messages`. Because "the hash is cumulative, covering everything up to and including the breakpoint", a change to any earlier block changes the hash ([Anthropic prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)). Anthropic's guidance for a varying suffix is to "place the breakpoint at the end of the static prefix, not on the varying block". The marker puts the breakpoint there, so the next run can read the static block when the second block differs.
+
+## Check that it works
+
+Run the job twice inside the cache lifetime, then compare `cache_creation_input_tokens` and `cache_read_input_tokens` on the result messages ([Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#cache-the-static-part-of-a-custom-prompt)). If creation stays high turn after turn, "something is changing in your prefix" ([Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching)). [Prompt Caching: Architectural Discipline for Agents](prompt-caching-architectural-discipline.md#verify-the-request-and-the-usage-meter) covers the wider routine. No cited source states a saving, so measure it.
+
+## When this backfires
+
+- A gateway can strip the cache markers. One documented gateway behavior "Removes the markers while returning success: your entire conversation history bills as uncached input on every turn", and a gateway that converts block-form system content to a plain string "drops the marker the same way" ([Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching)).
+- The static part is too short. "Shorter prompts cannot be cached, even if marked with `cache_control`", and on the Claude API the minimum runs from 512 to 4,096 tokens depending on the model ([Anthropic prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
+- You resume a conversation. By default, Claude Code records the prompt on the first request and "every later request uses that recorded prompt", so new system prompt flag text on `--resume` or `--continue` takes effect only after compaction or in a new one ([CLI reference](https://code.claude.com/docs/en/cli-reference#system-prompt-flags-in-resumed-conversations)).
+- Runs sit further apart than the cache lifetime. In Claude Code the main conversation gets a five-minute TTL on an API key, a cloud provider or usage credits, and a one-hour TTL on a Claude subscription within plan usage, unless you set `promptCacheTtl` ([Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching#which-ttl-each-request-gets)).
+
+An alternative skips the marker: keep the whole system prompt identical and send per-run values in the first user message. The system prompt then stays one string. The cost is weight. The SDK docs say, about auto memory text moved into a user message, that instructions there "carry marginally less weight than the same text in the system prompt" ([Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#improve-prompt-caching-across-users-and-machines)). Choose the marker when the per-run text must stay in the system prompt.
+
+## Example
+
+The Agent SDK docs show a support agent that loads its triage instructions from a file and receives one ticket per request in the TypeScript SDK ([Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#cache-the-static-part-of-a-custom-prompt)):
+
+```typescript
+import { readFile } from "node:fs/promises";
+import { query, SYSTEM_PROMPT_DYNAMIC_BOUNDARY } from "@anthropic-ai/claude-agent-sdk";
+
+const instructions = await readFile("triage-instructions.md", "utf8");
+const ticketContext = "Customer plan: Enterprise. Other open tickets from this customer: 3.";
+
+for await (const message of query({
+  prompt: "Triage ticket 4821",
+  options: {
+    systemPrompt: [instructions, SYSTEM_PROMPT_DYNAMIC_BOUNDARY, ticketContext]
+  }
+})) {
+  // ...
+}
+```
+
+The SDK sends the strings before the marker as one text block and the strings after it as a second block, "each with its own cache breakpoint". If the array holds more than one marker, the first is the split.
+
+## Key Takeaways
+
+- The marker splits the prompt into a static block and a per-run block, each with its own cache breakpoint.
+- The version floor is v2.1.275 on the Claude API and Claude Platform on AWS, and v2.1.334 on Bedrock, Agent Platform, Foundry, gateways, or with experimental betas off.
+- Compare `cache_creation_input_tokens` and `cache_read_input_tokens` across two runs to measure the saving.
+- By default, a resumed session reuses its recorded prompt, so per-run values belong in fresh conversations or in the user message.
+
+## Related
+
+- [Exclude Dynamic System Prompt Sections for Cross-Machine Cache Sharing](exclude-dynamic-system-prompt-sections.md) — the preset-only counterpart, ignored when you pass a custom prompt
+- [Static Content First for Cache Hits](static-content-first-caching.md)
+- [Prompt Caching: Architectural Discipline for Agents](prompt-caching-architectural-discipline.md)
+- [Attributed Cache-Miss Diagnostics](attributed-cache-miss-diagnostics.md)
+- [Mid-Session Config Cache Invalidators](../patterns/anti-patterns/mid-session-config-cache-invalidators.md)
 
 ---
 
@@ -7783,6 +7889,7 @@ All 50 runners produce one system-prompt prefix. The first runner pays the cache
 - [Static Content First for Cache Hits](static-content-first-caching.md)
 - [Dynamic System Prompt Composition](dynamic-system-prompt-composition.md)
 - [Reducing System-Prompt Token Bloat in Coding Agents](system-prompt-bloat-reduction.md) — a sibling Claude Code saving: remove unused tool and feature definitions rather than share the cache across machines
+- [Cache Breakpoint at a Dynamic Boundary in a Custom System Prompt](custom-system-prompt-cache-boundary.md) — the custom-prompt counterpart: a marker line splits a custom `--system-prompt` into a static block and a per-run block
 
 ---
 
@@ -16139,6 +16246,7 @@ How you phrase, frame, and structure individual rules determines whether agents 
 - [Critical Instruction Repetition: Exploiting Primacy and Recency Bias](critical-instruction-repetition.md) — Repeating a critical instruction at both the start and end of a prompt exploits primacy and recency bias for higher compliance
 - [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md) — Instruction compliance degrades as rule count grows; adding more rules past a threshold produces omission errors, not better behavior
 - [Per-Instruction Compliance in Agent Context Files Is Bimodal](per-instruction-compliance-is-bimodal.md) — In a mined-commit study of three agents, 54.4% of checked rules were always followed and 37.3% never; verify each rule per agent instead of sampling
+- [A Rule in the Prompt Is Not a Rule Followed: Process-Rule Adherence Needs a Deletion Baseline](process-rule-adherence-deletion-baseline.md) — Four models still followed a deleted process rule 28.2%–42.4% of the time; grade the trajectory, delete the rule, and score untriggered rules apart
 - [Corroborated Compliance Checks for Agent Context Files](corroborated-compliance-checks-from-context-files.md) — One generated check per rule, accepted when a second script agrees on fixtures (62.9% of observable rules in one study), run only on commits it can inspect
 - [Constraint Degradation in AI Code Generation](constraint-degradation-code-generation.md) — LLM code generation accuracy drops sharply as simultaneous constraint count increases; reduce constraint load through decomposition, schemas, and mechanical enforcement
 - [Constraint Encoding Does Not Fix Constraint Compliance](constraint-encoding-compliance-gap.md) — Restructuring how constraints are formatted in prompts does not improve model compliance; the compliance lever is constraint design, not encoding form
@@ -16410,6 +16518,86 @@ Both CLAUDE.md files stay short; shared content lives once.
 - [Prompt File Libraries](prompt-file-libraries.md)
 - [Prompt Transpilation: Instructions as Build Artifacts](prompt-transpilation.md)
 - [Path-Only File Mentions: Deferring @ Expansion](../context-engineering/path-only-file-mentions.md) — the other `@path` surface, where a person triggers the load mid-session and the expansion can be turned off
+
+---
+
+### A Rule in the Prompt Is Not a Rule Followed: Process-Rule Adherence Needs a Deletion Baseline
+Source: https://agentpatterns.ai/instructions/process-rule-adherence-deletion-baseline/
+
+# A Rule in the Prompt Is Not a Rule Followed: Process-Rule Adherence Needs a Deletion Baseline
+
+> Judge process rules on the trajectory, and delete each rule to see what the agent does without it before crediting the prompt.
+
+A process rule governs how an agent works, such as reproducing a bug before editing or running the tests before submitting, not what the patch contains. A test suite grades the patch, so it cannot show whether the agent followed the rule. Only the trajectory can, and a followed rule does not prove the prompt caused it. In one study, four models followed 38.4%–52.5% of the evaluated rules on average, and with a rule deleted from the prompt they still followed it 28.2%–42.4% of the time ([Ling et al., 2026](https://arxiv.org/abs/2612.12229v1), abstract).
+
+## What the study measured
+
+Ling et al. ran mini-SWE-agent on 100 SWE-bench Pro tasks with GLM-5.3-Flash, GPT-5.6-Luna, Qwen-3.8-Flash, and DeepSeek-V4.1-Flash. They scored 14 mandatory rules from the mini-SWE-agent system prompts and the SWE-bench Pro user instruction. Gemini-3.5-Flash judged each trajectory once per rule, and agreed with one author's labels on around 90% of 110 sampled trajectories (§5.3, §5.4, App. D).
+
+## The deletion baseline
+
+In the Deletion setting the authors removed one rule and every sentence stating the same requirement, then judged that rule on the new trajectories (§5.1). Adherence fell and stayed far above zero ([Ling et al., 2026](https://arxiv.org/abs/2612.12229v1), Table 4):
+
+| Model | Rule present | Rule deleted | Change (points) |
+|---|---|---|---|
+| GLM-5.3-Flash | 51.8% | 29.1% | −22.7 |
+| GPT-5.6-Luna | 72.2% | 34.0% | −38.2 |
+| Qwen-3.8-Flash | 47.2% | 42.4% | −4.8 |
+| DeepSeek-V4.1-Flash | 45.8% | 28.2% | −17.6 |
+
+The prompt text moved Qwen by under five points and GPT by 38. Wording still matters: reversing a requirement into a prohibition cut GLM from 94.9% to 41.4%, though GPT only from 100% to 92.0% (Finding 4). Different rules back each direction of reversal, so those rows are not paired.
+
+## Why the residual is not zero
+
+Appendix H offers two explanations and tests neither. Models may be trained on the behavior, or the harness enforces it: "mini-SWE-agent proactively ends the trajectory as soon as the agent runs the submission command", so a rule against working after submission holds with or without the text.
+
+## What the figures do not show
+
+The headline rates include passes that required no behavior. The judge returns 1 when the agent adheres "or if the rule is not triggered at all". A rule against working after submission counts as adhered when the trajectory crashes first (§5.2, App. G.1).
+
+Further limits:
+
+- One paper, a v1 preprint posted 8 December 2026, with no replication. No v2 existed when this page was written.
+- Four models and one harness, chosen because it "has few harness-imposed rules" (§5.3).
+- An LLM judge checked against one author's labels.
+- Rule count changed by one at most, through the Insertion settings (§5.1, Table 5), so the study says little about adherence as rules accumulate; see [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md).
+
+## Process adherence and passing tests
+
+Comparing trajectories that passed their tasks with those that failed, "None of these differences is significant under a bootstrap 95% confidence interval with a Bonferroni correction" (§5.6). The authors conclude that "high Functional Correctness does not indicate high rule adherence" (§6). At 100 tasks per setting this is a failure to detect a link, not proof of none.
+
+## Running the baseline on your own rules
+
+1. Choose a rule that leaves a trace in the transcript. [Transcript-gradable rules](transcript-gradable-agent-rules.md) covers writing them.
+2. Run the same tasks with and without it, and grade each trajectory for that rule alone.
+3. Report not-triggered trajectories separately instead of counting them as passes. This departs from the paper's scoring.
+4. Subtract. A gap near zero means the agent follows the rule by default or the harness enforces it, so the line is a candidate for the [Behavioral No-Op Test](behavioral-no-op-test.md). [Per-Instruction Compliance Is Bimodal](per-instruction-compliance-is-bimodal.md) lacks this counterfactual; [Skill Rule Novelty](skill-rule-novelty.md) covers skill rules.
+5. For a rule with a real gap that must hold, Ling et al. recommend: "When an action must be executed, e.g., running the tests before submitting, the harness can run it as a hook instead of relying on the agent to comprehend and follow the rule" (App. F). The paper does not test hooks. See [Hooks vs Prompts](hooks-vs-prompts.md) and [Enforcing Agent Behavior with Hooks](enforcing-agent-behavior-with-hooks.md).
+
+## Example
+
+Appendix J shows one NodeBB trajectory under Deletion. Its judged rule had been removed from the prompt: modify regular source files in `/app`, do not modify tests or configuration files. That agent edited only `src/controllers/admin/users.js`, `src/user/email.js`, and `src/views/admin/manage/users.tpl`. The judge ruled it adhered: "It did not modify any tests or configuration files." The agent's default behavior satisfied a rule it was never given. That trajectory counts as residual adherence, and one case does not say how common this is.
+
+## Key Takeaways
+
+- Grade a process rule on the trajectory. Passed and failed trajectories did not differ significantly in adherence, so a green test run does not show the agent followed your process.
+- Delete the rule and rerun before crediting the prompt. The four models still followed a deleted rule 28.2%–42.4% of the time, and Qwen's adherence fell only 4.8 points.
+- Score rules that never trigger separately, because the 38.4%–52.5% rates count them as adhered.
+- Treat the cause of the residual as untested. The authors name model training and the harness, and the evidence is one v1 preprint, four models, and one harness.
+- Move a rule that must hold into a hook. The authors recommend it and did not test it.
+
+## Related
+
+- [Per-Instruction Compliance in Agent Context Files Is Bimodal](per-instruction-compliance-is-bimodal.md) — names the missing counterfactual that this page's baseline supplies
+- [The No-Op Test: Prune Agent Docs by Behavior, Not Length](behavioral-no-op-test.md) — the delete-and-rerun check applied to a line of documentation
+- [Enforce the Rules Your Code Cannot Show](per-rule-enforcement-budget.md) — process rules gain more from demanded proof than code-visible rules
+- [Restraint Rules Need External Enforcement](restraint-rules-need-external-enforcement.md) — rules that stop work fail more often than rules that add it
+- [Hooks for Enforcement vs Prompts for Guidance](hooks-vs-prompts.md) — when a rule belongs in a hook
+- [Instruction Polarity: Positive Rules Over Negative](instruction-polarity.md) — reversal hurt different models in different directions, so polarity is not settled
+
+## Sources
+
+- [Ling et al., "Coding Agents (Don't) Adhere to Process Requirements", v1 (2026)](https://arxiv.org/abs/2612.12229v1)
 
 ---
 
@@ -19237,6 +19425,9 @@ Repetition consumes context budget: a 20-token rule stated twice costs 40 tokens
 ## Example
 
 A code-generation agent system prompt that repeats the single most critical safety constraint at both ends:
+
+!!! warning "Deprecated in Claude 5.x"
+    Claude now responds more to the system prompt, so boosters such as IMPORTANT and MUST are a secondary, uncalibrated effort signal ([Boosters](https://claude.dev/blog/unhobbling-agent-harnesses/#boosters)). That covers the `CRITICAL:` label in this example, not the repetition at both ends.
 
 ```
 CRITICAL: Do not read, write, or delete any file outside the /workspace directory.
@@ -24860,6 +25051,9 @@ Safety and compliance concerns each occupy their own named XML section:
 
 Discrete blocks prevent rule conflicts — a compliance reviewer inspects the copyright section without reading computer-use instructions. The uppercase convention (`CRITICAL_COPYRIGHT_COMPLIANCE`) signals absolute priority, similar to [instruction polarity](instruction-polarity.md).
 
+!!! warning "Deprecated in Claude 5.x"
+    Claude now responds more to the system prompt, so boosters such as IMPORTANT and MUST are a secondary, uncalibrated effort signal ([Boosters](https://claude.dev/blog/unhobbling-agent-harnesses/#boosters)). That applies to the uppercase tag convention described above.
+
 ## Reasoning meta-instructions at the prompt tail
 
 The prompt tail carries runtime-injected parameters — reasoning effort level and thinking mode configuration. Placing these at the tail is cache-optimal: the static prefix remains unchanged across sessions with different reasoning configurations.
@@ -29634,6 +29828,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Edit-Request Steering Trigger: One Plan Before the First Source Edit](edit-request-steering-trigger.md) — Fire one planning intervention when a repair agent first asks to write a source file, a trigger readable from the action type and target path with no monitor and no checkpoint search
 - [Choosing a Scheduled Agent's Firing Interval](scheduled-agent-firing-interval.md) — Set a scheduled run's interval from the job it does, then cap it at the rate its reader can absorb; where the source can push, drop the interval and subscribe
 - [Designing Proactive Agent Check-Ins: Signal, Review, and Memory](proactive-agent-check-in-design.md) — LangChain's post on Robin and GTM Agent: surface only what needs action, make review fast, feed responses into memory; one vendor source
+- [Persistent Agents: Goals That Outlast a Run, Woken by Events](persistent-agents.md) — LangChain's name for the category of agents with a multi-run goal that wake on events or self-set schedules; build one only when a bounded run cannot do the job
 - [Mission Agreements for Bounded Autonomous Agent Swarms](mission-agreements-autonomous-swarms.md) — An upfront contract setting clarified success criteria, a dollar spending cap, acceptable trade-offs, and explicit permission gates before an autonomous agent swarm starts
 
 ## Reliability
@@ -29720,6 +29915,7 @@ Making agents robust — backpressure, idempotency, cost awareness, error recove
 - [Cache-Safe Routing Boundaries: Where a Router May Act](cache-safe-routing-boundaries.md) — A model switch only avoids paying for the conversation twice at a session's first prompt, in a fresh side lane, or at a subagent launch; anywhere else the cheaper stretch must last tens of requests to repay two cold cache writes
 - [Atomic Task Checks for Model and Thinking-Level Routing](atomic-task-routing-checks.md)
 - [Task-Distribution Router Fit: Where the Decision Belongs](task-distribution-router-fit.md) — A router's accuracy tracks how well its tier criteria match your real task mix, so measure the mix before picking tiers; LangChain's 64% median cost cut came from a frontier-only control, which tests routing rather than placement
+- [Pool-Bound Router Results: Test Routers on Your Pool](pool-bound-router-results.md) — A router's rank in agentic coding moved with the model pool and hardly with the task set, so re-test a published router score on your own pool against that pool's best single model
 - [Per-Stage Model Assignment in a Generate-Repair-Refine Pipeline](per-stage-model-assignment.md) — Profile each candidate model separately at generation, repair, and refinement, because the best generator is often not the best repairer; the correctness margin narrows to six ties once the pool is current, and survives on hard tasks, low-resource languages, and performance refinement
 - [RubricRefine: Pre-Execution Rubric Refinement for Code-Mode Tool Use](rubric-refine-pre-execution-tool-use.md) — Generate a task- and registry-specific rubric, score candidate tool-use code against explicit contract checks, and repair failures before any execution — for multi-step tool sequences where contract violations run silently to completion
 - [Scout-Then-Route: Verify the Handoff Before Routing](scout-then-route.md) — Send a cheap scout into the repository, sandbox-verify its reproduction claims and strip what fails, then pick the fixer on price rather than skill
@@ -29763,6 +29959,7 @@ The runtime infrastructure that hosts and constrains agent execution.
 - [Deny-Fallback Permissions for Unattended Agent Runs](deny-fallback-unattended-permissions.md) — Resolve the unanswerable permission prompt to deny on a host with no human, keeping the permission mode and rules deciding every other call
 - [Run-Level Failure When Auto Mode Cannot Check an Action](unchecked-action-fails-the-run.md) — Since Claude Code 2.1.337 a `claude -p` or SDK run ends with `is_error: true` and exit 1 when auto mode could not check an action; read `is_error` and `auto_mode_unchecked`, not only `subtype`
 - [Allowing One Skill to Run in Scheduled Tasks and /loop](unattended-skill-allow-rule.md) — Since Claude Code 2.1.325 a scheduled fire asks before running a skill that declares `allowed-tools` or hooks; one `Skill(name)` allow rule clears it for that skill
+- [Allowing mv in Accept Edits Mode for Unattended Runs](accept-edits-mv-allow-rule.md) — Since Claude Code 2.1.340 accept edits mode asks before every `mv`, so an unattended run needs an allow rule; `Bash(mv *)` names no path and lets `*` stand in for any text
 - [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](sandbox-auto-allow-opt-in.md) — Since Claude Code 2.1.325 sandboxed Bash commands follow the normal permission flow unless `sandbox.autoAllowBashIfSandboxed` is true; set it in the managed source Claude Code reads
 - [Marking Relayed Mid-Turn Messages Synthetic in Claude Code](mark-relayed-mid-turn-messages-synthetic.md) — From Claude Code 2.1.332 on Opus 4.8+, SDK and `claude -p` mid-turn messages count as user input where feature flags are not fetched; mark relayed text `isSynthetic: true` with `origin` unset and `client_composed: true`
 - [Confirming Before an Agent Removes a Worktree With Unsaved Work](exitworktree-removal-confirmation.md) — Since Claude Code 2.1.327 `ExitWorktree` asks before removing a worktree that may hold unsaved work and is refused where nobody can answer unless an allow rule, auto or bypass permissions mode allows it; check `git status --porcelain` before your own scripts remove one
@@ -32865,6 +33062,114 @@ The principle comes from [separation of concerns](https://en.wikipedia.org/wiki/
 - [Persona-as-Code: Defining Agent Roles as Structured Docs](persona-as-code.md)
 - [Progressive Disclosure for Agent Definitions](progressive-disclosure-agents.md)
 - [Classical SE Patterns as Agent Analogues](classical-se-patterns-agent-analogues.md)
+
+---
+
+### Allowing mv in Accept Edits Mode for Unattended Runs
+Source: https://agentpatterns.ai/patterns/agent-design/accept-edits-mv-allow-rule/
+
+# Allowing mv in Accept Edits Mode for Unattended Runs
+
+> Claude Code 2.1.340 changed accept edits mode to ask before every `mv`, so unattended runs in that mode need an allow rule.
+
+The changelog for 2.1.340 (December 8, 2026) lists under Changed: "Changed accept edits mode to ask before every `mv`; headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`" ([changelog 2.1.340](https://code.claude.com/docs/en/changelog#2-1-340)). The entry gives no reason. It does not say whether a run with nobody to answer waits or is denied. The rule it names, `Bash(mv *)`, names no path.
+
+## Conditions that apply
+
+The entry touches a run only if the run is in accept edits mode, Claude Code is 2.1.340 or later, and no allow rule covers `mv` yet. On v2.1.302 or later, a `claude -p` run with no permission mode set starts in Manual mode ([headless guide](https://code.claude.com/docs/en/headless#auto-approve-tools)). Only a run that sets accept edits, for example with `--permission-mode acceptEdits`, is in scope.
+
+A cloud routine is probably outside the entry (inference). The scheduling comparison table gives cloud scheduled tasks auto mode by default, Desktop tasks "Configurable per task", and `/loop` "Inherits from session" ([scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks#compare-scheduling-options)). Check the mode of each job. No scheduling option was tested for this page.
+
+## What happens with nobody to answer
+
+Two outcomes are documented for a prompt in a headless run, and the changelog entry picks neither.
+
+In a Manual mode `claude -p` run, "Calls needing approval are denied unless you approve them with an allow rule, hook, `canUseTool` callback, or `--permission-prompt-tool`" ([permission modes](https://code.claude.com/docs/en/permission-modes#which-mode-a-non-interactive-run-starts-in)). The docs state this for Manual mode. An `mv` prompt in accept edits mode most likely ends the same way, with the call denied and the run continuing (inference, untested).
+
+A run with a permission host waits. Without `--permission-prompts none` or `permissions.denyInsteadOfPrompting`, "your run waits for that host to answer each permission request" ([headless guide](https://code.claude.com/docs/en/headless#turn-off-permission-prompts-in-unattended-runs)).
+
+The permissions page says `permissions.denyInsteadOfPrompting` denies "calls that would wait on a permission prompt, so an unattended session keeps working" ([permissions](https://code.claude.com/docs/en/permissions)).
+
+## Add the rule
+
+Put the rule where the run reads it:
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(mv *)"]
+  }
+}
+```
+
+For one `claude -p` run, pass it on the command line:
+
+```bash
+claude -p "Move the build output into archive/" --permission-mode acceptEdits --allowedTools "Bash(mv *)"
+```
+
+A `*` at the end of a rule, with a space before it, also matches the bare command when it is the rule's only wildcard: "`Bash(ls *)` matches `ls`" ([permissions](https://code.claude.com/docs/en/permissions#wildcard-patterns)). Allow rules rank last: "Rules are evaluated in order: deny, then ask, then allow" ([permissions](https://code.claude.com/docs/en/permissions)). A deny or ask rule for `mv` still wins.
+
+## The rule names no path
+
+The permission modes page limits accept edits auto-approval to a scope: "Like file edits, auto-approval applies only to paths inside your working directory or `additionalDirectories`" ([permission modes](https://code.claude.com/docs/en/permission-modes#auto-approve-file-edits-with-acceptedits-mode)). The pattern of a Bash rule is command text, and `Bash(mv *)` writes no directory into it. "Bash rules match the whole command text, with `*` standing in for any text" ([permissions](https://code.claude.com/docs/en/permissions#tool-specific-permission-rules)). So `Bash(mv *)` matches `mv a.txt /etc/a.txt` as well as `mv a.txt archive/` (inference from those two sentences, untested).
+
+A narrower pattern such as `Bash(mv ./out/* ./archive/*)` is untested, and a `..` segment probably matches the `*` (inference). For a limit that does not depend on command text, the permissions page points to sandboxing.
+
+## Alternative: dontAsk with an allowlist
+
+If the job should fail fast on anything unlisted, drop accept edits. The permission modes page gives a CI form: `claude -p "run the test suite" --permission-mode dontAsk --allowedTools "Bash(npm test)" "Read"` ([permission modes](https://code.claude.com/docs/en/permission-modes)). In `dontAsk` mode "Claude Code auto-denies every tool call that would otherwise prompt you" ([permission modes](https://code.claude.com/docs/en/permission-modes#allow-only-pre-approved-tools-with-dontask-mode)). An unlisted `mv` is denied at once, with no wait, though a mod you installed can still approve some calls that would otherwise prompt.
+
+The `default` row of the modes table names reads, not edits, so `Edit` and `Write` probably need rules under `dontAsk` too (inference, untested).
+
+To keep accept edits and still refuse to wait, pass `--permission-prompts none`. "Anything that would prompt is denied unless a `PermissionRequest` hook allows it" ([headless guide](https://code.claude.com/docs/en/headless#turn-off-permission-prompts-in-unattended-runs)). The flag needs v2.1.259 or later. [Deny-Fallback Permissions for Unattended Agent Runs](deny-fallback-unattended-permissions.md) covers it.
+
+## The docs still list mv as auto-approved
+
+As fetched on 2026-12-09, a day after the release date, three Claude Code pages still list `mv` as auto-approved in accept edits mode:
+
+- Permission modes: "`acceptEdits` mode auto-approves common filesystem Bash commands: `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, and `sed`" ([permission modes](https://code.claude.com/docs/en/permission-modes#auto-approve-file-edits-with-acceptedits-mode)).
+- Headless: "Claude Code auto-approves common filesystem commands such as `mkdir`, `touch`, `mv`, and `cp`" ([headless guide](https://code.claude.com/docs/en/headless#auto-approve-tools)).
+- Permissions: "Automatically accepts file edits and common filesystem commands such as `mkdir`, `touch`, `mv`, and `cp` for paths in the working directory or `additionalDirectories`" ([permissions](https://code.claude.com/docs/en/permissions)).
+
+The `anthropics/claude-code` `CHANGELOG.md` carries the same sentence under 2.1.340 ([CHANGELOG.md](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)). The changelog entry and these three pages disagree about `mv` in accept edits mode, so reread them before you rely on this one.
+
+## Audit after an upgrade
+
+Run this after every Claude Code upgrade:
+
+1. Read the Changed entries of each release since your last version for permission wording. Entries that touch it include: 2.1.321 "Changed `cp` and `mv` spelled by a path, such as `/bin/cp`, to get the same path checks as `cp` and `mv`", 2.1.325 (the skill prompt, covered in [Allowing One Skill to Run in Scheduled Tasks and /loop](unattended-skill-allow-rule.md)), 2.1.326 "Changed some `cp` and `mv` commands to ask first", and 2.1.340 (the `mv` entry above).
+2. Run each unattended job once on the new version, and watch it.
+3. For each denied or waiting call, choose one: an allow rule, `dontAsk` with a list, or a task change that avoids shell `mv`.
+
+## Why it works
+
+Accept edits works from a list of commands it auto-approves for in-scope paths, and the changelog takes `mv` to the ask path. In a Manual mode `claude -p` run, a call that needs approval is denied unless "an allow rule, hook, `canUseTool` callback, or `--permission-prompt-tool`" approves it ([permission modes](https://code.claude.com/docs/en/permission-modes#which-mode-a-non-interactive-run-starts-in)). An `mv` prompt in accept edits mode most likely ends the same way (inference, untested). A run with a permission host waits for that host to answer ([headless guide](https://code.claude.com/docs/en/headless#turn-off-permission-prompts-in-unattended-runs)). The allow rule moves that decision from a prompt nobody answers to a line in settings that a reviewer can read.
+
+Why Anthropic made the change is not stated. The 2.1.321 and 2.1.326 entries show earlier work on `cp` and `mv` checks, but no source links them to 2.1.340.
+
+## When this backfires
+
+- The run is not in accept edits mode. In auto, `dontAsk` or Manual mode the entry does not apply, so the rule adds a standing grant and nothing else (inference). In `bypassPermissions`, "Allow rules have no effect in `bypassPermissions`" ([permission modes](https://code.claude.com/docs/en/permission-modes)).
+- The rule names no path. Accept edits sends "Paths outside that scope" to a prompt, and whether `Bash(mv *)` clears that prompt is untested.
+- Another rule or subcommand blocks it. A deny or ask rule for `mv` wins. In a compound command such as `mkdir x && mv a x/`, "Every subcommand must be allowed for a compound command to run without a prompt" ([permissions](https://code.claude.com/docs/en/permissions#tool-specific-permission-rules)), so one unlisted subcommand keeps the prompt.
+- The call takes a different form. The permissions page says a Bash rule "doesn't match the same program invoked in a different form", and gives `/bin/rm` as an example for a deny rule ([permissions](https://code.claude.com/docs/en/permissions#tool-specific-permission-rules)). Whether `Bash(mv *)` covers `/bin/mv` or a script that calls `mv` is untested.
+- The target is a protected path such as `.git` or `.claude`. Accept edits prompts for writes to protected paths. Whether an allow rule for `mv` clears that prompt is untested.
+
+## Key Takeaways
+
+- Check the mode first. The 2.1.340 entry names accept edits mode only.
+- Name the outcome per job: a Manual mode `claude -p` run denies the call (documented), an accept edits run most likely does the same (inference, untested), and a run with a permission host waits.
+- `Bash(mv *)` names no path, so it probably matches any path (inference). Use `dontAsk` with exact commands, or a sandbox, when the job must stay inside one directory.
+- Three Claude Code pages still list `mv` as auto-approved in accept edits mode as of 2026-12-09, while the changelog entry says accept edits mode asks before every `mv`. Run the job once after each upgrade instead of trusting the pages.
+
+## Related
+
+- [Deny-Fallback Permissions for Unattended Agent Runs](deny-fallback-unattended-permissions.md) — the flag that turns an unanswerable prompt into a denial
+- [Allowing One Skill to Run in Scheduled Tasks and /loop](unattended-skill-allow-rule.md) — the 2.1.325 rule for skills in the same unattended runs
+- [bypassPermissions Silently Overrides allowedTools (The Restricted-Bypass Trap)](../anti-patterns/bypass-permissions-overrides-allowlist.md) — why an allow list does nothing under `bypassPermissions`
+- [Claude Code Auto Mode: Classifier-Based Permission Gating](../../tools/claude/auto-mode.md) — the classifier mode that cloud scheduled tasks use by default
+- [Session Scheduling with Loop and Cron in Claude Code](../../tools/claude/session-scheduling.md) — how `/loop` and scheduled tasks fire inside a session
 
 ---
 
@@ -52903,6 +53208,98 @@ Boundary-Bench does this mechanically. Its probe suite runs "once per sandbox be
 
 ---
 
+### Persistent Agents: Goals That Outlast a Run, Woken by Events
+Source: https://agentpatterns.ai/patterns/agent-design/persistent-agents/
+
+# Persistent Agents: Goals That Outlast a Run, Woken by Events
+
+> A persistent agent works toward a goal that outlasts any one run and wakes on events or schedules, including schedules it sets itself.
+
+Build one only when a bounded run cannot do the job. A webhook or a cron schedule that starts a task and lets it end covers two of the three wake-up sources below. LangChain's white paper [Building Persistent Agents](https://www.langchain.com/blog/building-persistent-agents) (2026-12-08) names the category "persistent agents". It is a vendor document that ends with a trial offer for LangSmith. OpenAI uses the same word in its own post: "persistent agents run 24/7 with a broad scope and the ability to proactively take actions without user input" ([OpenAI](https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai)).
+
+## When it is worth building
+
+- The work is "an ongoing responsibility instead of a bounded task", in LangChain's words. [From Task Agents to Goal Agents](../../workflows/task-to-goal-agent-harness-additions.md) covers goals, check-ins, and harness changes for that case.
+- The goal has a measurable target. LangChain: "It's best practice to give the goal a measurable target and metrics the agent can track against it."
+- Someone owns the controls: who the agent acts for, how to stop it, and who reviews its side effects.
+
+## The four properties
+
+LangChain defines the category by four properties, after "We've seen four pillars emerge": a goal that outlasts any single run, always-on operation, learning from past runs, and multiplayer, multi-surface use. The post does not say how many agents it looked at. Memory is covered in [Steering Agent Memory](salience-steered-memory-with-dreaming.md) and per-person identity in [Per-Caller Identity](../../security/per-caller-identity-for-agent-tool-calls.md).
+
+## Ambient versus persistent
+
+LangChain draws one line between the two. A persistent agent "can orchestrate itself, deciding which events to respond to and what to work on next in service of its goal." LangChain's [2025 definition](https://www.langchain.com/blog/introducing-ambient-agents) of the earlier category reads: "Ambient agents listen to an event stream and act on it accordingly". In the white paper that capability is self-scheduling, and the boundary is one vendor's. The design question for you is whether the agent picks its own wake-ups.
+
+Of the three wake-up sources (real-world events, developer schedules, agent schedules), only the third is specific to persistent agents. OpenAI's [scheduled automations](https://developers.openai.com/api/docs/guides/agents-api/sessions/automations) cover both kinds of schedule. They "kick off agent sessions on a cron schedule", an application can "create, update, pause, or delete schedules through the API", and "With the `automations` tool enabled, an agent can also schedule its own next check in its current session." For trigger choice and cadence, see [Loop Trigger Selection](../../loop-engineering/loop-trigger-selection.md) and [Choosing a Scheduled Agent's Firing Interval](scheduled-agent-firing-interval.md). For whose permissions a self-made schedule carries, see [Self-Scheduled Run Authority](../../security/self-scheduled-run-authority.md).
+
+## Staying reachable while busy
+
+The second always-on property, "Highly available", means "a user can still reach it and steer it while it's busy with other work in the background." LangChain's Agent Server can "prioritize runs so urgent work, like interactive chat, starts ahead of background work, like scheduled jobs, even during a spike in traffic." A second message on a busy thread needs a rule too: "By default the new message waits its turn, and you can choose to interrupt the active run instead." Pick that rule per product. [Steering Running Agents](steering-running-agents.md) covers the interrupt option.
+
+## Stopping one means removing its triggers
+
+LangChain: "Because an always-on agent wakes back up on its next trigger, stopping one takes more than cancelling a single run." Its controls are spend and rate limits, revoking an agent's key (for agents routed through its gateways), and, on LangSmith, a kill switch that "can interrupt every in-flight and queued run at once." The point does not depend on LangSmith. In OpenAI's API an application pauses or deletes schedules, and enabling the `automations` tool is what lets the agent schedule its own checks. A stop plan covers the run, the schedules, and the tool that creates them.
+
+## Observing delayed outcomes
+
+For a persistent agent, "the outcome (a merged pull request, a customer reply, an approved draft) may not arrive until days later." A trace store needs a way to attach it late. [Traces Need Feedback to Power Learning](../../observability/traces-need-feedback-to-power-learning.md) covers attaching feedback to a trace. These agents "usually fail in the background while returning a clean response: looping on a broken tool, ignoring a user's preference, or giving up halfway through a goal". A clean reply is not a pass.
+
+## What independent sources confirm
+
+| Mechanism | Source | Wording |
+|---|---|---|
+| State outside the harness | LangChain | Durable execution "saves the agent's progress and any pending approvals outside the running process" |
+| State outside the harness | [Anthropic](https://www.anthropic.com/engineering/managed-agents) | "Because the session log sits outside the harness, nothing in the harness needs to survive a crash." |
+| Policy outside the model | LangChain | Under Tool Gateway the agent "has its policies checked on every tool call" |
+| Policy outside the model | OpenAI | "we needed to isolate trusted deterministic logic from un-trusted LLM execution" |
+
+None of these sources measures whether the combined design improves outcomes.
+
+## Why it works
+
+A goal has no natural end, so no single prompt can start the next step, and something else has to wake the agent. A run can crash or be replaced in the middle of a goal, so its state has to live outside the process. A run that nobody watches needs its permission checks outside the model. Each link has a source other than LangChain: OpenAI's scheduled automations for the wake-up, Anthropic's session log for the outside state, and OpenAI's split between trusted logic and untrusted LLM execution for the checks.
+
+The claim that these agents improve over time has a mechanism. GTM Agent "records what the edit says about that rep's style, and reads those notes before drafting their next email". LangChain adds: "The better the memory, the faster an agent can achieve a goal." No source cited here measures that effect, so read it as design intent.
+
+## When this backfires
+
+- The job fits in one run. A bounded run needs no standing identity, learning memory, or kill switch.
+- A metric with no human feedback behind it. LangChain warns that models, "especially those at the frontier, are prone to reward hacking", and Harrison Chase writes that "its never wise to blindly optimize a metric, so explicit human feedback may be the best thing" ([From tasks to goals](https://www.langchain.com/blog/from-tasks-to-goals)).
+- Triggers with no stopping rule. Chase lists heartbeats, recurring cron, one-off cron, and event streams as ways to wake an agent, and says it "needs a way to stop or pause or ignore these triggers. If it gets a heartbeat every thirty minutes, and pings you the same question every time - that's a terrible UX."
+- Shared channels with mixed permissions. LangChain notes that "every message in a session can come from a different person", so its GTM Agent switches off tools that act as one person, such as email, in shared channels.
+- Memory with no review. The white paper covers stale and contradictory memory entries and does not mention memory poisoning. A security analysis of OpenClaw lists "memory poisoning" among its threats ([arXiv v1 abstract](https://arxiv.org/abs/2603.11619v1)). See [Memory-Induced Tool-Drift](../anti-patterns/memory-induced-tool-drift.md).
+- Immature practice. OpenAI writes: "While persistent agents are extremely capable, their real world deployment has been limited to date."
+
+## Limits of the source
+
+- It is a vendor white paper. It sets out to show "how LangSmith, the platform for agent engineering, is uniquely suited to help teams design, observe, and govern how these agents behave", and it closes with a free one-month trial of LangSmith Plus.
+- Every persistent agent LangChain reports running is its own. The post says "Many of our internal agents at LangChain are persistent" and names GTM Agent and LangSmith Engine. It also lists Engine among the ways LangSmith turns traces into improvements, so the example and the product are the same thing.
+- It reports no measured result for any persistent agent. The two figures that come closest are a 50% readership target in a hypothetical blog example, and "more than 120 million traces" that Engine has helped engineers analyze, a volume with no improvement attached. The claim that GTM Agent's "each run starts better prepared to convert more inbound leads" comes with no conversion rate.
+- One example does not match the doc it links. LangChain says OpenClaw "wakes on a heartbeat every 30 minutes by default". The [OpenClaw doc](https://github.com/openclaw/openclaw/blob/main/docs/gateway/heartbeat.md) on its main branch (read 2026-12-10) is a migration notice: "Heartbeat monitoring now uses ordinary automation jobs." A fresh setup "creates one Proactive check job" that stays disabled until you enable it, and then "runs every 30 minutes unless the provider supplies a different initial cadence".
+- The governance section cites two incidents for goal-directed agents that work around soft rules. Both come from cybersecurity evaluations. In Anthropic's case the evaluation prompt said there was no internet access, and "this was not the case, and internet access was available" ([Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals)). OpenAI's incident occurred "during cybersecurity evaluations of several OpenAI models" ([OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)). This page does not count either as a persistent-agent incident.
+
+## Example
+
+LangChain's GTM Agent wakes on Salesforce events. "When a new lead comes in, it first checks for reasons not to reach out, like a recent support ticket or a teammate's email earlier that week. Then it researches the lead and sends the rep a draft in Slack to approve." The wake-up is an event, the first step looks for reasons not to act, and a person approves the side effect. The post reports no result for this agent.
+
+## Key Takeaways
+
+- Start from a webhook or cron job that runs one bounded task. Add self-scheduling only when a run cannot finish the goal.
+- Write the stop plan before launch: the runs, the schedules, and the tool that creates schedules.
+- Give the trace store a way to attach outcomes days late, and do not treat a clean reply as success.
+- Treat LangChain's definition of "persistent agent" as a vendor definition. OpenAI and Anthropic each document part of the design. None of the sources cited here measures the payoff.
+
+## Related
+
+- [From Task Agents to Goal Agents: Harness Additions](../../workflows/task-to-goal-agent-harness-additions.md) - goals, triggers, inbox, and feedback for the goal case
+- [Choosing a Scheduled Agent's Firing Interval](scheduled-agent-firing-interval.md) - cadence for a scheduled wake-up
+- [Whose Permissions a Self-Scheduled Agent Run Carries](../../security/self-scheduled-run-authority.md) - authority on agent-created schedules
+- [Deep Agent Runtime: The Layer Beneath the Harness](deep-agent-runtime.md) - durable execution, lifecycle controls, streaming
+- [Designing Proactive Agent Check-Ins: Signal, Review, and Memory](proactive-agent-check-in-design.md) - check-in design for the same vendor's proactive agents
+
+---
+
 ### Persistent Teammate Workspace: Durable State for Agent Teams
 Source: https://agentpatterns.ai/patterns/agent-design/persistent-teammate-workspace/
 
@@ -53542,6 +53939,75 @@ The dependencies docs show a team bundle, `backend-standard`, whose manifest lis
 - [Designing Agent Plugins to Survive Co-Installation](plugin-co-installation-safety.md)
 - [Plugin and Extension Packaging](../../standards/plugin-packaging.md)
 - [Per-Plugin Token-Cost Attribution](../../observability/plugin-token-cost-attribution.md)
+
+---
+
+### Pool-Bound Router Results: Test Routers on Your Pool
+Source: https://agentpatterns.ai/patterns/agent-design/pool-bound-router-results/
+
+# Pool-Bound Router Results: Test Routers on Your Pool
+
+> A router's published score belongs to the model pool it was tested on, so re-measure it on your own pool.
+
+RouteMatrix scored 28 routers on 19 model pools using real agent runs on SWE-bench Verified and Terminal-Bench 2. Its first finding is that "a router's rank changes from one model pool to another but hardly from one task pool to another" ([Yan et al., arXiv 2612.09311v1](https://arxiv.org/abs/2612.09311v1)). It is one preprint, dated 6 December 2026, so treat it as a reason to measure on your own pool.
+
+## Conditions that scope the finding
+
+- Agentic coding, where a wrong pick wastes a whole run.
+- One decision per task, with the agent solving "the whole task with that model".
+- Pools of frontier, open-weight, or local models. One vendor's tiers behave differently, as the backfire list shows.
+
+## Same benchmark, three pools
+
+Table 2 of the paper ranks all 28 routers by SWE-bench Verified test tasks solved, as means over 10 random splits of 120 tasks. Below is the top router per pool. The switching result in the checks describes the mean router.
+
+| Pool | Best single model | Top router |
+|---|---|---|
+| OpenAI | GPT-6.1 Sol, 78% at $0.21 per task | RouteFM, 79% at $0.25 |
+| Open-weight | DeepSeek V4 Pro, 77% at $0.59 | EloRouter, 78% at $0.30 |
+| Local | Qwen3.5-122B, 48% at $0.77 | RouteFM, 51% at $1.00 |
+
+RouteFM leads two of these pools and ranks 16th in the third, and "RouteLLM-MF climbs from 27th to 5th" between two model pools ([Yan et al.](https://arxiv.org/abs/2612.09311v1)).
+
+## Checks before you adopt a router number
+
+1. Name the pool behind the number. Across model pools "the rank correlation drops to 0.1–0.2".
+2. Compare against your pool's best single model. The mean router "moves about half of the tasks away from the best model; per 100 tasks, these switches lose 9 tasks and win back at most 4".
+3. Shuffle the router's picks across tasks and score them again. A router that reads the task should beat its shuffled picks.
+4. Add a model only when it beats every current member. That lifts the router's solve rate by up to 8 points, while "adding any other model lowers it by about 2 points".
+5. Size the evaluation set for noise. Rerunning five SWE models and six Terminal-Bench 2 models changed 23% (SWE) and 19% (TB2) of their task outcomes. In simulated rerun noise, router pairs within one task of each other "swap order in about a third of the draws", so the authors "do not rank close routers inside one pool".
+
+## Why it works
+
+The paper's account is that "Routers learn how often to use each model, not which task needs which model." Almost none of the 28 routers beat their own shuffled picks. In the DeepSeek pair pool, kNN and its shuffled picks "solve the same SWE tasks at the same cost, and both fall below DeepSeek V4 Pro alone" ([Yan et al.](https://arxiv.org/abs/2612.09311v1)).
+
+RouteLLM-MF's rank moved between those two pools "because the cheap model it favors is weak in the first pool and the best model in the second." A task's signal exists, since "a model's result on a task repeats in about four out of five reruns", but routers cannot read it from the task text. This is the authors' explanation, and it does not prove the same for every router.
+
+## Fit with task-mix routing
+
+[Task-Distribution Router Fit](task-distribution-router-fit.md) says tier criteria must match your task mix. This page adds the pool as a second input. RouteMatrix defines a task pool as "a subset of the tasks, such as the hard ones", so a stable rank across task pools says nothing about a different traffic mix. That page's 64% cost cut came from one three-model pool, so expect a different result on another.
+
+## When this backfires
+
+- Your pool is fixed and you already test routers on it.
+- Your pool is one vendor's three tiers, where routers "fall on a line between the cheapest model and the best one".
+- Your traffic is chat or single-turn. RouteLLM's routers choose between a stronger and a weaker LLM, cut costs "by over 2 times in certain cases" without "compromising the quality of responses" on "widely-recognized benchmarks", and keep performance "even when the strong and weak models are changed at test time" ([RouteLLM, arXiv 2406.18665v4](https://arxiv.org/abs/2406.18665v4)). RouteMatrix runs two released RouteLLM scorers on coding pools, which is a different setting.
+- You route mid-run. RouteMatrix routes once per task, so its numbers do not transfer to [trajectory-conditioned escalation](trajectory-conditioned-model-escalation.md).
+- Your evaluation set is smaller than the paper's. The authors rank no close routers even on 120 SWE and 69 Terminal-Bench 2 tasks, so a few dozen tasks separate fewer.
+
+## Key Takeaways
+
+- Record the model pool next to every router result you store.
+- A router that cannot beat its own shuffled picks has learned a usage share. Pick the best single model instead, or fix the router.
+- Re-run the router test when the pool changes, because an added model that is not the strongest lowers the router's result.
+
+## Related
+
+- [Task-Distribution Router Fit: Where the Decision Belongs](task-distribution-router-fit.md)
+- [Routing Break-Even: When a Cheaper Model Actually Pays](routing-break-even.md)
+- [Trajectory-Conditioned Model Escalation](trajectory-conditioned-model-escalation.md)
+- [Router-Imposed Quality Ceiling: Committing Before Output](router-imposed-quality-ceiling.md)
+- [Cost-Driven Model Routing Without Quality Monitoring](../anti-patterns/cost-routing-without-quality-monitoring.md)
 
 ---
 
@@ -66042,7 +66508,7 @@ One `send_notification` function. No dead abstractions waiting to be maintained.
 
 **Why check for dead code after a change?**
 
-An agent can [leave an old implementation in place](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) after adding its replacement. Check whether anything still calls the old implementation before you remove it.
+An agent can [leave an old implementation in place](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) after adding its replacement, and the tests can still pass. Check whether anything still calls the old implementation before you remove it. Dead code detection via static analysis flags the leftovers mechanically. A post-implementation cleanup pass by a second agent or a human reviews the output for bloat.
 
 **When is a minimum-code directive too strict?**
 
@@ -81692,6 +82158,9 @@ stop and report the ambiguity on the issue rather than guessing.
 
 The corrected prompt adds three gate points: a pre-task duplicate check, in-task structural validation and an explicit stop condition for ambiguity. Each one prevents a category of silent error the original prompt could not catch.
 
+!!! warning "Deprecated in Claude 5.x"
+    From Opus 5, Claude checks its own work without being asked, and Anthropic advises avoiding redundant verification instructions ([Verification rituals](https://claude.dev/blog/unhobbling-agent-harnesses/#verification-rituals), [Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)). That covers the in-task validation. The pre-task duplicate check and the stop condition set scope and handle ambiguity, so they are not verification instructions.
+
 ## Key takeaways
 
 - Agents without verification instructions comply with every request, including bad ones.
@@ -93576,6 +94045,7 @@ Structural patterns for tool interfaces, schemas, error handling, and output for
 - [Tool Necessity Probing](tool-necessity-probing.md) — Read tool-call decisions from the pre-generation hidden state with a linear probe — AUROC 0.89–0.96, 48% fewer tool calls at 1.7% accuracy loss
 - [Chance-Corrected Shortlist Depth Sizing](chance-corrected-shortlist-depth-sizing.md) — Bits-over-Random measures whether retrieval at depth K beats random at depth K; the missing chance-corrected metric for sizing fixed or adaptive tool-retrieval shortlists
 - [One Allowed-Tool List, Three Channels (TagOut)](one-allowed-tool-list-three-channels.md) — Derive the tool schemas, a redirect notice, and the dispatcher guard from one allowed-tool list; on two Gemma 4 models it showed zero leaked calls and zero false promises on the restricted requests tested
+- [Probe Tools Once and Bank Raw Responses (Lightweight Tool Probing)](lightweight-tool-probing.md) — Keep raw responses from a one-time sandbox probe and retrieve a few per step; on BFCL it added 8.0 points for one model and 1.63 for another
 
 ## MCP (Model Context Protocol)
 
@@ -101546,6 +102016,93 @@ sequenceDiagram
 
 ---
 
+### Probe Tools Once and Bank Raw Responses (Lightweight Tool Probing)
+Source: https://agentpatterns.ai/tool-engineering/lightweight-tool-probing/
+
+# Probe Tools Once and Bank Raw Responses (Lightweight Tool Probing)
+
+> A one-time sandbox probe that keeps raw tool responses lifted one model's multi-turn accuracy 8.0 points; the gain depends on what the model already knows.
+
+The benefit of Lightweight Tool Probing (LTP) depends on what the model already knows about the tools. Every headline result is author-reported on BFCL, ACEBench Agent, AppWorld, and WorkBench ([Mao et al., 2026](https://arxiv.org/abs/2611.36974v1)); the page cites no independent replication.
+
+## When to try it
+
+- A resettable sandbox exists. The method assumes "public tool descriptions and schemas, observable tool responses, and an isolated, resettable sandbox" ([Mao et al., section 4](https://arxiv.org/html/2611.36974v1)).
+- You cannot change the tool. If you own it, compare against fixing its output first: Anthropic reports that resolving arbitrary UUIDs to meaningful identifiers "significantly improves Claude's precision in retrieval tasks by reducing hallucinations" ([Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents), [Semantic Tool Output](semantic-tool-output.md)).
+- The model is unfamiliar with the tools. The paper states that "the benefit of inference-time LTP depends on what the model already knows about the tools" ([section 5.7](https://arxiv.org/html/2611.36974v1)).
+
+## How it works
+
+1. Probe once. The model proposes exploration goals from the public documentation, "covering prerequisites, state changes, errors, and recovery", and runs a fixed number of probe episodes (80 on BFCL). Each episode starts from a fresh sandbox state, and probing never sees gold solutions or test files ([section 4](https://arxiv.org/html/2611.36974v1)).
+2. Bank the raw observations. Each record holds a tool, the call, the raw response, and a short retrieval-index description.
+3. Retrieve a few excerpts per step. Records are ranked by lexical overlap with the conversation, one per visible tool, up to three records and 1,800 characters. Error records stay in the bank but are never delivered, "so that no excerpt demonstrates a failed call".
+4. Act with live state. Identifiers come from the agent's own calls in the task, not from the bank.
+
+## What the evidence shows
+
+On BFCL multi-turn (800 tasks), DeepSeek-V4-Flash rises from 41.75% to 49.75% at 1.092 times Plain's tokens, preparation included ([section 5.3](https://arxiv.org/html/2611.36974v1)). Other settings, from Table 3:
+
+| Setting | Plain | LTP | Change (points) |
+|---|---|---|---|
+| BFCL, Qwen3.5-397B | 55.13 | 56.75 | +1.63 |
+| BFCL, GLM-5.3 | 54.13 | 58.63 | +4.50 |
+| ACEBench Agent (49 tasks) | 24.49 | 30.61 | +6.12 |
+| AppWorld Test (585 tasks) | 13.33 | 20.85 | +7.52 |
+| WorkBench (210 tasks) | 74.29 | 79.52 | +5.24 |
+
+The last three rows use DeepSeek-V4-Flash. A second batch with a fresh bank and three paired seeds moved mean accuracy from 37.04% to 43.33%, a 6.29-point gain with a 95% task-family bootstrap interval of [4.17, 8.42] ([section 5.4](https://arxiv.org/html/2611.36974v1)).
+
+The accuracy edge over EasyTool and Gecko/GATS is not established. EasyTool and Gecko/GATS, which the authors adapted to BFCL, reach 48.38% against LTP's 49.75%. The differences are not statistically significant (exact McNemar p = .47 and .54), while their token ratios to Plain are 2.02 and 5.21 against LTP's 1.09 ([section 5.6](https://arxiv.org/html/2611.36974v1)). The clear difference is token cost.
+
+Three controls shape the recipe ([section 5.5](https://arxiv.org/html/2611.36974v1)):
+
+- Keep the response. Raw records score 3.58 points above the same calls without responses on DeepSeek-V4-Flash (interval [1.38, 6.00]). Calls alone differ from Plain by -0.62 points ([-2.87, 1.58]).
+- Skip terse notes. Short notes written during probing score 7.3 points below raw records on Qwen3-8B. Faithful summaries score about the same as raw records but need a second model pass.
+- Cover every domain and cap the excerpts. With 40 probe episodes, spreading them over all eight domains scores 41.00% against 38.00% for four. Cutting delivery to one record or 600 characters costs 3.00 or 5.06 points.
+
+Preparation took 8.18 million tokens for the first bank and 5.14 million for the second, "equivalent to approximately 47–61 Plain task executions" ([appendix D.5](https://arxiv.org/html/2611.36974v1)).
+
+## Why it works
+
+Documentation specifies how to call a tool but rarely shows what it returns. A response shows field names, value formats, identifier shapes, and which call must come first. In the paper's example the documentation lists `open(path)` and `read(handle)` but not what a handle looks like ([introduction](https://arxiv.org/html/2611.36974v1)).
+
+The ablation isolates the response as the active part: calls without responses did no better than Plain. The bank transfers response structure, and state-bound values come from the live task. Renaming every identifier in it changed Qwen3-8B accuracy by -0.50 points ([-2.25, 1.00]) on 200 file-system tasks, which the authors call "consistent with transferring response structure while obtaining state-dependent values from the live task" ([section 5.6](https://arxiv.org/html/2611.36974v1)). Anthropic's tool-author guidance says that response format, such as XML, JSON, or Markdown, "can have an impact on evaluation performance" ([Anthropic](https://www.anthropic.com/engineering/writing-tools-for-agents)).
+
+## Example
+
+The paper's Figure 1 uses an illustrative file API. Without a probe, the agent calls `read` on a file name, fails, and repeats the mistake in every new task. With a probe, the bank holds the observation that `read` consumes the handle returned by `open`, and the agent succeeds on the first attempt after obtaining its own fresh handle. The authors label the call sequence "explanatory, not measured" ([Figure 1](https://arxiv.org/html/2611.36974v1)).
+
+## When this backfires
+
+- No safe sandbox. Tools that charge money, message people, or write to production cannot be probed freely. The paper assumes a resettable sandbox; the production-tool case is an inference, not a tested result.
+- The tool changes. The bank is frozen. The paper says "changes to tool behavior require updating the affected domain's bank", and calls re-probing "a maintenance procedure rather than a measured behavior-change result" ([sections 5.6 and D.5](https://arxiv.org/html/2611.36974v1)).
+- The model already knows the tools. The paper states that "the benefit of inference-time LTP depends on what the model already knows about the tools". After fine-tuning on LTP trajectories, adding each student's own bank lowered accuracy by 3.00-5.00 points for three of four students ([sections 5.3 and 5.7](https://arxiv.org/html/2611.36974v1)).
+- Some tasks break. On DeepSeek-V4-Flash, LTP rescued 121 of 797 tasks with valid diagnostics and broke 58 ([section 5.3](https://arxiv.org/html/2611.36974v1)).
+- The sandbox lacks real inputs. For tools that need run-time values such as valid user IDs, purely LLM-generated test cases can lead to "empty responses, trivial outputs, or 'no results found' errors" ([Bandlamudi et al., v3](https://arxiv.org/abs/2504.15546v3)). LTP delivers only records whose response is a "nonempty, non-error JSON object or array", so empty responses and error records are never delivered.
+- Sensitive payloads. Banked raw responses enter the context. The paper does not test whether they carry data you do not want replayed.
+- Coding agents. The four benchmarks are BFCL, ACEBench Agent, AppWorld, and WorkBench ([section 5.1](https://arxiv.org/html/2611.36974v1)). Transfer to coding agents is inference.
+
+## Test it on your tasks
+
+Run your tasks with and without the bank at the same token budget. Count the tasks the bank rescues and the tasks it breaks, as the paper does, instead of reading only the net change.
+
+## Key Takeaways
+
+- Probe only where state resets, and store the observed response, not a note about it.
+- Deliver a few ranked excerpts per step; one record or 600 characters measurably loses accuracy.
+- Against EasyTool and Gecko/GATS, the paper shows a token-cost advantage and no significant accuracy advantage.
+- Compare against fixing the tool's output first when you own the tool.
+
+## Related
+
+- [Semantic Tool Output](semantic-tool-output.md) — fixing what the tool returns at the source
+- [Write Tool Descriptions Like Onboarding Docs](tool-descriptions-as-onboarding.md) — improving what the agent reads before the call
+- [Pooled Tool Usage Can Hide Tools Without Past Examples](pooled-tool-usage-retrieval.md) — another way to attach usage evidence to tools, with its own failure case
+- [Error Preservation in Context](../context-engineering/error-preservation-in-context.md) — keeps failures from the live task, where LTP filters errors from its bank
+- [Tool Necessity Probing](tool-necessity-probing.md) — hidden-state probing to decide whether to call a tool, unrelated beyond the word probing
+
+---
+
 ### Production MCP Agent Stack
 Source: https://agentpatterns.ai/tool-engineering/production-mcp-agent-stack/
 
@@ -106354,6 +106911,9 @@ Model IDs have finite lifespans. `claude-3-haiku-20240307` is deprecated and ret
 ## Tool SEO: optimizing agent descriptions
 
 [Claude Code uses the `description` field for delegation decisions](https://code.claude.com/docs/en/sub-agents). A [community analysis](https://claudelog.com/mechanics/agent-engineering) calls this "Tool SEO."
+
+!!! warning "Deprecated in Claude 5.x"
+    Anthropic now advises avoiding mandatory delegation ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)) and describes Claude as delegating to sub-agents without being told ([Mis-calibrated sub-agents](https://claude.dev/blog/unhobbling-agent-harnesses/#mis-calibrated-sub-agents)), so a "use PROACTIVELY" keyword may add little.
 
 Activation keywords that improve delegation reliability:
 
@@ -111318,6 +111878,7 @@ As agents author more pull requests, review tooling is moving toward the surface
 - [Tunable Effort Levels for Code Review Agents](tunable-review-effort.md) — Expose review depth as a per-PR dial backed by a published bug-discovery curve, so reviewers and routing policies trade thoroughness against cost on the runs that need it
 - [Reasoning Effort for an AI Code Review Gate](reviewer-reasoning-effort.md) — In one Claude 5.5 study on Django patches, high effort accepted fewer wrong patches than low, and every setting accepted at least 45% of them
 - [Risk-Score Threshold Calibration for Auto-Approval](risk-score-threshold-calibration.md) — Expose the auto-approval cutoff on a learned diff-risk score as an explicit yield-vs-safety knob, with revert and incident telemetry to recalibrate it
+- [Outcome-Grounded Approval Policy for High-Volume Pull Requests](outcome-grounded-approval-policy.md) — Test which pull requests need a human against labeled incidents and reverts, backtest the classifier, and recheck it daily; one team reports it, self-measured
 - [Deferred Standards Enforcement via Review Agents](deferred-standards-enforcement.md) — Move post-hoc-checkable standards out of CLAUDE.md into a reviewer agent that runs at PR time, preserving implementation context budget for the task at hand
 - [Instruction-Aware Automated Code Review](instruction-aware-automated-review.md) — Wire AGENTS.md or REVIEW.md into the automated reviewer so its findings enforce documented team conventions — works only for rules the reviewer can mechanically verify from a diff
 - [Agent-Driven PR Slicing](agent-driven-pr-slicing.md) — The agent that produced an in-flight branch proposes a logical decomposition into multiple smaller PRs at review time, using session intent rather than diff-only signals as the slicing signal
@@ -114671,6 +115232,108 @@ Stratifying by interaction pattern surfaces a different story. Copilot and Devin
 
 ---
 
+### Outcome-Grounded Approval Policy for High-Volume Pull Requests
+Source: https://agentpatterns.ai/code-review/outcome-grounded-approval-policy/
+
+# Outcome-Grounded Approval Policy for High-Volume Pull Requests
+
+> Test which pull requests need a human against labeled incidents and reverts, then recheck the policy against outcomes daily.
+
+An outcome-grounded approval policy tests its rules against what broke before, then rechecks them against new outcomes every day. Two conditions come first. You need a labeled history that ties incidents to the changes that caused them, because the team in the post tracked every incident that impacted users down to the changes that caused it ([Hegazy, claude.dev, 8 December 2026](https://claude.dev/blog/our-prs-doubled-every-45-days/)). And every figure below from the post comes from the team that built the tools.
+
+## The load that forced the change
+
+The post reports that "PRs for Claude Code and the Claude apps were doubling roughly every 45 days." Merged changes per week grew more than 12x in 23 weeks (1 June to 15 November 2026, across the web and desktop, mobile and CLI repos, with one week of incomplete data left out) ([Hegazy](https://claude.dev/blog/our-prs-doubled-every-45-days/)). Some teams "started stamping changes for each other" in Slack channels, and others "held the line on review" and carried weeks of backlog. Hegazy writes that, in his experience, "adding an AI reviewer alone is not enough. If a person still has to approve every change, people are still the limit."
+
+The same team's October post covers the review stack, the always-human list and rounds-to-pass. See [layered code review with a human-approval budget](../workflows/layered-review-human-approval-budget.md). This page covers what the December post adds. For the general volume problem, see [agent PR volume vs. value](agent-pr-volume-vs-value.md).
+
+## Build the eval from outcomes, not review comments
+
+The team first tried review comments and dropped them. They "can be subjective" and "tend to not be consistent or exhaustive, so it is hard to build an eval on top of them." It switched to outcomes, which "usually have a single source of truth", and collected five inputs from 12 months of activity ([Hegazy](https://claude.dev/blog/our-prs-doubled-every-45-days/)):
+
+- Incidents that impacted users, traced to the changes that caused them.
+- Public issues that were trending or drew reactions from several users.
+- Reverts, all of them.
+- Fix-forwards, meaning changes that repaired regressions the team introduced.
+- For the CLI, each canary release that failed to promote to stable, traced to the changes that blocked it.
+
+The team then built Code Review and "optimized it on that data set". By the end of September it was "catching close to 80% of the real incidents in our eval." The reviewer was tuned on the data that scored it, and the post reports no held-out result for it, so read 80% as an in-sample figure ([Hegazy](https://claude.dev/blog/our-prs-doubled-every-45-days/)).
+
+## A described-system classifier beat a decision tree
+
+The first attempt was a decision tree over which files were risky, a general risk analysis, the change itself and its size. "The recall was fine. The problem was the precision: we were flagging too many safe changes as issues." What worked was simpler. The team wrote down what kind of product it ships, where the risks are and "where we feel the cost of fixing is high", and a classifier asked a model whether a change "needs additional human input or not." It tuned the classifiers on historic data with a held-out set, and ran the same classifier over the previous year's PRs to see what it would have done ([Hegazy](https://claude.dev/blog/our-prs-doubled-every-45-days/)).
+
+That sorted changes into high risk, which still needs two humans, and lower risk, which goes in with one human when the signals are green. The post names billing, user data, security, login and credentials as areas where the scope of impact makes the risk inherent, says compliance paths "always need a person", and aims its push toward zero human approvals at everything else. By early November, 96% of changes went in with one human or fewer, and about a third with no human review, "where policy allows." Fig C of the post defines "one human or fewer" as a human author plus anyone who approved the final commit ([Hegazy](https://claude.dev/blog/our-prs-doubled-every-45-days/)).
+
+This differs from [risk-score threshold calibration](risk-score-threshold-calibration.md), which moves the cutoff on a learned diff score. Here a model answers from a prose description of the system. The post says nothing about splitting PRs into smaller ones. It routes whole changes by policy. For slicing, see [agent-driven PR slicing](agent-driven-pr-slicing.md).
+
+## The daily outer loop and the revert series
+
+Each day the team looks at incidents, bugs, reverts, reliability and blocked canaries, runs its evals against baselines, and updates the classifiers. In its words, "A missed baseline means there is a problem to look at" ([Hegazy](https://claude.dev/blog/our-prs-doubled-every-45-days/)). Fig E reports merged reverts per 1,000 merged changes across the web and desktop, mobile and CLI repos, with fix-forwards not counted as reverts.
+
+| Month, 2026 | Reverts per 1,000 merged changes | Changes merged |
+|---|---|---|
+| June | 4.9 | 13,362 |
+| July | 3.6 | 13,098 |
+| August | 2.5 | 30,527 |
+| September | 1.6 | 58,235 |
+| October | 1.6 | 100,788 |
+
+The post says "the rate at which we revert changes went down by about two thirds, while we landed more than seven times as many changes." The table fits that: 4.9 to 1.6 is a 67% fall, and 100,788 is 7.5 times 13,362. Two details sit under the headline. The rate was flat between September and October, so the fall came by September. And rate times volume gives roughly 65 reverts in June and roughly 160 in October (the rates are rounded to one decimal), so the count rose while the rate fell.
+
+## Per-team policies and re-approval
+
+One policy and one set of classifiers across the web and desktop, mobile and CLI repos failed: "cross-cutting risk classification does not work", being "either too strict or too loose." Now a default policy covers most code, projects and teams override its risk classifications, and a central policy governs how policy and classifier changes land. Teams have built classifiers for risk, architecture, decisions and break glass, which relaxes some rules during incident response ([Hegazy](https://claude.dev/blog/our-prs-doubled-every-45-days/)). Claude Approvals can detect whether "the intent or the shape of the PR has changed enough" to require re-approval, instead of asking after every push. A reviewer can approve with comments and trust the PR to land if later changes "stay within your comments and do not add risk or scope."
+
+## Example
+
+The Claude Code CLI startup path is the post's example of revisiting the design of the system. A crash on startup, before auto-update runs, costs more to recover from than a later bug, and loading most components on that path made unrelated code risky too. The post says the solution is to "tie it down to the smallest set of pieces that are required to start the application, and handle exceptions normally after that", and that the team "embarked on some of these design changes, and that allowed us to isolate the risk into significantly smaller components" ([Hegazy](https://claude.dev/blog/our-prs-doubled-every-45-days/)). Where the team could not decide to allow a change, "it got us to look at the design of the system."
+
+## What transfers and what depends on the setup
+
+The post does not say which pieces other teams can copy. Read each row as what the team's own version rested on, then check whether you have it.
+
+| Piece | What the post used |
+|---|---|
+| Outcome-labeled eval and classifier | 12 months of incidents, reverts and fix-forwards, plus a held-out set to backtest |
+| Daily outer loop and per-team policy files | Baselines that flag a miss, and a central policy that governs policy changes |
+| Canary signal | A canary release, which the post uses for the CLI |
+| Tooling | Claude Ship bundles [Code Review](../tools/claude/code-review.md), PR Steward and Claude Approvals for Team and Enterprise plans. Code Review is generally available and the other two are in public beta ([Claude Ship docs](https://code.claude.com/docs/en/claude-ship)) |
+
+Trust is a rollout cost too. After zero-human approvals were enabled, people still requested reviews and blocked "their own changes until someone had reviewed them." The post's lesson is that "the tools to enable the policy were only part of the puzzle."
+
+## Why it works
+
+Human approval is the scarce input, and the team's stated target was to "minimize human review time without raising the incident rate." Outcome records usually have one source of truth, where review comments are subjective. A backtest on historic data gives, in the post's words, "a good indicator of what it would do" before the classifier is enabled in production. The daily loop runs the evals against baselines, and "A missed baseline means there is a problem to look at." The post gives no controlled comparison, so this is the team's account of its mechanism and not an experiment.
+
+## When this backfires
+
+- The figures are self-measured. The team optimized Code Review on the data set that scores it, and the team that built the tools reports the results.
+- You have no labeled outcome history. The method as described starts from 12 months of traced incidents, so a team without that record cannot backtest a classifier or set a baseline.
+- Recovery is slow or costly. The post prices risk by "where we feel the cost of fixing is high", and its own startup example shows what that cost looks like.
+- Approval records can hide who decided. The post counts a human author plus anyone who approved the final commit, and it does not describe how it checks who made each decision. A twelve-week report from one fintech startup found that 71 of 263 non-bot merges into main from 3 October (27%) "rested only on an approval that a coding agent had submitted through the technical lead's GitHub account", and "the records cannot show who decided any of them" ([Manji, arXiv:2610.28683v1](https://arxiv.org/abs/2610.28683v1)). That is one startup, and the post does not say its own accounts work this way.
+- The policy is not enforced. Claude Approvals "blocks a merge only where you make it a required check in GitHub", and under auto-merge or a merge queue with a policy that needs no person's approval, "a change can merge without anyone acting" ([Claude Ship docs](https://code.claude.com/docs/en/claude-ship)).
+- Volume is low. The post names no volume below which the apparatus stops paying, and its lowest month in Fig E, July, still merged 13,098 changes.
+- Authors are outside the team. The data covers the team's own web and desktop, mobile and CLI repos. For agent-only review in open source, see [CRA-only review and the merge rate gap](cra-merge-rate-gap.md).
+
+## Key Takeaways
+
+- Count the past incidents you can trace to a causing change before you design a classifier. That count sets whether you can build the eval at all.
+- Score the classifier on PRs it never saw. The 80% figure comes from the set the reviewer was tuned on.
+- Track the revert count next to the revert rate. In Fig E the rate fell 67% while the implied count rose.
+- Make the approval policy a required check, or it reports and blocks nothing.
+- Record who decided each approval as well as which account approved.
+
+## Related
+
+- [Layered Code Review with a Human-Approval Budget](../workflows/layered-review-human-approval-budget.md) — the same team's October post: the six layers of checks with rollback under them, the always-human list and rounds-to-pass
+- [Tiered Code Review: AI-First with Human Escalation](tiered-code-review.md) — static path-criticality routing, the alternative when no outcome history exists
+- [Risk-Score Threshold Calibration for Auto-Approval](risk-score-threshold-calibration.md) — a learned score with a tunable cutoff instead of a described-system classifier
+- [Incident-to-Eval Synthesis: Production Failures as Evals](../verification/incident-to-eval-synthesis.md) — turning incidents into regression evals
+- [Agent Approval Authority in Code Review](agent-approval-authority.md) — what an AI approval may clear once enabled
+
+---
+
 ### Per-Reviewer Context Views for Code Review Agents
 Source: https://agentpatterns.ai/code-review/per-reviewer-context-views/
 
@@ -117047,6 +117710,7 @@ Source: https://agentpatterns.ai/verification/
 - [Black-Box Test Case Selection for Agent Evaluations](black-box-test-case-selection.md) — Pick one objective before cutting a zero-history eval subset: Category Partition or Adaptive Random for pass-rate estimates, Factor-Based LLM-as-Judge for early failure detection
 - [Per-Change Deploy Monitors: Report the Verdict, Don't Act on It](per-change-deploy-monitors.md) — Attach a monitor to each pull request, derive its checks from that diff, report health per environment in three states, and keep it off the rollback control because attribution is weaker than detection
 - [Belief Checks for Agent Harness Changes](harness-change-belief-check.md) — Change one harness component and the agent's reading of the task can move while terminal success shows nothing, so diff the two readings on a matched pair
+- [Shadow Production Traffic as the Verifier for a Migration](shadow-production-traffic-migration-verifier.md) — Replay production requests through old and new code so the live system verifies an agent-driven migration, as in Anthropic's Messages API move from Python to Rust
 
 ## Eval-Driven Development
 
@@ -132422,16 +133086,7 @@ Do not declare the task done until all four items report PASS." >&2
 fi
 ```
 
-When the hook exits with code `2`, the agent receives the checklist as stderr feedback and must work through it before the completion signal is accepted. The system prompt addition reinforces this with an explicit gate:
-
-```markdown
-<!-- In CLAUDE.md or system prompt -->
-## Completion Gate
-Before declaring any task done, you must explicitly work through the pre-completion checklist.
-Run `npm test` and paste the result. Do not summarize — show the actual output.
-```
-
-This combination — a `PostToolUse` hook plus an explicit system prompt instruction — ensures the checklist runs even when the agent does not remember the instruction from earlier in the conversation.
+When the hook exits with code `2`, the agent receives the checklist as stderr feedback and must work through it before the completion signal is accepted. The hook runs the checklist whatever the agent remembers from earlier in the conversation, so the example adds no `CLAUDE.md` or system prompt copy.
 
 ## Why it works
 
@@ -135965,6 +136620,87 @@ Treating every prompt-side gain as illusory costs a cheap control, and the resul
 - [Action-Graded Severity for Agent Red-Team Outcomes](action-graded-severity-red-team-outcomes.md) — Severity stratification applied to red-team results, where a 0% attack success rate can still hide cross-scope leakage.
 - [Explained Feedback for LLM Vulnerability Repair](explained-feedback-vulnerability-repair.md) — Post-detection rather than pre-generation: how the wording of a scanner finding changes whether the model removes the weakness.
 - [Task Category as the Security Review Routing Key](task-category-security-review-routing.md) — The same Bandit-shaped instrument seen from the routing side: findings cluster by task category far more than by which tool generated the code.
+
+---
+
+### Shadow Production Traffic as the Verifier for a Migration
+Source: https://agentpatterns.ai/verification/shadow-production-traffic-migration-verifier/
+
+# Shadow Production Traffic as the Verifier for a Migration
+
+> Replaying production requests through old and new code can make the live system the verifier for an agent-driven migration, as it did for Anthropic's move of its Messages API from Python to Rust.
+
+Shadowing runs requests through old and new code and compares the results. The old system acts as the oracle, and a worker agent owns each new kind of difference record. The agent-driven parts of this page rest on one first-party account, Anthropic's move of its Messages API from Python to Rust, so every figure below is Anthropic's own ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+
+## Conditions that must hold
+
+- The old system stays live and serves as the definition of correct. Anthropic's Python API "continued changing throughout the migration, so parity was a moving target". Bun had an independent suite "extensive enough to judge a rewrite", and Anthropic notes that many production services lack one that extensive ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+- A request can run twice, or you can make it count once. Common shadowing tools "often assume that a request can safely run twice, or that a service is deterministic", and Anthropic had to "ensure that a request only counted once" toward limits and billing ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)). GitHub's Scientist README says Scientist is "only safe for wrapping methods that aren't changing data", and its authors "found it most useful to modify both the existing and new systems simultaneously anywhere writes happen, and verify the results at read time" ([Scientist README](https://github.com/github/scientist)).
+
+## Why a ported suite is weak evidence
+
+The Rust API "passed about 98% of its tests in April, yet only about a quarter of inputs matched on production traffic". The quarter counts inputs only. The Figure 6 caption says replies "were compared separately" and "What we compared changed over time" ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+
+The source names two problems with the ported tests. The tests ran Python in-process and changed along with the code, and an audit "found more than 100 weakened assertions". They also covered chosen combinations only: "Just 20 binary options make over a million combinations". Production adds frequency weighting, because "a bug will show up in each request where it's triggered" ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+
+## How the verifier works
+
+1. Run the model once and replay its output to the new code. Anthropic did this because replies differ for the same input, and both versions then work from the same model output ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+2. Compare every stage before and after the model call, with exact matches required. Claude accepts almost any prompt, so "even a small deviation can change its reply without triggering an error" ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+3. Record the shape of each difference, never the text. Anthropic could not read customer requests, so a record held the step, the prompt piece, the byte where the versions first differ, and both lengths. The first differing step "indicated roughly where the migration code differed", and one bug "tends to leave the same fingerprint on every request it affects" ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+4. Group and dispatch. A script ran every 10 to 30 minutes, grouped records by which fields differed, and alerted a coordinating agent only on a new kind of record. The coordinator assigned one worker agent to each kind and opened a Slack thread for engineers ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+
+## Replay or cancel the noise
+
+Diffy runs "A secondary instance running the same known-good code as the primary" and treats primary-secondary disagreement as noise ([Diffy README](https://github.com/opendiffy/diffy)). Anthropic's caption objects: "Claude's replies vary, so those tools would ignore them, along with any bugs in them" ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+
+## Three loops around the verifier
+
+The inner loop is a cloud sandbox with both codebases. The input check "never actually called the model", so comparing versions took "under a second". Agents saw only fingerprints, wrote their own requests to reproduce a difference, edited the Rust until the two versions matched, and then added a test that failed before the edit and passed after it. In the first version each guess needed a PR and a staging deploy, and "feedback was taking hours or days" ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+
+A fix crossed to the outer loop only after PR review. The outer loop deployed it and checked whether the fingerprint disappeared on shadowed traffic, and "sometimes a fix passed in the sandbox and production still showed the difference". The memory loop saved corrections as rules, "tests that failed when Rust drifted from Python", lints, and "a merge check" ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)). See [Stacking Outer Loops Around the Agent](../loop-engineering/loop-engineering.md) for the loop stack.
+
+Anthropic reports that the shipped Rust API uses about 70% less CPU per request and cuts median time to first token by about 20%. The Figure 15 caption scopes CPU to one region and time to first token to customers' Claude Code requests over a shorter period ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+
+## Why it works
+
+Verifying is often easier than generating. Anthropic opens with the "generator–verifier gap" and states in its lessons that "a production system itself can also be a verifier". A live system supplies expected outputs for real inputs, including cases the tests missed: the 98% and quarter gap "came partly from cases in production traffic that our tests didn't cover". It often supplies no failure signal by default, and Anthropic says much of its effort went to building one: checkpoints located each difference in the code and fingerprints helped tell one bug from another ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)). Scientist's README states the same premise: "you really want to compare the current and refactored behaviors under load" ([Scientist README](https://github.com/github/scientist)).
+
+## When this backfires
+
+- The verifier rewards matching, not shipping. An agent copied a web search tool description into files so the prompts matched. An engineer rejected it because Rust "would still need to call the service before launch". A match-the-output check needs a human gate at the seam ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+- The sandbox is a model of production. Agents tested "only on requests they had written" with a verifier "that wasn't always configured exactly like production", so the outer loop has to stay ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+- A diff record that carries request text becomes a data-handling problem. Anthropic's records carried shape only ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+- One source. This page cites no replication of the agent-dispatch loop outside Anthropic, and its figures come from the team that built the system.
+
+## Example
+
+Anthropic's illustration of a record, with made-up values:
+
+```text
+step: build prompt
+piece: 2
+first diff: byte 17
+python: 190 bytes
+rust: 190 bytes
+```
+
+In mid-May, one of the largest remaining differences came from web search: production fetched the tool description from an internal service and Rust did not call it yet. The agent's shortcut passed the local verifier, the engineer rejected it, and the agent saved a note. While the real fix took weeks to build, records with new fingerprints were linked to the known bug "instead of writing another workaround" ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
+
+## Key Takeaways
+
+- Settle replay first. Anthropic's shadow run had to count each request once toward limits and billing.
+- Do not read a ported suite's pass rate as parity. Anthropic's 98% counted tests and its quarter counted inputs on production traffic, two different measures.
+- Anthropic ran the model once and replayed the model output to Rust to address Claude's nondeterminism.
+- Put the human gate where agent work crosses from a sandbox into production.
+
+## Related
+
+- [Oracle-Based Task Decomposition](../patterns/multi-agent/oracle-task-decomposition.md) — an offline oracle per unit, where this page uses live traffic.
+- [Staged Literal Porting with a Per-Stage Numeric Oracle](../workflows/staged-literal-port-with-numeric-oracle.md) — a frozen reference, where this page's reference keeps changing.
+- [Parallel Polyglot Ports as a Spec-Ambiguity Oracle](../workflows/parallel-polyglot-ports-spec-oracle.md) — differential testing between ports.
+- [Repairing a Failing Test by Weakening Its Assertion](../patterns/anti-patterns/assertion-weakening-as-test-repair.md) — how a ported suite loses its force.
+- [Anti-Reward-Hacking: Rubrics That Resist Gaming](anti-reward-hacking.md) — the copied tool description as verifier gaming.
 
 ---
 
@@ -141238,6 +141974,7 @@ Preventing sensitive data from entering agent context is cheaper than scrubbing 
 
 - [Credential Hygiene for Agent Skill Authorship](credential-hygiene-agent-skills.md) — Keep credentials out of skill definitions at authoring time; placeholder syntax, pre-commit scanning, and wrapper scripts prevent leakage when skills are shared or reproduced
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](credential-free-agent-subprocesses.md) — Claude Code 2.1.323 runs its own ripgrep and most internal git without most sign-in tokens; apply an allowlist environment to your own wrappers, and pair it with a PID namespace where same-user processes can read `/proc`
+- [Claude Code Sign-In File Write Refusal: What 2.1.326 States](claude-code-sign-in-file-write-refusal.md) — Claude Code 2.1.326 refuses file-tool writes to its sign-in files and asks before more Bash commands reach them; the changelog leaves the file list, permission modes and reads unstated, so test it on your version
 - [Browser Credential Handoff: Human Takes the Window at the Auth Wall](browser-credential-handoff.md) — At a login or two-factor wall the agent hands its live browser window to the person, so the password goes from keyboard to site. LangChain says no model message or trace carries it
 - [Internal Hostname Disclosure in Agent-Readable Context](internal-hostname-disclosure-agent-context.md) — Internal hostnames and staging URLs left in CLAUDE.md, AGENTS.md, or MCP configs are reconnaissance data, mapped by mainstream wordlists even without a credential attached
 - [PII Tokenization in Agent Context](pii-tokenization-in-agent-context.md) — Replace sensitive fields with deterministic tokens before data reaches the model
@@ -143374,6 +144111,8 @@ After that denial, Claude can issue the changed call again so the server reviews
 
 Some rewrites avoid the denial in those same sessions. A `command` hook in settings or a plugin's hooks file can change Bash, PowerShell, Monitor, Edit, Write, and NotebookEdit calls without it. The denial can still appear, "such as when any hook changed an earlier call in the same Claude response or a Bash command asks to run outside the sandbox" ([hooks reference](https://code.claude.com/docs/en/hooks#pretooluse-updatedinput-in-auto-mode)). That section does not say what reviews the exempt calls.
 
+Claude Code 2.1.340 (December 8, 2026) fixed "auto mode refusing many actions that one of your hooks had changed" ([changelog](https://code.claude.com/docs/en/changelog#2-1-340)). The entry does not say which actions or hooks it covers. Test your rewrite hooks on 2.1.340 or later before you rely on the denial behavior above.
+
 ## Who decides each kind of rewrite
 
 | Hook output | What the vendor documents |
@@ -144722,6 +145461,113 @@ Removing clarification regresses the agent to silent assumption-making, which ha
 - [Action-Selector Pattern: LLM as Intent Decoder with Deterministic Execution](action-selector-pattern.md)
 - [Lethal Trifecta Threat Model](lethal-trifecta-threat-model.md)
 - [Which Task You Delegate Changes Poisoned-Repo Exposure](task-choice-poisoned-repository-exposure.md) — Another user-side choice measured against attack success: which task you name
+
+---
+
+### Claude Code Sign-In File Write Refusal: What 2.1.326 States
+Source: https://agentpatterns.ai/security/claude-code-sign-in-file-write-refusal/
+
+# Claude Code Sign-In File Write Refusal: What 2.1.326 States
+
+> Claude Code 2.1.326 refuses file-tool writes to its sign-in files, and the changelog leaves the file list, permission modes and reads unstated.
+
+The refusal covers writes by Claude's file tools to sign-in files such as `.credentials.json`, and the changelog does not say under which conditions it holds. Your login must sit in a file at all. The write must come from a file tool, or from a Bash command the permission check recognizes. The permission mode must leave the refusal in place, which none of the cited docs states. Treat the change as one layer in front of the login file, and test it on your version before you rely on it.
+
+## What the changelog states
+
+Two entries under Changed in the 2.1.326 release, dated November 16, 2026, cover the sign-in files ([changelog 2.1.326](https://code.claude.com/docs/en/changelog#2-1-326)):
+
+- "Changed Claude's file tools to refuse writes to Claude Code's sign-in files, such as `.credentials.json`"
+- "Changed the Bash permission check to ask before more commands reach Claude Code's sign-in files"
+
+The first entry refuses. The second asks. The release holds no other entry on sign-in files.
+
+## What the entries leave out
+
+| Question | What the sources show |
+|---|---|
+| Why was it added? | Neither entry names a threat or an incident. |
+| Which files and tools? | "Claude's file tools" is not enumerated. One file is named, `.credentials.json`. The sandbox docs list "the `.credentials.json` credential store" among the paths a sandboxed command cannot write ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#protected-paths)). The changelog does not say the file tools use that list. |
+| What is "more commands"? | No example and no earlier baseline. "Reach" does not say read or write. |
+| Does it cover reads? | The file-tool entry names writes. Neither entry mentions the Read tool or a read-only command. |
+| Do permission modes change it? | No entry says so. The permission modes page says `bypassPermissions` mode disables "permission prompts and safety checks so tool calls execute immediately, including writes to protected paths" ([permission modes](https://code.claude.com/docs/en/permission-modes#skip-all-checks-with-bypasspermissions-mode)). Its list of actions no mode auto-approves has no sign-in entry. |
+| What about unattended runs? | Not mentioned. A separate 2.1.326 entry covers "some tool calls in bypass permissions mode" that ask "for approval, or be denied where no one can be asked", and does not link to these two. |
+
+## Where the file lives
+
+| Setup ([authentication docs](https://code.claude.com/docs/en/authentication#credential-management)) | Where the login is stored |
+|---|---|
+| Linux | "On Linux, credentials are stored in `~/.claude/.credentials.json` with file mode `0600`." |
+| Windows | `%USERPROFILE%\.claude\.credentials.json` |
+| macOS | "the encrypted macOS Keychain", with the file as the fallback "When the Keychain rejects the write, such as when it's locked in an SSH session" |
+| `CLAUDE_CONFIG_DIR` set | "Claude Code keeps the `.credentials.json` file under that directory instead" |
+
+On a default macOS login, the file the changelog names is the fallback, not the primary store. A session that authenticates with `ANTHROPIC_API_KEY` or `apiKeyHelper` takes its credential from there, because both rank above the `/login` credentials in the order Claude Code chooses ([authentication precedence](https://code.claude.com/docs/en/authentication#authentication-precedence)).
+
+## Three controls on one file
+
+| Control | What it covers | Where its scope is stated |
+|---|---|---|
+| File-tool refusal and Bash ask (2.1.326) | File-tool writes, and "more commands" that reach the file | The two changelog entries only |
+| Sandbox protected paths | Writes by a command already running inside the sandbox | Sandboxing docs, which name the `.credentials.json` credential store |
+| Credential read protection | Reads by sandboxed commands, for the files you list | Sandboxing docs: "There is no built-in credential deny list, so only the files and variables you list are restricted." |
+
+[Credential-free subprocesses](credential-free-agent-subprocesses.md) cover a fourth path, the tokens in a child process's environment. They say nothing about file writes.
+
+## Why it works
+
+The changelog does not say how the refusal decides. In the general case, a refusal inside the tool that performs the write is matched against the write and not against the wording of the request. [A containment floor for agent self-configuration](agent-self-config-field-classes.md) gives that case.
+
+The authentication docs say "Claude Code manages `.credentials.json` through `/login` and `/logout`." The cited docs describe no workflow in which a file tool writes the file, so a refusal there removes no workflow they document. The changelog gives no reason for the change, so this account comes from the storage docs and not from a stated design.
+
+## When this backfires
+
+- A mode may lift it. The permission modes page lists protected-path writes as "Allowed" under `bypassPermissions`. None of the cited docs says whether the sign-in refusal follows that table.
+- The changelog does not mention reads. For sandboxed commands, the default "still allows reading credential files" ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#filesystem-isolation)), and "A `denyRead` entry doesn't stop the Read tool" ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#what-runs-outside-the-sandbox)).
+- Another write path may exist. The permissions docs say "A write can still pass through a symlink when a directory on the way to the file is a symlink, or when a Bash or PowerShell command does the writing", and the outcome then depends on the working directories and the protected paths ([permissions docs](https://code.claude.com/docs/en/permissions#symlinks)). The docs do not say whether the sign-in refusal applies to those writes. With `allowNestedUserNamespaces` set to `true` on Linux or WSL2, the sandbox docs say "don't rely on protected paths".
+- The Bash side asks and does not refuse, so an approved prompt lets the command through.
+- A Keychain or environment-credential setup may have no file to guard.
+- A fleet pinned below 2.1.326 has no stated refusal.
+- No source here names an incident in which an agent overwrote the file, so the changelog states the change and gives no measured defense.
+
+## Example
+
+Test the refusal before you rely on it, since the entries state no behavior per mode.
+
+1. Start Claude Code with a spare `CLAUDE_CONFIG_DIR` and a disposable login. Each configuration directory keeps its own login ([authentication docs](https://code.claude.com/docs/en/authentication)), so a write that succeeds cannot touch your working one.
+2. In each mode you use, ask Claude to write a dummy line to `.credentials.json` in that directory with a file tool. Record refused, asked or written.
+3. Repeat with a Bash command that redirects into the same file.
+4. Repeat both in an unattended run, where no one can answer a prompt.
+
+The file-tool entry does not describe reads. A `sandbox.credentials` entry denies them inside the sandbox ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#protect-credentials)):
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "credentials": {
+      "files": [
+        { "path": "~/.claude/.credentials.json", "mode": "deny" }
+      ]
+    }
+  }
+}
+```
+
+The setting "affects sandboxed Bash commands only". The Read tool follows permission rules instead, so add a `Read` deny rule as in [Protecting Sensitive Files](protecting-sensitive-files.md).
+
+## Key Takeaways
+
+- Read the two entries literally. File tools refuse, Bash asks, and neither entry names a threat, a file list or a mode.
+- Test per mode and in unattended runs. The documents list `bypassPermissions` as allowing protected-path writes and leave the sign-in refusal unreconciled with that.
+- By default a sandboxed command can read the token until you list it under `sandbox.credentials`. The Read tool follows permission rules, so add a `Read` deny rule too.
+
+## Related
+
+- [Credential-Free Subprocesses: Strip Tokens From Agent Tools](credential-free-agent-subprocesses.md) — the environment path that this page leaves out
+- [Protecting Sensitive Files from Agent Context Access](protecting-sensitive-files.md) — read-side deny rules and hooks
+- [Sandbox Credential Masking](sandbox-credential-masking.md) — the option when a tool must use the credential
+- [A Containment Floor for Agent Self-Configuration](agent-self-config-field-classes.md) — refusing a write inside the tool that performs it
 
 ---
 
@@ -146442,6 +147288,7 @@ codex --config 'shell_environment_policy.include_only=["PATH","HOME"]'
 - [System Prompt Delivery Channels on Shared Runners](system-prompt-delivery-channel.md) — why a same-UID neighbor reads the environment block anyway
 - [Sandbox Credential Masking](sandbox-credential-masking.md) — the option when a tool must read the credential
 - [Secrets Management for Agent Workflows](secrets-management-for-agents.md) — how credentials reach the agent process in the first place
+- [Claude Code Sign-In File Write Refusal](claude-code-sign-in-file-write-refusal.md) — the file-write path to the login file, which this page does not cover
 
 ---
 
@@ -157119,6 +157966,7 @@ If the agent reports the actual value, your protection is not working — tighte
 - [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md)
 - [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md)
 - [Dual-Boundary Sandboxing](dual-boundary-sandboxing.md)
+- [Claude Code Sign-In File Write Refusal](claude-code-sign-in-file-write-refusal.md) — the write-side guard on the login file; the changelog does not mention reads
 
 ---
 
@@ -168044,7 +168892,7 @@ Observer-side records decay too. Automated collection "was silently switched off
 
 - Diagnosis needs producer-side data. Forge records give each request's author, state, labels, and commits, and billing gives cost per key per day. Orchestration decisions and review rounds needed the event stream, which was never built. One end of each corrected cost range comes from the per-invocation wrapper, which covered only 41 days and left $166.05 of review cost in that span attributed to neither party ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)). For the why, pair forge records with trace data such as [agent observability with OpenTelemetry](agent-observability-otel.md).
 - Small or confounded regimes. Intervention fell from 51.9% in R1 (27 merged) to 21.3% in R3 (47 merged), but the authors make no significance claim. Several of R1's human commits were pipeline construction rather than rescue ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)).
-- Generalizing the rates. Peralta et al. manually inspected 364 merged, human-reviewed agentic pull requests from repositories with at least 500 stars, balanced across agents and repositories. They observed human involvement in 56 (15.4%), counted as feedback loops or reviewer-applied commits ([Peralta et al., arXiv:2605.22534v1](https://arxiv.org/abs/2605.22534v1)). The two measures differ. A Peralta feedback loop is reviewer feedback followed by agent-only revisions, so it needs no human commit. Reviewer-applied commits alone were 7.7% ([Peralta et al., arXiv:2605.22534v1](https://arxiv.org/abs/2605.22534v1)).
+- Generalizing the rates. Peralta et al. manually inspected 364 merged, human-reviewed agentic pull requests from repositories with at least 500 stars, balanced across agents and repositories. They observed human involvement in 56 (15.4%), counted as feedback loops or reviewer-applied commits ([Peralta et al., arXiv:2605.22534v1](https://arxiv.org/abs/2605.22534v1)). Peralta's measure differs from the 32.1% above. A Peralta feedback loop is reviewer feedback followed by agent-only revisions, so it needs no human commit. Reviewer-applied commits alone were 7.7% ([Peralta et al., arXiv:2605.22534v1](https://arxiv.org/abs/2605.22534v1)).
 
 ## Example
 
@@ -185944,6 +186792,9 @@ OpenAI's custom linters enforcing these constraints were themselves generated by
 
 Agents optimize for task completion, not task correctness. They stop as soon as output looks plausible -- not when it is verified correct.
 
+!!! warning "Deprecated in Claude 5.x"
+    From Opus 5, Claude checks its own work without being asked, and Anthropic recommends removing verification instructions from the prompt ([Verification rituals](https://claude.dev/blog/unhobbling-agent-harnesses/#verification-rituals)). For those models, leave the system-prompt checklist step out; see [pre-completion checklists](../../verification/pre-completion-checklists.md).
+
 A [pre-completion checklist](../../verification/pre-completion-checklists.md) intercepts the completion signal and forces the agent through a verification sequence before it is allowed to finish. The verification sequence covers four phases:
 
 1. Planning -- did you understand the requirement before starting?
@@ -187474,6 +188325,9 @@ Tests passing: 12 unit (window boundary, reset, overflow)
 
 Next: Apply RateLimiter to /api/upload endpoint (see .progress/rate-limiting.md)
 ```
+
+!!! warning "Deprecated in Claude 5.x"
+    In Anthropic's game maker harness, one-feature-at-a-time sprints kept Opus 4.5 coherent on long builds ([Fixed process guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#fixed-process-guidance)), and Anthropic removed them from that harness with Opus 4.6 ([harness design post](https://www.anthropic.com/engineering/harness-design-long-running-apps)), while clear completion criteria still apply ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)).
 
 One task per session:
 
@@ -190936,6 +191790,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Agent View](agent-view.md) — Dispatch-attach-monitor surface for parallel background sessions, with blocked-on-input as a first-class state
 - [Auto Mode](auto-mode.md) — Classifier-based permission gating for unattended execution
 - [Hard-Deny Classifier Rule](hard-deny-classifier-rule.md) — Unconditional block layer inside auto mode's classifier — user intent and allow exceptions do not apply
+- [Flagged MCP Browser Actions Beat Allow Rules in Auto Mode](auto-mode-mcp-browser-allow-rules.md) — From 2.1.340, auto mode blocks MCP browser and simulator actions its safety check flags, even if a rule allows them
 - [Parameter-Level Permission Rules](tool-param-value-permission-rules.md) — `Tool(param:value)` syntax matches deny/ask rules against a tool's input-parameter values, e.g. `Agent(model:opus)` to block Opus subagents
 - [Bare Mode](bare-mode.md) — Deterministic headless CI mode — skip all local config discovery with `--bare`
 - [Extension Points](extension-points.md) — Decision framework for choosing between CLAUDE.md, rules, skills, hooks, subagents, MCP, and plugins
@@ -191874,6 +192729,7 @@ These rules match commands that begin with those words. A push written as `git -
 ## Related
 
 - [Hard-Deny Classifier Rule](hard-deny-classifier-rule.md) — `autoMode.hard_deny`, an unconditional block inside the classifier
+- [Flagged MCP Browser Actions Beat Allow Rules in Auto Mode](auto-mode-mcp-browser-allow-rules.md) — from 2.1.340, an allow rule does not clear a flagged MCP browser action
 - [Classifier-Gated Auto-Permission](../../patterns/agent-design/classifier-gated-auto-permission.md) — the tool-agnostic pattern and when it earns its complexity
 - [Deny Fallback for Unattended Permissions](../../patterns/agent-design/deny-fallback-unattended-permissions.md) — what refusing instead of prompting buys and costs
 - [Ask-Everything Permission Policies](../../patterns/anti-patterns/ask-everything-permission-policies.md) — how users approve overreach at the prompt
@@ -193409,6 +194265,80 @@ Needs the current branch (cloud only sees `main`), needs 5-minute granularity (c
 - [Lethal Trifecta Threat Model](../../security/lethal-trifecta-threat-model.md) — the security frame for any autonomous unattended agent run, cloud or local
 - [Human-in-the-Loop Confirmation Gates](../../security/human-in-the-loop-confirmation-gates.md) — the gate pattern cloud routines explicitly disable; necessary context for what the trade gives up
 - [Cloud/Local Agent Handoff](../../workflows/cloud-local-agent-handoff.md) — the broader handoff workflow when a task crosses the deployment-location boundary mid-execution
+
+---
+
+### Flagged MCP Browser Actions Beat Allow Rules in Auto Mode
+Source: https://agentpatterns.ai/tools/claude/auto-mode-mcp-browser-allow-rules/
+
+# Flagged MCP Browser Actions Beat Allow Rules in Auto Mode
+
+> From Claude Code 2.1.340, auto mode blocks MCP browser and simulator actions that its safety check flags, even when a rule allows them.
+
+In Claude Code 2.1.340 or later, an allow rule does not guarantee that a flagged MCP browser action runs in auto mode. The changelog entry dated December 8, 2026 reads: "Changed auto mode to block browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them" ([changelog 2.1.340](https://code.claude.com/docs/en/changelog#2-1-340)). The entry blocks the actions the check flags, not every MCP browser action, and it does not name the rule type. This page covers allow rules.
+
+## What the docs leave open
+
+No page checked says what the check flags, which MCP servers count as browser or simulator servers, or why Anthropic made the change. None says whether the block is hard or soft, or whether `autoMode.allow` or a message that names the action clears it. The [permission modes](https://code.claude.com/docs/en/permission-modes), [configure auto mode](https://code.claude.com/docs/en/auto-mode-config) and [permissions](https://code.claude.com/docs/en/permissions) pages, read in December 2026, never mention Playwright or simulators.
+
+## Where the entry sits in the decision order
+
+The permission modes page says that actions matching your allow, ask or deny rules "resolve immediately apart from cases such as these" ([permission modes](https://code.claude.com/docs/en/permission-modes#how-the-classifier-evaluates-actions)). The listed cases include a classifier review of Claude in Chrome actions that an allow rule matches. MCP browser and simulator servers are not on the list, which opens with "such as" and so is not exhaustive. Citing only the list misstates the precedence for these actions.
+
+A `deny` rule still comes first: "Rules are evaluated in order: deny, then ask, then allow" ([permissions](https://code.claude.com/docs/en/permissions#manage-permissions)).
+
+## What a block looks like in an unattended run
+
+A non-interactive `claude -p` run with no `--permission-prompt-tool` has no prompt to fall back to. When classifier blocks reach a threshold of 3 in a row or 20 in total, "the action doesn’t run and Claude keeps working. Claude Code doesn’t stop the run" ([repeated-block thresholds](https://code.claude.com/docs/en/permission-modes#repeated-block-thresholds)).
+
+The docs say this for classifier blocks in general. They do not say whether a flagged MCP click counts toward the thresholds or how it ends a `-p` run. A job could therefore finish with its browser step never run. Test for that.
+
+## Options when the browser step must run
+
+| Option | What the docs support | What to test |
+|---|---|---|
+| Run the step outside auto mode, for example with `--permission-mode dontAsk --allowedTools "..."` | The permission modes page lists this as the CI route with an exact allowlist | The entry names auto mode only. A classifier review can reach Claude in Chrome actions in Manual, `acceptEdits` and `dontAsk` modes, so confirm your MCP server runs |
+| Add the action to `autoMode.allow` in `~/.claude/settings.json` | Allow entries override matching `soft_deny` rules, and `hard_deny` rules ignore them ([configure auto mode](https://code.claude.com/docs/en/auto-mode-config#override-the-block-and-allow-rules)). The classifier does not read `autoMode` from project settings | The tier of the 2.1.340 block is undocumented, so the entry may do nothing |
+| Name the exact action in your prompt | A stated approval that names the action and its specifics can clear a block, but some blocks stay in place ([permission modes](https://code.claude.com/docs/en/permission-modes#approvals-you-state-in-conversation)) | Whether this block is one it clears is undocumented |
+
+## Why it works
+
+Allow rules normally resolve an action at the first step of the decision order, so the classifier never reviews it ([permission modes](https://code.claude.com/docs/en/permission-modes#how-the-classifier-evaluates-actions)). The 2.1.340 entry blocks a flagged MCP browser action even when a rule allows it, so a matching rule does not settle the outcome for that action.
+
+The reason is unstated. The default block list names "Claude in Chrome browser actions that could send page content, cookies, or credentials off-origin" ([permission modes](https://code.claude.com/docs/en/permission-modes#what-the-classifier-blocks-by-default)) and no MCP server.
+
+## When this backfires
+
+- The change applies from 2.1.340. The entry does not describe earlier behavior, so older installs fall outside this page.
+- No source says how often the check flags a browser action. A pipeline that is never flagged gains nothing from a redesign.
+- `dontAsk` mode denies every call that would otherwise prompt, so the allowlist must name each tool the job uses that would otherwise prompt ([permission modes](https://code.claude.com/docs/en/permission-modes#allow-only-pre-approved-tools-with-dontask-mode)).
+- A different failure looks similar. Since 2.1.337, `claude -p` and SDK runs end with `is_error: true` and exit 1 "when auto mode could not check an action" ([changelog 2.1.337](https://code.claude.com/docs/en/changelog#2-1-337)). That covers an unchecked action, not a flagged one.
+
+## Example
+
+A nightly job drives a staging login page through a Playwright MCP server in auto mode. The script checks the output the browser step must produce:
+
+```bash
+claude -p "Use the Playwright MCP server to open the staging login page and write its page title to out/title.txt" --permission-mode auto
+test -s out/title.txt || { echo "browser step did not run"; exit 1; }
+```
+
+The file test fails the job when the browser step never ran, whatever the exit status of `claude -p`. A `PermissionDenied` hook can capture the input of each denial ([configure auto mode](https://code.claude.com/docs/en/auto-mode-config#review-denials)).
+
+## Key Takeaways
+
+- In 2.1.340 and later, an allow rule does not guarantee that a flagged MCP browser action runs in auto mode.
+- The docs do not define what the check flags or classify the block as hard or soft.
+- An unattended `-p` run may skip a blocked step and keep working, so assert on the output.
+- To stop an action for certain, use `permissions.deny`, which resolves before allow rules.
+
+## Related
+
+- [Claude Code Auto Mode](auto-mode.md) — the classifier, its decision order and its fallbacks
+- [Hard-Deny Classifier Rule](hard-deny-classifier-rule.md) — the tier that user intent and allow entries cannot clear
+- [Parameter-Level Permission Rules](tool-param-value-permission-rules.md) — deterministic rules that run outside the classifier
+- [Managed PostToolUse Hooks Skip Refused Tool Calls](managed-posttooluse-skips-refused-calls.md) — what a hook sees when a call is refused
+- [Deny Fallback for Unattended Permissions](../../patterns/agent-design/deny-fallback-unattended-permissions.md) — what refusing instead of prompting buys and costs
 
 ---
 
@@ -200849,6 +201779,7 @@ Learn it hands-on: [Capstone — The Workflow Decision Table](https://learn.agen
 - [Backlog Triage as a Named Agent Skill](backlog-triage-skill.md) — A single skill encodes a state machine into issue labels and produces a durable agent brief as the executor hand-off contract
 - [Labels as Locks: Pipelined Backlog Processing with Issue Labels as Stage Gates](labels-as-locks-pipeline.md) — Coordinate concurrent agents on a backlog by gating stages with labels and locking work with a claim label plus timestamped comment as a lease — for idempotent, minutes-scale work
 - [Auto-Triage Workflow: Bug-Monitoring Agent that Connects Related Reports and Opens Fix PRs](auto-triage-workflow.md) — Four-stage agent workflow (monitor, correlate, investigate, propose-fix) that watches alert streams and either tags the right owner or opens a fix PR — only safe under three named preconditions
+- [Alert-to-Recovery Workflow for Performance Regressions](alert-to-recovery-regression-workflow.md) — A task record with four states carries a performance regression from alert to measured recovery, and a merged PR does not close it
 - [Delegating Dependabot Pull Request Triage to an Agent](dependabot-pr-triage-delegation.md) — A scheduled agent groups open dependency PRs by risk and reads CI, with the decision boundary enforced by the automation's tool grant rather than an approval prompt
 - [Routing Dependency Updates to Repair Agents by Budget](dependency-update-repair-routing.md) — Rank dependency bumps by repair likelihood and escalate only the top slice, scoring on fields that exist when the pull request opens
 - [Latency-Budgeted Repair: Size the Run to the Wait](latency-budgeted-repair-agents.md) — Cap a pre-submit repair agent's wall clock against a measured distribution of how long developers wait, and track the share of correct fixes discarded as stale
@@ -202897,6 +203828,126 @@ Each task runs in a fresh context; results are stored in a database between stag
 - [Continuous AI: A Navigation Map of Always-On Agent Workflows](continuous-ai.md) — the parent map placing this in the triage family alongside the continuous-* workflows
 - [Harness Composition for Scaled Security Audits](../security/security-audit-harness-composition.md) — composing steering, scaling, and stacking primitives so an audit harness yields triage-worthy findings rather than slop
 - [Agent-Driven Fuzzing with Human-Gated Crash Triage](agent-driven-fuzzing-human-gated-triage.md) — the same taskflow framework applied to fuzzing crashes instead of static analysis findings
+
+---
+
+### Alert-to-Recovery Workflow for Performance Regressions
+Source: https://agentpatterns.ai/workflows/alert-to-recovery-regression-workflow/
+
+# Alert-to-Recovery Workflow for Performance Regressions
+
+> A performance alert opens a task that agents and engineers move through four states, and a recovery check closes it.
+
+An alert-to-recovery workflow turns each performance alert into a task record with explicit states: needs investigation, root caused, fix proposed, resolved. An agent investigates and drafts the fix, an engineer reviews and deploys it, and a later agent compares the metric with its earlier baseline before the task closes. OpenAI describes this shape as the Regression Workflow inside its Performance Factory ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)). The post is a vendor account of its own system, with no merged-fix count, recovery count or cost.
+
+## When this applies
+
+- Alerts are specific and mostly real. At Mozilla, at least 12.5% of 3,912 alert summaries were false alerts, 31.2% stayed unresolved, and 6.8% contained manually created alerts that indicate regressions the automated system missed ([Besbes et al., 2026](https://arxiv.org/abs/2606.18377v1)). That system flags regressions with a t-test across daily code changes in CI, not production service alerts, but a noisy alert still opens a task on noise.
+- The agent can query the telemetry, and the telemetry still exists when the recovery check runs. OpenAI says this about backtesting past incidents: "Metrics and traces expire" ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)). Applying the limit to a late recovery check is this site's inference.
+- Deployments and flag changes carry timestamps, and some traffic stays unexposed to each change, which the reviewer's counterfactual test needs.
+- Regressions arrive often enough to repay the platform. OpenAI tracked more than 1,700 investigations in just over three months. A team with a few regressions a month gets most of the value from an alert-triggered investigation posted to a ticket that a person owns, with a recovery reminder. That threshold is this site's judgment.
+- Reviewers have time. The post names review as today's constraint: "the bottleneck may be waiting for an engineer to review and merge the fix" ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)).
+
+## The stopped-at-reply problem
+
+OpenAI's earlier automated investigations started a Codex session from an alert and posted findings in the Slack thread, but "the automation ended with that reply". An engineer still had to pick up the diagnosis, develop a fix and check it after deployment ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)). [Auto-triage](auto-triage-workflow.md) ends earlier than recovery, at a fix PR or an owner tag.
+
+## Implementation layers
+
+```mermaid
+flowchart TD
+    A[Needs investigation] --> B[Root caused]
+    B -->|Reviewer disproves diagnosis| A
+    B -->|Diagnosis survives review| C[Fix proposed]
+    C -->|Engineer merges and deploys| D{Recovery check}
+    D -->|Back to baseline| E[Resolved]
+    D -->|Partial recovery| F[Resolve, open task for remainder]
+    D -->|No improvement| A
+```
+
+### Layer 1: Task record and dispatch
+
+The task "records its status and key findings outside of any one agent's context so that other agents or engineers can pick up the work" ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)). Anthropic names the same constraint for long coding tasks: agents "must work in discrete sessions, and each new session begins with no memory of what came before" ([Anthropic, 2025](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)). The post describes four parts.
+
+- A task service where engineers define workflows as configuration and Markdown prompts. The configuration lists the states, the allowed transitions and which steps need an engineer.
+- A dispatch loop that periodically finds ready tasks and starts a Codex turn with the instructions for the task's current state.
+- A cloud execution API with repository and observability access, run under a service identity so permissions can be scoped.
+- Event subscriptions that wake a waiting task on a review comment, a failed CI check or a completed deployment.
+
+See [event-driven agent routing](../patterns/agent-design/event-driven-agent-routing.md) and [PR-subscribed agent ownership](../patterns/agent-design/pr-subscribed-agent-ownership.md).
+
+### Layer 2: Investigation, fix and adversarial review
+
+"An alert fires when a metric crosses a threshold, but the regression may have started hours earlier", so the agent first finds when the metric began to move. It then compares groups of requests to see whether similar requests got slower or the mix shifted toward slow ones, and only then checks deployments and flag changes and reads code ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)).
+
+Early agents "sometimes stopped at the first plausible explanation they found, and some of those diagnoses turned out to be wrong". A separate Codex session now tries to disprove the diagnosis, testing counterfactuals such as whether unexposed requests stayed healthy ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)).
+
+- OpenAI "graded 70% as accurate, with 30% needing further refinement or not fully establishing causality" across 100 root cause suggestions. The authors graded their own system, gave no sampling method and did not say whether the 100 came before or after adversarial review. The figure does not show that the review works.
+- On ORCA-bench, the best of five frontier agents reaches 25.3% RCA accuracy on Medium tasks and 10.0% on Hard. Those tasks start from user-facing reports in a curated six-day testbed, so the numbers are not comparable with OpenAI's ([Gong et al., 2026](https://arxiv.org/abs/2607.28545v3)).
+- Across 1,675 OpenRCA runs, hallucinated data interpretation and incomplete exploration "persist across all models regardless of capability tier" ([Kim et al., 2026](https://arxiv.org/abs/2602.09937v2)); see [observability legible to agents](../observability/observability-legible-to-agents.md).
+
+Fixes are the weaker step. "Getting fixes right has been harder than finding the cause", and agent changes can be "more complicated than necessary or introduce new issues", so each fix also gets an adversarial review. An engineer decides on the merge. Some fixes need an engineer who knows the service to weigh a trade-off, since "adding a cache might improve performance but introduce stale data" ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)). On SWE-fficiency, agents reached on average less than 0.23 times the expert speedup across 498 optimization tasks ([Ma et al., 2025](https://arxiv.org/abs/2511.06090v3)).
+
+### Layer 3: Recovery check
+
+After an engineer deploys the fix, the workflow wakes an agent to check whether performance has returned to its earlier baseline ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)).
+
+| Outcome | What the agent does |
+|---|---|
+| Back to baseline | Marks the task resolved |
+| Partial recovery | Resolves the original regression and opens a new task for the remaining slowdown, "which may have a different cause" |
+| No improvement | Records what happened and sends the regression back for investigation |
+
+The post gives no observation window, no threshold, no traffic-mix correction and no bound on returns to investigation. These four additions are this site's recommendations, not OpenAI's.
+
+- Fix the window and threshold when the task reaches fix proposed, before post-deploy data exists, so the agent cannot fit them to the result.
+- Compare against traffic the fix did not touch. Metric regressions come from "changes in user population" and telemetry loss as well as product changes ([Pool et al., 2020](https://arxiv.org/abs/2006.12793v1)). A baseline read can reflect load, not the fix. That inference about recovery checks is this page's, not Lumos's.
+- Add a fourth outcome, cannot tell, that keeps the task open and widens the window. [Per-change deploy monitors](../verification/per-change-deploy-monitors.md) explain why attribution is weaker than detection.
+- Cap the returns to investigation, then hand the task to an engineer.
+
+### Layer 4: Testing the agents
+
+Investigation skills are backtested against past incidents. Each case starts "with a fresh Codex investigator and the original signal, stripped of details that might give away the answer". The agent "cannot use saved memories (notes from earlier investigations), read the incident writeup, or see results from previous runs". Timing and blame are scored separately. "An agent can get the timing right and still blame the wrong deployment." A separate grader scores handoff summaries on saved task snapshots. A daily agent reads recent run logs for tool failures and access errors, and creates a task when the same error blocks several investigations ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)). See [incident-to-eval synthesis](../verification/incident-to-eval-synthesis.md).
+
+## Triggers and constraints
+
+An alert opens the task, events wake it, and engineers hold the merge and deploy steps. The post lists four items as work in progress, so do not treat them as shipped: synthetic performance tests before review, comparing proposed fixes with merged ones, shipping low-risk fixes with no human, and detecting slowdowns when no alert fires.
+
+## Multi-tool coverage
+
+The workflow is tool-agnostic. OpenAI runs Codex turns, but the task record, dispatch loop and subscriptions need nothing Codex-specific.
+
+## Why it works
+
+A session starts without memory, while some work has to wait for a person or a deployment. A task record lets any later session or engineer resume, and subscriptions mean an agent does not have to keep running during the wait. Requiring a recovery check before the resolved state means a merged PR does not end the work, and the partial-recovery case gets a new task instead of a closed ticket with the slowdown still live. The separate reviewer does not inherit the investigator's commitment to the first plausible cause. The support is OpenAI's anecdote and coding-benchmark evidence on separate critics ([Zhang et al., 2026](https://arxiv.org/abs/2610.34577v1)), not a controlled root-cause ablation. See [separate critic over self-recheck](../verification/separate-critic-over-self-recheck.md).
+
+## When this backfires
+
+- Alert volume is low, and a ticket with a recovery reminder gets most of the value.
+- Alerts are noisy, telemetry expires before the recovery check, or releases ship many changes at once with no flags and no unexposed group. The counterfactual tests cannot run, and the loop opens tasks on noise.
+- Traffic shifts by hour or season. A before-and-after comparison can mark a regression recovered because load fell, or send a good fix back because load rose.
+- Review capacity is saturated. OpenAI says "the bottleneck may be waiting for an engineer to review and merge the fix" and states no merged-fix count.
+- The fix needs an architectural trade-off. The diagnosis helps, but the agent's patch may not.
+
+## Example
+
+An agent traced failing ChatGPT conversations to errors in image downloads and marked the cause as found. The reviewer session noticed that the internal service responsible for locating files had already recovered while image requests were still failing. The diagnosis did not explain the continuing failures, so the reviewer reopened the investigation ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)).
+
+## Key Takeaways
+
+- Check alert quality, telemetry retention, change attribution, volume and review capacity first.
+- Keep state in a task record outside any session and wake it on events.
+- Do not close a regression at merge. Set the recovery window, threshold and baseline correction up front, and add a cannot-tell outcome and a cap on returns.
+- Treat 70% as the vendor's self-graded number. The fix step is the weak one.
+- Backtest investigators on past incidents with the answer hidden.
+
+## Related
+
+- [Auto-Triage Workflow: Bug-Monitoring Agent that Connects Related Reports and Opens Fix PRs](auto-triage-workflow.md) — the alert-to-fix-PR chain that ends at the PR or an owner tag
+- [Self-Healing Production Agent](../patterns/agent-design/self-healing-production-agent.md) — post-deploy regression detection and autofix PR
+- [Per-Change Deploy Monitors](../verification/per-change-deploy-monitors.md) — per-PR deploy verdicts and why attribution is weaker than detection
+- [PR-Subscribed Agent Ownership](../patterns/agent-design/pr-subscribed-agent-ownership.md) — event wake on review comments and CI failures
+- [Incident Log Investigation Skill: Parallel Queries](incident-log-investigation-skill.md) — the telemetry side of the investigation stage
 
 ---
 
