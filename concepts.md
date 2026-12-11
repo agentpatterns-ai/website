@@ -1059,6 +1059,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Code Cleanliness as an Agent Cost Lever](token-engineering/code-cleanliness-agent-cost-lever.md)
 - [Cost-Quality Pareto Measurement for Agent Configurations](token-engineering/cost-quality-pareto-measurement.md)
 - [GitHub's Copilot Cost Levers at Constant Task Quality](token-engineering/copilot-cost-levers-fixed-quality.md)
+- [Measure Agent Cost Levers on Whole Sessions](token-engineering/whole-session-cost-lever-measurement.md)
 - [Observed-Pass Token Accounting for Post-Success Agent Spend](token-engineering/observed-pass-token-accounting.md)
 - [Per-Environment Cost Policy from Agent Traces](token-engineering/per-environment-cost-policy.md)
 - [Pricing a Context Change Across the Cache-Read Range](token-engineering/cache-price-range-context-evaluation.md)
