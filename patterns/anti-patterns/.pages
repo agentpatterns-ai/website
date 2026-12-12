@@ -18,6 +18,7 @@ nav:
       - belief-inertia-after-tool-map-drift.md
       - experience-rot-silent-tool-changes.md
       - memory-induced-tool-drift.md
+      - unintended-long-term-state-poisoning.md
       - tool-graph-memory-as-next-tool-guidance.md
       - compliance-trap-conflicting-memory.md
       - assuming-loaded-skills-stay-enforced.md

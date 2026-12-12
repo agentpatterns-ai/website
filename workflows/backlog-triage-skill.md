@@ -127,3 +127,4 @@ Vercel then produced an implementation, and Lars Grammel merged [PR #18033](http
 - [Trigger-Level Gating for Autonomous Agent Intake](../patterns/agent-design/trigger-level-agent-intake-gating.md) — authorization at the intake boundary
 - [Issue Requirements Preprocessing](../patterns/agent-design/issue-requirements-preprocessing.md) — requirement reconstruction by the executor
 - [Continuous Triage: Automating Issue Classification with AI Workflows](continuous-triage.md) — event-driven issue analysis
+- [When an Agent May Close Backlog Issues Without a Person](agent-issue-closing-bar.md) — when a bot may close without a maintainer

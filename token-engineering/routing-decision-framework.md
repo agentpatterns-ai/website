@@ -42,7 +42,7 @@ The four signals that practitioner sources converge on ([Merge.dev — LLM Routi
 
 - Task complexity — how hard the task is on average, and the variance across tasks. Wide variance pulls you toward [Cost-Aware Agent Design](cost-aware-agent-design.md); flat distributions don't need tier routing at all.
 - Blast radius — what a wrong route costs. Read-only exploration tolerates a cheap-tier miss; writes against production do not. Blast-radius framing comes from the [Pattern Selection Map](../patterns/selection-map.md) axis legend.
-- Latency tolerance — synchronous IDE work has a tight budget; deferrable bulk runs (overnight evals, refactors, doc refreshes) belong in [batch APIs at 50% discount](index.md#right-time--temporal-routing) rather than tier routing.
+- Latency tolerance — synchronous IDE work has a tight budget; deferrable bulk runs (overnight evals, refactors, doc refreshes) belong in [batch APIs at 50% discount](index.md#right-time-temporal-routing) rather than tier routing.
 - Cost ceiling — the absolute spend cap. A team without a ceiling will not invest in routing; a team that has one needs the [per-plugin token-cost attribution](../observability/plugin-token-cost-attribution.md) before any router decision is trustworthy.
 
 The matrix sorts by signal and quotes no prices. Fill the cost ceiling from your vendor's published prices.

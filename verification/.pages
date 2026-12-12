@@ -12,6 +12,7 @@ nav:
       - black-box-agent-risk-scoring.md
       - decomposed-red-teaming-agent-monitors.md
       - overeager-behavior-elicitation-scope-trap-fragments.md
+      - continuation-audits-agent-overeagerness.md
       - side-effect-aware-agent-evaluation.md
       - grade-agent-outcomes.md
       - pass-at-k-metrics.md
@@ -132,6 +133,7 @@ nav:
       - minimum-cost-evidence-selection.md
       - baseline-aware-test-evaluation-issue-resolution.md
       - bug-discriminating-validation-evidence.md
+      - confirm-flaky-test-fix-later-runs.md
       - release-note-edge-inputs-migration-gates.md
       - test-suite-after-refinement-turn.md
       - cut-point-replay-agent-regression-tests.md

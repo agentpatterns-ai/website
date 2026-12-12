@@ -11,7 +11,7 @@ aliases:
   - codified effort and escalation policy
   - default-cheap effort policy
   - escalate-on-evidence routing policy
-last_reviewed: 2026-07-03
+last_reviewed: 2026-12-12
 maturity: adopted
 ---
 
@@ -31,7 +31,7 @@ Three rules, written once into `CLAUDE.md`, `AGENTS.md`, or the settings file:
 
 ## The high-effort trap
 
-Reaching for the top effort level is a signal to check, not a default. `max` runs with no constraint on token spending ([Claude Code — model configuration](https://code.claude.com/docs/en/model-config)), and reasoning tokens are billed and add latency in proportion to length. Continuous maximum effort scored 53.9% against 63.6% for uniform-high reasoning on Terminal Bench 2.0, losing to timeouts ([LangChain, 2026](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/)). When a cheaper model needs its highest effort to match a flagship, the flagship at moderate effort may be both cheaper and better — so treat the reach for `max` as the prompt to re-check routing, not the answer. Raising effort only pays where the model has headroom below its ceiling and the failure is a reasoning failure ([Mehta, 2026](https://arxiv.org/abs/2607.02436v1)); it is otherwise the [reasoning-overuse](../patterns/anti-patterns/reasoning-overuse.md) anti-pattern.
+Reaching for the top effort level is a signal to check, not a default. `max` runs with no constraint on token spending ([Claude Code — model configuration](https://code.claude.com/docs/en/model-config)), and reasoning tokens are billed and add latency in proportion to length. Continuous maximum effort scored 53.9% against 63.6% for uniform-high reasoning on Terminal Bench 2.0, losing to timeouts ([LangChain, 2026](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/)). When a cheaper model needs its highest effort to match a flagship, the flagship at moderate effort may be both cheaper and better — so treat the reach for `max` as the prompt to re-check routing, not the answer. Anthropic's model-selection guide on claude.dev says "Before you move models, try adjusting your effort level." ([Which Claude model should you build with?](https://claude.dev/blog/which-claude-model-should-you-build-with/)). For work already past `high`, the same guide says "If you're past `high`, test the next model up at a lower effort instead." Raising effort only pays where the model has headroom below its ceiling and the failure is a reasoning failure ([Mehta, 2026](https://arxiv.org/abs/2607.02436v1)); it is otherwise the [reasoning-overuse](../patterns/anti-patterns/reasoning-overuse.md) anti-pattern.
 
 ## Why it works
 

@@ -170,6 +170,7 @@ Result: when a new issue opens, the workflow runs the classifier prompt against 
 - [GitHub Models in Actions](../tools/copilot/github-models-in-actions.md)
 - [Safe Outputs Pattern](../security/safe-outputs-pattern.md)
 - [AI-Powered Vulnerability Triage](ai-powered-vulnerability-triage.md)
+- [When an Agent May Close Backlog Issues Without a Person](agent-issue-closing-bar.md) — the conditions for the closing step
 - [QA Session to Issues Pipeline](qa-session-to-issues-pipeline.md)
 - [Agent Composition Patterns](../patterns/multi-agent/agent-composition-patterns.md)
 - [Continuous AI (Agentic CI/CD)](continuous-ai-agentic-cicd.md)

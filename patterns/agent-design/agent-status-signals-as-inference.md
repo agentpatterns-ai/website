@@ -80,5 +80,6 @@ Every entry describes a situation the inbound message can be in. None describes 
 - [Tool Preamble: User-Visible Status Updates Before Tool Calls](tool-preamble-status-update.md) — the same-path case, where the working model writes its own preface
 - [Long-Running Agents: Durability and Resumability Across Sessions](long-running-agents.md) — the durations that widen the window for catching a signal out
 - [Steering Running Agents: Mid-Run Redirection and Follow-Ups](steering-running-agents.md) — the control a reader reaches for once a signal says to intervene
+- [Detecting Finished Agent Turns That Still Wait on a Question](detect-turns-that-end-in-a-question.md) — the case where a finished status hides a question written in prose
 - [Chat-Platform Agent Delegation: Invoking Cloud Coding Agents from Team Channels](../../workflows/chat-platform-agent-delegation.md) — the surface these signals render in
 - [Transcript-Measured Review Coverage](../../verification/transcript-measured-review-coverage.md) — measuring what an agent did against what it reported

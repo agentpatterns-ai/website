@@ -86,3 +86,4 @@ The paper ran its T5 design on the Pi harness: Pi's permission chain plus the en
 - [Agent Network Egress Policy](agent-network-egress-policy.md) — the out-of-policy block that turns P4 from bypassed to prevented
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md) — sorting safeguards by where they are evaluated
 - [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md) — layering independent mechanisms
+- [Gateway-Side Check for Loaded Organization Settings](gateway-loaded-settings-check.md) — one request-path check, with its coverage undocumented

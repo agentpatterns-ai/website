@@ -28,6 +28,7 @@ nav:
       - skill-misevolution-lifecycle-gates.md
       - trajectory-poisoning-promoted-skills.md
       - trojan-hippo-memory-attack.md
+      - shared-memory-write-path-reconciliation-leak.md
       - unbounded-consumption-resource-bounds.md
       - behavior-based-token-misuse-detection.md
       - workspace-topology-injection-attack-vector.md
@@ -137,6 +138,7 @@ nav:
       - explanation-bound-tool-execution.md
       - exact-limits-in-code-judgment-in-model.md
       - fail-closed-remote-settings-enforcement.md
+      - gateway-loaded-settings-check.md
       - gate-agent-writes-to-executable-config.md
       - intent-governed-tool-authorization.md
       - leave-one-out-permission-testing.md

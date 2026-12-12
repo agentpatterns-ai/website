@@ -19,6 +19,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Sub-Agents](sub-agents.md) — Ephemeral, isolated agents for focused task execution
 - [Claude Code Subagent Model Fallback: What Carries Down](subagent-fallback-carry-over.md) — From v2.1.330, agents with no model and forks started by a subagent on a fallback run on it; how to check each agent's model
 - [Claude Code /status Diagnostics for Broken and Ignored Config](status-config-diagnostics.md) — From 2.1.327, `/status` lists broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings and dead hook matchers
+- [Claude Code 64 KB Frontmatter Limit for Skills and Agents](frontmatter-size-limit.md) — From 2.1.340, project and plugin skills, commands and agents with over 64 KB of frontmatter do not load; check size in CI and required names before headless runs
 - [Agent Teams](agent-teams.md) — Coordinated multi-agent sessions with shared task lists
 - [Agent View](agent-view.md) — Dispatch-attach-monitor surface for parallel background sessions, with blocked-on-input as a first-class state
 - [Auto Mode](auto-mode.md) — Classifier-based permission gating for unattended execution
@@ -49,6 +50,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [PowerShell Tool](powershell-tool.md) — Native Windows shell for Claude Code via PowerShell instead of Git Bash
 - [Skill disallowed-tools Frontmatter](skill-disallowed-tools.md) — Skill-layer tool denial: remove tools from the model while a skill is active, the deny-side complement to allowed-tools
 - [Local Plugin Scaffolding (`claude plugin init`)](local-plugin-scaffolding.md) — Auto-load plugins from `.claude/skills/<name>/.claude-plugin/plugin.json` and scaffold the layout in one command — when the manifest earns its keep over a loose skill, and when it does not
+- [When Marketplace Listing Edits Reach Installed Claude Code Plugins](marketplace-listing-edits-installed-plugins.md) — From 2.1.340, most third-party listing edits reach you only with a new plugin version or a reinstall
 - [Mods](mods.md) — Plugin code that runs inside Claude Code's process: it can draw panes, rewrite events, and approve a call a `PreToolUse` hook blocked, which decides when to pick one over a settings hook
 - [In-Session Transcript Search](transcript-search.md) — Claude Code's Ctrl+O transcript mode plus `/`, `n`, `N` turns a long session transcript into a navigable index — the in-session counterpart to offline transcript analysis
 - [/code-review Default Scope](code-review-local-scope.md) — Since 2.1.329 a no-target review covers the whole branch on most models, though the local-review page words the base differently

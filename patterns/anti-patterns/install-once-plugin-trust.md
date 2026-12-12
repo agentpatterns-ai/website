@@ -90,3 +90,4 @@ Nothing there reads as hostile, which is the point. The event name is ordinary, 
 - [Skill Supply-Chain Poisoning](../../security/skill-supply-chain-poisoning.md) — the registry-delivered variant that targets in-context learning rather than the hook runner
 - [External Artifacts Treated as Data, Not Adversarial Input](external-artifacts-as-data.md) — the general form of the mental-model failure
 - [Tool Signing and Signature Verification for Agents](../../security/tool-signing-verification.md) — binding payloads to a verifiable publisher identity
+- [When Marketplace Listing Edits Reach Installed Claude Code Plugins](../../tools/claude/marketplace-listing-edits-installed-plugins.md) — which publisher edits wait for a new version or a reinstall

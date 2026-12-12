@@ -114,3 +114,4 @@ It silently forces bubblewrap, overriding `sandbox.enabled: false`: setting `CLA
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](credential-free-agent-subprocesses.md)
 - [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md)
 - [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md)
+- [Agent Cleanup That Stops Only the Processes It Started](../patterns/agent-design/process-ownership-cleanup.md)

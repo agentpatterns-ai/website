@@ -82,6 +82,7 @@ Effort has limits as a lever: disabling reasoning does not reliably cut cost, be
 ## Related
 
 - [Token Reduction Mistaken for Cost Reduction](../patterns/anti-patterns/token-reduction-not-cost-reduction.md) — billed-cost evidence that tokens removed and dollars saved diverge on a cached agent
+- [Checks Before Calling One Agent Setup Cheaper than Another](agent-cost-comparison-checks.md) — what to verify before a cost gap between two setups counts
 - [Validating Token-Optimized Formats Inside Agentic Loops](../context-engineering/validate-token-optimized-formats-in-agentic-loops.md) — the same single-turn-to-loop shrinkage for tool-schema formats
 - [The Four Terms That Decide What an Agent Task Costs](four-term-agent-cost-model.md) — turns, cache-read share and price, the terms this page's levers move
 - [Pricing a Context Change Across the Cache-Read Range](cache-price-range-context-evaluation.md) — price a context change at both ends of the cache discount

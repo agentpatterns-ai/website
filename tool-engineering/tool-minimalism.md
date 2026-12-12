@@ -9,7 +9,7 @@ tags:
   - instructions
   - tool-agnostic
   - tool-engineering
-last_reviewed: 2026-08-19
+last_reviewed: 2026-12-12
 maturity: established
 ---
 
@@ -33,6 +33,8 @@ Redundancy is a liability, not a safety net. When two tools can accomplish the s
 Anthropic's engineering team reaches the same conclusion from the tool-authoring side: "When tools overlap in function or have a vague purpose, agents can get confused about which ones to use," and "Too many tools or overlapping tools can also distract agents from pursuing efficient strategies." [Source: [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents)]
 
 A controlled study reinforces the direction empirically. Across 102 tasks against a 100-tool menu, filtering each step's visible tools down to the causally necessary options matched the strongest baseline's task-success rate while cutting token cost by roughly 90% — restricting the menu did not trade away success. [Source: [ToolChoiceConfusion: Causal Minimal Tool Filtering for Reliable LLM Agents](https://arxiv.org/abs/2606.06284v1)]
+
+Specialization by subtraction removes the tool definitions a deployment rarely uses. On 50 Terminal-Bench tasks it cut Claude Code charges by 24.2% with 78.0% completion, and on 24 held-out SWE-bench Verified tasks it cut Codex charges by 23.2%, with 56.3% completion for the specialized setup and 54.2% for the original. On 20 SWE-bench Pro tasks a Claude Code configuration cost 15.0% less and completed 95.0% of runs, where the original completed 97.5%; the paper says its 95% cost interval includes both an increase and a reduction. [Source: [arXiv 2612.08852](https://arxiv.org/abs/2612.08852v1)]
 
 LangChain's account of monday.com's Sidekick agent reports the cost in production: overlapping tool descriptions degraded tool selection, and tool schemas consumed context every turn. The team's answer was decomposition: an orchestrator routes work to specialized subagents, each with a smaller toolset, behind a permission-aware context layer and sandboxed execution. [Source: [Building monday.com Sidekick: why capable agents need more than just tools](https://www.langchain.com/blog/building-monday-com-sidekick-why-capable-agents-need-more-than-just-tools)]
 

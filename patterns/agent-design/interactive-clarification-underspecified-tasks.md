@@ -73,6 +73,14 @@ Not every gap needs a blocking question. Decide on the cost of being wrong:
 
 This maps to the [agent pushback protocol](agent-pushback-protocol.md) — pushback gates on request quality, clarification gates on information completeness. When [steering a running agent](steering-running-agents.md) mid-task with underspecified follow-ups, the same heuristic applies.
 
+## Actions queued behind the question
+
+A model can plan several actions in one reply, one of them a question. Claude Code 2.1.345 (December 10, 2026) changed that case: after Claude asks a question, "other actions that it had planned in the same reply no longer run, and Claude decides again with your answer" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).
+
+The entry gives no reason; the reading below is this page's own. A write, delete, or push planned before the answer may rest on the assumption the question was about, and the answer can reject it. The drop also takes independent read-only actions, which the agent plans again.
+
+A harness builder can make the same choice and replan once the answer arrives. The source covers Claude Code only, so it is one harness's behavior, not a shared rule.
+
 ## Performance reality
 
 The 74% improvement is the peak result (Claude Sonnet 3.5, synthetic underspecification). Caveats:
@@ -100,6 +108,7 @@ The agent resolved the navigational ambiguity (which file, which bug) independen
 - Fewer, targeted questions outperform broad ones — integration quality matters more than extraction quantity
 - Match strategy to reversibility: surface assumptions for low-cost decisions, block for high-cost ones
 - Stronger models gain more from interactivity — the bottleneck shifts from detection to integration as capability scales
+- Claude Code 2.1.345 drops the other actions planned beside a question and replans with the answer
 
 ## Related
 

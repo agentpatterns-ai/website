@@ -171,6 +171,7 @@ When per-worktree initialization costs more than the parallelism returns. Each w
 
 - [The Ralph Wiggum Loop](../loop-engineering/ralph-wiggum-loop.md)
 - [Agent Backpressure](../patterns/agent-design/agent-backpressure.md)
+- [Agent Cleanup That Stops Only the Processes It Started](../patterns/agent-design/process-ownership-cleanup.md)
 - [Agent Handoff Protocols](../patterns/multi-agent/agent-handoff-protocols.md)
 - [Single-Branch Git for Agent Swarms](single-branch-git-agent-swarms.md)
 - [Sub-Agents for Fan-Out Research and Context Isolation](../patterns/multi-agent/sub-agents-fan-out.md)

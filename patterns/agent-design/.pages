@@ -144,6 +144,7 @@ nav:
       - steering-running-agents.md
       - tool-preamble-status-update.md
       - agent-status-signals-as-inference.md
+      - detect-turns-that-end-in-a-question.md
       - verification-gated-agent-autonomy.md
       - capability-declarations-for-agent-actions.md
       - consequence-aware-approval.md
@@ -235,6 +236,7 @@ nav:
       - per-run-budget-reservation.md
       - per-tool-extended-reasoning-opt-in.md
       - planning-stage-preconditions.md
+      - process-ownership-cleanup.md
       - progressive-spend-threshold-alerting.md
       - reasoning-budget-allocation.md
       - reasoning-effort-over-tool-scaffolding.md

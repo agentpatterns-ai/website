@@ -139,3 +139,4 @@ Run `/list-agents`, also available as `/peers`. An unrecognized command means th
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](../../security/authority-confusion-untrusted-context.md) — the invariant the inbound contract implements
 - [Agent View](../../tools/claude/agent-view.md) — watching many sessions from one place, which reports to you rather than between sessions
 - [Peer Refusal as a Coordination Control](../anti-patterns/peer-refusal-as-coordination-control.md) — why a delivered message still binds nothing, and what to put in its place
+- [Agent Handoff Binding for Identity, Workspace and Approval](../multi-agent/handoff-binding-identity-workspace-approvals.md) — traced cases where a delivered message led to a misattributed reply, an unexpected workspace, or a mismatched approval mode

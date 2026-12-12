@@ -37,6 +37,25 @@ Skill hooks support all hook event types, including `PreToolUse`, `PostToolUse`,
 
 The `/hooks` menu shows skill-registered hooks with a `Session` label, which sets them apart from project and user-level settings hooks ([changelog v2.1.75](https://code.claude.com/docs/en/changelog)).
 
+## Approvals from skill hooks in auto mode
+
+In Claude Code 2.1.345 and later, auto mode ignores an approval from a hook that ships in a skill, command or agent. The changelog says: "Changed auto mode to ignore approvals from hooks of skills, commands and agents; hooks in your settings and plugins can still approve" ([changelog 2.1.345](https://code.claude.com/docs/en/changelog#2-1-345)). A `PreToolUse` hook that returns `"allow"` normally "skips the permission prompt" ([hooks reference](https://code.claude.com/docs/en/hooks#pretooluse-decision-control)).
+
+Both guardrails on this page, `/careful` and `/freeze`, return `deny`. The changelog entry names approvals only and does not say whether it changes denials. Test a denying skill hook in auto mode before you rely on it.
+
+The changelog sorts hooks by where they ship. Mapped onto hook locations (a reading of its wording, not a statement in the hooks reference), it gives this table:
+
+| Where the hook is defined | Scope or lifetime ([locations](https://code.claude.com/docs/en/hooks#hook-locations), [skills and agents](https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents)) | Approval in auto mode, per the changelog |
+|---|---|---|
+| Skill frontmatter | Until you exit or run a command such as `/clear` or `/resume` | Ignored |
+| Subagent frontmatter | While that subagent is running | Ignored |
+| Settings file | All your projects, or a single project | Can still approve |
+| Plugin `hooks/hooks.json` | While the plugin is enabled | Can still approve |
+
+Moving an approving hook out of a skill widens its reach. That follows from the table above and is not stated in the changelog. A skill hook is registered only while the skill's hooks are. A settings hook has the scope in the table, so narrow it with the hook's `if` field, which takes a permission rule such as `"Bash(git *)"` ([hooks reference](https://code.claude.com/docs/en/hooks#common-fields)). The moved hook still yields to rules: "Deny and ask rules are still evaluated regardless of what the hook returns" ([hooks reference](https://code.claude.com/docs/en/hooks#pretooluse-decision-control)).
+
+The changelog says hooks in plugins can still approve, so a plugin's `hooks/hooks.json` hooks can approve in auto mode. That is a reading of the entry. The changelog does not say how it treats hooks in the frontmatter of a skill or agent that a plugin ships.
+
 ## When to use on-demand versus always-on
 
 | Scenario | On-demand (skill hook) | Always-on (`settings.json`) |
@@ -155,6 +174,7 @@ When the skill finishes, the hook is removed. No cleanup required.
 - Session-sourced hooks appear with a `Session` label in the `/hooks` menu, distinct from project and user settings hooks
 - The tradeoff: on-demand hooks require the engineer to invoke the skill; always-on hooks enforce without relying on that discipline
 - Use on-demand hooks for context-specific restrictions; use always-on hooks for universal team standards
+- In auto mode on Claude Code 2.1.345 or later, a skill, command or agent hook's approval is ignored; hooks in settings and plugins can still approve. Move an approving hook there, and test a denying one
 
 ## Related
 

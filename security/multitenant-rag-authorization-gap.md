@@ -139,3 +139,4 @@ The pre-filter restricts candidates before scoring. The post-filter catches ANN 
 - [Enterprise Agent Hardening](enterprise-agent-hardening.md)
 - [Task-Based Access Control with Hybrid Inspection](task-based-access-control-hybrid-inspection.md)
 - [Prompt Injection: A First-Class Threat to Agentic Systems](prompt-injection-threat-model.md)
+- [Write-Path Reconciliation Leak in Shared Agent Memory](shared-memory-write-path-reconciliation-leak.md)
