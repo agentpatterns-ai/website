@@ -57,7 +57,7 @@ On a default macOS login, the file the changelog names is the fallback, not the 
 |---|---|---|
 | File-tool refusal and Bash ask (2.1.326) | File-tool writes, and "more commands" that reach the file | The two changelog entries only |
 | Sandbox protected paths | Writes by a command already running inside the sandbox | Sandboxing docs, which name the `.credentials.json` credential store |
-| Credential read protection | Reads by sandboxed commands, for the files you list | Sandboxing docs: "There is no built-in credential deny list, so only the files and variables you list are restricted." |
+| Credential read protection | Reads by sandboxed commands. From 2.1.341, on macOS, Linux and WSL2, a default list hides "Its sign-in token files" for Claude Code ([hidden credential locations](sandbox-hidden-credential-locations.md)). Earlier versions do not apply the list. Some Claude Desktop sessions leave the locations readable. | Sandbox reference: "On macOS, Linux, and WSL2, the sandbox hides these credential locations from sandboxed commands by default." "Requires Claude Code v2.1.341 or later." ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)) |
 
 [Credential-free subprocesses](credential-free-agent-subprocesses.md) cover a fourth path, the tokens in a child process's environment. They say nothing about file writes.
 
@@ -70,7 +70,7 @@ The authentication docs say "Claude Code manages `.credentials.json` through `/l
 ## When this backfires
 
 - A mode may lift it. The permission modes page lists protected-path writes as "Allowed" under `bypassPermissions`. None of the cited docs says whether the sign-in refusal follows that table.
-- The changelog does not mention reads. For sandboxed commands, the default "still allows reading credential files" ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#filesystem-isolation)), and "A `denyRead` entry doesn't stop the Read tool" ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#what-runs-outside-the-sandbox)).
+- The 2.1.326 changelog entries do not mention reads. From 2.1.341, on macOS, Linux and WSL2, sandboxed commands cannot read the sign-in token files by default, except in some Claude Desktop sessions, and the 2.1.341 changelog describes that as a change to "no longer read" saved logins ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)). The hiding has limits: "The list applies only to sandboxed commands. Claude's Read tool, unsandboxed retries, and other things that run outside the sandbox can still read these locations" ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)).
 - Another write path may exist. The permissions docs say "A write can still pass through a symlink when a directory on the way to the file is a symlink, or when a Bash or PowerShell command does the writing", and the outcome then depends on the working directories and the protected paths ([permissions docs](https://code.claude.com/docs/en/permissions#symlinks)). The docs do not say whether the sign-in refusal applies to those writes. With `allowNestedUserNamespaces` set to `true` on Linux or WSL2, the sandbox docs say "don't rely on protected paths".
 - The Bash side asks and does not refuse, so an approved prompt lets the command through.
 - A Keychain or environment-credential setup may have no file to guard.
@@ -107,11 +107,12 @@ The setting "affects sandboxed Bash commands only". The Read tool follows permis
 
 - Read the two entries literally. File tools refuse, Bash asks, and neither entry names a threat, a file list or a mode.
 - Test per mode and in unattended runs. The documents list `bypassPermissions` as allowing protected-path writes and leave the sign-in refusal unreconciled with that.
-- By default a sandboxed command can read the token until you list it under `sandbox.credentials`. The Read tool follows permission rules, so add a `Read` deny rule too.
+- From 2.1.341, on macOS, Linux and WSL2, a sandboxed command cannot read the sign-in token files by default, except in some Claude Desktop sessions. On earlier versions, list the file under `sandbox.credentials`, which 2.1.187 added. The Read tool follows permission rules, so add a `Read` deny rule too.
 
 ## Related
 
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](credential-free-agent-subprocesses.md) — the environment path that this page leaves out
 - [Protecting Sensitive Files from Agent Context Access](protecting-sensitive-files.md) — read-side deny rules and hooks
 - [Sandbox Credential Masking](sandbox-credential-masking.md) — the option when a tool must use the credential
+- [Sandbox Hidden Credential Locations: Opt a Login Back In](sandbox-hidden-credential-locations.md) — the default list that hides the sign-in token files from sandboxed commands
 - [A Containment Floor for Agent Self-Configuration](agent-self-config-field-classes.md) — refusing a write inside the tool that performs it

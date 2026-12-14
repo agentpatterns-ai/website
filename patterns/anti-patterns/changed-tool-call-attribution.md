@@ -11,7 +11,7 @@ aliases:
   - intent-execution correspondence
   - changed tool call attribution
   - tool call rewritten before execution
-last_reviewed: 2026-10-06
+last_reviewed: 2026-12-13
 maturity: emerging
 ---
 
@@ -23,7 +23,7 @@ One condition decides whether this applies to you. A command passed to a non-int
 
 ## The trap
 
-Where that condition holds, the harness rewrites correct commands and the tool result says nothing. Through Claude Code's Bash launch on Windows, "12.0% of the 7,491 exposed Bash calls change", where exposed means a heredoc, a backslash pair, or at least 1,000 characters ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The wrapper merges backslash pairs, and "the wrong action runs without any reported error for 535 of the 663 such calls that ran before IntAct" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Anthropic's own tracker carries the mechanism as an open bug ([anthropics/claude-code#98733](https://github.com/anthropics/claude-code/issues/98733)).
+Where that condition holds, the harness rewrites correct commands and the tool result says nothing. Through Claude Code's Bash launch on Windows, "12.0% of the 7,491 exposed Bash calls change", where exposed means a heredoc, a backslash pair, or at least 1,000 characters ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The wrapper merges backslash pairs, and "the wrong action runs without any reported error for 535 of the 663 such calls that ran before IntAct" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Anthropic's tracker carries the mechanism as [anthropics/claude-code#85856](https://github.com/anthropics/claude-code/issues/85856), still open on 2026-12-13. The 2.1.340 changelog entry reads "Windows: Changed how Bash commands treat backslashes, to match Git Bash" ([changelog](https://code.claude.com/docs/en/changelog#2-1-340)), and one user measured backslashes arriving intact on 2.1.345 and 2.1.346 ([comment](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7644710557)). The paper does not name the Claude Code build it replayed, so read its Windows figures as a measure of the halving path, not of a current install. A hook that works around the halving by doubling backslashes becomes the fault after that change: see [Rewriting Workaround Hooks That Outlive the Bug They Cover](stale-input-rewriting-workaround-hooks.md).
 
 Misattribution is what costs you engineering time. A judge reading the trajectory sees the agent's command and an error naming that command, so it files the failure against the model. On 102 human-labeled production failures, 56 of them caused by the path, "the all-at-once judge attributes 97 of the 102 failures to the LLM" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The agent misreads its own run the same way, reporting 665 of 949 failed runs as completed, "a false-confirmation rate of 70.1%" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)).
 
@@ -43,7 +43,7 @@ Fixing the attribution needs no new tooling. Re-parse the text you sent, with ex
 
 ## Example
 
-The bug report gives a reproduction on Windows with Git Bash ([anthropics/claude-code#98733](https://github.com/anthropics/claude-code/issues/98733)). The transcript records two and four backslashes; `od` shows what bash received.
+The bug report gives a reproduction on Windows with Git Bash, on Claude Code 2.1.286, before the 2.1.340 change ([anthropics/claude-code#98733](https://github.com/anthropics/claude-code/issues/98733), closed as a duplicate of #85856). The transcript records two and four backslashes; `od` shows what bash received.
 
 **Before — the shell receives half the backslashes:**
 
@@ -77,4 +77,5 @@ Read   t.txt   two backslashes, as sent
 - [Permission Modes as a Defense Against a Tampered Response Path (Response-Path Control Gap)](response-path-control-gap.md) — the same seam under a hostile router rather than an unmodified harness.
 - [Destructive-Failure Mechanism Attribution by Mitigation Owner (ClayBuddy Three)](destructive-failure-mechanism-attribution.md) — routes a failure to its mitigation owner; a changed call is the harness-error bucket with a concrete discriminator.
 - [Verify-Gated Completion as Admission Control](../multi-agent/verify-gated-completion-admission-control.md) — a read-only check on the completion claim, which is what a 70.1% false-confirmation rate argues for.
+- [Rewriting Workaround Hooks That Outlive the Bug They Cover](stale-input-rewriting-workaround-hooks.md) — what happens to a hook that doubled backslashes once the harness stops halving them
 - [Unix CLI as the Native Tool Interface for AI Agents](../../tool-engineering/unix-cli-native-tool-interface.md) — the single `run(command)` design whose reliability depends on the launch underneath it.

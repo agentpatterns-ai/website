@@ -86,7 +86,7 @@ fi
 }
 ```
 
-Both `permissions.deny` and the `PreToolUse` hook intercept the agent's own `Read`/`Edit` tools. Neither stops a subprocess the agent spawns — a script, test runner, or build step — from reading `.env` directly. A sandbox-layer control closes that gap: Claude Code's `sandbox.credentials` block (added in v2.1.187) stops sandboxed subprocesses, not just the agent's tools, from reading credential files and secret environment variables ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).
+Both `permissions.deny` and the `PreToolUse` hook intercept the agent's own `Read`/`Edit` tools. Neither stops a subprocess the agent spawns — a script, test runner, or build step — from reading `.env` directly. A sandbox-layer control closes that gap: Claude Code's `sandbox.credentials` block (added in v2.1.187) stops sandboxed subprocesses, not just the agent's tools, from reading credential files and secret environment variables ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). From 2.1.341, on macOS, Linux and WSL2, the sandbox also hides a default list of credential locations from sandboxed commands; see [Sandbox Hidden Credential Locations](sandbox-hidden-credential-locations.md).
 
 ## Providing sanitized summaries
 

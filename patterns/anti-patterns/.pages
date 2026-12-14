@@ -115,6 +115,7 @@ nav:
       - blind-tool-deference.md
       - silent-adoption-of-corrupted-tool-returns.md
       - changed-tool-call-attribution.md
+      - stale-input-rewriting-workaround-hooks.md
       - unsignalled-tool-failure-envelope.md
       - return-assumption-status-zero-without-action.md
       - silent-failure-mechanism-taxonomy.md

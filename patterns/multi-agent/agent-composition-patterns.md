@@ -12,7 +12,7 @@ aliases:
   - Scatter-Gather
   - Orchestrator-Worker
   - Sub-Agents Fan-Out
-last_reviewed: 2026-06-12
+last_reviewed: 2026-12-12
 maturity: established
 ---
 
@@ -196,7 +196,7 @@ Over-decomposition: coordination costs tokens. Decompose only when context limit
 
 Composition does not remove context exhaustion — it relocates it. Two failure modes recur across the four patterns:
 
-- Silent drift in chains and supervisors: each downstream agent trusts the previous output as ground truth without checking it against the original task spec. A subtly wrong artifact at step 1 compounds through step N before anyone notices ([Glen Rhodes, March 2026](https://glenrhodes.com/agent-orchestration-failure-modes-silent-drift-reconciliation-and-the-supervision-mindset-shift/); [VentureBeat, April 2026](https://venturebeat.com/infrastructure/context-decay-orchestration-drift-and-the-rise-of-silent-failures-in-ai-systems)). Add a reconciliation step that checks each handoff against the brief.
+- Silent drift in chains and supervisors: each downstream agent trusts the previous output as ground truth without checking it against the original task spec. A subtly wrong artifact at step 1 compounds through step N before anyone notices ([Glen Rhodes, March 2026](https://glenrhodes.com/agent-orchestration-failure-modes-silent-drift-reconciliation-and-the-supervision-mindset-shift/); [VentureBeat, April 2026](https://venturebeat.com/infrastructure/context-decay-orchestration-drift-and-the-rise-of-silent-failures-in-ai-systems)). Add a reconciliation step that checks each handoff against the brief. An arXiv preprint planted one false step in the first message of a four-agent pipeline on GSM-Hard math problems and ran it with four open-weight models ([arXiv 2609.32802v2](https://arxiv.org/abs/2609.32802v2)). On Qwen3-14B, sharing the full message history lifted accuracy under the fault "only from 0.231 to 0.263", while handing later agents the original problem "more than doubles" it. The test used math problems and open-weight models, not coding tasks.
 - Orchestrator context overflow in fan-out: when N workers each return multi-thousand-token findings, the orchestrator's context fills before it can reason over all results ([Qubytes, May 2026](https://qubytes.substack.com/p/fan-out-agent-pipeline-production-failure-modes)). Compress worker outputs to summaries, or use external state with reference pointers, before the orchestrator synthesizes.
 
 ## FAQ

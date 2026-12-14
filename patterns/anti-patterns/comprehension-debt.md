@@ -6,7 +6,7 @@ tags:
   - anti-pattern
   - human-factors
   - tool-agnostic
-last_reviewed: 2026-07-22
+last_reviewed: 2026-12-12
 maturity: established
 ---
 
@@ -55,6 +55,8 @@ What are the invalidation tradeoffs?"
 ```
 
 Ask for an annotated walkthrough. When you receive complex generated code, ask the agent to walk you through it rather than accepting it.
+
+In the harness-agnostic git-signoff protocol, "the agent interviews the human" before a merge, across four fixed axes: mechanics and intent, trade-offs and edge cases, boundary conditions and failure loudness, and ownership ([git-signoff, arXiv](https://arxiv.org/abs/2612.13894v1)). The paper states that the resulting attestation is not an unforgeable proof of human cognition.
 
 ## Why it accumulates
 

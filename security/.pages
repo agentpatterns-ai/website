@@ -82,6 +82,7 @@ nav:
       - network-less-container-unix-socket-egress.md
       - signed-host-mediated-agent-exits.md
       - permitted-egress-attack-surface.md
+      - pin-sandbox-helper-binaries.md
       - sandbox-rules-harness-tools.md
       - selective-network-sandbox-mode.md
       - subprocess-pid-namespace-sandboxing.md
@@ -98,6 +99,7 @@ nav:
   - "Data Protection":
       - credential-hygiene-agent-skills.md
       - credential-free-agent-subprocesses.md
+      - sandbox-hidden-credential-locations.md
       - claude-code-sign-in-file-write-refusal.md
       - browser-credential-handoff.md
       - internal-hostname-disclosure-agent-context.md
@@ -178,6 +180,7 @@ nav:
       - hook-allow-failed-permission-check.md
       - permissionrequest-rewrite-sandbox-exit.md
       - auto-mode-review-of-hook-rewritten-input.md
+      - guard-the-scripts-your-hooks-run.md
       - preskillshellcommand-hook.md
   - "Code Injection":
       - code-injection-multi-agent-defence.md

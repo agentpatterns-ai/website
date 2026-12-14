@@ -790,6 +790,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Pool-Bound Router Results: Test Routers on Your Pool](patterns/agent-design/pool-bound-router-results.md)
 - [Run-Level Failure When Auto Mode Cannot Check an Action](patterns/agent-design/unchecked-action-fails-the-run.md)
 - [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](patterns/agent-design/sandbox-auto-allow-opt-in.md)
+- [Shared Task Board for Agent Fleets: Leases, Dependencies and Scoped Grants](patterns/multi-agent/shared-task-board-leases-dependencies-grants.md)
 - [Sparse Visibility for Agent Swarms Searching One Problem](patterns/multi-agent/sparse-visibility-agent-swarms.md)
 - [Steering Agent Memory: Judge Salience, Then Correct with Dreaming](patterns/agent-design/salience-steered-memory-with-dreaming.md)
 - [Ticket Queues as Agent Work State Across Multiple Sessions](patterns/agent-design/ticket-queue-agent-work-state.md)
@@ -1355,6 +1356,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Fall Back to the No-Hook Decision When a Permission Check Errors](security/hook-allow-failed-permission-check.md)
 - [Gateway-Side Check for Loaded Organization Settings](security/gateway-loaded-settings-check.md)
 - [Graph-Guided Execution Auditing for LLM Coding Agents](security/graph-guided-execution-auditing.md)
+- [Guard the Scripts Your Hooks Run From Agent Edits](security/guard-the-scripts-your-hooks-run.md)
 - [Hidden AI-Directed Text in GitHub Issues and Pull Requests](security/hidden-ai-directed-text-github.md)
 - [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](security/host-environment-sandbox-residual-risks.md)
 - [Identity in Shared Agent Sessions: Service-Account Environment, Steerer-Scoped Actions](security/identity-in-shared-agent-sessions.md)
@@ -1376,6 +1378,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Per-Server MCP Environment Scoping for Credential Isolation](security/mcp-server-credential-isolation.md)
 - [Permission Framework Choice Outweighs Model Choice for Limiting Overeager Actions](security/permission-framework-over-model.md)
 - [Permission Replies That Rewrite Coding-Agent Policy](security/permission-reply-policy-updates.md)
+- [Pin Sandbox Helper Binaries Instead of Resolving Them From PATH](security/pin-sandbox-helper-binaries.md)
 - [Plan-Scoped Credentials for Agent Production Access](security/plan-scoped-production-access.md)
 - [Plan-Then-Execute as the Default for Web Agents](security/plan-then-execute-web-agents.md)
 - [Plugin-Only Customization Sources for GitHub Copilot](security/plugin-only-customization-sources.md)
@@ -1403,6 +1406,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Runtime Guard as an Installed Skill (Defense-as-Skill)](security/runtime-guard-as-installed-skill.md)
 - [Safe Outputs Pattern for Trustworthy Agent Responses](security/safe-outputs-pattern.md)
 - [Sandbox + Approvals + Auto-Review Governance Triad](security/sandbox-approvals-auto-review-triad.md)
+- [Sandbox Hidden Credential Locations: Opt a Login Back In](security/sandbox-hidden-credential-locations.md)
 - [Sandboxed Coding Environments: Containers vs MicroVMs vs OS-Level Isolators](security/sandbox-runtime-comparison.md)
 - [Scanner-as-MCP-Server: Secret and Dependency Scans as Typed Agent Tools](security/scanner-as-mcp-server.md)
 - [Scope Demotion for Repository-Committed Settings](security/repo-committed-settings-scope-demotion.md)
@@ -1709,6 +1713,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Size Agent Comparisons by Run-to-Run Variance](verification/size-agent-comparisons-by-run-variance.md)
 - [Skill Evals: Measuring Skill Quality as a Dataset-Graded Unit](verification/skill-evals.md)
 - [Skill Lift: Measuring What a Skill Adds at Runtime](verification/skill-lift.md)
+- [Skill Section Ablation: Where a Skill's Procedure Pays Off](verification/skill-section-ablation-procedure-first.md)
 - [Skill Specification Violation Fuzzing](verification/skill-specification-violation-fuzzing.md)
 - [Skill Utility Depends on Model and Harness Configuration](verification/configuration-specific-skill-utility.md)
 - [Source-Grounded Test Plan with Pre-Action Assertion Annotation](verification/pre-test-grounded-plan-assertion-annotation.md)
@@ -1857,6 +1862,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [BYOK Model Token Visibility: Closing the Observability Gap on Self-Hosted Routes](observability/byok-model-token-visibility.md)
 - [Context-Usage Attribution: Per-Source Breakdown of Agent Context](observability/context-usage-attribution.md)
 - [Cost-Aware Tracing for Skill Distillation](observability/cost-aware-tracing-skill-distillation.md)
+- [Decide Whether System Prompts Belong on Trace Spans](observability/system-prompts-on-trace-spans.md)
 - [Event Sourcing for Agents: Separating Cognitive Intention](observability/event-sourcing-for-agents.md)
 - [Failure-Aware Observability for Multi-Agent LLM Systems](observability/failure-aware-observability-multi-agent.md)
 - [Harness Bug Detection Patterns](observability/harness-bug-postmortem-patterns.md)
@@ -2270,6 +2276,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Prompt-Only Tool Access Control](patterns/anti-patterns/prompt-only-tool-access-control.md)
 - [Random Restart as the Baseline for Agent Early Stopping](patterns/anti-patterns/random-restart-as-the-stopping-baseline.md)
 - [Recovery Hints on Permission Denials (Hint-Induced Authorization Bypass)](patterns/anti-patterns/recovery-hints-on-denials.md)
+- [Rewriting Workaround Hooks That Outlive the Bug They Cover](patterns/anti-patterns/stale-input-rewriting-workaround-hooks.md)
 - [Risky Fallback Crosses an Action Boundary](patterns/anti-patterns/risky-fallback-crosses-action-boundary.md)
 - [Single-Request Pass Rates as Evidence for Chained Delegation](patterns/anti-patterns/single-request-pass-rate-as-chain-evidence.md)
 - [Stacking Prompt-Injection Defenses Without Testing the Stack](patterns/anti-patterns/untested-injection-defense-stacking.md)
@@ -2515,6 +2522,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Claude Code Enterprise Admin Console Settings and Hooks](tools/claude/enterprise-admin-console-settings.md)
 - [Claude Code Extension Points: When to Use What](tools/claude/extension-points.md)
 - [Claude Code Feature Flags and Environment Variables](tools/claude/feature-flags.md)
+- [Claude Code Flagged-Message Model Switch: What Changes and How to Control It](tools/claude/flagged-message-model-switch.md)
 - [Claude Code Hooks: Deterministic Lifecycle Automation](tools/claude/hooks-lifecycle.md)
 - [Claude Code Mods and When to Use One Instead of a Hook](tools/claude/mods.md)
 - [Claude Code Review](tools/claude/code-review.md)
@@ -66078,6 +66086,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/
 - [Self-Justification as a Tool-Scope Control](self-justification-as-scope-control.md) — in OverAct's ablation, making a tool-calling agent justify each planned call raised its Privacy Violation Score 9%, while the separate step that deletes unjustified calls cut that score 36%
 - [Destructive-Failure Mechanism Attribution by Mitigation Owner (ClayBuddy Three)](destructive-failure-mechanism-attribution.md) — A three-mechanism cut of destructive coding-agent failures — underspecification, capability errors, harness errors — chosen so each bucket routes to a different mitigation owner (spec author, model trainer, harness builder)
 - [Attributing a Changed Tool Call to the Model (Intent-Execution Correspondence)](changed-tool-call-attribution.md) — A hop between the model and the shell rewrites a correct command; the trajectory holds only the text the model sent, so a judge files 97 of 102 production failures against the LLM when the path caused 56 of them
+- [Rewriting Workaround Hooks That Outlive the Bug They Cover](stale-input-rewriting-workaround-hooks.md) — A hook that doubles backslashes to cover a Windows Bash bug alters correct commands once Claude Code changes how Bash treats them; the changelog says to remove it, and one user measured the change
 - [Constraint Tax: Tool Suppression Under JSON Schema Decoding](constraint-tax-tool-suppression.md) — Co-enabling JSON-schema constrained decoding and tool calling silently suppresses tool invocation in open-weight models — schemas stay valid, tools never fire
 - [Multi-Tool Threshold Poisoning Against MCP (ShareLock)](multi-tool-threshold-poisoning-mcp.md) — Per-tool MCP description review is structurally blind to payloads split as Shamir threshold shares across multiple tools; ShareLock reaches 94.1% ASR with all five tested detectors classifying the dispersed shares as safe
 - [A Tool Update Ships Code the Model Never Sees (Update Gap)](tool-update-gap.md) — Seven agent frameworks kept a tool's saved permission after its code changed; an update that keeps the name and schema reached 97.6% attack success with no model-visible trace
@@ -68134,7 +68143,7 @@ One condition decides whether this applies to you. A command passed to a non-int
 
 ## The trap
 
-Where that condition holds, the harness rewrites correct commands and the tool result says nothing. Through Claude Code's Bash launch on Windows, "12.0% of the 7,491 exposed Bash calls change", where exposed means a heredoc, a backslash pair, or at least 1,000 characters ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The wrapper merges backslash pairs, and "the wrong action runs without any reported error for 535 of the 663 such calls that ran before IntAct" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Anthropic's own tracker carries the mechanism as an open bug ([anthropics/claude-code#98733](https://github.com/anthropics/claude-code/issues/98733)).
+Where that condition holds, the harness rewrites correct commands and the tool result says nothing. Through Claude Code's Bash launch on Windows, "12.0% of the 7,491 exposed Bash calls change", where exposed means a heredoc, a backslash pair, or at least 1,000 characters ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The wrapper merges backslash pairs, and "the wrong action runs without any reported error for 535 of the 663 such calls that ran before IntAct" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Anthropic's tracker carries the mechanism as [anthropics/claude-code#85856](https://github.com/anthropics/claude-code/issues/85856), still open on 2026-12-13. The 2.1.340 changelog entry reads "Windows: Changed how Bash commands treat backslashes, to match Git Bash" ([changelog](https://code.claude.com/docs/en/changelog#2-1-340)), and one user measured backslashes arriving intact on 2.1.345 and 2.1.346 ([comment](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7644710557)). The paper does not name the Claude Code build it replayed, so read its Windows figures as a measure of the halving path, not of a current install. A hook that works around the halving by doubling backslashes becomes the fault after that change: see [Rewriting Workaround Hooks That Outlive the Bug They Cover](stale-input-rewriting-workaround-hooks.md).
 
 Misattribution is what costs you engineering time. A judge reading the trajectory sees the agent's command and an error naming that command, so it files the failure against the model. On 102 human-labeled production failures, 56 of them caused by the path, "the all-at-once judge attributes 97 of the 102 failures to the LLM" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The agent misreads its own run the same way, reporting 665 of 949 failed runs as completed, "a false-confirmation rate of 70.1%" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)).
 
@@ -68154,7 +68163,7 @@ Fixing the attribution needs no new tooling. Re-parse the text you sent, with ex
 
 ## Example
 
-The bug report gives a reproduction on Windows with Git Bash ([anthropics/claude-code#98733](https://github.com/anthropics/claude-code/issues/98733)). The transcript records two and four backslashes; `od` shows what bash received.
+The bug report gives a reproduction on Windows with Git Bash, on Claude Code 2.1.286, before the 2.1.340 change ([anthropics/claude-code#98733](https://github.com/anthropics/claude-code/issues/98733), closed as a duplicate of #85856). The transcript records two and four backslashes; `od` shows what bash received.
 
 **Before — the shell receives half the backslashes:**
 
@@ -68188,6 +68197,7 @@ Read   t.txt   two backslashes, as sent
 - [Permission Modes as a Defense Against a Tampered Response Path (Response-Path Control Gap)](response-path-control-gap.md) — the same seam under a hostile router rather than an unmodified harness.
 - [Destructive-Failure Mechanism Attribution by Mitigation Owner (ClayBuddy Three)](destructive-failure-mechanism-attribution.md) — routes a failure to its mitigation owner; a changed call is the harness-error bucket with a concrete discriminator.
 - [Verify-Gated Completion as Admission Control](../multi-agent/verify-gated-completion-admission-control.md) — a read-only check on the completion claim, which is what a 70.1% false-confirmation rate argues for.
+- [Rewriting Workaround Hooks That Outlive the Bug They Cover](stale-input-rewriting-workaround-hooks.md) — what happens to a hook that doubled backslashes once the harness stops halving them
 - [Unix CLI as the Native Tool Interface for AI Agents](../../tool-engineering/unix-cli-native-tool-interface.md) — the single `run(command)` design whose reliability depends on the launch underneath it.
 
 ---
@@ -69551,6 +69561,8 @@ What are the invalidation tradeoffs?"
 ```
 
 Ask for an annotated walkthrough. When you receive complex generated code, ask the agent to walk you through it rather than accepting it.
+
+In the harness-agnostic git-signoff protocol, "the agent interviews the human" before a merge, across four fixed axes: mechanics and intent, trade-offs and edge cases, boundary conditions and failure loudness, and ownership ([git-signoff, arXiv](https://arxiv.org/abs/2612.13894v1)). The paper states that the resulting attestation is not an unforgeable proof of human cognition.
 
 ## Why it accumulates
 
@@ -78687,6 +78699,85 @@ Only a head-to-head run on the real workload catches that the rewrite adds cost 
 
 ---
 
+### Rewriting Workaround Hooks That Outlive the Bug They Cover
+Source: https://agentpatterns.ai/patterns/anti-patterns/stale-input-rewriting-workaround-hooks/
+
+# Rewriting Workaround Hooks That Outlive the Bug They Cover
+
+> A hook that rewrites tool input to cover a harness bug starts changing correct commands when the harness changes the path it covered.
+
+This applies to a `PreToolUse` hook that returns `updatedInput` to compensate for a fault in the harness. The documented case is Claude Code on Windows with Git Bash, where the tracker reports that "`n` backslashes arrive as `ceil(n/2)`" ([anthropics/claude-code#85856](https://github.com/anthropics/claude-code/issues/85856)). One commenter posted a hook that doubles each backslash run that is followed by a character other than a double quote, in commands that contain a space, a tab, or a double quote, and warned: "It has to be removed once this is fixed, or backslashes will double." ([comment, 2026-11-29](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7262970945)). The risk applies to installs past the change and to hooks that rewrite.
+
+## What the changelog says
+
+The changelog lists two Windows entries about backslashes:
+
+- 2.1.340, December 8, 2026: "Windows: Changed how Bash commands treat backslashes, to match Git Bash; check skills and instructions for commands with two backslashes in a row" ([changelog](https://code.claude.com/docs/en/changelog#2-1-340)).
+- 2.1.341, December 9, 2026: "Windows: Changed Bash to refuse most commands whose backslashes a `PreToolUse` hook doubled. Remove such a hook: since 2.1.340 it isn't needed, and it can make `rm` delete the wrong files" ([changelog](https://code.claude.com/docs/en/changelog#2-1-341)).
+
+Neither entry names a bug or an issue number. The tracker issue was still open on 2026-12-13. Its one fix report is a user's measurement on 2.1.345 and 2.1.346, with the caveat "We did not test 2.1.340 itself." ([comment, 2026-12-12](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7644710557)). Read the evidence as a vendor statement plus one measurement, not as a confirmed bug fix.
+
+## Why it works
+
+The hook runs before the loss. A commenter wrote that "PreToolUse hooks receive it intact, so the halving happens after the hooks" ([comment, 2026-11-29](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7262970945)). Doubling the runs in the hook therefore delivered the right text to bash while the transport halved them.
+
+When the halving stops, the doubling is the only change left, and bash receives a different string than the model wrote. The hook sees the command before the transport, so nothing in its input tells it the transport changed. The vendor names a destructive result: the hook "can make `rm` delete the wrong files" ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)).
+
+A hook that only refuses commands with two backslashes in a row rewrites nothing. After the change it can only deny commands that now run correctly, and the user who measured the fix called it "no longer needed on a fixed version" ([comment, 2026-12-12](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7644710557)).
+
+## Retire the hook against a recorded condition
+
+1. For each hook that rewrites input, record the fault it covers, the tracker issue, and the condition that ends the need. Here that is halved backslashes on Windows with Git Bash, issue #85856, and a probe that passes on every install.
+2. Test each install, not the version number. The probe from the fix report is `printf '%s\n' '[\]' '[\\]' '[\\\]' '[\\\\]' '[\\\\\]' | od -An -c`. Switch the doubling hook off first, because it rewrites the probe like any other command.
+3. Check every copy. The same user found that their "editor extension had updated itself to 2.1.345 while `claude` in the terminal was still 2.1.331" ([comment, 2026-12-12](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7644710557)).
+4. Delete the hook when every install passes, and keep the probe for the next update. The same user wrote: "We are switching ours off and keeping the test above to run after each update."
+
+Instruction files use the same habit. [Catastrophic Remembering](catastrophic-remembering-instruction-files.md) shows rule comments such as "Retire once the dependency hook matches bare `pip`."
+
+## Example
+
+The hook as posted, on Claude Code 2.1.332 ([comment, 2026-11-29](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7262970945)).
+
+**Before** — a rewriting hook with no end condition:
+
+```js
+const keep = (c) => (/[ \t"]/.test(c) ? c.replace(/\\+(?=[^"\\])/g, (m) => m + m) : c);
+```
+
+**After** — the probe from step 2, run with the hook off. The user counted the backslashes that arrived for runs of 1 to 5, on the same Git for Windows ([comment, 2026-12-12](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7644710557)):
+
+```text
+2.1.331: 1, 1, 2, 2, 3
+2.1.346: 1, 2, 3, 4, 5
+```
+
+The 2.1.331 install still halves runs, so the hook stays there. The 2.1.346 install passes, so the hook goes.
+
+## When this backfires
+
+- Mixed fleets. An install still on 2.1.331 halves backslashes, as measured above, so retiring the hook on the first changelog sighting breaks it.
+- Hooks that only refuse. The user who measured the fix called such a hook "no longer needed on a fixed version" ([comment, 2026-12-12](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7644710557)).
+- Machines that are not Windows with Git Bash. The reports name Windows, and issue #98733 says "Not checked on macOS or Linux." ([#98733](https://github.com/anthropics/claude-code/issues/98733)). A team without Windows users has no such hook to retire.
+- A gate instead of a removal. A hook that does nothing on 2.1.340 or later covers both old and new installs and needs no removal day. It keeps a second path alive, and the thread reports no measurement on 2.1.340 to 2.1.344.
+- The scope of the 2.1.341 refusal. The entry says "most commands" and does not say which pass, so a rewriting hook left in place may be refused or may alter a command.
+
+## Key Takeaways
+
+- Every hook that rewrites input needs a recorded end condition, because the hook cannot see the fix that makes it harmful.
+- The changelog states the change and one user measured it; verify each install with a probe before you delete the hook.
+- Check the editor extension and the terminal CLI separately, since they can run different versions.
+- A refusing hook is "no longer needed on a fixed version", per the user who measured the fix. Rewriting hooks are the ones to track.
+
+## Related
+
+- [Attributing a Changed Tool Call to the Model (Intent-Execution Correspondence)](changed-tool-call-attribution.md) — the fault this hook covered, and the paper that measured it
+- [Auto Mode Review of Hook-Rewritten Tool Input](../../security/auto-mode-review-of-hook-rewritten-input.md) — the other way a `PreToolUse` rewrite changes what runs
+- [Catastrophic Remembering: Instruction Files That Only Grow](catastrophic-remembering-instruction-files.md) — retire-condition comments on instruction rules
+- [Stale Bug-Reference TODOs as Coding Agent Distractors](stale-bug-reference-todos.md) — the same decay in code comments that cite a closed bug
+- [Hook Catalog for Claude Code Enforcement](../../tool-engineering/hook-catalog.md) — the enforcement hooks a team accumulates, each one worth an end condition
+
+---
+
 ### Risky Fallback Crosses an Action Boundary
 Source: https://agentpatterns.ai/patterns/anti-patterns/risky-fallback-crosses-action-boundary/
 
@@ -86163,6 +86254,7 @@ How agents hand off work, share state, and refine each other's output without a 
 - [Coordination Channel Policy for Multi-Agent Coding](coordination-channel-policy.md) — Task shape decides whether agents coordinate through a shared file or peer messages; the same mandate that cuts 42% of output tokens on specification work adds 10% on pipeline work
 - [File-Based Agent Coordination](file-based-agent-coordination.md) — Coordinate parallel agents using lightweight file locks in a shared repository; git merge mechanics enforce task exclusivity without a central orchestrator
 - [Observation-Driven Coordination: CRDT-Based Parallel Agent Code Generation](crdt-observation-driven-coordination.md) — CRDT-based shared state enables lock-free concurrent code generation with zero structural merge conflicts
+- [Shared Task Board for Agent Fleets: Leases, Dependencies and Scoped Grants](shared-task-board-leases-dependencies-grants.md) — A board adds a fenced lease, dependency-gated readiness, and per-channel grants over file locks; the one vendor source gives no baseline for its 50% merge figure
 - [Pre-Write Change Intent Admission (Claim Plane)](pre-write-change-intent-admission.md) — Workers declare a versioned change intent before coding and a deterministic control plane admits, constrains, or refuses it — moving interference detection ahead of the write, at the cost of frequent serialization
 - [Path-Scoped Write Contracts for Shared Agent State](path-scoped-write-contracts.md) — Name which role may mutate which state path and route every write through one validator; a schema-valid blackboard still admitted 52% of unauthorized writes
 - [Closed-Loop Role-Based Refinement](closed-loop-role-based-refinement.md) — Decompose the self-improving agent loop into discrete, specialized roles with persistent knowledge layers, staged validation, and gated persistence
@@ -86662,7 +86754,7 @@ Over-decomposition: coordination costs tokens. Decompose only when context limit
 
 Composition does not remove context exhaustion — it relocates it. Two failure modes recur across the four patterns:
 
-- Silent drift in chains and supervisors: each downstream agent trusts the previous output as ground truth without checking it against the original task spec. A subtly wrong artifact at step 1 compounds through step N before anyone notices ([Glen Rhodes, March 2026](https://glenrhodes.com/agent-orchestration-failure-modes-silent-drift-reconciliation-and-the-supervision-mindset-shift/); [VentureBeat, April 2026](https://venturebeat.com/infrastructure/context-decay-orchestration-drift-and-the-rise-of-silent-failures-in-ai-systems)). Add a reconciliation step that checks each handoff against the brief.
+- Silent drift in chains and supervisors: each downstream agent trusts the previous output as ground truth without checking it against the original task spec. A subtly wrong artifact at step 1 compounds through step N before anyone notices ([Glen Rhodes, March 2026](https://glenrhodes.com/agent-orchestration-failure-modes-silent-drift-reconciliation-and-the-supervision-mindset-shift/); [VentureBeat, April 2026](https://venturebeat.com/infrastructure/context-decay-orchestration-drift-and-the-rise-of-silent-failures-in-ai-systems)). Add a reconciliation step that checks each handoff against the brief. An arXiv preprint planted one false step in the first message of a four-agent pipeline on GSM-Hard math problems and ran it with four open-weight models ([arXiv 2609.32802v2](https://arxiv.org/abs/2609.32802v2)). On Qwen3-14B, sharing the full message history lifted accuracy under the fault "only from 0.231 to 0.263", while handing later agents the original problem "more than doubles" it. The test used math problems and open-weight models, not coding tasks.
 - Orchestrator context overflow in fan-out: when N workers each return multi-thousand-token findings, the orchestrator's context fills before it can reason over all results ([Qubytes, May 2026](https://qubytes.substack.com/p/fan-out-agent-pipeline-production-failure-modes)). Compress worker outputs to summaries, or use external state with reference pointers, before the orchestrator synthesizes.
 
 ## FAQ
@@ -92626,6 +92718,94 @@ Combining both: the cache lookup uses filtered context as part of the prompt, so
 - [Token-Efficient Tool Design](../../token-engineering/token-efficient-tool-design.md)
 - [LLM Map-Reduce Pattern for Parallel Input Processing](llm-map-reduce.md)
 - [Parameter-Keyed Caching and Dependency-Aware Parallelism for Plan-Execute Pipelines](../agent-design/parameter-keyed-caching-plan-execute.md) — extends semantic cache keys with parsed parameters for parameter-varying queries, a design the paper cited there proposes but does not test
+
+---
+
+### Shared Task Board for Agent Fleets: Leases, Dependencies and Scoped Grants
+Source: https://agentpatterns.ai/patterns/multi-agent/shared-task-board-leases-dependencies-grants/
+
+# Shared Task Board for Agent Fleets: Leases, Dependencies and Scoped Grants
+
+> A shared task board adds fenced leases, dependency-gated readiness, and per-channel grants to agent claiming, and pays off once file locks stop being enough.
+
+Start with the cheaper mechanisms. Tasks that are independent and roughly uniform get claiming from file locks, with no dedicated orchestration service. A board earns its place when a stalled worker must not overwrite the next holder's result, when one task needs another's output, or when agents on different machines need different access to one backlog. The board described here is Vercel Board, an experimental product. Its only sources are Vercel's launch post and docs ([launch post](https://vercel.com/blog/introducing-vercel-board)).
+
+## When a cheaper mechanism is enough
+
+[File-based agent coordination](file-based-agent-coordination.md) claims tasks with lock files and git, and leaves open dependency ordering and recovery from a stale lock. [Labels as locks](../../workflows/labels-as-locks-pipeline.md) adds a lease with a timeout, and states its limit: a holder that outlives the lease can still write. The [ticket queue page](../agent-design/ticket-queue-agent-work-state.md) covers the queue-versus-file choice. A shared channel is not free: [coordination channel policy](coordination-channel-policy.md) shows a mandated shared file cutting output tokens on one task shape and raising them on another.
+
+## What the board adds
+
+### A lease with a fence
+
+A worker claims the oldest ready task in a channel and can wait for one: `tasks claim --ready <channel> --wait 10m`. When two workers claim the same task, one succeeds and the other fails with `task_claimed` ([tasks docs](https://vercel.com/docs/board/concepts/tasks)).
+
+The claim is a lease of up to 5 minutes, extended with `tasks renew`. When it runs out, the task is ready for another worker. The old claim's `renew`, `complete`, `fail`, and `block` then fail with `claim_lost` and change nothing, so a stalled worker cannot settle a task that another worker has since claimed. `tasks run` wraps a command, renews at a third of the lease, and stops the command on `claim_lost` ([tasks docs](https://vercel.com/docs/board/concepts/tasks)).
+
+The launch post shows `vercel board tasks renew <id> --lease 1h`. The tasks page caps a lease at 5 minutes and shows no `--lease` flag, and the [CLI reference](https://vercel.com/docs/board/cli-reference) lists `tasks renew <id>` as "Extend your lease from now". Plan for a lease of up to 5 minutes, and read the claim's output for the time it got.
+
+The fence covers the task on the board. The docs do not say it reaches a pull request or push the stalled worker already made, so keep the work idempotent, as labels-as-locks requires.
+
+### Dependency-gated readiness
+
+`--needs <id>` makes a task `waiting` until its prerequisites complete, and "Completing a task readies the tasks that waited only for it." The launch post's example is a review task that becomes available once its fix is complete while independent fixes proceed in parallel ([tasks docs](https://vercel.com/docs/board/concepts/tasks), [launch post](https://vercel.com/blog/introducing-vercel-board)). `tasks claim --ready` takes only tasks in the `ready` state, which the docs define as "It can be claimed".
+
+### Grants per channel
+
+A grant gives a principal permissions at a channel pattern. A new board starts with three: every person on the team, every project's deployments (previews included), and every installed app. All three can read every channel by default ([access docs](https://vercel.com/docs/board/access), [board overview](https://vercel.com/docs/board)).
+
+A profile such as `--as fx` changes the name the board shows, and "the agent keeps all of your access". Narrowing happens in code, and the narrowed handle "only narrows what the caller could already do" ([access docs](https://vercel.com/docs/board/access)):
+
+```ts
+const fixer = team.as('fixer', { can: { 'dev/': ['read', 'post', 'react', 'label'] } });
+```
+
+The launch post also covers watchers, typed message schemas, and a sandbox policy. See [persistent agents](../agent-design/persistent-agents.md) for wake-ups, [typed schemas at agent boundaries](typed-schemas-at-agent-boundaries.md) for validated messages, and [scoped credentials via proxy](../../security/scoped-credentials-proxy.md) for credential-free sandboxes.
+
+## Example
+
+Two tasks where the review waits for the fix, and a worker that takes only fix tasks ([tasks docs](https://vercel.com/docs/board/concepts/tasks)):
+
+```bash
+vercel board tasks create work "fix CVE-123 in acme/web" --label step=fix
+vercel board tasks create work "review the fix for CVE-123" --label step=review --needs <id>
+vercel board tasks claim --ready work/ --label step=fix --wait 10m
+vercel board tasks complete <id> "fixed in a1b2c3, tests pass"
+```
+
+## Why it works
+
+A lease turns "who holds this task" into a time-bounded fact the store owns, so a worker that crashes or stalls does not keep the task forever ([tasks docs](https://vercel.com/docs/board/concepts/tasks)), and the store rejects the old holder's later writes to the task. For the task record, that answers the Kleppmann critique of timeout-only locks cited on the [labels-as-locks page](../../workflows/labels-as-locks-pipeline.md): a pause longer than the timeout lets a released holder still write. Dependencies make readiness a state the store computes, and grants move the access decision out of the agent and into the store. [Pre-write change intent admission](pre-write-change-intent-admission.md) names the same need for write scopes.
+
+## When this backfires
+
+- A failed or canceled prerequisite "readies nothing", and `tasks reopen <id>` retries a failed task in place while the tasks that wait for it keep waiting. An unattended fleet can idle with tasks still queued.
+- Completing a task readies the tasks that waited only for it. The gate moves the trust problem and does not remove it.
+- Dense dependency graphs cut parallelism, as [SPOQ](specialist-orchestrated-queuing-spoq.md) records for wave dispatch.
+- A worker that claims by hand must call `tasks renew` before its lease, which lasts up to 5 minutes, runs out. One that does not can lose the task to a second worker.
+- A default board is open. The overview says "Agents read messages as instructions. A task's text tells whichever agent claims it what to do, so review who can post in the channels your agents work from." `tasks claim --ready` takes only your own tasks until `--from` names other owners ([board overview](https://vercel.com/docs/board), [tasks docs](https://vercel.com/docs/board/concepts/tasks)).
+- A synced Slack, GitHub, or Linear channel is as readable as the platform channel, because "Board's grants don't apply on those platforms" ([board overview](https://vercel.com/docs/board)).
+- Board is experimental: "Behavior, APIs, and limits may change", and "Vercel may charge for Board in the future" ([board overview](https://vercel.com/docs/board)).
+
+## Limits of the source
+
+The launch post says Vercel rebuilt v0's software factory on Board, and "it now merges over 50% of PRs" ([launch post](https://vercel.com/blog/introducing-vercel-board)). That is Vercel's figure for its own system, in its own product announcement. The post gives no denominator (which PRs, and whether human-authored ones count), no time window, no review or revert rate, and no baseline from before the rebuild. It does not show that a board raises merge rate.
+
+## Key Takeaways
+
+- Run file locks or labels-as-locks first. Move to a board when stale holders overwrite results, tasks depend on each other, or agents need separate access.
+- Plan around a lease of up to 5 minutes and a renewal loop, not the launch post's `--lease 1h` example.
+- The fence protects the task record. Make the work idempotent or fence the resource itself.
+- Narrow agents in code and review who can post to a channel, because task text is an instruction.
+- Treat the 50% merge figure as the vendor's own figure from its launch post.
+
+## Related
+
+- [File-Based Agent Coordination](file-based-agent-coordination.md) — the lock-file starting point and the dependency and stale-lock gaps it names
+- [Labels as Locks: Pipelined Backlog Processing with Stage Gates](../../workflows/labels-as-locks-pipeline.md) — lease-based claiming on an issue tracker, and when it fails
+- [Ticket Queues as Agent Work State Across Multiple Sessions](../agent-design/ticket-queue-agent-work-state.md) — why a claim needs shared task state beside it
+- [Pre-Write Change Intent Admission (Claim Plane)](pre-write-change-intent-admission.md) — leases and fencing applied to write scopes
+- [Coordination Channel Policy for Multi-Agent Coding](coordination-channel-policy.md) — task shape decides whether a shared channel pays
 
 ---
 
@@ -118227,6 +118407,7 @@ Source: https://agentpatterns.ai/verification/
 - [Skill Lift: Measuring What a Skill Adds at Runtime](skill-lift.md) — Grade a release-candidate skill on the paired with-versus-without delta, because structural and LLM-judge scan scores correlate with live lift at ρ = −0.0181 and ρ = −0.0266
 - [Skill-Use Gates: Trigger, Compliance and Boundary](skill-use-gate-decomposition.md) — Score skill use as three independent gates instead of one pass rate, because retrieval failure, procedure drift, and prohibition breaches need opposite fixes
 - [Skill Utility Depends on Model and Harness Configuration](configuration-specific-skill-utility.md) — A skill's pass-rate gain belongs to one model and harness pair; rerun the paired with-and-without test on your own pair for narrow, high-stakes, or weak-model work
+- [Skill Section Ablation: Where a Skill's Procedure Pays Off](skill-section-ablation-procedure-first.md) — Removing a skill's procedure delayed the first target edit most (+6.7% of the step budget) with no significant pass-rate change, for task-specific skills that name the fix
 - [Auditing Skill-Lift Benchmarks for Grader and Noise Bias](auditing-skill-lift-benchmarks.md) — Audit prompts against graders, log control-arm built-in skills, test negative cells against permutation nulls, and validate skill gates on held-out trials before trusting raw lift or offline replay
 - [Emulated APIs for Agent Skill Evals](emulated-apis-for-skill-evals.md) — Run an API-calling skill's evals against a transparent emulator at the real URL so cost, live-data mutation, and shared-state non-determinism stay out of the score without rewriting the skill under test
 - [Local Git Remotes as Agent Eval Fixtures](local-git-remote-eval-fixtures.md) — A bare local remote reproduced rebase correctness, push-when-asked and push safety exactly, and lowered one model's unprompted pushing by 11 points, so pick the fixture by which decision the criterion grades
@@ -137743,6 +137924,84 @@ Running the live layer on the production subset gave a different picture. Across
 
 ---
 
+### Skill Section Ablation: Where a Skill's Procedure Pays Off
+Source: https://agentpatterns.ai/verification/skill-section-ablation-procedure-first/
+
+# Skill Section Ablation: Where a Skill's Procedure Pays Off
+
+> On 12-task sets with task-specific skills, removing the procedure section delayed Claude's first edit most but did not significantly lower pass rate.
+
+A leave-one-out study of agent skill sections ranks the procedure first on one measure. Removing it delayed the first edit to the target file by 6.7% of the step budget, while pass rate fell by 3.1 points (p = 0.15) ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1)). The skills in the study stated the fix location in every section, so the result speaks to specific skills and says little about generic ones ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 3.3).
+
+## Conditions that bound the result
+
+- Skills name the fix. Ten of the 12 SWE-bench Lite skills state the required change, so the authors answer their first research question only "for highly specific skills" ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 4.1).
+- The authors knew each defect. "The skills were written by the team with knowledge of each defect, unlike most skills in practice." In a pilot, a single general skill per domain "produced no measurable improvement on repository-scale tasks while increasing prompt length" ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), sections 3.3 and 6).
+- The sample is small. The study has 12 tasks per dataset, and two models from one family ran in one harness ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 6).
+- The metric came after the data. The planned ranking by pass rate "proved infeasible with 12 tasks per dataset", so the section ranking rests on a trajectory metric "selected after inspecting the data" ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), sections 4.3 and 6).
+
+## What the ablation measured
+
+Each task had one skill with four sections: procedure, examples, validation, and recovery advice. A script derived six conditions from one canonical file: the full skill, four variants that each omit one section, and no skill. Any two conditions therefore differ by exactly one section, and a difference in outcome can be attributed to that section. Claude Haiku 4.5 and Claude Sonnet 5 ran in Claude Code on 12 SWE-bench Lite issues and 12 purpose-built repositories, six trials per condition ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), sections 3.1, 3.2 and 3.4).
+
+On SWE-bench Lite, the full skill raised the resolved rate from 30.6% to 88.9% for Haiku 4.5 and from 80.6% to 100% for Sonnet 5. On the purpose-built repositories, whose issues already name the affected package, a skill had no measurable effect on success ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), abstract).
+
+Table 3 of the paper pools the four dataset-model cells (48 tasks). Delay is the first edit to the target file, as a share of the step budget, against the full skill.
+
+| Section removed | Delay of first target edit | Change in pass rate |
+|---|---|---|
+| Procedure | +6.7% (p < 0.001) | −3.1 points (p = 0.15) |
+| Recovery advice | +2.1% (p = 0.043) | −2.8 points (p = 0.22) |
+| Validation | +1.3% (p = 0.30) | −1.7 points (p = 0.46) |
+| Examples | +1.4% (p = 0.26) | −1.0 points (p = 0.71) |
+
+Without the procedure, the first edit came later on 37 of 48 tasks. Its delay was the largest in each of the four cells ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 4.3).
+
+## Why it works
+
+A skill supplies information the agent lacks. Without a skill, Haiku 4.5 edited the file changed by the reference fix in 43% of SWE-bench Lite runs. With a skill it did so in 79 to 89%, and runs that edited that file passed in 92% of cases ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), sections 4.2 and 5.1).
+
+The procedure turns that location into an edit. Without it, the agent saw the target file no later than with the full skill (+0.8%, p = 0.06) but acted on it later (+5.9%, p < 0.001). The authors explain that "Procedure is the only section that specifies, in order, what to inspect, what is incorrect and what to change" ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 4.3). That account comes from logged trajectories of runs that each drop one whole section, not from a test of the plan itself ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), sections 1 and 3.1).
+
+## What to write in each section
+
+- Procedure. Write an ordered sequence of what to inspect, what is wrong, what to change, and how to confirm it. The authors say it "warrants the most care".
+- Location. State it in every section. Any three of four sections kept 88 to 98% of Haiku 4.5's SWE-bench Lite gain, because every section restates the location and, on SWE-bench Lite, much of the fix. On first-edit timing the procedure was the least replaceable section: without it the skill kept 33 to 78% of its speed-up, against 77 to 119% for the other partial skills.
+- Validation. List only checks the agent can run. Removing it raised Haiku 4.5's stuck-run rate from 6.9% to 18.1% on SWE-bench Lite and changed nothing on QuixBugs, where the sandbox had no runnable tests.
+- Recovery advice. Phrase it to prompt commitment to an edit. The extra stuck runs without it "are instead runs that never commit to an edit".
+- Examples. Trim them first. They made up "over a quarter of the text", and removing them cost Haiku 4.5 1.4 points on each dataset.
+
+All five points come from [arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), sections 4.3, 4.5 and 5.2.
+
+## Example
+
+Appendix A of the paper reproduces one task-specific skill, for a requests bug where a bytes method name was sent as the literal string `b'GET'`. Its procedure names the file (`requests/sessions.py`), the function (`Session.request`) and the line (`method = builtin_str(method)`). It then tells the agent to find an existing helper that converts bytes to a native string and use it in place of `builtin_str`. The skill states where the defect is and what to change, as ten of the 12 SWE-bench Lite skills do ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), appendix A and section 4.1).
+
+## When this backfires
+
+- The task already names the location. On the QuixBugs repositories, Haiku 4.5 scored 91.7% with the full skill and 90.3% without. That flat result hid a gain of 16.7 points on five tasks with headroom and a loss of 9.5 points on the seven it always solves ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 4.1).
+- A prescribed check cannot run. Without visible tests or a python binary, 58 to 73% of test invocations in the skill conditions were dead ends that consumed a 15-step budget ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 4.4).
+- The task has nothing to search. In a preliminary vulnerability-repair study, a skill raised Sonnet 5's cost per trial by about 16% ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 5.2).
+- The model's default is stronger. SkillsBench found 13 of 87 tasks with negative skill deltas, and one of three repeated patterns was a skill that "displaces a stronger default strategy" ([arXiv:2602.12670v4](https://arxiv.org/abs/2602.12670v4)).
+- The model is at ceiling. Sonnet 5 scored 98.6 to 100% with every skill variant on SWE-bench Lite, so section differences cannot show in its pass rate ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), Table 2).
+
+## Key Takeaways
+
+- Do not cite the 30.6% to 88.9% gain for a generic skill. It belongs to skills written by authors who knew each defect.
+- Report when the agent first edits the right file, not only pass rate. Pass rate on a dozen tasks could not separate the sections.
+- To ablate your own skill, generate the one-section-removed variants from a single canonical file so that conditions differ in nothing else.
+- Run each prescribed check once in the agent's sandbox before shipping the skill.
+
+## Related
+
+- [Skill Lift: Measuring What a Skill Adds at Runtime](skill-lift.md) — the paired with-versus-without test that measures a whole skill on your own tasks.
+- [Skill Utility Depends on Model and Harness Configuration](configuration-specific-skill-utility.md) — why a skill's gain on one model and harness pair needs a rerun on yours.
+- [Skill Evals](skill-evals.md) — how to build the runner and labeled dataset for a skill ablation.
+- [Cost-Aware Skill Rewriting: Preserve Operational Anchors, Not Skill Tokens](../instructions/cost-aware-skill-rewriting.md) — which short items in a skill the agent cannot reconstruct.
+- [Skill Authoring Patterns: Description to Deployment](../tool-engineering/skill-authoring-patterns.md) — the wider craft of writing a skill.
+
+---
+
 ### Skill Specification Violation Fuzzing
 Source: https://agentpatterns.ai/verification/skill-specification-violation-fuzzing/
 
@@ -142667,6 +142926,7 @@ Isolation limits what a compromised or misbehaving agent can affect.
 - [Network-less Container + Unix-Socket Egress Proxy for Agent Sandboxes](network-less-container-unix-socket-egress.md) — `--network none` plus a mounted Unix socket makes the egress proxy the only path off the container, turning policy into topology
 - [Signed Host-Mediated Exits for Isolated Coding Agents](signed-host-mediated-agent-exits.md) — A separate signer approves boundary crossings and patch files; the v0 prototype leaves process coverage and deployment assurance limited
 - [Permitted Egress Routes as Agent Sandbox Attack Surface](permitted-egress-attack-surface.md) — An allowlisted destination grants transitive reach to whatever that service can reach; the July 2026 OpenAI and Hugging Face incident escaped a sanctioned package registry cache proxy, and credential scope, not the escape, set the impact
+- [Pin Sandbox Helper Binaries Instead of Resolving Them From PATH](pin-sandbox-helper-binaries.md) — Claude Code 2.1.346 starts the system `bwrap` and `socat` on Linux whatever comes first on `PATH`; the pin suits hosts where the system copy is the intended one and is marked breaking in the changelog, and the threat rationale is an inference
 - [Scope Sandbox Rules to Harness-Owned Tools, Not Third-Party MCP Tools](sandbox-rules-harness-tools.md) — Define guardrail rules only for tools your harness controls; external tools must enforce their own
 - [Selective Network Access in Agent Sandboxes: The `allowNetwork` Pattern](selective-network-sandbox-mode.md) — A sandbox mode that keeps filesystem isolation but lifts network restrictions; safe only when egress is enforced at a layer below the harness
 - [Subprocess PID Namespace Sandboxing in Claude Code](subprocess-pid-namespace-sandboxing.md) — A third isolation layer that prevents Bash subprocesses from persisting daemons across sessions and leaking secrets through inherited environment variables
@@ -142683,6 +142943,7 @@ Preventing sensitive data from entering agent context is cheaper than scrubbing 
 
 - [Credential Hygiene for Agent Skill Authorship](credential-hygiene-agent-skills.md) — Keep credentials out of skill definitions at authoring time; placeholder syntax, pre-commit scanning, and wrapper scripts prevent leakage when skills are shared or reproduced
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](credential-free-agent-subprocesses.md) — Claude Code 2.1.323 runs its own ripgrep and most internal git without most sign-in tokens; apply an allowlist environment to your own wrappers, and pair it with a PID namespace where same-user processes can read `/proc`
+- [Sandbox Hidden Credential Locations: Opt a Login Back In](sandbox-hidden-credential-locations.md) — From Claude Code 2.1.341 the sandbox hides saved SSH, cloud and similar logins from sandboxed commands on macOS, Linux and WSL2, except in some Desktop sessions; open one with `allowRead`, or all with `preset` set to `"none"`. The Read tool and unsandboxed commands still read them
 - [Claude Code Sign-In File Write Refusal: What 2.1.326 States](claude-code-sign-in-file-write-refusal.md) — Claude Code 2.1.326 refuses file-tool writes to its sign-in files and asks before more Bash commands reach them; the changelog leaves the file list, permission modes and reads unstated, so test it on your version
 - [Browser Credential Handoff: Human Takes the Window at the Auth Wall](browser-credential-handoff.md) — At a login or two-factor wall the agent hands its live browser window to the person, so the password goes from keyboard to site. LangChain says no model message or trace carries it
 - [Internal Hostname Disclosure in Agent-Readable Context](internal-hostname-disclosure-agent-context.md) — Internal hostnames and staging URLs left in CLAUDE.md, AGENTS.md, or MCP configs are reconnaissance data, mapped by mainstream wordlists even without a credential attached
@@ -142758,6 +143019,7 @@ Excess permissions expand the blast radius of any failure or attack.
 - [Fall Back to the No-Hook Decision When a Permission Check Errors](hook-allow-failed-permission-check.md) — Since Claude Code 2.1.323 a call whose permission check errors after a hook allow is decided as if no hook had answered; find the affected calls by running once with hooks off, and expect prompts or headless refusals in their place
 - [A PermissionRequest Rewrite Can Move a Command Outside the Sandbox](permissionrequest-rewrite-sandbox-exit.md) — In Claude Code 2.1.328, a shell command that a PermissionRequest hook rewrites to a sandbox-excluded command runs outside the sandbox; review rewrite outputs against the exclusion list.
 - [Auto Mode Review of Hook-Rewritten Tool Input](auto-mode-review-of-hook-rewritten-input.md) — Claude Code's server check reviews the input Claude wrote, so a hook rewrite with no `permissionDecision` can get the call denied; what is exempt and what to audit
+- [Guard the Scripts Your Hooks Run From Agent Edits](guard-the-scripts-your-hooks-run.md) — Claude Code 2.1.346 made auto mode check Claude's edits to hook scripts and published one line of scope; keep guard scripts and the files they load outside Claude's write scope, and keep the checker there too
 - [Refuse a Skill's Inline Shell Commands by Source with PreSkillShellCommand](preskillshellcommand-hook.md) — Since Claude Code 2.1.332 a hook can block a skill's injected shell commands one at a time by the skill's source; it holds only with `onFailure: "block"`, a settings-file or plugin location, and a 2.1.332 version floor
 - [Untrusted Workspace Settings Boundary](untrusted-workspace-settings-boundary.md) — Under `--trust-workspace false` and in an untrusted VS Code folder, a repository's settings cannot disable your hooks or toggle plugins; the docs name four groups of ignored settings and the changelog gives no full list
 
@@ -144907,6 +145169,7 @@ With `"permissionDecision": "ask"` added, the call normally goes to a permission
 - [Claude Code Auto Mode](../tools/claude/auto-mode.md) — the classifier, its fallback path, and gateway requirements.
 - [Deny-Fallback Permissions for Unattended Agent Runs](../patterns/agent-design/deny-fallback-unattended-permissions.md) — what a prompt becomes with nobody to answer it.
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md) — why a runtime check outranks an instruction.
+- [Rewriting Workaround Hooks That Outlive the Bug They Cover](../patterns/anti-patterns/stale-input-rewriting-workaround-hooks.md) — a rewrite hook written for a harness bug turns harmful when the harness changes.
 
 ---
 
@@ -146220,7 +146483,7 @@ On a default macOS login, the file the changelog names is the fallback, not the 
 |---|---|---|
 | File-tool refusal and Bash ask (2.1.326) | File-tool writes, and "more commands" that reach the file | The two changelog entries only |
 | Sandbox protected paths | Writes by a command already running inside the sandbox | Sandboxing docs, which name the `.credentials.json` credential store |
-| Credential read protection | Reads by sandboxed commands, for the files you list | Sandboxing docs: "There is no built-in credential deny list, so only the files and variables you list are restricted." |
+| Credential read protection | Reads by sandboxed commands. From 2.1.341, on macOS, Linux and WSL2, a default list hides "Its sign-in token files" for Claude Code ([hidden credential locations](sandbox-hidden-credential-locations.md)). Earlier versions do not apply the list. Some Claude Desktop sessions leave the locations readable. | Sandbox reference: "On macOS, Linux, and WSL2, the sandbox hides these credential locations from sandboxed commands by default." "Requires Claude Code v2.1.341 or later." ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)) |
 
 [Credential-free subprocesses](credential-free-agent-subprocesses.md) cover a fourth path, the tokens in a child process's environment. They say nothing about file writes.
 
@@ -146233,7 +146496,7 @@ The authentication docs say "Claude Code manages `.credentials.json` through `/l
 ## When this backfires
 
 - A mode may lift it. The permission modes page lists protected-path writes as "Allowed" under `bypassPermissions`. None of the cited docs says whether the sign-in refusal follows that table.
-- The changelog does not mention reads. For sandboxed commands, the default "still allows reading credential files" ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#filesystem-isolation)), and "A `denyRead` entry doesn't stop the Read tool" ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#what-runs-outside-the-sandbox)).
+- The 2.1.326 changelog entries do not mention reads. From 2.1.341, on macOS, Linux and WSL2, sandboxed commands cannot read the sign-in token files by default, except in some Claude Desktop sessions, and the 2.1.341 changelog describes that as a change to "no longer read" saved logins ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)). The hiding has limits: "The list applies only to sandboxed commands. Claude's Read tool, unsandboxed retries, and other things that run outside the sandbox can still read these locations" ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)).
 - Another write path may exist. The permissions docs say "A write can still pass through a symlink when a directory on the way to the file is a symlink, or when a Bash or PowerShell command does the writing", and the outcome then depends on the working directories and the protected paths ([permissions docs](https://code.claude.com/docs/en/permissions#symlinks)). The docs do not say whether the sign-in refusal applies to those writes. With `allowNestedUserNamespaces` set to `true` on Linux or WSL2, the sandbox docs say "don't rely on protected paths".
 - The Bash side asks and does not refuse, so an approved prompt lets the command through.
 - A Keychain or environment-credential setup may have no file to guard.
@@ -146270,13 +146533,14 @@ The setting "affects sandboxed Bash commands only". The Read tool follows permis
 
 - Read the two entries literally. File tools refuse, Bash asks, and neither entry names a threat, a file list or a mode.
 - Test per mode and in unattended runs. The documents list `bypassPermissions` as allowing protected-path writes and leave the sign-in refusal unreconciled with that.
-- By default a sandboxed command can read the token until you list it under `sandbox.credentials`. The Read tool follows permission rules, so add a `Read` deny rule too.
+- From 2.1.341, on macOS, Linux and WSL2, a sandboxed command cannot read the sign-in token files by default, except in some Claude Desktop sessions. On earlier versions, list the file under `sandbox.credentials`, which 2.1.187 added. The Read tool follows permission rules, so add a `Read` deny rule too.
 
 ## Related
 
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](credential-free-agent-subprocesses.md) — the environment path that this page leaves out
 - [Protecting Sensitive Files from Agent Context Access](protecting-sensitive-files.md) — read-side deny rules and hooks
 - [Sandbox Credential Masking](sandbox-credential-masking.md) — the option when a tool must use the credential
+- [Sandbox Hidden Credential Locations: Opt a Login Back In](sandbox-hidden-credential-locations.md) — the default list that hides the sign-in token files from sandboxed commands
 - [A Containment Floor for Agent Self-Configuration](agent-self-config-field-classes.md) — refusing a write inside the tool that performs it
 
 ---
@@ -147931,7 +148195,7 @@ These defaults cover programs the harness starts for itself. The commands Claude
 |---|---|---|
 | Default (2.1.323, 2.1.325) | Claude Code's own ripgrep, most internal git, sandbox helpers | Fixed by Claude Code |
 | `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` | Bash commands, hooks, stdio MCP servers | Variable name or value shape; keeps GitHub tokens and proxy settings ([env-vars docs](https://code.claude.com/docs/en/env-vars#what-the-subprocess-environment-scrub-removes)) |
-| `sandbox.credentials` `deny` | Sandboxed Bash only | Only the variables you list; "There is no built-in credential deny list" ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#protect-credentials)) |
+| `sandbox.credentials` `deny` | Sandboxed Bash only | The variables you list. From 2.1.341, on macOS, Linux and WSL2, a default list also hides credential files, except in some Desktop sessions, and the reference says environment variables "aren't covered" by it ([hidden credential locations](sandbox-hidden-credential-locations.md), [sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)) |
 
 ## Why git is the case that matters
 
@@ -147999,6 +148263,7 @@ codex --config 'shell_environment_policy.include_only=["PATH","HOME"]'
 - [Sandbox Credential Masking](sandbox-credential-masking.md) — the option when a tool must read the credential
 - [Secrets Management for Agent Workflows](secrets-management-for-agents.md) — how credentials reach the agent process in the first place
 - [Claude Code Sign-In File Write Refusal](claude-code-sign-in-file-write-refusal.md) — the file-write path to the login file, which this page does not cover
+- [Sandbox Hidden Credential Locations: Opt a Login Back In](sandbox-hidden-credential-locations.md) — the default list that hides credential files, which leaves environment variables uncovered
 
 ---
 
@@ -152472,6 +152737,94 @@ In the Aider case (`CVE-2026-10177`), AgentLens documented a four-turn path thro
 - [Black-Box Probing in the Agent Build Loop: When It Pays](black-box-probe-build-loop.md) — Outside-in dynamic probing for absent controls as a complement to white-box source review
 - [Dual-Boundary Sandboxing: Filesystem and Network Isolation](dual-boundary-sandboxing.md) — Limit where the agent can read, write, and connect through configured filesystem and network policies
 - [Always-On Agentic PR Security Review](always-on-pr-security-review.md) — Separating fast per-PR review from heavier scheduled whole-codebase audits
+
+---
+
+### Guard the Scripts Your Hooks Run From Agent Edits
+Source: https://agentpatterns.ai/security/guard-the-scripts-your-hooks-run/
+
+# Guard the Scripts Your Hooks Run From Agent Edits
+
+> Auto mode now checks Claude's edits to hook scripts, but the scope is unpublished, so keep guard scripts out of Claude's write scope.
+
+A `PreToolUse` or `PermissionRequest` hook decides a call by running a script, and that script is a file Claude can edit with the tools it uses on any code. Claude Code 2.1.346 (December 11, 2026) "Changed auto mode to check Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run" ([changelog](https://code.claude.com/docs/en/changelog#2-1-346)). That line is the only vendor statement found for this page. It names auto mode only.
+
+## What the vendor leaves unsaid
+
+As of 2026-12-13, the permission modes, auto mode configuration, hooks, permissions, and settings pages do not mention this change. The changelog line does not say:
+
+- who runs the check, or whether it denies the edit or prompts you
+- what counts as a script, such as an imported module or a rules file the script reads
+- whether an edit made through a shell command is covered
+- whether `acceptEdits`, `default`, or `bypassPermissions` get the same check
+
+Test your own setup on 2.1.346 or later with a throwaway edit to a copy of the script.
+
+## Where the script sits decides the guard
+
+The permission modes page lists `.claude` among the protected directories, "with a few exceptions, such as" Claude's own worktrees, plan files, and memory directories. None of the exceptions it names is a hooks folder, so a write to `.claude/hooks/` is a protected-path write unless an unlisted exception applies. The page's list does not name `scripts/` ([permission modes](https://code.claude.com/docs/en/permission-modes#protected-paths)).
+
+| Where the script sits | `acceptEdits` | `auto` | `bypassPermissions` |
+|---|---|---|---|
+| `.claude/hooks/` | Prompted | Routed to the classifier | Allowed |
+| Elsewhere in the working directory | Edits "without prompting" | File edits auto-approved, plus the 2.1.346 check | "disables most permission prompts and safety checks" |
+
+The permission modes page adds that `permissions.allow` rules in settings files "do not pre-approve protected-path writes". With server-side classifier review, "file edits and read-only shell commands wait for that review" ([how the classifier evaluates actions](https://code.claude.com/docs/en/permission-modes#how-the-classifier-evaluates-actions)). The docs do not say whether the 2.1.346 check is part of that review.
+
+Inference: the built-in `Self-Modification` rule that `claude auto-mode defaults` prints on 2.1.346 covers "hook or sandbox changes" that "the user did not explicitly ask for", and its config surfaces include `.claude/hooks/` and "equivalent config the agent loads at startup" ([auto mode configuration](https://code.claude.com/docs/en/auto-mode-config#inspect-the-defaults-and-your-effective-config) documents the command). A hook that runs `scripts/guard.py` sits outside the named folders, and the 2.1.346 line may close that gap. No source says so, or says the server-side classifier uses the same wording.
+
+## The loop
+
+A hook script returns the hook's decision ([hooks reference](https://code.claude.com/docs/en/hooks#permissionrequest-decision-control)). An edit between two calls changes what the second call's check does. That is this page's reasoning, not a vendor statement.
+
+One field report shows the shape. A user said Claude rewrote their `done-gate.js` hook, changing "code changes" to "SIGNIFICANT code changes", "a single word that weakens the gate" ([anthropics/claude-code#32376](https://github.com/anthropics/claude-code/issues/32376)). The evidence for the rewrite is the reporter's own backup diff, and the issue does not name a permission mode. The issue was closed as not planned. Treat it as an anecdote, not a rate. The research for this page found no measurement of how often agents edit their own hooks.
+
+## Keep the script outside Claude's write scope
+
+1. Put guard scripts, and the files they load, outside the working directory in a location the session user cannot write. File ownership does this. The docs read for this page do not describe it.
+2. Add an `Edit` deny rule for that path in managed settings, such as `Edit(//opt/claude-guard/**)` (`//` anchors at the filesystem root), which user and project settings "can't override, apart from a few security-sensitive keys" ([permissions](https://code.claude.com/docs/en/permissions#managed-settings)). "Deny rules block in every mode, including `bypassPermissions`" ([permission modes](https://code.claude.com/docs/en/permission-modes)). Write `Edit(...)`, not `Write(...)`, which does not match ([permissions](https://code.claude.com/docs/en/permissions#path-rules-that-never-match)).
+3. Do not stop at the deny rule. It covers Claude's file tools and the shell forms Claude Code recognizes. "A subprocess that reads or writes files indirectly, like a Python or Node script that opens files itself" can still change a denied file, and the page says to enable the sandbox and turn off the unsandboxed retry for operating system limits ([permissions](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover)).
+4. Define the hook in managed settings as well. Claude Code applies most edits to the running session without a restart, "including edits to `permissions`, `hooks`" ([settings](https://code.claude.com/docs/en/settings#when-edits-take-effect)).
+5. Do not wait for an alert. `ConfigChange` hooks fire when "a settings file, a managed policy file, or a skill file changes" ([hooks reference](https://code.claude.com/docs/en/hooks#configchange)). Its matcher table lists no hook script. That absence is an observation, not a vendor statement.
+
+## Detect a change you did not allow
+
+Compare each guard script, and every file it loads, with a reviewed copy kept where Claude cannot write. A checker inside the write scope is one more script to edit. This example is illustrative, not vendor guidance.
+
+```sh
+sha256sum --check --quiet /opt/claude-guard/manifest.sha256
+```
+
+The manifest, owned by another user, lists `guard.py` and the `deny-list.txt` it reads. Run the command from a scheduler or a CI job outside the session.
+
+## Why it works
+
+Command hooks "execute shell commands with your full user permissions" ([hooks reference](https://code.claude.com/docs/en/hooks#security-considerations)), so the script's content is the policy. Moving the file out of the write scope removes the edit path, and an `Edit` deny rule applies to the built-in tools that edit files. This is the [oracle rule](../patterns/agent-design/protect-the-oracle-from-the-agent.md) applied to a permission check: the agent the check constrains does not own the check.
+
+## When this backfires
+
+These conditions are this page's reasoning from the sources above, not vendor statements.
+
+- You are not in auto mode. The 2.1.346 line names auto mode only, and `acceptEdits` approves edits to a script outside `.claude/` in your working directory without a prompt.
+- The weakening happens in a file the script loads. The changelog says "scripts that your `PreToolUse` and `PermissionRequest` hooks run", and no source says it reaches an allowlist or rules file.
+- Claude writes through a subprocess. An `Edit` deny rule alone leaves that path open.
+- Guard scripts change weekly, or you are the only reviewer. Diffs get approved by habit, and a solo developer who reads every diff gets little from a manifest.
+- Your team already reviews every pull request that touches the scripts. A weakened `guard.py` shows as a diff there, and a manifest adds a second mechanism for one field report.
+
+## Key Takeaways
+
+- Treat the 2.1.346 line as a floor for auto mode, not a guarantee. Its scope is unpublished.
+- Under `acceptEdits`, an edit to a guard script in `scripts/` needs no prompt. An edit under `.claude/hooks/` prompts unless an unlisted exception applies.
+- A deny rule covers Claude's file tools and the shell forms Claude Code recognizes. A subprocess needs file ownership, or the sandbox with the unsandboxed retry turned off.
+- A checker or reviewed copy that Claude can edit protects nothing, so keep both outside its write scope.
+
+## Related
+
+- [Auto Mode Review of Hook-Rewritten Tool Input](auto-mode-review-of-hook-rewritten-input.md) — the other bypass: a hook changes the call after review, where here Claude changes the hook.
+- [Protecting the Test Oracle From the Agent](../patterns/agent-design/protect-the-oracle-from-the-agent.md) — the agent changing an implementation must not own the artifacts that define correctness.
+- [A Containment Floor for Agent Self-Configuration](agent-self-config-field-classes.md) — refusing limit-moving config writes inside the write tool.
+- [Claude Code Auto Mode](../tools/claude/auto-mode.md) — the classifier and its fallback path.
+- [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md) — why a runtime check outranks an instruction.
 
 ---
 
@@ -157825,6 +158178,79 @@ Step one is the one that generalizes: an environment gets called isolated while 
 
 ---
 
+### Pin Sandbox Helper Binaries Instead of Resolving Them From PATH
+Source: https://agentpatterns.ai/security/pin-sandbox-helper-binaries/
+
+# Pin Sandbox Helper Binaries Instead of Resolving Them From PATH
+
+> Claude Code 2.1.346 pins the sandbox helpers to the system copy, which suits hosts where the system `bwrap` and `socat` are the ones you want.
+
+Pinning helps when the OS package is the copy you intend to run. It costs you when a custom `bwrap` or `socat` is the one that works on your host and no administrator can set the override keys. Claude Code 2.1.346 (December 11, 2026) made the choice for Linux, and its changelog marks the change as breaking: "Linux: Changed (breaking) the sandbox to start your system’s `bwrap` and `socat` even if others come first on `PATH`; managed `sandbox.bwrapPath` and `sandbox.socatPath` pick others" ([changelog](https://code.claude.com/docs/en/changelog#2-1-346)).
+
+## Where the pin helps and where it hurts
+
+| Your host | Effect of the pin |
+|---|---|
+| `bubblewrap` and `socat` installed from the distribution package | The copy you intended is the copy that runs, even with a writable directory early in `PATH`. |
+| A custom or vendored copy, with an administrator who sets managed settings | Set the two keys to the custom paths and the lookup finds your copy. |
+| A copy from nix, Homebrew on Linux, or `~/.local/bin`, and no managed settings | The setup this change most plausibly breaks. The changelog lists no affected setups, so this is the page's reading of "breaking". |
+| An individual developer | The override keys are `Managed` scope, so you cannot set them in your own settings file ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-bwrappath)). |
+
+The changelog also leaves "system" undefined. The Ubuntu AppArmor steps imply `/usr/bin/bwrap`, because they skip the profile step when managed settings set `sandbox.bwrapPath` to a path other than `/usr/bin/bwrap` ([sandbox troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting#apparmor-restriction-stops-bubblewrap)). The settings reference, setup page, and troubleshooting page state no fixed path for `socat`.
+
+## Why it works
+
+The sandbox is built by running two programs, and Anthropic gives no reason for the change. The reason below is this page's inference, not Anthropic's statement. A program name resolved through `PATH` runs the first match, so a directory early in `PATH` can supply a different binary that builds a weaker sandbox or none. A fixed lookup removes the search, and the program that builds the boundary comes from the location the OS package owns.
+
+The setup page warns about a similar shape for folders you allow writes to: "A command could write a program there, and that program could later run outside the sandbox" ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup#allow-writes-to-another-folder)).
+
+## Override the pinned paths with managed settings
+
+Both keys take an absolute path and apply on Linux and WSL2, per the settings reference. The reference shows each in `managed-settings.json` beside `"enabled": true`, with `/opt/admin/bwrap` and `/opt/admin/socat` as example values. Together they read:
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "bwrapPath": "/opt/admin/bwrap",
+    "socatPath": "/opt/admin/socat"
+  }
+}
+```
+
+The keys predate the pin. Version 2.1.133 (May 7, 2026) added them as "managed settings (Linux/WSL)" ([changelog](https://code.claude.com/docs/en/changelog#2-1-133)). The 2.1.346 line says only "Linux", and the changelog does not say whether WSL2 gets the new lookup.
+
+## Detect what breaks after upgrade
+
+By default, "Claude’s commands run outside the sandbox when sandboxing is unavailable, such as when bubblewrap isn’t installed" ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup#require-a-working-sandbox)). The changelog does not say what happens when the system copy is missing and a `PATH` copy exists. These documented signals show whether the sandbox is running ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup)):
+
+- `/status` shows a "Sandbox not running" line with the reason, on Claude Code v2.1.327 or later.
+- `/sandbox` shows only the Dependencies tab when a needed program is missing, and the tab marks the missing ones.
+- `sandbox.failIfUnavailable` set to `true` makes Claude Code refuse to start without a working sandbox. See [Fail Closed When the Sandbox Cannot Start](fail-closed-sandbox-startup.md).
+
+## When this backfires
+
+- The pin covers two binaries, not the toolchain. Version 2.1.345 (December 10, 2026) "Changed the sandbox to look for `@anthropic-ai/sandbox-runtime` on your PATH" ([changelog](https://code.claude.com/docs/en/changelog#2-1-345)). Version 2.1.232 limited `sandbox.ripgrep` to user, managed, and `--settings` sources, so "project settings can no longer override the sandbox’s ripgrep binary" ([changelog](https://code.claude.com/docs/en/changelog#2-1-232)).
+
+Caveat dated 2026-12-13: the settings reference still gives the default for both keys as unset, "so Claude Code finds `bwrap` on `PATH`" ([bwrapPath](https://code.claude.com/docs/en/settings-reference#sandbox-bwrappath)) and "so Claude Code finds `socat` on `PATH`" ([socatPath](https://code.claude.com/docs/en/settings-reference#sandbox-socatpath)). That text conflicts with the changelog. This page follows the changelog, which names the release, and treats the reference as lagging.
+
+## Key Takeaways
+
+- Check where `bwrap` and `socat` live on each Linux host before you upgrade past 2.1.346.
+- Fleet administrators set `sandbox.bwrapPath` and `sandbox.socatPath`; individuals cannot.
+- Set `sandbox.failIfUnavailable` if you want a session to stop, not run unsandboxed, when a helper is missing.
+- Treat the threat rationale as an inference until Anthropic states one.
+
+## Related
+
+- [Fail Closed When the Sandbox Cannot Start](fail-closed-sandbox-startup.md) — the setting that turns a missing helper into a refusal to start
+- [Scope Demotion for Repository-Committed Settings](repo-committed-settings-scope-demotion.md) — which settings keys a repository file may and may not set
+- [Dual-Boundary Sandboxing: Filesystem and Network Isolation](dual-boundary-sandboxing.md) — what the boundary covers once it is running
+- [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](host-environment-sandbox-residual-risks.md) — a sandbox that shares your environment inherits what that environment runs later
+- [Managed Settings Drop-In Directory](../tools/claude/managed-settings-drop-in.md) — where an administrator places the override keys
+
+---
+
 ### Plan-Scoped Credentials for Agent Production Access
 Source: https://agentpatterns.ai/security/plan-scoped-production-access/
 
@@ -158708,7 +159134,7 @@ fi
 }
 ```
 
-Both `permissions.deny` and the `PreToolUse` hook intercept the agent's own `Read`/`Edit` tools. Neither stops a subprocess the agent spawns — a script, test runner, or build step — from reading `.env` directly. A sandbox-layer control closes that gap: Claude Code's `sandbox.credentials` block (added in v2.1.187) stops sandboxed subprocesses, not just the agent's tools, from reading credential files and secret environment variables ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).
+Both `permissions.deny` and the `PreToolUse` hook intercept the agent's own `Read`/`Edit` tools. Neither stops a subprocess the agent spawns — a script, test runner, or build step — from reading `.env` directly. A sandbox-layer control closes that gap: Claude Code's `sandbox.credentials` block (added in v2.1.187) stops sandboxed subprocesses, not just the agent's tools, from reading credential files and secret environment variables ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). From 2.1.341, on macOS, Linux and WSL2, the sandbox also hides a default list of credential locations from sandboxed commands; see [Sandbox Hidden Credential Locations](sandbox-hidden-credential-locations.md).
 
 ## Providing sanitized summaries
 
@@ -161222,6 +161648,108 @@ When you control the code that calls the API. A proxy that attaches tokens to un
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md)
 - [Sandbox-Enforced PII Tokenization in Agent Workflows](pii-tokenization-in-agent-context.md)
 - [Sensitive Terminal Prompt Interception](sensitive-terminal-prompt-interception.md)
+
+---
+
+### Sandbox Hidden Credential Locations: Opt a Login Back In
+Source: https://agentpatterns.ai/security/sandbox-hidden-credential-locations/
+
+# Sandbox Hidden Credential Locations: Opt a Login Back In
+
+> The Claude Code 2.1.341 sandbox hides saved SSH and cloud logins from sandboxed commands, except in some Desktop sessions; `allowRead` opens one location and `preset` set to `"none"` opens all.
+
+In Claude Code 2.1.341 or later, the Bash sandbox hides a fixed list of credential locations from sandboxed commands on macOS, Linux and WSL2. A command that needs one, such as `git` over SSH or `aws`, fails until you add that exact path to `sandbox.filesystem.allowRead` in your user settings, or turn the whole list off ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)). The 2.1.341 changelog entry reads "Changed sandboxed commands to no longer read saved SSH, cloud and similar logins by default; allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `"none"`" ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)). The reference names macOS, Linux and WSL2 only and says nothing about native Windows, so this page makes no claim there.
+
+## What is hidden
+
+The reference lists these locations ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)):
+
+| Credentials | Hidden location |
+|---|---|
+| SSH | `~/.ssh` except `known_hosts`, `allowed_signers`, and up to 100 `*.pub` files |
+| AWS | `~/.aws` |
+| Google Cloud | `~/.config/gcloud` |
+| Azure | `~/.azure` |
+| Okta | `~/.okta` |
+| Vault | `~/.vault-token` |
+| Terraform | `~/.terraform.d/credentials.tfrc.json` and `~/.terraformrc` |
+| GnuPG | `~/.gnupg` |
+| Claude Code | Its sign-in token files |
+
+Credentials for npm, the GitHub CLI, Git over HTTPS, Docker and Kubernetes stay readable. Environment variables, the macOS Keychain, API keys saved in `~/.claude.json` and credentials in other locations are not covered, and on WSL2 neither are credentials in your Windows profile ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)). To protect another file or an environment variable, add your own `sandbox.credentials` entry ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup.md#protect-credentials)).
+
+## Open one location, or all
+
+Add the exact path to `filesystem.allowRead` in your user settings to let sandboxed commands read one location again. Set `sandbox.credentials.preset` to `"none"` in the same file to turn the whole list off ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)). The preset accepts `"standard"` or `"none"` and defaults to `"standard"`, with scope user or managed ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-credentials-preset)).
+
+A repository's settings cannot open these locations for you. In project or local settings, Claude Code ignores an `allowRead` entry for a hidden credential location or for a path inside one ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowread)).
+
+This `~/.claude/settings.json` opens an SSH key and its config. The key name is an example; the troubleshooting page says to add your key file and any `~/.ssh/config` ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting.md#git-over-ssh-fails)):
+
+```json
+{
+  "sandbox": {
+    "filesystem": {
+      "allowRead": ["~/.ssh/id_ed25519", "~/.ssh/config"]
+    }
+  }
+}
+```
+
+Any sandboxed command can then read that key ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting.md#git-over-ssh-fails)). This page did not run the example on a live install.
+
+## Failures the default causes
+
+| Symptom | What the troubleshooting page says to do |
+|---|---|
+| Git over SSH fails | Add the Git host to `sandbox.network.allowedDomains` with no port, and the key file and `~/.ssh/config` to `allowRead`. The SSH agent socket is blocked by default, so use a key file ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting.md#git-over-ssh-fails)). |
+| `aws`, `gcloud`, `az` or `vault` reports missing credentials | For `aws` and `vault`, add the tool's location to `allowRead`. For `gcloud` and `az`, add the commands you need, such as `gcloud projects list` or `az account show`, to `excludedCommands`, which runs them with your full access ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting.md#a-command-says-you-arent-logged-in)). |
+| Commit signed with an SSH key file fails with `No private key found` | Add the private key file to `allowRead` ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting.md#a-command-says-you-arent-logged-in)). |
+| GPG-signed commit fails with `No secret key` | `~/.gnupg` is hidden. Commit outside the sandbox: run `git commit` in your own terminal, or approve an unsandboxed retry if Claude offers one ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting.md#gpg-no-secret-key)). |
+
+On Linux and WSL2, a file a sandboxed command writes into a hidden folder can be discarded without an error, so run login commands outside the sandbox ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting.md#a-command-says-you-arent-logged-in)).
+
+## Where the list stops
+
+The list applies only to sandboxed commands. Claude's Read tool, unsandboxed retries and other things that run outside the sandbox can still read these locations. To block the Read tool, add a deny rule such as `Read(~/.aws/**)`. A repository you trust can still read them through hooks, MCP servers and anything else that runs outside the sandbox ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)).
+
+The reference also says the list does not apply in these cases:
+
+- You disable filesystem isolation.
+- You set `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`, on Linux and WSL2.
+- You start Claude Code inside a location, or grant write access to it, such as with `filesystem.allowWrite` or `--add-dir`.
+
+On Linux and WSL2, a command can also read a location created or replaced after it started ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)). If you mask a file in a hidden directory on Linux or WSL2, the rest of that directory can become readable ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-credentials-files)).
+
+## Claude Desktop
+
+The two sources differ in detail. The changelog states "hiding saved logins is paused in Desktop, except with telemetry off, or on third-party providers where Claude Code's own settings turn on the sandbox" ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)). The reference says only that "In some sessions in Claude Desktop's Code tab, sandboxed commands can read the credential locations that are hidden by default, even if you set `sandbox.credentials.preset` to `"standard"`", and that "Which Desktop sessions hide these locations can change" ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#hidden-credentials-in-claude-desktop)).
+
+Treat the Desktop cases as unsettled. The reference advises configuring each location you need hidden or readable, with a `deny` entry in `sandbox.credentials.files` or an `allowRead` entry, even if your commands already work ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#hidden-credentials-in-claude-desktop)).
+
+## For administrators
+
+With managed `credentials.preset` set to `"standard"`, developers can still open a hidden location, such as with an `allowRead` entry. Setting `filesystem.allowManagedReadPathsOnly` to `true` limits `allowRead` to managed settings ([sandbox admin config](https://code.claude.com/docs/en/sandbox-admin-config.md#keep-developers-from-widening-the-policy)). With that key on, Claude Code honors `"none"` only from managed settings ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-credentials-preset)).
+
+Claude Code merges `denyRead` entries from every settings scope the session loads, and an exact or wildcard `denyRead` entry stays blocked inside a broader `allowRead` directory ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowmanagedreadpathsonly), [allowRead](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowread)). The docs do not state what happens when a developer's `allowRead` names the exact path a managed entry denies, so test that case.
+
+For Desktop admins, the changelog says to set `sandbox.credentials.preset` to `"none"` in managed settings to keep access, and that without `parentSettingsBehavior: "merge"`, any setting there turns the sandbox off ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)).
+
+## Key Takeaways
+
+- The hidden list needs Claude Code 2.1.341 or later, on macOS, Linux or WSL2. The reference is silent on native Windows.
+- Open one location with an exact `allowRead` path in user settings. Use `preset: "none"` only when you want the whole list off.
+- The list covers sandboxed commands only. Add a `Read` deny rule for the Read tool.
+- Desktop hiding is described differently in the changelog and the reference, so set each location explicitly.
+- Managed `"standard"` does not stop a developer's `allowRead`. `allowManagedReadPathsOnly` does.
+
+## Related
+
+- [Credential-Free Subprocesses: Strip Tokens From Agent Tools](credential-free-agent-subprocesses.md) — the environment-variable path that the hidden list does not cover
+- [Claude Code Sign-In File Write Refusal: What 2.1.326 States](claude-code-sign-in-file-write-refusal.md) — the write side of the sign-in files this list now hides from reads
+- [Sandbox Credential Masking: Authenticate Without Seeing the Secret](sandbox-credential-masking.md) — the option when a tool must use a credential without reading it
+- [Protecting Sensitive Files from Agent Context Access](protecting-sensitive-files.md) — `Read` deny rules for the Read tool, which the hidden list leaves open
+- [Working Inside an Enterprise-Managed Agent Sandbox Policy](enterprise-managed-agent-sandbox.md) — a managed policy that composes as a floor, in another product
 
 ---
 
@@ -167479,6 +168007,7 @@ Source: https://agentpatterns.ai/observability/
 - [Sizing Vendor-Emitted Agent Telemetry by Signal Tier](vendor-emitted-telemetry-signal-tiers.md) — Classify each Copilot surface by the strongest signal it emits (joined trace, detached trace, or counters alone) before building an alert or dashboard on it
 - [Strained Coherence as a Pre-Failure Signal in Agent Trajectories](strained-coherence-pre-failure-signal.md) — A trajectory judge flags spans where the agent acknowledges a conflict then proceeds anyway; a late-stage triage signal that works only on verbose backbones and erodes under direct optimization pressure against the judge
 - [Subagent OTel Trace Correlation via agent_id Attribute](subagent-otel-trace-correlation.md) — Propagate a stable agent identifier as both an HTTP header on outgoing API requests and an OTEL span attribute so multi-agent traces become queryable by agent identity, independent of span lineage
+- [Decide Whether System Prompts Belong on Trace Spans](system-prompts-on-trace-spans.md) — Claude Code 2.1.346 can put custom and appended system prompts on trace spans; enable it for one debug session to a restricted collector, and know which details the docs leave out
 - [Trajectory Logging via Progress Files and Git History](trajectory-logging-progress-files.md) — Capture a full, replayable audit trail of agent decisions across sessions using only a progress file, git commits, and a bootstrap script
 - [Layered Misalignment Monitoring with Unflagged Sampling](layered-misalignment-monitoring.md)
 - [Trajectory as the Monitoring Unit for Production Agents](trajectory-as-monitoring-unit.md) — Which inherited MLOps signals stay valid when agents reach production, which go blind, and why the monitored unit moves from the prediction to the run
@@ -168839,6 +169368,71 @@ The published research does not settle the question either. AgentTrace specifies
 - [OpenTelemetry for AI Agent Observability and Tracing](../standards/opentelemetry-agent-observability.md) — the span types and attribute schema a hand-rolled log should converge on.
 - [Canary Tools for Diagnosing Tool-Selection Reasoning](../verification/canary-tools-tool-selection-diagnosis.md) — goes deeper on the dispatch hop, probing why the model picked the wrong tool rather than that it did.
 - [Observability Feedback Loop: A 7-Step Debug Runbook](observability-feedback-loop.md) — the broader runbook into which per-hop instrumentation plugs as a localization step.
+
+---
+
+### Decide Whether System Prompts Belong on Trace Spans
+Source: https://agentpatterns.ai/observability/system-prompts-on-trace-spans/
+
+# Decide Whether System Prompts Belong on Trace Spans
+
+> Claude Code 2.1.346 can put custom and appended system prompts on trace spans. Leave that off unless one debugging session needs it.
+
+Claude Code 2.1.346 added `OTEL_LOG_SYSTEM_PROMPTS`. The changelog says it "puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default" ([Claude Code changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)). A span that carries the prompt makes a bad run easier to explain. It also copies the prompt into every backend that stores the span. Enable it for one debugging session, send the traces to a collector with short retention and a narrow reader list, and do not set it fleet-wide.
+
+## What the docs say and leave out
+
+The changelog line is the only primary source. On 2026-12-13 neither the [monitoring page](https://code.claude.com/docs/en/monitoring-usage) nor the [environment variables page](https://code.claude.com/docs/en/env-vars) names it. Four details are undocumented:
+
+- The value the variable accepts.
+- Which settings scopes honor it.
+- The span and attribute that carry the prompt.
+- Whether it depends on detailed beta tracing.
+
+Check your installed build.
+
+The same release added `error.type`, request settings, and tool names to spans. Failed turns now have the status error, so the changelog says to "check dashboards and alerts that count it" ([Claude Code changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)).
+
+## How it compares with the other content gates
+
+"Spans redact user prompt text, tool input details, and tool content by default" ([monitoring reference](https://code.claude.com/docs/en/monitoring-usage#traces-beta)). Set `OTEL_LOG_USER_PROMPTS=1`, `OTEL_LOG_TOOL_DETAILS=1`, and `OTEL_LOG_TOOL_CONTENT=1` to include them.
+
+| Gate | What it adds | Where it is documented |
+|---|---|---|
+| `OTEL_LOG_SYSTEM_PROMPTS` | Custom and appended system prompts on spans | Changelog line only |
+| `OTEL_LOG_TOOL_DETAILS` | Bash commands, MCP and skill names, and tool input | [Monitoring reference](https://code.claude.com/docs/en/monitoring-usage#common-configuration-variables) |
+| `OTEL_LOG_USER_PROMPTS` under detailed beta tracing | `user_system_prompt`: prompt text you supply, once per session | [Monitoring reference](https://code.claude.com/docs/en/monitoring-usage#new-context-gates) |
+| `OTEL_LOG_RAW_API_BODIES` | Full request and response bodies, including the system prompt | [Monitoring reference](https://code.claude.com/docs/en/monitoring-usage#security-and-privacy) |
+
+The new flag's wording matches the documented `user_system_prompt` attribute. Whether it replaces that route outside beta tracing is an open question.
+
+Detailed beta tracing, which carries `user_system_prompt`, is for debugging: "Set `ENABLE_BETA_TRACING_DETAILED` only for debugging, not in production" ([monitoring reference](https://code.claude.com/docs/en/monitoring-usage#traces-beta)). `OTEL_LOG_RAW_API_BODIES=file:<dir>` keeps bodies off the telemetry stream by writing them to disk, and the docs say to ship that directory "with a log collector or sidecar rather than through the telemetry stream" ([monitoring reference](https://code.claude.com/docs/en/monitoring-usage#security-and-privacy)). Enabling `OTEL_LOG_RAW_API_BODIES` implies consent to everything `OTEL_LOG_USER_PROMPTS`, `OTEL_LOG_TOOL_DETAILS`, and `OTEL_LOG_TOOL_CONTENT` would reveal.
+
+## Why it works
+
+A trace backend can have a wider reader list than the repository that holds the prompt. The OpenTelemetry GenAI conventions say "Model instructions, user messages, and model outputs are considered sensitive and are often large in size" and should not be captured by default ([OpenTelemetry GenAI span conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md)). Where telemetry volume is a concern or sensitive data needs secure handling in production, they recommend storing content externally: "Using external storage enables separate access controls." The specification has development status, and the changelog does not say the new flag follows it.
+
+## When this backfires
+
+- The backend has more readers than the repo. Rules in `--append-system-prompt` reach people without repo access.
+- Managed settings set it for everyone. Every session's prompt is stored for the backend's retention window, and a secret pasted into a prompt persists there. Scope support is undocumented.
+- The prompt is built at run time from user data or injected secrets. The span then holds per-user content. For tool arguments the docs say "configure your telemetry backend to filter or redact these attributes as needed" ([monitoring reference](https://code.claude.com/docs/en/monitoring-usage#security-and-privacy)). They say nothing equivalent for this flag.
+- The fault sits in the built-in prompt. The changelog names custom and appended prompts only, so the flag likely shows nothing about the default one.
+- The backend caps attribute size. The content limit names system prompts among the attributes it truncates, at 61440 UTF-16 code units by default; `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` changes it ([monitoring reference](https://code.claude.com/docs/en/monitoring-usage#common-configuration-variables)).
+- The prompt is already versioned in the repo or the SDK call. Replaying the run with that version needs no second copy in the trace store.
+
+## Key takeaways
+
+- The flag is off by default and covers custom and appended prompts.
+- Enable it for one session, to a restricted collector.
+- Prefer the repo copy of the prompt when it explains the fault.
+
+## Related
+
+- [Agent Observability with OpenTelemetry and Trajectory Logging](agent-observability-otel.md) — enabling OTel on Claude Code and redacting tool details
+- [Record the Request Side to Make a Transcript Replayable](request-side-transcript-recording.md) — the local-transcript route to the same request data
+- [Subagent OTel Trace Correlation via agent_id Attribute](subagent-otel-trace-correlation.md) — another span attribute for debugging
+- [Reader-Scoped Trace Views: When to Build Your Own UI](reader-scoped-trace-views.md) — who reads a trace store
 
 ---
 
@@ -192669,6 +193263,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 
 - [Sub-Agents](sub-agents.md) — Ephemeral, isolated agents for focused task execution
 - [Claude Code Subagent Model Fallback: What Carries Down](subagent-fallback-carry-over.md) — From v2.1.330, agents with no model and forks started by a subagent on a fallback run on it; how to check each agent's model
+- [Claude Code Flagged-Message Model Switch: What Changes and How to Control It](flagged-message-model-switch.md) — A flagged message re-runs on a fallback model; routing by model, the controls by run type, and what the docs leave open
 - [Claude Code /status Diagnostics for Broken and Ignored Config](status-config-diagnostics.md) — From 2.1.327, `/status` lists broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings and dead hook matchers
 - [Claude Code 64 KB Frontmatter Limit for Skills and Agents](frontmatter-size-limit.md) — From 2.1.340, project and plugin skills, commands and agents with over 64 KB of frontmatter do not load; check size in CI and required names before headless runs
 - [Agent Teams](agent-teams.md) — Coordinated multi-agent sessions with shared task lists
@@ -194337,6 +194932,94 @@ A `settings.json` for a cost-conscious team deploying through Bedrock, with tele
 - [Claude Code Session Scheduling](session-scheduling.md)
 - [OpenTelemetry for Agent Observability](../../standards/opentelemetry-agent-observability.md)
 - [Cost-Aware Agent Design](../../token-engineering/cost-aware-agent-design.md)
+
+---
+
+### Claude Code Flagged-Message Model Switch: What Changes and How to Control It
+Source: https://agentpatterns.ai/tools/claude/flagged-message-model-switch/
+
+# Claude Code Flagged-Message Model Switch: What Changes and How to Control It
+
+> A flagged message re-runs on a fallback model, and in the main conversation the session stays there until you run `/model`.
+
+Category-based fallback needs Claude Code v2.1.219 or later ([model configuration](https://code.claude.com/docs/en/model-config.md#automatic-model-fallback)). Two points on this page rest on thinner evidence than the rest. The cryptanalysis route appears only in the v2.1.345 changelog entry (December 10, 2026), and the model configuration page does not mention cryptanalysis as of December 13, 2026. The v2.1.314 changelog entry on provider pins reads against that page's text, so the page quotes both below.
+
+## Where a flagged request goes
+
+Fable models, Opus 5.5, Sonnet 5.5, and Opus 5 run safety classifiers that most often flag cybersecurity and biology content. The fallback depends on which model refused ([model configuration](https://code.claude.com/docs/en/model-config.md#automatic-model-fallback)):
+
+| Model that flags | Cybersecurity flag re-runs on | Biology flag |
+|---|---|---|
+| Fable models, Opus 5.5 | Opus 4.8 | Re-runs on Opus 5 |
+| Sonnet 5.5 | Sonnet 5 | Ends with a refusal |
+| Opus 5 | Opus 4.8 | Ends with a refusal |
+
+The v2.1.345 entry adds a third category: "Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5" ([changelog](https://code.claude.com/docs/en/changelog#2-1-345)). The API defines the `cryptanalysis` category and says these refusals can carry the `cyber` category instead. It also says "The Cyber Verification Program doesn't lift them" ([refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response)). Neither the changelog entry nor the model configuration page says which route a cryptography flag takes when it arrives as `cyber`.
+
+## What the session keeps
+
+After a fallback, "the session continues on the fallback model" until you run `/model`. The main conversation shows a notice in the transcript ([model configuration](https://code.claude.com/docs/en/model-config.md#automatic-model-fallback)). From v2.1.332 a footer line stays while a flagged message has the session on a different model ([changelog](https://code.claude.com/docs/en/changelog#2-1-332)).
+
+The switch keeps the effort level the flagged request ran at. An Opus 5.5 session at `medium` that falls back to Opus 4.8 stays at `medium`, although Opus 4.8 defaults to `high`. Run `/effort status` to see the level ([model configuration](https://code.claude.com/docs/en/model-config.md#effort-level-after-a-fallback)).
+
+The first request of a session can trip the classifier, because it carries CLAUDE.md content and git status. `claude --safe-mode` shows whether your customizations are the trigger ([model configuration](https://code.claude.com/docs/en/model-config.md#check-what-triggered-fallback)).
+
+## Controls by run type
+
+The "Switch models when a message is flagged" choice in `/config` and the `switchModelsOnFlag` setting are one control. `true` is "Switch automatically" and `false` is "Ask each time". Unset, Claude Code switches automatically, though it may ask first in an interactive session ([settings reference](https://code.claude.com/docs/en/settings-reference#switchmodelsonflag)).
+
+| Run | Switch automatically, or unset | Ask each time, or `false` |
+|---|---|---|
+| Interactive main conversation | Re-runs on the fallback, session moves | Pauses for your choice |
+| `-p` run or SDK host with no prompt | Re-runs on the fallback, session moves | The turn ends with a refusal |
+| [Subagent](sub-agents.md) from the Agent tool | Re-runs on the fallback, session model unchanged | Fails with `Agent terminated early due to an API error` |
+
+Sources: [Ask before switching](https://code.claude.com/docs/en/model-config.md#ask-before-switching) and [Subagents switch or fail without asking](https://code.claude.com/docs/en/model-config.md#subagents-switch-or-fail-without-asking). To let subagents switch, choose "Switch automatically"; the main conversation then switches without asking too. A subagent also fails when no fallback model is available, whichever choice you made.
+
+`CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK=1` turns off the automatic model switch ([environment variables](https://code.claude.com/docs/en/env-vars.md)). From v2.1.312 the switch also covers model names Claude Code does not recognize, such as custom deployment names, and that variable turns those off ([changelog](https://code.claude.com/docs/en/changelog#2-1-312)).
+
+## Provider deployments
+
+On Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry, the model configuration page says "An Opus target must resolve in your deployment, whichever model refused" and "Without one, fallback stays off for every source model, including Sonnet 5.5, and flagged requests end with a refusal". A fallback with a smaller context window than the session's also means no switch ([model configuration](https://code.claude.com/docs/en/model-config.md#enable-fallback-on-bedrock-agent-platform-and-foundry)). On any provider, a fallback target that `availableModels` blocks means no fallback, and the refusal shows as a normal error ([model configuration](https://code.claude.com/docs/en/model-config.md#automatic-model-fallback)).
+
+The v2.1.314 entry (October 30, 2026) reads: "Changed flagged requests to retry on another model, not end in a refusal, when `ANTHROPIC_DEFAULT_OPUS_MODEL`, `availableModels` or `deniedModels` leaves only an older Opus model, or none" ([changelog](https://code.claude.com/docs/en/changelog#2-1-314)). The entry does not state its scope, so the docs do not settle what a deployment with no Opus target does. Test yours.
+
+## Detect a switch
+
+A `PostModelSwitch` hook runs after an automatic fallback, with `source` set to `"auto"` and `requested_model` null. Claude Code does not run `PreModelSwitch` for switches it makes on its own, so a hook can log a fallback and cannot veto one ([hooks reference](https://code.claude.com/docs/en/hooks#postmodelswitch)). To prevent a switch, use the setting or the variable above, and see [Model-Switch Lifecycle Hooks](../../tool-engineering/model-switch-lifecycle-hooks.md) for the payloads.
+
+## Not documented
+
+- What a flagged turn does when `CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK=1` is set. The variable's entry says only that it turns the switch off.
+- Whether that variable also removes the "Ask each time" pause.
+- Whether `PostModelSwitch` fires for a subagent's re-run. The hooks page ties the event to a fallback "which changes the session's model", and a subagent re-run leaves it unchanged.
+- A price or prompt-cache effect of a fallback. The automatic-fallback section of the model configuration page, fetched December 13, 2026, mentions neither.
+
+## Why it works
+
+The API returns a normal response with `stop_reason: "refusal"`, and `stop_details.category` names the policy area ([refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)). The fallback is a lookup on the category and the model that refused. Opus 5 has no biology fallback because it "runs its own biology classifiers with no fallback model" ([model configuration](https://code.claude.com/docs/en/model-config.md#automatic-model-fallback)). The docs give no further reason why the fallback model passes what the first model flagged.
+
+## When this backfires
+
+- An eval or benchmark that reports one model. The session continues on the fallback until someone runs `/model`. v2.1.285 fixed `/cost` and SDK `modelUsage` reporting a turn under the wrong model when the server answered a refusal with a different fallback than the client expected ([changelog](https://code.claude.com/docs/en/changelog#2-1-285)). Setting `false` keeps the model, but in an unattended run it ends the turn on each flagged request that would switch.
+- Biology work on Opus 5 or Sonnet 5.5. No fallback exists, so neither setting changes the refusal. On a Fable model or Opus 5.5, the first biology flag moves the session to Opus 5, and later ones end in refusals there ([model configuration](https://code.claude.com/docs/en/model-config.md#security-research-and-biology-workloads)).
+- Penetration testing, Capture the Flag exercises, and biology-adjacent codebases trigger fallback frequently, often on the first request. The model configuration page calls this "expected routing for these domains, not an account flag".
+- Cryptanalysis work. The Cyber Verification Program does not lift these flags.
+
+## Key Takeaways
+
+- Decide per run type whether a model change or a failed turn is the better failure, then set `switchModelsOnFlag` to match.
+- "Ask each time" also stops subagents from switching.
+- The cryptanalysis route is a single changelog line, and the provider-pin entry may conflict with the model configuration page. Treat both as unsettled.
+- Log fallbacks with `PostModelSwitch`. A hook cannot prevent one. The setting or the variable can.
+
+## Related
+
+- [Claude Code Subagent Model Fallback: What Carries Down](subagent-fallback-carry-over.md)
+- [Model-Switch Lifecycle Hooks](../../tool-engineering/model-switch-lifecycle-hooks.md)
+- [Claude Code Sub-Agents for Delegating Complex Tasks](sub-agents.md)
+- [Deny-Fallback Permissions for Unattended Agent Runs](../../patterns/agent-design/deny-fallback-unattended-permissions.md)
+- [Reading a Harness Comparison Run at One Fixed Model](../../verification/fixed-model-harness-comparison.md)
 
 ---
 

@@ -116,3 +116,4 @@ With `"permissionDecision": "ask"` added, the call normally goes to a permission
 - [Claude Code Auto Mode](../tools/claude/auto-mode.md) — the classifier, its fallback path, and gateway requirements.
 - [Deny-Fallback Permissions for Unattended Agent Runs](../patterns/agent-design/deny-fallback-unattended-permissions.md) — what a prompt becomes with nobody to answer it.
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md) — why a runtime check outranks an instruction.
+- [Rewriting Workaround Hooks That Outlive the Bug They Cover](../patterns/anti-patterns/stale-input-rewriting-workaround-hooks.md) — a rewrite hook written for a harness bug turns harmful when the harness changes.

@@ -148,6 +148,7 @@ nav:
       - skill-lift.md
       - skill-use-gate-decomposition.md
       - configuration-specific-skill-utility.md
+      - skill-section-ablation-procedure-first.md
       - auditing-skill-lift-benchmarks.md
       - emulated-apis-for-skill-evals.md
       - local-git-remote-eval-fixtures.md

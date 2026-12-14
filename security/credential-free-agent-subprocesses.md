@@ -31,7 +31,7 @@ These defaults cover programs the harness starts for itself. The commands Claude
 |---|---|---|
 | Default (2.1.323, 2.1.325) | Claude Code's own ripgrep, most internal git, sandbox helpers | Fixed by Claude Code |
 | `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` | Bash commands, hooks, stdio MCP servers | Variable name or value shape; keeps GitHub tokens and proxy settings ([env-vars docs](https://code.claude.com/docs/en/env-vars#what-the-subprocess-environment-scrub-removes)) |
-| `sandbox.credentials` `deny` | Sandboxed Bash only | Only the variables you list; "There is no built-in credential deny list" ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#protect-credentials)) |
+| `sandbox.credentials` `deny` | Sandboxed Bash only | The variables you list. From 2.1.341, on macOS, Linux and WSL2, a default list also hides credential files, except in some Desktop sessions, and the reference says environment variables "aren't covered" by it ([hidden credential locations](sandbox-hidden-credential-locations.md), [sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)) |
 
 ## Why git is the case that matters
 
@@ -99,3 +99,4 @@ codex --config 'shell_environment_policy.include_only=["PATH","HOME"]'
 - [Sandbox Credential Masking](sandbox-credential-masking.md) — the option when a tool must read the credential
 - [Secrets Management for Agent Workflows](secrets-management-for-agents.md) — how credentials reach the agent process in the first place
 - [Claude Code Sign-In File Write Refusal](claude-code-sign-in-file-write-refusal.md) — the file-write path to the login file, which this page does not cover
+- [Sandbox Hidden Credential Locations: Opt a Login Back In](sandbox-hidden-credential-locations.md) — the default list that hides credential files, which leaves environment variables uncovered
