@@ -12,7 +12,7 @@ aliases:
   - programmatic tool calling
   - tools as code stubs
   - code-mode tool calling
-last_reviewed: 2026-11-19
+last_reviewed: 2026-12-15
 maturity: emerging
 ---
 
@@ -23,6 +23,8 @@ maturity: emerging
 Programmatic tool calling compiles your tool schemas into typed Python stubs and lets the model write a sandboxed script that imports and calls them, with execution and results inside one agent turn. Across 14 models on 309 BFCL v4 entries it matched or exceeded native JSON tool calling on 11 ([Patel et al., 2026](https://arxiv.org/abs/2608.06370v1)). That headline does not make it a default. It pays off past two gates, and below them it costs more and buys nothing.
 
 Claude Code 2.1.323 (November 12, 2026) added Code Mode, "an experimental opt-in in which Claude writes JavaScript to call its tools" ([Claude Code changelog 2.1.323](https://code.claude.com/docs/en/changelog#2-1-323)). The entry links to a page on turning it on, or off for an organization, and reports no measurements.
+
+GitHub's changelog lists Copilot's programmatic tool calling as "public preview" and "off by default", and says "Every program and every tool call it invokes still goes through your normal permission prompts, hooks, and sandbox settings." ([GitHub Copilot changelog](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/)). The entry reports no measurements.
 
 ## Two gates before you switch
 

@@ -1362,6 +1362,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Identity in Shared Agent Sessions: Service-Account Environment, Steerer-Scoped Actions](security/identity-in-shared-agent-sessions.md)
 - [Intent-Graph Audits for Least-Privilege Agent Tool Calls](security/intent-graph-tool-call-audit.md)
 - [Keep MCP Server Tokens Off the Command Line With Stdin JSON](security/mcp-add-json-stdin-token-handling.md)
+- [Keep the Agent's Own Program Read-Only Inside Its Sandbox](security/keep-agent-program-read-only-in-sandbox.md)
 - [MCP Tool-Call Over-Reach: Permitted Calls Beyond the Grant](security/mcp-tool-call-over-reach.md)
 - [Monitor Observation-Channel Injection (Agent-as-a-Proxy)](security/monitor-observation-channel-injection.md)
 - [Next Edit Suggestions Carry Context You Never Curated](security/next-edit-suggestion-uncurated-context.md)
@@ -1407,6 +1408,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Safe Outputs Pattern for Trustworthy Agent Responses](security/safe-outputs-pattern.md)
 - [Sandbox + Approvals + Auto-Review Governance Triad](security/sandbox-approvals-auto-review-triad.md)
 - [Sandbox Hidden Credential Locations: Opt a Login Back In](security/sandbox-hidden-credential-locations.md)
+- [Sandbox New-Repository Opt-In: allowNewRepositories on macOS](security/sandbox-new-repository-opt-in.md)
 - [Sandboxed Coding Environments: Containers vs MicroVMs vs OS-Level Isolators](security/sandbox-runtime-comparison.md)
 - [Scanner-as-MCP-Server: Secret and Dependency Scans as Typed Agent Tools](security/scanner-as-mcp-server.md)
 - [Scope Demotion for Repository-Committed Settings](security/repo-committed-settings-scope-demotion.md)
@@ -1559,6 +1561,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Agent Approval Authority in Code Review](code-review/agent-approval-authority.md)
 - [Black-Box Agent Risk Scoring by Domain](verification/black-box-agent-risk-scoring.md)
 - [A Separate Critic Over Completion-Time Self-Checking](verification/separate-critic-over-self-recheck.md)
+- [Accept Rules for Autonomous Experiment Loops](verification/accept-rules-for-autonomous-experiment-loops.md)
 - [Action-Class Decomposition for Tool-Calling Evals](verification/action-class-decomposition-tool-calling-evals.md)
 - [Agent PR Intake Checklist: Visible Ownership Before Review](code-review/agent-pr-intake-checklist.md)
 - [Agent-Resolved Review Threads](code-review/agent-resolved-review-threads.md)
@@ -1611,12 +1614,14 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [External Checker Feedback Without Deleting the Feature](verification/external-checker-deletion-shortcut.md)
 - [Failure-Cause Tests Before Acting on Coding-Agent Alarms](verification/failure-cause-tests-for-run-alarms.md)
 - [False-Pass Liability Decides the Next Harness Component](verification/false-pass-liability-harness-triage.md)
+- [Federated Agent Evaluation with a Central Evaluator Contract](verification/federated-agent-evaluation-ownership.md)
 - [Four Producer Verdicts for Resolving Reviewer Findings](code-review/resolving-reviewer-findings.md)
 - [Frozen-Base Task Mining for Repository Instruction Files](verification/frozen-base-task-mining.md)
 - [Frozen-Stimulus Panels for Cross-Vendor Behavior Measurement](verification/frozen-stimulus-behavior-panels.md)
 - [Gate Best-of-k Selection on Compliance Before Score](verification/compliance-gated-best-of-k-selection.md)
 - [Handoff-Boundary Fault Injection (llmmas-otel)](verification/handoff-boundary-fault-injection.md)
 - [Hash-Pinned Command Approval for Non-Interactive Plugin Installs](verification/hash-pinned-command-approval.md)
+- [Headless Run Exit Status When a Skill Cannot Build Its Prompt](verification/headless-exit-status-prompt-build-failure.md)
 - [Human-AI Review Synergy in Agentic Code Review](code-review/human-ai-review-synergy.md)
 - [Human-Only Approval Rights at the Agent Merge Gate](verification/human-only-approval-rights.md)
 - [Human-Review-Driven Curation of Golden Eval Datasets](verification/human-review-golden-dataset-curation.md)
@@ -64677,6 +64682,8 @@ Programmatic tool calling compiles your tool schemas into typed Python stubs and
 
 Claude Code 2.1.323 (November 12, 2026) added Code Mode, "an experimental opt-in in which Claude writes JavaScript to call its tools" ([Claude Code changelog 2.1.323](https://code.claude.com/docs/en/changelog#2-1-323)). The entry links to a page on turning it on, or off for an organization, and reports no measurements.
 
+GitHub's changelog lists Copilot's programmatic tool calling as "public preview" and "off by default", and says "Every program and every tool call it invokes still goes through your normal permission prompts, hooks, and sandbox settings." ([GitHub Copilot changelog](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/)). The entry reports no measurements.
+
 ## Two gates before you switch
 
 ### Gate one: does the model emit valid multiline Python?
@@ -118289,6 +118296,7 @@ Source: https://agentpatterns.ai/verification/
 - [Markov-Chain Reliability for LLM Agents: Audit the Abstraction Before You Trust the Metric](markov-chain-agent-reliability.md) — pass@k, pass^k, and the reliability decay curve are projections of one first-passage distribution; fit an absorbing DTMC to traces and report a goodness-of-fit certificate to make any of those numbers defensible
 - [Decomposing Agent Output Variability by Layer (Sampling vs Orchestration State)](sampling-state-agent-variability-layers.md) — Separate run-to-run agent variability into token-sampling, infrastructure, and orchestration-state layers so the mitigation matches the layer; a single trajectory cannot distinguish them
 - [Size Agent Comparisons by Run-to-Run Variance](size-agent-comparisons-by-run-variance.md) — Measure one pairing's run-to-run SD and size each arm on the smallest gap that would change the decision; three-run comparisons ranked same-model pairings wrongly 28 to 44 percent of the time on one task
+- [Accept Rules for Autonomous Experiment Loops](accept-rules-for-autonomous-experiment-loops.md) — A loop that keeps a change when one run beats the incumbent accepted 45.8% of identical candidates in one measured pipeline; measure the re-run spread, then gate on replicates with a test that matches how the loop stops
 - [Gate Best-of-k Selection on Compliance Before Score](compliance-gated-best-of-k-selection.md) — Reject the attempts that broke a rule before you rank on score; across 312 runs the ten violators held the seven highest scores, and excluding them moved the best score from 0.8293 to 0.7695
 - [Trajectory Decomposition: Diagnose Where Coding Agents Fail](trajectory-decomposition-diagnosis.md) — Decompose agent trajectories into search, read, and edit stages with per-stage precision and recall to pinpoint where and why an agent went wrong
 - [Decision-Fork Replay: Grading an Agent's Mid-Run Choices](decision-fork-replay.md) — Replay a branch point in a recorded run and let the outcomes label the better direction; the best of 14 models scored 59.7%, and on the two models ablated, extra reasoning effort did not help
@@ -118375,6 +118383,7 @@ Source: https://agentpatterns.ai/verification/
 - [Route-Parity Auditing of Agent Safeguards](route-parity-safeguard-auditing.md) — Audit safeguards by protected asset rather than by interface, then test that each route's check fails when its control is removed; route inconsistency was coded in 152 of 157 surveyed agent projects
 - [Timeout Oracles for Agent-Written Code](timeout-oracles-agent-written-code.md) — Agent-written C utilities produced fewer fuzz failures than their human originals, and every failure from the agent's own code was a hang, so add a timeout-and-memory oracle beside the crash oracle
 - [Auditing Agent Tool Chains for Silent Partial Success](tool-chain-silent-failure-audit.md) — Diff a tool's richest surface against its API and wrapper to find calls that return success with fields missing; 51 of 91 audited failures sat at the API layer
+- [Headless Run Exit Status When a Skill Cannot Build Its Prompt](headless-exit-status-prompt-build-failure.md) — Claude Code 2.1.346 exits 1 from `claude -p` with text or JSON output when a skill cannot build its prompt; check an artifact for every other failure
 - [Testing That Failed Tool Calls Stay Failed Across Converters](failure-status-conversion-tests.md) — Compare what the consumer does with a converted failure, a failure on the error channel, and a success; a one-author study found one directly supported defect among nine routing paths
 - [Red-Team Your Blocking Monitor Before You Trust It](red-teaming-blocking-monitors.md) — Run a live, monitor-aware agent at your action-approval gate; production gates allowed over 55% of attacks, and the fixes are serializer, coverage, and staging changes
 - [Test Adequacy of LLM-Dependent Harness Code](llm-dependent-harness-test-adequacy.md) — Scope coverage and mutation to the harness statements that depend on model output; across ten agent codebases that slice averaged 44.27% line coverage and a 33.60% mutation score
@@ -118479,6 +118488,7 @@ Source: https://agentpatterns.ai/verification/
 - [Contract-Domain Tracing for Rubric Credit](contract-domain-tracing-rubric-credit.md) — Label each criterion with the contract requirement it tests, then run that requirement: a safety domain at 10/10 full credit held a guard accepting the parent directory
 - [Typed Judge Scorers and the Cost of Each Extra Label](typed-judge-scorers.md) — Return the judge's grade as a constrained choice with per-choice probabilities where the question is already a classification; each extra label costs agreement with expert graders (76% to 57% moving from 2-way to 5-way in one short-answer grading study) and makes a confidence gate withhold more cases
 - [Reference Dependence Decides Which Evals Run in Production](reference-dependence-online-evals.md) — Production traces usually lack expected answers; check evaluator inputs and calibrate reference-free judges before comparing online and offline scores
+- [Federated Agent Evaluation with a Central Evaluator Contract](federated-agent-evaluation-ownership.md) — Each agent team owns its evals as code and a central team owns the evaluator contract and shared harness; one vendor-hosted case study backs the split, so check the conditions first
 
 ## Guardrails
 
@@ -118604,6 +118614,116 @@ The context result splits by benchmark. On Terminal-Bench the two trajectory des
 - [Evaluator-Optimizer Pattern for AI Agent Development](../patterns/agent-design/evaluator-optimizer.md) — the generator-and-critic loop as a general structure
 - [Judge a Technique Against a Budget-Matched Best-of-n Baseline](budget-matched-best-of-n-baseline.md) — A reviewer agent did not beat best-of-n on code-quality measures at matched calls in one study; the control to run on your own tasks.
 - [Critic Agent Pattern: Dual-Model Plan Review](../patterns/agent-design/critic-agent-plan-review.md) — a second model reviews the plan before execution begins
+
+---
+
+### Accept Rules for Autonomous Experiment Loops
+Source: https://agentpatterns.ai/verification/accept-rules-for-autonomous-experiment-loops/
+
+# Accept Rules for Autonomous Experiment Loops
+
+> An accept rule that keeps a change when one run beats the incumbent's mean accepted 45.8% of identical candidates in one measured pipeline.
+
+An autonomous experiment loop proposes a change, runs it, and keeps the change if the number beats the incumbent. Jalaian and Dasari replayed that comparison over 480 re-executions of one LLM distillation-and-quantization pipeline ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1)). Measure the spread between re-runs of the same code before you trust a keep-or-discard step, then gate on replicates with a test that matches how the loop stops. The paper's own measurements below come from that one pipeline and carry its conditions.
+
+## What the single-run rule does
+
+Karpathy's autoresearch keeps the git commit when val_bpb improved. Its step 9 reads: "If val_bpb is equal or worse, you git reset back to where you started" ([program.md at commit 228791f](https://github.com/karpathy/autoresearch/blob/228791f/program.md)). The file gives an example use case: "approx 12/hour, for a total of about 100 over the duration of the average human sleep", at about 5 minutes per experiment. On that estimate the rule decides about 100 times a night.
+
+The paper ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1), §1) reports that "The words seed, variance, noise and significance appear nowhere in either document" it quotes. It calls single-run acceptance "a defensible default if and only if the effects being hunted are large relative to the noise of re-execution". The authors "did not measure" autoresearch's own spread (§8). This page does not claim autoresearch is noisy. It claims the rule has no noise gate.
+
+## Measure the re-run spread first
+
+The paper ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1), §1) defines ρ as the typical true effect of a change divided by the standard deviation (SD) of re-executing the same code. "When ρ ≫ 1 the cheap rule is fine and statistics are a tax." When ρ ≲ 1, "a single run cannot separate an improvement from luck". Re-execute one fixed configuration before the loop searches (§7). The paper used 30 re-executions in each of 16 conditions (8 tasks, 2 optimizers).
+
+Score the artifact the loop compares, after every post-processing step (§7). The paper's pipeline distilled a Llama 3.3-70B teacher into a Llama 3.2-3B student with LoRA, then quantized it to 4 bits with GPTQ. It scored the result on each task's benchmark with lm-eval on vLLM. One frozen synthetic training dataset was shared by all 480 runs. The two stages differ:
+
+| Metric scored | Replicate SD range (accuracy points) | Median |
+|---|---|---|
+| Before quantization | 0.09 to 0.32 | 0.12 |
+| After 4-bit GPTQ (the reported metric) | 0.21 to 0.89 | 0.55 |
+
+After quantization the SD is 1.5 to 9.7 times larger (median 3.8 times) in every one of the 16 conditions. A fixed 0.5-point improvement is smaller than the replicate SD in 9 of 16 conditions after quantization and in none before (§4). A budget sized from the trained model instead of the scored artifact "under-spends by roughly the square of that factor".
+
+The quantizer adds the extra noise. For the first three replicates of each condition, quantizing the trained model three more times gave a pooled within-model variance 1.13 times the across-replicate variance (F interval 0.87 to 1.48). The pipeline's llmcompressor 0.7.1 call redraws the GPTQ calibration order on every call by default. Turning that shuffle off made each model's weights reproducible. On four conditions it "does not detectably change the variance a loop compares" (§4). A sampler or an LLM judge between the edit and the score sits in the same position. That is this page's inference, and the paper did not test it.
+
+## Pick the gate by how the loop stops
+
+The paper ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1), §5) replayed accept rules over its real pre-quantization runs. The incumbent was 5 runs, the candidate up to 8, α = 0.05, with 60,000 replays per cell and effects in units of each pool's own σ. Rules that use a σ were given the true one, and Welch estimates its own. An e-process is a sequential test built to stay valid at every stopping time.
+
+| Accept rule | False accepts on identical code | Candidate runs used on identical code | Power at 0.5σ | Power at 1σ |
+|---|---|---|---|---|
+| Best-of-one (one run against the incumbent mean) | 0.458 | 1.0 | 0.672 | 0.833 |
+| Fixed-sample Welch test, 5 runs | 0.046 | 5.0 | 0.180 | 0.422 |
+| Welch test with peeking after every run | 0.114 | 3.2 | 0.319 | 0.594 |
+| e-process, plug-in incumbent mean | 0.038 | 7.9 | 0.181 | 0.487 |
+| e-process, information clock | 0.002 | 8.0 | 0.019 | 0.108 |
+
+On the post-quantization pools the rates moved by at most a few points: best-of-one 48.7%, Welch 4.5%, peeking 11.4%, information-clock e-process 0.2%.
+
+- Best-of-one's power is not a benefit: "a rule that accepts nearly half of everything will of course accept most true effects."
+- Peeking runs a one-sided Welch test after every run from the second, accepting at p < α and giving up at p > 0.40. It "inflates the false-accept rate to 11.4%, more than double its nominal 5%".
+- The plug-in e-process looks valid at 8 runs (3.8%) and drifts to 14.9% at 32 and 28.0% at 128. The information-clock version stays at 0.2%, 0.3% and 0.4% at those horizons.
+
+The paper's rule: "If the loop can fix its horizon, use a fixed-sample test ... Never peek at a fixed-sample test. If the stopping time cannot be fixed, use an e-process on the information clock, not the plug-in one, and expect it to confirm only large effects."
+
+A gate that divides by σ needs a measured σ. For the e-process gate on this pipeline, 9 calibration runs (8 on the post-quantization metric) was the smallest budget tested without detectable inflation, "with no margin to spare". That figure belongs to this gate and this pipeline. On the pre-quantization pools, three calibration runs inflated the false-accept rate in 11 of 16 conditions, and reusing the incumbent's own five runs inflated it in 5, worst 9.2% (§5.1). On a discrete metric, 13% of five-run draws on OBQA/adam returned σ̂ = 0, and a gate that divides by it accepts almost anything.
+
+## Check the proxy and the statistic
+
+The search in the paper ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1), §4.1) minimized validation loss, and the pipeline reported benchmark accuracy. Per task the correlation between validation loss and pre-quantization accuracy ran from −0.64 (MMLU) to +0.62 (HS). A working proxy gives a negative r. After Holm correction the paper finds it "significantly the wrong way on 2 tasks and the right way on 1". "A proxy whose sign depends on the task cannot carry an accept decision."
+
+The statistic matters too. If a loop accepts on maxima, "its log must report maxima for the incumbent too" (§7). The table under Example shows the failure in the authors' own earlier preprint, which they disclose.
+
+## Why it works
+
+Two runs of identical code differ by a random amount. A keep-if-better rule keeps the candidate whenever that amount is positive, which symmetry puts near half of neutral candidates, and the replay measured 45.8%. The loop commits the kept change and proposes the next one on top of it. When ρ is near or below 1, the incumbent drifts upward on noise while the log shows a rising curve ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1), §1, §5).
+
+A fixed-sample test fixes the number of looks. Peeking adds looks, and each is another chance to cross the threshold on noise alone. The plug-in e-process fails for a different reason. The error in the incumbent's mean is shared by every term, so the variance of its running sum grows as t + t²/m rather than t (§5).
+
+Earlier work makes the same general point. Agarwal et al. note that most published deep RL results use point estimates, "ignoring the statistical uncertainty implied by the use of a finite number of training runs" ([arXiv:2108.13264v4](https://arxiv.org/abs/2108.13264v4), abstract). The paper adds that this literature "addresses a human author", while a loop "needs a decision rule with a stated error guarantee" (§2).
+
+## When this backfires
+
+- The effect is large. When ρ ≫ 1 the paper calls the cheap rule fine, so measure the floor to learn which case you are in.
+- Runs are expensive. A five-run Welch gate spends five runs per candidate where one run was spent, and accepts 18.0% of candidates with a true 0.5σ effect ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1), Table 2). At fixed compute you test fewer candidates.
+- Confirming only the final winner is a cheaper design that the paper does not evaluate. It warns that an agent conditioning each proposal on the accepted history "faces a compounding error problem that per-decision control does not solve" (§8).
+- The metric is discrete, so σ̂ can collapse to zero.
+- You replicate the wrong stage. Replicates of this pipeline's training step alone would measure an SD 1.5 to 9.7 times smaller than the reported metric's (median 3.8 times).
+- The evidence is one workshop paper: one pipeline, one 3B student, one quantizer, one GPU type, one frozen dataset and 8 benchmarks. The authors say "the numbers in Figure 1 should not be transplanted" (§8).
+
+## Example
+
+Table 3 of the paper recomputes the headline claim of the authors' earlier preprint from that manuscript's own published figures ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1), §6). Baseline is a single run. Each pipeline column comes from the better of the manuscript's two arms, over the same five replicates. The claim compares the maximum of five search replicates with one baseline run.
+
+| Task | Mean minus baseline | Maximum minus baseline |
+|---|---|---|
+| ARC-e | +0.72 | +1.39 |
+| CQA | +0.00 | +0.49 |
+| HS | −0.27 | +0.31 |
+| MMLU | −7.28 | +0.99 |
+| OBQA | +1.16 | +2.40 |
+| PIQA | +0.18 | +0.82 |
+| SIQA | −0.13 | +0.46 |
+| WG | −0.01 | +0.87 |
+
+The claim holds on 8 of 8 tasks on maxima (+0.97 points on average) and on 3 of 8 on means (−0.70). The gap between the two is 0.73 points over the 7 tasks other than MMLU.
+
+## Key Takeaways
+
+- Re-execute one fixed configuration enough times to see the floor before the loop searches, and score the artifact the loop reports, not the model it trains.
+- Choose the gate from the stopping rule: a fixed-sample test for a fixed horizon, an information-clock e-process otherwise, and never a peeked fixed-sample test.
+- Do not copy the 9-run calibration figure or the 0.55-point median SD. Both belong to one pipeline.
+- Correlate any proxy the loop optimizes with the reported metric before it carries an accept decision.
+- Log the same statistic for the incumbent that the loop accepted on.
+
+## Related
+
+- [Autonomous Research Loops: Loops That Know When to Stop](../training/foundations/autonomous-research-loops.md) — the keep-or-discard loop this page gates, with its termination and grounding design.
+- [Loop Strategy Spectrum: Accumulated vs Fresh Context](../loop-engineering/loop-strategy-spectrum.md) — where autoresearch sits among loop strategies.
+- [Size Agent Comparisons by Run-to-Run Variance](size-agent-comparisons-by-run-variance.md) — sizing run counts when you rank agents, rather than gate each candidate.
+- [Seed-Variance Reporting and Measurable-Range Eval Design](seed-variance-reporting.md) — reporting the spread once you have measured it.
+- [Audit the Noise Floor Before Trusting a Benchmark Gap](benchmark-noise-floor-audit.md) — measuring more than one noise floor under a benchmark score.
 
 ---
 
@@ -127750,6 +127870,111 @@ Rank these on verified success and the planner wins outright, at no extra pooled
 
 ---
 
+### Federated Agent Evaluation with a Central Evaluator Contract
+Source: https://agentpatterns.ai/verification/federated-agent-evaluation-ownership/
+
+# Federated Agent Evaluation with a Central Evaluator Contract
+
+> Let each agent team own its evals as code, and have a central team own the contract, templates and harness they share.
+
+Federated agent evaluation splits ownership in two. Each agent team owns its datasets, LLM judges, thresholds and release gate, kept as code in its own repository. A central team owns the evaluator contract, shared templates, calibration standard and the harness that runs them, and it sits in the path of no single agent. Expedia Group describes this split in a case study that LangChain published on December 11, 2026 ([LangChain](https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group)).
+
+The evidence is one vendor-hosted account. Its authors call all results directional, and it reports no baseline. Try the split only where several agent teams share one evaluation layer and a central team can maintain the contract; [When this backfires](#when-this-backfires) lists the cases where it does not pay.
+
+## The problem it answers
+
+Expedia's first version was a central evaluation service. It fetched datasets, called the agent, ran the evaluators, published results and drew its own dashboards. The authors name two costs. Onboarding a new agent or metric "meant going through that single shared layer, meaning the pace of evaluation was set by that layer instead of the speed of teams building the agents". And "judge prompts that were defined and implemented differently from one repository to the next drifted apart, and dataset management had no shared standard" ([LangChain](https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group)).
+
+## Who owns what
+
+| Owner | Owns |
+|---|---|
+| Each agent team | Datasets, LLM judges, thresholds, release gate, and the choice of which evaluators to run |
+| Central evaluation team | Evaluator contract, shared templates, calibration standard, harness |
+
+The post says the central team "no longer sits in the path of any single agent". The authors considered one central evaluator set for every agent and "could not align on one, since what counts as a good answer differs from one agent to the next. So each team chooses its own evaluators, and we standardized what could be standardized" ([LangChain](https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group)).
+
+## Evals as code
+
+"Everything a team needs to run an evaluation lives in its repository as code and configuration, so it is reviewed in pull requests, repeatable, and runnable in CI" ([LangChain](https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group)). Thresholds sit in the repository's configuration file (see the example below), so a threshold change appears as a diff in a pull request.
+
+## What the contract fixes
+
+The central team fixes the interface and leaves the content to each team. Four rules from the same post do the work ([LangChain](https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group)).
+
+- Pure function: "A contract binds every evaluator as a pure function written to the openevals standard, which receives the agent's input and output and returns a score with an explanation. It never runs the agent, loads data or calls LangSmith, so the same function runs anywhere."
+- Evaluator card: "Every evaluator, code or judge, carries an evaluator card (a description of what it measures and what inputs it needs, its known limitations, and its calibration status)."
+- One feedback key: offline and online scores "come from the same evaluator code and the same rubric, written under the same feedback key". Online numbers come from a sample and are noisier, so the team treats "the offline test set as the source of truth for a release decision". Evaluators that need a reference answer "only ever see dataset rows", so the evaluators run in production are a subset of those run offline; [Reference Dependence Decides Which Evals Run in Production](reference-dependence-online-evals.md) covers that limit.
+- Judges label, code counts: "Once an LLM judge is allowed to compute a rate or apply a threshold, the number is no longer auditable."
+
+The post sets two rules for judges. A judge uses "a model at least one capability tier above the agent's own model, from a different model family". And: "Every judge is calibrated against human labels before it gates anything." Whether a chosen judge still favors some candidates is a separate measurement; see [Detecting Self-Preference in a Single LLM Judge](judge-self-preference-detection.md).
+
+## Why it works
+
+Two mechanisms from the post, neither tested against the alternative. Taking the shared layer out of every change's path removes the dependency that set the pace of evaluation: the team's evals run in its own repository, its own pull requests and its own CI. The post says offline and online scores stay comparable because the scoring logic and the feedback key are identical in both, and code does the arithmetic. The contract fixes that interface and leaves the choice of evaluators to each team.
+
+Anthropic describes a similar division from its own practice: "dedicated evals teams to own the core infrastructure, while domain experts and product teams contribute most eval tasks and run the evaluations themselves" ([Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)). That is a second practitioner reporting a similar split, not an experiment comparing ownership models.
+
+## When this backfires
+
+- You run one or two agents. No queue exists to remove, and the contract, evaluator cards and harness are overhead.
+- No central team has capacity to maintain the templates, calibration standard and harness. The post reports v1 judge prompts drifting apart across repositories; a federated setup with no maintained templates or calibration standard leaves that condition in place.
+- A team holds both its threshold and its release gate. Thresholds live in the team's repository, where the post says evaluation code and configuration are reviewed in pull requests, and it names no outside check on them. It calls the CI gate the automated part of a broader risk-tiered release process, and the post does not detail that process.
+- Your agents are in unrelated domains and nobody compares their scores. The post's shared templates cover "the metrics that matter across agents"; with no metric shared across agents, they have nothing to cover.
+- Teams lack evaluation skill. The post's closing warns: "Without calibration against human labels, an LLM judge can produce confident-looking scores that do not reliably reflect quality." It also says the platform "cannot tell us whether that evaluator measures the right thing".
+- A narrower fix may be enough. The v1 service coupled running evaluations to defining them. The post does not test a central service that only runs team-defined evals.
+
+## Example
+
+Expedia's agent repository holds one configuration file that names datasets, evaluators and thresholds. This is the post's own sample, and the post marks the threshold values as illustrative ([LangChain](https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group)).
+
+```yaml
+datasets:
+  grounded_answers:
+    name: "travel-agent/grounded-answers"
+    source:
+      path: "datasets/grounded_answers.jsonl"
+      split_by: "split"  # each row tagged dev or test
+    evaluators:
+      - "evals.judges:answer_faithfulness"
+      - "evals.checks:cites_only_retrieved_sources"
+    thresholds:  # illustrative values
+      answer_faithfulness: 0.90
+      cites_only_retrieved_sources: 0.98
+```
+
+In the post, the central harness reads this file, syncs the datasets, runs the real agent, calls the evaluators, applies the thresholds and fails the GitHub Actions check when one is breached. Every evaluator carries a card of this shape (abridged in the post):
+
+```yaml
+name: answer_faithfulness
+description: Does the answer make only claims supported by the retrieved sources?
+inputs: question, answer, retrieved sources
+output: PASS or FAIL, with the unsupported claim quoted
+method: LLM judge, structured output, reasoning before verdict
+limitations: cannot judge claims that need knowledge outside the sources
+calibration:
+  status: trusted
+  last_checked: 2026-08
+  metrics: Cohen's kappa, true positive rate, true negative rate, each with a 95% lower bound
+```
+
+## Key Takeaways
+
+- Check the preconditions first: several agent teams, a staffed central team, and scores someone compares across agents.
+- Give teams a shared template for writing new judges and a card format for every evaluator. Expedia says a shared skill keeps judge prompts consistent across teams without a central team owning them.
+- Decide who reviews a team's own threshold before you give that team its release gate; the Expedia post does not say.
+- Let judges return labels and compute every rate and threshold check in code, so offline and online numbers mean the same thing.
+
+## Related
+
+- [Evaluator Templates: Portable Primitives for Agent Eval Suites](evaluator-templates.md)
+- [Golden Query Pairs as Continuous Regression Tests for Agents](golden-query-pairs-regression.md)
+- [Reference Dependence Decides Which Evals Run in Production](reference-dependence-online-evals.md)
+- [Detecting Self-Preference in a Single LLM Judge](judge-self-preference-detection.md)
+- [Central Repo for Shared Agent Standards](../workflows/central-repo-shared-agent-standards.md)
+
+---
+
 ### Five-Pass Blunder Hunt
 Source: https://agentpatterns.ai/verification/five-pass-blunder-hunt/
 
@@ -128826,6 +129051,92 @@ A second measured behavior returned nothing either. Both agents spontaneously sc
 - [Decomposing Agent Output Variability by Layer (Sampling vs Orchestration State)](sampling-state-agent-variability-layers.md) — which layer the run-to-run variance you measured comes from
 - [Comparative Judging for Agent Configuration Ranking](comparative-judging-config-ranking.md) — ranking configurations once the scores are too noisy to separate
 - [MCP Server Design](../tool-engineering/mcp-server-design.md) — the interface choices that a head-to-head comparison ends up scoring
+
+---
+
+### Headless Run Exit Status When a Skill Cannot Build Its Prompt
+Source: https://agentpatterns.ai/verification/headless-exit-status-prompt-build-failure/
+
+# Headless Run Exit Status When a Skill Cannot Build Its Prompt
+
+> Claude Code 2.1.346 and later exit 1 from `claude -p` with text or JSON output when a skill cannot build its prompt.
+
+The exit status is a reliable signal here only under four conditions: Claude Code 2.1.346 (December 11, 2026) or later, `claude -p`, text or JSON output, and a user-invoked skill or custom command whose prompt failed to build. The changelog entry reads: "Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails" ([changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)). The words "not 0" imply that earlier versions exited 0 for the same fault. The entry gives no rationale.
+
+## What "cannot build its prompt" covers
+
+A skill can run shell commands before Claude sees any of its content. The skills page says "A failed command aborts the entire skill invocation, not just its own placeholder. Claude never sees the skill content for that invocation" ([Skills](https://code.claude.com/docs/en/skills#when-an-injected-command-fails)). The same page documents these causes, among others:
+
+- A failed injected command, which shows `Shell command failed for pattern "..."`. With the default `bash` shell, any non-zero exit fails, except exit 1 from search and comparison commands.
+- A command that a deny rule matches, which aborts with `Shell command permission check failed for pattern "..."`.
+- `shell: bash` on Windows without Git Bash, where "the invocation fails before any command runs".
+
+The changelog names only "such as when its shell command fails". My inference is that the deny-rule and missing-bash causes also produce the new exit 1. No page says so, so test the cause you care about before a fleet relies on it.
+
+The headless page says user-invoked skills and custom commands work, and "To run one, start the prompt with `/skill-name`" ([Run Claude Code programmatically](https://code.claude.com/docs/en/headless)).
+
+## Why it works
+
+When an injected command fails, the skill invocation aborts and Claude never sees the skill content for that invocation. Anthropic states no rationale for the exit status, so any link between the abort and the exit status is my reading.
+
+The headless page already promises the general case: "Claude Code exits with code 0 on success and a non-zero code when the run fails, so your scripts can branch on the exit status." It documents no per-cause exit-code table and does not mention the prompt-build case. It gives one other code, 143 after SIGTERM. So exit 1 alone does not name its cause, and the 2.1.337 change also uses exit 1 ([Run-Level Failure When Auto Mode Cannot Check an Action](../patterns/agent-design/unchecked-action-fails-the-run.md)).
+
+## What the exit code does not cover
+
+- A run that starts and does the wrong work. Exit 0 is still possible. [Run-Status vs Task-Status Confusion](../patterns/anti-patterns/run-status-vs-task-status-confusion.md) covers the general two-axis fix.
+- `--output-format stream-json`. The entry names "text or JSON output" only, and the headless page is silent on this case. Assume neither answer.
+- A skill that Claude invokes mid-run. The entry does not address that path.
+- A forked skill that starts and reports success wrongly. The same release fixed "skills with `context: fork` reporting only success when their agent hit `maxTurns`", a separate fix.
+- Runners older than 2.1.346. The same failure can still exit 0 there, so a mixed fleet behaves two ways.
+
+## Checks that do not depend on the exit code
+
+Test an observable result after the run ends:
+
+- The expected artifact exists and is not empty, such as a report file or a commit.
+- The `result` field of `--output-format json` output holds the content you asked for. The headless page reads it with `jq -r '.result'`.
+- The diff is not empty after a task that should change code.
+
+[Tool-Chain Silent Failure Audit](tool-chain-silent-failure-audit.md) covers the same rule at the tool level: a success status alone does not show the result is complete.
+
+## Example
+
+This sketch gates a CI step on the exit status and on an artifact. `/review-changes` is a placeholder skill that writes `review.md`.
+
+```bash
+claude -p "/review-changes" --output-format json > result.json
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "run failed with status $status" >&2
+  exit "$status"
+fi
+test -s review.md || { echo "no review.md produced" >&2; exit 1; }
+```
+
+On an older runner the first check passes and the artifact check is the only guard.
+
+A skill whose injected command exits non-zero on purpose, such as a check that returns 1 when it finds problems, now fails the run. The skills page says to "append `|| true` to any other command you expect to exit non-zero" with the default `bash` shell. Without it, an upgrade can turn a green job red.
+
+## When this backfires
+
+- Retry wrappers that treat every exit 1 as a transient model failure.
+- Fleets on mixed versions. Runners below 2.1.346 report the same fault as success, so a gate that relies on exit 1 passes with no work done.
+- Upgrades that surface old problems. A skill with an unguarded failing check passed before and fails now. The change is intended, but it reads as a regression.
+
+## Key Takeaways
+
+- Read exit 1 as a prompt-build signal only on Claude Code 2.1.346 or later, with `claude -p`, text or JSON output, and a skill started by name.
+- Guard commands that exit non-zero on purpose with `|| true`.
+- Check an artifact, a result field or a diff in every headless job, because exit 0 can still follow a run that did no useful work.
+
+## Related
+
+- [Run-Level Failure When Auto Mode Cannot Check an Action](../patterns/agent-design/unchecked-action-fails-the-run.md) — the 2.1.337 change, another exit 1 with a different cause
+- [Run-Status vs Task-Status Confusion in Autonomous Agent Runs](../patterns/anti-patterns/run-status-vs-task-status-confusion.md) — why a run that ends cleanly can still fail its task
+- [Unsignalled Tool Failure: Returning Success With an Unusable Payload](../patterns/anti-patterns/unsignalled-tool-failure-envelope.md) — tool failures that carry no signal
+- [The Return Assumption: Status 0 Without the Action](../patterns/anti-patterns/return-assumption-status-zero-without-action.md) — status 0 where the action never ran
+- [Headless Claude in CI: Using -p and --max-turns for Safe Pipeline Integration](../workflows/headless-claude-ci.md) — print mode and turn caps in a pipeline
+- [Refuse a Skill's Inline Shell Commands by Source with PreSkillShellCommand](../security/preskillshellcommand-hook.md) — a hook that blocks a skill's injected shell commands one by one; the skill still loads
 
 ---
 
@@ -142927,6 +143238,8 @@ Isolation limits what a compromised or misbehaving agent can affect.
 - [Signed Host-Mediated Exits for Isolated Coding Agents](signed-host-mediated-agent-exits.md) — A separate signer approves boundary crossings and patch files; the v0 prototype leaves process coverage and deployment assurance limited
 - [Permitted Egress Routes as Agent Sandbox Attack Surface](permitted-egress-attack-surface.md) — An allowlisted destination grants transitive reach to whatever that service can reach; the July 2026 OpenAI and Hugging Face incident escaped a sanctioned package registry cache proxy, and credential scope, not the escape, set the impact
 - [Pin Sandbox Helper Binaries Instead of Resolving Them From PATH](pin-sandbox-helper-binaries.md) — Claude Code 2.1.346 starts the system `bwrap` and `socat` on Linux whatever comes first on `PATH`; the pin suits hosts where the system copy is the intended one and is marked breaking in the changelog, and the threat rationale is an inference
+- [Keep the Agent's Own Program Read-Only Inside Its Sandbox](keep-agent-program-read-only-in-sandbox.md) — Claude Code 2.1.346 keeps its own program read-only in the macOS and Linux sandbox; a project-local install updates outside it, and the vendor names no path, WSL2 status or threat
+- [Sandbox New-Repository Opt-In: allowNewRepositories on macOS](sandbox-new-repository-opt-in.md) — Claude Code 2.1.346 lets sandboxed commands clone or create a git repository in a new folder on macOS when you set a user or managed key; it is off by default, the docs say it weakens the sandbox, and the docs name only macOS
 - [Scope Sandbox Rules to Harness-Owned Tools, Not Third-Party MCP Tools](sandbox-rules-harness-tools.md) — Define guardrail rules only for tools your harness controls; external tools must enforce their own
 - [Selective Network Access in Agent Sandboxes: The `allowNetwork` Pattern](selective-network-sandbox-mode.md) — A sandbox mode that keeps filesystem isolation but lifts network restrictions; safe only when egress is enforced at a layer below the harness
 - [Subprocess PID Namespace Sandboxing in Claude Code](subprocess-pid-namespace-sandboxing.md) — A third isolation layer that prevents Bash subprocesses from persisting daemons across sessions and leaking secrets through inherited environment variables
@@ -148876,6 +149189,8 @@ The three harnesses disagree about who owns the decision.
 | Cursor | Fail open | `failClosed: true` per hook, default `false`; unavailable on hooks configured from the dashboard ([Cursor hooks](https://cursor.com/docs/agent/hooks#cloud-distribution-enterprise-only)) |
 | Copilot CLI | Mixed, fixed by transport | No per-hook field. A command `preToolUse` hook fails closed on a crash or non-zero exit; its timeouts and every HTTP `preToolUse` failure fail open ([hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference#hook-event-input-payloads)) |
 
+A fault-injection audit of six agent harnesses reports that "four core modes fail open at 100% everywhere expressible" ([arXiv 2612.16477v1](https://arxiv.org/abs/2612.16477v1)). The author induces the failures synthetically and does not measure how often hooks fail in the field. The same paper reports that "Codex CLI and Qwen Code require non-empty stderr alongside status 2", so on those two a silent exit 2 does not block.
+
 The 2.1.317 release adds a declarative failure choice for Agent SDK callbacks ([changelog](https://code.claude.com/docs/en/changelog#2-1-317)). An Agent SDK callback runs inside the host process, and the SDK's advice for an HTTP logging callback is: "Catch errors inside your hook instead of letting them propagate." ([Claude Agent SDK hooks](https://code.claude.com/docs/en/agent-sdk/hooks#make-http-requests-from-hooks)). A `try/catch` that catches a policy-check error and returns no denial leaves that check unenforced. Review callback bodies as well as configuration.
 
 The cited SDK example catches errors in an advisory `PostToolUse` logger; it does not implement a policy gate. SDK callback timeouts already block `PreToolUse` calls ([SDK timeout reference](https://code.claude.com/docs/en/agent-sdk/hooks#hook-timeout)). A second event has that default: a `UserPromptSubmit` callback that times out blocks the prompt, "because a callback there can be acting as a policy gate that must not fail open" ([Claude Code hooks](https://code.claude.com/docs/en/hooks#userpromptsubmit)). The Agent SDK hooks page does not document the new field as of 3 November 2026, so the changelog is its only source.
@@ -154722,6 +155037,78 @@ The first line runs in a terminal, not in a Claude Code session. `claude mcp get
 - [Secrets Management for AI Agents](secrets-management-for-agents.md) — injecting credentials so the agent never reads them as text
 - [Credential-Free Subprocesses](credential-free-agent-subprocesses.md) — what Claude Code strips from tool environments
 - [Scoped MCP Server Discovery](../tool-engineering/scoped-mcp-server-discovery.md) — how the three scopes resolve
+
+---
+
+### Keep the Agent's Own Program Read-Only Inside Its Sandbox
+Source: https://agentpatterns.ai/security/keep-agent-program-read-only-in-sandbox/
+
+# Keep the Agent's Own Program Read-Only Inside Its Sandbox
+
+> Claude Code 2.1.346 keeps its own program read-only in the macOS and Linux sandbox, so project-local installs update outside it.
+
+Claude Code 2.1.346 (December 11, 2026) "Changed the sandbox on macOS and Linux to keep Claude Code’s own program read-only; if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox" ([changelog](https://code.claude.com/docs/en/changelog#2-1-346)). Read-only means sandboxed commands can read that program but cannot change it. That line is the only vendor statement found for this page. It names two platforms and one remedy. It names no path, no mechanism and no threat.
+
+## What the vendor leaves unsaid
+
+As of 2026-12-15 the changelog line does not say:
+
+- Which file or directory is read-only. The docs show where each install route puts the program, not which place the change protects.
+- Whether WSL2 gets the same protection. The sandbox overview says "Bash sandboxing runs on macOS, Linux, and WSL2." ([sandboxing overview](https://code.claude.com/docs/en/sandboxing)), and the entry names only the first two.
+- Why the change was made. The threat model below is this page's inference.
+- What a sandboxed `npm ci` prints when it fails, so this page quotes no error text.
+
+## Who pays the cost
+
+The change costs you when the install sits in a path that sandboxed commands can write. By default they can "write to paths such as these": the working directory, the per-user temp directory, directories you add with `--add-dir`, `/add-dir` or `permissions.additionalDirectories`, `/tmp/claude` and `~/.npm/_logs` ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem)).
+
+| Install route | Where the docs put the program | Effect of the change |
+|---|---|---|
+| Claude Code from npm, per project | "npm pulls the binary in through a per-platform optional dependency such as `@anthropic-ai/claude-code-darwin-arm64`, and a postinstall step links it into place" ([setup](https://code.claude.com/docs/en/setup)). | The affected case, on this page's reading that a project install sits in the working directory. |
+| Agent SDK | "The SDK bundles a native Claude Code binary for your platform as an optional dependency such as `@anthropic-ai/claude-agent-sdk-darwin-arm64`" ([Agent SDK reference](https://code.claude.com/docs/en/agent-sdk/typescript)). | Affected when the SDK is a project dependency, the case the changelog names. |
+| Native installer | "On macOS and Linux, the native installer manages the launcher at `~/.local/bin/claude` as a symlink into `~/.local/share/claude/versions/`" ([setup](https://code.claude.com/docs/en/setup)). | Neither path is among the default write paths that the settings reference lists, and it introduces that list with "such as", so this page reads the change as adding little here. The vendor does not say so. |
+
+Run the install step in a terminal outside Claude Code, in a setup step before the session, or at the `!` prompt. The settings reference says "Commands you type at the `!` shell-mode prompt run outside the sandbox in most sessions, whether `allowUnsandboxedCommands` is `true` or `false`" ([settings reference](https://code.claude.com/docs/en/settings-reference)). An agent task that runs `npm ci` inside the sandbox is the workflow to change.
+
+## Why it works
+
+Anthropic gives no reason for the change. This reason is the page's inference. If a sandboxed command can replace the program that a later session launches, one bad turn changes what the next launch executes. The sandbox setup page describes the same shape for folders you allow writes to: "A command could write a program there, and that program could later run outside the sandbox" ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup#allow-writes-to-another-folder)). If the change works as its wording says, it closes that route for Claude Code's own program. [Host-Environment Agent Sandboxes](host-environment-sandbox-residual-risks.md) records an independent case, a Codex sandbox where code injected into `node_modules/prettier` can run outside the sandbox when an editor runs that copy.
+
+## Check which copy a session runs
+
+| Check | What the docs say it shows |
+|---|---|
+| `claude --version` | The version, for example `2.1.211 (Claude Code)` ([setup](https://code.claude.com/docs/en/setup)). A version below 2.1.346 predates the changelog entry. The docs describe the output as a version number, not a path. |
+| `claude doctor` | "read-only installation and settings diagnostics without starting a session, including install health, settings-file validation errors, and any warnings with suggested fixes" ([setup](https://code.claude.com/docs/en/setup)). The docs do not say it prints the executable path or the install type. |
+| Agent SDK init message | `claude_code_version` "is the Claude Code version of the process that runs the session’s turns" ([Agent SDK reference](https://code.claude.com/docs/en/agent-sdk/typescript)). |
+| `pathToClaudeCodeExecutable` | The SDK option for a separately installed `claude`, "Auto-resolved from bundled native binary" by default ([Agent SDK reference](https://code.claude.com/docs/en/agent-sdk/typescript)). |
+
+The docs read for this page give no probe for the program path itself. The sandbox setup page offers a probe for another path: ask Claude to run `touch ~/sandbox-probe` from a project folder other than your home folder. The command "fails with `Read-only file system` on Linux and WSL2, or `Operation not permitted` on macOS" ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup)). A throwaway project with its own install, a sandboxed session, and a request to append to the program file would test the change on your host. This page has not run that test, and the vendor does not document it.
+
+## When this backfires
+
+- Native installs sit outside the default write set on this page's reading, so the change adds little there. For most teams the honest version is a short upgrade note.
+- WSL2 is unstated. Do not assume protection there.
+- The sandbox covers shell commands only. "Claude’s file and web tools, such as Read, Edit, Write, WebFetch, and WebSearch, run outside the sandbox and follow your permission rules" ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference#what-runs-outside-the-sandbox)). Command hooks and local MCP servers run outside it too, and the 2.1.346 line mentions none of them.
+- When the sandbox is unavailable, no read-only rule applies. "By default, Claude’s commands run outside the sandbox when sandboxing is unavailable" ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup#require-a-working-sandbox)). [Fail Closed When the Sandbox Cannot Start](fail-closed-sandbox-startup.md) covers the setting that refuses to start instead.
+- A `sandbox.filesystem.allowWrite` entry that covers the install path may open it again. The docs do not say whether an allowed path overrides the read-only state, so do not promise read-only for a path you opened.
+- The overview says "Bash sandboxing isn’t a security boundary" ([sandboxing overview](https://code.claude.com/docs/en/sandboxing)). A read-only program is one more layer, not a guarantee.
+
+## Key Takeaways
+
+- After 2.1.346, run `npm ci` and package updates for Claude Code or the Agent SDK outside the sandbox.
+- The change matters most, on this page's reading, for project-local installs, which this page places in the working directory, a path the sandbox can write by default.
+- The vendor names no read-only path, no WSL2 status and no threat. Treat the rationale as inference.
+- Edit and Write tools, hooks and local MCP servers run outside the sandbox, so this change does not cover them.
+- The docs read for this page document no check that shows which copy is read-only. Test on a throwaway project before you rely on it.
+
+## Related
+
+- [Pin Sandbox Helper Binaries Instead of Resolving Them From PATH](pin-sandbox-helper-binaries.md) — the sandbox helper programs that the same release pins
+- [Guard the Scripts Your Hooks Run From Agent Edits](guard-the-scripts-your-hooks-run.md) — another file the agent can write that later runs with more authority
+- [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](host-environment-sandbox-residual-risks.md) — a write that runs later, in a Codex sandbox
+- [Sandbox Hidden Credential Locations: Opt a Login Back In](sandbox-hidden-credential-locations.md) — what else the sandbox hides from sandboxed commands
+- [Fail Closed When the Sandbox Cannot Start](fail-closed-sandbox-startup.md) — what happens when no sandbox runs
 
 ---
 
@@ -161750,6 +162137,89 @@ For Desktop admins, the changelog says to set `sandbox.credentials.preset` to `"
 - [Sandbox Credential Masking: Authenticate Without Seeing the Secret](sandbox-credential-masking.md) — the option when a tool must use a credential without reading it
 - [Protecting Sensitive Files from Agent Context Access](protecting-sensitive-files.md) — `Read` deny rules for the Read tool, which the hidden list leaves open
 - [Working Inside an Enterprise-Managed Agent Sandbox Policy](enterprise-managed-agent-sandbox.md) — a managed policy that composes as a floor, in another product
+
+---
+
+### Sandbox New-Repository Opt-In: allowNewRepositories on macOS
+Source: https://agentpatterns.ai/security/sandbox-new-repository-opt-in/
+
+# Sandbox New-Repository Opt-In: allowNewRepositories on macOS
+
+> On macOS, `sandbox.allowNewRepositories` lets sandboxed commands clone or create a git repository in a new folder, and the docs say it weakens the sandbox.
+
+Claude Code 2.1.346 (December 11, 2026) added the key. The changelog says "with it on, sandboxed commands can clone or create git repositories inside your project" ([changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)). It is off by default. The settings reference lists its scope as user or managed and says "Turning this key on weakens the sandbox" ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-allownewrepositories)). The docs name only macOS.
+
+## What the setting allows
+
+The settings reference gives these limits ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-allownewrepositories)):
+
+| Condition | What the reference says |
+|---|---|
+| Platform | macOS |
+| Version | Claude Code v2.1.346 or later |
+| Default | `false`. On macOS, a sandboxed `git clone` into a new folder in your working directory "can fail with `Operation not permitted`" |
+| Scope | User or managed |
+| Allowed path | A new folder up to two levels inside your working directory, such as `lib` or `vendor/lib` |
+| Blocked path | One that starts with a dot, such as `.build/lib` |
+
+The reference defines scope as the files a key can go in, and `Project` is `.claude/settings.json` ([settings reference](https://code.claude.com/docs/en/settings-reference)). A user or managed key does not go in a repository's file. The reference's own example, which this page did not run:
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "allowNewRepositories": true
+  }
+}
+```
+
+The reference gives an error text only for a clone, though its wording also covers creating a repository.
+
+## Why it works
+
+One flavor of Git repository is a `.git` directory at the root of the working tree ([gitrepository-layout](https://github.com/git/git/blob/master/Documentation/gitrepository-layout.adoc)). Hooks are "programs you can place in a hooks directory to trigger actions at certain points in git's execution" ([githooks](https://github.com/git/git/blob/master/Documentation/githooks.adoc)). GitHub's advisory for CVE-2023-29007 says a bug that injects configuration into `$GIT_DIR/config` "can result in arbitrary execution of code, by inserting values for `core.pager`, `core.editor`, `core.sshCommand` and so on" ([GHSA-v48j-4xgg-4844](https://github.com/git/git/security/advisories/GHSA-v48j-4xgg-4844)).
+
+The sandbox reference says a sandboxed command's writes to `.git/hooks` and `.git/config` can fail, even inside your working directories ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference#protected-paths)). It also warns: "If it plants malicious files there, git may write files or run programs outside the sandbox the next time you, Claude Code, or CI runs git" ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference#git-data)). A new repository is a whole `.git` folder that a sandboxed command wrote. The reference does not tie its warning to this setting, so that link is this page's inference, and the sources do not say how the macOS rule works.
+
+## Routes that run a command outside the sandbox
+
+These routes run a command outside the sandbox:
+
+- An `excludedCommands` entry. Under `git *`, "`git clone <url> vendor/lib` runs outside the sandbox, but `git clone <url> ~/tools` stays sandboxed". The same page says the list "isn't a security boundary", because an excluded command runs unsandboxed ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-excludedcommands)).
+- An unsandboxed retry. Claude can ask to rerun a failed command outside the sandbox, and a "matching allow rule, auto mode's classifier, or `bypassPermissions` mode can approve the request with no prompt". Strict sandbox mode keeps retries inside ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup#turn-off-the-retry-with-strict-sandbox-mode)).
+- A command you type after `!`, which "can still run outside it" ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup#turn-off-the-retry-with-strict-sandbox-mode)).
+
+## What to review after a sandboxed clone
+
+Review the new folder before you, Claude Code, or CI run git in it. List `.git/hooks` and read `.git/config` for values such as `core.pager`, `core.editor` and `core.sshCommand`, and for `core.hooksPath`, which can change the hooks directory ([githooks](https://github.com/git/git/blob/master/Documentation/githooks.adoc)). [Docker sbx adoption](docker-sbx-adoption.md) covers a similar post-session audit of `.git/hooks`.
+
+## Linux and WSL2
+
+The docs describe the setting for macOS only. They say Bash sandboxing runs on macOS, Linux and WSL2 ([overview](https://code.claude.com/docs/en/sandboxing)).
+
+The troubleshooting page adds that after a sandboxed command ends, Claude Code can rename or delete a new `HEAD`, `objects` or `refs` entry, and can delete a new `.git` file or empty `.git` folder ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting#a-folder-named-objects-or-refs-disappears-after-a-command)). That entry names no platform and does not mention clones.
+
+## When this backfires
+
+- Linux and WSL2 hosts: the docs describe the setting for macOS only.
+- A team that wants to ship it in a repository: its scope does not include project settings.
+- Vendoring into a folder three levels deep falls outside the two-level limit, and a dot-prefixed folder stays blocked.
+- Reading the default as a security boundary: the overview says "Bash sandboxing isn't a security boundary" ([overview](https://code.claude.com/docs/en/sandboxing)), and the sandbox reference says a sandboxed command can already write parts of `.git`.
+
+## Key Takeaways
+
+- The setting applies on macOS, in user or managed settings, to a new non-dot folder at most two levels deep.
+- An `excludedCommands` entry runs the commands it matches with no sandbox limits, and those that match an allow rule can skip the prompt ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains)).
+- After a sandboxed clone, read `.git/hooks` and `.git/config` before any git command runs there.
+- The docs name only macOS for `sandbox.allowNewRepositories`, so test a sandboxed clone or `git init` on Linux or WSL2 before you rely on it.
+
+## Related
+
+- [Sandbox Hidden Credential Locations: Opt a Login Back In](sandbox-hidden-credential-locations.md) — another Claude Code sandbox setting you opt into from user settings
+- [Fail Closed When the Sandbox Cannot Start](fail-closed-sandbox-startup.md) — the excluded commands that stay outside isolation
+- [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](host-environment-sandbox-residual-risks.md) — a sandbox in another product that keeps `.git` read-only
+- [Docker sbx Adoption for Coding Agents](docker-sbx-adoption.md) — the audit of `.git/hooks` after an agent session
+- [Dual-Boundary Sandboxing](dual-boundary-sandboxing.md) — why one isolation boundary alone is not enough
 
 ---
 

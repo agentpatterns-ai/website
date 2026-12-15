@@ -11,7 +11,7 @@ aliases:
   - fail-closed hook callbacks
   - hook failure mode declaration
   - onFailure block for hooks
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-15
 maturity: emerging
 ---
 
@@ -42,6 +42,8 @@ The three harnesses disagree about who owns the decision.
 | Claude Code | Fail open on most events | `onFailure: "block"` per hook, added for command and HTTP hooks in 2.1.295, extended to Agent SDK hook callbacks in 2.1.317 ([changelog](https://code.claude.com/docs/en/changelog#2-1-317)), and to `mcp_tool` hooks in 2.1.328 ([changelog](https://code.claude.com/docs/en/changelog#2-1-328)) |
 | Cursor | Fail open | `failClosed: true` per hook, default `false`; unavailable on hooks configured from the dashboard ([Cursor hooks](https://cursor.com/docs/agent/hooks#cloud-distribution-enterprise-only)) |
 | Copilot CLI | Mixed, fixed by transport | No per-hook field. A command `preToolUse` hook fails closed on a crash or non-zero exit; its timeouts and every HTTP `preToolUse` failure fail open ([hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference#hook-event-input-payloads)) |
+
+A fault-injection audit of six agent harnesses reports that "four core modes fail open at 100% everywhere expressible" ([arXiv 2612.16477v1](https://arxiv.org/abs/2612.16477v1)). The author induces the failures synthetically and does not measure how often hooks fail in the field. The same paper reports that "Codex CLI and Qwen Code require non-empty stderr alongside status 2", so on those two a silent exit 2 does not block.
 
 The 2.1.317 release adds a declarative failure choice for Agent SDK callbacks ([changelog](https://code.claude.com/docs/en/changelog#2-1-317)). An Agent SDK callback runs inside the host process, and the SDK's advice for an HTTP logging callback is: "Catch errors inside your hook instead of letting them propagate." ([Claude Agent SDK hooks](https://code.claude.com/docs/en/agent-sdk/hooks#make-http-requests-from-hooks)). A `try/catch` that catches a policy-check error and returns no denial leaves that check unenforced. Review callback bodies as well as configuration.
 

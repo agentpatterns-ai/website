@@ -27,6 +27,7 @@ nav:
       - markov-chain-agent-reliability.md
       - sampling-state-agent-variability-layers.md
       - size-agent-comparisons-by-run-variance.md
+      - accept-rules-for-autonomous-experiment-loops.md
       - compliance-gated-best-of-k-selection.md
       - trajectory-decomposition-diagnosis.md
       - decision-fork-replay.md
@@ -116,6 +117,7 @@ nav:
       - route-parity-safeguard-auditing.md
       - timeout-oracles-agent-written-code.md
       - tool-chain-silent-failure-audit.md
+      - headless-exit-status-prompt-build-failure.md
       - failure-status-conversion-tests.md
       - red-teaming-blocking-monitors.md
       - component-isolated-memory-stress-testing.md
@@ -223,6 +225,7 @@ nav:
       - contract-domain-tracing-rubric-credit.md
       - typed-judge-scorers.md
       - reference-dependence-online-evals.md
+      - federated-agent-evaluation-ownership.md
   - "Guardrails":
       - verification-capacity-quality-ceiling.md
       - verification-capacity-saturation.md

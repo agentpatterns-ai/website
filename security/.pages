@@ -83,6 +83,8 @@ nav:
       - signed-host-mediated-agent-exits.md
       - permitted-egress-attack-surface.md
       - pin-sandbox-helper-binaries.md
+      - keep-agent-program-read-only-in-sandbox.md
+      - sandbox-new-repository-opt-in.md
       - sandbox-rules-harness-tools.md
       - selective-network-sandbox-mode.md
       - subprocess-pid-namespace-sandboxing.md
