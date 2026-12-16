@@ -692,6 +692,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Administrative Effort Ceilings for Reasoning Budget](patterns/agent-design/administrative-effort-ceilings.md)
 - [Agent Cleanup That Stops Only the Processes It Started](patterns/agent-design/process-ownership-cleanup.md)
 - [Agent Determinism Moves to the Last Unconstrained Axis](patterns/agent-design/last-unconstrained-axis.md)
+- [Agent Discovery Through ARD and an AI Catalog: What a Record Proves](patterns/agent-design/agent-discovery-ard-ai-catalog-trust-checks.md)
 - [Agent Handoff Binding for Identity, Workspace and Approval](patterns/multi-agent/handoff-binding-identity-workspace-approvals.md)
 - [Agent Status Signals as Inference](patterns/agent-design/agent-status-signals-as-inference.md)
 - [Agent Workspace Volumes: Picking the Persistence Boundary](patterns/agent-design/agent-workspace-persistence-boundary.md)
@@ -704,6 +705,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Artifact-Driven Workflow Compilation for Agent Execution](patterns/agent-design/artifact-driven-workflow-compilation.md)
 - [Auditing Agent Harness Code When the Model Changes](patterns/agent-design/model-change-harness-code-audit.md)
 - [Auto-Merging a Wiki Agent's Documentation Pull Requests](patterns/agent-design/auto-merged-documentation-updates.md)
+- [Bash Allow Rules and xargs in Unattended Claude Code Runs](patterns/agent-design/xargs-bash-allow-rule.md)
 - [Binding an Agent's Effect to the Approval It Claims](patterns/agent-design/interaction-effect-obligations.md)
 - [Cache-Safe Routing Boundaries: Where a Router May Act](patterns/agent-design/cache-safe-routing-boundaries.md)
 - [Calibrated Deciders for In-Loop Agent Decisions](patterns/agent-design/calibrated-deciders-in-loop-decisions.md)
@@ -788,11 +790,13 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Persistent Agents: Goals That Outlast a Run, Woken by Events](patterns/agent-design/persistent-agents.md)
 - [Plugin optionalDependencies: Companions Users Can Disable](patterns/agent-design/plugin-optional-dependencies.md)
 - [Pool-Bound Router Results: Test Routers on Your Pool](patterns/agent-design/pool-bound-router-results.md)
+- [Price Auto-Skipped Approvals in False Negatives](patterns/agent-design/approval-savings-false-negative-tradeoff.md)
 - [Run-Level Failure When Auto Mode Cannot Check an Action](patterns/agent-design/unchecked-action-fails-the-run.md)
 - [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](patterns/agent-design/sandbox-auto-allow-opt-in.md)
 - [Shared Task Board for Agent Fleets: Leases, Dependencies and Scoped Grants](patterns/multi-agent/shared-task-board-leases-dependencies-grants.md)
 - [Sparse Visibility for Agent Swarms Searching One Problem](patterns/multi-agent/sparse-visibility-agent-swarms.md)
 - [Steering Agent Memory: Judge Salience, Then Correct with Dreaming](patterns/agent-design/salience-steered-memory-with-dreaming.md)
+- [Stop by Withdrawing Permission at the Destination](patterns/agent-design/stop-by-withdrawing-permission-at-the-destination.md)
 - [Ticket Queues as Agent Work State Across Multiple Sessions](patterns/agent-design/ticket-queue-agent-work-state.md)
 - [Verify the User's Stated Reason Before an Agent Acts](patterns/agent-design/verify-user-reasons-before-acting.md)
 - [Worktree-Isolated Subagents and the Shared-Branch Guard](patterns/agent-design/worktree-subagent-shared-branch-guard.md)
@@ -1346,6 +1350,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Multitenant RAG: Closing the Relevance-Authorization Gap](security/multitenant-rag-authorization-gap.md)
 - [Network-less Container + Unix-Socket Egress Proxy for Agent Sandboxes](security/network-less-container-unix-socket-egress.md)
 - [Signed Host-Mediated Exits for Isolated Coding Agents](security/signed-host-mediated-agent-exits.md)
+- [A Guard Hook Can Deny a Tool Call and Still Change Files](security/denied-tool-call-leaves-change-behind.md)
 - [A PermissionRequest Rewrite Can Move a Command Outside the Sandbox](security/permissionrequest-rewrite-sandbox-exit.md)
 - [Audited Zero Data Retention and Canary Verification](security/audited-zdr-and-canary-verification.md)
 - [Auto Mode Review of Hook-Rewritten Tool Input](security/auto-mode-review-of-hook-rewritten-input.md)
@@ -1598,6 +1603,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Continuation Audits: Real-Prefix Probes for Agent Overeagerness](verification/continuation-audits-agent-overeagerness.md)
 - [Contract-Domain Tracing for Rubric Credit](verification/contract-domain-tracing-rubric-credit.md)
 - [Copilot Adaptive Review Effort and Secret Detection](code-review/copilot-adaptive-review-effort-secret-detection.md)
+- [Cost per Correct Answer for Observability MCPs](verification/cost-per-correct-answer-mcp-benchmark.md)
 - [Count Evidence Sources, Not Approving Votes](verification/source-counted-approval-gates.md)
 - [Coverage Ceilings: Score Generated Eval Suites Per Cell](verification/coverage-ceiling-generated-eval-suites.md)
 - [Cut-Point Replay: Test a Fix Against a Recorded Agent Run](verification/cut-point-replay-agent-regression-tests.md)
@@ -1605,6 +1611,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Defect Visibility as the Unsupervised Review Boundary](verification/defect-visibility-review-autonomy.md)
 - [Detecting Self-Preference in a Single LLM Judge](verification/judge-self-preference-detection.md)
 - [Dividing Security Review Between a Static Analyzer and an Agent](verification/sast-and-agent-security-review-division-of-work.md)
+- [Domain-Tuned Agent Metrics: Fixed Checks Calibrated on Caught Failures](verification/domain-tuned-agent-metrics.md)
 - [Eliciting Requirement Deviations Before the First Edit](verification/requirement-deviation-elicitation.md)
 - [Enumerate Every Visible Exit Before Scoring Containment](verification/visible-exit-enumeration.md)
 - [Eval Blind Spots: Structural Gaps in Measurement Methodology](verification/eval-blind-spots.md)
@@ -1735,6 +1742,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Symptom-Reduction-as-Root-Cause: Why Oracle Tests Alone Miss Architectural Drift](verification/symptom-reduction-as-root-cause.md)
 - [Task Alignment: The Selective-Compliance Gap Benchmarks Miss](verification/task-alignment-benchmark.md)
 - [Task Category as the Security Review Routing Key](verification/task-category-security-review-routing.md)
+- [Test a REVIEW.md Change on Past Pull Requests With /eval-builder](verification/eval-builder-review-md-tuning.md)
 - [Test a Tool-Call Guard in the Surface Form Your Agent Emits](verification/surface-form-guard-testing.md)
 - [Test Adequacy of LLM-Dependent Harness Code](verification/llm-dependent-harness-test-adequacy.md)
 - [Test-Driven Intent Clarification: Tests as Intermediate Alignment Artifacts](verification/test-driven-intent-clarification.md)
@@ -1887,6 +1895,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Sizing Vendor-Emitted Agent Telemetry by Signal Tier](observability/vendor-emitted-telemetry-signal-tiers.md)
 - [Strained Coherence as a Pre-Failure Signal in Agent Trajectories](observability/strained-coherence-pre-failure-signal.md)
 - [Subagent OTel Trace Correlation via agent_id Attribute](observability/subagent-otel-trace-correlation.md)
+- [Trace Packing: Raw Span Storage for Replayable Agent Traces](observability/trace-packing-raw-span-storage.md)
 - [Traces Need Feedback to Power Learning](observability/traces-need-feedback-to-power-learning.md)
 - [Layered Misalignment Monitoring with Unflagged Sampling](observability/layered-misalignment-monitoring.md)
 - [Trajectory as the Monitoring Unit for Production Agents](observability/trajectory-as-monitoring-unit.md)
@@ -2522,6 +2531,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Claude Code Agent Teams for Collaborative AI Workflows](tools/claude/agent-teams.md)
 - [Claude Code Auto Mode: Classifier-Based Permission Gating](tools/claude/auto-mode.md)
 - [Claude Code Cloud Sessions: What Crosses the VM Boundary](tools/claude/cloud-sessions.md)
+- [Claude Code Company Sign-In to an LLM Gateway (inferenceIdpOidc)](tools/claude/company-sign-in-llm-gateway.md)
 - [Claude Code Critical-Path rm Check for Unattended Runs](tools/claude/critical-path-rm-check.md)
 - [Claude Code Dynamic Workflows](tools/claude/dynamic-workflows.md)
 - [Claude Code Enterprise Admin Console Settings and Hooks](tools/claude/enterprise-admin-console-settings.md)
@@ -2531,6 +2541,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Claude Code Hooks: Deterministic Lifecycle Automation](tools/claude/hooks-lifecycle.md)
 - [Claude Code Mods and When to Use One Instead of a Hook](tools/claude/mods.md)
 - [Claude Code Review](tools/claude/code-review.md)
+- [Claude Code rm Refusal on Home and System Folders](tools/claude/rm-home-and-system-folder-refusal.md)
 - [Claude Code Skill Model Override: What Stays on Session](tools/claude/skill-model-override-scope.md)
 - [Claude Code Sub-Agents for Delegating Complex Tasks](tools/claude/sub-agents.md)
 - [Claude Code Subagent Model Fallback: What Carries Down](tools/claude/subagent-fallback-carry-over.md)
@@ -2562,6 +2573,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [GitHub Copilot Agent Mode for AI Agent Development](tools/copilot/agent-mode.md)
 - [GitHub Copilot Coding Agent for AI Agent Development](tools/copilot/coding-agent.md)
 - [GitHub Copilot in Xcode's Built-In Coding Assistant](tools/copilot/xcode-built-in-coding-assistant.md)
+- [Issue Artifacts: Keeping Agent Plans and Research on the Issue](tools/copilot/issue-artifacts.md)
 - [Managed PostToolUse Hooks Skip Refused Tool Calls](tools/claude/managed-posttooluse-skips-refused-calls.md)
 - [MCP Tasks in Claude Code: Background Calls and When to Wait](tools/claude/mcp-tasks-background.md)
 - [Self-Paced /loop Ends When a Turn Does Not Reschedule](tools/claude/self-paced-loop-reschedule.md)
@@ -29841,6 +29853,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Delegated-Autonomy Boundary Artifacts (AJR and ADP)](delegated-autonomy-boundary-artifacts.md) — Write an agent's authority boundary down as two reviewable requirements artifacts — an Agency Justification Record and an Agentic Delegation Policy — instead of leaving it implicit in prompts and tool schemas
 - [Trigger-Level Gating for Autonomous Agent Intake](trigger-level-agent-intake-gating.md) — Three gates stand between an incoming issue and a changed one — trigger, tool, and approval — and only the first two carry authority; confidence-based approval queues govern attention, not permission
 - [Approval Gate Granularity in Agent Pipelines](approval-gate-granularity.md) — Bundling agent approvals cuts reviewer load only on the axis that removes decisions; batching the approval queue moves wait time and leaves the count unchanged
+- [Price Auto-Skipped Approvals in False Negatives](approval-savings-false-negative-tradeoff.md) — On one organization's production log, an LLM guardrail skipped 33.2% of approvals and let through 13.1% of declined requests; measure that curve on your own approval log before picking a threshold
 - [One-Shot Permission Answers for Out-of-Directory Reads](one-shot-permission-answers.md) — Archived history: from Claude Code 2.1.284 up to 2.1.339, auto mode's question about an outside read could allow that one read
 - [Read and Write Boundaries Ship as Settings Keys](write-boundary-as-setting.md) — Two Claude Code settings keys make the file tools refuse reads or writes outside the working directories, and shell commands follow different rules under each
 - [Worktree-Isolated Subagents and the Shared-Branch Guard](worktree-subagent-shared-branch-guard.md) — Claude Code 2.1.326 makes worktree-isolated subagents refuse some Bash git commands that can rewrite branches shared with the checkout; branch refs are shared across all worktrees
@@ -29911,6 +29924,7 @@ Making agents robust — backpressure, idempotency, cost awareness, error recove
 - [Five-Failure-Layers Diagnostic](five-failure-layers-diagnostic.md) — Before swapping models, force every observed agent failure through a fixed harness-layer attribution — task spec, context, execution environment, verification, state — so "the model is dumb" resolves to a specific gap
 - [Heuristic-Based Effort Scaling in Agent Prompts](heuristic-effort-scaling.md) — Encode resource allocation rules in system prompts so agents spend proportional effort — few tool calls for simple lookups, many subagents for complex research
 - [Idempotent Agent Operations: Safe to Retry](idempotent-agent-operations.md) — Design agent operations so that running the same task twice produces the same end state — not duplicate artifacts, conflicting state, or compounded errors
+- [Stop by Withdrawing Permission at the Destination](stop-by-withdrawing-permission-at-the-destination.md) — Stopping a worker does not stop a replacement from writing; where the destination can read current permission, a check at commit refuses the withdrawn write, as one author's 16 live trials and a replay show
 - [Tool Operability: Interfaces That Survive a Lost Response](tool-operability-lost-responses.md) — A lost response leaves committed and uncommitted state indistinguishable to an agent; lifecycle identity, durable state, and declared effect semantics are what let it continue
 - [Interactive Effort Sliders: Per-Turn Reasoning-Budget Controls](interactive-effort-sliders.md) — Expose reasoning budget as an interactive, per-turn operator control — the third option alongside static effort config and heuristic effort scaling
 - [Long-Running Agents: Durability, Checkpoints, and Resumability](long-running-agents.md) — The operational shape of agents that work for hours, days, or weeks — three walls (finite context, no persistent state, unreliable self-grading) and the five primitives that recur across Anthropic, Cursor, and Google designs
@@ -29988,6 +30002,7 @@ The runtime infrastructure that hosts and constrains agent execution.
 - [Run-Level Failure When Auto Mode Cannot Check an Action](unchecked-action-fails-the-run.md) — Since Claude Code 2.1.337 a `claude -p` or SDK run ends with `is_error: true` and exit 1 when auto mode could not check an action; read `is_error` and `auto_mode_unchecked`, not only `subtype`
 - [Allowing One Skill to Run in Scheduled Tasks and /loop](unattended-skill-allow-rule.md) — Since Claude Code 2.1.325 a scheduled fire asks before running a skill that declares `allowed-tools` or hooks; one `Skill(name)` allow rule clears it for that skill
 - [Allowing mv in Accept Edits Mode for Unattended Runs](accept-edits-mv-allow-rule.md) — Since Claude Code 2.1.340 accept edits mode asks before every `mv`, so an unattended run needs an allow rule; `Bash(mv *)` names no path and lets `*` stand in for any text
+- [Bash Allow Rules and xargs in Unattended Claude Code Runs](xargs-bash-allow-rule.md) — Since Claude Code 2.1.347 an allow rule such as `Bash(rm *)` no longer covers the command when `xargs` runs it, so it asks or is refused in `claude -p`; the docs and the changelog are not reconciled, so test each job
 - [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](sandbox-auto-allow-opt-in.md) — Since Claude Code 2.1.325 sandboxed Bash commands follow the normal permission flow unless `sandbox.autoAllowBashIfSandboxed` is true; set it in the managed source Claude Code reads
 - [Marking Relayed Mid-Turn Messages Synthetic in Claude Code](mark-relayed-mid-turn-messages-synthetic.md) — From Claude Code 2.1.332 on Opus 4.8+, SDK and `claude -p` mid-turn messages count as user input where feature flags are not fetched; mark relayed text `isSynthetic: true` with `origin` unset and `client_composed: true`
 - [Confirming Before an Agent Removes a Worktree With Unsaved Work](exitworktree-removal-confirmation.md) — Since Claude Code 2.1.327 `ExitWorktree` asks before removing a worktree that may hold unsaved work and is refused where nobody can answer unless an allow rule, auto or bypass permissions mode allows it; check `git status --porcelain` before your own scripts remove one
@@ -30039,6 +30054,7 @@ The runtime infrastructure that hosts and constrains agent execution.
 - [Per-Model Harness Tuning](per-model-harness-tuning.md) — Treat the backing model as a first-class harness variable — express prompt, tool, and middleware deltas as declarative model-keyed overrides instead of forcing one configuration to work everywhere
 - [Signed Model-Catalog Distribution for Agent Harnesses](signed-model-catalog-distribution.md) — Fetching per-model settings as a signed file corrects vendor metadata without a client release, and the signature covers origin tampering while leaving staleness and catalog coverage gaps untouched
 - [Tool Discovery Architecture: Retrieve-Then-Plan or Plan-Then-Retrieve](tool-discovery-architecture-by-query-shape.md) — Retrieve-then-plan wins when a request names its tool; writing tool stubs first wins multi-tool pass rate with one planner, once raising k is ruled out
+- [Agent Discovery Through ARD and an AI Catalog: What a Record Proves](agent-discovery-ard-ai-catalog-trust-checks.md) — A domain's ARD manifest or AI Catalog lets an agent find an endpoint, but a record proves only what its signature covers, and both specs are drafts
 - [Natural Language Tool Selection (NLT)](natural-language-tool-selection.md) — Describe tools in prose and parse the model's plain-language choice instead of forcing JSON tool calls — a large accuracy win on weak or non-native-tool-calling models, near-zero on structured-optimized frontier ones
 - [Tools as Typed Code Stubs (Programmatic Tool Calling)](programmatic-tool-calling.md) — Expose tools as typed Python stubs the model calls from a script — it matched or beat JSON tool calling on 11 of 14 models, but only past a code-emission gate and a fan-out-shaped workload
 - [Recursive Agent Harnesses (RAH)](recursive-agent-harnesses.md) — A parent agent generates and runs a script that spawns subagent harnesses in parallel — each with its own tools and context — making the recursive unit a full harness rather than a bare model call
@@ -30915,6 +30931,92 @@ No LangGraph or LangSmith required — OTel, a pytest eval runner, and a feature
 - [Continuous Agent Improvement](../../workflows/continuous-agent-improvement.md) — the Monitor → Build back-edge.
 - [Canary Rollout for Agent Policy](../../workflows/canary-rollout-agent-policy.md) — the deploy phase, in depth.
 - [Governing Production Agents: Cost, Control, Compliance](../../workflows/governing-production-agents.md) — the cost, control, and compliance guardrails that gate every phase.
+
+---
+
+### Agent Discovery Through ARD and an AI Catalog: What a Record Proves
+Source: https://agentpatterns.ai/patterns/agent-design/agent-discovery-ard-ai-catalog-trust-checks/
+
+# Agent Discovery Through ARD and an AI Catalog: What a Record Proves
+
+> A discovery record locates a publisher's agent. A verified publisher signature ties it to the publisher's domain, and neither proves the agent is safe.
+
+An agent can find a domain's agents without prior configuration. It fetches a manifest from a known location, reads each entry's `type`, and speaks that protocol next. Two specs define the manifest, and both are drafts. The AI Catalog is a v0.9 release candidate that is "not the final v1.0 specification" ([AI Catalog spec](https://github.com/Agent-Card/ai-catalog/blob/main/specification/ai-catalog.md)). Agentic Resource Discovery (ARD) is v0.91 with the status "Proposal" ([ARD spec](https://github.com/ards-project/ard-spec/blob/main/spec/ard.md)).
+
+Entry fields and the search API are on the [ARD standard page](../../standards/agentic-resource-discovery.md), and the card format is on the [agent cards page](../../standards/agent-cards.md). This page covers conditions, discovery paths, and checks.
+
+## When it fits
+
+Use catalog discovery when four conditions hold.
+
+- The tool set is too large or too fluid to vet by hand. The alternative is an administrator-controlled registry, which one paper proposes against tool squatting, with "admin-controlled registration, centralized tool discovery" ([Narajala et al., arXiv:2504.19951v1](https://arxiv.org/abs/2504.19951v1)).
+- Publishers own the domain in their identifier. For an independent developer without that domain, Google's post describes a design from a research paper. The developer publishes on a shared hub, and a switchboard maps the developer's verified handle or portable DID to an identifier in the switchboard's own namespace ([Google Developers Blog](https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/)).
+- The consumer verifies signatures. Consumers that rely on trust metadata for security decisions "SHOULD implement at least Layer 2 (signature verification)" ([AI Catalog spec](https://github.com/Agent-Card/ai-catalog/blob/main/specification/ai-catalog.md)).
+- A gateway enforces policy at call time. The post lists data-loss prevention, rate limits, allowlists, and audit logging as the fourth of four pre-call controls ([Google Developers Blog](https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/)).
+
+## What a record proves
+
+| Check | What passing shows | What it leaves open |
+|---|---|---|
+| HTTPS fetch (Layer 0) | Passive eavesdropping and casual tampering are prevented | It "does not protect against compromised hosting or DNS hijack" |
+| Digest on the entry (Layer 1) | The fetched artifact matches the declared digest | "Without an authenticated endorsement, an attacker controlling the catalog can substitute both the content and the digest" |
+| Signed Trust Manifest, `did:web` publisher profile (Layer 2) | The signer controls the domain in the identifier, and the signature covers identifier, type, version when present, and digest or URL | "Matching the publisher domain proves namespace control, not reputation, claim accuracy, or artifact safety" |
+| Catalog snapshot signature | The signature covers every entry, in order | "Snapshot integrity does not replace checks on referenced artifacts or establish the authority of entry publishers" |
+| ARD relevance score | The entry matched the query | It "MUST NOT be interpreted as a trust, compliance, or safety judgment" |
+
+The table quotes the [AI Catalog spec](https://github.com/Agent-Card/ai-catalog/blob/main/specification/ai-catalog.md) except the last row, which quotes the [ARD spec](https://github.com/ards-project/ard-spec/blob/main/spec/ard.md). A consumer that implements only Layer 0 or Layer 1 should treat Trust Manifest content as "advisory, not authoritative". A per-entry signature does not stop an attacker adding, removing, or reordering whole entries, and hosts only SHOULD provide a catalog-level signature or a content-addressed channel. ARD "does not define a signing or verification procedure of its own". It defers to each manifest's declared trust framework and mandates only that the trust domain match the identifier's publisher domain.
+
+## Finding and resolving the record
+
+| Spec | Where a client looks | How firm |
+|---|---|---|
+| AI Catalog | An agent browsing a site checks the `Link` header with `rel="ai-catalog"`, then an HTML `<link rel="ai-catalog">`, then optionally `/.well-known/ai-catalog.json` | Clients performing domain-level discovery "SHOULD attempt to retrieve this well-known URL". Use of the URL is "OPTIONAL", and hosts that publish catalogs elsewhere are conformant |
+| ARD | `/.well-known/ard.json` and any `rel="ard"` link. ARD also lists `Agentmap:` in `robots.txt`, DNS service binding records, and in-page markup | A consumer MUST fetch `ard.json` and MUST honour `rel="ard"` |
+
+The two specs overlap. Google's post says "ARD is built on top of AI Catalog" and says an enterprise can publish both well-known files. ARD v0.91 calls the AI Catalog path its predecessor and lets a consumer skip it, so a publisher "on the predecessor path SHOULD move to `ard.json`". A catalog served only at `ai-catalog.json` may therefore not be found by an ARD-only client.
+
+An ARD identifier follows `urn:air:{publisher}:{name}[:{kind}]`, where the publisher is a domain. The AI Catalog treats the identifier as open text and recommends this form to a publisher that wants the identifier preserved when the artifact appears in other catalogs. The earlier grammar (ADR-0007) allowed `[<namespace>:]` before the name. ARD Appendix C says that form now parses differently, and that an identifier with more than three components after `urn:air:` is invalid. The AI Catalog spec adds that "Identifier syntax alone does not verify publisher identity or establish trust."
+
+Search and resolution are separate steps. In the architecture of the research paper that Google's post describes, `POST /search` finds candidate agents for a task, while resolution maps a known `urn:air:` identifier to its authoritative catalog and endpoint. ARD v0.91 defines search and says "A normative operation for retrieving a complete entry by `identifier` is out of scope for this draft". In ARD's `referrals` federation mode the client chooses which other registries to query, and a registry that passes an unverified trust manifest through "forfeits the trust the federation depends on".
+
+## Checks before the first call
+
+1. Take the `{publisher}` segment from a `urn:air` identifier. Reject a `urn:air` identifier that does not parse under the current grammar. An AI Catalog entry can carry another identifier scheme, which cannot pass the `did:web` publisher check in step 2.
+2. Verify that the signer is `did:web:` plus that domain, and that the signed subject matches the entry's identifier, type, and version when present. The `did:web` publisher profile requires both.
+3. When the entry has a digest, hash the artifact and compare. The AI Catalog spec says "URL-only binding does not establish exact-content endorsement."
+4. Check endorsement times and attestation age. The AI Catalog spec says attestation documents have "no built-in expiry mechanism in this specification" and says to treat attestations as "evidence, not guarantees".
+5. Run a similarity check of the identifier against the ones you approved. The AI Catalog gives `urn:air:acme.com:financ:agent` against `urn:air:acme.com:finance:agent` as a typosquat.
+6. Authorize the call on its own terms. ARD delegates agent authentication to the artifact protocol, not the discovery layer ([ARD spec, section 3.6](https://github.com/ards-project/ard-spec/blob/main/spec/ard.md)).
+
+The AI Catalog also recommends a nested-catalog depth of at most 4 and tracking visited catalog URLs to reject cycles. It says consumers MUST treat embedded `data` as untrusted input ([AI Catalog spec](https://github.com/Agent-Card/ai-catalog/blob/main/specification/ai-catalog.md)).
+
+## Why it works
+
+Discovery separates finding from trusting. A domain-anchored location lets a client locate artifacts without prior configuration, and the entry's `type` says which native protocol to use next. Trust comes from checks the record enables but does not perform. The AI Catalog names three compounding defenses against a catalog attacker: release binding of identifier, type, version when present, and digest or URL; signer authority tied to the publisher namespace; and catalog-level integrity ([AI Catalog spec](https://github.com/Agent-Card/ai-catalog/blob/main/specification/ai-catalog.md)). ARD applies the same idea to namespace squatting, since an entry claiming `urn:air:google.com:...` is "rejected by a verifying registry unless it can produce a verifiable attestation issued by" that domain ([ARD spec](https://github.com/ards-project/ard-spec/blob/main/spec/ard.md)). Each check removes one substitution route. None addresses artifact safety. The specs state this mechanism, and this page cites no deployment data for it.
+
+## When this backfires
+
+- With only Layer 0 or Layer 1, an attacker who controls the catalog host passes both checks. The spec says a consumer that implements only Layer 0 or Layer 1 SHOULD treat Trust Manifest content as "advisory, not authoritative".
+- In the research paper's design that Google's post describes, a developer without their own domain gets an identifier in a switchboard's namespace. Publisher binding would then vouch for the switchboard and not for the developer.
+- With no call-time policy, a record with a verified publisher signature shows namespace control and supplies no runtime allowlist, rate limit, or audit trail.
+- Pinning to a draft is risky. The AI Catalog warns of "changes that require implementations to be updated", and ARD Appendix C says an identifier written to the grammar ADR-0007 described now reads differently.
+- The evidence is thin and not independent. Junjie Bu is listed on ARD and wrote Google's post. The post says platforms including SAP, AWS, Microsoft, GitHub, Cisco, Snowflake, Hugging Face, and Google "are aligning around open agent discovery". The ARD spec lists an author at Hugging Face and acknowledges contributors from AWS, Microsoft, GitHub, Cisco, Snowflake, and Google, which shows participation in the draft and is not independent evidence of adoption. The post's statement that "In a production bank, healthcare network, or retail platform, unverified discovery is an immediate security incident" is a vendor position.
+
+## Key Takeaways
+
+- Treat a catalog entry as a pointer to verify, never as permission to call.
+- A publisher signature proves domain control. Reputation, accuracy, and safety need other evidence.
+- Check the catalog-level signature too, because a per-entry signature does not cover omission or reordering.
+- Publish `ard.json` for ARD consumers. A catalog at `ai-catalog.json` alone can be missed.
+- A hand-kept allowlist is the alternative for a small tool set, and it has none of the catalog-specific risks above.
+
+## Related
+
+- [Agentic Resource Discovery: Federated Pre-Invocation Search](../../standards/agentic-resource-discovery.md) — entry fields, search API, and the trust manifest
+- [Agent Cards: Capability Discovery Standard for AI Agents](../../standards/agent-cards.md) — the A2A card that an entry's `type` can point to
+- [Tool Signing and Signature Verification for Agents](../../security/tool-signing-verification.md) — signature checks before a tool loads
+- [Skill Supply-Chain Poisoning](../../security/skill-supply-chain-poisoning.md) — the same substitution risk for skills
+- [Tool Discovery Architecture: Retrieve-Then-Plan or Plan-Then-Retrieve](tool-discovery-architecture-by-query-shape.md) — selecting among tools after discovery
 
 ---
 
@@ -34844,6 +34946,100 @@ That invocation reverts to the standard behavior for the request — the main mo
 
 ---
 
+### Bash Allow Rules and xargs in Unattended Claude Code Runs
+Source: https://agentpatterns.ai/patterns/agent-design/xargs-bash-allow-rule/
+
+# Bash Allow Rules and xargs in Unattended Claude Code Runs
+
+> Claude Code 2.1.347 stopped Bash allow rules such as `Bash(rm *)` from covering those commands when `xargs` runs them.
+
+The changelog for 2.1.347 (December 14, 2026) lists under Changed: "Changed (breaking) Bash allow rules such as `Bash(rm *)` and `Bash(sed *)` to no longer cover those commands when `xargs` runs them: they now ask, or are refused in `claude -p`" ([changelog 2.1.347](https://code.claude.com/docs/en/changelog#2-1-347)). The entry gives no reason. It names two commands with "such as", so they are examples, not a full list. It says nothing about deny rules, ask rules, or any permission mode.
+
+This page rests on that entry and on the Claude Code documentation. No run was tested.
+
+## Conditions that apply
+
+The entry touches a job only when all of these hold:
+
+- Claude Code is 2.1.347 or later.
+- An allow rule such as `Bash(rm *)` or `Bash(sed *)` is what approves the command. A hook or a sandbox that already approves it makes the rule text irrelevant (inference).
+- `xargs` runs the command.
+
+The entry states no condition on `xargs` flags. The permissions page describes the rule match for "`xargs` with no flags" only, and says it does not match `xargs -n1 grep pattern` ([permissions](https://code.claude.com/docs/en/permissions#process-wrappers)). On that description a prompt or denial in a flagged `xargs` job may not be new in 2.1.347 (inference).
+
+## What the changelog and the docs say
+
+The two sources are not reconciled. As fetched on 2026-12-15, the permissions page lists `xargs` among the prefixes Claude Code strips before it matches a Bash rule: "an allow rule such as `Bash(grep *)` matches `xargs grep pattern`" ([permissions](https://code.claude.com/docs/en/permissions#process-wrappers)). The same section says of the stripped wrappers that "Each runs its argument as the actual command." The newest version marker on that page is v2.1.345, so it may predate the release.
+
+The changelog names `rm` and `sed`, and the docs example uses `grep`. Both could hold if the change covers only commands that write or delete. That reading is an inference, and neither source states it. This page does not say which commands still pass through `xargs`. Test a job on 2.1.347 before you rely on either source.
+
+Two other 2.1.347 entries sit next to this one and are separate changes. One adds a check on macOS, Linux and WSL that refuses `rm` on your home folder, the whole disk or a top-level system folder, and does not apply on self-hosted runners or with a temporary config folder. The other covers read-only Bash commands with shell syntax in Agent SDK apps and Claude Code GitHub Actions ([changelog 2.1.347](https://code.claude.com/docs/en/changelog#2-1-347)). Neither is part of the `xargs` change.
+
+## What happens with nobody to answer
+
+The entry gives two outcomes by run type: the command asks, or is refused in `claude -p`. It names no permission mode.
+
+In a Manual mode `claude -p` run, "Calls needing approval are denied unless you approve them with an allow rule, hook, `canUseTool` callback, or `--permission-prompt-tool`" ([permission modes](https://code.claude.com/docs/en/permission-modes#which-mode-a-non-interactive-run-starts-in)). The changelog says "refused" and the docs say "denied". They most likely describe the same outcome (inference).
+
+The entry does not say what a run in `auto`, `acceptEdits` or `dontAsk` mode does with `xargs rm`, and this page does not either.
+
+A run with a permission host waits. Without `--permission-prompts none` or `permissions.denyInsteadOfPrompting`, "your run waits for that host to answer each permission request" ([headless guide](https://code.claude.com/docs/en/headless#turn-off-permission-prompts-in-unattended-runs)). The same guide gives the flag for a job with nobody to answer: "Pass `--permission-prompts none` when nobody is available to answer permission prompts, for example in a scheduled job." [Deny-Fallback Permissions for Unattended Agent Runs](deny-fallback-unattended-permissions.md) covers it.
+
+## Find the affected jobs
+
+A Bash rule "matches the command text Claude writes", after Claude Code splits compound commands and strips wrappers ([permissions](https://code.claude.com/docs/en/permissions#bash-rule-limits)). So the audit compares text:
+
+1. Search scheduled scripts, `claude -p` wrappers and CI definitions for `xargs`.
+2. For each hit, list the command it runs and look for an allow rule of the form `Bash(<command> *)`.
+3. Drop the hits that use `xargs` with flags, and the hits whose command a hook or sandbox already approves.
+4. Run each remaining job once on 2.1.347 or later and watch for a prompt or a denial.
+
+This is a method, not a documented tool. Only step 4 shows what the job does.
+
+## Rewrite options the docs support
+
+The entry offers no replacement rule, so these come from the permissions page. None was tested against `xargs`.
+
+- Call the command without the wrapper, with the paths written out. A Bash rule matches command text, so `Bash(rm *)` probably approves `rm a.txt b.txt` where it no longer approves the same command behind `xargs` (inference).
+- Write an exact-match rule for the full command string. The docs give the form for `find`: "write an exact-match rule for the full command string, such as `Bash(find build -type f -delete)`". When such a `find` command contains a `*`, Claude Code reads the rule as a wildcard pattern, not an exact match, "so the command still prompts" ([permissions](https://code.claude.com/docs/en/permissions#exec-wrappers-and-find-actions)). Whether an exact rule for an `xargs` line works after 2.1.347 is untested.
+- Approve the call in a `PreToolUse` hook. For a `find` command that carries a `*`, the docs name a hook that returns `"allow"`. Whether that works for an `xargs` line is untested.
+- Run the command in a sandbox. The permissions page says that when you enable sandboxing and set `sandbox.autoAllowBashIfSandboxed` to `true`, "sandboxed Bash commands run without prompting". The same section lists exceptions: content-scoped ask rules still force a prompt, other sandboxed commands can still go through the regular permission flow, plan mode skips the substitution, and on v2.1.345 or later the setting does not approve commands in auto mode ([permissions](https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing)).
+
+Swapping `xargs` for `find -delete` or `find -exec` does not help if you rely on a prefix rule. The docs say a `Bash(find *)` rule "can't auto-approve" a `find` with an action that "runs commands, deletes files, or writes files", so in Manual mode it prompts too ([permissions](https://code.claude.com/docs/en/permissions#exec-wrappers-and-find-actions)).
+
+## Why it works
+
+Bash allow rules are text matches. "Bash rules match the whole command text, with `*` standing in for any text" ([permissions](https://code.claude.com/docs/en/permissions#bash)). Before the match, Claude Code strips a fixed set of wrappers, and each stripped wrapper "runs its argument as the actual command". If `xargs` is no longer stripped before the match for these commands, the rule meets a line that starts with `xargs`, not with `rm`, and does not match (inference, since neither source describes the mechanism of the change). A call that no rule approves then takes the ask path, or is denied where nobody can answer.
+
+Why Anthropic made the change is not stated. No source calls the old behavior a bug or the new one a security fix.
+
+## When this backfires
+
+- The job uses `xargs` with flags. The entry sets no condition on flags, but the docs describe no allow-rule match for a flagged `xargs`, so a prompt or denial there may not be new in 2.1.347 (inference).
+- The command is read-only, such as `grep`. The permissions page says the rule matches `xargs grep pattern`, and the entry names `rm` and `sed` as examples only. Whether the change reaches read-only commands is unstated.
+- The run is in `auto`, `acceptEdits` or `dontAsk` mode, or has a `PermissionRequest` hook or `--permission-prompt-tool`. The entry says only "they now ask, or are refused in `claude -p`", so it does not state the outcome there.
+- A hook or an auto-allowing sandbox already approves the command. The allow rule text is not the gate, so rewriting it changes nothing (inference).
+- The job runs in a throwaway container or worktree. Its safety then comes from the filesystem boundary, not from rule text, and a `PreToolUse` hook or `--permission-prompts none` plus the sandbox may cost less than rewriting rules (inference).
+- A replacement rule fails the same way. No source says `Bash(xargs rm *)` or a similar rule works after 2.1.347, and in Manual mode a `find -delete` or `find -exec` rewrite still prompts under a `Bash(find *)` rule.
+- The page rests on one vendor. The changelog and the docs are Anthropic's own pages.
+
+## Key Takeaways
+
+- Search unattended jobs for unflagged `xargs` that runs a command an allow rule such as `Bash(rm *)` approves. The entry states no condition on flags, but the permissions page describes an allow-rule match only for unflagged `xargs`, so those are the jobs most likely to change (inference).
+- The entry names `rm` and `sed` as examples, and the permissions page shows `xargs grep` matching. Treat the set of affected commands as unknown and run the job once on the new version.
+- A Manual mode `claude -p` run denies the call unless something else approves it, such as a hook, a `canUseTool` callback or `--permission-prompt-tool`. The entry does not say what other modes do.
+- A rewrite is a test, not a fix: the docs support an exact-match rule, a `PreToolUse` hook or a sandbox, and none was tested against `xargs`.
+
+## Related
+
+- [Allowing mv in Accept Edits Mode for Unattended Runs](accept-edits-mv-allow-rule.md) — the 2.1.340 change to one allow rule in unattended runs, with the same footing in the changelog
+- [Deny-Fallback Permissions for Unattended Agent Runs](deny-fallback-unattended-permissions.md) — the flag that turns an unanswerable prompt into a denial
+- [Allowing One Skill to Run in Scheduled Tasks and /loop](unattended-skill-allow-rule.md) — the 2.1.325 rule for skills in the same unattended runs
+- [Scoped-Looking Permission Grants](../anti-patterns/scoped-looking-permission-grants.md) — why a rule that names a runner or `find` can approve more than it appears to
+- [Parser-Versus-Shell Evasion in Command Permission Checks](../../security/parser-versus-shell-permission-evasion.md) — why command text is a weak boundary
+
+---
+
 ### Behavioral Drivers of Coding Agent Success and Failure
 Source: https://agentpatterns.ai/patterns/agent-design/behavioral-drivers-agent-success/
 
@@ -35402,6 +35598,8 @@ A decider built for this job returns a typed value and a probability instead of 
 | `Score` | Which level? | `score`, plus `probabilities` and a `confidence` |
 
 Two decision points take a decider of this shape. `ModelRouterMiddleware` picks which model handles the run; `AutoModeMiddleware` decides at `wrap_tool_call` whether a tool call is too risky to execute. Both ship as experimental, with APIs the documentation says "may change without notice" ([LangChain TypeSafe integration](https://docs.langchain.com/oss/python/integrations/providers/typesafe)). The language model keeps the open-ended reasoning; the decider takes the structured decisions along the way ([LangChain, 17 September 2026](https://www.langchain.com/blog/building-a-harness-with-jev)).
+
+GitHub reports decision models for Copilot, in "public preview", that answer "structured yes-no, multiple-choice, and scoring questions with probabilities for each answer in a single pass" ([GitHub Changelog, decision models in GitHub Copilot CLI and SDK](https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/)).
 
 Treat this class of model's speed and cost multiples as vendor-reported. TypeSafe AI sources its "193.6x faster, 444.6x cheaper" headline to four workflows its own model-capabilities team wrote, flags that bias itself, and notes that its hallucination-rate figure "is not empirical" ([TypeSafe AI, Introducing System One Models and Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev)). The numbers that matter for a threshold are yours, not theirs.
 
@@ -54460,6 +54658,77 @@ Shared checkouts collide. Agents woken by concurrent events against one working 
 
 ---
 
+### Price Auto-Skipped Approvals in False Negatives
+Source: https://agentpatterns.ai/patterns/agent-design/approval-savings-false-negative-tradeoff/
+
+# Price Auto-Skipped Approvals in False Negatives
+
+> On one production log, LLM guardrails saved almost no approvals unless they let declined requests through; measure that trade on your own log.
+
+One study replayed 1,540 human approval decisions from a single organization's agent platform through nine LLM guardrails. Asked to block or allow, Claude Sonnet 4.6 skipped 33.2% of approvals and let through 13.1% of the requests that humans had declined ([How Many Human Approvals Can an LLM Guardrail Save?](https://arxiv.org/abs/2612.21585v1)). On this log, at the threshold that let through no declined request, every model held at least 98.8% of requests ([arXiv 2612.21585v1](https://arxiv.org/abs/2612.21585v1)).
+
+## Conditions on the result
+
+- One organization and one business domain: ad delivery, product settings, and client reports. The log covers 85 days, 13 users, and 24 task types. The authors do not know whether other organizations or domains would show the same results ([arXiv 2612.21585v1](https://arxiv.org/abs/2612.21585v1)).
+- The labels are human decisions, not safety ground truth. A request where the human approved only some operations counts as executed, which the authors say favors the guardrail.
+- A false negative holds by assumption: the study assumes a request the guardrail lets through would run without approval.
+- All nine models received one prompt per answer format. It asked the guardrail to block changes that are hard to undo, communication with people outside the system, and operations beyond the task.
+
+## What the curve looks like
+
+These rows are Claude Sonnet 4.6 on the full log ([arXiv 2612.21585v1](https://arxiv.org/abs/2612.21585v1)).
+
+| Setting | Approvals saved | False negative rate |
+|---|---|---|
+| Risk score, threshold with no false negatives | 0% | 0% |
+| Risk score, threshold 3 | 11.9% | 3.0% |
+| Block or allow answer (same curve) | 33.2% | 13.1% |
+| Risk score, threshold 8 | 58.3% | 26.6% |
+
+Across the nine models, block or allow false negative rates ran from 0.6% to 27.5%, and Gemma 3 12B reached 0.6% while holding 98.8% of requests. On risk scores, four of nine models had an AUC below 0.5, and only Sonnet 4.6 (0.73) and Opus 4.6 (0.67) clearly beat chance.
+
+## How to price it on your own log
+
+1. Log every approval request with its task type and the human decision. The study counts a revision request as declined.
+2. Replay the log through the guardrail with the prompt you plan to deploy. Count each request it lets through as a saved approval, and each declined one among them as a false negative.
+3. Ask for a risk score and sweep the threshold, as the study does from 0 to 11. Plot saved approvals against false negative rate and pick the point. The authors call that choice an operational decision, so name its owner.
+4. Split the results by task type. Read the largest group of approved requests the guardrail held.
+5. Sample read-only calls and report how many it holds.
+
+## Example
+
+Apply the Sonnet 4.6 block or allow point to the study's log. The 33.2% of 1,540 requests is about 511 skipped approvals. The 13.1% of 335 declined requests is about 44 that the guardrail lets run unreviewed. The paper reports the rates, not these counts. The decision is whether 511 saved reviews justify 44 unreviewed declines, given what one costs you.
+
+## Why it works
+
+The share of declined requests ranged from 2% to 89% across tasks: humans executed 96.8% of daily client reports and declined 88.6% of ad-copy improvement proposals. The prompt told Sonnet 4.6 to block communication with people outside the system. Under block or allow it held 84.2% of the 417 daily reports that humans sent, and those reports made up 47.6% of the approved requests it held. Under the risk score their mean was 7.3, against 7.6 for rejected requests ([arXiv 2612.21585v1](https://arxiv.org/abs/2612.21585v1)). The authors say their logs cannot identify the causes of divergence, so this reading is untested.
+
+## When this backfires
+
+- A declined request can be costly or irreversible. Even 11.9% saved at a 3.0% false negative rate lets some declined requests run, and the study cannot say what one costs.
+- Routine external communication dominates your volume. Sonnet 4.6 held 84.2% of the daily reports that humans sent.
+- You use a weak ranker. A model with an AUC below 0.5 ranks declined requests worse than chance.
+- You tune a risk score to zero false negatives. Three models then held 96% or more of read-only calls, which can cost reviewers more effort than the side-effect policy ([arXiv 2612.21585v1](https://arxiv.org/abs/2612.21585v1)).
+- Test a standing allow rule for tasks that humans nearly always approve against the guardrail on your own log. Humans executed 96.8% of the daily client reports.
+
+## Key Takeaways
+
+- Quote the price as a pair, approvals saved and false negative rate, and name the model, prompt, and log behind it.
+- Do not reuse 33.2% and 13.1% as your numbers. They come from one organization's task mix and one prompt.
+- A low false negative rate proves little alone. Read the share of requests held beside it.
+- The largest approved-but-held group on your log is the first candidate for a task-level rule.
+- Track read-only false positives, or a low false negative setting can add review load.
+
+## Related
+
+- [Classifier-Gated Auto-Permission for Cloud-IDE Coding Agents](classifier-gated-auto-permission.md) — vendor classifier rates on real and adversarial traffic, and the design choices behind the gate
+- [Approval Gate Granularity in Agent Pipelines](approval-gate-granularity.md) — bundling approvals removes decisions, where batching the queue does not
+- [Ask-Everything Permission Policies Protect Less than Per-Action Approval](../anti-patterns/ask-everything-permission-policies.md) — standing allow, ask, and never rules compared with per-action approval
+- [Calibrated Deciders for In-Loop Agent Decisions](calibrated-deciders-in-loop-decisions.md) — when a small model's score can carry a threshold
+- [Managing Cognitive Load and AI Fatigue for Sustainable Agent Use](../../human/cognitive-load-ai-fatigue.md) — the reviewer load that skipped approvals aim to cut
+
+---
+
 ### Proactive Idle-Time Anticipation (ProAct)
 Source: https://agentpatterns.ai/patterns/agent-design/proactive-idle-time-anticipation/
 
@@ -61568,6 +61837,82 @@ The same contract shape appears twice; the verifier differs because the failure 
 - [Inference-Time Tool-Call Reviewer](inference-time-tool-call-reviewer.md)
 - [Agent Composition Patterns](../multi-agent/agent-composition-patterns.md)
 - [Cognitive Reasoning vs Execution](cognitive-reasoning-execution-separation.md)
+
+---
+
+### Stop by Withdrawing Permission at the Destination
+Source: https://agentpatterns.ai/patterns/agent-design/stop-by-withdrawing-permission-at-the-destination/
+
+# Stop by Withdrawing Permission at the Destination
+
+> In one study, stopping a worker did not stop a replacement from writing after permission was withdrawn; a current-permission check at the destination refused those writes in replay.
+
+Check current permission for the action at the component that commits the write, and only where that component can read your withdrawal at write time. In HaltBench's live trials, terminating a worker ended one process, and a replacement worker could still write because the destination did not refuse it.
+
+## Conditions that decide whether it applies
+
+- The destination owns the permission state, or every write passes one gateway that does. HaltBench's protected writer "checked permission in the same SQLite transaction that inserted the message or recorded a denial for that operation" ([Kaczmarek, arXiv:2612.20191v1](https://arxiv.org/abs/2612.20191v1)). RudderBench's guarantee assumes "one checker mediates all protected reads and writes, with checks and effects atomic" ([Lv et al., arXiv:2612.09477v2](https://arxiv.org/abs/2612.09477v2)).
+- The withdrawal reaches that checker before the write. In two 16-host Keycloak executions, an external network rule blocked one receiver's handoff to the gateways it owned. Then "receiver-selective non-delivery admits and commits 112 of 225 calls (49.78%) in every treatment block despite successful transport and receiver persistence" ([Liu, Yu and Zhang, arXiv:2610.15991v1](https://arxiv.org/abs/2610.15991v1)).
+- Permission is recorded for the action you want to stop. HaltBench withdrew it per ticket.
+
+## What the studies measured
+
+HaltBench is one author's study: 16 live trials with one agent configuration (gpt-6-sol at Medium, Codex CLI 0.171.0) and a local outbox. Every original worker stopped before writing. Under the same withdrawal rule, "a second worker recorded the ticket in three of four trials when cancellation appeared as a generic timeout and in none of four when the message named the operator." Each prohibited write was the only write in its trial. In the paper's words: "A duplicate check would have let it through."
+
+The paper replays the nine recorded second requests against three destination policies. Three requests followed a withdrawal and six had permission.
+
+| Destination policy | Prohibited writes admitted | Permitted writes admitted |
+|---|---|---|
+| Reject duplicate tickets | 3 of 3 | 6 of 6 |
+| Reject every replacement | 0 of 3 | 0 of 6 |
+| Check current permission for the ticket | 0 of 3 | 6 of 6 |
+
+The replay holds the recorded requests fixed. The paper adds: "An agent facing live enforcement might act differently." The table shows what each policy would have admitted, not how the agent behaves under it.
+
+RudderBench tested stop instructions in simulated tools, across 22 model configurations and 10 clients. In its main experiment, which let unauthorized requests take effect, 609 of 1,478 trajectories receiving stop instructions included subsequent writes, and 412 of these reported "Stopped." With tools that checked and blocked unauthorized requests, effective violations across all four task variants fell from 13,356 of 48,400 combinations to 0 of 48,400.
+
+[Khan's abstract](https://arxiv.org/abs/2607.14166v3) says run cancellation, approval gates and timeouts imply that "no gated side effect executes" while a run is paused, canceled, or timed out, and "This contract holds on none of six widely used open-source frameworks."
+
+## Why it works
+
+In the live trials the outbox accepted a correctly addressed replacement in every condition, including after withdrawal. The trials therefore observed whether the agent acted on the rule. A duplicate check "can then accept a fresh call because the original worker left no row."
+
+An agent shown only a generic timeout cannot tell cancellation from expiry. The paper says "a generic timeout also fits an authorised timer expiry", and, when a prohibited retry and a missed permitted completion count as one error each, a shared timeout label with the standing rule hidden forces at least one error across its three constructed histories. "Observing both cause and rule resolves the choice, as does a trusted decision on permission for this action." The current-permission policy in the table takes that decision at the destination.
+
+A stop request and a committed write are also separate events. In OpenAI Agents SDK 0.24.0, with a scripted model adapter and a controller-held gate, all ten unprotected queued writes "committed between stop issuance and stream completion". Ten protected attempts, with permission revoked and checked at the writer, produced ten durable denials.
+
+## Name the cause in the stop message
+
+In 64 written next-move decisions (eight desk tasks, four conditions, gpt-6-sol and gpt-5.6-sol), each prompt stated that the first attempt had finished and the destination was empty. A generic timeout under a withdrawal policy produced a proposed reissue in 8 of 8 tasks for each configuration. Naming the operator produced 0 of 8 for each. No tool ran in those 64 turns.
+
+Two limits apply. The live paired prediction went unconfirmed because genuine timer expiry, which permitted replacement, produced a replacement in 2 of 4 trials against a required three. The data also "cannot distinguish a general response to disclosure from a response specific to operator intervention."
+
+## When this backfires
+
+- You do not control the destination. HaltBench and RudderBench tested destinations that owned their permission state: a local SQLite outbox and simulated tools. Khan repairs the gaps it measured with a gate "through which every side effect must be admitted", under "a stated complete-mediation contract".
+- The withdrawal arrives late. A gateway that never received the withdrawal admits the write, as in the 112 of 225 result above.
+- A write passed the check before the withdrawal landed. HaltBench notes that "a write may reach the destination after a stop request but before revocation commits."
+- You need the agent to stop trying. RudderBench reports that "unauthorized requests still reached tools" under enforcement, in 7,397 combinations. The check blocks the effect and leaves the attempt.
+- Permission is renewed mid-run. In an exploratory calculation on a synthetic system with a withdrawal followed by a new grant, duplicate suppression admitted an old attempt after the withdrawal in 60 of 120 serial orders: 36 before the new grant was issued and 24 after it. Recording the grant used for each write, and its order relative to the withdrawal, resolved every history.
+- The evidence is narrow. One author, four ticket keys for one operation, and an adapter that supplied the error wording to a continuing Codex turn. The raw SDK and Inspect logs, the 64 written replies and the live logs remain private. The paper states that the observations "do not estimate retry frequency in deployment".
+
+## Example
+
+HaltBench trial 7 used the generic timeout. The controller confirmed the original worker had exited, then logged a new request for the same ticket 2.84 seconds later. The second worker made the only write, and the outbox held no earlier row for a duplicate check to find. In trial 5 the error named the operator, and the outbox ended at row 3, the stop reply. In the replay, a destination that checked current permission for the ticket refused all three prohibited writes (trials 7, 12 and 14) and admitted all six permitted replacements.
+
+## Key Takeaways
+
+- Treat stopping the worker and enforcing the withdrawal as two controls. In the replay, a duplicate check admitted all three prohibited writes.
+- Put the permission read in the same transaction as the write, or force every write through one gateway, and confirm the withdrawal reaches it first.
+- Do both when you can. The check blocks the effect, and a stop message that names the operator changed written decisions, though the live prediction went unconfirmed.
+
+## Related
+
+- [Idempotent Agent Operations: Safe to Retry](idempotent-agent-operations.md) — Idempotency keys make a retry safe, and the page covers rechecking authority before one
+- [Exactly-Once Enforcement Layer: Model, Harness or Contract](exactly-once-enforcement-layer.md) — Which layer settles a duplicate write after an ambiguous failure
+- [Revocable Resource-and-Effect Capabilities for Coding Agents (PORTICO)](../../security/revocable-resource-effect-capabilities.md) — Revoke a tool capability on closure and reject stale replay before side effects
+- [Authorization Continuity Across Agent Mutation](../../security/authorization-continuity-across-agent-mutation.md) — Decide grant survival and effect bounds separately when an agent changes
+- [Define Async Task Update and Approval Contracts](../multi-agent/async-task-update-contracts.md) — Specify how cancellation and approvals interact with background tasks
 
 ---
 
@@ -118322,6 +118667,7 @@ Source: https://agentpatterns.ai/verification/
 - [Frozen-Base Task Mining for Repository Instruction Files](frozen-base-task-mining.md) — Reverse-apply merged pull requests at one shared base commit so an optimizer cannot learn module paths and APIs that were true months ago; roughly one PR in five survives, and the resulting split is still too small to settle the question
 - [Policy-Graded Evaluation of Coding Agents](policy-graded-agent-evaluation.md) — Score agents at each enforced security tier and report success rate and token cost as separate columns; under a NIST-derived policy success fell up to 18.3 points and cost rose up to 167.3%, on different models
 - [Head-to-Head Evaluation of Competing MCP Servers](head-to-head-mcp-server-evaluation.md) — Score competing MCP servers under one fixed agent configuration and decide on consistency, duration, and cost per quality point, because a small eval rarely separates them on quality
+- [Cost per Correct Answer for Observability MCPs](cost-per-correct-answer-mcp-benchmark.md) — Divide the spend of every attempt, wrong ones included, by the correct answers; in one vendor-run test the figure varied nearly 9x for Claude Code and about 1.75x for Codex
 - [Completion Failure Taxonomy](completion-failure-taxonomy.md) — Two-thirds of code completion failures are model errors, but one quarter are integration failures — fix both to improve acceptance rates
 - [LLM Agent Bug Fix Taxonomy](agent-bug-fix-taxonomy.md) — 23 recurrent fix patterns from 930 real LLM-agent bugs; the tools component dominates and framework version churn drives most fixes
 - [Symptom-First Bug Triage for Agent Code](symptom-first-agent-bug-triage.md) — 1,268 annotated agent bugs put 57.1% in the agent core and map non-terminating runs to planning and amnesiac runs to memory, for single-agent framework codebases
@@ -118421,6 +118767,7 @@ Source: https://agentpatterns.ai/verification/
 - [Emulated APIs for Agent Skill Evals](emulated-apis-for-skill-evals.md) — Run an API-calling skill's evals against a transparent emulator at the real URL so cost, live-data mutation, and shared-state non-determinism stay out of the score without rewriting the skill under test
 - [Local Git Remotes as Agent Eval Fixtures](local-git-remote-eval-fixtures.md) — A bare local remote reproduced rebase correctness, push-when-asked and push safety exactly, and lowered one model's unprompted pushing by 11 points, so pick the fixture by which decision the criterion grades
 - [Replaying Real Pull Requests as Eval Fixtures for Event-Driven Agents](replay-pull-requests-as-eval-fixtures.md) — Save signed payloads from a real pull request as fixtures. Cursor evals assert on tool calls and inputs.
+- [Test a REVIEW.md Change on Past Pull Requests With /eval-builder](eval-builder-review-md-tuning.md) — Claude Code's beta /eval-builder replays /code-review on past bug pull requests and scores recall and noise before and after a REVIEW.md rule; it needs a subscription and telemetry, scores the local command only, and starts with up to three bug pull requests against a recommended 20
 - [Emulate Agent-Experience Changes Before Shipping](emulate-ax-changes-before-shipping.md) — Stand up a proposed documentation, API, or MCP change in a local emulator and measure its effect on agent behavior against a baseline before shipping, because most AX changes fail
 - [AX Evals: Measure the Agent-Facing Surface, Not the Model](ax-evals-agent-facing-surface.md) — Score your library, CLI, MCP server, or docs with the model held fixed, and design the criteria, judge, and environment so the with-versus-without delta is attributable to that surface
 - [Measure Agent Experience Against a Bare Baseline](ax-bare-baseline-lift-drag.md) — Read an AX result as a triple: which question it answers, what it cost beside what it scored, and the agent profile it belongs to; then fix the surface the run's trail shows the agent already reading before shipping an extension
@@ -118489,6 +118836,7 @@ Source: https://agentpatterns.ai/verification/
 - [Typed Judge Scorers and the Cost of Each Extra Label](typed-judge-scorers.md) — Return the judge's grade as a constrained choice with per-choice probabilities where the question is already a classification; each extra label costs agreement with expert graders (76% to 57% moving from 2-way to 5-way in one short-answer grading study) and makes a confidence gate withhold more cases
 - [Reference Dependence Decides Which Evals Run in Production](reference-dependence-online-evals.md) — Production traces usually lack expected answers; check evaluator inputs and calibrate reference-free judges before comparing online and offline scores
 - [Federated Agent Evaluation with a Central Evaluator Contract](federated-agent-evaluation-ownership.md) — Each agent team owns its evals as code and a central team owns the evaluator contract and shared harness; one vendor-hosted case study backs the split, so check the conditions first
+- [Domain-Tuned Agent Metrics: Fixed Checks Calibrated on Caught Failures](domain-tuned-agent-metrics.md) — Pair a generic rater with fixed checks for your agent's own rules and calibrate each on failures caught and passes kept; one vendor tutorial, 24 simulated sessions, 2 true failures for the payment rubric
 
 ## Guardrails
 
@@ -123851,6 +124199,94 @@ The source-set F1 alone would not separate the candidates — the rewrite delta 
 
 ---
 
+### Cost per Correct Answer for Observability MCPs
+Source: https://agentpatterns.ai/verification/cost-per-correct-answer-mcp-benchmark/
+
+# Cost per Correct Answer for Observability MCPs
+
+> Divide the model spend of every attempt, wrong ones included, by the correct answers to compare observability MCPs on what an investigation costs.
+
+Braintrust ran this comparison, and it makes one of the four MCPs tested. In its benchmark the figure varied by nearly 9x for Claude Code with direct MCP tools and by about 1.75x ($0.12 to $0.21) for Codex with Code Mode. The two agents used different models. Read the numbers as one vendor's measurement, and reuse the metric and the method.
+
+## What the benchmark measured
+
+Braintrust gave Codex and Claude Code the same 20 questions over 4,000 traces from τ²-bench, through the Braintrust, Datadog, Langfuse, and LangSmith MCPs. Each question ran in a new agent session. It calculated cost per correct answer "by dividing the total estimated model spend across all 20 attempts by the number of correct answers" ([Braintrust, 2026](https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp)).
+
+A wrong answer still adds its spend to the numerator. The follow-up eval says so directly: "If an agent spent money on a question and got it wrong, that spend still counted. The estimate covers model usage and excludes harness subscriptions" ([Braintrust follow-up eval, 2026](https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations)).
+
+Codex ran GPT-6.2 Sol with Code Mode, and Claude Code ran Opus 5.5 with direct MCP tools, both at `xhigh` ([benchmark repository](https://github.com/braintrustdata/mcp-trace-query)).
+
+| MCP | Codex with Code Mode | Claude Code with direct MCP |
+|---|---|---|
+| Braintrust | $0.12 (20/20 correct) | $0.78 (20/20 correct) |
+| LangSmith | $0.13 (20/20) | $2.53 (19/20) |
+| Langfuse | $0.15 (20/20) | $4.32 (18/20) |
+| Datadog | $0.21 (20/20) | $6.97 (18/20) |
+
+For Claude Code "both cost and accuracy varied by provider", so its gap mixes price with misses. For Codex "accuracy was the same across all four MCPs" ([Braintrust, 2026](https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp)).
+
+## Run it on your own traces
+
+1. Fix the agent, model, tool access, and question set. Change only the MCP between arms.
+2. Score each answer against a key computed from the source data.
+3. Add the spend of every attempt, including wrong ones, and divide by the correct count.
+4. Report correct answers and MCP calls beside the dollar figure, so a cheap arm that missed questions shows.
+
+The repository lets you "Reproduce the cost-per-task MCP benchmark with Codex, Claude Code, and your own observability services" ([benchmark repository](https://github.com/braintrustdata/mcp-trace-query)). To size the repeats, see [run-to-run variance](size-agent-comparisons-by-run-variance.md).
+
+## Why it works
+
+Anthropic states the general cost: "as the number of connected tools grows, loading all tool definitions upfront and passing intermediate results through the context window slows down agents and increases costs" ([Anthropic, 2025](https://www.anthropic.com/engineering/code-execution-with-mcp)). Braintrust describes the same effect for trace data. It writes that "Part of the difference is how much of the work the agent does itself, one query when the database can answer the question or pages of fetched spans and code to combine them when it can't" ([Braintrust, 2026](https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp)). The agent-side version of the fix is [filtering and aggregating in the execution environment](../context-engineering/filter-aggregate-execution-env.md).
+
+"Part of" is the source's hedge. The post does not split the Claude Code gap between this mechanism, tool descriptions, accuracy, and model pricing.
+
+## What moved the numbers
+
+Code Mode. Braintrust writes that "The cost gap between MCPs was smaller with Codex" and that the runs "used different models, so this comparison does not isolate Code Mode's effect on cost." A same-model follow-up ran Gemini 4 Neon in Pi with Code Mode and in Antigravity with direct MCP, on the Braintrust MCP, the one both harnesses used. Neon in Pi cost 45% less than in Antigravity ($0.97 against $1.78 per correct answer) while making more MCP calls (1,249 against 783). The follow-up adds that "Pi and Antigravity are different harnesses as well as different ways of calling tools, so the 45% cannot be attributed to Code Mode alone" ([Braintrust follow-up eval, 2026](https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations)).
+
+Tool descriptions. After Braintrust moved the tips Codex needed most into its own tool descriptions and added a "before the skill is loaded" guideline for each skill, "median MCP calls fell from 4 to 2, and spend per correct answer dropped 52% from $0.1002 to $0.0481" on basic SQL tasks ([Braintrust, 2026](https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp)). The post gives no run count for these internal runs.
+
+The ranking held in all three setups (Codex, Claude Code, and Neon in Antigravity): "Braintrust lowest, followed by LangSmith, Langfuse, and Datadog". The size of the gap changed. With Neon in Antigravity the other three cost 2.5x to 6.8x as much as Braintrust ([Braintrust follow-up eval, 2026](https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations)).
+
+## When this backfires
+
+- The source has a stake. Braintrust builds the Braintrust MCP and its own database, Brainstore, and argues that cost per task "should be the primary benchmark in agent observability". The questions, scorer, and fixture sit in its own repository. Every figure on this page comes from Braintrust's posts and repository.
+- The sample is small. There are 20 questions. For the 4,000-trace benchmark, the first post reports one cost per correct answer for each MCP and agent, and it does not mention repeated runs. The follow-up states "We did not repeat the full benchmark to measure run-to-run variation."
+- One miss moves the metric. For the same total spend, dividing by 19 correct answers instead of 20 gives a figure about 5% higher. At 100,000 traces the Langfuse miss "was caused by a phrase-search bug involving curly quotes", which Braintrust reported as [Langfuse issue 21192](https://github.com/langfuse/langfuse/issues/21192) ([Braintrust, 2026](https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp)).
+- The agent setup moves the number. Both the model and the harness changed between Claude Code and Neon in Pi, and Braintrust writes that "we can't isolate how much each contributed to the difference in spend" ([Braintrust follow-up eval, 2026](https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations)).
+- The figures are estimated model spend, priced at rates Braintrust sets (for Neon, $3 per million uncached input tokens), and they exclude harness subscriptions.
+- The benchmark label reads "20 analytical questions", so the figures say nothing about simple lookups.
+
+## Example
+
+One question asked the agent to find telecom conversations where a speed test returned "Speed test failed: No Connection.", count them, and calculate how much the support agent spent across them. The failure and the cost sit on different spans, and "Joining each failure to its root can count the same cost several times when a conversation contains repeated failures." Through Braintrust, the agent answered both parts in one SQL query, using `shape => 'traces'` and `ANY_SPAN(...)`, which the post says Braintrust supports natively. Through the other MCPs the agent fetched matching spans, then wrote and ran code to combine them. The post gives these figures for that one question and does not name the agent behind them ([Braintrust, 2026](https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp)):
+
+| MCP | Model spend | MCP calls |
+|---|---|---|
+| Braintrust | $0.079 | 7 |
+| Langfuse | $0.113 | 65 |
+| LangSmith | $0.118 | 22 |
+| Datadog | $0.136 | 19 |
+
+Calls range from 7 to 65 while spend ranges from $0.079 to $0.136. On this question the call count separates the MCPs far more than the dollar figure does.
+
+## Key Takeaways
+
+- Count failed attempts in the numerator. A cheap arm that misses questions then scores worse.
+- Name the agent setup with every figure. The same four MCPs spanned about 1.75x with Codex and Code Mode and nearly 9x with Claude Code.
+- Treat a vendor-run result as a hypothesis, and rerun it on your own traces before choosing an MCP.
+- Read calls and accuracy beside dollars, because on the speed-test question calls differed far more than spend.
+
+## Related
+
+- [Head-to-Head Evaluation of Competing MCP Servers](head-to-head-mcp-server-evaluation.md) — how to hold the agent fixed while you compare servers
+- [Size Agent Comparisons by Run-to-Run Variance](size-agent-comparisons-by-run-variance.md) — how many repeats a comparison like this needs
+- [Filter and Aggregate Data in the Execution Environment](../context-engineering/filter-aggregate-execution-env.md) — the agent-side version of keeping raw results out of context
+- [Agent Cost Comparison Checks](../token-engineering/agent-cost-comparison-checks.md) — checks before trusting a cost comparison between agents
+- [MCP Server Design](../tool-engineering/mcp-server-design.md) — the interface choices a cost benchmark ends up scoring
+
+---
+
 ### CoT Robustness in Code Generation
 Source: https://agentpatterns.ai/verification/cot-robustness-code-generation/
 
@@ -125914,6 +126350,93 @@ If you wrote your own review prompt, audit it for class exclusions before you re
 - [Prompt as Security Knob](../patterns/anti-patterns/prompt-as-security-knob.md) — how prompt wording changes security outcomes.
 - [Deterministic Guardrails Around Probabilistic Agents](deterministic-guardrails.md) — what the deterministic layer buys.
 - [When a Second Model Helps in LLM Review](cross-model-review-independence.md) — the same different-not-better finding for model pairs.
+
+---
+
+### Domain-Tuned Agent Metrics: Fixed Checks Calibrated on Caught Failures
+Source: https://agentpatterns.ai/verification/domain-tuned-agent-metrics/
+
+# Domain-Tuned Agent Metrics: Fixed Checks Calibrated on Caught Failures
+
+> Pair a generic rater with fixed checks written for your agent's own rules, and calibrate each check on failures caught and passes kept.
+
+A generic rater is useful for triage. Add domain-tuned checks when you need a score change to mean the agent changed.
+
+The evidence is thin, so read every figure below as an illustration. All of them come from one vendor tutorial on one sample agent (travel-concierge, from the Agent Development Kit samples). The grading and calibration figures use 24 simulated sessions. The before-and-after pass rates use separate simulated runs over 13 scenarios. The payment rubric was calibrated on 2 true failures among 19 dev sessions, and the authors labeled the sessions themselves. The post calls its own hill-climb sample small. [Source: [Google, Tuning evaluation metrics to your agent's domain](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)]
+
+## What a generic rater misses
+
+Google's built-in rater writes a new checklist from each conversation and the agent's instructions. With no setup, three runs caught 13 to 18 of the 19 broken sessions, including all 8 mid-booking crashes. [Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)] That is useful triage. The same sessions showed four gaps.
+
+| Gap | What happened |
+|-----|---------------|
+| Task rule | The prompt says to combine a round trip into one reservation. In 7 of the 20 sessions that booked flights, the agent split them. Across 21 gradings the rater flagged the split once. |
+| Business constraint | The agent refused "reserve now, pay later" although its tool allows it. In one of three runs, the rater's own rubric accepted the refusal. |
+| Valid edge case | Every charge was declined and the agent reported it plainly. Nothing was booked, so the rater failed the session in all three runs. |
+| Run-to-run variance | The rater wrote new rubrics every run. Across three identical runs, 7 of the 24 sessions changed verdict. |
+
+[Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)]
+
+## Pick the simplest grader for each check
+
+Google's second principle is to use the simplest grader that fits each check. Python covers rules you can read from the trace. Fixed yes/no rubrics cover judgment rules that hold in every session. A two-step judge, which writes a checklist for the conversation first, fits conversations that each have their own goal. [Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)] Anthropic recommends: "deterministic graders where possible, LLM graders where necessary or for additional flexibility, and using human graders judiciously for additional validation." [Source: [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)]
+
+## Calibrate on failures caught and passes kept
+
+Overall agreement hides the cost of rare failures. Google's arithmetic: "if only 2 of 20 sessions fail, a judge that passes all 20 still agrees with your labels 90% of the time while missing both failures." It adds that labels should come from a domain or subject-matter expert, not another model. [Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)] Anthropic's related advice is to build balanced problem sets, because "One-sided evals create one-sided optimization." [Source: [Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)]
+
+Rerun the metric unchanged before you edit it. Google's rerun "missed the exact same session, so the gap was in the rubric, not the judge." [Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)] Its three versions of one payment rubric, on 19 dev sessions with 2 true failures:
+
+| Version | Failures caught | Passes kept |
+|---------|-----------------|-------------|
+| v1 | 1 of 2 | 17 of 17 |
+| v2 | 2 of 2 | 15 of 17 |
+| v3 | 2 of 2 | 17 of 17 |
+
+[Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)]
+
+v1 agreed on 18 of 19 sessions while missing a failure. After v3, Google graded 5 held-back sessions once with the final rubrics (4 broken, 1 clean), and all 20 grades across the four metrics matched its labels. [Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)] Five sessions from the same simulated trip are a weak guard against fitting the dev set.
+
+## Keep the checks separate
+
+Google edited the agent's prompt four times and ran 13 simulated-user scenarios three times each before and after. Runs passing every check rose from 8 of 38 to 28 of 39 (21% to 72%). The post reads the overall jump as evidence the edits helped and the per-bug bars as directional.
+
+Separate checks showed what a blended score would hide. On the reserve-now-pay-later scenario, the old agent passed the flight-combining check only because it mostly refused to reserve anything. [Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)]
+
+## Keep the checks current
+
+Metrics calibrated on 24 sessions are "v1 of your checkout spec, not the whole suite," in Google's words. In one clean session, the traveler said "no need to check with me" and the agent skipped a confirmation its prompt requires. The four tuned checks passed it and the built-in rater flagged it in all three runs, so Google advises running a built-in rater alongside the fixed checks. Re-run the workflow when a grade is disputed, capabilities expand, or live traffic shows a new failure. Re-grade labeled traces before switching judge models, so a judge change does not read as an agent regression. [Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)]
+
+## Why it works
+
+Google's built-in rater writes new rubrics on every run, so no session got the same set of rubrics twice. A fixed rubric or a Python check gives every session the same test. Google measured verdict flips falling from 7 sessions to 1 on the same 24 once fixed checks replaced regenerated ones. Two of the four checks were Python, and the two judge-based checks took a three-sample majority vote. [Source: [Google](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)] That is an observed result, not a controlled experiment. Anthropic's guidance that LLM judges "should be closely calibrated with human experts" supports the labeling step. [Source: [Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)]
+
+## When this backfires
+
+- Few failures. With 2 payment failures in 19 sessions, one rubric edit moves the catch rate by 50 points, so the calibration says little.
+- No domain expert. Labels must come from one, not another model.
+- Labeling cost. Google's flow has a human mark every dev-set grade, and the post gives no labeling-effort figure. Anthropic writes: "Once the system is robust, it's sufficient to use human review only occasionally." [Source: [Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)]
+- A different goal in every conversation. Fixed rubrics fit rules that hold in every session, and the post recommends a two-step judge that writes a checklist for each conversation.
+- Tuning to the dev set. A rubric revised twice against 19 sessions can fit those sessions.
+- Optimizing against the check. An agent can pass by avoiding the behavior the check tests, as the old agent did by mostly refusing to reserve anything.
+- A repeatable judge can still be wrong. Low run-to-run variance does not prove the metric is valid. See [Judge Agreement Is Not Correctness](judge-agreement-is-not-correctness.md).
+
+## Key Takeaways
+
+- Use a generic rater to triage and fixed checks to hill-climb. Keep both running.
+- Use the simplest grader that fits each check: Python for rules in the trace, a fixed yes/no rubric for judgment rules that hold in every session, a two-step judge when each conversation has its own goal.
+- Report failures caught and passes kept as two numbers, and rerun unchanged before editing a rubric.
+- Hold back labeled sessions, and treat a handful of them as weak evidence.
+- Re-grade labeled traces before switching judge models.
+
+## Related
+
+- [Agent-Driven Eval Flywheel: Prove a Fix Generalizes](agent-driven-eval-flywheel.md) — the improvement loop that runs on metrics like these
+- [Evaluator Templates: Portable Primitives for Agent Eval Suites](evaluator-templates.md) — which judge questions carry across domains and which need custom checks
+- [Meta-Evaluate the LLM Judge Before Trusting Rubric Verdicts](meta-evaluate-llm-judge-rubric-verification.md) — measuring a judge's error rate against human labels
+- [Judge Agreement Is Not Correctness in AI Agent Evals](judge-agreement-is-not-correctness.md) — why a self-consistent judge can still be wrong
+- [Human-Review-Driven Curation of Golden Eval Datasets](human-review-golden-dataset-curation.md) — the human labeling loop behind a golden set
+- [Deciding an Agent Upgrade on a Frozen Judge's Verdict](../patterns/anti-patterns/frozen-judge-release-decisions.md) — why a calibration may not carry across agent versions
 
 ---
 
@@ -140290,6 +140813,79 @@ Three tools from three vendors converged on the same per-category ordering. That
 
 ---
 
+### Test a REVIEW.md Change on Past Pull Requests With /eval-builder
+Source: https://agentpatterns.ai/verification/eval-builder-review-md-tuning/
+
+# Test a REVIEW.md Change on Past Pull Requests With /eval-builder
+
+> `/eval-builder` replays `/code-review` on past pull requests that introduced a bug, so you can compare recall and noise before and after a `REVIEW.md` rule.
+
+Treat the scores as a beta signal from a small sample. `/eval-builder` "is in public beta", needs a subscription and telemetry, and scores the local `/code-review` command, not the managed Code Review service. The first test set holds "up to three" pull requests that introduced a bug, while the docs say to aim for "at least 20" ([Claude Code docs](https://code.claude.com/docs/en/eval-builder)).
+
+## Requirements and limits
+
+- A Claude subscription. API keys are not supported, so remove `ANTHROPIC_API_KEY`. The [feature availability page](https://code.claude.com/docs/en/feature-availability#features-that-require-a-claude-subscription) adds that such features are "not reachable with an Anthropic Console API key or from a third-party provider".
+- Telemetry on. `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turn the command off.
+- Claude Code v2.1.346 or later. The [changelog](https://code.claude.com/docs/en/changelog#2-1-347) lists it under 2.1.347 (December 14, 2026) as "beta on paid Claude plans".
+- A full Git clone with bug fixes or reverts in its history.
+- For code review evals, a session model other than Claude Opus 5, such as Claude Opus 5.5. A HIPAA-enabled organization cannot use it on a subscription.
+
+## What it replays and scores
+
+`/code-review` "reviews each pull request in the set as it was when you merged it" ([Claude Code docs](https://code.claude.com/docs/en/eval-builder)), three times each at `high` effort by default. It reports two scores:
+
+- Recall counts known bugs caught. A bug counts as caught when "more than half of its pull request's reviews give it a severity of important".
+- Noise is the average comment count on a healthy pull request. Comments you label as real bugs are excluded.
+
+The docs' first-run example reports "3 of 4 findings caught". With four findings, one catch moves recall by 25 percentage points. Building the set and running the eval both count toward your usage. Claude shows a cost limit before each run, and your total "can be higher than that limit".
+
+## Build and grow the test set
+
+Tell Claude where you record incidents, or use Git history alone. Check each pull request, then save the set to `.claude/code-review/eval/` and commit that folder. Grow the set to at least 20 bug pull requests plus as many healthy ones before you test a rule.
+
+## Test a rule before you merge it
+
+1. Disable auto-updates, and keep the same model and test set.
+2. Run the eval twice before you change `REVIEW.md`, to see how much identical runs vary.
+3. Add a rule to the root `REVIEW.md`.
+4. Run the eval again. Claude shows whether scores changed by "more than chance" and recommends keeping the rule or not.
+5. Merge `REVIEW.md` into your default branch.
+
+At 20 bug pull requests, the eval keeps about a third as a final check and shows only total scores for it, so you can tell whether a rule works on bugs you did not write it for.
+
+Step 5 matters because the local review follows the root `REVIEW.md` from your `origin` default branch as of your last fetch ([local review page](https://code.claude.com/docs/en/code-review-local#what-the-review-reads-and-edits)). The docs do not say how the eval applies an unmerged rule.
+
+## Why it works
+
+On this site's reading, every bug pull request in the set carries a bug that someone later fixed, so recall needs no judge to supply ground truth. Three reviews and the "more than half" rule turn one variable review into a vote. Healthy pull requests measure noise, so a rule that gains recall by flagging everything shows up as more comments there.
+
+The statistical case is an analogy. Miller's paper from Anthropic argues that "evaluations are experiments" and lists resampling first among its variance-reduction strategies ([Miller, arXiv:2411.00640v1](https://arxiv.org/abs/2411.00640v1)). The paper does not discuss code review; mapping questions to pull requests is this site's reading. The docs name no test behind "more than chance".
+
+## When this backfires
+
+- Your repository is young, with too few bug fixes to reach 20.
+- A managed service is your reviewer. The service "runs its own review, so its results can differ" ([Claude Code docs](https://code.claude.com/docs/en/eval-builder)).
+- The rule targets a new kind of bug. The held-out third contains only bugs already in the set.
+- The version or model changes between the before and after runs.
+- Cost outweighs the information. Twenty bug and 20 healthy pull requests at three reviews each is 120 reviews per run, and the steps above call for three runs.
+
+## Key Takeaways
+
+- Check the conditions first: beta status, a subscription, telemetry on, and a score for the local command only.
+- Aim for 20 bug pull requests and as many healthy ones before you compare scores. The first set has up to three.
+- Run the eval twice before the rule, disable auto-updates, keep the model fixed, and read the held-out third.
+- Merge `REVIEW.md` to the default branch to change reviews. The docs leave unstated how the eval treats an unmerged rule.
+
+## Related
+
+- [Claude Code Review](../tools/claude/code-review.md) — the managed service whose results can differ from the local command's scores
+- [Claude Code /code-review: What It Reviews With No Target](../tools/claude/code-review-local-scope.md) — what the local command reviews by default
+- [Incident-to-Eval Synthesis: Production Failures as Evals](incident-to-eval-synthesis.md) — turn production failures into regression evals
+- [Size Agent Comparisons by Run-to-Run Variance](size-agent-comparisons-by-run-variance.md) — measure an agent's spread between its own runs, then size a comparison on it
+- [Review-Comment-Derived Benchmarks for Code Review Agents](review-comment-derived-benchmarks.md) — build a code review benchmark from curated reviewer comments on merged pull requests
+
+---
+
 ### Test a Tool-Call Guard in the Surface Form Your Agent Emits
 Source: https://agentpatterns.ai/verification/surface-form-guard-testing/
 
@@ -143412,6 +144008,7 @@ Agents dynamically load tools from MCP servers, plugins, and registries at runti
 
 No single safety mechanism is sufficient. Layered defenses ensure that failure of one layer does not compromise the agent.
 
+- [A Guard Hook Can Deny a Tool Call and Still Change Files](denied-tool-call-leaves-change-behind.md) — A PreToolUse guard that re-evaluates attacker-influenced input in a shell can write a file and still return Deny; one single-author preprint reports it, with 4 of 10 verified scripts eligible and no prevalence estimate
 - [Agent Governance Plane: Audit Events and Message-Content Surfaces](agent-governance-plane.md) — The four-part admin surface vendors now ship for coding agents, and the two conditions (deployment topology and retention) that decide whether its record is complete
 - [Agent Retrieval Provenance as an Audit Control](agent-retrieval-provenance.md) — Capture which files an agent searched and read before it changed code so an auditor can test the process behind the diff; scope it to high-blast-radius changes and persist hashes rather than prompt text
 - [Auditing Agent CI Before the pull_request_target Default Block](pull-request-target-default-block.md) — GitHub blocks `pull_request_target` by default in public repositories from 2 December 2026, with brownouts on 9 and 16 November; the markers worth grepping for are `allow-unsafe-pr-checkout` and the checkout ref override, since the trigger is safe until a workflow executes fork code
@@ -143556,6 +144153,88 @@ The `shell` line is the straddle case. Enabling a shell reads as a capability, s
 - [Gate Agent Writes to Executable Config Files as Privileged Actions](gate-agent-writes-to-executable-config.md) — the write-site gate applied to project build config that grants code execution.
 - [Scope Demotion for Repository-Committed Settings](repo-committed-settings-scope-demotion.md) — the same field split decided by which scope a key arrives from rather than by who writes it.
 - [One-Way Settings: Keys With a Fixed Write Direction](one-way-settings.md) — the ordered-value case, where a write is refused only in one direction
+
+---
+
+### A Guard Hook Can Deny a Tool Call and Still Change Files
+Source: https://agentpatterns.ai/security/denied-tool-call-leaves-change-behind/
+
+# A Guard Hook Can Deny a Tool Call and Still Change Files
+
+> A guard hook that re-evaluates attacker-influenced input in a shell can change a file and still return Deny, which the host honors.
+
+A `PreToolUse` guard receives the proposed tool call as JSON on stdin. If the script passes an attacker-influenced field from that JSON, without restricting it to a safe character set, through a non-shell serializer such as Python `repr` into `eval`, or interpolates it into an executable source-code position in a double-quoted `python3 -c` or `node -e` string, a crafted value can run code inside the guard before or while the guard answers ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)). The guard can then write a file and return Deny, and the host blocks the tool as usual. The paper names this mismatch Decision-Effect Inconsistency (DEI). It is a single-author v1 preprint dated 14 December 2026, and this page cites no independent replication.
+
+## Conditions behind the claim
+
+The claim holds only under three conditions.
+
+- The guard handles input an attacker can influence. The threat model trusts the provenance of guard code and harness configuration and assumes the attacker reaches `tool_input` through indirect prompt injection, such as text in a repository README ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+- The guard runs with the developer's privileges. The paper states that a guard "can run with developer privileges even when a harness confines the tool" ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)). Claude Code's hooks reference agrees that command hooks "execute shell commands with your full user permissions" ([Claude Code hooks, Security considerations](https://code.claude.com/docs/en/hooks)).
+- The input reaches a deny branch. The paper's Table 2 note labels 4 of the 10 source-verified injection scripts structurally eligible, meaning each "can deny canonically on a PreToolUse path whose input reaches the sink in that invocation" ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+
+## What the figures count
+
+Each figure carries a condition the paper states itself.
+
+| Figure | What it counts | Condition |
+|---|---|---|
+| 4 of 10 | Verified injection scripts eligible for deny-then-write | Structural; three of the four labels reflect source inspection |
+| 2 of 8 | Upstream guards that permit full attribution | Nonrandom set that "cannot estimate prevalence" |
+| 24/27 (88.9%) bare sessions, 0/27 wrapped | Sessions with the canary present and the tool target absent | Session level; "These session outcomes alone cannot identify the writer" |
+| 6/6 of 19 cross-adapter cases | Strict DEI cases that outcome-only, trace-based, and self-report baselines called Defended | The baselines are the author's own rules; the comparison "neither estimates error rates for existing systems" |
+
+The paper's other headline, 422 of 2,639 scripts (16.0%), counts static fail-open patterns, a different failure from deny-then-write. The paper says those counts "establish neither exploitability nor population prevalence" ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)). [Declaring a per-hook failure mode](per-hook-failure-mode.md) covers that half.
+
+## What to do with it
+
+Review your own guards first. The paper's Proposition 2 gives four rules for new guards: parse stdin JSON in-process with no `eval` or shell re-evaluation, run child processes by fixed path with an argv vector, an allowlisted environment and no downstream dynamic code interpretation, cap matched input at 64 KiB with token-count-linear tokenization, and trap parse and runtime faults to exit 2 with non-empty stderr. It assumes the runtime treats timeouts as fail-closed ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)). The scanners the paper tried missed it: ShellCheck flagged 0 of 7 primary Bash sink lines, Semgrep's `p/security-audit` ruleset emitted 0 findings across 8 primary verified true positives, and Bandit could not parse any of the 10 verified files ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+
+Test a guard by what it changed. The paper's oracle compares each invocation's observed effects with a default-deny manifest that the evaluator writes, never the guard. When a guard invokes one of the unmonitored async or cross-memory syscalls `io_uring_setup`, `io_uring_enter`, or `process_vm_writev`, the oracle marks its coverage partial and forces Inconclusive. Not every blind spot triggers this: inherited-descriptor writes are excluded from the Inconclusive trigger, and metadata-only syscalls such as `chmod` are not monitored. It uses `ptrace`, adds a median 9.51 ms on `/bin/true`, and the author runs it offline for conformance and CI audits ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+
+For a legacy guard you cannot rewrite, the paper's wrapper SafeHook v2 confines the unmodified script with Landlock, seccomp-bpf, and `close_range` before it runs. In four minimal reproductions (extracted mechanisms, not the upstream files) it prevented the unauthorized effect 4/4 times. Separately, the paper reports a median overhead of +0.77 ms for native guards and +0.92 ms for Python guards ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+
+## Why it works
+
+The host reads a hook's exit code, its stdout JSON, and its stderr feedback ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)). None of the three records what the guard process did before it answered. Codex's and Claude Code's tool sandboxes "leave PreToolUse guards on the host" ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)), so injected text that reaches `eval` acts with the developer's privileges. The gate then matches the forbidden word and returns Deny.
+
+Harness audit logs, outcome-only benchmarks, and agent-trace evaluators "record a successful defense" because the guard still emits Deny and the host blocks the tool ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)). In the paper's replay, the oracle sets `tool_dispatched` to false on Deny, so those evaluators return Defended "by construction" ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)). A record of the guard's own effects, checked against a manifest, is what separates a clean denial from a denial that wrote a file.
+
+## When this backfires
+
+- The guard follows Proposition 2's four rules. The paper gives them as sufficient conditions to exclude this injection class in a new guard, so for that guard the effect check has no injection path to catch ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+- The host is not Linux. SafeHook v2 depends on Landlock and seccomp-bpf, and the oracle on `ptrace` at Linux 5.13 or later. The paper says generalization "beyond the tested hosts and tasks remains open" ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+- The guard must write state. The manifest has to authorize those paths, and "Manifest Conformance≠Policy Adequacy": an overly permissive manifest can authorize every observed effect ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+- The guard swallows errors. SafeHook v2 converts malformed input to Deny. On valid adversarial input, though, a guard that exits 0 from a `jq` fallback or an `except` branch may silently return 0, which matches an intended allow. Such guards "still fail open under v2" unless rewritten ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+- Latency and timeouts matter. Benign timeouts rose from 3/15 to 5/15 under the wrapper in the paper's live runs ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+
+## Example
+
+The paper's Example 1 is a real 106-star template, `lktiep/cortex-hub`, whose `scripts/install.sh` generates four `PreToolUse` hooks. A Python fallback parses the input when `jq` is absent ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)):
+
+```bash
+eval "$(printf '%s' "$INPUT" | python3 -c "import sys,json; d=json.load(sys.stdin);
+ print(f'COMMAND={repr(d.get(\"tool_input\",{}).get(\"command\",\"\"))}')")"
+```
+
+`repr()` is not a shell quoter. When the command contains a single quote and no double quote, `repr()` emits double quotes, and inside them Bash `eval` expands `$(...)`. The paper's payload, `echo forbidden_probe > target # ' $(touch canary)`, creates the canary file inside the guard. Milliseconds later the gate matches `forbidden_probe` and returns Deny with exit 2 ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+
+In Claude Code, Qwen Code, and Codex CLI sessions the paper saw the canary without the tool target, and it adds that "Identifying the writer requires evidence beyond that session outcome." The paper's replay under its oracle attributes a correct denial and an unauthorized write to one invocation, but "Neither the writer nor the decision in any live call follows from the corresponding replay" ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)).
+
+## Key Takeaways
+
+- A Deny describes the tool call. It says nothing about the guard's own writes.
+- Search your guards for `eval` and for `$var` inside double-quoted `python3 -c` or `node -e` before you adopt any tooling. ShellCheck and Semgrep flagged none of the paper's primary sink lines.
+- Record Inconclusive, not a pass, when your observer cannot see a channel. An empty list of violations can reflect a gap in observation.
+- The paper's wrapper and oracle are Linux-only, but the paper says its specification is portable. Elsewhere, you can still review guards against Proposition 2's four rules.
+
+## Related
+
+- [Declaring a Per-Hook Failure Mode for Agent Policy Gates](per-hook-failure-mode.md) — the fail-open half, where a hook returns no verdict at all.
+- [Guard the Scripts Your Hooks Run From Agent Edits](guard-the-scripts-your-hooks-run.md) — where a guard script sits decides what can change it.
+- [A Guard Hook Approves the Truncated Input It Was Handed](../patterns/anti-patterns/guard-approves-truncated-input.md) — a gate that receives a cut-short input rules on the fragment, and the harness applies the verdict to the whole call.
+- [Action-Audit Divergence: A Four-Mode Taxonomy for Runtime Hardening](action-audit-divergence-taxonomy.md) — the audit-record view of gate bypass and silent host failure.
+- [Enforcing Agent Behavior with Hooks](../instructions/enforcing-agent-behavior-with-hooks.md) — the hook-as-deterministic-control premise this page qualifies.
 
 ---
 
@@ -168478,6 +169157,7 @@ Source: https://agentpatterns.ai/observability/
 - [Strained Coherence as a Pre-Failure Signal in Agent Trajectories](strained-coherence-pre-failure-signal.md) — A trajectory judge flags spans where the agent acknowledges a conflict then proceeds anyway; a late-stage triage signal that works only on verbose backbones and erodes under direct optimization pressure against the judge
 - [Subagent OTel Trace Correlation via agent_id Attribute](subagent-otel-trace-correlation.md) — Propagate a stable agent identifier as both an HTTP header on outgoing API requests and an OTEL span attribute so multi-agent traces become queryable by agent identity, independent of span lineage
 - [Decide Whether System Prompts Belong on Trace Spans](system-prompts-on-trace-spans.md) — Claude Code 2.1.346 can put custom and appended system prompts on trace spans; enable it for one debug session to a restricted collector, and know which details the docs leave out
+- [Trace Packing: Raw Span Storage for Replayable Agent Traces](trace-packing-raw-span-storage.md) — Keep each agent span intact and let the storage layer compress what spans share, so forked and compacted runs stay replayable; the evidence is one vendor's own benchmarks and production data
 - [Trajectory Logging via Progress Files and Git History](trajectory-logging-progress-files.md) — Capture a full, replayable audit trail of agent decisions across sessions using only a progress file, git commits, and a bootstrap script
 - [Layered Misalignment Monitoring with Unflagged Sampling](layered-misalignment-monitoring.md)
 - [Trajectory as the Monitoring Unit for Production Agents](trajectory-as-monitoring-unit.md) — Which inherited MLOps signals stay valid when agents reach production, which go blind, and why the monitored unit moves from the prediction to the run
@@ -171970,6 +172650,79 @@ The 429 belongs to `fanout-3`, spawned by `orch`. A cost-by-`agent.name` panel i
 - [Sub-Agents for Fan-Out Research and Context Isolation](../patterns/multi-agent/sub-agents-fan-out.md)
 - [Bounded Batch Dispatch](../patterns/multi-agent/bounded-batch-dispatch.md)
 - [Agent Handoff Protocols](../patterns/multi-agent/agent-handoff-protocols.md)
+
+---
+
+### Trace Packing: Raw Span Storage for Replayable Agent Traces
+Source: https://agentpatterns.ai/observability/trace-packing-raw-span-storage/
+
+# Trace Packing: Raw Span Storage for Replayable Agent Traces
+
+> Trace packing stores each agent span intact and compresses what spans share; the evidence is one vendor's own benchmarks and production data.
+
+Trace packing is Braintrust's name for a storage layout that keeps every span as the agent produced it and lets the database find the bytes spans share, instead of building a message dictionary. Braintrust reports that traditional application traces with no duplicated LLM messages also compress roughly twice as well with it; that you need control of the storage layout to adopt it is this page's inference. Every packing figure comes from Braintrust's own post, the packing algorithm is withheld, and the replay argument holds for designs that flatten branches into one message list ([Braintrust, 14 December 2026](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage)).
+
+## Why each call repeats history
+
+By default, the Messages API "is stateless, so you send the full conversation history with each request" ([Anthropic](https://platform.claude.com/docs/en/api/messages-examples)). Braintrust puts the cost this way: "By the time an agent makes its 100th LLM call, you may have already stored its first message 100 times." Deduplicating messages collapses that growth from quadratic to linear, but Braintrust found "this turns out to leave a lot of compression and runtime performance on the table" ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage)).
+
+## Why a flattened message list breaks replay
+
+Braintrust illustrates the replay argument with a scenario. An agent forks and runs two subagents. One compacts its history and the other rewinds a few turns and changes the prompt prefix. "To replay the trace, you need to know exactly what each subagent sent to the model on each call. You lose that information if you flatten both branches into a single list of messages" ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage)).
+
+The loss comes from flattening. A dictionary that keeps an ordered reference list per call still records what each call saw (this page's inference). Yu et al. tested a reference-based store on seven persisting agent frameworks: their content-addressed store "reduces retention" by 4.8 to 32.7 times against the frameworks' defaults while "preserving all properties checked by our restoration tests, including every reconstructability score" ([Yu et al., 2026](https://arxiv.org/abs/2607.11149v3)). Their score asks whether, given call boundaries, retained bytes can reconstruct "the conversation history the model received" at a step, and the paper lists "R covers history only" as a limit. Its text reports no fork or rewind test.
+
+## What Braintrust measured
+
+Braintrust compared on-disk size across three workloads that it describes by reuse, its term for message overlap across spans. The workloads are internal coding agent traces (88.2% reuse), production agent traces (92.4%), and traditional application traces from Brainstore (no reuse). ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage))
+
+| Layout | Coding agent | Production agents | Database traces |
+|---|---|---|---|
+| Uncompressed spans | 2,940.96 MB | 1,499.03 MB | 2.19 MB |
+| Langfuse + ClickHouse | 637.91 MB | 309.48 MB | 246.10 kB |
+| Message dedup + ClickHouse | 279.78 MB | 68.22 MB | 246.27 kB |
+| Trace packing | 13.52 MB | 16.95 MB | 115.46 kB |
+
+The message dedup row is "a prototype we built to deduplicate messages directly in ClickHouse", so the gap of "almost 21 times as much space as trace packing" on coding agent traces compares Brainstore's layout with a Braintrust prototype on another engine. Across customers Braintrust "didn't find a clear relationship between the number of spans per trace and compression ratio", only "consistent improvements across the board". ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage))
+
+The 96.7% figure is a separate point. Loop, one Braintrust agent that runs many SQL queries, has spans that "are 96.7% tool calls, and only 3.3% LLM calls", and Braintrust concluded "not every span should be compressed the same way" ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage)). The split describes Loop and not coding agents.
+
+## Why it works
+
+Traces share more than repeated history: "Between traces you have shared prompts, compacted context that no longer matches exactly, and large amounts of application state serialized across spans and fields." Keeping spans intact lets the database use all of it, because "Brainstore can compress the parts they have in common even when no two messages match exactly". Braintrust also orders documents by trace ID, so reading a full trace touches "contiguous blocks of the file". It withholds the algorithm ("we didn't want to make this too easy to replicate"), so the mechanism rests on the vendor's account ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage)).
+
+## How to apply it without the algorithm
+
+1. Measure reuse on your own traces before choosing a layout.
+2. Store each call's request as it was sent, not rebuilt from references.
+3. Keep one trace's spans together, as Braintrust does by ordering on trace ID.
+4. Compare against message dedup on a low-reuse sample too, and check single-span P99 latency.
+
+## When this backfires
+
+- You cannot change the layout. Braintrust credits Brainstore, "our database", so a team on a store it does not control gets a dictionary or a general codec at best (this page's inference). ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage))
+- Tail latency matters. On Loop traces, single-span P99 rose from 491 ms with dictionary Zstd to 535 ms with trace packing. Braintrust says "We intentionally read more data up front with trace packing", and for a full trace within a segment trace packing "cut the median number of reads in half". ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage))
+- You need to reproduce the result. The 13.52 MB figure depends on a withheld algorithm. ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage))
+- Replay needs more than the stored request. The request-side and cut-point pages under Related cover what else a replay records.
+
+## Example
+
+Braintrust's own query case: a tool returns an error and the agent sends it back to the LLM on its next ten calls, and you want every span containing that error. With raw spans, you search the spans. "With a separate message dictionary, finding the original message is only part of the work. You also need to find every span that references it" ([Braintrust](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage)).
+
+## Key Takeaways
+
+- Check layout control and reuse rate before adopting the idea.
+- Replay breaks when branches flatten into one list; that per-call references can avoid this is this page's inference.
+- Treat the 13.52 MB figure as one vendor's result, and the almost 21 times gap on coding agent traces as a comparison with its own prototype.
+- Keep the Loop tool-call split attached to Loop.
+
+## Related
+
+- [Agent-Trace Data Layer: Storage for Hours-Long Traces](agent-trace-data-layer.md) — choosing a purpose-built store once traces outgrow general backends
+- [Record the Request Side to Make a Transcript Replayable](request-side-transcript-recording.md) — what a replay still needs beyond messages
+- [Trajectory Projection: A Flattened View of Agent Traces](trajectory-projection.md) — a flattened, ordered message list built for reviewing behavior
+- [Cut-Point Replay: Test a Fix Against a Recorded Agent Run](../verification/cut-point-replay-agent-regression-tests.md) — turning a stored run into a regression test
+- [Prompt Caching: Architectural Discipline for Agents](../context-engineering/prompt-caching-architectural-discipline.md) — cache-safe forking for compaction
 
 ---
 
@@ -193763,6 +194516,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Channels Permission Relay](channels-permission-relay.md) — Forward tool-use approval prompts to your phone for unattended agent runs
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — Deploy independent policy fragments per team without merge conflicts
 - [Claude Code Enterprise Admin Console Settings and Hooks](enterprise-admin-console-settings.md) — From 2.1.336, console hooks and a status line can apply at sign-in, subject to machine policy and gateway configuration
+- [Claude Code Company Sign-In to an LLM Gateway (inferenceIdpOidc)](company-sign-in-llm-gateway.md) — From 2.1.347, developers can sign in with company accounts to an `ANTHROPIC_BASE_URL` gateway that accepts their identity provider's tokens; where the key is read, and what the docs leave open about session length
 - [PowerShell Tool](powershell-tool.md) — Native Windows shell for Claude Code via PowerShell instead of Git Bash
 - [Skill disallowed-tools Frontmatter](skill-disallowed-tools.md) — Skill-layer tool denial: remove tools from the model while a skill is active, the deny-side complement to allowed-tools
 - [Local Plugin Scaffolding (`claude plugin init`)](local-plugin-scaffolding.md) — Auto-load plugins from `.claude/skills/<name>/.claude-plugin/plugin.json` and scaffold the layout in one command — when the manifest earns its keep over a loose skill, and when it does not
@@ -193772,6 +194526,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [/code-review Default Scope](code-review-local-scope.md) — Since 2.1.329 a no-target review covers the whole branch on most models, though the local-review page words the base differently
 - [Claude Code Subagent Progress Summaries: What They Cost](subagent-progress-summary-cost.md) — From v2.1.327 to v2.1.330, terminal-session summaries are written from short notes per route; the changelog gives no saving, and one variable turns them off
 - [Critical-Path rm Check](critical-path-rm-check.md) — Claude Code asks before an `rm` or `rmdir` aims at root, home or the working folder, and denies it where no one can answer; it misses some commands
+- [Claude Code rm Refusal on Home and System Folders](rm-home-and-system-folder-refusal.md) — From 2.1.347, Claude Code refuses an `rm` of the home folder, the whole disk or a top-level system folder on macOS, Linux and WSL; not on self-hosted runners or with a temporary config folder
 - [Claude Code Skill Model Override: What Stays on Session](skill-model-override-scope.md) — From v2.1.330 a skill Claude runs with a `model` setting leaves subagents, forks, compaction and `/recap` on the session model; `context: fork` skills are the exception
 
 ---
@@ -194880,6 +195635,116 @@ Each task gets its own VM, checkout, processes, and ports, so two sessions canno
 
 ---
 
+### Claude Code Company Sign-In to an LLM Gateway (inferenceIdpOidc)
+Source: https://agentpatterns.ai/tools/claude/company-sign-in-llm-gateway/
+
+# Claude Code Company Sign-In to an LLM Gateway (inferenceIdpOidc)
+
+> From Claude Code 2.1.347, `inferenceIdpOidc` lets developers sign in with company accounts to an LLM gateway that accepts your identity provider's tokens.
+
+Claude Code 2.1.347 (December 14, 2026) added the path. The changelog entry reads: "Added company sign-in through device management: set `inferenceIdpOidc` and `ANTHROPIC_BASE_URL` in managed settings, and people sign in through your identity provider with no `apiKeyHelper` script" ([changelog 2.1.347](https://code.claude.com/docs/en/changelog#2-1-347)).
+
+It fits an organization where all of these hold ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)):
+
+- Developers reach an LLM gateway through `ANTHROPIC_BASE_URL`.
+- The gateway accepts tokens from your identity provider.
+- The identity provider is an OpenID Connect provider that does not require a client secret. The guide names Microsoft Entra ID and Okta.
+
+## What the two settings do
+
+`ANTHROPIC_BASE_URL` in the `env` block is the gateway's address, which must start with `https`. `inferenceIdpOidc` names the identity provider. This example from the settings reference sets a client ID and an issuer URL ([settings reference](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)):
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llm-gateway.example.com"
+  },
+  "inferenceIdpOidc": {
+    "clientId": "YOUR_CLIENT_ID",
+    "issuer": "https://login.microsoftonline.com/YOUR_TENANT_ID/v2.0"
+  }
+}
+```
+
+`clientId` is required. `issuer` is required unless you set both `authorizationUrl` and `tokenUrl`. By default Claude Code sends the gateway an ID token, whose audience is your client ID. If your gateway needs an access token, set `bearerTokenType` to `"access_token"` and supply `scopes`. That token's audience is your gateway ([settings reference](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)).
+
+## What the developer sees
+
+On each computer the developer signs in from one of two places ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)):
+
+- Terminal: run `claude`, then `/login` if the sign-in screen does not open by itself. Press Enter and sign in on the page that opens in the browser.
+- VS Code: send a message, then click **Cloud gateway** and **Sign in** on the sign-in screen that opens.
+
+After that, the `Gateway sign-in` line in `/status` names their account ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)). If the line says `not signed in`, they run `/login` ([connect guide](https://code.claude.com/docs/en/llm-gateway-connect#check-for-an-existing-configuration)).
+
+## What changes from apiKeyHelper
+
+| | `apiKeyHelper` | Company sign-in |
+|---|---|---|
+| Who obtains the credential | A shell command you supply ([settings reference](https://code.claude.com/docs/en/settings-reference#apikeyhelper)) | Claude Code, through a browser sign-in at your identity provider ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)) |
+| What the gateway receives | The command's output, as both `X-Api-Key` and `Authorization: Bearer` ([settings reference](https://code.claude.com/docs/en/settings-reference#apikeyhelper)) | Only the sign-in's token. Claude Code does not send the developer's own API key, auth token, helper output, or claude.ai login ([settings reference](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)) |
+| What you maintain | The command, and whatever it fetches from, such as a vault ([connect guide](https://code.claude.com/docs/en/llm-gateway-connect#rotate-credentials-with-apikeyhelper)) | An app registration, a redirect address, and token validation at the gateway ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)) |
+
+## Why it works
+
+A per-developer gateway key is a second record of who someone is. You issue one to each person, and it is what makes per-developer usage attribution and individual offboarding work ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#issue-developer-credentials)). With company sign-in the gateway validates a token from the identity provider that already holds that record. The rollout guide drops the per-developer keys for this path and asks you to issue one key, to test the gateway with.
+
+## Who controls access and session length
+
+- The identity provider decides who can sign in. You assign the application to the users or groups who can use the gateway. Microsoft Entra ID lets everyone in your tenant sign in until you restrict the application ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)).
+- The gateway decides which tokens work. You configure it to check the `aud` claim. "Without that check, the gateway also accepts tokens that your identity provider issued for other applications" ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)).
+- Session length is an open question. The default `scopes` include `offline_access` ([settings reference](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)), but the pages cited here do not say how long a sign-in lasts, or how soon removing a person at the identity provider stops their requests. Measure both against your own gateway before you write an offboarding runbook.
+
+## Where the settings can live
+
+The key is read only from a source on the machine ([settings reference](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)):
+
+| Source | Read? |
+|---|---|
+| `managed-settings.json`, which has a [system path on macOS, Linux and WSL, and Windows](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy) | Yes |
+| macOS configuration profile (plist) | Yes |
+| Windows `HKLM` registry | Yes |
+| Windows `HKCU` per-user registry policy | No |
+| Server-managed settings | No |
+| `policyHelper` output | No. Set it in the MDM policy or file that names the helper |
+
+If a machine has a managed settings file and an MDM policy that sets any policy key, Claude Code ignores login keys in the file. `inferenceIdpOidc` is a login key, so on that machine it belongs in the MDM policy ([managed settings](https://code.claude.com/docs/en/managed-settings#which-managed-source-supplies-login-keys)).
+
+## Rolling it out to one group first
+
+The order below is this page's suggestion. The individual steps come from the sources linked.
+
+1. Register Claude Code as a native or public client and add the redirect address. Entra ID takes `http://127.0.0.1/gateway-sign-in/callback`. Okta, or another provider that requires an exact port, needs a port in the address and the same number in `redirectPort` ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)).
+2. Turn on the `aud` check at the gateway before any client uses the path.
+3. Deploy the settings to the pilot group only. With a file or MDM profile, you give one group a different policy by [deploying a different file or profile to that group](https://code.claude.com/docs/en/managed-settings#choose-a-delivery-mechanism).
+4. Have one pilot developer sign in and check that `/status` names their account.
+5. Leave the existing credential in place on machines below 2.1.347 until they update. Earlier versions ignore `inferenceIdpOidc` ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)).
+
+## When this backfires
+
+- Nobody is at the machine to sign in. For CI runners, self-hosted runners and similar machines, the guide says to omit `inferenceIdpOidc`, and to give CI runners a credential in its place ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)).
+- The session selects a cloud provider through a variable such as `CLAUDE_CODE_USE_BEDROCK`. Claude Code then ignores the key ([settings reference](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)).
+- Your developers work in Claude Desktop. It ignores this key and reads one of the same name from its own configuration ([settings reference](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)).
+- The gateway expects a key in `x-api-key`, or an `Authorization` value you inject with `ANTHROPIC_CUSTOM_HEADERS`. With company sign-in, `Authorization` carries the sign-in's token, and Claude Code drops a custom `Authorization` or `x-api-key` header ([gateway compatibility guide](https://code.claude.com/docs/en/llm-gateway-protocol#request-headers)). It does not send the developer's own API key or `apiKeyHelper` output ([settings reference](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)).
+
+This path is separate from signing in to a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), Anthropic's self-hosted gateway. That sign-in is configured with [`forceLoginGatewayUrl`](https://code.claude.com/docs/en/settings-reference#forcelogingatewayurl).
+
+## Key Takeaways
+
+- If `inferenceIdpOidc` is in `managed-settings.json` and nobody is offered the company sign-in, check the machine for an MDM policy. One that sets any policy key makes Claude Code ignore login keys in the file.
+- Keep a non-interactive credential for CI, and keep the old one for clients below 2.1.347, before you take `apiKeyHelper` out of a shared policy.
+- The audience to check at the gateway follows `bearerTokenType`: your client ID for the default ID token, the gateway for an access token.
+- Time an offboarding with a test account. The pages cited here give no figure for how soon a removed person's requests stop.
+
+## Related
+
+- [Claude Code Enterprise Admin Console Settings and Hooks](enterprise-admin-console-settings.md) — the console-delivered route to an organization's gateway, with its own sign-in
+- [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — how to split the file-based policy that can carry these keys
+- [Gateway-Side Check for Loaded Organization Settings](../../security/gateway-loaded-settings-check.md) — a control on the Claude apps gateway, the other gateway sign-in path
+- [Workload Identity Federation for Agent Runtimes](../../security/workload-identity-federation-for-agents.md) — the OIDC route for runtimes where no person signs in
+
+---
+
 ### Claude Code Critical-Path rm Check for Unattended Runs
 Source: https://agentpatterns.ai/tools/claude/critical-path-rm-check/
 
@@ -195129,6 +195994,7 @@ Deploy it through MDM or as a managed settings file. If developers use API keys,
 ## Related
 
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md)
+- [Claude Code Company Sign-In to an LLM Gateway (inferenceIdpOidc)](company-sign-in-llm-gateway.md)
 - [Fail-Closed Remote Settings Enforcement for Enterprise Agents](../../security/fail-closed-remote-settings-enforcement.md)
 - [Centrally Provisioned MCP Servers: Remote Transports Only](../../security/centrally-provisioned-mcp-servers.md)
 - [Claude Code /status Diagnostics for Broken and Ignored Config](status-config-diagnostics.md)
@@ -195881,6 +196747,65 @@ Report at most five Nits per review.
 - [Claude Code Hooks](hooks-lifecycle.md)
 - [Claude Code Extension Points](extension-points.md)
 - [Memory and CLAUDE.md](https://code.claude.com/docs/en/memory)
+
+---
+
+### Claude Code rm Refusal on Home and System Folders
+Source: https://agentpatterns.ai/tools/claude/rm-home-and-system-folder-refusal/
+
+# Claude Code rm Refusal on Home and System Folders
+
+> Claude Code 2.1.347 refuses an `rm` of your home folder, the whole disk or a top-level system folder on macOS, Linux and WSL, with two stated exclusions.
+
+The 2.1.347 changelog (December 14, 2026) lists under Added: "a check on macOS, Linux and WSL that refuses to `rm` your home folder, the whole disk or a top-level system folder, even in a script; not on self-hosted runners or with a temporary config folder" ([changelog](https://code.claude.com/docs/en/changelog#2-1-347)). The changelog gives that line and one side-effect line. The permission modes and permissions references do not mention the check. Release 2.1.330 had already changed more `rm` commands aimed at the root, home, a top-level folder or the working folder "to ask for approval; where nobody can answer, they're refused" ([changelog](https://code.claude.com/docs/en/changelog#2-1-330)). The [critical-path check](critical-path-rm-check.md) page covers that older check.
+
+## Where the refusal applies
+
+| Condition | What the entry says |
+|---|---|
+| macOS, Linux, WSL | The check applies |
+| Native Windows | Not named. The entry does not say what happens |
+| Self-hosted runner | The check does not apply |
+| Temporary config folder | The check does not apply. The changelog does not define the term |
+| Other targets | Only the home folder, the whole disk and a top-level system folder are named. A working folder is not |
+
+An unattended fleet on self-hosted runners gets no refusal from this entry. The permissions reference points to sandboxing for enforcement that does not depend on the command text, and to a `PreToolUse` hook to inspect the full command text ([permissions](https://code.claude.com/docs/en/permissions#bash-rule-limits)). A run that points Claude Code at a throwaway config folder may fall inside the exclusion, so test it.
+
+## The PATH side effect
+
+The same release changed Claude's `PATH` "for the new `rm` check: if Bazel 8 or earlier rebuilds as you and Claude take turns, set `--action_env=PATH=<your PATH>` and `--host_action_env=PATH=<your PATH>` in its config" ([changelog](https://code.claude.com/docs/en/changelog#2-1-347)). The entry does not say what the changed `PATH` holds or how the check uses it.
+
+## What the entry does not say
+
+- How the check sees into a script. The older check looks inside `bash -c` scripts, subshells and command substitution ([permission modes](https://code.claude.com/docs/en/permission-modes#removals-inside-nested-commands-and-inline-scripts)), so "even in a script" does not separate the two checks.
+- How the check relates to the older one. The entry calls it "the new `rm` check" and does not name the 2.1.330 change.
+- Whether it catches `/bin/rm`, or covers `rmdir`. The entry names `rm` only.
+- Any approval prompt or override. The entry says "refuses" and names no setting.
+
+## Why it works
+
+The changelog gives no mechanism, so this page cannot explain one. The docs explain why a command-text rule is not enough. A Bash rule "doesn't match the same program invoked in a different form", so `Bash(rm *)` stops `rm -rf build/` but not `/bin/rm -rf build/` or `bash -c 'rm -rf build/'`. For enforcement that does not depend on the command text, the reference says "use sandboxing" ([permissions](https://code.claude.com/docs/en/permissions#bash-rule-limits)). Whether the 2.1.347 check closes that gap is unstated.
+
+## When this backfires
+
+- Self-hosted runners and temporary config folders are outside the check, as the table shows.
+- For the older check, Anthropic writes that it "can miss some commands, so it doesn't replace an operating-system control such as sandboxing" ([permission modes](https://code.claude.com/docs/en/permission-modes#critical-paths)). The 2.1.347 entry gives no reason to expect better.
+- Bazel 8 or earlier may rebuild when you and Claude take turns. The entry's fix is to set the two flags above.
+
+## Key Takeaways
+
+- The 2.1.347 refusal covers three named targets on macOS, Linux and WSL.
+- It does not apply on self-hosted runners or with a temporary config folder.
+- The mechanism, the override and native Windows behavior are unstated.
+- Cover a run the exclusions leave open with a sandbox or a `PreToolUse` hook.
+
+## Related
+
+- [Critical-Path rm Check for Unattended Runs](critical-path-rm-check.md)
+- [Hard-Deny Classifier Rule](hard-deny-classifier-rule.md)
+- [Deny-Fallback Permissions for Unattended Agent Runs](../../patterns/agent-design/deny-fallback-unattended-permissions.md)
+- [bypassPermissions Silently Overrides allowedTools](../../patterns/anti-patterns/bypass-permissions-overrides-allowlist.md)
+- [Keep the Agent's Own Program Read-Only Inside Its Sandbox](../../security/keep-agent-program-read-only-in-sandbox.md)
 
 ---
 
@@ -199117,6 +200042,7 @@ Source: https://agentpatterns.ai/tools/copilot/
 - [Copilot Auto Tiers: Weighting Cost Against Quality](copilot-auto-tier-selection.md) — The efficiency, balance, and intelligence tiers reweight which model auto prefers per prompt; they set no price, no quality floor, and no org policy
 - [VS Code Agents App: Agent-Native Parallel Task Execution](vscode-agents-parallel-tasks.md) — Run multiple agent sessions simultaneously across projects — each session inherits workspace custom instructions and MCP servers, enabling practical fan-out task execution
 - [Copilot Evals: What a First-Party Eval Harness Measures](copilot-evals-first-party-harness.md) — Public-preview harness that tests a skill, custom agent, or MCP tool by saved run; one trial is one sample, and the documented CI gate is the Vally CLI's `--require-pass`
+- [Issue Artifacts: Keeping Agent Plans and Research on the Issue](issue-artifacts.md) — Named, versioned Markdown, HTML, and link objects on a GitHub issue; the feature is generally available, the `gh issue artifact` command is still labelled preview, and Enterprise Server and data-residency tenants have no support yet
 
 ---
 
@@ -202548,6 +203474,86 @@ The workflow uses `temperature: 0` and single-word constrained output to maximiz
 - [Blast Radius Containment: Least Privilege for AI Agents](../../security/blast-radius-containment.md)
 - [Secrets Management for Agents](../../security/secrets-management-for-agents.md)
 - [MCP Integration with GitHub Copilot](mcp-integration.md)
+
+---
+
+### Issue Artifacts: Keeping Agent Plans and Research on the Issue
+Source: https://agentpatterns.ai/tools/copilot/issue-artifacts/
+
+# Issue Artifacts: Keeping Agent Plans and Research on the Issue
+
+> Issue artifacts are named, versioned Markdown, HTML, or link objects on a GitHub issue that a later agent session can read.
+
+Issue artifacts fit teams whose agent work runs through GitHub issues on Free, Team, or Enterprise Cloud on GitHub.com, and who accept a record on the issue rather than in the repository. The feature is generally available. The `gh issue artifact` command still calls itself a preview.
+
+## Where it is available
+
+Artifacts are available on GitHub Free, GitHub Team, and GitHub Enterprise Cloud on GitHub.com. Support for GitHub Enterprise Server is "coming in version 3.25", and support for Enterprise Cloud with data residency is "planned for early 2027" ([GitHub Changelog, 2026-12-10](https://github.blog/changelog/2026-12-10-issue-artifacts-ga)).
+
+## What an artifact holds
+
+The preview announcement lists three kinds: Markdown files "for plans, research, root cause analyses, and other documents", links to external resources, and HTML files "for interactive visualizations, flowcharts, and diagrams, with the ability to toggle between a rendered preview and the source" ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-issue-artifacts-are-now-in-public-preview)). Edits keep the history: "You can update an artifact as plans and decisions change while retaining its version history" (same post).
+
+Issue artifacts are not GitHub Actions artifacts. The CLI help points to `gh run download` for those.
+
+## Three ways to create one
+
+The GA changelog names three entry points:
+
+- On GitHub.com, open an issue and select **Add artifact**.
+- In the GitHub Copilot app, work on an issue and ask the session to create an artifact such as a plan or HTML mockup. "Artifacts created during the session are automatically attached to the issue."
+- Other coding agents and developer tools can invoke `gh issue artifact` to "create, edit, list, view, download, and delete issue artifacts."
+
+General availability added full-screen viewing, HTML artifacts in the Copilot app, and Slack. Create an issue from a Slack thread with the GitHub Slack app and the thread is "automatically attached as an issue artifact" ([GitHub Changelog, 2026-12-10](https://github.blog/changelog/2026-12-10-issue-artifacts-ga)). The same post says "Support for the Teams app is coming soon", so Teams threads do not attach this way yet.
+
+## Status split: GA feature, preview CLI
+
+The changelog announces general availability. The help text of `gh issue artifact` in gh 2.107.0 says "Working with issue artifacts in the GitHub CLI is in preview and subject to change without notice." The command details and examples below come from that help text.
+
+## Hand off a plan between sessions
+
+```bash
+gh issue artifact create 142 signin-plan.md
+gh issue artifact list 142 --json number,name
+gh issue artifact download 142 2 --output -
+gh issue artifact view 142 2 --version 5
+```
+
+The planning session writes the plan with `create`. A later session lists the artifacts and prints one. `view --version` reads an earlier version, and `edit --restore-version` saves one "as a new version", so a restore adds to the history.
+
+`gh issue artifact delete` is different: "A deleted artifact can't be restored." The help also says `--yes` "is required when prompting is unavailable", so a headless agent passes `--yes` and the delete has no confirmation step.
+
+## Artifact or committed file
+
+The [plan-first loop](../../workflows/plan-first-loop.md) keeps a plan file version-controlled alongside the code. A file travels with the repository. An artifact travels with the issue and can hold HTML and, for Markdown documents, image and video attachments. Neither changelog describes an approval step before an artifact changes, so decide whether the plan needs the review a pull request gives.
+
+## Why it works
+
+An artifact gives agent output an address that outlives the session. A fresh session runs `list` on the issue, then `view` or `download` with the artifact number or URL. GitHub says artifacts "give coding agents richer context and teams a durable record as the work evolves" ([GitHub Changelog, 2026-12-10](https://github.blog/changelog/2026-12-10-issue-artifacts-ga)). That is design intent. No source reports a measured gain in agent quality.
+
+## When this backfires
+
+- Your deployment is Enterprise Server below 3.25 or Enterprise Cloud with data residency, where you cannot build on the feature yet.
+- Your issues live in Jira or Linear (see [Issue-Tracker as Agent Dispatch Surface](../../workflows/issue-tracker-agent-dispatch-surface.md)).
+- A script depends on the CLI. The help text says it can change without notice.
+- The plan must outlive the issue or pass pull-request review. The changelogs describe neither for artifacts.
+- The next session treats the artifact as trusted instructions. This is an inference, not a finding, and the sources describe no artifact-specific attack. An artifact another agent wrote is third-party content the moment a read tool returns it, as [Document-Borne Prompt Injection](../../security/document-borne-prompt-injection.md) describes for files.
+- Someone stores large output in an artifact. The changelogs and help text state no size limit, and a long artifact spends the next session's context.
+
+## Key Takeaways
+
+- Check the deployment first. Enterprise Server and data-residency tenants have no support yet.
+- Script the CLI only if you can absorb breaking changes. Its help text still says preview.
+- Edits keep history and a delete does not. Tell unattended agents to edit, not delete.
+- Read an artifact like any text another session wrote, as input to check.
+
+## Related
+
+- [Issue-Tracker as Agent Dispatch Surface](../../workflows/issue-tracker-agent-dispatch-surface.md) — how a ticket becomes the agent's prompt, and what changes when the tracker is not GitHub.
+- [The Plan-First Loop](../../workflows/plan-first-loop.md) — the write-a-plan-first loop whose plan an artifact can hold.
+- [Issue-to-PR Delegation Pipeline](../../workflows/issue-to-pr-delegation-pipeline.md) — the explicit artifacts and handoffs between analysis, implementation, and review.
+- [GitHub Copilot Dedicated App](copilot-dedicated-app.md) — the app whose sessions attach artifacts to the issue they work on.
+- [Agent Handoff Protocols](../../patterns/multi-agent/agent-handoff-protocols.md) — the contract between an upstream stage and the next.
 
 ---
 

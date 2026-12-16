@@ -94,6 +94,7 @@ Deploy it through MDM or as a managed settings file. If developers use API keys,
 ## Related
 
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md)
+- [Claude Code Company Sign-In to an LLM Gateway (inferenceIdpOidc)](company-sign-in-llm-gateway.md)
 - [Fail-Closed Remote Settings Enforcement for Enterprise Agents](../../security/fail-closed-remote-settings-enforcement.md)
 - [Centrally Provisioned MCP Servers: Remote Transports Only](../../security/centrally-provisioned-mcp-servers.md)
 - [Claude Code /status Diagnostics for Broken and Ignored Config](status-config-diagnostics.md)

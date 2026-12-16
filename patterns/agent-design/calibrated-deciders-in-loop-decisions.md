@@ -10,7 +10,7 @@ aliases:
   - in-loop decision model
   - confidence-thresholded agent gate
   - calibrated decision model
-last_reviewed: 2026-09-20
+last_reviewed: 2026-12-15
 maturity: emerging
 ---
 
@@ -42,6 +42,8 @@ A decider built for this job returns a typed value and a probability instead of 
 | `Score` | Which level? | `score`, plus `probabilities` and a `confidence` |
 
 Two decision points take a decider of this shape. `ModelRouterMiddleware` picks which model handles the run; `AutoModeMiddleware` decides at `wrap_tool_call` whether a tool call is too risky to execute. Both ship as experimental, with APIs the documentation says "may change without notice" ([LangChain TypeSafe integration](https://docs.langchain.com/oss/python/integrations/providers/typesafe)). The language model keeps the open-ended reasoning; the decider takes the structured decisions along the way ([LangChain, 17 September 2026](https://www.langchain.com/blog/building-a-harness-with-jev)).
+
+GitHub reports decision models for Copilot, in "public preview", that answer "structured yes-no, multiple-choice, and scoring questions with probabilities for each answer in a single pass" ([GitHub Changelog, decision models in GitHub Copilot CLI and SDK](https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/)).
 
 Treat this class of model's speed and cost multiples as vendor-reported. TypeSafe AI sources its "193.6x faster, 444.6x cheaper" headline to four workflows its own model-capabilities team wrote, flags that bias itself, and notes that its hallucination-rate figure "is not empirical" ([TypeSafe AI, Introducing System One Models and Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev)). The numbers that matter for a threshold are yours, not theirs.
 

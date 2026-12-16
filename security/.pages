@@ -250,6 +250,7 @@ nav:
       - cryptographic-governance-audit-trail.md
       - defense-in-depth-agent-safety.md
       - per-hook-failure-mode.md
+      - denied-tool-call-leaves-change-behind.md
       - harness-distributed-security-controls.md
       - enforced-versus-advisory-controls.md
       - vendor-security-certification-scope.md

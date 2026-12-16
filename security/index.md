@@ -276,6 +276,7 @@ Agents dynamically load tools from MCP servers, plugins, and registries at runti
 
 No single safety mechanism is sufficient. Layered defenses ensure that failure of one layer does not compromise the agent.
 
+- [A Guard Hook Can Deny a Tool Call and Still Change Files](denied-tool-call-leaves-change-behind.md) — A PreToolUse guard that re-evaluates attacker-influenced input in a shell can write a file and still return Deny; one single-author preprint reports it, with 4 of 10 verified scripts eligible and no prevalence estimate
 - [Agent Governance Plane: Audit Events and Message-Content Surfaces](agent-governance-plane.md) — The four-part admin surface vendors now ship for coding agents, and the two conditions (deployment topology and retention) that decide whether its record is complete
 - [Agent Retrieval Provenance as an Audit Control](agent-retrieval-provenance.md) — Capture which files an agent searched and read before it changed code so an auditor can test the process behind the diff; scope it to high-blast-radius changes and persist hashes rather than prompt text
 - [Auditing Agent CI Before the pull_request_target Default Block](pull-request-target-default-block.md) — GitHub blocks `pull_request_target` by default in public repositories from 2 December 2026, with brownouts on 9 and 16 November; the markers worth grepping for are `allow-unsafe-pr-checkout` and the checkout ref override, since the trigger is safe until a workflow executes fork code

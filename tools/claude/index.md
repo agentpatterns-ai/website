@@ -48,6 +48,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Channels Permission Relay](channels-permission-relay.md) — Forward tool-use approval prompts to your phone for unattended agent runs
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — Deploy independent policy fragments per team without merge conflicts
 - [Claude Code Enterprise Admin Console Settings and Hooks](enterprise-admin-console-settings.md) — From 2.1.336, console hooks and a status line can apply at sign-in, subject to machine policy and gateway configuration
+- [Claude Code Company Sign-In to an LLM Gateway (inferenceIdpOidc)](company-sign-in-llm-gateway.md) — From 2.1.347, developers can sign in with company accounts to an `ANTHROPIC_BASE_URL` gateway that accepts their identity provider's tokens; where the key is read, and what the docs leave open about session length
 - [PowerShell Tool](powershell-tool.md) — Native Windows shell for Claude Code via PowerShell instead of Git Bash
 - [Skill disallowed-tools Frontmatter](skill-disallowed-tools.md) — Skill-layer tool denial: remove tools from the model while a skill is active, the deny-side complement to allowed-tools
 - [Local Plugin Scaffolding (`claude plugin init`)](local-plugin-scaffolding.md) — Auto-load plugins from `.claude/skills/<name>/.claude-plugin/plugin.json` and scaffold the layout in one command — when the manifest earns its keep over a loose skill, and when it does not
@@ -57,4 +58,5 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [/code-review Default Scope](code-review-local-scope.md) — Since 2.1.329 a no-target review covers the whole branch on most models, though the local-review page words the base differently
 - [Claude Code Subagent Progress Summaries: What They Cost](subagent-progress-summary-cost.md) — From v2.1.327 to v2.1.330, terminal-session summaries are written from short notes per route; the changelog gives no saving, and one variable turns them off
 - [Critical-Path rm Check](critical-path-rm-check.md) — Claude Code asks before an `rm` or `rmdir` aims at root, home or the working folder, and denies it where no one can answer; it misses some commands
+- [Claude Code rm Refusal on Home and System Folders](rm-home-and-system-folder-refusal.md) — From 2.1.347, Claude Code refuses an `rm` of the home folder, the whole disk or a top-level system folder on macOS, Linux and WSL; not on self-hosted runners or with a temporary config folder
 - [Claude Code Skill Model Override: What Stays on Session](skill-model-override-scope.md) — From v2.1.330 a skill Claude runs with a `model` setting leaves subagents, forks, compaction and `/recap` on the session model; `context: fork` skills are the exception

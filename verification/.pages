@@ -53,6 +53,7 @@ nav:
       - frozen-base-task-mining.md
       - policy-graded-agent-evaluation.md
       - head-to-head-mcp-server-evaluation.md
+      - cost-per-correct-answer-mcp-benchmark.md
       - completion-failure-taxonomy.md
       - agent-bug-fix-taxonomy.md
       - symptom-first-agent-bug-triage.md
@@ -155,6 +156,7 @@ nav:
       - emulated-apis-for-skill-evals.md
       - local-git-remote-eval-fixtures.md
       - replay-pull-requests-as-eval-fixtures.md
+      - eval-builder-review-md-tuning.md
       - emulate-ax-changes-before-shipping.md
       - ax-evals-agent-facing-surface.md
       - ax-bare-baseline-lift-drag.md
@@ -226,6 +228,7 @@ nav:
       - typed-judge-scorers.md
       - reference-dependence-online-evals.md
       - federated-agent-evaluation-ownership.md
+      - domain-tuned-agent-metrics.md
   - "Guardrails":
       - verification-capacity-quality-ceiling.md
       - verification-capacity-saturation.md
