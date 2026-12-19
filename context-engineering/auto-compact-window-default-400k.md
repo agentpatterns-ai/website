@@ -116,4 +116,5 @@ The first line checks the window, the second sets the full 1M for the current mo
 - [Scoring a Compaction Policy on Latency and Billed Cost](compaction-policy-latency-and-cost.md) — the sweep behind the threshold and cache-cost numbers above
 - [Compact Before Cache Expiry, Not at Context Pressure](compact-before-cache-expiry.md) — idle compaction, which can fire below your window
 - [Manual Compaction as Dumb Zone Mitigation](manual-compaction-dumb-zone-mitigation.md) — compacting by hand before the automatic trigger
+- [Compaction Re-Read Loop](compaction-re-read-loop.md) — what happens when the files a step needs cannot all sit below the trigger
 - [Per-Type Retention Policy for Agent Compaction (Knowledge Triage)](per-type-retention-under-compaction.md) — what to protect when a compaction does run

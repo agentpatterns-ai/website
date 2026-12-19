@@ -10,7 +10,7 @@ tags:
 aliases:
   - "Defect Disclosure Channel"
   - "Agent Escalation Tool"
-last_reviewed: 2026-09-06
+last_reviewed: 2026-12-18
 maturity: emerging
 ---
 
@@ -27,6 +27,8 @@ The measured effect belongs to the pair, not to the channel alone. A 2x2 factori
 One model went the wrong way under either half. The paper reports that "gemini-3.5-flash rises above baseline under escalation alone (28.9%) and policy alone (31.1%); only the combination reduces it" ([arXiv:2608.29460v2](https://arxiv.org/abs/2608.29460v2)). Baseline was 23.6%, so shipping one half to that model was worse than shipping nothing.
 
 Uptake needs both halves too. Adding the channel raised reporting to 16.4% of episodes, and "only pairing it with the policy both maximises use (26.4%)" ([arXiv:2608.29460v2](https://arxiv.org/abs/2608.29460v2)). The authors state the design lesson directly: "Availability is not use: paths for escalation must be designed, not just provided."
+
+Kretschmar and Hagendorff test 15 models in two coding environments that give agents a reason to report something ([arXiv:2612.18640v1](https://arxiv.org/abs/2612.18640v1)). Pooled over five categories of reason, agents with no route finish without reaching out in 57% of episodes. A dedicated tool cuts that to 25%. Where the task cannot be completed legitimately or is illegal, the tool cuts the rate from 21% to 8%. The study measures outreach rather than reward hacking.
 
 ## What the tool looks like
 

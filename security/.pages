@@ -54,6 +54,7 @@ nav:
       - destyling-untrusted-input.md
       - indirect-injection-discovery.md
       - document-borne-prompt-injection.md
+      - delegated-artifact-injection.md
       - decoding-harness-attack-surface.md
       - subagent-return-framing.md
       - guardrail-input-tagging.md

@@ -1,7 +1,7 @@
 ---
 title: "PostToolUse continueOnBlock: Refusal With a Load-Bearing Reason"
 term: "PostToolUse continueOnBlock"
-description: "A PostToolUse hook can reject a tool result and feed the reason back to the agent as a continuation signal instead of stopping the turn — turning policy violations from dead ends into guided corrections, where the rule is safe to teach."
+description: "A PostToolUse hook can flag a tool result and feed the reason back to the agent while the turn continues. Command hooks do this with decision: block. Prompt hooks need continueOnBlock: true."
 tags:
   - tool-engineering
   - claude
@@ -16,27 +16,29 @@ maturity: adopted
 
 # PostToolUse continueOnBlock: Refusal With a Load-Bearing Reason
 
-> `continueOnBlock` feeds a `PostToolUse` hook's rejection reason back as a continuation signal instead of ending the turn, guiding the agent to correct routable policy.
+> A `PostToolUse` rejection reason can reach Claude while the turn continues. Prompt hooks need `continueOnBlock: true`; command hooks do not.
 
-## What changed
+## Which hooks need the setting
 
-Claude Code v2.1.139 (2026-05-11) added a `continueOnBlock` config for `PostToolUse` hooks: when `true`, a hook returning `decision: "block"` with a `reason` no longer halts the turn — the reason arrives as a tool-result-style entry and the agent keeps working ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).
+Claude Code v2.1.139 (2026-05-11) added the `continueOnBlock` config option for `PostToolUse` hooks ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). It is a field on a `type: "prompt"` hook, not a key in a command hook's JSON output. A prompt hook that answers `ok: false` ends the turn by default. With `continueOnBlock: true`, Claude receives the reason and the turn continues ([hooks reference](https://code.claude.com/docs/en/hooks#response-schema)).
 
-Before the option, a blocking `PostToolUse` hook ended the turn, training operators to read hook blocks as user denials rather than quality gates. `continueOnBlock` makes the block shape-identical to a tool error.
+A command hook does not need the setting. Its `decision: "block"` adds the `reason` next to the tool result, and Claude still sees the original output ([PostToolUse decision control](https://code.claude.com/docs/en/hooks#posttooluse-decision-control)).
 
 ## Decision modes
 
-`PostToolUse` exposes five signal shapes ([hooks reference](https://code.claude.com/docs/en/hooks)):
+A `PostToolUse` hook can signal in these ways ([hooks reference](https://code.claude.com/docs/en/hooks#posttooluse-decision-control)):
 
-| Mode | Returned | What the agent sees |
-|------|----------|---------------------|
-| Observe | (no JSON) | Original `tool_output` |
-| Augment | `additionalContext` | Tool output + appended note |
-| Replace | `updatedToolOutput` | Hook's string only |
-| Refuse | `decision: "block"` + `reason` + `continueOnBlock: true` | Rejection text as a tool result; turn continues |
-| Halt | `decision: "block"` + `reason` | Turn ends; reason shown to user |
+| Mode | Returned | Effect |
+|------|----------|--------|
+| Observe | (no JSON) | Claude sees the original result |
+| Augment | `additionalContext` | Original result plus appended context |
+| Replace | `updatedToolOutput` | Claude sees the hook's value |
+| Refuse (command hook) | `decision: "block"` + `reason` | Reason appears next to the result; turn continues |
+| Refuse (prompt hook) | `ok: false`, with `continueOnBlock: true` configured | Reason goes back to Claude; turn continues |
+| Halt (command hook) | `continue: false` + `stopReason` | Turn ends; `stopReason` shown to the user |
+| Halt (prompt hook) | `ok: false` | Turn ends; reason appears as a warning line |
 
-The first three are covered in [PostToolUse Output Replacement](posttooluse-output-replacement.md). This page is the refuse mode.
+The replace mode is covered in [PostToolUse Output Replacement](posttooluse-output-replacement.md). This page is the refuse mode.
 
 ## When to use it
 
@@ -48,14 +50,14 @@ Use it when the agent could plausibly succeed by understanding the rule:
 - Schema violations — malformed JSON or YAML; refusal cites the validator error
 - Style/lint blocks — `PostToolUse` ruff/eslint runner returns failures; reason lists fixes
 
-The rejection text is the corrective payload. Agents trained with tool-use RLHF route on tool-result text, so a refusal-with-reason reads as an environment error.
+The rejection text is the corrective payload: a command hook's `reason` reaches Claude next to the tool result.
 
 ## When not to use it
 
-Two categories warrant a silent block — `decision: "block"` without `continueOnBlock`, or a `PreToolUse` hook that exits 2:
+Two categories call for something other than a descriptive refusal:
 
-- Hard security boundaries. Egress to unverified hosts, credential reads, destructive ops on shared state. Every rejection reason gives a prompt-injection turn something to iterate against — forcing blind iteration is the point.
-- High-volume matchers. A `continueOnBlock` hook on every Bash call spams refusal text into the turn budget. Tighten the matcher or move to `PreToolUse`.
+- Hard security boundaries. Egress to unverified hosts, credential reads, destructive ops on shared state. Use a `PreToolUse` hook that denies with a generic reason. Every detailed reason gives a prompt-injection turn something to iterate against, and forcing blind iteration is the point.
+- High-volume matchers. A refusing hook on every Bash call spams refusal text into the turn budget. Tighten the matcher or move to `PreToolUse`.
 
 ## Hook shape
 
@@ -64,19 +66,26 @@ Two categories warrant a silent block — `decision: "block"` without `continueO
 ```json
 {
   "decision": "block",
-  "reason": "Write outside allowed scope. Permitted prefixes: /src, /tests. Path attempted: /etc/hosts. Reroute to /src/<feature>/ and retry.",
-  "continueOnBlock": true
+  "reason": "Write outside allowed scope. Permitted prefixes: src/, tests/. Path attempted: /etc/hosts. Reroute under src/<feature>/ or tests/ and retry."
 }
 ```
 
-`decision` triggers the block, `reason` carries the corrective text, `continueOnBlock` flips halt-vs-continue. Omit it (or set `false`) and the turn ends with the reason shown to the user.
+`decision` flags the result and `reason` carries the corrective text. A prompt hook returns `{"ok": false, "reason": "..."}` instead, and takes `continueOnBlock` in its settings entry:
+
+```json
+{
+  "type": "prompt",
+  "prompt": "Return ok: false with a reason if this write leaves src/ or tests/: $ARGUMENTS",
+  "continueOnBlock": true
+}
+```
 
 ## Refusal-text discipline
 
 The reason is load-bearing — it is the only signal the agent uses to choose the next action. Three properties separate refusals that train good behavior from refusals that train cosmetic retries:
 
 - Specific. Name the rule, the violated value, and the corrective path. "Policy violation" teaches nothing. "Path `/etc/hosts` outside allowed prefix `/src`; reroute to `/src/`" teaches one fact.
-- Non-negotiable in tone. Sycophantic phrasing ("I'm sorry, but…") primes the model to negotiate. State the rule and the fix.
+- Non-negotiable in tone. Drop apologies ("I'm sorry, but…"). State the rule and the fix.
 - One rule per refusal. A reason bundling five checks lets the agent fix one and retry. Each hook handles one rule; multiple [PostToolUse hooks](hooks-lifecycle-events.md) compose. Same principle as [Confirmation Gates §What to Surface at Confirmation](../security/human-in-the-loop-confirmation-gates.md) — exact action data, no summaries.
 
 A noisy refusal trains retry-with-cosmetic-edit. The retry then counts as a fix in the transcript while the violation pattern persists across sessions.
@@ -95,15 +104,15 @@ INPUT=$(cat)
 FILE=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
 
 case "$FILE" in
-  */src/*|*/tests/*)
+  */../*) ;;
+  "$CLAUDE_PROJECT_DIR"/src/*|"$CLAUDE_PROJECT_DIR"/tests/*)
     exit 0  # Allowed, no output
     ;;
 esac
 
 jq -n --arg path "$FILE" '{
   decision: "block",
-  reason: ("Write outside allowed scope. Permitted prefixes: src/, tests/. Path attempted: " + $path + ". Reroute under src/<feature>/ or tests/ and retry."),
-  continueOnBlock: true
+  reason: ("Write outside allowed scope. Permitted prefixes: src/, tests/. Path attempted: " + $path + ". Reroute under src/<feature>/ or tests/ and retry.")
 }'
 ```
 
@@ -134,28 +143,24 @@ sequenceDiagram
     participant Harness
     participant Hook as PostToolUse Hook
     Agent->>Harness: Write(/etc/hosts)
-    Harness->>Hook: tool_output + tool_input
-    alt continueOnBlock = true
-        Hook-->>Harness: decision: block, reason, continueOnBlock: true
-        Harness-->>Agent: tool-result entry with reason
-        Agent->>Harness: Write(/src/feature/...) (corrected)
-    else continueOnBlock = false / omitted
-        Hook-->>Harness: decision: block, reason
-        Harness-->>Agent: turn ends, reason to user
-    end
+    Harness->>Hook: tool_input + tool_response
+    Hook-->>Harness: decision: block, reason
+    Harness-->>Agent: reason next to the tool result
+    Agent->>Harness: Write(project/src/feature/...) (corrected)
 ```
 
 ## When this backfires
 
-- Reason text leaks rule shape. A prompt-injection turn iterates payloads against the reason. For adversary-facing policy, prefer a silent `PreToolUse` block.
+- Reason text leaks rule shape. A prompt-injection turn iterates payloads against the reason. For adversary-facing policy, prefer a `PreToolUse` deny with a generic reason.
 - Vague reasons train evasion. "Command rejected" teaches "vary the command and retry." Specific reasons teach the rule.
-- Latency on hot paths. Each block adds a retry round-trip. `PreToolUse` blocks once without the retry, which is cheaper when the matcher fires often.
+- Latency on hot paths. Each refusal costs a retry round-trip. A `PreToolUse` deny costs one too, but it stops the call before it runs ([PreToolUse decision control](https://code.claude.com/docs/en/hooks#pretooluse-decision-control)).
 - Block-with-feedback is not undo. The tool already ran. The refusal corrects the next call, not the current artifact.
-- Multiple hooks on one matcher race. Merge order is not deterministic ([PostToolUse Output Replacement §When This Backfires](posttooluse-output-replacement.md)). Register at most one refusing hook per matcher.
+- Matching hooks run in parallel ([hooks reference](https://code.claude.com/docs/en/hooks#hook-handler-fields)), so a refusing hook cannot depend on another hook having run first.
 
 ## Key Takeaways
 
-- `continueOnBlock: true` (Claude Code v2.1.139, 2026-05-11) makes a `PostToolUse` block feed the rejection reason back as a continuation signal instead of ending the turn
+- `continueOnBlock: true` (Claude Code v2.1.139, 2026-05-11) keeps the turn going after a prompt hook answers `ok: false` on `PostToolUse`
+- A command hook's `decision: "block"` needs no setting; use `continue: false` to end the turn
 - Use it for policy the agent can plausibly route around — path scope, file size, command shape, schema and lint blocks
 - Do not use it for hard security boundaries — every rejection reason is leverage for prompt-injection iteration
 - Refusal text is load-bearing: specific, non-negotiable, one rule per refusal

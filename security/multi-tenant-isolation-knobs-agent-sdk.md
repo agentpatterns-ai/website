@@ -103,3 +103,4 @@ Verify isolation at runtime with a smoke test from one tenant's session: read `~
 - [Subprocess PID Namespace Sandboxing in Claude Code](subprocess-pid-namespace-sandboxing.md) — Process-tree isolation for Bash subprocesses spawned inside an agent session; covers the orthogonal process-isolation layer
 - [Scoped Credentials via Proxy Outside the Agent Sandbox](scoped-credentials-proxy.md) — Keep tenant credentials outside the agent boundary entirely; the proxy pattern referenced for per-tenant egress credentials
 - [Tenant Model Policy: Organization-Scoped Rules for AI Model Selection](../patterns/agent-design/tenant-model-policy.md) — The model-routing layer of per-tenant policy; sits above the settings-and-state isolation covered here
+- [Claude Code User Instructions When CLAUDE_CONFIG_DIR Is Set](../tools/claude/config-dir-user-instructions.md) — Which user instruction files a session with a per-tenant config directory reads

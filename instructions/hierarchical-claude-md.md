@@ -170,3 +170,4 @@ Hierarchical scoping helps only when each file stays concise and consistent. A s
 - [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md)
 - [Post-Compaction Re-Read Protocol](post-compaction-reread-protocol.md)
 - [Getting Started: Setting Up Your Instruction File](getting-started-instruction-files.md)
+- [Claude Code User Instructions When CLAUDE_CONFIG_DIR Is Set](../tools/claude/config-dir-user-instructions.md)

@@ -105,5 +105,6 @@ An end line on the `Ctrl+Enter` run means the key did not end the turn. Check wh
 - [PostToolUse Hooks: Automatic Formatting and Linting After Every File Edit](../../tools/claude/posttooluse-auto-formatting.md)
 - [PostToolUse continueOnBlock: Refusal With a Load-Bearing Reason](../../tool-engineering/posttooluse-continue-on-block.md)
 - [Per-Surface Hook Matchers for Shell-Starting Tools](shell-surface-hook-matcher-coverage.md)
+- [PostToolUse Hooks and Backgrounded Bash Commands](../../tools/claude/posttooluse-backgrounded-commands.md)
 - [StopFailure Hook: Observability for API Error Termination](../../tool-engineering/stopfailure-hook.md)
 - [Interrupt Hook: Cleanup and Who Stopped a Claude Code Turn](../../tool-engineering/interrupt-hook-event.md)

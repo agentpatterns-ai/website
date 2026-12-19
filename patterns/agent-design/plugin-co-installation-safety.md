@@ -36,7 +36,7 @@ Generate any duplicate manifests rather than hand-maintaining them. Of a 3,998-b
 
 ## Why it works
 
-The manifest carries identity and provenance only, and "says nothing about what the plugin does" ([AgentPluginZoo census](https://arxiv.org/abs/2609.23809v1)). A client never asks it what the bundle contains. It walks `skills/*/SKILL.md` and reads `mcp.json`. The literal directory name is therefore the only handle a host has on a capability, and the specification supplies neither a qualified form nor a tiebreak, so each host invents its own. Claude Code namespaces every plugin skill by plugin name "to prevent conflicts when multiple plugins have skills with the same name" ([Claude Code plugin docs](https://code.claude.com/docs/en/plugins)). VS Code drops the qualification and deduplicates by bare name, so one plugin's skill disappears from model context ([microsoft/vscode#334438](https://github.com/microsoft/vscode/issues/334438)). Prefixing works because it makes the name unique before any host-specific rule runs.
+The manifest carries identity and provenance only, and "says nothing about what the plugin does" ([AgentPluginZoo census](https://arxiv.org/abs/2609.23809v1)). A client never asks it what the bundle contains. It walks `skills/*/SKILL.md` and reads `mcp.json`, plus `hooks.json` under 1.1.0 if it supports hooks. The literal directory name is therefore the only handle a host has on a capability, and the specification supplies neither a qualified form nor a tiebreak, so each host invents its own. Claude Code namespaces every plugin skill by plugin name "to prevent conflicts when multiple plugins have skills with the same name" ([Claude Code plugin docs](https://code.claude.com/docs/en/plugins)). VS Code drops the qualification and deduplicates by bare name, so one plugin's skill disappears from model context ([microsoft/vscode#334438](https://github.com/microsoft/vscode/issues/334438)). Prefixing works because it makes the name unique before any host-specific rule runs.
 
 ## When this backfires
 
@@ -44,8 +44,8 @@ The manifest carries identity and provenance only, and "says nothing about what 
 - One owner publishes the whole set. A name repeated across bundles inside a single organization is duplication, not a conflict a user can hit, and the census counts it separately for that reason ([AgentPluginZoo census](https://arxiv.org/abs/2609.23809v1)).
 - The collision rate may be inflated. One critique argues the figure reflects forks and copies of a handful of starter templates, which "trivially collide on every capability name they export" ([research-issues#1675](https://github.com/jjakimoto/research-issues/issues/1675)). Filtering by owner does not remove a widely forked template.
 - The repair may belong upstream. VS Code's shadowing is filed as a bug, so a client-side fix would repair every installed plugin at once rather than only the prefixed ones.
-- Your plugin's value is hooks, commands, or sub-agents. Version 1.0.0 covers skills and MCP servers only, and other component types "do not affect conformance" ([AgentPluginZoo census](https://arxiv.org/abs/2609.23809v1)), so the work returns a manifest and little else. See [Agent Plugins: Portable Packaging With Client-Defined Trust](../../standards/agent-plugins-standard.md).
-- The contract is still moving. A 1.1.0 working draft, a registry index, and a dependency field are all in progress ([AgentPluginZoo census](https://arxiv.org/abs/2609.23809v1)), so the fatal-`$schema` rule and the closed field list describe v1.0.0 rather than a settled answer.
+- Your plugin's value is commands or sub-agents. Version 1.1.0 covers skills, MCP servers, and hooks, and defines no type for either ([Agent Plugins v1.1.0, §7](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md)), so the work returns a manifest and little else. See [Agent Plugins: Portable Packaging With Client-Defined Trust](../../standards/agent-plugins-standard.md).
+- The contract moves. Version 1.1.0 added hooks ([Vercel](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents)) and manifest fields such as `displayName` ([Agent Plugins v1.1.0, §5.2](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md)). The field list and load rates cited on this page describe v1.0.0.
 
 ## Example
 
@@ -73,7 +73,7 @@ Renaming the directories to `plugin-a-troubleshooting` and `plugin-b-troubleshoo
 
 ## Related
 
-- [Agent Plugins: Portable Packaging With Client-Defined Trust](../../standards/agent-plugins-standard.md) — what v1.0.0 fixes and what it hands to each client; this page starts where that one stops.
+- [Agent Plugins: Portable Packaging With Client-Defined Trust](../../standards/agent-plugins-standard.md) — what the standard fixes and what it hands to each client; this page starts where that one stops.
 - [Agent Extension Conflicts: When Installed Skills and MCP Servers Fight Each Other](../anti-patterns/agent-extension-conflicts.md) — the runtime half of co-installation, where extensions compete for context budget and routing rather than for a name.
 - [Plugin Dependency Declaration and Disable-Chain Hints](../../standards/plugin-dependency-declaration.md) — one vendor's answer to the relation between plugins that v1.0.0 leaves undefined.
 - [Pre-Install Plugin Transparency: Capability Inventory and Cost Projection](../../standards/pre-install-plugin-transparency.md) — showing a user what a bundle exports before it is installed, which a declared capability surface would make cheap.

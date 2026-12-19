@@ -106,7 +106,7 @@ The decisions survive; only the branch topology changes. That is why rerooting i
 ## Related
 
 - [Agent-Driven PR Slicing](../code-review/agent-driven-pr-slicing.md) — the inverse operation: one finished branch split into several PRs at review time
-- [Agent-Authored PR Integration](../code-review/agent-authored-pr-integration.md) — why reviewer engagement, not correctness, decides whether an agent PR merges
+- [Agent-Authored PR Integration](../code-review/agent-authored-pr-integration.md) — why reviewer engagement, not iteration count, is the strongest predictor of whether an agent PR merges
 - [Agent PR Volume vs. Value](../code-review/agent-pr-volume-vs-value.md) — the reviewer-attention cost that motivates keeping each layer small
 - [ACID for Agent Repository State](../patterns/agent-design/acid-for-agent-repository-state.md) — the commit and isolation discipline each session in the stack depends on
 - [Concurrent Agent Pull Requests and Merge-Conflict Cost](concurrent-agent-pr-merge-conflicts.md) — what happens when agent branches run in parallel instead of in a chain

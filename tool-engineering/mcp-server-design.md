@@ -104,6 +104,10 @@ Protocol errors (JSON-RPC codes) are for the client. Tool execution errors (`isE
 
 Include what was wrong, the constraint, and context to fix it -- the poka-yoke principle applied to errors, eliminating guesswork that causes retry loops ([Anthropic](https://www.anthropic.com/engineering/building-effective-agents)).
 
+## Long-running work
+
+When a tool starts a job that outlives the call, its response must not read as a finished result. Decide who polls first. If the request declares the MCP Tasks extension, you can answer with a task. [The client can then drive the polling](../tools/claude/mcp-tasks-background.md) and hand the model the result when the job ends. If the model polls, return [run state it can act on](delegated-run-state-tool-responses.md) and say in the tool text that an expired wait is not completion. In both cases, a [lost start response](../patterns/agent-design/tool-operability-lost-responses.md) should not lead to a second job.
+
 ## Token efficiency
 
 Large tool catalogs can consume tens of thousands of tokens before the agent processes a request -- a server problem, not just a client problem.

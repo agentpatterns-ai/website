@@ -30,7 +30,7 @@ Spaces sit between always-on instruction files and ad-hoc chat context:
 | Layer | Mechanism | Persistence | Curated by |
 |-------|-----------|-------------|------------|
 | Behavioral rules | `.github/copilot-instructions.md` | Every interaction | Team (version-controlled) |
-| Learned preferences | Copilot Memory | Autonomous, 28-day auto-expiry ([GitHub changelog](https://github.blog/changelog/2026-01-15-agentic-memory-for-github-copilot-is-in-public-preview/)) | Agent |
+| Learned preferences | Copilot Memory | Autonomous; 90-day default expiry without an upvote ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)), while [VS Code docs](https://code.visualstudio.com/docs/agents/run/memory) say 28 days | Agent |
 | Reference material | Copilot Spaces | Persistent, manually curated | Human |
 | Ad-hoc context | Paste into chat / `@file` | Single interaction | Human |
 

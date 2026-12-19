@@ -27,11 +27,14 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Hard-Deny Classifier Rule](hard-deny-classifier-rule.md) — Unconditional block layer inside auto mode's classifier — user intent and allow exceptions do not apply
 - [Flagged MCP Browser Actions Beat Allow Rules in Auto Mode](auto-mode-mcp-browser-allow-rules.md) — From 2.1.340, auto mode blocks MCP browser and simulator actions its safety check flags, even if a rule allows them
 - [Parameter-Level Permission Rules](tool-param-value-permission-rules.md) — `Tool(param:value)` syntax matches deny/ask rules against a tool's input-parameter values, e.g. `Agent(model:opus)` to block Opus subagents
+- [Read-Only Bash Approval for Shell Syntax in the Agent SDK and GitHub Actions](shell-syntax-read-only-bash-approval.md) — From 2.1.347, Agent SDK apps and GitHub Actions need permission or an allow rule for read-only Bash commands with `$`, brackets and other shell syntax
 - [Bare Mode](bare-mode.md) — Deterministic headless CI mode — skip all local config discovery with `--bare`
 - [Extension Points](extension-points.md) — Decision framework for choosing between CLAUDE.md, rules, skills, hooks, subagents, MCP, and plugins
+- [Claude Code User Instructions When CLAUDE_CONFIG_DIR Is Set](config-dir-user-instructions.md) — Which user files a relocated session reads, how to check the loaded list, and when to leave `~/.claude` out
 - [Hooks & Lifecycle](hooks-lifecycle.md) — Deterministic automation at 12+ lifecycle events
 - [Claude Code Trust Dialog: Review Hooks Before You Accept](trust-dialog-hook-review.md) — From v2.1.329 the trust dialog names where a folder declares its hooks; `claude -p` skips it, so review a clone's hooks first
 - [Managed PostToolUse Hooks Skip Refused Tool Calls](managed-posttooluse-skips-refused-calls.md) — From 2.1.328, a managed PostToolUse log lists completed calls only; log refusals at PreToolUse and PermissionDenied
+- [PostToolUse Hooks and Backgrounded Bash Commands](posttooluse-backgrounded-commands.md) — A Bash return in PostToolUse does not prove the command finished; take pass or fail from a status the command writes
 - [Agent SDK](agent-sdk.md) — The Claude Code runtime as a library for custom applications
 - [/batch & Worktrees](batch-worktrees.md) — Parallel execution with worktree isolation
 - [Feature Flags & Environment Variables](feature-flags.md) — Curated reference for the most impactful configuration knobs

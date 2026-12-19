@@ -53,7 +53,7 @@ Chat Customizations Editor (v1.113+ Preview): A [unified interface](https://code
 | Skills | ✓ | ✓ | ✓ | ✓ |
 | Hooks | ✓ (Preview) | — | ✓ | ✓ |
 | MCP servers | ✓ | ✓ | ✓ | ✓ |
-| Memory | — | ✓ (code review) | ✓ | ✓ |
+| Memory | ✓ | ✓ (code review) | ✓ | ✓ |
 | Spaces | ✓ | ✓ | — | — |
 
 ---
@@ -679,19 +679,19 @@ You find yourself repeatedly correcting Copilot about repo-specific details that
 ### When NOT to use it
 
 - Critical rules → use instructions. Memory is best-effort context, not guaranteed enforcement. Copilot applies it probabilistically — only when the model judges it relevant.
-- Sensitive information → memory persists at the repository level and may be visible to other collaborators.
+- Sensitive information → repository-level facts are shared with your collaborators.
 - Instructions are deterministic (always applied). Memory is probabilistic (applied when the model judges it relevant).
 
 ### Surface support
 
 | Surface | How it works |
 |---------|-------------|
-| VS Code | Not supported. |
-| GitHub.com | Used by Copilot code review on pull requests. |
-| CLI | Reads and writes repository-level memories during interactive sessions. |
-| Coding agent | Copilot reads repository-level memories and stores new ones during task execution. |
+| VS Code | Uses repository facts and user preferences. [GitHub](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory) lists it as off by default; [VS Code](https://code.visualstudio.com/docs/agents/run/memory) says it is enabled automatically for local Copilot harness sessions. |
+| GitHub.com | Copilot code review uses repository facts only. |
+| CLI | Reads and writes repository facts and user preferences; programmatic sessions need `--enable-memory`. |
+| Coding agent | Reads and stores repository facts and user preferences during task execution. |
 
-Memory is stored at the repository level — all collaborators with access share the same memory pool. Memories are automatically deleted after 28 days. Enabled by default for Pro and Pro+ users (public preview as of March 2026).
+Repository facts are shared with collaborators in the same repository; user preferences follow you across repositories. Memories expire 90 days after creation or the last upvote by default ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)), while [VS Code docs](https://code.visualstudio.com/docs/agents/run/memory) say 28 days. User preferences are on by default for Pro, Pro+, and Max and off for Business and Enterprise until an owner enables them. Repository facts are allowed unless settings restrict them ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)).
 
 ### Memory vs instructions
 

@@ -40,7 +40,7 @@ The two sources are not reconciled. As fetched on 2026-12-15, the permissions pa
 
 The changelog names `rm` and `sed`, and the docs example uses `grep`. Both could hold if the change covers only commands that write or delete. That reading is an inference, and neither source states it. This page does not say which commands still pass through `xargs`. Test a job on 2.1.347 before you rely on either source.
 
-Two other 2.1.347 entries sit next to this one and are separate changes. One adds a check on macOS, Linux and WSL that refuses `rm` on your home folder, the whole disk or a top-level system folder, and does not apply on self-hosted runners or with a temporary config folder. The other covers read-only Bash commands with shell syntax in Agent SDK apps and Claude Code GitHub Actions ([changelog 2.1.347](https://code.claude.com/docs/en/changelog#2-1-347)). Neither is part of the `xargs` change.
+Two other 2.1.347 entries sit next to this one and are separate changes. One adds a check on macOS, Linux and WSL that refuses `rm` on your home folder, the whole disk or a top-level system folder, and does not apply on self-hosted runners or with a temporary config folder. The other covers [read-only Bash commands with shell syntax](../../tools/claude/shell-syntax-read-only-bash-approval.md) in Agent SDK apps and Claude Code GitHub Actions ([changelog 2.1.347](https://code.claude.com/docs/en/changelog#2-1-347)). Neither is part of the `xargs` change.
 
 ## What happens with nobody to answer
 

@@ -1,6 +1,6 @@
 ---
 title: "Copilot Memory and Cross-Agent Persistence"
-description: "Persistent memory that Copilot builds from agent and editor sessions without manual curation, holding repository-level facts and user-level preferences across an open list of surfaces that now includes JetBrains IDEs."
+description: "Memory that Copilot builds as you work, holding repository facts and user preferences that several Copilot surfaces share, with a 90-day default expiry without reinforcement."
 tags:
   - context-engineering
   - agent-design
@@ -17,13 +17,13 @@ status: current
 
 # Copilot Memory and Cross-Agent Persistence
 
-> Persistent memory that Copilot builds from agent and editor sessions without manual curation, shared across surfaces with citation-based verification and 28-day auto-expiry.
+> Persistent memory that Copilot builds as you work, shared across surfaces with citation checks and a 90-day default expiry without reinforcement.
 
 ## How Copilot Memory works
 
 Copilot Memory captures knowledge from agent interactions without manual curation. Agents identify patterns worth remembering and store them as structured entries ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)).
 
-Each entry contains four components ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)):
+The engineering description of a repository entry has four components ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)):
 
 | Component | Purpose |
 |-----------|---------|
@@ -32,49 +32,66 @@ Each entry contains four components ([GitHub engineering blog](https://github.bl
 | Citations | Specific code locations (file paths + line numbers) |
 | Reason | Actionable implications for future tasks |
 
-The pool holds two kinds of entry, and they carry different scopes. A repository-level fact is "visible to all contributors on the repository"; a user-level preference is "visible only to you, used in your sessions across repositories" ([GitHub changelog, May 2026](https://github.blog/changelog/2026-05-26-copilot-memory-has-more-controls-for-deletion-scope-and-the-copilot-cli/)). Preferences capture "communication style, tool stack, or git conventions", and Business and Enterprise plans gained them in June 2026 ([GitHub changelog, Jun 2026](https://github.blog/changelog/2026-06-02-copilot-memory-supports-user-preferences-for-business-enterprise)). Repository-level facts follow the original access model: write access to create, read access to use ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)).
+The pool holds two kinds of entry, and they carry different scopes. A repository-level fact is shared with your collaborators and applies only in the same repository. A user-level preference follows you across repositories and is visible to "You, and anyone who can view a shared agent session in which the preference appears" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)). On Business and Enterprise plans, an organization or enterprise administrator can also view and export preferences (same source). Preferences capture "communication style, tool stack, or git conventions", and Business and Enterprise plans gained them in June 2026 ([GitHub changelog, Jun 2026](https://github.blog/changelog/2026-06-02-copilot-memory-supports-user-preferences-for-business-enterprise)). Repository-level facts follow the original access model: write access to create, read access to use ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)).
 
 ## Which surfaces share the pool
 
-GitHub describes Copilot Memory as "shared across multiple GitHub Copilot surfaces, including Copilot cloud agent, Copilot code review, and Copilot CLI" ([VS Code docs](https://code.visualstudio.com/docs/copilot/agents/memory)). The word is "including": read any count as a snapshot.
+"Facts and preferences captured by one Copilot surface can be used by another Copilot surface" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)). GitHub lists a default for each of these:
 
-| Surface | How it participates |
-|---|---|
-| Coding agent | Reads and writes memories during code generation |
-| Code review | Reads and writes memories during PR review |
-| CLI | Reads and writes memories during terminal interactions |
-| VS Code | Repository-scope memory moves into the shared pool once you enable Copilot Memory |
-| JetBrains IDEs | From August 11, 2026, memory "can now retain and recall useful information across agent chat sessions", governed by the Copilot Memory toggle in the Copilot settings portal |
+| Surface | Memory it can use | Default |
+|---|---|---|
+| Copilot app | Facts and preferences | Follows your GitHub settings, where available for your account |
+| Copilot CLI | Facts and preferences | Interactive sessions follow your GitHub settings; programmatic sessions are off until you pass `--enable-memory` |
+| VS Code | Facts and preferences | Off; enable the local setting |
+| Cloud agent, including sessions started from Slack or Teams | Facts and preferences | Follows your GitHub settings |
+| Code review | Facts only | Follows repository settings and policies; a review you start also follows your personal scope choice |
+| Agentic autofix | Facts only | Follows repository settings |
 
-Sources: [GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/) for coding agent, code review, and CLI; [VS Code docs](https://code.visualstudio.com/docs/copilot/agents/memory) for VS Code; [GitHub changelog, Aug 2026](https://github.blog/changelog/2026-08-11-copilot-memory-and-ollama-in-github-copilot-for-jetbrains/) for JetBrains
+GitHub's availability list also names Copilot Chat, Copilot in GitHub Mobile, Copilot in Slack, and Copilot in Microsoft Teams. It does not name JetBrains IDEs. A changelog says that on that surface memory "can now retain and recall useful information across agent chat sessions", governed by the Copilot Memory toggle in the Copilot settings portal ([GitHub changelog, Aug 2026](https://github.blog/changelog/2026-08-11-copilot-memory-and-ollama-in-github-copilot-for-jetbrains/)).
+
+GitHub's and VS Code's documentation disagree on the VS Code default. For Copilot sessions that run in the VS Code Local Agent Host, GitHub lists it as off, behind the `chat.copilot.memory.enabled` setting ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself)). VS Code documentation says Copilot Memory "is enabled automatically for local Copilot harness sessions in VS Code, subject to your GitHub account settings and organization policies" ([VS Code docs](https://code.visualstudio.com/docs/agents/run/memory)). Check the setting on your own machine.
 
 When code review discovers a naming convention violation, that knowledge becomes available to the coding agent on the next task ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)).
 
 ## What an editor surface adds
 
-An editor contributes only part of what it remembers. VS Code splits memory into three scopes ([VS Code docs](https://code.visualstudio.com/docs/copilot/agents/memory)):
+VS Code documents two memory systems, and the agent harness decides which one you get ([VS Code docs](https://code.visualstudio.com/docs/agents/run/memory)):
+
+- The Copilot harness uses Copilot Memory "to store repository facts and user preferences in the cloud". It is "the same cloud memory service used by Copilot CLI, Copilot cloud agent, and code review".
+- The Local harness has its own file-based memory, stored on your machine by default. It "is deprecated and will be removed in February 2027".
+
+The Local harness splits its memory into three scopes:
 
 | Scope | Persistence | Default storage |
 |---|---|---|
 | User | Across all workspaces and conversations; the first 200 lines load into context at the start of every session | Local |
-| Repository | Across conversations in the current workspace | Local, until you enable Copilot Memory |
-| Session | Cleared when the conversation ends | Local |
+| Repository | Across conversations in the current workspace | Local |
+| Session | Current conversation only | Local |
 
-"When you enable Copilot Memory, repository memory is stored in Copilot Memory instead, so it's shared across Copilot surfaces" ([VS Code docs](https://code.visualstudio.com/docs/copilot/agents/memory)). User and session memory stay on your machine.
+For Copilot harness sessions running on your machine, an experimental option stores repository facts in `.github/copilot-memories.jsonl` instead of the cloud. It needs a GitHub-hosted repository and does not support user preferences. It is off by default, behind `chat.copilot.memory.local.enabled`. "Your cloud-memory settings and organization policies on GitHub don't apply to repository-local storage", and the file can be included in commits (same source).
 
-The mechanism is unchanged. What changes is where entries come from: the three original surfaces write from autonomous agent runs, and an editor writes from a human-driven conversation. No one curates the content either way. The capture itself is consented. A permission prompt states which of the two scopes above an entry will land in before it is stored ([GitHub changelog, May 2026](https://github.blog/changelog/2026-05-26-copilot-memory-has-more-controls-for-deletion-scope-and-the-copilot-cli/)).
+Not every surface asks before it stores. "In the Copilot app, and Copilot CLI interactive sessions, Copilot can ask you to approve storing a memory. Copilot cloud agent and Copilot code review do not ask for this approval" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)). The `store_memory` permission prompt states whether an entry is a user-level preference or a repository-level fact ([GitHub changelog, May 2026](https://github.blog/changelog/2026-05-26-copilot-memory-has-more-controls-for-deletion-scope-and-the-copilot-cli/)).
 
-JetBrains is documented more thinly. Its changelog says nothing about scopes, expiry, or citation verification on that surface ([GitHub changelog, Aug 2026](https://github.blog/changelog/2026-08-11-copilot-memory-and-ollama-in-github-copilot-for-jetbrains/)), so treat the VS Code scope model as a guide to editor behavior rather than a specification of it.
+JetBrains is documented more thinly. Its changelog says nothing about scopes, expiry, or citation verification on that surface ([GitHub changelog, Aug 2026](https://github.blog/changelog/2026-08-11-copilot-memory-and-ollama-in-github-copilot-for-jetbrains/)). Do not assume the retention and verification rules on this page hold there.
 
 ## Citation-based verification and self-healing
 
-Every entry is grounded in specific code locations. Before applying a memory, the agent performs just-in-time verification — checking that cited locations still exist and align with the stored fact ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)).
+Repository-level facts carry citations to the code that supports them, while user-level preferences carry citations that may quote what you said ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)). Before applying a repository fact, the agent performs just-in-time verification, checking that cited locations still exist and align with the stored fact ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)). "Because this is a judgment Copilot makes, rather than a guarantee enforced by the system, a stored fact should not be relied on as a rule that will always be followed" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)).
 
 When verification reveals a contradiction, the agent generates a corrected version. GitHub tested this by seeding adversarial memories — agents consistently detected and corrected the conflicts ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)). The memory pool self-corrects through use rather than manual curation.
 
 ## Auto-expiry
 
-Memories expire after 28 days. Use refreshes the timestamp, so actively relevant memories persist while unused entries are pruned ([GitHub changelog, Jan 2026](https://github.blog/changelog/2026-01-15-agentic-memory-for-github-copilot-is-in-public-preview/)). By contrast, Claude Code's auto memory persists without built-in expiry ([Claude Code docs](https://code.claude.com/docs/en/memory)).
+Stored facts and preferences "expire after a period without reinforcement". The period "starts when a memory is created and resets when Copilot upvotes it. Simply retrieving a memory does not reset this period" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)).
+
+- The default is 90 days.
+- Enterprise and organization owners can set repository-level facts to any value from 7 to 180 days. User-level preferences always use the default.
+- If an organization and its enterprise set different periods, the lower one applies.
+- A changed period reaches a stored fact the next time Copilot reinforces it.
+
+VS Code documentation gives a different figure: "Facts and preferences that go unused are automatically deleted after 28 days. Successful validation and use can reset that timer" ([VS Code docs](https://code.visualstudio.com/docs/agents/run/memory)). The two pages do not agree.
+
+By contrast, Claude Code's auto memory persists without built-in expiry ([Claude Code docs](https://code.claude.com/docs/en/memory)).
 
 ## Measured impact
 
@@ -99,13 +116,16 @@ Both results were statistically significant (p < 0.00001).
 
 Developer controls:
 
-- Individual toggle: `github.com/settings/copilot` > Features > Copilot Memory ([GitHub changelog](https://github.blog/changelog/2026-03-04-copilot-memory-now-on-by-default-for-pro-and-pro-users-in-public-preview/))
-- Repository owners: Repository Settings > Copilot > Memory — review and delete stored memories one at a time, with each entry's citations shown ([GitHub changelog](https://github.blog/changelog/2026-01-15-agentic-memory-for-github-copilot-is-in-public-preview/))
+- Individual setting: `github.com/settings/copilot` > Features > Copilot Memory, with options to allow user memories, repository memories, both, or neither. Turning memory off does not delete stored memories ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself))
+- Repository facts: review and delete them under Repository Settings > Copilot > Memory. GitHub asks for write access and eligibility to use repository memories ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator)); VS Code documentation says "With repository administration access" ([VS Code docs](https://code.visualstudio.com/docs/agents/run/memory))
 - Repository admins: disable Copilot Memory for the whole repository through the existing Copilot feature controls. Repository-level facts stop being stored or read, and facts already stored remain ([GitHub changelog](https://github.blog/changelog/2026-05-26-copilot-memory-has-more-controls-for-deletion-scope-and-the-copilot-cli/))
 - Copilot CLI users: `/memory on`, `/memory off`, and `/memory show`, persisting across sessions ([GitHub changelog](https://github.blog/changelog/2026-05-26-copilot-memory-has-more-controls-for-deletion-scope-and-the-copilot-cli/))
-- Organization/enterprise admins: policy-level enable/disable ([GitHub changelog](https://github.blog/changelog/2026-03-04-copilot-memory-now-on-by-default-for-pro-and-pro-users-in-public-preview/))
+- Organization and enterprise owners: policy for user-level preferences, repository memory access, and the retention period for repository facts ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator))
 
-Sources conflict on the default state: the March changelog records memory on by default for Pro and Pro+ ([GitHub changelog](https://github.blog/changelog/2026-03-04-copilot-memory-now-on-by-default-for-pro-and-pro-users-in-public-preview/)), while VS Code's documentation calls it "turned off by default and must be enabled" ([VS Code docs](https://code.visualstudio.com/docs/copilot/agents/memory)). Check your own toggle.
+Defaults differ by memory type ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)):
+
+- User-level preferences are enabled for Copilot Pro, Pro+, and Max. On Business and Enterprise they are disabled until an organization or enterprise owner enables the policy.
+- Repository-level facts are allowed on all of these plans unless enterprise, organization, or repository settings restrict them.
 
 ## Comparison with other memory approaches
 
@@ -115,10 +135,10 @@ Sources conflict on the default state: the March changelog records memory on by 
 | Scope | Repository-level facts plus cross-repository user preferences | Project, user, managed policy | Session + cross-session |
 | Sharing | Cross-surface (agents, review, CLI, editors) | Single tool only | Single agent only |
 | Verification | Citation-based, just-in-time | None (manual curation) | None |
-| Expiry | 28-day TTL with use-based renewal | None (manual cleanup) | N/A (research system) |
+| Expiry | 90 days by default since creation or last upvote; configurable from 7 to 180 for repository facts | None (manual cleanup) | N/A (research system) |
 | Self-healing | Contradiction detection | No | No |
 
-Sources: [GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/), [Claude Code docs](https://code.claude.com/docs/en/memory), [Bui 2025](https://arxiv.org/abs/2603.05344)
+Sources: [GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/), [GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory), [Claude Code docs](https://code.claude.com/docs/en/memory), [Bui 2025](https://arxiv.org/abs/2603.05344)
 
 ## Example
 
@@ -137,10 +157,10 @@ If a refactor moves `UserService.ts`, the citation goes stale. The agent's next 
 
 ## Key Takeaways
 
-- Cross-surface sharing is the distinguishing feature. GitHub publishes the participant list with "including", so check `last_reviewed` on any page that enumerates it, this one included.
-- An editor contributes only its repository scope. Auditing what a team has published means auditing repository-level facts, the only entries visible to every contributor, not the user or session memory sitting on each machine.
-- Citation-based just-in-time verification prevents stale memories from degrading agent behavior.
-- 28-day auto-expiry with use-based renewal balances freshness against unbounded growth.
+- Cross-surface sharing is the distinguishing feature. Code review and agentic autofix use repository facts only.
+- With Copilot Memory on, a VS Code Copilot harness chat uses the same cloud memory as the CLI and cloud agent, so a repository fact stored there reaches collaborators. The experimental repository-local store writes to a file instead.
+- Citation checks reduce the risk from stale memories. GitHub describes them as a judgment and not a guarantee.
+- Retrieval alone does not renew a memory. GitHub's default is 90 days from creation or the last upvote, which enterprise and organization owners can change for repository facts only; VS Code documentation says 28 days.
 - Measured impact: 7% increase in PR merge rates for the coding agent (p < 0.00001).
 
 ## When this backfires
@@ -152,7 +172,7 @@ Autonomous memory creation without human curation works against you in several c
 - Teams using explicit context files: organizations that treat `.github/copilot-instructions.md` as the source of truth may find autonomous memories create ambiguity when the two diverge — the instruction file takes precedence, but the agent may still surface the contradicting memory.
 - Multi-repository workflows: repository-level facts do not transfer across repos, so teams spanning a monorepo split or separate service repos must rebuild them in each context. Only user-level preferences follow you.
 - Repositories where contributors and agents carry different trust: a repository-level fact is visible to every contributor ([GitHub changelog, May 2026](https://github.blog/changelog/2026-05-26-copilot-memory-has-more-controls-for-deletion-scope-and-the-copilot-cli/)), and an editor surface lets one originate in an interactive chat rather than an audited agent run.
-- Teams that enable the feature account-wide without auditing editor scopes. Switching it on moves repository memory out of local storage and into the shared pool ([VS Code docs](https://code.visualstudio.com/docs/copilot/agents/memory)), publishing workspace notes a developer assumed were private.
+- Teams that treat VS Code repository memory as private notes. In Copilot harness sessions, "Repository facts are shared, not private notes" ([VS Code docs](https://code.visualstudio.com/docs/agents/run/memory)).
 
 ## Related
 

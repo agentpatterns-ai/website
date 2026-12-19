@@ -244,7 +244,7 @@ How to use it:
 - Automatic: Repository Settings → Code review → Copilot → enable automatic review on all PRs.
 - CLI: `gh pr create` or `gh pr edit --add-reviewer copilot` to request review from the terminal.
 
-Copilot Code Review uses [Memory](#copilot-memory-public-preview) — it learns your repository conventions and applies them in future reviews.
+Copilot Code Review uses [Memory](#copilot-memory) — it learns your repository conventions and applies them in future reviews.
 
 ---
 
@@ -462,7 +462,7 @@ These mechanisms let you extend and constrain Copilot behavior across all surfac
 Additional mechanisms configured outside the repo:
 
 - MCP servers — configured in `.vscode/mcp.json`, CLI config, or GitHub.com settings
-- Memory — persistent learned context, stored at the repository level
+- Memory — persistent learned context: repository facts and user preferences
 - Spaces — curated context containers on GitHub.com (code, docs, issues, instructions)
 - Content exclusions — admin-level file access control (Business/Enterprise only)
 
@@ -717,7 +717,7 @@ Personal skills (reusable across repos) go in `~/.claude/skills/` for Claude Cod
 
 ---
 
-### [Copilot Memory](../../tools/copilot/copilot-memory.md) (Public Preview)
+### [Copilot Memory](../../tools/copilot/copilot-memory.md)
 
 What it is: Persistent knowledge that Copilot stores about your repository — coding conventions, patterns, preferences, and project structure — and reuses across sessions.
 
@@ -727,7 +727,7 @@ When to use it: When you find yourself repeatedly correcting Copilot about the s
 
 When NOT to use it: Don't rely on memory for critical rules — use custom instructions for anything that must always apply. Memory is best-effort context, not guaranteed enforcement.
 
-Where it works: Copilot CLI, the coding agent, and Copilot Code Review on GitHub.com. Memories are stored at the repository level.
+Where it works: among others, the Copilot app, CLI, Chat, VS Code, the cloud agent, and code review ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)). Repository facts are stored per repository; user preferences follow you, and code review does not apply them.
 
 ---
 

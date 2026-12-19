@@ -73,6 +73,7 @@ Read alone, the completion row says the setting is safe and possibly better. The
 
 - [Context Compression Strategies: Offloading and Summarization](context-compression-strategies.md) — the compaction mechanisms this measurement evaluates.
 - [Addressable Recall Compaction: Compact to Citations, Not Summaries](addressable-recall-compaction.md) — keeping dropped observations recoverable by ID instead of losing them.
+- [Compaction Re-Read Loop](compaction-re-read-loop.md) — the case where re-fetching never adds up to the next step.
 - [Choosing a Compression Budget for Agent Control Context](control-context-compression-budget.md) — setting compression severity from environment-verified success rather than a ratio.
 - [Token Reduction Mistaken for Cost Reduction](../patterns/anti-patterns/token-reduction-not-cost-reduction.md) — the same misjudgement measured in billed dollars rather than tool calls.
 - [Context Budget Allocation](context-budget-allocation.md) — deciding what occupies the window before compaction has to remove any of it.

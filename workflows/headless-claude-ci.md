@@ -84,7 +84,7 @@ claude -p "run lint and fix errors" \
 
 Two purpose-built permission modes serve headless runs. Prefer them over `--dangerously-skip-permissions` for most CI work ([permission modes docs](https://code.claude.com/docs/en/permission-modes)):
 
-- `--permission-mode dontAsk` — explicitly labeled "Locked-down CI and scripts". Auto-denies any tool call that would otherwise prompt; only actions matching `permissions.allow` and read-only Bash commands execute. Use when you can enumerate every tool the run needs up front.
+- `--permission-mode dontAsk` — explicitly labeled "Locked-down CI and scripts". Auto-denies any tool call that would otherwise prompt; only actions matching `permissions.allow` and read-only Bash commands execute. Use when you can enumerate every tool the run needs up front. In Agent SDK apps and Claude Code GitHub Actions on 2.1.347 or later, [read-only Bash commands with shell syntax](../tools/claude/shell-syntax-read-only-bash-approval.md) need the app's permission or a `Bash` allow rule ([changelog](https://code.claude.com/docs/en/changelog#2-1-347)).
 - `--permission-mode auto` — requires v2.1.83+. A server-side classifier evaluates each tool call before execution, blocking destructive patterns automatically. Anthropic's official guidance is "For background safety checks without prompts, use auto mode instead" of `bypassPermissions`. See [Claude Code auto mode](../tools/claude/auto-mode.md) for the full classifier rules.
 
 `--dangerously-skip-permissions` disables all prompts and safety checks ([CLI reference](https://code.claude.com/docs/en/cli-reference)). Reserve it for ephemeral, isolated runners where unintended writes have bounded [blast radius](../security/blast-radius-containment.md) — not as a default for CI.

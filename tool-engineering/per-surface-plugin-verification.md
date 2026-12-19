@@ -1,6 +1,6 @@
 ---
 title: "Per-Surface Verification of Agent Plugin Packages"
-description: "Agent Plugins 1.0 standardizes skills and MCP configuration. Verify client-specific components, install trust, and update behavior in each client."
+description: "Agent Plugins 1.1.0 standardizes skills, MCP configuration, and hooks. Verify each component, install trust, and update behavior in every client."
 tags:
   - tool-engineering
   - plugins
@@ -15,13 +15,15 @@ maturity: emerging
 
 # Per-Surface Verification of Agent Plugin Packages
 
-> Agent Plugins 1.0 standardizes skills and MCP configuration; verify client-specific components and installation behavior in each client separately.
+> Agent Plugins standardizes skills, MCP configuration, and hooks; verify each component and installation behavior in each client separately.
 
 Test a plugin in every client you claim to support, and read a vendor changelog as a claim rather than a result. GitHub shipped Agent Plugins 1.0 support in VS Code, Copilot CLI, and the Copilot app on 2026-08-12 ([GitHub Changelog](https://github.blog/changelog/2026-08-12-agent-plugins-1-0-in-vs-code-copilot-cli-and-the-copilot-app)). One vendor, one package format, and the documented behavior still differs on enablement, install-time trust, update timing, and which components load at all.
 
 ## Where the portable guarantee stops
 
-Agent Plugins 1.0 covers skills and MCP servers. Other component types do not affect v1 conformance ([Agent Plugins v1.0.0, §7](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md)). This does not guarantee that every client supports every packaged capability.
+Agent Plugins 1.1.0, published on 2026-12-16 ([Vercel](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents)), covers skills, MCP servers, and hooks in a root `hooks.json` ([Agent Plugins v1.1.0, §7](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md)). A client can conform while it supports only one of the three ([§11.2](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md)), so conformance does not guarantee that a client runs your hooks.
+
+The client references trail the specification. The Copilot CLI reference recognizes the 1.0.0 and 1.1.0 schemas. Its component section still describes only the two types of 1.0 ([GitHub Docs source](https://github.com/github/docs/blob/main/content/copilot/reference/copilot-cli-reference/cli-plugin-reference.md)). The VS Code authoring reference says "Hooks are client-specific and are not a portable Agent Plugins 1.0 component type" ([VS Code authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference)).
 
 GitHub's changelog places Copilot-specific agents, commands, rules, and hooks under `com.github.copilot/` across the three Copilot clients. The current [VS Code authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) confirms that VS Code reads this namespace and ignores other clients' namespaces. The [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) also documents its namespaced component locations. Namespace support is a client feature, not part of the portable contract.
 
@@ -41,11 +43,11 @@ Update behavior also needs verification. Plugins from the built-in `awesome-copi
 
 ## Why it works
 
-The specification requires clients to ignore unsupported component types and unimplemented namespaces. It assigns no portable loading or failure behavior to client extension files ([Agent Plugins v1.0.0, §§7–8](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md)). Thus, portable skills and MCP configuration can coexist with extensions that only some clients implement. Test those extensions against each client's documented paths and behavior.
+The specification requires clients to ignore unsupported component types and unimplemented namespaces. It assigns no portable loading or failure behavior to client extension files ([Agent Plugins v1.1.0, §§7–8](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md)). Thus, portable components can coexist with extensions that only some clients implement. Test those extensions against each client's documented paths and behavior.
 
 ## When this backfires
 
-- Your plugin depends on hooks or custom agents. Check the target client's namespace support and file paths before migration; portable conformance alone does not cover these components.
+- Your plugin depends on hooks or custom agents. Custom agents are outside the portable contract, and a conformant client can skip hooks. Check the target client's support and file paths before migration.
 - You verify on Copilot CLI and generalize. Both CLI and VS Code recognize Agent Plugins manifests, but this does not establish identical loading across all clients.
 - You rely on install-time review as the control. The CLI updates `awesome-copilot` plugins at session start in trusted directories, so the installed version can change after review.
 - You are an administrator assuming one policy file covers everyone. GitHub documents `enabledPlugins`, `extraKnownMarketplaces`, and `strictKnownMarketplaces` in a per-client support matrix ([enterprise managed settings reference](https://docs.github.com/en/copilot/reference/enterprise-managed-settings-reference)), and requires supported client versions for enforcement ([enterprise plugin standards](https://docs.github.com/en/copilot/concepts/agents/about-enterprise-plugin-standards)).
@@ -67,11 +69,11 @@ my-testing-plugin/
         └── hooks.json       # Copilot-specific hooks
 ```
 
-VS Code documents hooks at `com.github.copilot/hooks/hooks.json` in Agent Plugins packages. The CLI reference lists the same path ([VS Code authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference), [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)). Verify that the intended hook runs in each target client; a documented path is not a test result for your package.
+VS Code documents hooks at `com.github.copilot/hooks/hooks.json` in Agent Plugins 1.0 packages. The CLI reference lists the same path ([VS Code authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference), [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)). Verify that the intended hook runs in each target client; a documented path is not a test result for your package. Version 1.1.0 adds portable hooks in a root `hooks.json`, a separate location from the client namespace ([specification §§6.1, 8](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md)).
 
 ## Key Takeaways
 
-- Claim cross-surface support only for `skills/` and `mcp.json`; scope every other claim to a client you installed and exercised.
+- Claim cross-surface support for `hooks.json` only after you watch it run in each client. GitHub's 1.0 announcement covers `skills/` and `mcp.json`.
 - A recognized `$schema` selects Agent Plugins semantics in both CLI and VS Code ([CLI plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference), [VS Code authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference)).
 - Before moving components into a client namespace, confirm the target client documents reading that namespace. VS Code and CLI document support for `com.github.copilot`.
 - Install-time review is not equivalent across surfaces. VS Code documents a marketplace trust prompt, and the CLI auto-updates `awesome-copilot` plugins in trusted directories.

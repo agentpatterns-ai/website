@@ -38,6 +38,19 @@ In all three, the operator chooses which variables cross the boundary. Default-d
 
 For remote MCP servers over HTTP, the env field is not the right surface — tokens belong in a per-server credential store. Claude Code stores OAuth client secrets in the OS keychain or a credentials file, scoped to that server's identifier. The `oauth.scopes` field pins the requested scope when the upstream authorization server advertises more than the operator wants to grant ([Claude Code MCP OAuth](https://code.claude.com/docs/en/mcp)). Codex CLI 0.134.0 adds the same posture for streamable HTTP servers ([Codex changelog](https://developers.openai.com/codex/changelog)). The credential lives in a per-server keychain entry, never in env.
 
+## Ending an OAuth login
+
+Deleting a stored token is not revoking it at the provider. From Claude Code 2.1.347, `/logout` and `claude auth logout` "ask MCP servers to revoke recently used logins where possible", and some servers also sign you out on your other computers. Both commands warn about logins they could not revoke ([changelog](https://code.claude.com/docs/en/changelog#2-1-347)). Revoke those at the service the message names ([error reference](https://code.claude.com/docs/en/errors#find-your-error)).
+
+The changelog does not define "recently used" or "where possible", or say whether the warning covers logins that were never tried. No warning is not proof that every grant is gone. Logout also removes saved MCP server logins from your machine ([troubleshooting](https://code.claude.com/docs/en/troubleshoot-install#not-logged-in-or-token-expired)), which by itself revokes nothing.
+
+Two related actions behave differently:
+
+- Removing a remote server deletes its stored tokens, but Claude Code "doesn't revoke the tokens at the authorization server that issued them". Run `claude mcp logout <name>` before `claude mcp remove <name>` to revoke them where the authorization server supports it ([Claude Code MCP](https://code.claude.com/docs/en/mcp#managing-your-servers)).
+- From Claude Code 2.1.347, re-authenticating does not replace revocation. To revoke the old token, choose Clear authentication in `/mcp` first ([changelog](https://code.claude.com/docs/en/changelog#2-1-347)).
+
+None of the cited logout text covers claude.ai connectors, tokens set in headers, or environment credentials. When you offboard someone, revoke each grant at the provider that issued it. See [Per-Caller Identity](per-caller-identity-for-agent-tool-calls.md) for whose grant a tool call uses, [Secrets Management](secrets-management-for-agents.md) for keys held in the environment, and [Org-Membership-Gated Agent Entitlement](org-membership-gated-agent-entitlement.md) for a membership-based offboarding step.
+
 ## Why it works
 
 Process boundaries give kernel-enforced isolation of address space, file descriptors, and the environment block passed at `execve(2)`. A host that builds the env block per server cannot leak a credential it never copied into that block. The secret never reaches the server process, which is why default-deny beats a runtime check here. This is the env-layer version of the structural argument in [Scoped Credentials via Proxy](scoped-credentials-proxy.md).
@@ -96,6 +109,7 @@ The GitHub server sees only `GITHUB_PERSONAL_ACCESS_TOKEN`. The Postgres server 
 - The MCP specification does not mandate env scoping — each host implementation decides; the reference Python SDK ships a hard-coded `DEFAULT_INHERITED_ENV_VARS` allowlist that does not include application secrets
 - Claude Code, VS Code Copilot, and Codex CLI all expose per-server `env` configuration; the question is whether your team opts into default-deny or accepts the host default
 - OAuth options for streamable HTTP MCP servers keep credentials in a per-server keychain entry rather than env at all — the credential never reaches a spawnable env block
+- Logging out of Claude Code is not a full revocation. Removing a server revokes nothing at the provider, so offboarding should revoke each grant at its issuer
 - Explicit per-server grants convert silent credential misrouting into visible authentication errors at startup — a diagnostic improvement on top of the security improvement
 - The pattern is the configuration-layer complement to [Scoped Credentials via Proxy](scoped-credentials-proxy.md) and [Workload Identity Federation](workload-identity-federation-for-agents.md), not a substitute
 

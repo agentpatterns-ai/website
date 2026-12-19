@@ -1,6 +1,6 @@
 ---
 title: "Agent-Authored PR Integration: Collaboration Signals That Determine Merge Success"
-description: "Reviewer engagement, not code correctness or iteration count, is the strongest predictor of whether an agent-authored PR gets merged."
+description: "Reviewer engagement, not iteration count, best predicts whether an agent-authored PR merges. Follow-up rounds add cost, so budget per task."
 term: "Agent-Authored PR Integration"
 tags:
   - human-factors
@@ -14,7 +14,7 @@ maturity: established
 
 # Agent-Authored PR Integration: Collaboration Signals That Determine Merge Success
 
-> Reviewer engagement, not code correctness, is the strongest predictor of whether an agent-authored PR gets merged; force pushes are the strongest negative predictor.
+> Reviewer engagement, not iteration count, is the strongest predictor of whether an agent-authored PR gets merged; force pushes are the strongest negative predictor.
 
 ## The finding
 
@@ -56,6 +56,22 @@ Specific feedback, a targeted response, and convergence toward what reviewers ex
 - make agent responses to review comments targeted and atomic (one commit per coherent change set, not a rebase)
 - batch reviewer feedback into single review rounds rather than iterating comment by comment
 
+## What follow-up rounds cost
+
+Budget a delegated task through to merge or close, not only its first run. [Shakizada et al.](https://arxiv.org/abs/2612.28460v1) study GitHub Copilot cloud agent tasks in public repositories with more than 10 stars. A round is each later session that a developer starts on a task, typically with a review comment.
+
+- 29.3% of tasks draw at least one round. In those tasks, rounds generate 57% of the output tokens (median share per task: 44%).
+- 48% of rounds are followed by another corrective round, meaning a later failure report or request to modify existing code.
+- Most of these tasks still converge. Tasks with a round end merged slightly more often than one-shot tasks (73% against 68%, unresolved tasks included). Only 7% of them end with a developer taking over.
+
+Toolchain Operation rounds (9.6% of rounds) include requests to rebase, commit or re-run. Our inference, which the paper does not test, is to do these yourself when you can. Update the branch by merging the base, not rebasing, so you add no force push.
+
+Inquiry asks, which seek information or advice instead of code, merge least: 57%, against 77% across all resolved PRs. They often return a change nobody asked for. [Agent surface selection](../workflows/agent-surface-selection.md) covers when to keep a task in chat.
+
+These figures are observational and show no cause. A language model assigned the ask and round types (κ = 0.66 against human labels). The takeover rate is a lower bound, because work redone elsewhere leaves no trace. The 57% counts output tokens only, so it is not a share of your bill: input tokens are far larger (median 1.9M against 12.7k per task). The 77% is not comparable with the 43.0% Copilot rate above, which comes from another dataset and counts open PRs.
+
+[Cost per accepted change](../factory-engineering/cost-per-accepted-change.md) keeps failed work in the total. The [issue-to-PR delegation pipeline](../workflows/issue-to-pr-delegation-pipeline.md) separates model charges from review and repair.
+
 ## Structural constraints as a design reference
 
 GitHub Copilot's coding agent cannot force push by design. Branch restrictions and the absence of direct `git push` access [structurally enforce](https://docs.github.com/en/copilot/using-github-copilot/coding-agent/about-assigning-tasks-to-copilot) merge-friendly behavior. Teams building [custom agents](../tools/copilot/custom-agents-skills.md) can treat this as a reference: disabling force push during active review removes the strongest negative predictor.
@@ -78,11 +94,11 @@ An agent opens a 200-line PR adding a new webhook handler. The reviewer comments
 
 ## Key Takeaways
 
-- Reviewer engagement predicts merge success more strongly than code correctness; task design and PR framing matter as much as code
+- Reviewer engagement is the strongest predictor of merge success; integration depends on review and coordination practice, not only on code quality
 - Force pushes during active review are the strongest negative predictor; treat this as a hard constraint in agent configuration
 - Keep agent PRs small; large diffs reduce reviewer willingness to engage and lower merge probability
 - More iterations do not substitute for review alignment; optimize for reviewer expectations over iteration volume
-- Design each PR for a reviewer who will comment once. What merges is specific feedback answered by a targeted change, so a PR that cannot converge in a single round rarely converges at all
+- Budget delegation per task, not per first run; in Copilot cloud agent tasks with follow-ups, those rounds generate 57% of output tokens
 
 ## Related
 

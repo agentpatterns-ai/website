@@ -47,6 +47,7 @@ nav:
       - prompt-compression.md
       - control-context-compression-budget.md
       - reacquisition-cost-measurement.md
+      - compaction-re-read-loop.md
       - compaction-policy-latency-and-cost.md
       - executed-prefill-accounting.md
       - model-qualification-self-managed-compaction.md

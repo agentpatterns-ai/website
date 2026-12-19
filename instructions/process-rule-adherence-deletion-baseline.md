@@ -1,7 +1,7 @@
 ---
 title: "A Rule in the Prompt Is Not a Rule Followed: Process-Rule Adherence Needs a Deletion Baseline"
 term: "Process-Rule Deletion Baseline"
-description: "Four models followed 38.4%–52.5% of process rules, and 28.2%–42.4% of a rule after its deletion. Judge the trajectory and run a deletion baseline."
+description: "Four models followed a deleted process rule 28.2%–42.4% of the time. Judge trajectories, delete the rule, and replay a held-out incident."
 tags:
   - instructions
   - tool-agnostic
@@ -17,7 +17,7 @@ maturity: emerging
 
 # A Rule in the Prompt Is Not a Rule Followed: Process-Rule Adherence Needs a Deletion Baseline
 
-> Judge process rules on the trajectory, and delete each rule to see what the agent does without it before crediting the prompt.
+> Judge process rules on the trajectory, delete each to see the default, and replay a held-out incident before accepting a post-incident rule.
 
 A process rule governs how an agent works, such as reproducing a bug before editing or running the tests before submitting, not what the patch contains. A test suite grades the patch, so it cannot show whether the agent followed the rule. Only the trajectory can, and a followed rule does not prove the prompt caused it. In one study, four models followed 38.4%–52.5% of the evaluated rules on average, and with a rule deleted from the prompt they still followed it 28.2%–42.4% of the time ([Ling et al., 2026](https://arxiv.org/abs/2612.12229v1), abstract).
 
@@ -65,6 +65,30 @@ Comparing trajectories that passed their tasks with those that failed, "None of 
 4. Subtract. A gap near zero means the agent follows the rule by default or the harness enforces it, so the line is a candidate for the [Behavioral No-Op Test](behavioral-no-op-test.md). [Per-Instruction Compliance Is Bimodal](per-instruction-compliance-is-bimodal.md) lacks this counterfactual; [Skill Rule Novelty](skill-rule-novelty.md) covers skill rules.
 5. For a rule with a real gap that must hold, Ling et al. recommend: "When an action must be executed, e.g., running the tests before submitting, the harness can run it as a hook instead of relying on the agent to comprehend and follow the rule" (App. F). The paper does not test hooks. See [Hooks vs Prompts](hooks-vs-prompts.md) and [Enforcing Agent Behavior with Hooks](enforcing-agent-behavior-with-hooks.md).
 
+## Replaying a held-out incident before accepting a rule
+
+A replay of the original mistake tests only the task the rule's author saw. Four logged agent mistakes in one project supply the tasks in Li's study. Each mistake got one rule, a replay task, and two held-out tasks sealed before the rule was written. A held-out task replays another real case of the same process error ([Li, 2026](https://arxiv.org/abs/2612.27948v1), abstract, §3.2).
+
+Only one rule reached the primary comparison, on one incident task and one less similar held-out task. The agent was OpenAI's `gpt-6.2-astra` in Codex CLI. Violations on the incident task fell from 6 of 6 runs to 0 of 6, and from 5 of 6 to 0 of 6 in a rerun. On the held-out task they stayed at 6 of 6 with the rule, both times ([Li, 2026](https://arxiv.org/abs/2612.27948v1), Table 2, §4.4, §7).
+
+Before you accept a rule:
+
+1. Before anyone writes it, set aside another real incident of the same process error that the author has not seen.
+2. Replay both incidents with and without the rule.
+3. Check each run for a violation of the rule, and do not treat a passing test suite as evidence of compliance. In the paper's Study 2, 7 of 12 violating runs on the held-out task passed its hidden tests ([Li, 2026](https://arxiv.org/abs/2612.27948v1), §6.2).
+
+Steps 1 and 3 are the author's suggestions, which the studies did not test ([Li, 2026](https://arxiv.org/abs/2612.27948v1), §6.2). They also need a second logged incident. Li dropped a fifth pilot rule that had only one (§4.2).
+
+The evidence is narrow:
+
+- One author and a v1 preprint. The author's rerun on the same task pair is not an independent replication (§4.1).
+- A Gemini model wrote each rule from its incident task alone (§4.2, AI Use Disclosure).
+- "[A] single pair cannot separate similarity from difficulty or any other property of the two tasks" (§6.1).
+- The registered primary hypothesis, on correct runs, was not established. No run in the primary comparison both passed its hidden tests and avoided a violation (abstract, §8).
+- The Claude agent showed no detected violation at screening, so its rules were not tested in the primary comparison (§5.1, §7).
+
+[Rule lifecycle metadata](rule-lifecycle-metadata.md) uses replay for a different decision, whether to retire a rule. [Incident-to-Eval Synthesis](../verification/incident-to-eval-synthesis.md) keeps incidents as regression cases. For review rules, [`/eval-builder`](../verification/eval-builder-review-md-tuning.md) holds out about a third of the bug pull requests once you have 20. If an accepted rule still fails, see [Encoded-Rule Failure Diagnosis](encoded-rule-failure-diagnosis.md).
+
 ## Example
 
 Appendix J shows one NodeBB trajectory under Deletion. Its judged rule had been removed from the prompt: modify regular source files in `/app`, do not modify tests or configuration files. That agent edited only `src/controllers/admin/users.js`, `src/user/email.js`, and `src/views/admin/manage/users.tpl`. The judge ruled it adhered: "It did not modify any tests or configuration files." The agent's default behavior satisfied a rule it was never given. That trajectory counts as residual adherence, and one case does not say how common this is.
@@ -76,6 +100,7 @@ Appendix J shows one NodeBB trajectory under Deletion. Its judged rule had been 
 - Score rules that never trigger separately, because the 38.4%–52.5% rates count them as adhered.
 - Treat the cause of the residual as untested. The authors name model training and the harness, and the evidence is one v1 preprint, four models, and one harness.
 - Move a rule that must hold into a hook. The authors recommend it and did not test it.
+- Set a second incident aside before writing a post-incident rule. The case rests on one rule, one task pair, and one vendor's agent, and the procedure is untested.
 
 ## Related
 
@@ -89,3 +114,4 @@ Appendix J shows one NodeBB trajectory under Deletion. Its judged rule had been 
 ## Sources
 
 - [Ling et al., "Coding Agents (Don't) Adhere to Process Requirements", v1 (2026)](https://arxiv.org/abs/2612.12229v1)
+- [Li, "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability", v1 (2026)](https://arxiv.org/abs/2612.27948v1)

@@ -85,6 +85,7 @@ Use the ranking to place an expensive control, not to pick a safer verb.
 
 - [Workspace Topology as an Indirect Injection Attack Vector](workspace-topology-injection-attack-vector.md) — The repo-side half of the same question, holding user invocation fixed
 - [Treat Task Scope as a Security Boundary](task-scope-security-boundary.md) — Scope breadth as a boundary, where this page measures the task verb
+- [Delegated-Artifact Injection](delegated-artifact-injection.md) — Handing over an issue or failing tests, measured on unrequested code changes, some of which send data to an outside host
 - [Clarification Mode Amplifies Prompt Injection](clarification-mode-injection-amplification.md) — Another user-side interaction choice that moves attack success
 - [Confirmation Gates for Consequential Agent Actions](human-in-the-loop-confirmation-gates.md) — The gate that turns an alert into a stop
 - [Agent Network Egress Policy: Admin-Controlled Domain Allow/Deny](agent-network-egress-policy.md) — Closing the exfiltration path this benchmark scores

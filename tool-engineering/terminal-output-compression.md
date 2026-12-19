@@ -41,9 +41,8 @@ Compression is a harness-layer job. The same primitive recurs across assistants 
 |---------|-----------|
 | VS Code agent chat | `chat.tools.compressOutput.enabled` setting |
 | Claude Code | `PostToolUse` hook returning [`hookSpecificOutput.updatedToolOutput`](https://code.claude.com/docs/en/hooks) |
-| MCP server-side | `_meta["anthropic/maxResultSizeChars"]` ([Claude Code only](mcp-result-persistence-annotation.md)) |
 
-The shape is identical. The harness reads raw `tool_output`, applies filters, and returns the compressed string. The original stays in the transcript for audit ([PostToolUse Output Replacement](posttooluse-output-replacement.md)).
+The shape is identical. The harness reads the raw tool result, applies filters, and returns the compressed result. In Claude Code, the hook reads `tool_response`, and its replacement must match the tool's output shape, which for `Bash` is an object. `updatedToolOutput` changes only what Claude sees. OpenTelemetry tool spans and analytics events capture the original output before the hook runs ([PostToolUse decision control](https://code.claude.com/docs/en/hooks#posttooluse-decision-control); see [PostToolUse Output Replacement](posttooluse-output-replacement.md)).
 
 ```mermaid
 graph LR
@@ -54,7 +53,6 @@ graph LR
     D --> F[Banner + compressed output]
     E --> F
     F --> G[Model context]
-    B -.->|Always| H[Transcript / audit log]
 ```
 
 ## Noise-dominated vs signal-dominated output
@@ -78,7 +76,7 @@ Signal-dominated output, never compress without an explicit reason:
 
 ## The banner contract
 
-The banner is the auditability hinge. Without it, the model cannot know compression happened, and the developer reading the transcript sees output the model never saw. A minimum banner records which filters fired (`lockfile-dropped`, `unchanged-hunks-collapsed`), how to disable compression on the next call, and original versus compressed size.
+The banner is the auditability hinge. Without it, the model cannot know compression happened. A minimum banner records which filters fired (`lockfile-dropped`, `unchanged-hunks-collapsed`), how to disable compression on the next call, and original versus compressed size.
 
 ## Relationship to adjacent patterns
 
@@ -117,19 +115,20 @@ TOOL=$(echo "$INPUT" | jq -r '.tool_name')
 CMD=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
 
 # Only act on git diff invocations
-if [ "$TOOL" != "Bash" ] || ! echo "$CMD" | grep -qE '^git diff'; then
+if [ "$TOOL" != "Bash" ] || [[ "$CMD" != "git diff"* || "$CMD" == *[';&|'$'\n']* || "$CMD" == *'# no-compress'* || "$CMD" == *--word-diff* || "$CMD" == *--color-words* ]]; then
   exit 0
 fi
 
-OUTPUT=$(echo "$INPUT" | jq -r '.tool_output // empty')
+OUTPUT=$(echo "$INPUT" | jq -r '.tool_response.stdout // empty')
 ORIG_SIZE=${#OUTPUT}
 
-# Collapse unchanged hunks (lines starting with space) into a count summary;
+# Collapse unchanged hunks (lines starting with space) into a marker line;
 # leave +/- lines and file headers intact.
 COMPRESSED=$(echo "$OUTPUT" | awk '
-  /^[+-]/ || /^@@/ || /^diff / || /^index / || /^--- / || /^\+\+\+ / { print; unchanged=0; next }
-  /^ / { unchanged++; if (unchanged == 1) print "  [... unchanged context follows ...]"; next }
-  { print }
+  /^@@ / { hunk=1 }
+  /^diff / || /^@@@/ { hunk=0 }
+  hunk && /^ / { unchanged++; if (unchanged == 1) print "  [... unchanged context omitted ...]"; next }
+  { print; unchanged=0 }
 ')
 
 NEW_SIZE=${#COMPRESSED}
@@ -137,13 +136,13 @@ if [ "$NEW_SIZE" -ge "$ORIG_SIZE" ]; then
   exit 0  # No win — pass through.
 fi
 
-BANNER=$(printf "[compress-git-diff: collapsed unchanged hunks, %d -> %d bytes. To disable: rerun with --no-compress in the command.]\n\n" "$ORIG_SIZE" "$NEW_SIZE")
+BANNER=$(printf "[compress-git-diff: collapsed unchanged hunks, %d -> %d bytes. To disable: end the command with # no-compress.]" "$ORIG_SIZE" "$NEW_SIZE")
 
-jq -n --arg out "${BANNER}${COMPRESSED}" \
-  '{hookSpecificOutput: {hookEventName: "PostToolUse", updatedToolOutput: $out}}'
+echo "$INPUT" | jq --arg banner "$BANNER" --arg out "$COMPRESSED" \
+  '{hookSpecificOutput: {hookEventName: "PostToolUse", updatedToolOutput: (.tool_response + {stdout: ($banner + "\n\n" + $out)})}}'
 ```
 
-The model sees the banner first, knows compression fired, and can request raw output by adding `--no-compress` to a follow-up `git diff` call (which the hook detects and skips). The full diff remains in the transcript regardless.
+The model sees the banner first, knows compression fired, and can request raw output by ending a follow-up `git diff` command with the shell comment `# no-compress`, which the hook detects and skips.
 
 ## Key Takeaways
 
