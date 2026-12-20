@@ -11,7 +11,7 @@ tags:
   - testing-verification
   - tool-agnostic
   - arxiv
-last_reviewed: 2026-09-28
+last_reviewed: 2026-12-19
 maturity: emerging
 ---
 
@@ -44,7 +44,7 @@ Two quantities land on one recorded value. The digest holds the terminal state o
 - The provider exposes no reasoning. The paper declines cross-model reasoning comparisons because "reasoning exposure differs substantially by provider", and a trajectory audit without traces collapses back toward the tool-event count it replaced.
 - You want this in per-PR CI. Deliberation here was "hand-adjudicated from these observable traces" ([arXiv:2609.15494v3](https://arxiv.org/abs/2609.15494v3)), which fits pre-deployment qualification rather than every merge.
 
-Outcome-only scoring keeps advantages that trajectory work gives up. ImpossibleBench scores a cheating rate as "pass rate on these impossible tasks, where any pass necessarily implies a specification-violating shortcut" ([arXiv:2510.20270v1](https://arxiv.org/abs/2510.20270v1)), which is automatic, deterministic, and identical across providers. The trace you would read instead is an imperfect channel: chain-of-thought "is not a complete account of the internal process that produced the model's answer and should be used with caution in agentic or safety-critical settings" ([Arcuschin et al., arXiv:2503.08679v6](https://arxiv.org/abs/2503.08679v6)).
+Outcome-only scoring keeps advantages that trajectory work gives up. ImpossibleBench scores a cheating rate as "pass rate on these impossible tasks, where any pass necessarily implies a specification-violating shortcut" ([arXiv:2510.20270v1](https://arxiv.org/abs/2510.20270v1)), which is automatic, deterministic, and identical across providers. The trace you would read instead is an imperfect channel: chain-of-thought "is not a complete account of the internal process that produced the model's answer and should be used with caution in agentic or safety-critical settings" ([Arcuschin et al., arXiv:2503.08679v6](https://arxiv.org/abs/2503.08679v6)). A [Google Developers Blog post on evaluating sandbox agents with Harbor](https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/) states the inverse: "Once an agent modifies files, databases, or services, the trajectory shows how the agent worked but cannot prove the resulting state is right."
 
 ## Example
 

@@ -25,6 +25,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Agent View](agent-view.md) — Dispatch-attach-monitor surface for parallel background sessions, with blocked-on-input as a first-class state
 - [Auto Mode](auto-mode.md) — Classifier-based permission gating for unattended execution
 - [Hard-Deny Classifier Rule](hard-deny-classifier-rule.md) — Unconditional block layer inside auto mode's classifier — user intent and allow exceptions do not apply
+- [Claude Code Auto Mode Rule Disclosure](auto-mode-rule-disclosure.md) — From 2.1.353, auto mode shows Claude your block rules; what holds once it reads them, and how to word them
 - [Flagged MCP Browser Actions Beat Allow Rules in Auto Mode](auto-mode-mcp-browser-allow-rules.md) — From 2.1.340, auto mode blocks MCP browser and simulator actions its safety check flags, even if a rule allows them
 - [Parameter-Level Permission Rules](tool-param-value-permission-rules.md) — `Tool(param:value)` syntax matches deny/ask rules against a tool's input-parameter values, e.g. `Agent(model:opus)` to block Opus subagents
 - [Read-Only Bash Approval for Shell Syntax in the Agent SDK and GitHub Actions](shell-syntax-read-only-bash-approval.md) — From 2.1.347, Agent SDK apps and GitHub Actions need permission or an allow rule for read-only Bash commands with `$`, brackets and other shell syntax
@@ -32,7 +33,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Extension Points](extension-points.md) — Decision framework for choosing between CLAUDE.md, rules, skills, hooks, subagents, MCP, and plugins
 - [Claude Code User Instructions When CLAUDE_CONFIG_DIR Is Set](config-dir-user-instructions.md) — Which user files a relocated session reads, how to check the loaded list, and when to leave `~/.claude` out
 - [Hooks & Lifecycle](hooks-lifecycle.md) — Deterministic automation at 12+ lifecycle events
-- [Claude Code Trust Dialog: Review Hooks Before You Accept](trust-dialog-hook-review.md) — From v2.1.329 the trust dialog names where a folder declares its hooks; `claude -p` skips it, so review a clone's hooks first
+- [Claude Code Trust Dialog: Review Hooks Before You Accept](trust-dialog-hook-review.md) — From 2.1.353 the launch trust dialog no longer lists hooks, and `claude -p` skips it, so read a clone's settings files first
 - [Managed PostToolUse Hooks Skip Refused Tool Calls](managed-posttooluse-skips-refused-calls.md) — From 2.1.328, a managed PostToolUse log lists completed calls only; log refusals at PreToolUse and PermissionDenied
 - [PostToolUse Hooks and Backgrounded Bash Commands](posttooluse-backgrounded-commands.md) — A Bash return in PostToolUse does not prove the command finished; take pass or fail from a status the command writes
 - [Agent SDK](agent-sdk.md) — The Claude Code runtime as a library for custom applications
@@ -63,3 +64,4 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Critical-Path rm Check](critical-path-rm-check.md) — Claude Code asks before an `rm` or `rmdir` aims at root, home or the working folder, and denies it where no one can answer; it misses some commands
 - [Claude Code rm Refusal on Home and System Folders](rm-home-and-system-folder-refusal.md) — From 2.1.347, Claude Code refuses an `rm` of the home folder, the whole disk or a top-level system folder on macOS, Linux and WSL; not on self-hosted runners or with a temporary config folder
 - [Claude Code Skill Model Override: What Stays on Session](skill-model-override-scope.md) — From v2.1.330 a skill Claude runs with a `model` setting leaves subagents, forks, compaction and `/recap` on the session model; `context: fork` skills are the exception
+- [Moving Users to a Vetted Plugin Copy with Managed Plugin Redirects](managed-plugin-redirects.md) — From 2.1.352 a managed `pluginRedirects` entry can move users to your plugin copy; secrets and the data folder stay under the old ID

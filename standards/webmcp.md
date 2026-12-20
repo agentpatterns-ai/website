@@ -9,7 +9,7 @@ tags:
 aliases:
   - Web Model Context Protocol
   - navigator.modelContext
-last_reviewed: 2026-09-26
+last_reviewed: 2026-12-19
 maturity: emerging
 ---
 
@@ -38,7 +38,7 @@ The spec adds one entry point — `navigator.modelContext` — and one tool desc
 
 Without WebMCP, a browser agent reaches the page's actions through DOM actuation — serializing rendered HTML, picking a target element by visual or accessibility cues, and simulating clicks and keystrokes ([Chrome for Developers: WebMCP](https://developer.chrome.com/docs/ai/webmcp)). Every step is open to interpretation.
 
-WebMCP replaces actuation with a typed function call against a contract the page declares. The agent stops serializing HTML, and the "which element is the Add to Cart button" inference disappears because the page exposes an `addToCart` tool with an explicit JSON Schema. Chrome frames the gain as "increased speed, reliability, and precision" ([Chrome for Developers: WebMCP early preview](https://developer.chrome.com/blog/webmcp-epp)). Pilot numbers cited in secondhand coverage — a 67.6% token reduction and 97.9% task success — remain to be reproduced in independent benchmarks ([Manveer Chawla: The WebMCP False Economy](https://dev.to/manveer_chawla_64a7283d5a/the-webmcp-false-economy-why-we-dont-need-another-layer-of-abstraction-566e)).
+WebMCP replaces actuation with a typed function call against a contract the page declares. The agent stops serializing HTML, and the "which element is the Add to Cart button" inference disappears because the page exposes an `addToCart` tool with an explicit JSON Schema. Chrome frames the gain as "increased speed, reliability, and precision" ([Chrome for Developers: WebMCP early preview](https://developer.chrome.com/blog/webmcp-epp)). Vercel, relaying Shopify's own result, writes: "In Shopify's checkout benchmark, WebMCP cut time per attempt from 27.4 seconds to 10.3 seconds, cost 58% less, and completed 60 of 60 attempts versus 56 of 60 for browser automation" ([Vercel: Making the web agent-native with WebMCP](https://vercel.com/blog/making-the-web-agent-native-with-webmcp)). Pilot numbers cited in secondhand coverage — a 67.6% token reduction and 97.9% task success — remain to be reproduced in independent benchmarks ([Manveer Chawla: The WebMCP False Economy](https://dev.to/manveer_chawla_64a7283d5a/the-webmcp-false-economy-why-we-dont-need-another-layer-of-abstraction-566e)).
 
 ## When this backfires
 

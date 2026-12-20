@@ -43,9 +43,9 @@ When enabled, "each command is replaced with `[shell command execution disabled 
 
 The scope is the set of sources users author or distribute: skills and custom commands from user, project, plugin, and additional-directory sources. Bundled skills and managed-settings-deployed skills keep their interpolation ([Claude Code Skills docs](https://code.claude.com/docs/en/skills)).
 
-The setting is "most useful in [managed settings](https://code.claude.com/docs/en/permissions#managed-settings), where users cannot override it" ([Claude Code Skills docs](https://code.claude.com/docs/en/skills)). Settings precedence places managed first. Managed settings "cannot be overridden by any other level, including command line arguments" ([Claude Code permissions docs](https://code.claude.com/docs/en/permissions)).
+The setting is "most useful in [managed settings](https://code.claude.com/docs/en/permissions#managed-settings), where users cannot override it" ([Claude Code Skills docs](https://code.claude.com/docs/en/skills)). Settings precedence places managed first: "Nothing in your own settings files or `--settings` overrides a managed key" ([settings precedence](https://code.claude.com/docs/en/settings#settings-precedence)).
 
-That is the top of a five-level precedence chain — managed settings, command-line arguments, local project settings, shared project settings, then user settings ([Claude Code permissions docs](https://code.claude.com/docs/en/permissions)) — so a fleet-wide `disableSkillShellExecution` rollout in managed settings survives every layer beneath it.
+Below managed, the general order is command-line arguments, local project settings, shared project settings, then user settings ([settings precedence](https://code.claude.com/docs/en/settings#settings-precedence)). From 2.1.353, this key departs from that order: a `true` in your user settings wins over a project's `.claude/settings.json`, but not over `settings.local.json` ([changelog 2.1.353](https://code.claude.com/docs/en/changelog#2-1-353)). A fleet-wide `disableSkillShellExecution: true` still belongs in managed settings, where it "can't be overridden by `false` elsewhere" ([settings reference](https://code.claude.com/docs/en/settings-reference#disableskillshellexecution)).
 
 ## Where the gate fits
 

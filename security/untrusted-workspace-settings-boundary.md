@@ -41,7 +41,9 @@ A separate repo-settings guard, set by `--confine-repo-settings`, flags a sessio
 
 ## Why it works
 
-Project settings outrank user settings. The hooks reference says "a `"disableAllHooks": false` in a project's `.claude/settings.json` overrides a `true` in your user settings" ([hooks reference](https://code.claude.com/docs/en/hooks.md#disable-or-remove-hooks)). The settings reference says "Project settings take precedence over user settings, so setting a plugin to `false` in `~/.claude/settings.json` doesn't disable a plugin that the project's `.claude/settings.json` enables" ([settings reference](https://code.claude.com/docs/en/settings-reference#enabledplugins)). A repository's committed settings file can therefore overrule your hook switch and your plugin choices.
+Project settings outrank user settings ([settings precedence](https://code.claude.com/docs/en/settings#settings-precedence)), with exceptions. From 2.1.353, `disableAllHooks`, `disableSkillShellExecution` and `"skipWebFetchPreflight": false` in user settings win over a project's `.claude/settings.json`, but not over `settings.local.json` ([changelog 2.1.353](https://code.claude.com/docs/en/changelog#2-1-353)). As read on December 20, 2026, the [hooks reference](https://code.claude.com/docs/en/hooks#disable-or-remove-hooks) still states the old order for `disableAllHooks`, which applies to 2.1.352 and earlier.
+
+The changelog entry does not name `enabledPlugins`. The settings reference says "Project settings take precedence over user settings, so setting a plugin to `false` in `~/.claude/settings.json` doesn't disable a plugin that the project's `.claude/settings.json` enables" ([settings reference](https://code.claude.com/docs/en/settings-reference#enabledplugins)). A repository's committed settings file can therefore overrule your plugin choices, and on 2.1.352 or earlier your hook switch too.
 
 The changelog states the outcome of 2.1.323 and the docs do not state the mechanism. Between the two sits an inference: the repository layer drops out of that precedence in an untrusted workspace, so neither override reaches you.
 
@@ -49,7 +51,7 @@ The changelog states the outcome of 2.1.323 and the docs do not state the mechan
 
 - The list is open-ended. The 2.1.326 entry says "more repository settings" and no source this page uses enumerates them. The ignored set changed in three releases within ten days (2.1.319, 2.1.323, 2.1.326), and 2.1.339 made a breaking change to the flag three weeks later. Any list, this one included, ages.
 - A workflow that relies on repository `permissions.allow` or `.mcp.json` loses those grants under `--trust-workspace false` until you move the grants or approvals into the host's settings.
-- The changelog names two conditions. For a session outside them, the precedence rules quoted above are the documented behavior, so a repository file can override `disableAllHooks` and `enabledPlugins`.
+- The 2.1.323 entry names two conditions. Outside them, a repository's `.claude/settings.json` can override your `enabledPlugins`. On 2.1.353 or later it can no longer override your user-level `"disableAllHooks": true`, but its `settings.local.json` still can.
 - For VS Code, the 2.1.323 sentence is the only statement of the rule that this page's sources give. No source describes how an untrusted-folder session reaches it.
 - The marketplace key has a separate trust rule: in a folder you have not trusted, including a `-p` run, Claude Code "ignores them without a message" ([settings reference](https://code.claude.com/docs/en/settings-reference#extraknownmarketplaces)).
 
@@ -63,7 +65,7 @@ The changelog states the outcome of 2.1.323 and the docs do not state the mechan
 
 ## Related
 
-- [Claude Code Trust Dialog: Review Hooks Before You Accept](../tools/claude/trust-dialog-hook-review.md) — the interactive gate and the `disableAllHooks` override
+- [Claude Code Trust Dialog: Review Hooks Before You Accept](../tools/claude/trust-dialog-hook-review.md) — the interactive gate and which settings file wins on `disableAllHooks`
 - [Scope Demotion for Repository-Committed Settings](repo-committed-settings-scope-demotion.md) — the per-key version of the same boundary
 - [Pre-Trust Execution Surface in Coding Agent Harnesses](pre-trust-execution-surface.md) — what runs before a trust prompt appears
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md) — the split between controls the runtime evaluates and controls stated in the model's context

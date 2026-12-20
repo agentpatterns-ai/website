@@ -39,7 +39,7 @@ The three harnesses disagree about who owns the decision.
 
 | Harness | Default | Where the choice lives |
 |---|---|---|
-| Claude Code | Fail open on most events | `onFailure: "block"` per hook, added for command and HTTP hooks in 2.1.295, extended to Agent SDK hook callbacks in 2.1.317 ([changelog](https://code.claude.com/docs/en/changelog#2-1-317)), and to `mcp_tool` hooks in 2.1.328 ([changelog](https://code.claude.com/docs/en/changelog#2-1-328)) |
+| Claude Code | Fail open on most events | `onFailure: "block"` per hook, added for command and HTTP hooks in 2.1.295, extended to Agent SDK hook callbacks in 2.1.317 ([changelog](https://code.claude.com/docs/en/changelog#2-1-317)), and to `mcp_tool` hooks in 2.1.328 ([changelog](https://code.claude.com/docs/en/changelog#2-1-328)). From 2.1.353, `mcp_tool` hooks block in some cases when their server's connection or session is lost, unless set to `"continue"` ([changelog](https://code.claude.com/docs/en/changelog#2-1-353)) |
 | Cursor | Fail open | `failClosed: true` per hook, default `false`; unavailable on hooks configured from the dashboard ([Cursor hooks](https://cursor.com/docs/agent/hooks#cloud-distribution-enterprise-only)) |
 | Copilot CLI | Mixed, fixed by transport | No per-hook field. A command `preToolUse` hook fails closed on a crash or non-zero exit; its timeouts and every HTTP `preToolUse` failure fail open ([hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference#hook-event-input-payloads)) |
 
@@ -55,9 +55,9 @@ Code Mode, the experimental opt-in where Claude writes JavaScript to call its to
 
 Release 2.1.329 (19 November 2026) changed what an error does there. The entry reads: a `PreToolUse` hook that errors "no longer refuses" a script's tool call, "as outside Code Mode", and a command, HTTP or MCP tool hook that must refuse takes `"onFailure": "block"` ([changelog](https://code.claude.com/docs/en/changelog#2-1-329)). A guard that leaned on the old refusal now lets scripted calls through when it crashes. Set the field on it, as you would for a direct call.
 
-The sources disagree. On 21 November 2026 the Code Mode page still said a `PreToolUse` hook that gave no decision "refuses the call even when onFailure is unset", and listed a hook that could not start, was killed, exited with 126, 127 or a code above 128, or returned an HTTP error or invalid output ([Code Mode](https://code.claude.com/docs/en/code-mode#tool-call-refused-by-a-hook)). The changelog is the dated release note and the page may lag it. Test on your own version instead of trusting either.
+The Code Mode page agrees for `command` and `http` hooks. As of 20 December 2026, its table for v2.1.329 or later says that with `onFailure` unset, a hook that fails other than by timing out "Goes on to permission checks, with rare exceptions" ([Code Mode](https://code.claude.com/docs/en/code-mode#tool-call-ran-after-a-hook-failed)). The table does not cover `mcp_tool` hooks, so test those on your own version.
 
-Timeouts are a separate case. The same page says a hook that times out refuses the call, on a call from code and on any other tool call once Claude has run code in the session ([Code Mode](https://code.claude.com/docs/en/code-mode#tool-call-refused-by-a-hook)). The 2.1.329 entry names errors, not timeouts. The page says `"onFailure": "continue"` is what lets a call go ahead when a `command` or `http` hook "fails or times out" ([Code Mode](https://code.claude.com/docs/en/code-mode#tool-call-refused-by-a-hook)).
+Timeouts are a separate case. The same page says a hook that times out refuses the call, on a call from code and on any other tool call once Claude has run code in the session ([Code Mode](https://code.claude.com/docs/en/code-mode#tool-call-refused-by-a-hook)). The 2.1.329 entry names errors, not timeouts. The page's table shows that with `"onFailure": "continue"` on a `command` or `http` hook, the call goes on to permission checks after a timeout or another failure ([Code Mode](https://code.claude.com/docs/en/code-mode#tool-call-ran-after-a-hook-failed)).
 
 To test a guard, point its `command` at a missing script, ask Claude to run a Bash call from a Code Mode script, and check whether the call ran. If Claude reports a refusal, the page says to ask it for the error text.
 
@@ -111,7 +111,7 @@ Delete `check-command.js` and an `ls` call is refused rather than run. The docum
 - Audit for the inverse as well as the gap: in Claude Code a hook that exits 1 to warn becomes a blocker the day you harden it, and so does an `mcp_tool` hook on an event such as `PreToolUse` or `UserPromptSubmit` whose server answers in plain text.
 - Pair every fail-closed gate with a reason that names the fix. A stack trace is not one, and a block nobody can clear gets the hook deleted.
 - Check whether your event supports the field before trusting it. In Claude Code the stop-class and background hooks ignore it.
-- In Code Mode, a `PreToolUse` hook that errors no longer refuses a script's call from 2.1.329. Set `onFailure: "block"` on a guard that must refuse, and test it on your version because the Code Mode page still describes the older refusal.
+- In Code Mode, a `PreToolUse` hook that errors no longer refuses a script's call from 2.1.329. Set `onFailure: "block"` on a guard that must refuse, and test an `mcp_tool` guard on your version because the Code Mode page gives outcomes for `command` and `http` hooks only.
 - In the Agent SDK, check what each error handler returns. Returning no denial after a policy-check error bypasses that check.
 
 ## Related

@@ -144,6 +144,7 @@ Preventing sensitive data from entering agent context is cheaper than scrubbing 
 - [Multi-Tenant Isolation Knobs for Shared-Container Agent SDK Hosting](multi-tenant-isolation-knobs-agent-sdk.md) — Four Claude Agent SDK options plus a per-tenant proxy-egress rule that sever each default settings-and-state input (filesystem settings, `~/.claude.json`, auto memory, inherited `cwd`) when one container serves multiple tenants
 - [Embedding Inversion: Vector Stores as a Source-Text Disclosure Surface](embedding-inversion-vector-store-disclosure.md) — Stored embeddings can be partially inverted to reconstruct source text — the LLM08:2025 confidentiality slice that access-control and poisoning defenses do not address; treat the vector index as a copy of the corpus
 - [Audited Zero Data Retention and Canary Verification](audited-zdr-and-canary-verification.md) — Pair point-in-time third-party serving-path ZDR audits with continuous canary URL probes at an inference gateway, bounded by passive write-only logs, provider-run tools, stateful endpoints, and upstream safety holds
+- [GitHub App Workload Federation for Agent Workflows](github-app-workload-federation.md) — In public preview, an organization's Actions workflow can authenticate as its private GitHub App without a stored key; keep the agent out of any job that holds `id-token: write`, since such a job in a trusted run can request a token that acts as the App
 
 ## Permissions
 

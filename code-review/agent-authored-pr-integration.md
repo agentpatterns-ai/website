@@ -14,7 +14,7 @@ maturity: established
 
 # Agent-Authored PR Integration: Collaboration Signals That Determine Merge Success
 
-> Reviewer engagement, not iteration count, is the strongest predictor of whether an agent-authored PR gets merged; force pushes are the strongest negative predictor.
+> Reviewer engagement, not iteration count, is the strongest correlate of whether an agent-authored PR merges; force pushes correlate with lower merge odds.
 
 ## The finding
 
@@ -26,7 +26,7 @@ The study uses repository-clustered standard errors. Functional correctness is n
 
 Reviewer engagement is the strongest positive predictor. At least one substantive review strongly increases the chance of merge. The paper frames this as selective investment: "reviewers selectively invest effort in changes perceived as viable." Engagement is both an outcome signal and a cause. Reviewed PRs converge on reviewer expectations. Of 32 PRs with review loops, 30 were merged.
 
-Force pushes are the strongest negative predictor. Rewriting history mid-review breaks shared understanding. Each force push invalidates prior review context and forces reviewers to re-orient.
+Force pushes during review are consistently associated with lower merge likelihood. Rewriting history mid-review can disrupt shared understanding and raise the reviewer's coordination cost.
 
 Larger diffs reduce the chance of merge on their own. This compounds with cognitive load: large changesets also reduce the chance of [initial reviewer engagement](agent-pr-volume-vs-value.md).
 
@@ -74,7 +74,7 @@ These figures are observational and show no cause. A language model assigned the
 
 ## Structural constraints as a design reference
 
-GitHub Copilot's coding agent cannot force push by design. Branch restrictions and the absence of direct `git push` access [structurally enforce](https://docs.github.com/en/copilot/using-github-copilot/coding-agent/about-assigning-tasks-to-copilot) merge-friendly behavior. Teams building [custom agents](../tools/copilot/custom-agents-skills.md) can treat this as a reference: disabling force push during active review removes the strongest negative predictor.
+GitHub Copilot's coding agent cannot force push by design. Branch restrictions and the absence of direct `git push` access [structurally enforce](https://docs.github.com/en/copilot/using-github-copilot/coding-agent/about-assigning-tasks-to-copilot) merge-friendly behavior. Teams building [custom agents](../tools/copilot/custom-agents-skills.md) can treat this as a reference: disabling force push during active review removes a behavior the study associates with lower merge odds.
 
 [GitHub's best practices for Copilot tasks](https://docs.github.com/en/copilot/using-github-copilot/coding-agent/best-practices-for-using-copilot-to-work-on-tasks) converge on the same principles. Well-scoped tasks, pre-validated changes, and batched review comments reduce friction and align with these findings.
 
@@ -95,7 +95,7 @@ An agent opens a 200-line PR adding a new webhook handler. The reviewer comments
 ## Key Takeaways
 
 - Reviewer engagement is the strongest predictor of merge success; integration depends on review and coordination practice, not only on code quality
-- Force pushes during active review are the strongest negative predictor; treat this as a hard constraint in agent configuration
+- Force pushes during active review are associated with lower merge odds; treat avoiding them as a hard constraint in agent configuration
 - Keep agent PRs small; large diffs reduce reviewer willingness to engage and lower merge probability
 - More iterations do not substitute for review alignment; optimize for reviewer expectations over iteration volume
 - Budget delegation per task, not per first run; in Copilot cloud agent tasks with follow-ups, those rounds generate 57% of output tokens

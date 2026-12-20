@@ -62,6 +62,7 @@ nav:
       - entity-binding-failures.md
       - first-proposal-execution.md
       - prior-dominance-over-feedback.md
+      - fixing-on-unverified-blame.md
       - reasoning-complexity-tradeoff.md
       - unbounded-agent-feedback-paths.md
       - skill-over-trust.md

@@ -93,7 +93,7 @@ The two controls act on different things: an MCP server raises its tool's persis
 
 ## Example
 
-A `PostToolUse` hook on `Bash` redacts AWS access keys and bearer tokens from a successful command's output before the model sees it. It does not cover a failed command: `PostToolUse` does not run, and `PostToolUseFailure` has no field that replaces the error ([hooks reference](https://code.claude.com/docs/en/hooks#posttoolusefailure-decision-control)). Output past about 30,000 characters is also saved to a file that this hook does not rewrite ([Bash output limits](https://code.claude.com/docs/en/tools-reference#output-limits)).
+A `PostToolUse` hook on `Bash` redacts AWS access keys and bearer tokens from a successful command's output before the model sees it. It does not cover a failed command: `PostToolUse` does not run, and `PostToolUseFailure` has no field that replaces the error ([hooks reference](https://code.claude.com/docs/en/hooks#posttoolusefailure-decision-control)). By default, output past about 30,000 characters is also saved to a file that this hook does not rewrite ([Bash output limits](https://code.claude.com/docs/en/tools-reference#output-limits)).
 
 `.claude/hooks/redact-secrets.sh`:
 

@@ -162,6 +162,7 @@ last_reviewed: 2026-05-27
 - [The Meat Proxy: Relaying Agent Output Without Reading It](meat-proxy.md) — Forwarding an agent's answer to a colleague unread moves the verification cost downstream under a human name that hides which parts were checked
 - [Perceived Model Degradation](perceived-model-degradation.md) — Why teams report LLM quality declining over time, five competing explanations, and how to replace gut feel with version pinning and eval suites
 - [Prior Dominance Over Feedback](prior-dominance-over-feedback.md) — LLMs in propose-evaluate-revise loops act as greedy optimizers anchored to pretrained priors; feedback amplifies the prior rather than replacing it
+- [Fixing Correct Work on an Unverified Accusation](fixing-on-unverified-blame.md) — An agent blamed for a fault its workspace cannot confirm may change correct work and break it; pause irreversible calls and require new evidence
 - [Prompt-Only Tool Access Control](prompt-only-tool-access-control.md) — Telling an agent in the system prompt not to call a tool still lets 4.0–37.0% of unauthorized calls through; architectural enforcement at the proxy drives it to zero
 - [Treating a Worktree as a Safety Boundary](worktree-as-safety-boundary.md) — A worktree bounds where an agent's edits land, not what its process can reach; the same user, credentials, and filesystem sit on both sides of it
 - [Refactoring Runaway](refactoring-runaway.md) — Coding agents bundle unrequested refactorings into bug-fix patches, breaking compilability without improving functional correctness

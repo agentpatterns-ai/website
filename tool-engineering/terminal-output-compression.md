@@ -126,7 +126,7 @@ ORIG_SIZE=${#OUTPUT}
 # leave +/- lines and file headers intact.
 COMPRESSED=$(echo "$OUTPUT" | awk '
   /^@@ / { hunk=1 }
-  /^diff / || /^@@@/ { hunk=0 }
+  /^diff / || /^@@@/ || /^Submodule / { hunk=0 }
   hunk && /^ / { unchanged++; if (unchanged == 1) print "  [... unchanged context omitted ...]"; next }
   { print; unchanged=0 }
 ')
@@ -136,7 +136,7 @@ if [ "$NEW_SIZE" -ge "$ORIG_SIZE" ]; then
   exit 0  # No win — pass through.
 fi
 
-BANNER=$(printf "[compress-git-diff: collapsed unchanged hunks, %d -> %d bytes. To disable: end the command with # no-compress.]" "$ORIG_SIZE" "$NEW_SIZE")
+BANNER=$(printf "[compress-git-diff: collapsed unchanged hunks, %d -> %d characters. To disable: end the command with # no-compress.]" "$ORIG_SIZE" "$NEW_SIZE")
 
 echo "$INPUT" | jq --arg banner "$BANNER" --arg out "$COMPRESSED" \
   '{hookSpecificOutput: {hookEventName: "PostToolUse", updatedToolOutput: (.tool_response + {stdout: ($banner + "\n\n" + $out)})}}'

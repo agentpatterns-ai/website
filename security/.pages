@@ -126,6 +126,7 @@ nav:
       - embedding-inversion-vector-store-disclosure.md
       - heartbeat-bound-hierarchical-credentials.md
       - workload-identity-federation-for-agents.md
+      - github-app-workload-federation.md
       - audited-zdr-and-canary-verification.md
   - "Permissions":
       - approval-laundering-transitive-effects.md

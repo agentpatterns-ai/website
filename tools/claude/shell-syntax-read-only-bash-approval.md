@@ -43,7 +43,7 @@ The table covers a command with shell syntax that no allow rule or hook approves
 | GitHub Action in its default auto mode | Not stated |
 | GitHub Action with a `prompt`, on a model or organization without auto mode | Manual mode, which "denies what no rule covers" ([action usage](https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md#permission-mode)) |
 
-Neither entry says what `auto` or `bypassPermissions` mode does with these commands in an SDK app.
+Neither entry says what `plan`, `auto` or `bypassPermissions` mode does with these commands in an SDK app.
 
 The action runs in auto mode by default, where "a safety review decides any other tool call that your allow rules don't cover" ([action usage](https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md#permission-mode)). These commands may go to that review instead of being denied (inference).
 

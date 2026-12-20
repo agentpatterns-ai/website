@@ -28,7 +28,7 @@ This pattern is the prompt-and-spec-level fallback for harnesses that pass raw a
 - The artifact crosses an LLM turn — it lands in the model's context window before the second call
 - The validator is external — the harness cannot rewrite the call after the model emits it
 
-Skip when the harness keeps the artifact opaque end-to-end. MCP servers can mark individual results to bypass truncation via the [`_meta["anthropic/maxResultSizeChars"]` annotation](https://modelcontextprotocol.io/specification/2025-06-18/basic) — when bytes survive verbatim through the harness, agent-side discipline is redundant.
+Skip when the harness keeps the artifact opaque end-to-end.
 
 ## The two failure axes
 

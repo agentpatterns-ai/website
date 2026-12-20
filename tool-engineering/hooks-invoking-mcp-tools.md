@@ -1,7 +1,7 @@
 ---
 title: "Hooks Invoking MCP Tools: Closing the Loop Between Policy and Tool Execution"
 term: "Hooks Invoking MCP Tools"
-description: "A Claude Code hook can return type: 'mcp_tool' and invoke a connected MCP server directly — collapsing the hook-decides-then-harness-invokes step into a single declarative action."
+description: "Claude Code mcp_tool hooks call a tool on an MCP server. From v2.1.353, a lost connection or session blocks the action in some cases if onFailure is unset."
 aliases:
   - mcp_tool hook action
   - MCP tool hook handler
@@ -11,30 +11,30 @@ tags:
   - claude
   - mcp
   - hooks
-last_reviewed: 2026-11-20
+last_reviewed: 2026-12-20
 maturity: adopted
 ---
 
 # Hooks Invoking MCP Tools: Closing the Loop Between Policy and Tool Execution
 
-> A Claude Code hook can return `type: "mcp_tool"` to call a connected MCP server directly, for in-harness policy consult and audit. On most events a failed call lets the action go ahead unless the hook sets `"onFailure": "block"` (v2.1.328 or later).
+> Claude Code hooks can call MCP tools. With `onFailure` unset, a lost server connection or session blocks the action in some cases (v2.1.353 or later).
 
 ## What the primitive is
 
-Claude Code v2.1.118 (2026-04-23) added `mcp_tool` as a hook handler kind alongside the existing `command` handler. A hook record names a connected MCP server, a tool on it, and a substituted `input` map ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).
+Claude Code v2.1.118 (2026-04-23) added `mcp_tool` as a hook handler kind ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-118)). A hook record names a configured MCP server and a tool on it, and can pass an `input` map with `${path}` substitution ([hooks reference](https://code.claude.com/docs/en/hooks#mcp-tool-hook-fields)).
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `server` | yes | Name of a configured MCP server. Must already be connected; the hook never triggers an OAuth or transport flow |
+| `server` | yes | Name of a configured MCP server. The hook never starts an OAuth flow, so authenticate the server first ([hooks reference](https://code.claude.com/docs/en/hooks#mcp-tool-hook-fields)) |
 | `tool` | yes | Name of the tool to call on that server |
-| `input` | no | Arguments passed to the tool. String values support `${path}` substitution from the hook's JSON input, e.g. `"${tool_input.file_path}"` |
-| `onFailure` | no | `"continue"` or `"block"`. `"block"` blocks the action when the hook fails. On `mcp_tool` hooks it requires Claude Code v2.1.328 or later |
+| `input` | no | Arguments passed to the tool. String values support `${path}` substitution from the hook's JSON input, such as `"${tool_input.file_path}"` |
+| `onFailure` | no | `"continue"` or `"block"`. See [the failure mode](#failure-mode-set-onfailure). On `mcp_tool` hooks it requires Claude Code v2.1.328 or later |
 
-The harness processes the MCP tool's text output exactly like a command hook's stdout. If the output parses as a `hookSpecificOutput` decision document, the harness applies the decision. Otherwise it surfaces as plain text ([hooks reference](https://code.claude.com/docs/en/hooks)).
+To block an action or add context for Claude, have the tool return a single text content item that contains only a JSON output object ([hooks reference](https://code.claude.com/docs/en/hooks#how-the-tools-result-is-read)).
 
-## Why it exists
+## Why it works
 
-Before this primitive, a hook that wanted to consult an MCP server had to spawn a subprocess and run its own MCP client. `mcp_tool` removes that second client. The harness already owns the MCP transport for the agent's own tool calls, and it reuses that transport for the hook. This is the wire-level mechanism for the [MCP Runtime Control Plane](../security/mcp-runtime-control-plane.md) pattern, run inside the harness rather than in front of it as a gateway.
+An `mcp_tool` hook calls a tool on a configured MCP server ([hooks reference](https://code.claude.com/docs/en/hooks#mcp-tool-hook-fields)), so the hook needs no script that runs its own MCP client. This is the [MCP Runtime Control Plane](../security/mcp-runtime-control-plane.md) pattern, run inside the harness rather than in front of it as a gateway.
 
 ## Two canonical uses
 
@@ -64,7 +64,7 @@ A `PreToolUse` hook on `Bash` calls a policy MCP server, which inspects the comm
 }
 ```
 
-The policy server's response is a JSON document with `permissionDecision: "deny"` and a `permissionDecisionReason` — exactly the shape a command hook produces ([hooks reference](https://code.claude.com/docs/en/hooks)). One server, one connection, one schema.
+The policy server's response is a JSON document with `permissionDecision: "deny"` and a `permissionDecisionReason` — exactly the shape a command hook produces ([hooks reference](https://code.claude.com/docs/en/hooks)).
 
 ### `PostToolUse` audit
 
@@ -92,7 +92,7 @@ A `PostToolUse` hook calls an audit MCP server, recording the edited file path w
 }
 ```
 
-This matches Claude Code's own security-scan example ([hooks reference](https://code.claude.com/docs/en/hooks)). `PostToolUse` input also exposes `duration_ms` (added in v2.1.119), which gives the audit server the underlying tool's latency ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).
+This matches Claude Code's own security-scan example ([hooks reference](https://code.claude.com/docs/en/hooks)). `PostToolUse` input also carries `duration_ms` (added in v2.1.119), the tool's execution time ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). Pass it in `input` as `"${duration_ms}"` if the audit server needs it.
 
 ## Decision loop
 
@@ -116,9 +116,16 @@ sequenceDiagram
 
 ## Failure mode: set `onFailure`
 
-With `onFailure` unset, a failed hook does not stop the action on most events. The hooks reference says "On most events, when a hook fails or times out, Claude Code still carries out the action" ([hooks reference](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)), and a tool that returns `isError: true` "produces a non-blocking error and execution continues" ([hooks reference](https://code.claude.com/docs/en/hooks#how-the-tools-result-is-read)). A `PreToolUse` policy hook routed to a downed server therefore lets the original call through.
+With `onFailure` unset, a failed hook does not stop the action on most events. The hooks reference says "On most events, when a hook fails or times out, Claude Code still carries out the action" ([hooks reference](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)), and a tool that returns `isError: true` "produces a non-blocking error and execution continues" ([hooks reference](https://code.claude.com/docs/en/hooks#how-the-tools-result-is-read)).
 
-From v2.1.328, set `"onFailure": "block"` on the hook to block the action instead ([changelog](https://code.claude.com/docs/en/changelog#2-1-328)):
+Claude Code v2.1.353 added an exception. It changed `mcp_tool` hooks "to block the action they guard in some cases when their server's connection or session is lost" ([changelog](https://code.claude.com/docs/en/changelog#2-1-353)). The entry does not say which cases. As of 20 December 2026, the hooks reference does not describe the exception.
+
+So set the field on every `mcp_tool` hook. On these hooks it needs v2.1.328 or later ([hooks reference](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)):
+
+- `"block"` on a gate that must deny. The v2.1.353 exception covers only some lost-connection or lost-session cases.
+- `"continue"` on an audit or advisory hook that should not stop work when its server is lost. The v2.1.353 entry gives it as the way "to let the action go ahead".
+
+A blocking policy hook looks like this:
 
 ```json
 {
@@ -137,34 +144,34 @@ With `"block"` set, a failure does what exit code 2 does on that event, except o
 - The JSON output can't be parsed or fails schema validation.
 - On an event such as `PreToolUse` or `UserPromptSubmit`, a non-empty answer, unless it's `{}` or JSON that sets a hook output field other than `reason`.
 
-The last rule bites a policy server that answers in plain text: with `"block"` set, every such answer counts as a failure and blocks the call.
+The last rule bites a policy server that answers in plain text: with `"block"` set on those events, every such answer counts as a failure and blocks the call.
 
 The field does not cover everything:
 
 - It has no effect on `Stop`, `SubagentStop`, `TaskCompleted`, and `TeammateIdle` hooks.
-- In Code Mode the sources differ on `PreToolUse` failures. The hooks reference says they "work differently" and links the Code Mode page, which says a hook that gives no decision refuses the call even when `onFailure` is unset ([hooks reference](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). The 2.1.329 changelog says a hook that errors "no longer refuses a script's tool call, as outside Code Mode", and that a hook that must refuse sets `"onFailure": "block"` ([changelog](https://code.claude.com/docs/en/changelog#2-1-329)). See [Code Mode scripts](../security/per-hook-failure-mode.md#code-mode-scripts).
+- In Code Mode, `PreToolUse` timeouts work differently ([hooks reference](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). Since 2.1.329 a `PreToolUse` hook that errors "no longer refuses a script's tool call, as outside Code Mode", so a hook that must refuse sets `"onFailure": "block"` ([changelog](https://code.claude.com/docs/en/changelog#2-1-329)). The Code Mode page names only `command` and `http` hooks for this ([Code Mode](https://code.claude.com/docs/en/code-mode)), so test an `mcp_tool` gate on your version. See [Code Mode scripts](../security/per-hook-failure-mode.md#code-mode-scripts).
 - When Claude Code can't read the tool's answer because it is too large, the hooks reference says that on `PreToolUse` Claude Code "refuses the tool call the hook was checking" ([hooks reference](https://code.claude.com/docs/en/hooks#how-the-tools-result-is-read)).
 
-A control outside the hook layer, such as an out-of-process gateway in front of the harness, still fits where the hook layer does not see the traffic (see coverage gaps below) or where you cannot require v2.1.328 ([MCP Runtime Control Plane](../security/mcp-runtime-control-plane.md)).
+Where you cannot require v2.1.328, an out-of-process gateway in front of your MCP servers can still gate MCP tool calls. It sees MCP traffic only, so it cannot replace the `Bash` gate above ([MCP Runtime Control Plane](../security/mcp-runtime-control-plane.md#when-this-backfires)).
 
 ## When this backfires
 
-- Critical-deny use cases: with `onFailure` unset, `PreToolUse` `mcp_tool` hooks don't block on connection loss or tool error. Set `"onFailure": "block"` on any hook that must deny on a policy-server outage, and run v2.1.328 or later.
+- Critical-deny use cases: with `onFailure` unset, a tool error does not block, and outside Code Mode neither does a timeout on `PreToolUse` ([hooks reference](https://code.claude.com/docs/en/hooks#timeouts)). Set `"onFailure": "block"` on any hook that must deny, and run v2.1.328 or later.
+- Advisory hooks left unset: from v2.1.353, a lost server can stop the guarded action in some cases. On a fleet with mixed versions, one config can behave two ways. Set `"onFailure": "continue"` where work should go on.
 - Blocking on failure stops calls: with `"block"` set on a `PreToolUse` hook, a timeout or a non-empty answer that is neither `{}` nor JSON setting a hook output field other than `reason` also blocks the call. A slow or plain-text policy server then stops matched calls.
-- Latency on every matched call: each call now waits on a synchronous MCP round-trip plus the server's own work. A slow `PreToolUse` `mcp_tool` hook delays every matched call, the same way a slow shell hook would ([hooks-lifecycle-events.md](hooks-lifecycle-events.md)).
-- Setup events: `SessionStart` at launch, including with `--continue` or `--resume`, and every `Setup` event fire before the session's MCP servers are available to hooks. Claude Code skips their `mcp_tool` hooks without calling the tool, so use a `type: "command"` hook on `SessionStart` for anything the session needs at launch ([hooks reference](https://code.claude.com/docs/en/hooks#events-that-fire-before-mcp-servers-are-available)).
-- Coverage gaps: hooks already do not always carry into sub-agents, MCP server calls, or pipe mode, and `mcp_tool` actions inherit those gaps. Use OS-level controls when the boundary must hold everywhere ([Boucle, *What Claude Code Hooks Can and Cannot Enforce*, 2026](https://dev.to/boucle2026/what-claude-code-hooks-can-and-cannot-enforce-148o)).
-- Output schema mismatch: if the MCP tool's text output looks like JSON but does not match `hookSpecificOutput`, the harness surfaces it as plain text and silently drops any decision the server intended. With `"onFailure": "block"` set on `PreToolUse` or `UserPromptSubmit`, a non-empty answer that is not `{}` or JSON setting a hook output field other than `reason` counts as a failure and blocks.
+- Latency on every matched call: each call waits on a synchronous MCP round-trip plus the server's own work. A slow `PreToolUse` `mcp_tool` hook delays every matched call, the same way a slow shell hook would ([hook lifecycle events](hooks-lifecycle-events.md)).
+- Setup events: `SessionStart` at launch, including with `--continue` or `--resume`, and every `Setup` event fire before the session's MCP servers are available to hooks. Claude Code skips their `mcp_tool` hooks without calling the tool, so use a `type: "command"` hook on `SessionStart` for anything the session needs at launch ([hooks reference](https://code.claude.com/docs/en/hooks#mcp-tool-hook-fields)).
+- Invalid output: if the tool's answer is JSON that can't be parsed or fails schema validation, its fields are not applied. The run is a non-blocking error and the action goes ahead, unless the hook is one whose failure blocks the action ([hooks reference](https://code.claude.com/docs/en/hooks#exit-code-0)).
 
 ## Key Takeaways
 
-- `type: "mcp_tool"` lets a hook call a connected MCP server directly with `server`, `tool`, and `${path}`-substituted `input`.
-- The MCP tool's text content is treated as command-hook stdout — return `hookSpecificOutput` to drive a permission decision.
-- Use it for `PostToolUse` audit unconditionally. With `onFailure` unset, a failed hook does not stop the action on most events. Set `"onFailure": "block"` (v2.1.328 or later) on a `PreToolUse` policy hook that must deny when the server fails.
+- `type: "mcp_tool"` lets a hook call an MCP server's tool directly with `server`, `tool`, and `${path}`-substituted `input`.
+- Return a single text content item that holds only a JSON output object to drive a permission decision.
+- With `onFailure` unset, a failed hook does not stop the action on most events. From v2.1.353, a lost server connection or session blocks it in some cases.
+- Set the field on every `mcp_tool` hook (v2.1.328 or later): `"block"` on a policy gate, `"continue"` on an audit or advisory hook.
 - With `"block"` set on an event such as `PreToolUse` or `UserPromptSubmit`, a timeout or a non-empty answer that is neither `{}` nor JSON setting a hook output field other than `reason` also blocks. The field has no effect on `Stop`, `SubagentStop`, `TaskCompleted`, and `TeammateIdle` hooks.
-- The MCP server must already be connected — `SessionStart` at launch and `Setup` events fire too early.
-- `duration_ms` on `PostToolUse` makes the audit-server contract richer.
-- This is the in-harness implementation of the runtime control plane pattern; keep an out-of-process gateway where the hook layer does not see the traffic or you cannot require v2.1.328.
+- `SessionStart` at launch and `Setup` events fire before MCP servers are available, so their `mcp_tool` hooks are skipped.
+- An `mcp_tool` policy hook is the in-harness form of the runtime control plane pattern. Where you cannot require v2.1.328, an out-of-process gateway can still gate MCP tool calls, but it sees MCP traffic only.
 
 ## Related
 

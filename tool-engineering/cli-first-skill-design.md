@@ -10,7 +10,7 @@ tags:
 aliases:
   - dual-use skill design
   - CLI-first skills
-last_reviewed: 2026-05-27
+last_reviewed: 2026-12-19
 maturity: adopted
 ---
 
@@ -35,6 +35,8 @@ trello.sh create <LIST_ID> "Title"  # write
 ```
 
 This mirrors how `gh`, `aws`, and other agent-friendly CLIs work — tools the agent already knows from pretraining.
+
+LangChain reports that "On the debugging tasks in our benchmark, the named commands used 30–78% fewer tokens than the raw `langsmith api` command alone" ([LangChain on building a CLI for coding agents](https://www.langchain.com/blog/building-a-cli-for-coding-agents)). The same source gives a counterweight: "On the 13 tasks both setups passed, the full CLI was slightly faster but used more tokens on average".
 
 Adaptive output. Return JSON for programmatic use, and human-readable text when attached to a TTY. Detect the terminal with `[ -t 1 ]` (POSIX) or [`sys.stdout.isatty()`](https://docs.python.org/3/library/io.html#io.IOBase.isatty) in Python. The agent always gets structured output. A human running the script gets formatted text.
 
@@ -141,7 +143,6 @@ An agent calling `github.sh issues` receives a JSON array it can filter with `jq
 - [Unix CLI as Native Tool Interface](unix-cli-native-tool-interface.md)
 - [CLI Scripts as Agent Tools](cli-scripts-as-agent-tools.md)
 - [Override Interactive Commands](override-interactive-commands.md)
-- [Consolidate Agent Tools](consolidate-agent-tools.md)
 - [Token-Efficient Tool Design](../token-engineering/token-efficient-tool-design.md)
 - [Skill as Knowledge Pattern](skill-as-knowledge.md)
 - [Batch File Operations via Bash Scripts](batch-file-operations.md)

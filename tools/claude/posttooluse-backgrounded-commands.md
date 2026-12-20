@@ -70,7 +70,7 @@ You can instead turn backgrounding off with `CLAUDE_CODE_DISABLE_BACKGROUND_TASK
 
 ## Example
 
-Three scripts for a Node project, sketched from the documented fields and not tested.
+Three scripts for a Node project, sketched from the documented fields. They were run against hand-written hook input, not inside a Claude Code session.
 
 `run-tests.sh` at the project root records the real exit status:
 

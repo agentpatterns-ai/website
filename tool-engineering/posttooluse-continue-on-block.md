@@ -84,7 +84,7 @@ Two categories call for something other than a descriptive refusal:
 
 The reason is load-bearing — it is the only signal the agent uses to choose the next action. Three properties separate refusals that train good behavior from refusals that train cosmetic retries:
 
-- Specific. Name the rule, the violated value, and the corrective path. "Policy violation" teaches nothing. "Path `/etc/hosts` outside allowed prefix `/src`; reroute to `/src/`" teaches one fact.
+- Specific. Name the rule, the violated value, and the corrective path. "Policy violation" teaches nothing. "Path `/etc/hosts` outside allowed prefix `src/`; reroute to `src/`" teaches one fact.
 - Non-negotiable in tone. Drop apologies ("I'm sorry, but…"). State the rule and the fix.
 - One rule per refusal. A reason bundling five checks lets the agent fix one and retry. Each hook handles one rule; multiple [PostToolUse hooks](hooks-lifecycle-events.md) compose. Same principle as [Confirmation Gates §What to Surface at Confirmation](../security/human-in-the-loop-confirmation-gates.md) — exact action data, no summaries.
 

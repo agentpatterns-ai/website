@@ -77,7 +77,7 @@ Before you accept a rule:
 2. Replay both incidents with and without the rule.
 3. Check each run for a violation of the rule, and do not treat a passing test suite as evidence of compliance. In the paper's Study 2, 7 of 12 violating runs on the held-out task passed its hidden tests ([Li, 2026](https://arxiv.org/abs/2612.27948v1), §6.2).
 
-Steps 1 and 3 are the author's suggestions, which the studies did not test ([Li, 2026](https://arxiv.org/abs/2612.27948v1), §6.2). They also need a second logged incident. Li dropped a fifth pilot rule that had only one (§4.2).
+Steps 1 and 3 are the author's suggestions, which the studies did not test ([Li, 2026](https://arxiv.org/abs/2612.27948v1), §6.2). Step 1 also needs a second logged incident. Li dropped a fifth pilot rule that had only one (§4.2).
 
 The evidence is narrow:
 

@@ -1,6 +1,6 @@
 ---
 title: "Parameter-Level Permission Rules (Tool(param:value) Syntax)"
-description: "Claude Code permission rules can match a tool's input-parameter values, not just the tool name — for example Agent(model:opus) to block Opus subagents — moving least-privilege control below the tool-name layer."
+description: "Claude Code deny and ask rules can match one input parameter of a built-in tool, and per the v2.1.352 changelog of an MCP tool too. For example, Agent(model:opus) denies a requested Opus subagent."
 tags:
   - claude
   - security
@@ -9,20 +9,21 @@ aliases:
   - Tool(param:value) syntax
   - parameter-level permission rules
   - Agent(model:opus) rule
+  - MCP parameter permission rules
 applies_to: "claude-code@2.x"
-last_reviewed: 2026-06-28
+last_reviewed: 2026-12-20
 status: current
 ---
 
 # Parameter-Level Permission Rules
 
-> Permission rules can match on a tool's input-parameter values, not just the tool name — `Agent(model:opus)` blocks Opus subagents while leaving the Agent tool available.
+> A parameter-level permission rule denies or prompts based on one argument of a tool call and leaves the tool available.
 
-Claude Code v2.1.178 (2026-06-15) added `Tool(param:value)` syntax for permission rules that match a tool's input parameters, with `*` wildcard support: *"Added `Tool(param:value)` syntax for permission rules to match a tool's input parameters (with `*` wildcard), e.g. `Agent(model:opus)` to block Opus subagents"* ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The rule fires when Claude calls the tool with that parameter set to that exact value, before the deny-then-ask-then-allow precedence resolves. Coarse tool-name allow/deny lists previously forced an all-or-nothing choice; parameter-level matching forbids a single expensive or dangerous argument value while keeping the tool available.
+Claude Code v2.1.178 (June 15, 2026) [added the form](https://code.claude.com/docs/en/changelog#2-1-178): *"Added `Tool(param:value)` syntax for permission rules to match a tool's input parameters (with `*` wildcard), e.g. `Agent(model:opus)` to block Opus subagents"*. The changelog dates settings-file support for [MCP tools](#mcp-tool-parameters) to v2.1.352.
 
-## Syntax and Matching Semantics
+## Syntax and matching semantics
 
-Each rule names one tool, one top-level parameter, and one value (or wildcard) ([Configure permissions](https://code.claude.com/docs/en/permissions)):
+On built-in tools, a rule names a [top-level input parameter and a value](https://code.claude.com/docs/en/permissions#match-by-input-parameter):
 
 | Rule                           | Matches                                      |
 |--------------------------------|----------------------------------------------|
@@ -30,60 +31,82 @@ Each rule names one tool, one top-level parameter, and one value (or wildcard) (
 | `Agent(isolation:worktree)`    | Agent calls that request a git worktree      |
 | `Bash(run_in_background:true)` | Bash calls that run in the background        |
 
-The matching rules are tight ([Configure permissions](https://code.claude.com/docs/en/permissions)):
+Limits:
 
 - The parameter must be a direct field of the tool's input. Fields nested inside an object or array are not matchable.
-- Each rule names one parameter. Gating on both `model` and `isolation` requires two separate rules.
+- Each rule names one parameter. To gate both `model` and `isolation`, write two rules.
 - `*` matches any sequence of characters, so `Agent(isolation:*)` matches any explicit `isolation` value. Without `*` the match is exact.
-- A parameter the model omits is never matched — `Agent(model:*)` does not match a call that leaves `model` unset.
-- The value is compared against the literal input Claude sends, before normalization. `Agent(model:opus)` matches the alias `opus` but not the canonical ID like `claude-opus-4-7`. `--verbose` shows the exact parameter names and values per call.
+- A parameter the model omits is never matched. `Agent(model:*)` does not match a call that leaves `model` unset.
+- The value is compared with the literal input Claude sends, before normalization. `Agent(model:opus)` matches the alias `opus` but not a full model ID. A `Skill(skill:<name>)` deny rule is different: it matches the skill under any of its names.
 - Whitespace around the colon is ignored.
 
-## Deny and Ask Only
+To see what Claude sends, [run `claude -p`](https://code.claude.com/docs/en/permissions#check-the-parameters-claude-sends) with `--output-format stream-json --verbose` and read the `input` of the `tool_use` block.
 
-Parameter-level matching applies to deny and ask rules only. Allow rules continue to use each tool's own specifier syntax. The documented reason: *"An allow rule for one parameter value wouldn't establish that the call is safe overall"* ([Configure permissions](https://code.claude.com/docs/en/permissions)). One safe parameter does not certify the rest of the call; the existing per-tool specifier — which can encode the full safety story — remains required for allow.
+## Deny and ask only
 
-The rules compose with the standard deny-first precedence: *"Rules are evaluated in order: deny, then ask, then allow. The first match in that order determines the outcome"* ([Configure permissions](https://code.claude.com/docs/en/permissions)). A `Tool(param:value)` deny match wins over any allow rule covering the same call. A `Tool(param:value)` ask match still prompts even when a more specific allow rule would otherwise auto-approve.
+Parameter matching applies to deny and ask rules. Allow rules keep each tool's own specifier syntax. The [documented reason](https://code.claude.com/docs/en/permissions#match-by-input-parameter): *"An allow rule for one parameter value wouldn't establish that the call is safe overall"*.
 
-## Canonicalized-Field Exclusion
+The usual [precedence](https://code.claude.com/docs/en/permissions#manage-permissions) applies: deny, then ask, then allow, and the first match wins. So a parameter deny beats an allow rule, and a parameter ask still prompts past a more specific one.
 
-Fields that a tool already matches with its own canonicalizing rules are not matchable via `param:` — Claude Code ignores the rule and emits a startup warning ([Configure permissions](https://code.claude.com/docs/en/permissions)):
+## MCP tool parameters
 
-| Tool                  | Excluded parameter | Use this instead         |
-|-----------------------|--------------------|--------------------------|
-| Bash, PowerShell      | `command`          | `Bash(rm *)`             |
-| Read, Edit, Write     | `file_path`        | `Read(./path)`           |
-| Grep, Glob            | `path`             | `Grep(./src/**)`         |
-| NotebookEdit          | `notebook_path`    | `NotebookEdit(./nb.ipynb)` |
-| WebFetch              | `url`              | `WebFetch(domain:host)`  |
+The form is `mcp__<server>__<tool>(param:value)`. The [2.1.352 changelog](https://code.claude.com/docs/en/changelog#2-1-352) (December 17, 2026) reads: *"Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as `mcp__github__create_pull_request(repo:acme*)`"*.
 
-The exclusion exists because a literal-string rule against a compound argument is bypassable. A `Bash(command:rm *)` rule would let `rm -rf / && echo done` slip through as a compound command. The tool's own canonicalizing matcher (Bash's compound-command parser, WebFetch's hostname extractor, Read/Edit's gitignore-style path matcher) sees through those tricks; the parameter matcher would not.
+The two official pages disagree. Read on December 20, 2026, the [permissions reference](https://code.claude.com/docs/en/permissions#match-by-input-parameter) still says: *"When Claude Code loads a settings file, it skips any `mcp__` rule that has parentheses."* It tells you to pass the deny rule with `--disallowedTools` instead. Treat the settings form as needing v2.1.352 or later, and run `claude doctor`, where the reference says skipped rules are listed.
 
-## Why It Works
+Take parameter names from the server you run, not from an example. On [GitHub's MCP server](https://github.com/github/github-mcp-server), `create_pull_request` takes `owner` and `repo` as separate required strings. There, `repo:acme*` tests the repository name. To stop pull requests to the `acme` owner, match `owner`.
 
-The comparison happens on the literal scalar input the model emits, before the tool executes — so the harness can enforce policy without running the call, and without inventing a new approval pathway ([Configure permissions](https://code.claude.com/docs/en/permissions)). Deny rules block; ask rules prompt; the existing deny-then-ask-then-allow precedence is preserved. Because matching one parameter does not establish overall call safety, the design restricts the syntax to deny/ask and keeps each tool's full specifier as the allow-side surface. This is what makes parameter-level rules a finer-grained least-privilege primitive that layers cleanly over the existing tool-name rules — they can only subtract from what a tool may do, never widen it.
+Check three more things:
 
-For subagent cost control, the architectural fit is direct. By default, subagents inherit the parent session's model, so an Opus-tier session spawns Opus-tier subagents for tasks Haiku could handle, and the price delta between Opus 4.7 and Haiku 4.5 is not visible to the model ([Automation Labs, 2026-06](https://medium.com/@automation.labs/claude-code-can-now-block-opus-subagents-set-these-4-limits-3a7794d52587)). `Agent(model:opus)` in `deny` enforces the cost ceiling at the harness, not at every agent definition.
+- Write the server name [as it appears in tool names](https://code.claude.com/docs/en/permissions#mcp). A plugin's server takes the form `mcp__plugin_<plugin>_<server>__<tool>`.
+- A misspelled tool name draws no startup warning. The [typo check](https://code.claude.com/docs/en/permissions#tool-name-wildcards) skips names containing `_`, and every `mcp__` name has one.
+- A rule covers one tool. GitHub's server also has `push_files` and `merge_pull_request`, which need their own rules.
 
-## When This Backfires
+What the same string does depends on where you put it:
 
-- Omitted-parameter blind spot. A model that simply omits the gated parameter sidesteps the rule. `Agent(model:*)` does not match an Agent call with no `model` set, which dispatches under the default. Pair parameter rules with a tool-level fallback when "no rule applies" must mean deny ([Configure permissions](https://code.claude.com/docs/en/permissions)).
-- Alias vs canonical-ID coverage. `Agent(model:opus)` matches the alias `opus` but not the canonical ID `claude-opus-4-7`, and vice versa. A rule author who only writes one form lets the other through. Write both, or use a substring wildcard like `Agent(model:*opus*)` ([Configure permissions](https://code.claude.com/docs/en/permissions)).
-- Nested-field opacity. Object- and array-nested parameters cannot be matched. A tool whose risky configuration lives inside a structured payload — a JSON config blob, an array of subcommands — is unreachable by `Tool(param:value)`. For those, either a PreToolUse hook that reads the full input or a tool-level deny is the right layer.
-- Canonicalized-field rules silently no-op. A `Bash(command:rm *)`-shaped rule is ignored with a startup warning. Confirm rules apply by running `claude --verbose` and watching the merged permission set — do not assume a rule landed because the config parsed.
-- Convenience confused with a guarantee. For compliance-grade enforcement, [`permissions.deny`](https://code.claude.com/docs/en/permissions) at the whole-tool level, or a [PreToolUse hook](https://code.claude.com/docs/en/hooks) reading the full input payload, is the durable layer. `Tool(param:value)` is a least-privilege primitive that layers over them — not a substitute.
+| Where you put `mcp__github__create_pull_request(owner:acme)` | Effect |
+|---|---|
+| `--disallowedTools` | [Denies matching calls](https://code.claude.com/docs/en/permissions#match-by-input-parameter) |
+| An allow rule | [Matches no call](https://code.claude.com/docs/en/permissions#mcp) |
+| A subagent's `disallowedTools` | [Removes the whole tool](https://code.claude.com/docs/en/sub-agents#restrict-which-tools-a-subagent-can-use) from that subagent |
+| A hook's `if` field | [Not a supported pattern](https://code.claude.com/docs/en/hooks-guide#filter-by-tool-name-and-arguments-with-the-if-field): use the bare tool name and check the input in your script |
+
+Neither page says whether the limits above hold for an MCP rule in a settings file. Do not count on one to catch a call that omits the field or nests it.
+
+A rule also cannot say "only this owner". [MCP allow rules take no specifier](https://code.claude.com/docs/en/permissions#mcp), and a deny rule beats any allow rule. For an allowlist, check the input in a PreToolUse hook. Limit the server's credential too: GitHub's server README advises you to [grant only necessary permissions](https://github.com/github/github-mcp-server).
+
+## Fields you cannot match
+
+A tool's primary content field is off limits. Claude Code [ignores such a rule and warns at startup](https://code.claude.com/docs/en/permissions#match-by-input-parameter), because a rule like `Bash(command:rm *)` would be bypassable by a compound command. Use the tool's own specifier, and note that file [path rules work only as `Read` or `Edit`](https://code.claude.com/docs/en/permissions#path-rules-that-never-match):
+
+| Tool             | Excluded parameter | Use this instead        |
+|------------------|--------------------|-------------------------|
+| Bash, PowerShell | `command`          | A command specifier, such as `Bash(rm *)` |
+| Read             | `file_path`        | `Read(./path)`          |
+| Edit, Write      | `file_path`        | `Edit(./path)`          |
+| Grep, Glob       | `path`             | `Read(./path)`          |
+| NotebookEdit     | `notebook_path`    | `Edit(./path)`          |
+| WebFetch         | `url`              | `WebFetch(domain:host)` |
+
+## Why it works
+
+[Claude Code enforces permission rules, not the model](https://code.claude.com/docs/en/permissions#manage-permissions), so instructions in a prompt or `CLAUDE.md` do not change them. A PreToolUse hook that returns `"allow"` [does not override them](https://code.claude.com/docs/en/permissions#extend-permissions-with-hooks): a matching deny still blocks, and a matching ask still prompts. Because these rules only deny or prompt, they narrow what a tool may do and never widen it.
+
+## When this backfires
+
+- The model omits the parameter, or the risky setting sits inside an object or array. A PreToolUse hook that reads the input, or a deny on the whole tool, covers both.
+- The value comes from somewhere else. `Agent(model:opus)` reads the call's `model` parameter, so a subagent definition or [inheritance can still pick Opus](https://code.claude.com/docs/en/sub-agents#choose-a-model). To hold subagents to one model, set [`CLAUDE_CODE_SUBAGENT_MODEL` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`](https://code.claude.com/docs/en/sub-agents#run-every-subagent-on-one-model) (v2.1.257 or later; the reference lists exceptions).
 
 ## Example
 
-A team running Claude Code with Opus 4.7 for the main thread wants to keep subagents on a cheaper tier without editing every subagent definition. They also want any Agent call that spawns into a worktree to prompt, since worktree-isolated agents can edit files — but in-place agents (read-only) should pass.
-
-In project-level managed settings:
+A project's `.claude/settings.json`, with GitHub's MCP server registered as `github`:
 
 ```json
 {
   "permissions": {
     "deny": [
-      "Agent(model:opus)"
+      "Agent(model:opus)",
+      "mcp__github__create_pull_request(owner:acme)"
     ],
     "ask": [
       "Agent(isolation:worktree)"
@@ -92,22 +115,25 @@ In project-level managed settings:
 }
 ```
 
-The deny rule applies even when a developer's local `allow` list contains `Agent` — deny-first precedence wins. The ask rule prompts before any worktree-isolated subagent dispatches, regardless of which subagent is invoked. Because the rules name one parameter each, they compose: an Opus-tier worktree-isolated call hits the deny first and blocks; a Sonnet-tier worktree-isolated call hits the ask and prompts; a Sonnet-tier in-place call passes silently.
-
-What this does not catch: an Agent call that omits `model` entirely, which would dispatch under whatever default the parent session inherits. To close that gap, pair the rule with subagent YAML pinning the model explicitly, or move to a PreToolUse hook that inspects every Agent call.
+| Call | Outcome |
+|---|---|
+| Agent with `model: opus` and `isolation: worktree` | Denied, because deny is checked first |
+| Agent with `isolation: worktree` only | Prompts |
+| Agent with neither parameter | No parameter rule matches |
+| `create_pull_request` with `owner: acme` | Denied on v2.1.352 or later, per the changelog |
+| `create_pull_request` with `owner: acme-labs` | No match, if the reference's exact-match rule applies to a settings file |
+| `push_files` with `owner: acme` | No match: a different tool |
 
 ## Key Takeaways
 
-- `Tool(param:value)` (Claude Code v2.1.178, 2026-06-15) matches deny and ask rules against a tool's top-level scalar input parameters, with `*` wildcard support
-- Allow rules cannot use this syntax — one parameter does not certify the rest of the call
-- Canonicalized fields (`command`, `file_path`, `path`, `notebook_path`, `url`) are excluded to prevent bypass via compound arguments; use the tool's own specifier instead
-- Omitted parameters and alias-vs-canonical-ID values are the two common rule-coverage gaps — write rules for both forms or pair with a tool-level fallback
-- Layer parameter-level rules over `permissions.deny` and PreToolUse hooks for compliance-grade enforcement — they are a least-privilege primitive, not a substitute
+- After you add an MCP parameter rule, run `claude doctor`, then make one call that should be refused.
+- Treat the rule as a blocklist on one tool, and put the outer limit in the server's credential.
+- Do not count `Agent(model:opus)` as a cost ceiling. Force the subagent model instead.
 
 ## Related
 
 - [Hard-Deny Classifier Rule](hard-deny-classifier-rule.md) — Unconditional block layer inside auto mode's classifier, complementary to deterministic parameter-level rules
-- [Skill disallowed-tools Frontmatter](skill-disallowed-tools.md) — Skill-layer tool denial: removes tools from the model's pool while a skill is active
-- [Sub-Agents](sub-agents.md) — How Agent tool calls dispatch, inherit model and isolation, and which parameters parameter-level rules see
-- [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — Deploying organization-wide permission rules that user and project settings cannot override
-- [Classifier-Gated Auto-Permission](../../patterns/agent-design/classifier-gated-auto-permission.md) — Permission-relay pattern at the classifier layer, distinct from the deterministic rule layer
+- [Skill disallowed-tools Frontmatter](skill-disallowed-tools.md) — Removing tools from the model while a skill is active
+- [Sub-Agents](sub-agents.md) — The Agent tool's `model` and `isolation` parameters, the ones these rules read
+- [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — Splitting organization policy into `managed-settings.d/` fragments
+- [Classifier-Gated Auto-Permission](../../patterns/agent-design/classifier-gated-auto-permission.md) — Per-call classification by a model, distinct from the deterministic rule layer

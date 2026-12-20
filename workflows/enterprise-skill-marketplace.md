@@ -168,3 +168,4 @@ Treat the stack as incremental: adopt managed distribution first, add telemetry 
 - [Agent Skills Standard](../standards/agent-skills-standard.md)
 - [OpenTelemetry Agent Observability](../standards/opentelemetry-agent-observability.md)
 - [Skill Authoring Patterns](../tool-engineering/skill-authoring-patterns.md) — the canonical home for skill authoring rules behind marketplace quality gates
+- [Moving Users to a Vetted Plugin Copy with Managed Plugin Redirects](../tools/claude/managed-plugin-redirects.md) — moving people who already use a plugin to your copy

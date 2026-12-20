@@ -442,7 +442,7 @@ The agent decides whether to use a skill based on the `description` field in the
 | Location | Scope |
 |----------|-------|
 | `.github/skills/` | This repo — committed, shared with the team |
-| `~/.copilot/skills/` | All repos on your machine — personal, not committed. Check CLI docs for current path. |
+| `~/.copilot/skills/` | All repos on your machine — personal, not committed to any of them. Cloud sandbox sessions get the skills you put in `.copilot/skills/` in your [dotfiles repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/personalize-cloud-sessions); GitHub Actions sessions do not. |
 | `~/.claude/skills/` | Claude Code personal skills (same standard, different tool) |
 
 ### Skills vs agents
