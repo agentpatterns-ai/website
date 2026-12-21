@@ -85,3 +85,4 @@ The paper measured these as two separate configurations; this prompt combines th
 - [Reading Visible Edge-Case Handling as a Security Check](edge-case-handling-as-security-signal.md) — the human version, judging security by whether a defensive block is visible.
 - [Bug-Class Hints as Exploit Input for Coding Agents](../../security/bug-class-hints-as-exploit-input.md) — what a localizing hint gives an attacker before review ever starts.
 - [The Security Review Gap in AI-Authored PRs](../../code-review/security-review-gap-in-ai-prs.md) — the non-adversarial half of the same gate, where reviewer heuristics miss AI-specific CWE clusters.
+- [Check That a Review Warning Applies Before Fixing It](../../code-review/warning-applicability-before-fix.md) — the step before the fix, asking whether the finding applies at all

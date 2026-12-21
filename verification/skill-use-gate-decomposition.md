@@ -43,6 +43,20 @@ Retrieval failure has a second cause that description craft cannot reach. A retr
 
 "Boundary exceeds Compliance in almost every category." Security and compliance tasks were the exception, where procedural failures dominated boundary violations ([arXiv:2608.04828v1](https://arxiv.org/abs/2608.04828v1)). A named prohibition therefore buys more reliability than the same requirement written as one step in a long workflow.
 
+## Full compliance can still miss requirements
+
+None of the three gates asks whether the verification covers what the task requires. A study of three skill libraries calls that condition scope and diagnoses it beside routing and adherence ([arXiv:2612.26833v1](https://arxiv.org/abs/2612.26833v1)).
+
+To test scope, the authors edited the entry skill of the Superpowers library. The edited skill identifies the requirements a fix must satisfy before implementation and tracks them through testing and verification. They ran it with DeepSeek-V4-Flash under an undisclosed commercial harness, once per task, on 283 SWE-bench Pro bug-fix tasks ([arXiv:2612.26833v1](https://arxiv.org/abs/2612.26833v1)):
+
+- The edit resolved 11.3 percentage points more tasks than the original library. The original sat 2.1 points below running with no library, a difference that is not significant.
+- The edit resolved 9.2 points more than no library. Only the library runs carried an added instruction to use the skills.
+- Both gains are significant under McNemar's exact test with Benjamini-Hochberg correction at q=0.05.
+
+Scope may not explain the whole gain. Median tool calls per task rose from 65 to 124 (39 with no library), and the authors find it difficult to attribute gains to one condition. In their words, "the experiment cannot fully separate" the effect of broader verification "from increased execution effort." Gains over the original were generally larger on tasks with more grading targets (trend p=0.037), though no single group was significant after correction. On SWE-bench Verified, where 69% of tasks have one grading target, the edit added a non-significant 0.2 points. On Terminal-bench with Qwen3.6-35B-A3B and the entry skill explicitly invoked, it beat no library (44.9% against 31.5%, significant). Its 9.0-point lead over the original was not significant, and four sessions stopped at a plan awaiting approval ([arXiv:2612.26833v1](https://arxiv.org/abs/2612.26833v1)).
+
+The study also edited routing in one other library and adherence in another, on SWE-bench Verified under the same harness. A new cross-reference raised test-first skill use from 22% to 80% and added 1.8 points over a control (GLM-5.2, 454 tasks). A stricter entry skill raised adherence from 73% to 81.8% and moved resolution by -0.4 points (DeepSeek-V4-Flash, 477 tasks). Neither change in resolution was significant. The comparisons had 80% power for a 4.5-point difference and 83% for a 5-point one. The three edits differ in library and setup, so they do not rank the fixes. The authors advise comparing an edited library with the original on the same tasks, including effort and unintended behavior, before adopting it ([arXiv:2612.26833v1](https://arxiv.org/abs/2612.26833v1)).
+
 ## Why It Works
 
 Under progressive disclosure the agent makes two decisions from different information, and each responds to a different fix. Selection happens on a name and a one-line description, which makes it a semantic matching problem over the library. That is why preloading the body mainly improves selection, and why skills with abstract names gain most from it while "keyword-rich names gain little or reverse." Procedure-following happens afterwards with the body already in context, so it is an instruction-following problem over a conjunction of steps that preloading leaves untouched. Once both modes trigger, "the SU gap becomes small" ([arXiv:2608.04828v1](https://arxiv.org/abs/2608.04828v1)). The boundary ordering follows the same shape. A prohibition is one constraint the agent either violates or does not, while a procedure loses points whenever any single step is dropped, which is the [instruction compliance ceiling](../instructions/instruction-compliance-ceiling.md) acting inside a skill file.
@@ -62,6 +76,7 @@ Under progressive disclosure the agent makes two decisions from different inform
 - Write the constraints you care about as explicit prohibitions, which are honored more reliably than steps.
 - Put out-of-scope cases in the eval set, because trigger rate and restraint pull against each other.
 - Re-measure per harness. The benchmark publishes no author-facing recommendations, so treat all of the above as inference from its measurements.
+- Passing all three gates does not show the checks cover the task. On multi-requirement tasks, trial a requirement-tracking step and weigh any gain against the extra tool calls.
 
 ## Related
 

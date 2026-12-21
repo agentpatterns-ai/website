@@ -1,7 +1,7 @@
 ---
 title: "Batched Context Eviction for Cache Reuse"
 term: "Batched Context Eviction"
-description: "Trimming an agent's history every step leaves the whole history uncacheable. Evict in large batches instead, once you have confirmed you must evict at all."
+description: "Trimming an agent's history every step leaves the whole history uncacheable. Evict in large batches instead, timed by budget or by what stale tool results cost to keep."
 aliases:
   - batched history pruning
   - batch screenshot pruning
@@ -21,9 +21,9 @@ Batched context eviction cuts old observations out of an agent's conversation hi
 
 ## First check whether you must evict at all
 
-An append-only history is the cheaper policy where the budget covers the task. Asana's 144-run study of its StackAI browser agent ran a 12-run follow-up that kept every screenshot, and reports "[c]ost per call was 1.2x lower than the best condition on Model B and GPT-6.1 Sol, and about 5% lower on Model C" ([Asana](https://asana.com/inside-asana/cut-browsers-agent-cost)). Not evicting at all is the limit case of batching, where the prefix stops moving entirely.
+An append-only history can be the cheaper policy where the budget covers the task. Asana's 144-run study of its StackAI browser agent ran a 12-run follow-up that kept every screenshot, and reports "[c]ost per call was 1.2x lower than the best condition on Model B and GPT-6.1 Sol, and about 5% lower on Model C" ([Asana](https://asana.com/inside-asana/cut-browsers-agent-cost)). Not evicting at all is the limit case of batching, where the prefix stops moving entirely.
 
-Batching is for when the history will outgrow its budget. Asana names the three conditions: "Pruning still matters for long tasks, small context windows and more expensive cache reads" ([Asana](https://asana.com/inside-asana/cut-browsers-agent-cost)).
+Batching is needed when the history will outgrow its budget. Asana names the three conditions: "Pruning still matters for long tasks, small context windows and more expensive cache reads" ([Asana](https://asana.com/inside-asana/cut-browsers-agent-cost)).
 
 ## Why it works
 
@@ -32,6 +32,25 @@ A prompt cache keys on an exact prefix, so reuse extends only as far as the firs
 At a per-step cadence the divergence point resets on every call, so the cache is written and rarely read. That makes caching the history actively worse than leaving it uncached. In Asana's words: "Without batch pruning, caching the history at the larger budget cost more than not caching it on three of four models: the cache was continually rewritten and rarely read" ([Asana](https://asana.com/inside-asana/cut-browsers-agent-cost)).
 
 The rule is not specific to one provider. Anthropic documents the same hierarchy: "Changes at each level invalidate that level and all subsequent levels." Its invalidation table also lists image add/remove as invalidating the message cache, which is the screenshot-eviction case ([Anthropic prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
+
+## When to sweep stale tool results
+
+A budget is not the only reason to evict. A stale tool result costs a cache read on every call it stays. Stubbing it (a sweep) recomputes everything after the first stub. LazySweep, from Jia et al., weighs one against the other before each call ([arxiv 2612.28038v1](https://arxiv.org/abs/2612.28038v1)):
+
+1. Start at the oldest stale result with no stub.
+2. For each stale result with no stub from there on, multiply the tokens a stub would free by the calls it has sat stale, counting this one. Add the products.
+3. Count all the older history you would keep from that point, stubs included. Multiply by κ − 1, where κ is the price of a recomputed token over a cached one.
+4. If step 2 is at least step 3, stub them all. Otherwise repeat from the next stale result with no stub.
+
+The authors replayed 7,215 recorded sessions, marking a result stale 10 calls after it arrived. These are not live runs. Across seven price ratios, the rule's input cost per trace set stayed within 6.8% of the best schedule computable in hindsight. A fixed schedule tuned for each ratio on the other trace sets was up to 13.5% above that best. Under the rule, single sessions ran up to 35.8% above that best ([arxiv 2612.28038v1](https://arxiv.org/abs/2612.28038v1)).
+
+Against never editing, at a 12.5× price ratio, the rule cut input cost by up to half on long coding sessions. On short research sessions it cost 1.6% more. At a 10× cache discount or more, the authors advise leaving sessions of a few dozen calls unedited ([arxiv 2612.28038v1](https://arxiv.org/abs/2612.28038v1)).
+
+The study's limits ([arxiv 2612.28038v1](https://arxiv.org/abs/2612.28038v1)):
+
+- Live runs covered two open models on two Python repositories. An unplanned pooling of five runs ruled out a solve-rate loss above 2 points against sweeping every step or only on overflow.
+- The price model assumes the cache lasts the session. When a shared engine evicted prefixes under memory pressure, sweeping at every step finished first.
+- After an idle gap that loses the cache, a sweep is free. The study's traces do not cover such gaps.
 
 ## When this backfires
 
@@ -53,7 +72,8 @@ The headline figure carries a different baseline. That same $0.47 run is "76x ch
 
 ## Key Takeaways
 
-- Measure whether the history ever exceeds its budget before designing an eviction policy. If it does not, raise the budget and evict nothing.
+- Measure whether the history ever exceeds its budget before designing an eviction policy. If it does not, sessions run only a few dozen calls, and cached tokens cost a tenth or less, evict nothing.
+- In long sessions on a cache that lasts, sweep stale tool results once the cache reads spent keeping them reach the premium for recomputing what a sweep retains.
 - Turning on history caching without changing a per-step eviction cadence raised cost on three of four models Asana tested. Ship the two changes together or neither.
 - Instrument the call at which your own history first trims, per model, and set the batch size from that. Asana measured that call at 10 on one model and 64 on another.
 - Caps on steps, tokens, and cost per run stay necessary. A batch policy bounds cache churn, not run length.

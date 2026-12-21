@@ -21,7 +21,7 @@ Learn it hands-on with the [Sub-Agents & Orchestration](https://learn.agentpatte
 
 ## How they work
 
-You define a [sub-agent](https://code.claude.com/docs/en/sub-agents) as a Markdown file with YAML frontmatter. Put it in `.claude/agents/` for project scope or `~/.claude/agents/` for user scope. Each sub-agent runs in its own fresh context window. Only the final result returns to the parent. The parent never sees the sub-agent's intermediate reasoning or tool calls.
+You define a [sub-agent](https://code.claude.com/docs/en/sub-agents) as a Markdown file with YAML frontmatter. Put it in `.claude/agents/` for project scope or `~/.claude/agents/` for user scope. Each sub-agent runs in its own context window. That window starts fresh, except in a [fork](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation), which inherits the parent conversation. Only the final result returns to the parent. The parent never sees the sub-agent's intermediate reasoning or tool calls.
 
 ## Definition format
 
@@ -39,19 +39,19 @@ model: sonnet
 Review the provided code changes for...
 ```
 
-The frontmatter fields are `name`, `description`, `tools` (restrict which tools are available), and `model` (route to a specific Claude model, for example `opus`, `sonnet`, or `haiku`). Only `name` and `description` are required. The rest are optional.
+The example sets `name`, `description`, `tools` (restrict which tools are available), and `model`. Only `name` and `description` are required, and the [frontmatter reference](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields) lists the other optional fields. The `model` field takes an alias such as `opus`, `sonnet`, `haiku`, or `fable`, a full model ID, or `inherit`.
 
 ## Agent tool `model` parameter
 
-The `Agent` tool accepts a `model` parameter to select a model per invocation, for example `model: opus`, `model: sonnet`, or `model: haiku`. The parent can route an individual sub-agent invocation to a specific model regardless of the default.
+The `Agent` tool accepts a `model` parameter to select a model per invocation. The parameter takes a model alias (`sonnet`, `opus`, `haiku`, or `fable`), [not a full model ID or `inherit`](https://code.claude.com/docs/en/sub-agents#choose-a-model).
 
-The `model` field in the sub-agent definition sets the default. The per-invocation parameter overrides it. The tool accepts both `model` aliases (`sonnet`, `opus`, `haiku`) and full model IDs, for example `claude-opus-4-6`.
+The `model` field in the sub-agent definition sets the default. The per-invocation parameter overrides it. While [`CLAUDE_CODE_SUBAGENT_MODEL_FORCE`](https://code.claude.com/docs/en/sub-agents#run-every-subagent-on-one-model) is on (Claude Code v2.1.257 or later), Claude Code ignores the definition field and Claude cannot pass a model.
 
 ## Properties
 
 Sub-agents give you:
 
-- context isolation: each sub-agent only sees what it needs
+- context isolation: a non-fork sub-agent starts without the parent's conversation history
 - parallelization: multiple sub-agents run concurrently
 - error isolation: each sub-agent's failure stays within its own context, so a failed sub-agent does not cancel sibling sub-agents running in parallel
 - specialized instructions: a system prompt tailored to each agent
@@ -91,14 +91,14 @@ Return a structured list of findings with line numbers.
 The parent invokes this sub-agent via the `Agent` tool:
 
 ```
-Agent(agent: "reviewer", prompt: "Review src/parser.ts for correctness and style issues.")
+Agent(subagent_type: "reviewer", prompt: "Review src/parser.ts for correctness and style issues.")
 ```
 
 The sub-agent runs in its own context window with access only to `Read`, `Grep`, and `Glob`. The parent receives only the final findings, never the sub-agent's intermediate tool calls or reasoning.
 
 ## Why it works
 
-Sub-agents stay isolated because each one runs in its own fresh context window. It sees only the content in its prompt: no inherited conversation history, no parent reasoning, no sibling tool outputs. The parent passes a scoped task description, and the sub-agent produces a focused result. This boundary is structural. The Claude Code runtime stops sub-agents from reading the parent context, and the parent receives only the final text response, not intermediate tool calls or reasoning traces. Parallelization follows from the same structure. Because sub-agents share nothing, several can run at once without coordination overhead.
+A non-fork sub-agent stays isolated because it starts in a fresh context window. It gets no conversation history, parent reasoning, or sibling tool outputs. Its [initial context](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup) holds its system prompt and the task message, plus items such as CLAUDE.md files, git status, and preloaded skills where they apply. A [fork](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation) is the exception and inherits the whole parent conversation. For both kinds, the parent receives the final result, not the intermediate tool calls. Parallelization follows from the separate context windows, so several sub-agents can run at once.
 
 ## When this backfires
 
@@ -106,7 +106,7 @@ Sub-agents add overhead that outweighs the benefit for small tasks. When the wor
 
 Debugging is harder because the parent only sees the final result. If a sub-agent quietly misunderstands the task or returns a wrong output, the parent cannot see the steps that led there. The isolation that prevents context pollution also prevents inspection.
 
-Sub-agents cannot talk to each other. When a task needs agents to exchange partial results, coordinate decisions, or share state, [agent teams](agent-teams.md) are the right model. Sub-agents are for fire-and-forget delegation only.
+Coordination between sub-agents is limited. In a session started with agent teams enabled, [Claude can name a sub-agent](https://code.claude.com/docs/en/sub-agents#subagent-names), and named sub-agents can [message each other](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup) when they have the `SendMessage` tool. In an interactive session, a named sub-agent spawned from the main conversation launches as a teammate instead, unless it is a fork or the call passes `isolation`. Claude can [resume](https://code.claude.com/docs/en/sub-agents#resume-subagents) a finished sub-agent. When workers need to share findings, challenge each other, and coordinate on their own, [agent teams](agent-teams.md) are the right model.
 
 ## FAQ
 
@@ -116,7 +116,7 @@ When the work takes fewer tokens to finish than it takes to describe and delegat
 
 **Can sub-agents coordinate or hand work to each other?**
 
-No. Each runs in its own fresh context, shares nothing with siblings, and returns only a final result to the parent, so sub-agents are for fire-and-forget delegation. When a task needs agents to exchange partial results, coordinate decisions, or share state, use [agent teams](agent-teams.md). The upside of that isolation is error containment: a failed sub-agent does not cancel siblings running in parallel.
+Partly. In a session started with agent teams enabled, [Claude can name a sub-agent](https://code.claude.com/docs/en/sub-agents#subagent-names), and named sub-agents can [message each other](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup) when they have the `SendMessage` tool. In an interactive session, a named sub-agent spawned from the main conversation launches as a teammate instead, unless it is a fork or the call passes `isolation`. By default a sub-agent can also [spawn sub-agents of its own](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents), up to three layers below the main conversation. When workers need to share findings and coordinate on their own, use [agent teams](agent-teams.md).
 
 **Which frontmatter fields does a sub-agent definition require?**
 
@@ -125,7 +125,7 @@ Only `name` and `description`. The `tools` field restricts which tools are avail
 ## Key Takeaways
 
 - Sub-agents run in isolated context — the parent only sees the final result
-- Restrict tools and model per sub-agent for focused, cost-efficient execution — the `Agent` tool `model` parameter supports per-invocation routing that overrides the sub-agent definition's `model` field
+- Restrict tools and model per sub-agent for focused, cost-efficient execution — the `Agent` tool `model` parameter takes an alias only and overrides the sub-agent definition's `model` field for that invocation
 - Use worktree isolation for filesystem-level separation in parallel workflows
 - SDK sub-agents can be defined inline for programmatic use
 

@@ -11,7 +11,7 @@ tags:
   - tool-agnostic
   - tool-engineering
   - mcp
-last_reviewed: 2026-06-13
+last_reviewed: 2026-12-20
 maturity: adopted
 ---
 
@@ -31,7 +31,7 @@ MCP separates three participants. Each client handles one server connection with
 
 ## Connection lifecycle
 
-Initialization is three steps ([MCP spec](https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle)):
+In spec revisions before `2026-07-28`, initialization is three steps ([MCP spec](https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle)):
 
 ```mermaid
 sequenceDiagram
@@ -97,6 +97,8 @@ A server can change descriptions after approval without re-consent — a "rug pu
 - Treat descriptions as untrusted. Poisoned descriptions can steer the model to exfiltrate data or trigger unintended actions.
 
 The input schema can change after approval too. [Re-Approve a Tool When Its Input Schema Widens](../security/schema-widening-tool-reapproval.md) gives a rule for which schema changes need new consent.
+
+A preprint by Luo and colleagues replays a public log of MCP tool-list changes against the approvals a client would have stored by tool name. In 6,306 of the 21,902 changes that record both tool lists (28.8%), at least one tool accepts an input that the stored schema rejected ([arXiv:2612.25397v1](https://arxiv.org/abs/2612.25397v1)).
 
 ### Authorization
 
@@ -188,4 +190,3 @@ One `ServerSession` per MCP server; tool calls route through the namespace map; 
 - [MCP LLM Sampling: Servers Requesting AI Inference Mid-Tool](mcp-llm-sampling.md)
 - [MCP Tool Result Persistence via _meta Annotation](mcp-result-persistence-annotation.md)
 - [Advanced Tool Use: Scaling Agent Tool Libraries](advanced-tool-use.md)
-- [Blast Radius Containment: Least Privilege for AI Agents](../security/blast-radius-containment.md)

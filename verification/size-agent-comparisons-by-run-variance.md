@@ -10,7 +10,7 @@ tags:
 aliases:
   - run-to-run variance sizing
   - repeat-run sample sizing for agent comparisons
-last_reviewed: 2026-09-30
+last_reviewed: 2026-12-20
 maturity: emerging
 ---
 
@@ -31,6 +31,8 @@ Three consequences follow from that spread:
 - The agent ranking reversed between two models. The authors flag this as "a pattern to test" and not a finding, because they noticed it after the data were in ([arXiv:2609.33812v1](https://arxiv.org/abs/2609.33812v1), Section 4.6).
 
 An independent study reached the same shape of result with pass/fail scoring on SWE-bench Verified. Across 60,000 trajectories, "single-run pass@1 estimates vary by 2.2 to 6.0 percentage points depending on which run is selected", with SDs above 1.5 percentage points at temperature 0 ([arXiv:2602.07150v3](https://arxiv.org/abs/2602.07150v3)).
+
+A Google Developers post reports the spread for one skill: "Across 20 measurements of the same unchanged skill on the 89 tasks of Terminal-Bench 2.0, the pass rate ranged from about 47% to 68%, so one run could not rank two candidates" ([Self-evolving AI in practice: six emerging enterprise patterns](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/)).
 
 ## How to apply it
 
@@ -64,7 +66,7 @@ An agent run is a long autoregressive loop. Bjarnason and colleagues found that 
 - Near-deterministic tasks. At temperature 0 on single-turn tool calling, reruns were nearly deterministic, and prompt-rewording SDs were 11 to 58 times the rerun SDs ([arXiv:2608.22331v1](https://arxiv.org/abs/2608.22331v1)). Repeat runs then measure the smaller noise. See [Audit the Noise Floor Before Trusting a Benchmark Gap](benchmark-noise-floor-audit.md).
 - Large gaps. If the candidates differ by several SDs, a few runs suffice. The paper's improvement over the starting code was 2.7 run-to-run SDs, and it found a cache failure in three runs ([arXiv:2609.33812v1](https://arxiv.org/abs/2609.33812v1), Table 9 and Sections 4.9 and 5.1).
 - Many-task suites. Averaging a three-run check across many of your own tasks answers a different question, and per-task SDs from one continuous-metric task do not transfer to pass/fail suites.
-- Gaps that do not matter. If two configurations sit within one SD, delivered quality barely differs. Choose on cost, compliance, and ergonomics rather than spend tens of runs per arm.
+- Gaps below your decision threshold. Decide before you run how large a quality gain would change your choice. Do not spend runs on a smaller gap. Choose on cost, compliance, and ergonomics.
 - Pinned or self-hosted models. The measured variance includes hosted-endpoint drift: "We measured systems as deployed, through hosted endpoints whose builds, load and routing we did not pin and could not have held constant." The authors count that variation as part of what they report ([arXiv:2609.33812v1](https://arxiv.org/abs/2609.33812v1), Section 5.4).
 - One task, one dataset. The authors write: "One task. Everything here comes from one tabular prediction task with one dataset." The phenomena may appear elsewhere, but their sizes may not ([arXiv:2609.33812v1](https://arxiv.org/abs/2609.33812v1), Section 5.4).
 

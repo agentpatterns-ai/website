@@ -78,4 +78,5 @@ When the human replies "auto accept", the agent applies every PROPOSE FIX in one
 - [Critic Agent Pattern: Dual-Model Plan Review](../patterns/agent-design/critic-agent-plan-review.md) — approve-or-reject gating, with structured feedback to the planner
 - [The Yes-Man Agent](../patterns/anti-patterns/yes-man-agent.md) — the opposite failure, where the agent accepts every request
 - [Capturing Dismissal Reasons for Agent Review Findings](dismissal-reason-capture.md) — a closed vocabulary for human dismissals
+- [Check That a Review Warning Applies Before Fixing It](warning-applicability-before-fix.md) — the applicability verdict that comes before a fix or a contest
 - [LLM Code Review Overcorrection](../patterns/anti-patterns/llm-review-overcorrection.md) — reviewers that flag correct work
