@@ -137,6 +137,7 @@ nav:
       - self-state-update-boundary.md
       - authority-confusion-untrusted-context.md
       - authorization-continuity-across-agent-mutation.md
+      - authorization-drift-policy-updates.md
       - blast-radius-containment.md
       - centrally-provisioned-mcp-servers.md
       - constraint-substrate-scalable-oversight.md

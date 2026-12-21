@@ -1,7 +1,7 @@
 ---
 title: "Slopsquatting: Hallucinated Package Names as a Supply-Chain Vector"
 term: "Slopsquatting"
-description: "Coding LLMs hallucinate package names at 5.2% (commercial) to 21.7% (open-source); 43% of those names persist across re-runs, making them enumerable. Attackers register the persistent names and wait for an agent install."
+description: "Coding LLMs invent nonexistent package names. Five 2026 frontier models still did so in 3.6% to 5.0% of package mentions, so keep the install gate."
 tags:
   - security
   - tool-agnostic
@@ -39,7 +39,21 @@ Spracklen et al. ran 576,000 code generations across 16 LLMs in Python and JavaS
 
 The 43% persistence number is load-bearing — it is what makes the attack economic. Random per-call hallucinations would be unexploitable; a stable hallucination prior turns "predict what the model recommends next" into a tractable enumeration problem.
 
-A 2026 re-evaluation of the same benchmark against the current frontier-model cohort reports that package-hallucination rates have fallen but not closed, confirming the original figures still describe an open surface ([arXiv:2605.17062](https://arxiv.org/abs/2605.17062)).
+## Upgrading the model does not close it
+
+A newer model still invents package names that an attacker can register. Churilov re-ran the Spracklen prompts on Claude Sonnet 4.6, Claude Haiku 4.5, GPT-5.4-mini, Gemini 2.5 Pro and DeepSeek V3.2 ([arXiv:2605.17062v4](https://arxiv.org/abs/2605.17062v4)). Hallucinated names were 3.6% to 5.0% of package mentions. That is the level of 2024's commercial models, and the open-weight gap seen in 2024 has disappeared. The cohort holds one open-weight model, and the author limits the finding to the frontier.
+
+Yang and Nikiforakis compared 15 pairs of adjacent releases across the Llama, Gemma, Qwen, GPT, Claude and Gemini families on seven prompt sets ([arXiv:2612.29676v1](https://arxiv.org/abs/2612.29676v1)). A release's rate is the share of prompts whose response names at least one package absent from PyPI:
+
+| Prompt sets | Comparisons | Newer lower | Newer higher | Same |
+|---|:---:|:---:|:---:|:---:|
+| All seven | 105 | 54 (51.4%) | 47 (44.8%) | 4 |
+| Four that supply no library name | 60 | 34 | 25 | 1 |
+| Three that supply a misspelled or made-up name | 45 | 20 | 22 | 3 |
+
+Newer releases come out slightly ahead when the model picks the package itself. The direction still depends on the pair: the upgrade from gpt-4.1-mini to gpt-5-mini raised the rate on all seven sets, and the next one to gpt-5.4-mini lowered it on all seven ([v1](https://arxiv.org/abs/2612.29676v1)). The prompts come from earlier studies and were designed to trigger hallucinations or had already done so. Reasoning was off or at its lowest level, and only `pip install` names were checked.
+
+An upgrade also changes which names appear. Pooled over the 15 pairs, 471 of the 13,355 names that older releases hallucinated on their own reappeared in the next release, or 3.5% ([v1](https://arxiv.org/abs/2612.29676v1)). One release, qwen3.5:27b, wrote 9,646 of those names. For the other 14 older releases, the share ranged from 2.7% to 30%. A registered name pays off only while your release keeps generating it.
 
 ## Why it works
 
@@ -66,7 +80,12 @@ graph LR
 
 In December 2023, Bar Lanyado at Lasso Security registered `huggingface-cli` on PyPI as an empty, benign artifact after observing that LLMs repeatedly recommended that name in place of the real `huggingface-hub` tool. Within three months it received more than 30,000 authentic downloads and was pulled into the README of Alibaba's `GraphTranslator` project as an install dependency ([The Register, March 2024](https://www.theregister.com/2024/03/28/ai_bots_hallucinate_software_packages/)). The payload was deliberately benign, but the result confirmed that a hallucinated name on a public registry will be installed at scale — by humans and, transitively, by build pipelines reading agent output.
 
-As of late 2025 no in-the-wild slopsquatting malware campaign is confirmed, though researchers have flagged packages whose names match the pattern where intent cannot be proven ([Wikipedia](https://en.wikipedia.org/wiki/Slopsquatting)). The threat status is documented proof of concept plus measurement, not incident loss.
+As of late 2025 no in-the-wild slopsquatting malware campaign was confirmed, though researchers had flagged packages whose names match the pattern where intent cannot be proven ([Wikipedia](https://en.wikipedia.org/wiki/Slopsquatting)).
+
+Two later registry studies found hallucinated names that someone had since registered:
+
+- Churilov counted 25 of 2,282 hallucinated PyPI and npm names registered within about six months, judged from registry metadata. One was registered with malware and removed by npm ([arXiv:2605.17062v4](https://arxiv.org/abs/2605.17062v4)). The author infers no intent from registrations, because researchers and defenders also reserve names.
+- Yang and Nikiforakis found 241 PyPI names registered after the release of a model that generated them, 219 of them holding unrelated packages. They found no malicious code in the latest versions ([arXiv:2612.29676v1](https://arxiv.org/abs/2612.29676v1)).
 
 ## Closing the vector
 
@@ -139,7 +158,8 @@ Same shape as the LLM-pinned-CVE finding: a measurement-grounded threat that ord
 
 ## Key Takeaways
 
-- 5.2%-21.7% of LLM-recommended package names do not exist in any public registry; 205,474 unique fabricated names found across 16 models and 576,000 generations ([arXiv:2406.10279](https://arxiv.org/abs/2406.10279v3))
+- In the 2024 cohort, commercial models averaged 5.2% and open-source models 21.7% nonexistent package names, with 205,474 unique names across 16 models and 576,000 generations ([arXiv:2406.10279](https://arxiv.org/abs/2406.10279v3))
+- Keep the install gate after a model upgrade: the newer release had a lower hallucination rate in 54 of 105 comparisons and a higher one in 47, on prompts chosen to trigger hallucinations ([arXiv:2612.29676v1](https://arxiv.org/abs/2612.29676v1))
 - 43% of hallucinated names reappear identically across 10 re-runs of the same prompt — that persistence is what makes the attack economic; an attacker enumerates them by re-prompting at scale
 - 48.6% of hallucinated names are Levenshtein distance ≥6 from any real package, so PyPI/npm typosquat detectors miss the bulk of the surface — defenses must verify existence, not edit distance
 - Lanyado's `huggingface-cli` PoC was downloaded >30,000 times in three months and referenced by Alibaba's GraphTranslator README — a hallucinated name registered on a public registry is installed at scale even when the payload is benign ([The Register](https://www.theregister.com/2024/03/28/ai_bots_hallucinate_software_packages/))
@@ -161,7 +181,8 @@ Same shape as the LLM-pinned-CVE finding: a measurement-grounded threat that ord
 
 - [arXiv:2406.10279](https://arxiv.org/abs/2406.10279) — Spracklen et al., USENIX Security 2025: "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs"
 - [arXiv:2501.19012](https://arxiv.org/abs/2501.19012) — Krishna et al., "Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities" — HumanEval inversely correlates with hallucination rate
-- [arXiv:2605.17062](https://arxiv.org/abs/2605.17062) — 2026 frontier-model cohort re-evaluation of package-hallucination rates, refreshing the USENIX Security 2025 figures
+- [arXiv:2605.17062v4](https://arxiv.org/abs/2605.17062v4) — Churilov, "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort"; v4 supersedes the numbers in versions 1–3
+- [arXiv:2612.29676v1](https://arxiv.org/abs/2612.29676v1) — Yang and Nikiforakis, "Newer Models, Same Mistakes: Measuring Package Hallucination Across Successive Language Model Releases"
 - [Wikipedia — Slopsquatting](https://en.wikipedia.org/wiki/Slopsquatting) — term origin (Seth Larson, Python Software Foundation), current exploitation status
 - [The Register — AI bots hallucinate software packages and devs download them (March 2024)](https://www.theregister.com/2024/03/28/ai_bots_hallucinate_software_packages/) — Bar Lanyado `huggingface-cli` PoC
 - [OWASP GenAI LLM Top 10 — LLM09:2025 Misinformation](https://genai.owasp.org/llm-top-10/) — the taxonomic anchor; package hallucination is the canonical example

@@ -68,7 +68,7 @@ Per-agent assessment remains a complementary signal — agent merge rates range 
 ## Related
 
 - [Agent PR Volume vs. Value](agent-pr-volume-vs-value.md) — per-agent merge-rate gaps the repo-level lens complements
-- [Agent-Authored PR Integration](agent-authored-pr-integration.md) — PR-level collaboration signals (the within-repo variance)
+- [Agent-Authored PR Integration](agent-authored-pr-integration.md) — PR-level collaboration signals
 - [CRA-Only Review and the Merge Rate Gap](cra-merge-rate-gap.md) — reviewer composition as a per-repo policy variable
 - [Tiered Code Review](tiered-code-review.md) — risk-aware review routing applied at the PR level
 - [Agent-Generated Code Maintenance Asymmetry](agent-code-maintenance-asymmetry.md) — downstream repo-level cost of agent-authored files

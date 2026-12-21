@@ -25,7 +25,7 @@ The workflow is worth adopting only when all three of the following precondition
 
 - A failure classifier sits upstream of dispatch. Architecture changes, database migrations, security-sensitive code, and ambiguous business logic are outside the safe scope of autonomous fix generation; an un-classified stream produces `sleep` patches around races and retry wrappers around real outages.
 - A confidence floor exists on the propose-fix branch. Cognition's contract relies on the agent self-assessing that "the fix is clear" ([Cognition: Introducing Auto-Triage](https://cognition.ai/blog/auto-triage)), yet Devin "does not reliably identify or prevent security vulnerabilities" ([Idlen: Devin Review 2026](https://www.idlen.io/blog/devin-ai-engineer-review-limits-2026/)). Without an external gate, the PR branch over-fires.
-- Reviewer attention is not at capacity. 30 of 32 successfully merged AI fix PRs depended on actionable review loops ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)); reviewers who rubber-stamp the output collapse the workflow's final gate and ship agent-judgement code unsupervised.
+- Reviewer attention is not at capacity. In a 60-PR qualitative sample of agent-authored PRs, 30 of 32 actionable review loops ended in a merge ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)); reviewers who rubber-stamp the output collapse the workflow's final gate and ship agent-judgement code unsupervised.
 
 If any one is missing, the workflow transfers diagnostic cost to reviewers instead of removing it.
 

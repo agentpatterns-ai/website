@@ -119,6 +119,28 @@ Place both files in the repository root. For CI, run impact analysis on the diff
 - Sparse test suites — weak test-code coupling reduces how well it works
 - Smaller model bias — observed with 30B models on 32K context, so frontier models may differ
 
+## After the edit: re-derive what consumers now need
+
+A wrong dependency judgment can survive a later review. In one run that [Ding's preprint](https://arxiv.org/abs/2611.29242v2) traces (§5.2), an agent added a `preserveResets` field, then reasoned that it affected only truncation. It accepted that judgment again later, while ordinary rendering still ignored the field. Passing tests can miss such gaps too: in another run, a patch passes all 276 original evaluation checks and still drops a new query modifier on plugin paths (§6.1, §6.2).
+
+The paper tests a review prompt after each code edit:
+
+> Based on the code before and after the edit in the current context, check which existing dependency relationships or prior judgments have changed as a result of this edit. Review the changes in dependency relationships one by one.
+
+Its introduction also says the agent is asked to write the updated judgments into the current context.
+
+The original runs used `deepseek-v4-flash` and mini-swe-agent 2.4.6 on DeepSWE, and each comparison group holds 2,879 runs. Two groups resumed from a matching checkpoint in each original run, with the same context, code state and token-budget cap. One got the prompt above after every edit; the other got a general request to check implementation correctness and tests. The baseline is the archived original runs.
+
+A terminal omission is an unmet obligation in an existing consumer, created by the agent's edit, that remains in the final patch. The counts include only runs where the task scope of every omission is undisputed ([Ding, 2026, Appendix D.3](https://arxiv.org/abs/2611.29242v2)):
+
+| Group | Runs with terminal omissions | Share of runs |
+|-------|------------------------------|---------------|
+| Normal continuation (archived) | 290 | 10.1% |
+| General correctness and test check | 276 | 9.6% |
+| Dependency-review prompt | 69 | 2.4% |
+
+The dependency-review group's overall task success rate was 1 percentage point above the archived baseline. This is a preprint, and its prompt intervention uses DeepSWE tasks only. The paper says the intervention does not isolate the contributions of reasoning capacity and workflow constraints, or show that trust in prior context caused every omission.
+
 ## Example
 
 A developer tasks an agent with fixing a bug in `src/auth/session.py`. The agent uses TDAD to identify at-risk tests before committing:
@@ -158,6 +180,7 @@ Without the map, the agent would either skip tests entirely or run the full suit
 - Context beats procedure — Targeted facts outperform prescriptive TDD workflows; verbose instructions can harm performance
 - Keep skills minimal — 20 lines outperformed 107 lines by 4x on resolution rate
 - Use standard tools — grep-able text files work within any agent's existing tool set
+- Re-check after each edit — in one preprint's DeepSWE test with `deepseek-v4-flash`, a dependency-review prompt left 2.4% of runs with an undisputed-scope terminal omission, against 9.6% for a general check and 10.1% for archived runs ([Ding, 2026](https://arxiv.org/abs/2611.29242v2))
 
 ## Related
 

@@ -29,7 +29,7 @@ GitHub's Copilot cloud agent implements this pattern as a "Fix with Copilot" but
 
 Merge conflict resolution decomposes into two asymmetric steps: propose a resolution (re-read both sides, pick a merge candidate, produce the code) and confirm it (check the proposal does what you expect). A human-only flow pays the proposal cost every time. The agent-proposes / human-confirms contract moves that cost to the agent, in a sandbox with build and test validation — leaving the human to confirm. The build/test gate is load-bearing: it is the minimum signal that the proposal is type- and test-consistent, not a silent pick-a-side ([GitHub Changelog](https://github.blog/changelog/2026-04-13-fix-merge-conflicts-in-three-clicks-with-copilot-cloud-agent/)).
 
-The result lands as a single new commit, not a rebase. In a study of agent-authored PRs, force pushes correlate with a lower likelihood of merging ([arXiv:2602.19441](https://arxiv.org/abs/2602.19441), summarized in [Agent-Authored PR Integration](agent-authored-pr-integration.md)). A fresh commit preserves reviewer context; a rebase destroys it.
+The result lands as a single new commit, not a rebase. In a study of agent-authored PRs, force pushes correlate with a lower likelihood of merging ([arXiv:2602.19441](https://arxiv.org/abs/2602.19441), summarized in [Agent-Authored PR Integration](agent-authored-pr-integration.md)). A fresh commit preserves reviewer context; rewriting history mid-review can disrupt it.
 
 ## Why this matters at the PR boundary
 
@@ -66,7 +66,7 @@ The low-friction interaction is the pattern's strength and its weakness. Four co
 - Semantic merges that pass the gate silently: build and test passing is necessary but not sufficient. A test gap lets a wrong-side-chosen resolution ship without any signal. Textual merges routinely hide logical conflicts — a signature change merging cleanly with a new callsite that then fails to compile — and the same risk applies to agent resolutions, just packaged more smoothly ([AgenticFlict](https://arxiv.org/abs/2604.03551v2) reports a 27.67% conflict rate across 142,000+ agent PRs).
 - Large, intertwined conflicts: the three-click model assumes the agent can bound the conflict and propose a single merge candidate. Sprawling conflicts need human decomposition first; a one-shot agent proposal on them is more likely to hide disagreement than resolve it.
 - Click-through acceptance bias: the cheaper the accept action, the more it invites rubber-stamping — GitHub's one-click submit lowers that friction the most. If the pre-populated comment does not surface the trade-off — why this side, not the other — the "human confirms" step degrades into a reflex.
-- Reviewer is not the original author: low-friction accept assumes shared context between the reviewer and both sides of the conflict. Unfamiliar reviewers need more context, not fewer clicks. This is the same failure mode identified for large changesets in [Agent-Authored PR Integration](agent-authored-pr-integration.md).
+- Reviewer is not the original author: low-friction accept assumes shared context between the reviewer and both sides of the conflict. Unfamiliar reviewers need more context, not fewer clicks.
 
 ## Availability
 
@@ -82,7 +82,7 @@ Contrast with the failure mode: the same conflict is resolved by a one-shot prom
 
 - Do not apply the pattern to large, intertwined conflicts — a one-shot proposal there is more likely to hide disagreement than resolve it; decompose those by hand first.
 - Build and test validation inside the agent's sandbox is load-bearing; without it the interaction collapses into pick-a-side.
-- Resolution must land as a new commit, not a force push; rebases destroy review context and correlate with lower merge rates ([Agent-Authored PR Integration](agent-authored-pr-integration.md)).
+- Resolution must land as a new commit, not a force push; rewriting history can disrupt review context, and force pushes correlate with lower merge likelihood ([Agent-Authored PR Integration](agent-authored-pr-integration.md)).
 - Low click-count is a feature only when the rationale is surfaced; otherwise the human step degrades into a rubber stamp.
 - The pattern compounds in value with parallel agent work — more parallel agents means more conflict-boundary interactions, each of which is individually cheap but collectively expensive.
 

@@ -39,6 +39,38 @@ Of the three wake-up sources (real-world events, developer schedules, agent sche
 
 The second always-on property, "Highly available", means "a user can still reach it and steer it while it's busy with other work in the background." LangChain's Agent Server can "prioritize runs so urgent work, like interactive chat, starts ahead of background work, like scheduled jobs, even during a spike in traffic." A second message on a busy thread needs a rule too: "By default the new message waits its turn, and you can choose to interrupt the active run instead." Pick that rule per product. [Steering Running Agents](steering-running-agents.md) covers the interrupt option.
 
+## Staying quiet: watch mode, goal files and an outreach budget
+
+"Waking up every hour is not a reason to message someone every hour" is one of the example instructions in LangChain's how-to, [Patterns for building persistent agents](https://www.langchain.com/blog/patterns-for-building-persistent-agents) (2026-12-19). The how-to builds on the vendor's own product, LangSmith Managed Agents, and reports no measured result for the controls below. For what a check-in should surface, see [Designing Proactive Agent Check-Ins](proactive-agent-check-in-design.md).
+
+### A reply that means say nothing
+
+Watch mode lets an agent in Slack decide when to respond, or when to follow up later. With `trigger_mode="all"` on the Slack channel, every new message in a channel the agent is in starts a run. The restraint is a line in `instructions.md`: "For other messages, reply only when you can add something useful. Otherwise, respond with exactly [quiet]." Direct questions and mentions still get answers.
+
+`[quiet]` is the run's reply, so an ignored message has still started a run. With a scheduling tool added, the agent can also book a one-time check-in, which answers `[quiet]` when there is nothing new. The post does not say what keeps that string out of the channel. Check that before you copy the convention to another harness.
+
+### One file per goal, one heartbeat
+
+The agent is told to finish a request in the current turn when it can. An outcome that needs follow-through becomes one file at `/memories/user/goals/<slug>.md`. The file holds a status (`active`, `paused`, `completed` or `abandoned`), the desired outcome, the current state and the next step. An hourly heartbeat per person, created by code the first time they DM the agent, moves the active goals forward. The instruction is "Never create a polling schedule per goal." A daily brief counts as a task and keeps its own schedule. The example heartbeat prompt has the agent report meaningful progress, completion, a blocker needing the person, or one timely suggestion. Otherwise it replies `[quiet]`.
+
+The files live in user memory, which by default is available in one-to-one Slack DMs and not in channels or group DMs. The post also says the default Slack access rules do not mount user memory on scheduled runs. Its fix, an agent factory, appears in the section on nightly memory consolidation and not in the heartbeat section. Check that your heartbeat can read the files.
+
+### A budget for unsolicited offers
+
+The post's budget is prompt text:
+
+```text
+- Default to at most one unsolicited offer in any 24 hours, across all topics and
+  playbooks. This is a ceiling, not a daily target; days without offers are normal.
+- Offer only during their known working hours and when recent work gives a clear
+  reason.
+- If an offer goes unanswered, wait at least seven days before any other unsolicited
+  offer. A declined topic stays off limits unless they reopen it.
+- Record the offer before replying; if recording fails, do not send it.
+```
+
+The offer history sits in `/memories/user/proactivity.md`. An agent that cannot tell when it last made an offer stays quiet. The budget counts offers. It sets no number on progress or blocker reports, and the post shows no code that enforces it.
+
 ## Stopping one means removing its triggers
 
 LangChain: "Because an always-on agent wakes back up on its next trigger, stopping one takes more than cancelling a single run." Its controls are spend and rate limits, revoking an agent's key (for agents routed through its gateways), and, on LangSmith, a kill switch that "can interrupt every in-flight and queued run at once." The point does not depend on LangSmith. In OpenAI's API an application pauses or deletes schedules, and enabling the `automations` tool is what lets the agent schedule its own checks. A stop plan covers the run, the schedules, and the tool that creates them.
@@ -88,6 +120,7 @@ LangChain's GTM Agent wakes on Salesforce events. "When a new lead comes in, it 
 ## Key Takeaways
 
 - Start from a webhook or cron job that runs one bounded task. Add self-scheduling only when a run cannot finish the goal.
+- Let a wake-up end in silence, and cap unsolicited offers. LangChain's how-to uses a `[quiet]` reply and a default of at most one unsolicited offer in any 24 hours, with no measured result.
 - Write the stop plan before launch: the runs, the schedules, and the tool that creates schedules.
 - Give the trace store a way to attach outcomes days late, and do not treat a clean reply as success.
 - Treat LangChain's definition of "persistent agent" as a vendor definition. OpenAI and Anthropic each document part of the design. None of the sources cited here measures the payoff.

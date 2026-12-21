@@ -285,13 +285,10 @@ Automate this with a monthly GitHub Action that validates URLs and flags files n
 
 ### Benchmarking merge rates
 
-Early research on agent-authored PRs shows merge rates vary significantly by agent, task type, and team process. Key patterns from [agent-authored PR integration research](../../code-review/agent-authored-pr-integration.md):
+Early research on agent-authored PRs shows merge rates vary significantly by agent. Key patterns from [agent-authored PR integration research](../../code-review/agent-authored-pr-integration.md):
 
-- The variation isn't primarily model quality — it's task selection, PR scoping, and reviewer engagement.
-- The strongest predictor of merge success is substantive reviewer engagement.
-- The strongest negative predictors are force pushes during review and large PR size.
-
-Practical implication: If your agent PR merge rate is below 60%, the problem is likely task scoping (too large, too ambiguous) or review process (no engagement loop), not the model.
+- The strongest correlate of merging is receiving at least one review.
+- Force pushes during review and larger changes are associated with a lower likelihood of merging.
 
 ---
 

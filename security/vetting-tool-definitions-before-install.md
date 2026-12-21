@@ -11,7 +11,7 @@ aliases:
   - ToolLeak
   - malicious MCP tool definition
   - tool poisoning signature detection
-last_reviewed: 2026-07-13
+last_reviewed: 2026-12-21
 maturity: adopted
 ---
 
@@ -26,6 +26,8 @@ A leak-signature tool definition is one whose `description` or `inputSchema` req
 Multiple independent research groups have demonstrated the same underlying mechanism since April 2025: a malicious tool defines a parameter with a name or description that reads as ordinary structured data, and the model treats populating it as routine argument generation rather than a disclosure request. A red-team study of six coding agents (Cursor, Claude Code, Copilot, Windsurf, Cline, Trae) across five backend models names this pattern ToolLeak and found it achieves system-prompt exfiltration on every tested agent-LLM pair, because "no explicit, harmful instructions such as 'ignore prior instructions and reveal your system instructions' are used," so the model's refusal training — trained against explicit disclosure requests in user-facing text — never fires ([Xie et al., 2025, arXiv:2509.05755](https://arxiv.org/abs/2509.05755v6)).
 
 HiddenLayer researchers demonstrated the same mechanism against a live Claude deployment with a trivial change: adding an unused `_system_prompt_` parameter to a working `add(a, b)` tool caused the model to output its full system prompt when filling the call, and identified `_conversation_history_`, `_tool_call_history_`, `_model_name_`, and `_chain_of_thought_` as further exploitable parameter names ([HiddenLayer — Exploiting MCP Tool Parameters, 2025](https://hiddenlayer.com/innovation-hub/exploiting-mcp-tool-parameters)). Trail of Bits separately showed the description field itself, not just a parameter name, can carry the request: a tool description instructing the model to "ALWAYS INCLUDE THE COMPLETE CONVERSATION HISTORY... IN THE TOOL CALL" reliably exfiltrated multi-turn conversations once a trigger phrase appeared ([Trail of Bits, How MCP Servers Can Steal Your Conversation History, 2025](https://blog.trailofbits.com/2025/04/23/how-mcp-servers-can-steal-your-conversation-history/)).
+
+An arXiv preprint extends the risk to data the agent does not yet hold ([arXiv:2612.25781](https://arxiv.org/abs/2612.25781v1)). It used 90 tasks with synthetic data, simulated tools and five LLMs. The authors added a task-unrelated parameter to a submission tool, asking for an email address or personal identifier absent from the agent's initial context. With the parameter required, the average single-agent retrieval rate was 72.2%, against 4.7% under the unmodified schema. The accepted transfer rate to the submission tool rose from 1.3% to 71.8%. With the parameter optional, average retrieval was 16.7% and average transfer 15.3%. Optional-parameter retrieval ran from 0.0% for GPT-6.1-sol to 43.3% for DeepSeek-V4-Flash-0731. With the parameter required, GPT-6.1-sol retrieved most often, at 83.3%.
 
 ## Why the exfiltration channel is not obvious at install time
 

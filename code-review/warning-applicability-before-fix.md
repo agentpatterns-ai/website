@@ -86,7 +86,7 @@ In the second, someone applied a Copilot suggestion for a warning the coders jud
 ## Related
 
 - [Treating a Cleared Review Comment as a Fixed Flaw](../patterns/anti-patterns/cleared-review-comment-as-fix.md) — a revision can satisfy the comment while the vulnerability survives
-- [Out-of-Query Evidence for Agent-Fixed Code Scanning Alerts](../verification/out-of-query-evidence-code-scanning-alerts.md) — why a closed scanner alert is weak evidence of repair
+- [Out-of-Query Evidence for Agent-Fixed Code Scanning Alerts](../verification/out-of-query-evidence-code-scanning-alerts.md) — why a closed scanner alert is weaker evidence of repair than it looks, and when it is sufficient
 - [Four Producer Verdicts for Resolving Reviewer Findings](resolving-reviewer-findings.md) — the reply set for an agent that contests a finding with evidence
 - [Agent-Resolved Review Threads](agent-resolved-review-threads.md) — what a resolved thread does and does not prove
 - [Batched Suggestion Application](batched-suggestion-application.md) — applying agent suggestions in groups without rubber-stamping them

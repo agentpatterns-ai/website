@@ -22,9 +22,9 @@ Outcome labels conflate three signals: whether the agent's output was viable, wh
 
 Five signals separate agent capability from workflow noise:
 
-- Review-loop completion — did the PR get at least one substantive review and converge in bounded rounds? Reviewer engagement is the strongest single merge predictor in a regression on 33,596 agent-authored PRs ([arXiv:2602.19441](https://arxiv.org/abs/2602.19441v1)).
+- Review-loop completion — did the PR get at least one review and converge in bounded rounds? Receiving at least one review is the strongest correlate of merging in a regression on 33,596 agent-authored PRs ([arXiv:2602.19441](https://arxiv.org/abs/2602.19441v1)).
 - Reviewer-commit involvement — did a human push commits onto the branch? 15.4% of merged agentic PRs were rescued this way, so counting them as agent successes overstates capability ([MSR 2026 entry](https://2026.msrconf.org/details/msr-2026-mining-challenge/15/Why-Are-Agentic-Pull-Requests-Merged-or-Rejected-An-Empirical-Study)).
-- Force-push count during review — the strongest negative merge predictor. Force pushes invalidate prior review context and signal instability ([arXiv:2602.19441](https://arxiv.org/abs/2602.19441)).
+- Force-push count during review — force pushes are consistently associated with lower merge likelihood, though squash or rebase policies sometimes require them. Rewriting history mid-review can disrupt shared understanding and raise the reviewer's coordination cost ([arXiv:2602.19441](https://arxiv.org/abs/2602.19441v1)).
 - Time-to-first-review and abandonment — workflow-driven closures dominate the 33.1% "no rationale" bucket. Check whether a PR reached a reviewer at all before you read its close as a capability signal.
 - Reviewer-mediation mode per agent — Copilot and Devin sit more often in reviewer-mediated workflows, and Codex and Cursor PRs typically merge with minimal interaction ([MSR 2026 entry](https://2026.msrconf.org/details/msr-2026-mining-challenge/15/Why-Are-Agentic-Pull-Requests-Merged-or-Rejected-An-Empirical-Study)). Compare agents in the same mode, not by aggregate rate.
 
@@ -63,7 +63,7 @@ Stratifying by interaction pattern surfaces a different story. Copilot and Devin
 ## Related
 
 - [Agent PR Volume vs. Value](agent-pr-volume-vs-value.md) — the outcome-rate view this page complements; per-agent acceptance rates and the productivity paradox
-- [Agent-Authored PR Integration](agent-authored-pr-integration.md) — the same interaction signals analyzed via logistic regression on 33,596 PRs; reviewer engagement as the strongest positive predictor
+- [Agent-Authored PR Integration](agent-authored-pr-integration.md) — review presence, time to first review, and force pushes in a logistic regression on 33,596 PRs; reviewer engagement as the strongest positive predictor
 - [CRA-Only Review and the Merge Rate Gap](cra-merge-rate-gap.md) — how reviewer composition shifts outcome rates by 23 points independent of code quality
 - [PR Description Style as a Lever](pr-description-style-lever.md) — a single configurable input that moves the interaction-pattern signals
 - [Tiered Code Review](tiered-code-review.md) — risk-routing framework that makes per-agent, per-task evaluation operationally useful
@@ -71,7 +71,7 @@ Stratifying by interaction pattern surfaces a different story. Copilot and Devin
 ## Sources
 
 - [MSR 2026 mining challenge — "Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study"](https://2026.msrconf.org/details/msr-2026-mining-challenge/15/Why-Are-Agentic-Pull-Requests-Merged-or-Rejected-An-Empirical-Study) — 11,048 closed agentic PRs; 717 manual inspections; introduces interaction-pattern evaluation
-- [arXiv:2602.19441](https://arxiv.org/abs/2602.19441v1) — Nachuma & Zibran (MSR 2026): logistic regression on 33,596 agent-authored PRs; reviewer engagement strongest positive predictor, force pushes strongest negative
+- [arXiv:2602.19441](https://arxiv.org/abs/2602.19441v1) — Nachuma & Zibran (MSR 2026): logistic regression on 33,596 agent-authored PRs; reviewer engagement strongest positive predictor; force pushes and larger changes associated with lower merge likelihood
 - [arXiv:2602.00164](https://arxiv.org/abs/2602.00164v1) — Alam et al.: 8,106 fix-related agentic PRs; 12 failure reasons dominated by duplicates and CI failures
 - [arXiv:2602.08915](https://arxiv.org/abs/2602.08915v2) — Pinna et al.: task-stratified analysis of 7,156 PRs; 16-point documentation-vs-features acceptance gap
 - [arXiv:2509.14745](https://arxiv.org/abs/2509.14745v3) — Watanabe et al.: 567 Claude Code PRs across 157 maintained OSS projects; 83.8% merge baseline counter-evidence

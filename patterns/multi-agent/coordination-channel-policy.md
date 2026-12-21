@@ -47,6 +47,18 @@ Direct messaging grows close to quadratically between two and eight agents; on t
 
 Filtering each run's message graph to the channels carrying a disproportionate share of traffic leaves 0 of 1,170 channels at eight agents on specification work, and 2 of 1,077 on pipeline work. In a sealed replication the flat and coordinator teams are level on success (p=0.75 under the mandatory file policy, p=0.53 under the permissive one) ([arXiv:2608.16801v1](https://arxiv.org/abs/2608.16801v1)). A role named in a prompt does not become a hub in the traffic. That is a claim about labels rather than orchestration: a lead agent holding dispatch control and synthesizing results is a different mechanism ([Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)), covered in [Orchestrator-Worker](orchestrator-worker.md).
 
+## Set workspace and stop rules apart from the channel
+
+Message richness, workspace sharing and stop rules are three separate choices. A Salesforce AI Research preprint tested them in coding swarms running in Codex CLI, with means over three runs ([arXiv:2612.31265v1](https://arxiv.org/abs/2612.31265v1)). Its authors conclude that how a swarm is organized "often matters more than how its agents talk". No experiment there crossed all three. Its channels also differ from the two above: pull-request (PR) threads, a shared Board and direct messages, with Full meaning all three.
+
+Restricting the channel changed little for the two frontier models on NL2RepoBench and ProgramBench. PR-only and PR + Board stayed within 3.1 percentage points (pp) of Full at one, four and eight agents, using the Agensh harness with separate workspaces. Terminal-Bench 2.1 (TB2.1) differed by model. GPT-6-Luna's PR + Board trailed Full by 8.3 pp at four agents and 10.4 pp at eight. GLM-5.3-Flash's restricted setups trailed by 6.3 to 7.3 pp at one agent, then matched or beat Full. The authors call the TB2.1 results noisy: only the reported eight-agent differences exceed one standard deviation of both setups. The smaller Qwen3.8-27B did gain from a richer channel in SimSwarm, the authors' lighter harness. Adding the Board at eight agents raised its score on all three of its benchmarks ([arXiv:2612.31265v1](https://arxiv.org/abs/2612.31265v1)).
+
+Sharing has a narrow meaning here. A shared workspace is one task container with a private Git worktree per agent, a separate one is a container per agent, and both integrate through PRs. These runs used SimSwarm with Full communication. At eight agents, sharing beat separate workspaces in five of six frontier model-benchmark settings but only two of six open-weight ones. GPT-6-Luna on ProgramBench reached 37.9% shared and 19.1% separate. GLM-5.3-Flash on TB2.1 went the other way, at 61.5% and 69.8%. The harness matters too. Agensh, which always separates workspaces, scored 42.8% for GPT-6-Luna on ProgramBench, above both SimSwarm setups ([arXiv:2612.31265v1](https://arxiv.org/abs/2612.31265v1)).
+
+SimSwarm "has no stopping rule, and every run lasts until the time limit." The authors added three rules to it: faster direct-message delivery, an instruction that only the first claimer writes each deliverable, and a completion vote. The vote ends a run once every active agent votes for the same main commit. With four GPT-6-Luna agents at medium reasoning effort, in a shared workspace, tokens per run fell by almost half on TB2.1 and by a third on NL2RepoBench. Task success and test pass rate did not differ significantly. An ablation on 14 TB2.1 tasks isolates the vote: without it, every run hit the time limit and tokens per run rose from 12.8M to 22.7M. The drawback is that 18% of vote-ended TB2.1 runs stopped on a failing commit, although extra time rarely fixed such runs ([arXiv:2612.31265v1](https://arxiv.org/abs/2612.31265v1)).
+
+Read that saving narrowly. Tokens count input and output, and about 96 to 97% of input tokens were cached. The paper gives no token counts for the channel setups, so it does not rank a stop rule against a channel on cost.
+
 ## When this backfires
 
 - Correctness binds instead of cost. On a long-horizon planning task a shared notebook cut hallucinated-detail errors by 18%, and an orchestrator cut errors by up to a further 13.5% within focused sub-areas ([arXiv:2508.12981v1](https://arxiv.org/abs/2508.12981v1)). Where hallucinated detail fails your runs, mandate the artifact whatever the shape.
@@ -70,6 +82,7 @@ The second runs a four-step pipeline: parse, validate, aggregate, format. Each s
 - Treat the result as a cost lever only. Nothing in it says a shared file makes the team's code more correct.
 - Quadratic-looking message growth is a one-time introduction round, and total messaging plateaus by sixteen agents as teams switch to broadcast.
 - Calling one agent the coordinator in its prompt produces no traffic hub and no measured success gain. Give it dispatch control if you want it to lead.
+- Set workspace and stop rules separately from the channel. In one Codex CLI study, three added rules, including a completion vote, cut tokens by a third to almost half against a swarm that could not stop early. Shared workspaces helped some model-benchmark settings and hurt others.
 
 ## Related
 

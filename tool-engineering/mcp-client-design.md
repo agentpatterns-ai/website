@@ -52,7 +52,9 @@ Shutdown differs by transport:
 | Transport | Shutdown sequence |
 |-----------|------------------|
 | stdio | Close stdin, wait for server exit, send SIGTERM, then SIGKILL |
-| Streamable HTTP | Send HTTP DELETE with session ID; closing the connection also signals termination |
+| Streamable HTTP (revisions `2025-03-26` to `2025-11-25`) | Send HTTP DELETE with session ID; closing the connection also signals termination |
+
+Revision `2026-07-28` removed protocol sessions, so a client has no session to delete. A server that supports only that revision should answer a DELETE with `405 Method Not Allowed`, and closing a response stream cancels that one request ([2026-07-28 Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)).
 
 ## Multi-server tool routing
 
@@ -71,11 +73,13 @@ Two approaches cut `tools/list` latency and tokens:
 
 ## Timeout and cancellation
 
-On timeout, send `notifications/cancelled` with the request ID, stop waiting, and log it. Progress notifications may reset the clock, so enforce a hard maximum to prevent stalling.
+On timeout, cancel the request, stop waiting, and log it. In spec revisions before `2026-07-28`, send `notifications/cancelled` with the request ID. A client must not cancel `initialize`, and in `2025-11-25` it must cancel a task-augmented request with `tasks/cancel` instead ([2025-11-25 cancellation](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation)). In `2026-07-28`, a Streamable HTTP client closes the request's response stream and no `notifications/cancelled` is expected, while a stdio client sends `notifications/cancelled` with the request ID ([2026-07-28 cancellation](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation)). Progress notifications may reset the clock, so enforce a hard maximum to prevent stalling.
 
 ### Health checks
 
-Either side can send `ping` to verify liveness. Multiple failures trigger reconnection or session reset. Keep ping frequency configurable, because aggressive pinging wastes resources.
+In spec revisions before `2026-07-28`, either side can send `ping` to verify liveness, and repeated failures may trigger a connection reset. Keep ping frequency configurable, because aggressive pinging wastes resources ([ping utility](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/ping)).
+
+Revision `2026-07-28` removed `ping` ([changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)). The proposal behind the change says any normal request already proves the server is alive. It leaves connection health to the transport: HTTP keep-alives, SSE comment lines, or the stdio process status ([SEP-2575](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2575-stateless-mcp.md)).
 
 ## Streamable HTTP session management
 
@@ -102,7 +106,16 @@ A preprint by Luo and colleagues replays a public log of MCP tool-list changes a
 
 ### Authorization
 
-OAuth 2.1 for remote servers: PKCE with S256, [Dynamic Client Registration (RFC 7591)](https://datatracker.ietf.org/doc/html/rfc7591), and [Resource Indicators (RFC 8707)](https://datatracker.ietf.org/doc/html/rfc8707) against confused-deputy attacks.
+OAuth 2.1 for remote servers: PKCE with S256, and [Resource Indicators (RFC 8707)](https://datatracker.ietf.org/doc/html/rfc8707) against confused-deputy attacks.
+
+For client registration, spec revisions [`2025-11-25`](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) and [`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration) say clients and authorization servers SHOULD support [Client ID Metadata Documents](../standards/oauth-client-id-metadata-documents.md) (CIMD). They MAY support Dynamic Client Registration (DCR, [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591)). `2026-07-28` also deprecates DCR: new implementations should use CIMD instead, and DCR remains for authorization servers without CIMD support.
+
+In both revisions, a client that supports every option SHOULD choose in this order:
+
+1. Pre-registered client information for the server, if the client has it.
+2. CIMD, if the authorization server metadata indicates `client_id_metadata_document_supported`.
+3. DCR as a fallback, if that metadata has a `registration_endpoint`.
+4. Otherwise, ask the user to enter the client information.
 
 ### Defense layers
 
@@ -142,7 +155,8 @@ OAuth 2.1 PKCE assumes a capable HTTP client. CLI or embedded agents may lack th
 - One client per server connection — each owns its lifecycle, capabilities, and transport state.
 - Cache `tools/list` and refresh on `notifications/tools/list_changed` or TTL; treat every description as untrusted.
 - Namespace tool names by server ID; apply priority routing only when collisions are real.
-- Pin OAuth 2.1 with PKCE S256, Dynamic Client Registration, and Resource Indicators for remote servers.
+- Pin OAuth 2.1 with PKCE S256 and Resource Indicators for remote servers.
+- Register with pre-registered credentials if you have them, then Client ID Metadata Documents where the authorization server supports them. Dynamic Client Registration is a fallback, deprecated in `2026-07-28`.
 - Track init success, `tools/list` latency, per-tool error rates, and registry token count — these expose degradation before users do.
 
 ## Example

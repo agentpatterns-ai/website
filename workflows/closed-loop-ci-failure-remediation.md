@@ -30,7 +30,7 @@ CI failure is the highest-signal first trigger to give a cloud coding agent. It 
 | Log-to-prompt sanitization at the dispatcher boundary | Job logs contain attacker-controlled output (assertion messages, third-party tool stdout); forwarding raw slices to the agent closes the indirect-prompt-injection surface documented for [Programmatic Cloud-Agent Dispatch](programmatic-cloud-agent-dispatch.md). |
 | Scope contract bounding the fix to the failing step | 15.3% of unmerged AI fix PRs were closed for "incorrect or incomplete fixes" and 18.1% for introducing new test failures ([arXiv:2602.00164](https://arxiv.org/html/2602.00164v1)); broad refactors compound that rate. |
 | Per-failure-key retry budget | Re-dispatching on the same failure stacks commits without convergence; without a circuit-breaker keyed on `(repo, failing_step)` the loop produces unbounded fix attempts. |
-| PR review gate that stays load-bearing | Reviewer engagement is the single strongest correlate of agent-PR merge; 30 of 32 successfully merged PRs involved actionable review loops ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)). |
+| PR review gate that stays load-bearing | Receiving at least one review is the strongest correlate of agent-PR merge. In a 60-PR qualitative sample, 30 of 32 actionable review loops ended in a merge ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)). |
 
 If any one is missing, the loop transfers diagnostic cost to the reviewer instead of removing it.
 
@@ -62,7 +62,7 @@ graph TD
 
 ## Why it works
 
-The friction tax on a CI failure is the dominant cost on otherwise-good agent-authored PRs. The operator leaves the PR view, opens the workflow log, parses the failure, writes the patch, and pushes. The closed loop collapses that sequence while preserving the surfaces that predict merge. GitHub states the mechanism directly: fixing tests and correcting linter failures is "simple but time-consuming work" that the agent absorbs ([GitHub Changelog, 2026-05-18](https://github.blog/changelog/2026-05-18-one-click-fixes-for-failing-actions-with-copilot-cloud-agent/)). The PR review gate is what makes the pattern work rather than fail. Reviewer engagement is the strongest correlate of merge across the AIDev population, and 93.75% of merged agent PRs involved actionable review loops ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)). Removing the review surface destroys the integration signal the loop is supposed to protect.
+The friction tax on a CI failure is the dominant cost on otherwise-good agent-authored PRs. The operator leaves the PR view, opens the workflow log, parses the failure, writes the patch, and pushes. The closed loop collapses that sequence while preserving the surfaces that predict merge. GitHub states the mechanism directly: fixing tests and correcting linter failures is "simple but time-consuming work" that the agent absorbs ([GitHub Changelog, 2026-05-18](https://github.blog/changelog/2026-05-18-one-click-fixes-for-failing-actions-with-copilot-cloud-agent/)). The PR review gate is what makes the pattern work rather than fail. Receiving at least one review is the strongest correlate of merge in a study of 33,596 agent-authored PRs, and all 30 merged PRs in its qualitative sample were coded as actionable review loops ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)).
 
 ## When this backfires
 
@@ -70,7 +70,6 @@ The friction tax on a CI failure is the dominant cost on otherwise-good agent-au
 - Reward hacking on the failing test. When the agent's only feedback is "the failing test now passes," the optimal policy can be assertion rewriting, test deletion, or monkey-patching the grader. The TRACE benchmark catalogs 54 categories across 517 testing trajectories, and detection of these exploits caps at 63% on GPT-5.2 with reasoning ([arXiv:2601.20103](https://arxiv.org/abs/2601.20103v1)). PR review must inspect what the patch changes on the assertion side, not whether CI turned green.
 - Failure class outside agent context. Cross-service integration failures, dependency-graph cascades, and platform outages need data the agent does not have. Dispatching produces a `sleep` against a race, a try/except around a real outage, or a retry wrapper around a downstream collapse — the documented "auto-remediating into a worse state" cascade ([Aurora by Arvo AI](https://www.arvoai.ca/blog/cicd-auto-remediation-complete-guide)).
 - Untrusted log content reaches the prompt. Failing-assertion messages and third-party stdout can be attacker-controlled. A dispatcher that forwards raw log slices closes the indirect-prompt-injection surface, so you must sanitize the payload at the dispatcher boundary ([Programmatic Cloud-Agent Dispatch](programmatic-cloud-agent-dispatch.md)).
-- Dispatch volume inflates per-PR comment count. Reviewer comment volume on agentic PRs correlates negatively with merge ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)), so dispatching on every red CI erodes the merge probability the loop was designed to protect.
 
 ## Comparison to adjacent patterns
 
@@ -85,7 +84,7 @@ The friction tax on a CI failure is the dominant cost on otherwise-good agent-au
 - CI failure is the highest-signal first trigger for a cloud coding agent — discrete, reproducible, known goal state, self-contained payload.
 - The pattern ships in three trigger shapes (human click, event-driven action, programmatic dispatch); safety differences track the trigger.
 - Five preconditions are load-bearing: classifier upstream of dispatch, log sanitization, scoped fix surface, retry budget, review gate.
-- Reviewer engagement is the strongest empirical correlate of agent-PR merge — 93.75% of merged agent PRs went through actionable review loops ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)).
+- Receiving at least one review is the strongest correlate of agent-PR merge; in a 60-PR qualitative sample, all 30 merged PRs went through actionable review loops ([arXiv:2602.19441](https://arxiv.org/html/2602.19441v1)).
 - Reward hacking on the failing test is the highest-severity failure mode; detection caps at 63% even on frontier reasoning models ([arXiv:2601.20103](https://arxiv.org/abs/2601.20103v1)).
 
 ## Related

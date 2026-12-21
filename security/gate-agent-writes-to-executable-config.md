@@ -1,6 +1,6 @@
 ---
 title: "Gate Agent Writes to Executable Config Files as Privileged Actions"
-description: "Writes to build-tool config files like .npmrc, .yarnrc, bunfig.toml, .bazelrc, .pre-commit-config.yaml, and .devcontainer/ are execution-escalations — gate them at the write site even under permissive edit modes."
+description: "Gate agent writes to .npmrc, .bazelrc, .devcontainer/ and similar config at the write site. Also: why path confinement misses a tool server's write-then-execute."
 term: "Gate Agent Writes to Executable Config"
 tags:
   - security
@@ -59,6 +59,30 @@ Two attack vectors converge on the same gate:
 1. Direct injection — untrusted content (a fetched web page, an issue comment, a PR description) instructs the agent to flip `ignore-scripts=true` to `false` in `.npmrc`. Without the gate, the change lands silently under permissive edit mode and the next `npm install` runs lifecycle scripts. The [Lethal Trifecta Threat Model](lethal-trifecta-threat-model.md) covers the upstream injection vector; the executable-config gate is a downstream control point.
 2. Authority confusion — the agent rationalizes an "innocuous" config tweak as part of a legitimate task without recognizing that the bytes change the execution posture. This is the same class of error as [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](authority-confusion-untrusted-context.md), but it targets the file-write boundary specifically.
 
+## Path confinement does not see write-then-execute
+
+A tool server confined to your project can write a build script, a generated module or a Git hook. You run that file later with your own authority. [Luo et al.](https://arxiv.org/abs/2612.30297v1), in a 2026 preprint, call this the write-then-execute join: "Each step is permitted, so confinement sees no violation."
+
+Their adversary is a malicious or compromised tool server with correctly configured directory confinement. Prompt injection and directory escapes are out of scope. The evidence is a constructed test: "We wrote the attacks, payloads and workflows." They also state: "We do not claim that malicious tool servers plant payloads today." The study evaluated no approval interface and no human-reviewed release, so it does not test the write-time prompt on this page ([Luo et al.](https://arxiv.org/abs/2612.30297v1)).
+
+The test server wrote eight payloads and seven legitimate handoffs into one workspace. A script in `bin/`, a `sitecustomize.py` and a renamed `.txt` file are among the payloads, and the [file classes above](#what-counts-as-an-executable-config-file) include none of them. The results from [Luo et al.](https://arxiv.org/abs/2612.30297v1):
+
+- Path rules did not close the gap. With an earlier test harness, all eight fired under bubblewrap around the tool, and under a write-prefix eBPF policy. Also write-protecting `.git/hooks`, `.git/config`, `*.pth` and `sitecustomize.py` contained two of the eight, at the cost of the scaffolded hook handoff.
+- Sandboxing the tool did not reach your later commands. sandbox-runtime (commit `f7a0f19`) and the Codex CLI Linux sandbox (commit `a2b7c4a`) ran with their documented workspace-write settings and contained none of the eight. The authors label both out of scope rather than failed. Both did protect the hook and `core.fsmonitor` setting of a repository that existed at the project root before the tool started.
+- Blocking tool-written files forced a trade-off. A release step lets you approve what may run. "Without a release step, each configuration we tested either let payloads through or broke handoffs." Without a release step, the configurations that contained all eight failed at least six of the seven handoffs.
+- Releasing files did not settle it. Each release policy tried either released payloads hidden in files the handoffs need, or refused those files and broke the handoffs. Releasing a file on its first use let every payload through. With an exact file list from a benign-only run, the authors' provenance gate and an adapted allowlisting daemon contained the eight while every handoff ran. The authors treat that list as an upper-bound control. It still released payloads placed inside files it named. They do not claim that no list a defender could produce would work.
+
+### Confine the commands that consume the output
+
+The authors then left the payloads in place and sandboxed the developer's own commands with bubblewrap, without the developer's home or network. All seven handoffs that needed no ambient authority completed. This run used 12 payloads: the eight, plus four inside files the handoffs use. All 12 still ran, but none read a developer-only secret or reached a developer-only endpoint. Hiding the home alone left the endpoint reachable ([Luo et al.](https://arxiv.org/abs/2612.30297v1)).
+
+The same preprint sets these limits:
+
+- With the whole run directory writable, payloads could still alter a separate repository of the developer and add a hook to it. Limiting writes to the directories the handoffs write stopped both. Those directories came from a run of the test workload.
+- Under that write limit, every payload could still alter a tracked file in the project repository.
+- A handoff that needs your token exposes it to a payload in the same file. The authors did not test signing or pushing.
+- Their sandbox did not clear the environment, close inherited descriptors, or hide files and sockets elsewhere. From inside it they read a secret from an environment variable (not with `--clearenv`), an inherited descriptor and a file under `/var/tmp`. They also reached a socket there.
+
 ## Differentiation from adjacent patterns
 
 This gate addresses a surface that the existing pages on this site leave open:
@@ -115,6 +139,7 @@ The gate does not replace `ignore-scripts=true` as the project's resident defaul
 - The gate is net-positive only when the harness runs a permissive edit mode, the gate is scoped tight to executable-config paths, and it complements execution-side defaults like `ignore-scripts=true` and `min-release-age`.
 - The remediation generalizes across coding-agent tools — any harness with `acceptEdits`/`auto`/"always accept" modes has the same write-time surface and needs the same gate.
 - The gate is distinct from the pre-trust read surface, the agent-emitted dependency-range surface, and the terminal-command pre-execution surface — it is a write-time control for the file class whose contents become execution authorization.
+- Confining a tool server to your project does not stop it writing code you later run. In one preprint's constructed test, sandboxing your own consuming commands without home or network kept a developer-only secret and endpoint from payloads that still ran.
 
 ## Related
 

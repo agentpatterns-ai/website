@@ -20,33 +20,34 @@ maturity: established
 
 [arXiv:2602.19441](https://arxiv.org/abs/2602.19441v1) — "When AI Teammates Meet Code Review: Collaboration Signals Shaping the Integration of Agent-Authored Pull Requests" (Nachuma & Zibran, MSR 2026) — analyzes 33,596 agent-authored PRs across 2,807 repositories with logistic regression. It covers 5 agents: Claude Code, OpenAI Codex, Devin, GitHub Copilot, and Cursor. The overall merge rate is 71.5% (95% CI: [0.710, 0.720]). Merge rates vary by agent from 43.0% (Copilot) to 82.6% (OpenAI Codex), with Devin at 53.8%.
 
-The study uses repository-clustered standard errors. Functional correctness is necessary but not enough for merge. Once a change is viable, collaboration dynamics determine the outcome.
+The study uses repository-clustered standard errors and reports associations, not causal effects. The authors conclude that integration depends on code quality and also on alignment with review and coordination practices.
 
 ## Collaboration signals
 
-Reviewer engagement is the strongest positive predictor. At least one substantive review strongly increases the chance of merge. The paper frames this as selective investment: "reviewers selectively invest effort in changes perceived as viable." Engagement is both an outcome signal and a cause. Reviewed PRs converge on reviewer expectations. Of 32 PRs with review loops, 30 were merged.
+Receiving at least one review is the strongest correlate of merging. The paper suggests that "reviewers selectively invest effort in changes perceived as viable." In its qualitative sample, 30 of 32 PRs coded as an actionable review loop were merged.
 
 Force pushes during review are consistently associated with lower merge likelihood. Rewriting history mid-review can disrupt shared understanding and raise the reviewer's coordination cost.
 
-Larger diffs reduce the chance of merge on their own. This compounds with cognitive load: large changesets also reduce the chance of [initial reviewer engagement](agent-pr-volume-vs-value.md).
+Larger changes are less likely to merge, even after controlling for agent identity and reviewer engagement.
 
-Iteration intensity has limited standalone value. More commits, revisions, or tests do not increase merge likelihood once collaboration signals are in the model. Optimizing for iteration volume yields less than optimizing for review alignment.
+Iteration intensity has limited standalone value. Neither iteration intensity nor test additions are significantly associated with merging once reviewer engagement and coordination stability are in the model. The authors conclude that success depends less on activity volume than on alignment with review norms.
 
-Time-to-first-review correlates positively with merge rates. Reviewers choose their battles, so PRs that wait longer for a first review tend to be ones pre-selected as worth engaging with.
+Among reviewed PRs, a longer time to first review is associated with merging. The authors say this likely reflects repository-level prioritization, not a direct benefit of delayed review.
 
 ## Failure modes
 
-Qualitative analysis of 60 PRs (30 merged, 30 unmerged) identifies 5 failure categories:
+Qualitative analysis of 60 PRs (30 merged, 30 unmerged) identifies 6 failure categories among the unmerged PRs:
 
 | Failure mode | Cases |
 |---|---|
 | Design disagreements | 10 |
 | Incomplete solutions | 7 |
-| Process or policy violations | 3 |
+| Process or policy issues | 3 |
 | Coordination breakdown (including force pushes) | 2 |
-| CI failures | 2 |
+| Incorrect or failing CI | 2 |
+| Other (scope, style, or stalled discussion) | 4 |
 
-Design disagreements are the dominant failure mode. The agent's architecture diverged from what reviewers would accept, regardless of correctness. No amount of engagement closes a design disagreement if the agent cannot propose an alternative.
+The remaining 2 unmerged PRs were coded as actionable review loops. Design disagreements are the largest failure category, and the paper describes them as misalignment with project principles.
 
 ## Actionable review loop
 
@@ -82,9 +83,9 @@ GitHub Copilot's coding agent cannot force push by design. Branch restrictions a
 
 Optimizing for reviewer engagement assumes reviewers are available and their expectations are sound. 5 conditions undermine the pattern:
 
-- chronic reviewer scarcity: engagement correlates with merge success because those PRs captured a scarce resource. You cannot manufacture that resource by producing more engagement. High-volume agents compete for the same reviewer bandwidth.
-- design disagreement without recourse: the dominant failure mode (10 of 30 failed PRs) is architectural divergence. If an agent cannot propose an alternative design, no review loop resolves the disagreement.
-- reviewer abandonment after queueing: a long time-to-first-review helps only when reviewers eventually engage. If they abandon a queued PR, wait time becomes noise. Large diffs compound this risk, which [agent-driven PR slicing](agent-driven-pr-slicing.md) is meant to reduce.
+- chronic reviewer scarcity: you cannot manufacture reviewer attention by producing more engagement. High-volume agents compete for the same reviewer bandwidth.
+- design disagreement: the largest failure category (10 of 30 unmerged PRs) is design or architectural disagreement. The paper finds engagement effective only when agents take part in stable, goal-aligned review interactions.
+- reviewer abandonment after queueing: the link between a longer wait and merging was measured only on reviewed PRs, so it is no reason to leave a PR queued. To keep changes small, see [agent-driven PR slicing](agent-driven-pr-slicing.md).
 - CRA-only review: the pattern assumes human reviewers with discretionary merge authority. Repositories reviewed only by automated agents show much lower merge rates (45% against 68%).
 - high comment volume as a correction signal: each extra reviewer comment decreases agentic-PR merge odds by 2.8% (against +2.7% for human PRs), read as required corrections rather than productive alignment ([arXiv:2601.18749](https://arxiv.org/abs/2601.18749v1)). Related work reports 1 to 10% ghosting after feedback ([arXiv:2601.00753](https://arxiv.org/abs/2601.00753v2)).
 
@@ -96,7 +97,7 @@ An agent opens a 200-line PR adding a new webhook handler. The reviewer comments
 
 - Reviewer engagement is the strongest predictor of merge success; integration depends on review and coordination practice, not only on code quality
 - Force pushes during active review are associated with lower merge odds; treat avoiding them as a hard constraint in agent configuration
-- Keep agent PRs small; large diffs reduce reviewer willingness to engage and lower merge probability
+- Keep agent PRs small; larger changes are less likely to merge
 - More iterations do not substitute for review alignment; optimize for reviewer expectations over iteration volume
 - Budget delegation per task, not per first run; in Copilot cloud agent tasks with follow-ups, those rounds generate 57% of output tokens
 

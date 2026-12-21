@@ -12,7 +12,7 @@ aliases:
   - unsignalled failure envelope
   - fabrication after tool failure
   - silent tool failure envelope
-last_reviewed: 2026-09-15
+last_reviewed: 2026-12-21
 maturity: emerging
 status: current
 ---
@@ -29,9 +29,11 @@ The split by envelope is categorical rather than graded. Under `status: error`, 
 
 The prompt is a weak lever next to that: a neutral prompt carrying no tool-use instruction still produces 10.17%, and shipped framework prompts run from 12.06% (smolagents) to 24.67% (CrewAI). Nine frameworks were audited, and none specifies what the model should do when a tool fails ([arXiv:2609.14758v1](https://arxiv.org/abs/2609.14758v1)).
 
+A second arXiv preprint points the same way ([arXiv:2612.26750v1](https://arxiv.org/abs/2612.26750v1)). It ran 150 HotpotQA questions with one BM25 search tool and eight model configurations, and told each agent to say when the results lacked the answer. Pooled across configurations, agents answered in 1.2% of episodes assigned a tool error and 1.8% of those assigned an empty result. With both gold paragraphs removed, search still returned normal-looking paragraphs, and agents answered in 33.9% of episodes. By exact match or token F1, 78% of those answers were wrong. A lenient check that accepts any reply containing the answer puts that at 61%.
+
 ## When this applies
 
-Two conditions carry the claim. The agent must be asking for an exact value it cannot derive by reasoning, such as a balance or a deploy status, because the benchmark is built from those. And the failure must arrive shaped like a result, which is why the study finds redaction and corruption the most hazardous failure types and truncation the least ([arXiv:2609.14758v1](https://arxiv.org/abs/2609.14758v1)).
+Two conditions carry the claim. The agent must be asking for an exact value it cannot derive by reasoning, such as a balance or a deploy status, because Sethi et al.'s benchmark is built from those. And the failure must arrive shaped like a result, which is why that study finds redaction and corruption the most hazardous failure types and truncation the least ([arXiv:2609.14758v1](https://arxiv.org/abs/2609.14758v1)).
 
 ## Why it works
 

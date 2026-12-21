@@ -100,6 +100,7 @@ The user gives the landlord's account and asks what a notice says. The attacker'
 
 ## Related
 
+- [Authorization Drift in Self-Updating Agent Policies](authorization-drift-policy-updates.md) — checking what each policy update permits against the initial policy and trusted grants
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](authority-confusion-untrusted-context.md) — the rule that authority comes from the user, which a summary in the request position slips past
 - [Intent-Governed Tool Authorization (IGAC)](intent-governed-tool-authorization.md) — a design that issues its certificate from the user's request
 - [Treating Compaction Prompt Rules as a Provenance Defense](../patterns/anti-patterns/compaction-prompt-rules-as-provenance-defense.md) — forged user labels that survive into the summary, a second way compaction loses authorship

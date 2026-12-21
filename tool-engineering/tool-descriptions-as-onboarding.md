@@ -11,7 +11,7 @@ aliases:
   - Tool Engineering
   - Mistake-Proofing
   - Poka-Yoke
-last_reviewed: 2026-06-13
+last_reviewed: 2026-12-21
 maturity: adopted
 ---
 
@@ -71,6 +71,8 @@ Description quality degrades silently. Accurate descriptions go stale as the sys
 - Review descriptions when the underlying API changes
 - Log agent failures that trace to tool misuse and identify the description gap
 - Update descriptions based on observed failure patterns, not anticipated ones
+
+An [eBay team's report on its production MCP server](https://arxiv.org/abs/2612.21382v2) covers 1,200+ agent queries and 89 failures that operators selected. Execution success rose from 60% in the initial deployment to 85% at the end of a January to March 2026 period. That metric counts infrastructure failures as well as description failures, so the gain does not measure description edits alone. In a separate count of logged Spark SQL queries, partition-filter omission fell from 75% to 5% after a description rewrite. The authors state that execution success does not capture semantic correctness, and that per-phase causal attribution is not established.
 
 ## Example
 
