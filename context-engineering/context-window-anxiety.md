@@ -39,7 +39,7 @@ This is distinct from the [context window dumb zone](context-window-dumb-zone.md
 |---------|-----------|---------|------------|
 | [Context Window Dumb Zone](context-window-dumb-zone.md) | Quality/accuracy degrades | Context fill ([10-20% of window for reasoning](context-window-dumb-zone.md)) | Compact earlier, budget by task type |
 | Context Window Anxiety | Behavioral shortcuts, premature closure | Model's perception of approaching context limit | Buffer allocation, counter-prompting, budget transparency |
-| Compaction | Memory loss via summarization | ~95% fill (auto-compaction) | Manual compaction before degradation onset |
+| Compaction | Memory loss via summarization | Session nears the [auto-compact window](auto-compact-window-default-400k.md) | Manual compaction before degradation onset |
 
 ## Three mitigations
 

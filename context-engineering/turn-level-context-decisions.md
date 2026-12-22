@@ -55,7 +55,7 @@ Summarize the session and replace history with the summary. Run `/compact` with 
 
 Compaction reduces noise while preserving decision rationale, but it is lossy. [Anthropic acknowledges](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) that "overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later." Each cycle introduces summarization error; multiple cycles compound drift.
 
-Timing matters. [Claude Code auto-compacts only as you approach the context limit](https://code.claude.com/docs/en/best-practices) — by default near the top of the window, long after [reasoning quality has degraded](context-window-dumb-zone.md). For reasoning-heavy sessions, compact manually at task-type transitions or after bulk reads you no longer need. Use `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to [lower the trigger threshold](manual-compaction-dumb-zone-mitigation.md).
+Timing matters. [Claude Code auto-compacts as the session approaches the auto-compact window](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction). On current native 1M models the [default is near 400K tokens or later](auto-compact-window-default-400k.md), long after [reasoning quality has degraded](context-window-dumb-zone.md). For reasoning-heavy sessions, compact manually at task-type transitions or after bulk reads you no longer need. To move the automatic trigger earlier, [set a smaller auto-compact window](manual-compaction-dumb-zone-mitigation.md#lowering-the-auto-compaction-threshold).
 
 Direct the compaction to preserve what matters:
 
@@ -99,12 +99,12 @@ The framework assumes you can know task boundaries in advance. Three conditions 
 
 - Exploratory work with unpredictable direction: clearing or compacting too early discards context that turns out to be critical. When you cannot predict what will become relevant, err toward continue.
 - Highly interconnected multi-file changes: [subagent delegation](../tools/claude/sub-agents.md) loses the cross-file awareness the main session preserves. If the delegated task needs accumulated decisions across files, keep it in the parent session.
-- Compaction at the worst time: the model produces the poorest summaries when context rot is worst, at high fill. [Manual compaction](manual-compaction-dumb-zone-mitigation.md) at task transitions beats auto-compaction at 95%.
+- Compaction at the worst time: the model produces the poorest summaries when context rot is worst, at high fill. [Manual compaction](manual-compaction-dumb-zone-mitigation.md) at task transitions beats waiting for auto-compaction.
 
 ## Key Takeaways
 
 - Rewind beats correction: drop failed attempts from context rather than stacking error-correction messages on top of polluted reasoning.
-- Compact early, not late: auto-compaction at 95% fires after reasoning has degraded. Compact manually at task-type transitions.
+- Compact early, not late: by default, auto-compaction fires after reasoning has degraded. Compact manually at task-type transitions.
 - Delegate for exploration: use subagents when intermediate output is disposable and only the conclusion matters.
 - Clear between unrelated tasks: the [kitchen sink session anti-pattern](../patterns/anti-patterns/session-partitioning.md) shows that mixed-task context degrades every subsequent task.
 - Continue is the right default: for short sessions and related follow-up work, aggressive context management adds overhead without benefit.

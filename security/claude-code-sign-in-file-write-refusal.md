@@ -10,7 +10,7 @@ tags:
   - security
   - claude
 applies_to: "claude-code@2.x"
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-22
 maturity: emerging
 ---
 
@@ -34,10 +34,10 @@ The first entry refuses. The second asks. The release holds no other entry on si
 | Question | What the sources show |
 |---|---|
 | Why was it added? | Neither entry names a threat or an incident. |
-| Which files and tools? | "Claude's file tools" is not enumerated. One file is named, `.credentials.json`. The sandbox docs list "the `.credentials.json` credential store" among the paths a sandboxed command cannot write ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#protected-paths)). The changelog does not say the file tools use that list. |
+| Which files and tools? | "Claude's file tools" is not enumerated. One file is named, `.credentials.json`. The sandbox reference says a sandboxed command's writes to some configuration files can fail, including "most of `~/.claude`", and does not name `.credentials.json` there ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#protected-paths)). The changelog does not say the file tools follow that list. |
 | What is "more commands"? | No example and no earlier baseline. "Reach" does not say read or write. |
 | Does it cover reads? | The file-tool entry names writes. Neither entry mentions the Read tool or a read-only command. |
-| Do permission modes change it? | No entry says so. The permission modes page says `bypassPermissions` mode disables "permission prompts and safety checks so tool calls execute immediately, including writes to protected paths" ([permission modes](https://code.claude.com/docs/en/permission-modes#skip-all-checks-with-bypasspermissions-mode)). Its list of actions no mode auto-approves has no sign-in entry. |
+| Do permission modes change it? | No entry says so. The permission modes page says `bypassPermissions` mode disables "most permission prompts and safety checks so tool calls execute immediately, including writes to protected paths" ([permission modes](https://code.claude.com/docs/en/permission-modes#skip-all-checks-with-bypasspermissions-mode)). Its list of actions no mode auto-approves has no sign-in entry. |
 | What about unattended runs? | Not mentioned. A separate 2.1.326 entry covers "some tool calls in bypass permissions mode" that ask "for approval, or be denied where no one can be asked", and does not link to these two. |
 
 ## Where the file lives
@@ -56,7 +56,7 @@ On a default macOS login, the file the changelog names is the fallback, not the 
 | Control | What it covers | Where its scope is stated |
 |---|---|---|
 | File-tool refusal and Bash ask (2.1.326) | File-tool writes, and "more commands" that reach the file | The two changelog entries only |
-| Sandbox protected paths | Writes by a command already running inside the sandbox | Sandboxing docs, which name the `.credentials.json` credential store |
+| Sandbox protected paths | Writes by sandboxed commands, which can fail on some configuration files, including "most of `~/.claude`" | [Sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#protected-paths), which does not name `.credentials.json` there |
 | Credential read protection | Reads by sandboxed commands. From 2.1.341, on macOS, Linux and WSL2, a default list hides "Its sign-in token files" for Claude Code ([hidden credential locations](sandbox-hidden-credential-locations.md)). Earlier versions do not apply the list. Some Claude Desktop sessions leave the locations readable. | Sandbox reference: "On macOS, Linux, and WSL2, the sandbox hides these credential locations from sandboxed commands by default." "Requires Claude Code v2.1.341 or later." ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)) |
 
 [Credential-free subprocesses](credential-free-agent-subprocesses.md) cover a fourth path, the tokens in a child process's environment. They say nothing about file writes.
@@ -71,7 +71,7 @@ The authentication docs say "Claude Code manages `.credentials.json` through `/l
 
 - A mode may lift it. The permission modes page lists protected-path writes as "Allowed" under `bypassPermissions`. None of the cited docs says whether the sign-in refusal follows that table.
 - The 2.1.326 changelog entries do not mention reads. From 2.1.341, on macOS, Linux and WSL2, sandboxed commands cannot read the sign-in token files by default, except in some Claude Desktop sessions, and the 2.1.341 changelog describes that as a change to "no longer read" saved logins ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)). The hiding has limits: "The list applies only to sandboxed commands. Claude's Read tool, unsandboxed retries, and other things that run outside the sandbox can still read these locations" ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)).
-- Another write path may exist. The permissions docs say "A write can still pass through a symlink when a directory on the way to the file is a symlink, or when a Bash or PowerShell command does the writing", and the outcome then depends on the working directories and the protected paths ([permissions docs](https://code.claude.com/docs/en/permissions#symlinks)). The docs do not say whether the sign-in refusal applies to those writes. With `allowNestedUserNamespaces` set to `true` on Linux or WSL2, the sandbox docs say "don't rely on protected paths".
+- Another write path may exist. The permissions docs say "A write can still pass through a symlink when a directory on the way to the file is a symlink, or when a Bash or PowerShell command does the writing", and the outcome then depends on the working directories and the protected paths ([permissions docs](https://code.claude.com/docs/en/permissions#symlinks)). The docs do not say whether the sign-in refusal applies to those writes. With `allowNestedUserNamespaces` set to `true` on Linux or WSL2, the settings reference says "Don't rely on any of the sandbox's restrictions, including protected paths and `credentials.files` entries, to stop a malicious command." ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-allownestedusernamespaces))
 - The Bash side asks and does not refuse, so an approved prompt lets the command through.
 - A Keychain or environment-credential setup may have no file to guard.
 - A fleet pinned below 2.1.326 has no stated refusal.
@@ -86,7 +86,7 @@ Test the refusal before you rely on it, since the entries state no behavior per 
 3. Repeat with a Bash command that redirects into the same file.
 4. Repeat both in an unattended run, where no one can answer a prompt.
 
-The file-tool entry does not describe reads. A `sandbox.credentials` entry denies them inside the sandbox ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#protect-credentials)):
+The file-tool entry does not describe reads. A `sandbox.credentials` entry denies them inside the sandbox ([sandbox setup docs](https://code.claude.com/docs/en/sandbox-setup#protect-credentials)):
 
 ```json
 {
@@ -101,7 +101,7 @@ The file-tool entry does not describe reads. A `sandbox.credentials` entry denie
 }
 ```
 
-The setting "affects sandboxed Bash commands only". The Read tool follows permission rules instead, so add a `Read` deny rule as in [Protecting Sensitive Files](protecting-sensitive-files.md).
+The entry applies to sandboxed commands only. Claude's Read tool, unsandboxed retries and other processes outside the sandbox can still read the file ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#what-runs-outside-the-sandbox)). The Read tool follows permission rules instead, so add a `Read` deny rule as in [Protecting Sensitive Files](protecting-sensitive-files.md).
 
 ## Key Takeaways
 

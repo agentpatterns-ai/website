@@ -55,7 +55,7 @@ Size context budgets by task type, not a single percentage rule:
 - Reasoning-heavy tasks (multi-step planning, architecture): keep total context under 32K tokens where possible. The effective window can be 10-20% of the advertised limit.
 - Code generation and bug fixing: highly model-dependent. Test at your target context length before you commit to a budget.
 
-Claude Code's [auto-compaction triggers at ~95% of the window](https://code.claude.com/docs/en/sub-agents#auto-compaction). Compact well before that, especially for reasoning tasks. Towards Data Science describes [session-level "governed context" tactics for managing context rot in Claude Code](https://towardsdatascience.com/governed-context-managing-context-rot-in-claude-code/). These tactics deliberately govern and refresh what stays in the window before the token limit is reached, rather than waiting for auto-compaction to intervene.
+Claude Code's default auto-compaction comes far later than a 32K budget: [current models with a native 1M window compact near 400K tokens by default or later in some cases](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds) ([details](auto-compact-window-default-400k.md)). Compact well before that, especially for reasoning tasks. Towards Data Science describes [session-level "governed context" tactics for managing context rot in Claude Code](https://towardsdatascience.com/governed-context-managing-context-rot-in-claude-code/). These tactics deliberately govern and refresh what stays in the window before the token limit is reached, rather than waiting for auto-compaction to intervene.
 
 ## Context load is half the problem
 
@@ -99,7 +99,7 @@ The guidance to keep reasoning-task context under 32K tokens is conservative, an
 - Current-generation frontier models improve on this curve. Research benchmarks like RULER and BABILong reflect model generations from 2023 to 2024. Models released since then show measurable improvements at longer context lengths. Apply the 32K ceiling to the model version you actually deploy, not the benchmark generation.
 - The 32K ceiling applies to reasoning tasks only. Applying it to retrieval-heavy or code-comprehension tasks discards legitimate context capacity — simple retrieval benchmarks show >99% recall well past 32K. Over-compacting these tasks adds needless summarization loss.
 - Compaction has its own failure mode. [Compressing a long context into a shorter summary](context-compression-strategies.md) discards detail. For multi-step tasks that depend on specific prior outputs, aggressive compaction can drop critical intermediate state. Test compaction fidelity before you apply a blanket early-compact policy.
-- The auto-compaction threshold is configurable. Claude Code's auto-compaction triggers at ~95%, and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` lets teams lower it. Setting it to 50% is common advice, but it adds a fixed overhead cost on every session regardless of task type or actual degradation onset.
+- The auto-compaction threshold is configurable, and teams can [set a smaller auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window). A blanket small window adds a fixed overhead cost on every session regardless of task type or actual degradation onset. `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is not a substitute: [on native 1M models outside cloud sessions, it makes the default window 1M](https://code.claude.com/docs/en/env-vars), so a 50% setting there can delay compaction.
 
 ## FAQ
 
@@ -113,7 +113,7 @@ No — it applies to reasoning-heavy work only. Applying it to retrieval-heavy o
 
 **Is compacting early always the safer choice?**
 
-No. Compressing a long context into a shorter summary discards detail, and multi-step tasks that depend on specific prior outputs can lose critical intermediate state. Claude Code's auto-compaction triggers at about 95%, and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` lets teams lower it. But a blanket 50% setting adds fixed overhead on every session regardless of task type. Test compaction fidelity first.
+No. Compressing a long context into a shorter summary discards detail, and multi-step tasks that depend on specific prior outputs can lose critical intermediate state. Claude Code lets teams [set a smaller auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window), but a blanket small window adds fixed overhead on every session regardless of task type. Test compaction fidelity first.
 
 ## Related
 

@@ -38,7 +38,7 @@ The rubric ties the decision to where the agent is in its trajectory, not to how
 
 ## What it replaces
 
-Existing scaffolds compact on a fixed interval or a token threshold: Claude Code's auto-compaction fires at [about 95% of the window](https://code.claude.com/docs/en/settings), for example. A threshold pays no attention to trajectory structure, so it can fire mid-derivation and discard a partial result the agent still needs. Moving the trigger to a rubric the agent applies against its own progress aligns compaction with points where the accumulated context has already paid out.
+Existing scaffolds compact on a fixed interval or a token threshold: Claude Code's auto-compaction fires as the session nears its [auto-compact window](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction), for example. A threshold pays no attention to trajectory structure, so it can fire mid-derivation and discard a partial result the agent still needs. Moving the trigger to a rubric the agent applies against its own progress aligns compaction with points where the accumulated context has already paid out.
 
 This is the agent-initiated point on the compaction spectrum. It differs from user-driven [manual `/compact`](manual-compaction-dumb-zone-mitigation.md), from user- or scaffold-chosen [selective rewind](selective-rewind-summarization.md), and from a [hook-gated PreCompact veto](../tool-engineering/precompact-hook-compaction-veto.md): here the model both decides and acts, guided by the rubric.
 

@@ -29,6 +29,7 @@ nav:
       - openapi-documentation-smells.md
       - one-allowed-tool-list-three-channels.md
       - lightweight-tool-probing.md
+      - interface-description-design.md
   - "MCP":
       - mcp-client-server-architecture.md
       - mcp-client-design.md

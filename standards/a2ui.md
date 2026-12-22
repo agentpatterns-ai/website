@@ -130,3 +130,4 @@ The host receives the blueprint over A2A, AG-UI, or MCP transport. It looks each
 - [Agent Skills: Cross-Tool Task Knowledge Standard](agent-skills-standard.md)
 - [Interactive Canvases: Agent-Generated Visual Artifacts as Outputs](../patterns/agent-design/interactive-canvas-outputs.md)
 - [Tool Calling Schema Standards](tool-calling-schema-standards.md)
+- [Decision Models as a Typed Choice Layer for Generative UI](../patterns/agent-design/decision-model-ui-choice-layer.md) — moving an agent's component and layout choices onto a decision model.

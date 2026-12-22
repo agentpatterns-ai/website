@@ -77,6 +77,7 @@ A run that reports success while the log shows four commits is a failure that a 
 
 ## Related
 
+- [Interface Description Design for Agents](interface-description-design.md) — how the text an agent gets about a CLI or MCP server changes the ratio inside one harness
 - [Auth-Isolation as the MCP-vs-CLI Selection Heuristic](mcp-auth-isolation-vs-cli-selection.md) — the non-cost axis of the same decision, where the credential boundary settles it regardless of token arithmetic
 - [Unix CLI as the Native Tool Interface for AI Agents](unix-cli-native-tool-interface.md) — the case for the CLI side of this comparison, which this page declines to size with a borrowed number
 - [Harness-Controlled Token Economics](../token-engineering/harness-token-economics.md) — the mechanism behind the scaffolding term, measured against the model rather than the tool interface

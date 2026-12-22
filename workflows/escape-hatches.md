@@ -122,7 +122,7 @@ PreToolUse hooks — Claude Code [hooks](https://code.claude.com/docs/en/hooks) 
 
 Replan gates — [The nibzard agentic handbook](https://www.nibzard.com/agentic-handbook) recommends hard interruption points: stop on unexpected tool use, stop if the diff exceeds N lines, stop on failing tests twice without narrowing scope. These deterministic checks prevent drift before it becomes a stuck loop.
 
-Auto-compaction — Claude Code sub-agents [trigger automatic compaction](https://code.claude.com/docs/en/sub-agents) at approximately 95% context capacity (configurable via `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`). This prevents context overflow from silently degrading output.
+Auto-compaction — Claude Code sub-agents [trigger automatic compaction](https://code.claude.com/docs/en/sub-agents#auto-compaction) as their context approaches the auto-compact window. This prevents context overflow from silently degrading output. To compact one subagent earlier, [set `autoCompactWindow` in its frontmatter](../context-engineering/per-agent-compaction-window.md). `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` also applies to subagents, but [on native 1M models outside cloud sessions it makes the default window 1M](https://code.claude.com/docs/en/env-vars).
 
 ## Error preservation versus error hiding
 

@@ -52,7 +52,7 @@ The `modelOverrides` setting (v2.1.73) maps picker entries to custom provider mo
 
 | Variable | Effect | Default |
 |----------|--------|---------|
-| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | Auto-compaction threshold (1-100) | 95% ([settings docs](https://code.claude.com/docs/en/settings)) |
+| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | Percentage (1-100) of the auto-compact window at which compaction triggers; [on native 1M models outside cloud sessions it makes the default window 1M](https://code.claude.com/docs/en/env-vars) | Unset; see [default thresholds](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds) |
 | `CLAUDE_CODE_DISABLE_AUTO_MEMORY` | Disable auto MEMORY.md persistence | Enabled |
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT` | Remove 1M-context models from picker | Enabled ([model config docs](https://code.claude.com/docs/en/model-config)) |
 | `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING` | Revert to fixed `MAX_THINKING_TOKENS` budget | Adaptive |
@@ -108,7 +108,7 @@ A `settings.json` for a cost-conscious team deploying through Bedrock, with tele
 {
   "env": {
     "CLAUDE_CODE_EFFORT_LEVEL": "low",
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "160000",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-20250514",
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4317"
@@ -119,13 +119,13 @@ A `settings.json` for a cost-conscious team deploying through Bedrock, with tele
 }
 ```
 
-`CLAUDE_CODE_EFFORT_LEVEL=low` reduces reasoning depth for routine tasks. `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80` compacts earlier, keeping context from saturating. The model pin prevents silent upgrades when Anthropic ships a new Sonnet.
+`CLAUDE_CODE_EFFORT_LEVEL=low` reduces reasoning depth for routine tasks. `CLAUDE_CODE_AUTO_COMPACT_WINDOW=160000` [sets how full the context gets before compaction](https://code.claude.com/docs/en/env-vars), keeping context from saturating. The model pin prevents silent upgrades when Anthropic ships a new Sonnet.
 
 ## Key Takeaways
 
 - `ENABLE_*` flags are experimental opt-ins, `DISABLE_*` flags suppress defaults, `CLAUDE_CODE_*` flags tune stable behavior — but the convention is a heuristic, not a contract
 - Pin `ANTHROPIC_DEFAULT_*_MODEL` on Bedrock, Vertex AI, and Foundry to prevent silent model upgrades when aliases shift
-- `CLAUDE_CODE_EFFORT_LEVEL` and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` are the two highest-leverage cost knobs — lowering effort and compacting earlier curbs token spend without disabling capability
+- `CLAUDE_CODE_EFFORT_LEVEL` and `CLAUDE_CODE_AUTO_COMPACT_WINDOW` are two high-leverage cost knobs — lowering effort and compacting earlier curbs token spend without disabling capability
 - `CLAUDE_CODE_ENABLE_TELEMETRY=1` is the prerequisite for any OTEL export — without it the exporter env vars are ignored
 - Treat the [release notes](https://github.com/anthropics/claude-code/releases) as authoritative for flag promotion and rename churn — pinning a specific `ENABLE_*` in a managed drop-in can silently stop working after an upgrade
 

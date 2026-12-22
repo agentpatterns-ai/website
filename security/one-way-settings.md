@@ -31,7 +31,7 @@ Two releases, one day apart, fixed the direction of two compaction controls.
 | [2.1.311](https://code.claude.com/docs/en/changelog#2-1-311), Oct 26, 2026 | `DISABLE_COMPACT` | Settings files and a mod's `$.env.set` | Compaction off only |
 | [2.1.312](https://code.claude.com/docs/en/changelog#2-1-312), Oct 27, 2026 | A subagent's `autoCompactWindow` | The subagent definition | Lowers an explicit `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; never raises it |
 
-The 2.1.311 entry reads: "Changed `DISABLE_COMPACT` in settings files and in a mod's `$.env.set` so they can only turn compaction off, not back on" ([changelog](https://code.claude.com/docs/en/changelog#2-1-311)). The variable disables "all compaction: both automatic compaction and the manual `/compact` command" ([environment variables](https://code.claude.com/docs/en/env-vars)).
+The 2.1.311 entry reads: "Changed `DISABLE_COMPACT` in settings files and in a mod's `$.env.set` so they can only turn compaction off, not back on" ([changelog](https://code.claude.com/docs/en/changelog#2-1-311)). Setting the variable to `1` will "disable all compaction, including `/compact` and the rewind menu's summarize options" ([environment variables](https://code.claude.com/docs/en/env-vars)).
 
 The 2.1.312 entry reads: "Changed a subagent's `autoCompactWindow` to lower the window set by `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, where it had no effect before; it still never raises that window" ([changelog](https://code.claude.com/docs/en/changelog#2-1-312)). The field arrived in 2.1.296 ([Per-Agent Compaction Windows](../context-engineering/per-agent-compaction-window.md)).
 
@@ -45,19 +45,20 @@ The changelog gives no reason for the change. That the rule protects an operator
 
 ## The quiet failure it replaces
 
-Before 2.1.312, a subagent's `autoCompactWindow` "had no effect" while the variable was set. As of 2026-10-31 the sub-agents page still describes that rule: "the subagent uses that variable's window instead and the field has no effect" ([sub-agents](https://code.claude.com/docs/en/sub-agents)). The changelog is newer, so treat the page as stale for 2.1.312 and later.
+The sub-agents page records the old behavior: "Before v2.1.312, the field had no effect while the variable set the window" ([sub-agents](https://code.claude.com/docs/en/sub-agents)). Since that release the subagent "uses the lowest of the `autoCompactWindow` value, the model's context window, and the window the variable sets".
 
 A field that reads as configured and does nothing is worse than a refused write. A refusal can be reported, and a no-op cannot be seen. A one-way write has three outcomes: it applies, it is clamped, or it is refused. Each needs a signal. The changelog does not say whether a refused `DISABLE_COMPACT` re-enable throws or is dropped.
 
 ## Other keys with a fixed direction
 
-Tightening applies only where a key restricts something, as the last two rows do. For the compaction keys the changelog fixes a direction but does not call either direction safer.
+Both keys below restrict something, so their fixed direction is the tighter one. For the two compaction controls above, the changelog fixes a direction and does not call it safer.
 
 | Key | Direction fixed by the docs |
 |---|---|
-| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | "the variable can't raise the threshold, so values above the default percentage are ignored" ([environment variables](https://code.claude.com/docs/en/env-vars)) |
 | `maxEffortLevel` | "A lower cap from any scope, including `--settings`"; "the lowest cap applies" ([exceptions](https://code.claude.com/docs/en/settings#exceptions-to-managed-settings-precedence)) |
 | `crossSessionInbound` | "A stricter value from `.claude/settings.json` or `.claude/settings.local.json`, on the `accept` < `hold` < `refuse` ladder" ([exceptions](https://code.claude.com/docs/en/settings#exceptions-to-managed-settings-precedence)) |
+
+`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is only partly one-way. Within the auto-compact window, "higher ones stop at its default threshold", so a high percentage cannot push the trigger past it. The same entry adds: "On native 1M models outside cloud sessions, it makes the default window 1M" ([environment variables](https://code.claude.com/docs/en/env-vars)). There, setting the variable can delay compaction compared with the 400K `auto` window ([model configuration](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model)). A bound on one quantity does not make the key one-way if the key also moves a second quantity.
 
 A boolean is one-way when one value always wins. A number is one-way under a minimum or maximum rule. A ladder is one-way when its positions have an order. Without an order on the values, a key has no direction.
 

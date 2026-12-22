@@ -10,7 +10,7 @@ tags:
 aliases:
   - "security audit harness composition"
   - "steering scaling stacking"
-last_reviewed: 2026-06-12
+last_reviewed: 2026-12-22
 maturity: established
 ---
 
@@ -47,7 +47,7 @@ Once a single pass produces tractable output, scaling fans it out. Mozilla "para
 
 ### Stacking: filter in inference, not maintainer hours
 
-Stacking is the lifecycle wrapper around discovery: "deduplicating against known issues, tracking bugs, triaging them, and getting fixes shipped" ([Mozilla Hacks](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/)). Each pass discards non-actionable findings at machine cost rather than letting them reach humans. A finding must survive [reproducibility](../code-review/reproduce-before-report-verification-gate.md), deduplication, and severity triage before a Firefox engineer sees it.
+Stacking is the lifecycle wrapper around discovery: "deduplicating against known issues, tracking bugs, triaging them, and getting fixes shipped" ([Mozilla Hacks](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/)). Each pass discards non-actionable findings at machine cost rather than letting them reach humans. A finding must survive [reproducibility](../code-review/reproduce-before-report-verification-gate.md), deduplication, and severity triage before a Firefox engineer sees it. OpenAI's account of Mozilla's Firefox pipeline describes two gates ([OpenAI customer story, a vendor account](https://openai.com/business/customer-stories/mozilla-firefox-security)). A finding "must pass a deterministic check, such as producing a test case that crashes Firefox". A second agent then checks validity, "including whether the first agent altered the code to create the crash".
 
 This is the load-bearing primitive. Steering and scaling without stacking produce slop at higher throughput.
 

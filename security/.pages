@@ -86,6 +86,7 @@ nav:
       - pin-sandbox-helper-binaries.md
       - keep-agent-program-read-only-in-sandbox.md
       - sandbox-new-repository-opt-in.md
+      - sandbox-policy-settings.md
       - sandbox-rules-harness-tools.md
       - selective-network-sandbox-mode.md
       - subprocess-pid-namespace-sandboxing.md

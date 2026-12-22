@@ -73,7 +73,7 @@ Two canary-specific concerns arise for model migrations. First, new tokenizers c
 
 ### 4. Fallback routing
 
-Until the successor passes the eval suite and completes a successful canary, keep the previous model reachable. Two fallback patterns:
+Until the successor passes the eval suite and completes a successful canary, keep the previous model reachable. A switch back does not restore everything; see [point-release re-test and rollback](model-upgrade-retest-and-rollback.md). Two fallback patterns:
 
 - Deprecation-aware fallback: when the successor is the default and the incumbent is deprecated-but-not-retired, fall back to the incumbent on successor failure. This terminates at the retirement date.
 - Cross-provider fallback: if both Anthropic and a provider-routed Copilot path are configured, failing one provider's successor routes to the other. This is cheap when [provider abstraction](../token-engineering/cost-aware-agent-design.md) is already in place.

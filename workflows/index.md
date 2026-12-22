@@ -17,6 +17,7 @@ Learn it hands-on: [Capstone — The Workflow Decision Table](https://learn.agen
 
 ## Pages
 
+- [Point-Release Model Re-Test and Rollback for Coding Agents](model-upgrade-retest-and-rollback.md) — Keep the prompt on a point release, re-test effort and token budgets on your own tasks, and switch in a way you can revert
 - [Agent Debugging](../observability/agent-debugging.md) — Diagnosing bad agent output
 - [Agent Commit Attribution: Signed Commits and Agent Identity](agent-commit-attribution.md) — Use signatures, commit trailers, and the authenticated pusher record to tell an agent's commits apart and to know who put them on the branch
 - [Agent-Driven Greenfield Product Development](agent-driven-greenfield.md) — Build a new product agent-first by defining skills and instructions, decomposing to context-safe tasks, and executing through autonomous agent loops

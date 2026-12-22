@@ -32,7 +32,7 @@ The window is the size you set. Compaction fires below it, so plan around the tr
 
 In a local session, the status line's `used_percentage` counts input tokens against the auto-compact window, or against `context_window_size` when auto-compact is off. The docs add: "Before v2.1.336, `used_percentage` was a percentage of `context_window_size`" ([Status line](https://code.claude.com/docs/en/statusline#context-window-fields)).
 
-The model configuration page lists no 95% trigger for these models: "Current models with a native 1M window compact near 400K tokens by default or later in some cases" ([Model configuration](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds)). Pages that give about 95% of the window as the trigger, such as [Context Window Management](context-window-dumb-zone.md), do not describe a 1M model on this default.
+The model configuration page lists no 95% trigger for these models: "Current models with a native 1M window compact near 400K tokens by default or later in some cases" ([Model configuration](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds)).
 
 ## Who gets 400K and who does not
 

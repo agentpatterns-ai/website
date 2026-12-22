@@ -1,7 +1,7 @@
 ---
 title: "Manual Compaction Strategy for Dumb Zone Mitigation"
 term: "Manual Compaction Strategy"
-description: "How to use manual /compact and lower auto-compaction thresholds to preserve reasoning quality before context window degradation sets in."
+description: "How to use manual /compact and a smaller auto-compact window to preserve reasoning quality before context window degradation sets in."
 tags:
   - context-engineering
   - technique
@@ -12,25 +12,13 @@ maturity: established
 
 # Manual Compaction as Dumb Zone Mitigation
 
-> Manual compaction reframes context management from memory cleanup to reasoning quality preservation, ahead of auto-compaction's ~95% trigger.
+> Manual compaction reframes context management from memory cleanup to reasoning quality preservation, ahead of the auto-compaction trigger.
 
 Learn it hands-on in [Compaction](https://learn.agentpatterns.ai/harness-engineering/compaction/), a guided lesson with quizzes.
 
 ## The gap
 
-Claude Code's auto-compaction triggers at [approximately 95% of the context window](https://code.claude.com/docs/en/sub-agents). Benchmark research shows [LLMs effectively use only 10-20% of a long context window](https://arxiv.org/abs/2406.10149v2) for multi-step reasoning tasks. Code bug fixing collapses from 29% accuracy at 32K to 3% at 256K per [LongCodeBench](https://arxiv.org/abs/2505.07897v3). By the time auto-compaction fires, the agent has been in the [dumb zone](context-window-dumb-zone.md) for most of the session.
-
-```mermaid
-graph LR
-    A["0%"] --> B["10-20%<br/>Reasoning degrades"]
-    B --> C["50%<br/>Community threshold"]
-    C --> D["85%<br/>LangChain trigger"]
-    D --> E["95%<br/>Auto-compaction"]
-    style B fill:#e74c3c,color:#fff
-    style C fill:#f39c12,color:#fff
-    style D fill:#3498db,color:#fff
-    style E fill:#95a5a6,color:#fff
-```
+Claude Code's default trigger depends on the model. [Current models with a native 1M window compact near 400K tokens by default or later in some cases](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds); [Auto-Compact Window Defaults](auto-compact-window-default-400k.md) covers the cases. Benchmark research shows [LLMs effectively use only 10-20% of a long context window](https://arxiv.org/abs/2406.10149v2) for multi-step reasoning tasks. Code bug fixing collapses from 29% accuracy at 32K to 3% at 256K per [LongCodeBench](https://arxiv.org/abs/2505.07897v3). By the time auto-compaction fires, the agent has been in the [dumb zone](context-window-dumb-zone.md) for most of the session.
 
 The gap between degradation onset and auto-compaction is where quality erodes without warning.
 
@@ -88,18 +76,16 @@ Transformer attention spans all tokens in the context window. That creates n² p
 
 ## Lowering the auto-compaction threshold
 
-The `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` environment variable accepts values 1-100 and [overrides the default trigger point](https://code.claude.com/docs/en/settings):
+To compact earlier, [set a smaller auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window). `/autocompact 200k` saves it for the current model, and `CLAUDE_CODE_AUTO_COMPACT_WINDOW` sets it for an environment:
 
 ```bash
-# Set auto-compaction to 60% for a reasoning-heavy session
-CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=60 claude
+# A smaller window for a reasoning-heavy session
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000 claude
 ```
 
-| Session type | Suggested threshold | Rationale |
-|-------------|-------------------|-----------|
-| Reasoning-heavy (architecture, debugging) | 50-60% | Preserves quality before significant degradation |
-| Mixed retrieval and reasoning | 70-80% | Balances context availability with quality |
-| Retrieval-heavy (search, lookup) | 95% (default) | Retrieval tolerates larger context loads |
+Give reasoning-heavy work (architecture, debugging) a smaller window. Retrieval-heavy work (search, lookup) tolerates larger context loads, so the default can stay.
+
+`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is a different control. It sets [the percentage (1-100) of the auto-compact window at which auto-compaction triggers](https://code.claude.com/docs/en/env-vars), and it can delay compaction. The same page says: "On native 1M models outside cloud sessions, it makes the default window 1M." With no window set on such a model outside cloud sessions, 50-70% is about 500K to 700K tokens. That is later than the [about 367K tokens](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model) at which `auto` at 400K compacts. The range is arithmetic on the 1M window.
 
 ## Monitoring context usage
 
@@ -119,8 +105,8 @@ Claude Code supports partial summarization through the message selector ("Summar
 
 | System | Trigger | Approach |
 |--------|---------|----------|
-| Claude Code (default) | 95% | Single binary compaction |
-| Claude Code (override) | Configurable 1-100% | Same mechanism, earlier trigger |
+| Claude Code (default) | Model-dependent; near 400K tokens by default or later in some cases on current native 1M models | Single binary compaction |
+| Claude Code (configured) | A set window, or 1-100% of the window | Same mechanism, different trigger |
 | LangChain Deep Agents | 85% | Compression + 20K-token tool offloading |
 | OPENDEV (ACC) | 70/80/85/90/99% | [Five graduated stages](context-compression-strategies.md) |
 | Manus | N/A | File system as external memory; avoids aggressive compaction entirely |
@@ -140,15 +126,15 @@ After compaction, context drops to ~15%. The developer then asks Claude to reaso
 For the next session, the developer sets an earlier auto-compaction trigger:
 
 ```bash
-CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=55 claude
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000 claude
 ```
 
 ## Key Takeaways
 
-- Do not wait for auto-compaction's 95% trigger. Treat it as a ceiling, not a cue, and compact manually before quality degrades.
+- Do not wait for auto-compaction. Treat it as a ceiling, not a cue, and compact manually before quality degrades.
 - Compact at task-type transitions, after bulk reads, or when output quality declines.
 - Use a focus directive or CLAUDE.md to control what survives summarization.
-- Set `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to 50-70% for reasoning-heavy sessions.
+- Set a smaller auto-compact window for reasoning-heavy sessions. A percentage override alone can move the trigger later on a native 1M model outside cloud sessions.
 
 ## Related
 

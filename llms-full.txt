@@ -731,6 +731,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Cross-Tool Subagent Comparison](patterns/multi-agent/cross-tool-subagent-comparison.md)
 - [Cross-Vendor Competitive Routing for LLM Selection](patterns/agent-design/cross-vendor-competitive-routing.md)
 - [Decentralized Memory for Self-Evolving Multi-Agent Systems](patterns/multi-agent/decentralized-memory-multi-agent.md)
+- [Decision Models as a Typed Choice Layer for Generative UI](patterns/agent-design/decision-model-ui-choice-layer.md)
 - [Decision Unbundling: What Moves Into the Orchestrator](patterns/agent-design/decision-unbundling-orchestrator-load.md)
 - [Decision-Fork Replay: Grading an Agent's Mid-Run Choices](verification/decision-fork-replay.md)
 - [Declarative Multi-Agent Composition](patterns/multi-agent/declarative-multi-agent-composition.md)
@@ -1146,6 +1147,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Delegated Run State in MCP Tool Responses](tool-engineering/delegated-run-state-tool-responses.md)
 - [Fair Lexical Baselines for Code Search](tool-engineering/fair-lexical-baseline-code-search.md)
 - [Five Design Decisions for MCP Servers and Clients](tool-engineering/mcp-client-server-architecture.md)
+- [Interface Description Design for Agents](tool-engineering/interface-description-design.md)
 - [Interrupt Hook: Cleanup and Who Stopped a Claude Code Turn](tool-engineering/interrupt-hook-event.md)
 - [Judging MCP Capability Readiness by Client Adoption](tool-engineering/mcp-capability-readiness.md)
 - [MCP Elicitation: Servers Requesting Structured Input Mid-Task](tool-engineering/mcp-elicitation.md)
@@ -1419,6 +1421,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Sandbox + Approvals + Auto-Review Governance Triad](security/sandbox-approvals-auto-review-triad.md)
 - [Sandbox Hidden Credential Locations: Opt a Login Back In](security/sandbox-hidden-credential-locations.md)
 - [Sandbox New-Repository Opt-In: allowNewRepositories on macOS](security/sandbox-new-repository-opt-in.md)
+- [Sandbox Policy Settings: Prompts, Admin Locks and Local Ports](security/sandbox-policy-settings.md)
 - [Sandboxed Coding Environments: Containers vs MicroVMs vs OS-Level Isolators](security/sandbox-runtime-comparison.md)
 - [Scanner-as-MCP-Server: Secret and Dependency Scans as Typed Agent Tools](security/scanner-as-mcp-server.md)
 - [Scope Demotion for Repository-Committed Settings](security/repo-committed-settings-scope-demotion.md)
@@ -2051,6 +2054,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Partition Spec Content by Expected Longevity](workflows/spec-content-longevity-partition.md)
 - [Per-Job Runner Placement in Agentic Workflows](workflows/per-job-runner-placement.md)
 - [Per-Task Verification Budget: Size the Task to Fit the Check](workflows/per-task-verification-budget.md)
+- [Point-Release Model Re-Test and Rollback for Coding Agents](workflows/model-upgrade-retest-and-rollback.md)
 - [Post-Commitment Test Generation: Draw the Sample Last](workflows/post-commitment-test-generation.md)
 - [Pre-Execution Codebase Exploration for AI Coding Agents](workflows/pre-execution-codebase-exploration.md)
 - [Programmatic Cloud-Agent Dispatch via REST API and Webhooks](workflows/programmatic-cloud-agent-dispatch.md)
@@ -2761,7 +2765,7 @@ Models do not attend uniformly across the context window. These pages cover wher
 - [Attention Sinks](attention-sinks.md) — Transformer models disproportionately attend to initial tokens regardless of their semantic content; position determines attention weight, not importance
 - [Lost in the Middle](lost-in-the-middle.md) — Model attention is strongest at the start and end of a context window; content in the middle receives significantly less focus regardless of its importance
 - [Context Window Dumb Zone](context-window-dumb-zone.md) — Output quality degrades as context fills, but the onset depends on task type; retrieval, reasoning, and code generation hit different thresholds
-- [Manual Compaction as Dumb Zone Mitigation](manual-compaction-dumb-zone-mitigation.md) — Auto-compaction fires at ~95% context fill, long after reasoning quality has degraded; manual compaction reframes context management as reasoning quality preservation
+- [Manual Compaction as Dumb Zone Mitigation](manual-compaction-dumb-zone-mitigation.md) — By default, auto-compaction fires long after reasoning quality has degraded; manual compaction reframes context management as reasoning quality preservation
 - [Observation Masking](observation-masking.md) — Strip intermediate tool results from conversation history once they have served their purpose to keep active context lean without losing the work product
 - [Context Window Anxiety](context-window-anxiety.md) — Advanced models exhibit behavioral shortcuts as context limits approach; counter-prompting and token budget transparency counteract premature task closure
 - [Turn-Level Context Decisions](turn-level-context-decisions.md) — Every completed turn is a branching point with five options: continue, rewind, clear, compact, or delegate to a subagent; choosing well is the core skill of context management
@@ -3156,7 +3160,7 @@ The rubric ties the decision to where the agent is in its trajectory, not to how
 
 ## What it replaces
 
-Existing scaffolds compact on a fixed interval or a token threshold: Claude Code's auto-compaction fires at [about 95% of the window](https://code.claude.com/docs/en/settings), for example. A threshold pays no attention to trajectory structure, so it can fire mid-derivation and discard a partial result the agent still needs. Moving the trigger to a rubric the agent applies against its own progress aligns compaction with points where the accumulated context has already paid out.
+Existing scaffolds compact on a fixed interval or a token threshold: Claude Code's auto-compaction fires as the session nears its [auto-compact window](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction), for example. A threshold pays no attention to trajectory structure, so it can fire mid-derivation and discard a partial result the agent still needs. Moving the trigger to a rubric the agent applies against its own progress aligns compaction with points where the accumulated context has already paid out.
 
 This is the agent-initiated point on the compaction spectrum. It differs from user-driven [manual `/compact`](manual-compaction-dumb-zone-mitigation.md), from user- or scaffold-chosen [selective rewind](selective-rewind-summarization.md), and from a [hook-gated PreCompact veto](../tool-engineering/precompact-hook-compaction-veto.md): here the model both decides and acts, guided by the rubric.
 
@@ -3696,7 +3700,7 @@ The window is the size you set. Compaction fires below it, so plan around the tr
 
 In a local session, the status line's `used_percentage` counts input tokens against the auto-compact window, or against `context_window_size` when auto-compact is off. The docs add: "Before v2.1.336, `used_percentage` was a percentage of `context_window_size`" ([Status line](https://code.claude.com/docs/en/statusline#context-window-fields)).
 
-The model configuration page lists no 95% trigger for these models: "Current models with a native 1M window compact near 400K tokens by default or later in some cases" ([Model configuration](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds)). Pages that give about 95% of the window as the trigger, such as [Context Window Management](context-window-dumb-zone.md), do not describe a 1M model on this default.
+The model configuration page lists no 95% trigger for these models: "Current models with a native 1M window compact near 400K tokens by default or later in some cases" ([Model configuration](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds)).
 
 ## Who gets 400K and who does not
 
@@ -5895,7 +5899,7 @@ This is distinct from the [context window dumb zone](context-window-dumb-zone.md
 |---------|-----------|---------|------------|
 | [Context Window Dumb Zone](context-window-dumb-zone.md) | Quality/accuracy degrades | Context fill ([10-20% of window for reasoning](context-window-dumb-zone.md)) | Compact earlier, budget by task type |
 | Context Window Anxiety | Behavioral shortcuts, premature closure | Model's perception of approaching context limit | Buffer allocation, counter-prompting, budget transparency |
-| Compaction | Memory loss via summarization | ~95% fill (auto-compaction) | Manual compaction before degradation onset |
+| Compaction | Memory loss via summarization | Session nears the [auto-compact window](auto-compact-window-default-400k.md) | Manual compaction before degradation onset |
 
 ## Three mitigations
 
@@ -6024,7 +6028,7 @@ Size context budgets by task type, not a single percentage rule:
 - Reasoning-heavy tasks (multi-step planning, architecture): keep total context under 32K tokens where possible. The effective window can be 10-20% of the advertised limit.
 - Code generation and bug fixing: highly model-dependent. Test at your target context length before you commit to a budget.
 
-Claude Code's [auto-compaction triggers at ~95% of the window](https://code.claude.com/docs/en/sub-agents#auto-compaction). Compact well before that, especially for reasoning tasks. Towards Data Science describes [session-level "governed context" tactics for managing context rot in Claude Code](https://towardsdatascience.com/governed-context-managing-context-rot-in-claude-code/). These tactics deliberately govern and refresh what stays in the window before the token limit is reached, rather than waiting for auto-compaction to intervene.
+Claude Code's default auto-compaction comes far later than a 32K budget: [current models with a native 1M window compact near 400K tokens by default or later in some cases](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds) ([details](auto-compact-window-default-400k.md)). Compact well before that, especially for reasoning tasks. Towards Data Science describes [session-level "governed context" tactics for managing context rot in Claude Code](https://towardsdatascience.com/governed-context-managing-context-rot-in-claude-code/). These tactics deliberately govern and refresh what stays in the window before the token limit is reached, rather than waiting for auto-compaction to intervene.
 
 ## Context load is half the problem
 
@@ -6068,7 +6072,7 @@ The guidance to keep reasoning-task context under 32K tokens is conservative, an
 - Current-generation frontier models improve on this curve. Research benchmarks like RULER and BABILong reflect model generations from 2023 to 2024. Models released since then show measurable improvements at longer context lengths. Apply the 32K ceiling to the model version you actually deploy, not the benchmark generation.
 - The 32K ceiling applies to reasoning tasks only. Applying it to retrieval-heavy or code-comprehension tasks discards legitimate context capacity — simple retrieval benchmarks show >99% recall well past 32K. Over-compacting these tasks adds needless summarization loss.
 - Compaction has its own failure mode. [Compressing a long context into a shorter summary](context-compression-strategies.md) discards detail. For multi-step tasks that depend on specific prior outputs, aggressive compaction can drop critical intermediate state. Test compaction fidelity before you apply a blanket early-compact policy.
-- The auto-compaction threshold is configurable. Claude Code's auto-compaction triggers at ~95%, and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` lets teams lower it. Setting it to 50% is common advice, but it adds a fixed overhead cost on every session regardless of task type or actual degradation onset.
+- The auto-compaction threshold is configurable, and teams can [set a smaller auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window). A blanket small window adds a fixed overhead cost on every session regardless of task type or actual degradation onset. `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is not a substitute: [on native 1M models outside cloud sessions, it makes the default window 1M](https://code.claude.com/docs/en/env-vars), so a 50% setting there can delay compaction.
 
 ## FAQ
 
@@ -6082,7 +6086,7 @@ No — it applies to reasoning-heavy work only. Applying it to retrieval-heavy o
 
 **Is compacting early always the safer choice?**
 
-No. Compressing a long context into a shorter summary discards detail, and multi-step tasks that depend on specific prior outputs can lose critical intermediate state. Claude Code's auto-compaction triggers at about 95%, and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` lets teams lower it. But a blanket 50% setting adds fixed overhead on every session regardless of task type. Test compaction fidelity first.
+No. Compressing a long context into a shorter summary discards detail, and multi-step tasks that depend on specific prior outputs can lose critical intermediate state. Claude Code lets teams [set a smaller auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window), but a blanket small window adds fixed overhead on every session regardless of task type. Test compaction fidelity first.
 
 ## Related
 
@@ -9939,25 +9943,13 @@ Source: https://agentpatterns.ai/context-engineering/manual-compaction-dumb-zone
 
 # Manual Compaction as Dumb Zone Mitigation
 
-> Manual compaction reframes context management from memory cleanup to reasoning quality preservation, ahead of auto-compaction's ~95% trigger.
+> Manual compaction reframes context management from memory cleanup to reasoning quality preservation, ahead of the auto-compaction trigger.
 
 Learn it hands-on in [Compaction](https://learn.agentpatterns.ai/harness-engineering/compaction/), a guided lesson with quizzes.
 
 ## The gap
 
-Claude Code's auto-compaction triggers at [approximately 95% of the context window](https://code.claude.com/docs/en/sub-agents). Benchmark research shows [LLMs effectively use only 10-20% of a long context window](https://arxiv.org/abs/2406.10149v2) for multi-step reasoning tasks. Code bug fixing collapses from 29% accuracy at 32K to 3% at 256K per [LongCodeBench](https://arxiv.org/abs/2505.07897v3). By the time auto-compaction fires, the agent has been in the [dumb zone](context-window-dumb-zone.md) for most of the session.
-
-```mermaid
-graph LR
-    A["0%"] --> B["10-20%<br/>Reasoning degrades"]
-    B --> C["50%<br/>Community threshold"]
-    C --> D["85%<br/>LangChain trigger"]
-    D --> E["95%<br/>Auto-compaction"]
-    style B fill:#e74c3c,color:#fff
-    style C fill:#f39c12,color:#fff
-    style D fill:#3498db,color:#fff
-    style E fill:#95a5a6,color:#fff
-```
+Claude Code's default trigger depends on the model. [Current models with a native 1M window compact near 400K tokens by default or later in some cases](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds); [Auto-Compact Window Defaults](auto-compact-window-default-400k.md) covers the cases. Benchmark research shows [LLMs effectively use only 10-20% of a long context window](https://arxiv.org/abs/2406.10149v2) for multi-step reasoning tasks. Code bug fixing collapses from 29% accuracy at 32K to 3% at 256K per [LongCodeBench](https://arxiv.org/abs/2505.07897v3). By the time auto-compaction fires, the agent has been in the [dumb zone](context-window-dumb-zone.md) for most of the session.
 
 The gap between degradation onset and auto-compaction is where quality erodes without warning.
 
@@ -10015,18 +10007,16 @@ Transformer attention spans all tokens in the context window. That creates n² p
 
 ## Lowering the auto-compaction threshold
 
-The `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` environment variable accepts values 1-100 and [overrides the default trigger point](https://code.claude.com/docs/en/settings):
+To compact earlier, [set a smaller auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window). `/autocompact 200k` saves it for the current model, and `CLAUDE_CODE_AUTO_COMPACT_WINDOW` sets it for an environment:
 
 ```bash
-# Set auto-compaction to 60% for a reasoning-heavy session
-CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=60 claude
+# A smaller window for a reasoning-heavy session
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000 claude
 ```
 
-| Session type | Suggested threshold | Rationale |
-|-------------|-------------------|-----------|
-| Reasoning-heavy (architecture, debugging) | 50-60% | Preserves quality before significant degradation |
-| Mixed retrieval and reasoning | 70-80% | Balances context availability with quality |
-| Retrieval-heavy (search, lookup) | 95% (default) | Retrieval tolerates larger context loads |
+Give reasoning-heavy work (architecture, debugging) a smaller window. Retrieval-heavy work (search, lookup) tolerates larger context loads, so the default can stay.
+
+`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is a different control. It sets [the percentage (1-100) of the auto-compact window at which auto-compaction triggers](https://code.claude.com/docs/en/env-vars), and it can delay compaction. The same page says: "On native 1M models outside cloud sessions, it makes the default window 1M." With no window set on such a model outside cloud sessions, 50-70% is about 500K to 700K tokens. That is later than the [about 367K tokens](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model) at which `auto` at 400K compacts. The range is arithmetic on the 1M window.
 
 ## Monitoring context usage
 
@@ -10046,8 +10036,8 @@ Claude Code supports partial summarization through the message selector ("Summar
 
 | System | Trigger | Approach |
 |--------|---------|----------|
-| Claude Code (default) | 95% | Single binary compaction |
-| Claude Code (override) | Configurable 1-100% | Same mechanism, earlier trigger |
+| Claude Code (default) | Model-dependent; near 400K tokens by default or later in some cases on current native 1M models | Single binary compaction |
+| Claude Code (configured) | A set window, or 1-100% of the window | Same mechanism, different trigger |
 | LangChain Deep Agents | 85% | Compression + 20K-token tool offloading |
 | OPENDEV (ACC) | 70/80/85/90/99% | [Five graduated stages](context-compression-strategies.md) |
 | Manus | N/A | File system as external memory; avoids aggressive compaction entirely |
@@ -10067,15 +10057,15 @@ After compaction, context drops to ~15%. The developer then asks Claude to reaso
 For the next session, the developer sets an earlier auto-compaction trigger:
 
 ```bash
-CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=55 claude
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000 claude
 ```
 
 ## Key Takeaways
 
-- Do not wait for auto-compaction's 95% trigger. Treat it as a ceiling, not a cue, and compact manually before quality degrades.
+- Do not wait for auto-compaction. Treat it as a ceiling, not a cue, and compact manually before quality degrades.
 - Compact at task-type transitions, after bulk reads, or when output quality declines.
 - Use a focus directive or CLAUDE.md to control what survives summarization.
-- Set `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to 50-70% for reasoning-heavy sessions.
+- Set a smaller auto-compact window for reasoning-heavy sessions. A percentage override alone can move the trigger later on a native 1M model outside cloud sessions.
 
 ## Related
 
@@ -11275,7 +11265,7 @@ Source: https://agentpatterns.ai/context-engineering/per-agent-compaction-window
 
 > A subagent's auto-compact trigger can now be set in its own frontmatter field, so a worker and its orchestrator need no longer share one threshold.
 
-A per-agent compaction window is an auto-compact threshold declared on one subagent instead of on the session. Claude Code 2.1.296, dated October 9, 2026, "Added `autoCompactWindow` to subagent frontmatter and `--agents` definitions, so a subagent can auto-compact earlier than the main conversation's window" ([Claude Code changelog 2.1.296](https://code.claude.com/docs/en/changelog#2-1-296)). Until that release one control reached both sides at once: "Compaction triggers under the same conditions, and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` applies to subagents as well" ([Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents)).
+A per-agent compaction window is an auto-compact threshold declared on one subagent instead of on the session. Claude Code 2.1.296, dated October 9, 2026, "Added `autoCompactWindow` to subagent frontmatter and `--agents` definitions, so a subagent can auto-compact earlier than the main conversation's window" ([Claude Code changelog 2.1.296](https://code.claude.com/docs/en/changelog#2-1-296)). The percentage override stays shared: "`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` applies to subagents as well" ([Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents)).
 
 ## When a tighter worker window pays
 
@@ -11300,9 +11290,9 @@ The two context budgets were already independent. What was shared was the trigge
 
 ## Setting the field without guessing
 
-The changelog line is the whole published specification. As of 2026-10-10 the [frontmatter reference](https://code.claude.com/docs/en/sub-agents) does not list `autoCompactWindow`, so no value syntax, default, or interaction with `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is documented.
+The frontmatter reference defines the field: "Lower the auto-compact window for this subagent to a token count of `100000` or more" ([Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields)). Write a plain integer such as `200000`. A value that is not below the window the subagent would otherwise inherit changes nothing. The field also has no effect when you run the whole session as that subagent with `--agent` or the `agent` setting. If `CLAUDE_CODE_AUTO_COMPACT_WINDOW` is set too, the subagent "uses the lowest of the `autoCompactWindow` value, the model's context window, and the window the variable sets" (v2.1.312 and later).
 
-So the verification step is the same release's debug change, which improved `--debug` "output to name unrecognized frontmatter fields in custom agent files, with a hint for likely typos" ([Claude Code changelog 2.1.296](https://code.claude.com/docs/en/changelog#2-1-296)). A field missing from that list of unrecognized fields parsed. Then compare the `preTokens` figure in the worker's `compact_boundary` events against the parent's, because that value "shows how many tokens were used before compaction occurred" ([Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents)) and is the only evidence the two windows differ.
+To catch a rejected value, run `claude --debug` and search the debug log for `invalid autoCompactWindow`. To catch a misspelled field name, use the same release's debug change, which improved `--debug` "output to name unrecognized frontmatter fields in custom agent files, with a hint for likely typos" ([Claude Code changelog 2.1.296](https://code.claude.com/docs/en/changelog#2-1-296)). A field missing from that list of unrecognized fields parsed. Then compare the `preTokens` figure in the worker's `compact_boundary` events against the parent's, because that value "shows how many tokens were used before compaction occurred" ([Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents)) and is the only evidence the two windows differ.
 
 Two adjacent 2.1.296 controls bear on the same decision. `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` runs "every workflow agent on one model while other subagents keep theirs", pinning the model the threshold depends on. Read's `allow_large` option lets Claude read "a text file past the usual size limits in one call when it needs the whole file and the context has room" ([Claude Code changelog 2.1.296](https://code.claude.com/docs/en/changelog#2-1-296)). One such call can fill a tight window on its own.
 
@@ -15832,7 +15822,7 @@ Summarize the session and replace history with the summary. Run `/compact` with 
 
 Compaction reduces noise while preserving decision rationale, but it is lossy. [Anthropic acknowledges](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) that "overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later." Each cycle introduces summarization error; multiple cycles compound drift.
 
-Timing matters. [Claude Code auto-compacts only as you approach the context limit](https://code.claude.com/docs/en/best-practices) — by default near the top of the window, long after [reasoning quality has degraded](context-window-dumb-zone.md). For reasoning-heavy sessions, compact manually at task-type transitions or after bulk reads you no longer need. Use `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to [lower the trigger threshold](manual-compaction-dumb-zone-mitigation.md).
+Timing matters. [Claude Code auto-compacts as the session approaches the auto-compact window](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction). On current native 1M models the [default is near 400K tokens or later](auto-compact-window-default-400k.md), long after [reasoning quality has degraded](context-window-dumb-zone.md). For reasoning-heavy sessions, compact manually at task-type transitions or after bulk reads you no longer need. To move the automatic trigger earlier, [set a smaller auto-compact window](manual-compaction-dumb-zone-mitigation.md#lowering-the-auto-compaction-threshold).
 
 Direct the compaction to preserve what matters:
 
@@ -15876,12 +15866,12 @@ The framework assumes you can know task boundaries in advance. Three conditions 
 
 - Exploratory work with unpredictable direction: clearing or compacting too early discards context that turns out to be critical. When you cannot predict what will become relevant, err toward continue.
 - Highly interconnected multi-file changes: [subagent delegation](../tools/claude/sub-agents.md) loses the cross-file awareness the main session preserves. If the delegated task needs accumulated decisions across files, keep it in the parent session.
-- Compaction at the worst time: the model produces the poorest summaries when context rot is worst, at high fill. [Manual compaction](manual-compaction-dumb-zone-mitigation.md) at task transitions beats auto-compaction at 95%.
+- Compaction at the worst time: the model produces the poorest summaries when context rot is worst, at high fill. [Manual compaction](manual-compaction-dumb-zone-mitigation.md) at task transitions beats waiting for auto-compaction.
 
 ## Key Takeaways
 
 - Rewind beats correction: drop failed attempts from context rather than stacking error-correction messages on top of polluted reasoning.
-- Compact early, not late: auto-compaction at 95% fires after reasoning has degraded. Compact manually at task-type transitions.
+- Compact early, not late: by default, auto-compaction fires after reasoning has degraded. Compact manually at task-type transitions.
 - Delegate for exploration: use subagents when intermediate output is disposable and only the conclusion matters.
 - Clear between unrelated tasks: the [kitchen sink session anti-pattern](../patterns/anti-patterns/session-partitioning.md) shows that mixed-task context degrades every subsequent task.
 - Continue is the right default: for short sessions and related follow-up work, aggressive context management adds overhead without benefit.
@@ -25997,15 +25987,15 @@ Source: https://agentpatterns.ai/instructions/prompt-rewrite-on-cross-generation
 
 # Prompt-Rewrite Discipline on Cross-Generation Model Migration
 
-> On a cross-generation migration, discard the inherited prompt stack, rebuild the smallest prompt that holds the product contract, then re-tune four axes against representative examples.
+> For GPT-5.5 model migration, OpenAI advises a fresh prompt baseline. Anthropic's Claude 5.6 guides start from your existing prompts. Test either way.
 
 ## When the discipline applies
 
-Both OpenAI and Anthropic now make this an explicit, in-product recommendation, bounded to cross-generation hops. OpenAI's "Using GPT-5.5" guide states it verbatim:
+OpenAI's GPT-5.5 guide makes this an explicit recommendation for moving to GPT-5.5 from `gpt-5.2` or `gpt-5.4`. The guide states it verbatim:
 
-> To get the most out of GPT-5.5, treat it as a new model family to tune for, not a drop-in replacement for `gpt-5.2` or `gpt-5.4`. Begin migration with a fresh baseline instead of carrying over every instruction from an older prompt stack. Start with the smallest prompt that preserves the product contract, then tune reasoning effort, verbosity, tool descriptions, and output format against representative examples ([OpenAI: Using GPT-5.5](https://developers.openai.com/api/docs/guides/latest-model)).
+> To get the most out of GPT-5.5, treat it as a new model family to tune for, not a drop-in replacement for `gpt-5.2` or `gpt-5.4`. Begin migration with a fresh baseline instead of carrying over every instruction from an older prompt stack. Start with the smallest prompt that preserves the product contract, then tune reasoning effort, verbosity, tool descriptions, and output format against representative examples ([OpenAI: Using GPT-5.5](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5)).
 
-Anthropic reaches the same conclusion: "Claude Opus 4.7 interprets prompts more literally and explicitly than Claude Opus 4.6... A prompt and harness review may be especially helpful" ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)). The discipline applies when the successor changes how it reads prompts — not for every model-ID swap.
+Anthropic's Claude Sonnet 5.6 and Opus 5.6 prompting guides start from the other end. [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6) says: "Run your existing prompts first. Then, add text from this guide only where you see the behavior it describes." [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) says to keep your Claude Opus 5.5 prompts and change them only for behaviors it describes. Prompts written for a model before Opus 5.5 should be checked against [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) first. Rewrite from a fresh baseline where the target model's vendor advises it or your evals show the old prompts failing, not on every model-ID swap.
 
 ## Rewrite versus patch-forward
 
@@ -26017,7 +26007,7 @@ OpenAI's `openai-docs` skill classifies upgrades into three buckets ([OpenAI ski
 | `model string + light prompt rewrite` | Strict output shape, scaffolded prompts, observed verbosity or density change, tool-heavy or multi-agent flow | Replace the string, rewrite prompts tied to the workflow risk, leave the rest |
 | `blocked` | Upgrade requires API-surface changes, parameter rewrites, or tool-handler rewiring | Report the blocker; do not improvise |
 
-Cross-generation hops sit in the middle bucket by default; minor-version successors sit in the first. Anthropic aligns: "Claude Opus 4.7 should have strong out-of-the-box performance on existing Claude Opus 4.6 prompts and evals" ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)) — the rewrite is conditional on observed drift, not assumed.
+In this scheme, cross-generation hops sit in the middle bucket by default and minor-version successors in the first. Anthropic's advice for Claude Opus 5.6 matches the light end: "Keep the prompts you run on Claude Opus 5.5, and change them only where you see a behavior that this guide describes" ([Anthropic: Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)). For a hop inside one family, see [point-release re-test and rollback](../workflows/model-upgrade-retest-and-rollback.md).
 
 Which way the drift runs depends on the model family, so a rewrite rule inherited from another vendor's models will point the wrong way. Rudyk et al. scored 19,620 generations across three version pairs under five prompting techniques and found the effect splits by family: newer GPT models show "diminishing or even negative marginal gains from structured prompting", while Qwen models "continue to benefit substantially from Few-Shot and CCoT" ([arXiv:2608.24641v1](https://arxiv.org/abs/2608.24641v1)). A scaffold a newer GPT model has internalized is dead weight in its prompt; the same scaffold still earns its place on a Qwen hop.
 
@@ -26025,11 +26015,11 @@ Which way the drift runs depends on the model family, so a rewrite rule inherite
 
 The product contract is the externally observable behavior the agent owes the user: input domain, output shape, tool-call discipline, refusal posture, latency envelope. The smallest prompt produces it without inherited compensation layers.
 
-Old prompts encode workarounds for prior-generation defaults — verbosity controls, status-message scaffolding, redundant examples to force generalization. Claude Opus 4.7 "will not silently generalize an instruction from one item to another, and it will not infer requests you didn't make" ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)), so those workarounds become noise or misfire. Strip first: "Re-baseline response length with existing length-control prompts removed, then tune explicitly."
+Old prompts encode workarounds for prior-generation defaults, such as length controls and status-message scaffolding. The [Claude Fable 5.2 prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#review-instructions-written-for-earlier-models) reports that "some instructions and interventions designed for earlier models raised cost, caused side effects, or no longer had an effect". For a move from Claude Opus 4.6 or earlier to Opus 5.6, the [migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide) gives a case: "If you force status messages on a schedule, such as after every three tool calls, prompt for progress updates instead." Strip those workarounds first, then add back what your evals show you need.
 
 ## The four-axis tuning order
 
-OpenAI names the order: reasoning effort, then verbosity, then tool descriptions, then output format ([OpenAI: Using GPT-5.5](https://developers.openai.com/api/docs/guides/latest-model)). The order is not arbitrary.
+OpenAI's GPT-5.5 guide names the order: reasoning effort, then verbosity, then tool descriptions, then output format ([OpenAI: Using GPT-5.5](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5)). The order is not arbitrary.
 
 ```mermaid
 graph TD
@@ -26041,54 +26031,53 @@ graph TD
     R -->|Regression| E
 ```
 
-1. Reasoning effort sets computation depth before anything downstream is observable. Tuning later axes first reads signal off the wrong substrate. Anthropic: "start with the new `xhigh` effort level for coding and agentic use cases, and use a minimum of `high` effort for most intelligence-sensitive use cases" ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)). See [Reasoning Budget Allocation](../patterns/agent-design/reasoning-budget-allocation.md).
-2. Verbosity shapes length and density. Higher effort lengthens output, so verbosity prompts written before effort is fixed over-correct ("to decrease verbosity, add: 'Provide concise, focused responses...'" — [Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)).
-3. Tool descriptions calibrate against the literal-interpretation profile, since cross-generation models shift tool-call frequency and subagent defaults: "Claude Opus 4.7 tends to spawn fewer subagents by default... give Claude Opus 4.7 explicit guidance around when subagents are desirable" ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)).
+1. Reasoning effort sets computation depth before anything downstream is observable. For Claude Opus 5.6, Anthropic says "Start with `medium`, the default." Then set it explicitly and test other levels on your own tasks ([Anthropic: Effort](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels)). Recommendations differ by model: Claude Fable 5.2 starts at `high`. See [Reasoning Budget Allocation](../patterns/agent-design/reasoning-budget-allocation.md).
+2. Verbosity shapes length and density, and a new model can move it. "Claude Opus 5.6 writes more concisely than Claude Opus 5.5" ([Anthropic: Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#full-detail-in-written-work)). On Claude Fable 5.2, "Effort barely changes how long the model's replies are, so use your prompt to change reply length and tone" ([Anthropic: Effort](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels)).
+3. Tool descriptions calibrate to how readily the new model calls each tool. For Claude Fable 5.2, Anthropic says: "Change your subagent tool's description only if Claude Fable 5.2 starts more subagents than your tasks need" ([Anthropic: Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#set-expectations-for-subagents)).
 4. Output format is fixed last. Constraints surface most clearly once the stack below is stable, and re-tuning against an unstable lower stack locks in transient artifacts.
 
 ## The representative-example coupling
 
-A rewrite without an eval set degenerates into vibes. Both vendors require representative examples as the tuning surface — Anthropic: "Review prompts for the behavior changes above (response length, literalism, tone, progress updates, subagents, effort calibration, tool triggering...)" ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)). The eval set must predate the rewrite, or a team cannot tell whether drift came from the new model, the rewrite, or their interaction. Pair it with [Golden Query Pairs Regression](../verification/golden-query-pairs-regression.md) and the operational wrapper in [Model Deprecation Lifecycle](../workflows/model-deprecation-lifecycle.md).
+A rewrite without an eval set degenerates into vibes. OpenAI's guide tunes against representative examples. Anthropic's steps for moving a Claude Managed Agent to a new model say to test on a copy: "Run your typical tasks on both agents, and compare the results, cost, and latency" ([Anthropic: Managed Agents migration](https://platform.claude.com/docs/en/managed-agents/migration#prepare-for-the-new-model)). The eval set must predate the rewrite, or a team cannot tell whether drift came from the new model, the rewrite, or their interaction. Pair it with [Golden Query Pairs Regression](../verification/golden-query-pairs-regression.md) and the operational wrapper in [Model Deprecation Lifecycle](../workflows/model-deprecation-lifecycle.md).
 
 ## When this backfires
 
 - Minor-version successor with no eval drift: where the regression eval shows no behavioral change, rewriting from a fresh baseline discards working prompt-eval coupling for no measured gain. OpenAI's upgrade-guide recommends `model string only` here ([OpenAI skills upgrade-guide](https://raw.githubusercontent.com/openai/skills/724cd511c96593f642bddf13187217aa155d2554/skills/.curated/openai-docs/references/upgrade-guide.md)).
 - No representative example set: without evals, the four-axis tuning has no signal to optimize against and the rewrite produces unmeasured prompt churn.
-- Provider-managed harness: for Claude Managed Agents, "no changes beyond updating model name are required" ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)). Copilot consumer tiers route users to successors automatically.
 - Audited or change-controlled prompts: prompts pinned by a regulatory regime, security review, or external sign-off cannot be rewritten on every cross-generation hop without re-running the audit. The certification cost dominates the tuning gain.
 
 ## Example
 
-Anthropic's migration checklist for Opus 4.6 → 4.7 codifies the four-axis rewrite as concrete tasks ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide)):
+The [Claude Sonnet 5.6 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#recommended-changes) covers moves from earlier Sonnet models and from Haiku. Two of its recommended changes, verbatim:
 
 ```text
-- [ ] Re-tune max_tokens to account for the updated tokenization.
-- [ ] Re-baseline response length with existing length-control prompts
-      removed, then tune explicitly.
-- [ ] Review prompts for the behavior changes above (response length,
-      literalism, tone, progress updates, subagents, effort calibration,
-      tool triggering, cyber safeguards, high-resolution image handling).
+Test several effort levels: Compare quality and cost on your own tasks,
+because a level might not produce the same amount of thinking as on
+other models.
+
+Review your prompts: Instructions that you wrote for another model can
+work differently on this one.
 ```
 
-Anthropic's `/claude-api migrate` skill and the `openai-docs migrate this project to gpt-5.5` skill both automate the model-string swap and produce a manual-verification checklist for the prompt review ([Anthropic: Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide); [OpenAI skills upgrade-guide](https://raw.githubusercontent.com/openai/skills/724cd511c96593f642bddf13187217aa155d2554/skills/.curated/openai-docs/references/upgrade-guide.md)). Tooling handles mechanical edits; the prompt rewrite is a human review against representative examples.
+Both vendors ship migration tooling. Anthropic's [`/claude-api migrate` skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill#migrating-to-a-newer-claude-model) "finishes with a checklist of what to verify yourself, typically integration tests, prompts that control length, and new cost and rate limit baselines". OpenAI's guide says Codex can apply its recommended changes with `$openai-docs migrate this project to gpt-5.5` ([OpenAI: Using GPT-5.5](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5)). Review prompt changes against representative examples either way.
 
 ## Key Takeaways
 
-- Cross-generation hops are not drop-in replacements; minor-version successors usually are. Classify the upgrade before deciding to rewrite.
-- The smallest prompt that preserves the product contract is the rewrite target — strip inherited compensation layers first, re-tune second.
-- The four-axis order is [reasoning effort](../patterns/agent-design/reasoning-budget-allocation.md) → verbosity → tool descriptions → output format. Tuning out of order locks in transient artifacts from unstable lower stages.
+- OpenAI advises a fresh baseline for GPT-5.5. Anthropic's Claude Opus 5.6 and Sonnet 5.6 prompting guides start from your existing prompts. Read the guide for your target model before you rewrite.
+- When you rewrite, target the smallest prompt that preserves the product contract. Strip inherited compensation layers first, re-tune second.
+- OpenAI's four-axis order is [reasoning effort](../patterns/agent-design/reasoning-budget-allocation.md) → verbosity → tool descriptions → output format. Tuning out of order locks in transient artifacts from unstable lower stages.
 - A representative example set must predate the rewrite. Without it, the team cannot tell whether output drift is from the model, the rewrite, or their interaction.
-- Both OpenAI and Anthropic ship in-product migration tooling that automates the mechanical edits and explicitly defers the prompt review to a human pass.
-- Provider-managed harnesses, change-controlled prompts, and stable-eval minor-version successors are the conditions under which patch-forward beats rewrite.
+- Migration tooling handles mechanical edits. Anthropic's skill ends with items to verify yourself, typically including prompts that control length.
+- Change-controlled prompts and stable-eval minor-version successors favor patch-forward over rewrite.
 
 ## Related
 
 - [Model Deprecation Lifecycle for Agent Workloads](../workflows/model-deprecation-lifecycle.md) — operational wrapper around the migration; the prompt rewrite slots into the regression-eval and canary stages
 - [Golden Query Pairs Regression](../verification/golden-query-pairs-regression.md) — representative-example structure required to make the four-axis tuning measurable
 - [Reasoning Budget Allocation](../patterns/agent-design/reasoning-budget-allocation.md) — effort-level mechanics underlying axis 1 of the tuning order
-- [Harness Engineering](../patterns/agent-design/harness-engineering.md) — the harness review that pairs with the prompt review per Anthropic's migration guide
+- [Harness Engineering](../patterns/agent-design/harness-engineering.md) — the harness review that pairs with the prompt review, which Anthropic's Claude Fable 5.2 prompting guide asks for
 - [Production System Prompt Architecture](production-system-prompt-architecture.md) — XML-sectioned prompt structure that makes axis-by-axis re-tuning tractable
-- [System Prompt Altitude: Specific Without Being Brittle](system-prompt-altitude.md) — altitude calibration interacts with literal-interpretation shifts on the successor model
+- [System Prompt Altitude: Specific Without Being Brittle](system-prompt-altitude.md) — altitude calibration interacts with shifts in how the successor model reads instructions
 - [Re-Auditing Context Engineering Across Model Generations](../context-engineering/generation-scoped-context-engineering.md) — which specific best practices expire on the capability jump this rewrite responds to
 - [Specification Portability Across Coding Agents](specification-portability-across-agents.md) — the same rewrite-and-measure question when the hop is between agents rather than model generations
 
@@ -30039,6 +30028,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Delegation Scoping: Session Relationship and Workspace](delegation-scoping-session-and-workspace.md) — Scoping delegated work takes two independent choices: whether the task belongs to the current session's deliverable, and whether it needs repository files
 - [Deterministic Orchestration for Structured Modernization](deterministic-orchestration-structured-modernization.md) — When the workflow shape is stable, encoding orchestration in code reserves the LLM for translation choices — comparable accuracy at up to 3.5x lower token cost
 - [Decision Unbundling: What Moves Into the Orchestrator](decision-unbundling-orchestrator-load.md) — Moving a routing or classification call onto a decision model shrinks the model call and grows the harness, which now owns the candidate list, the threshold, the escalation route, and the durability
+- [Decision Models as a Typed Choice Layer for Generative UI](decision-model-ui-choice-layer.md) — A decision model makes a generated screen's choices from a closed list, with separate cutoffs and low-confidence results at each stage
 - [LLM-as-Code Agentic Programming for Agent Harnesses](llm-as-code-agentic-programming.md) — When the workflow shape is enumerable, the program holds control flow and the LLM is a callable component; context scales with call-tree depth instead of accumulated steps
 - [Bounded Agent Steps Inside a Deterministic Workflow](bounded-agent-step.md) — Keep the agentic loop but run it as one fenced workflow stage — pre-set goal, tool allowlist, turn cap, typed output — and only where the stage boundary is a durable domain seam
 - [Internal Remote-Agent Platform: Coding Agents Behind One API](internal-remote-agent-platform.md) — One internal API runs sandboxed coding-agent tasks for internal teams, with deterministic clone and publish steps around the agent and an outcome contract on every run
@@ -35880,6 +35870,7 @@ The bands do not give you the numbers. Fill them by labeling a sample of your ow
 - [Model Confidence as Security Verification](../anti-patterns/model-confidence-as-security-verification.md) — why a model's confidence in its own generated code is the one confidence signal you cannot gate on.
 - [Pre-Execution Failure Scoring with a Draft Model (Speculative Uncertainty)](../../verification/speculative-uncertainty-draft-model-gate.md) — a small model predicting whether the next action executes cleanly, scored from tokens rather than from a typed probability.
 - [Treating Offline Judgment Quality as In-Loop Controller Value](../anti-patterns/offline-judgment-quality-as-controller-value.md) — the end-to-end test this ranking screen does not replace, where the best-ranking decider in a five-arm study still raised cost 19%.
+- [Decision Models as a Typed Choice Layer for Generative UI](decision-model-ui-choice-layer.md) — a decision model choosing which screen an agent renders, with per-stage cutoffs.
 
 ---
 
@@ -39605,6 +39596,119 @@ The next time any session opens `src/api/generated_client.py` to edit it, the ha
 - [Tiered Memory Architecture](tiered-memory-architecture.md) — the storage-and-promotion side of memory, the counterpoint to delivery-first
 - [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — a controller deciding whether to inject retrieved memory, a gate for stale-fact risk
 - [Dual-Trace Memory Encoding](dual-trace-memory-encoding.md) — pairing a fact with the scene it was learned in, the situational binding cue-anchoring relies on
+
+---
+
+### Decision Models as a Typed Choice Layer for Generative UI
+Source: https://agentpatterns.ai/patterns/agent-design/decision-model-ui-choice-layer/
+
+# Decision Models as a Typed Choice Layer for Generative UI
+
+> A decision model can make the choices behind a generated screen, if you describe the screens in advance.
+
+The layer pays off when your agent draws screens you can describe in advance, such as forms or receipts ([Spencer and Motwani, Google, December 2026](https://developers.googleblog.com/using-decision-models-with-a2ui/)). You also need a fallback and labeled traffic to check thresholds. Express is the format in which the LLM writes the screen. For open-ended requests that need a screen no template covers, the A2UI guide says to keep it, or keep its fallback on ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
+
+## Which choices move
+
+An LLM writing a screen makes five decisions in one generation. It decides whether to show one, which components to use and how to lay them out. It also picks optional components and slot values ([Google](https://developers.googleblog.com/using-decision-models-with-a2ui/)).
+
+The [A2UI](../../standards/a2ui.md) extension package `a2ui-agent-experimental` turns each into a typed question, and the model returns a probability with each answer. Google's post states: "It can only pick from the options a question lists, so it cannot produce a component that isn't in the catalog" ([Google](https://developers.googleblog.com/using-decision-models-with-a2ui/)). The data, labels and actions stay with the LLM ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
+
+```mermaid
+graph TD
+    U[User request] --> R{Router}
+    R -->|no screen| T[Text reply]
+    R -->|no template| X[LLM writes Express]
+    R -->|template fits| B[LLM writes content]
+    B --> F{DecisionFormat}
+    F -->|confident| S[Render template]
+    F -->|unsure, fallback set| E[Fallback]
+    F -->|unsure, no fallback| D[Degraded render]
+```
+
+The diagram omits the cache, delete and direct-binding paths.
+
+## What low confidence does at each stage
+
+The [guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx) gives these defaults.
+
+| Stage | Runs | Default cutoff | When unsure |
+|---|---|---|---|
+| `DecisionCascadeRouter` | Before the LLM | 0.70 template match | Next-ranked catalog tier |
+| `DecisionFormat` | After the LLM writes content | Several, in `DecisionFormatConfig` | Fallback; without one, a degraded render or an error |
+| `ProseSurfaceUpgrader` | After a plain-text reply | 0.5 gate, 0.65 template | Abstains, text only |
+| Decision predicate | On a form edit | P(yes) of at least 0.5 passes | Returns `false` below 0.5 |
+
+## Unsure turns can still render
+
+When no template is a confident match, `DecisionFormat` can render anyway. "If you configured no fallback, call 2 still fills the closest template, and the result is marked degraded" ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
+
+Pass `fallback_fn`, or ask the LLM for a `fallbackDsl` snippet in your prompt, because the default prompt rules do not ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)). Then alert on `SynthesisResult.degraded`.
+
+## What the vendor numbers show
+
+In Google's tests on 16 structured screens, "`DecisionFormat` passed as many runs as A2UI Express (93.8%), with 12x fewer input tokens" ([Google](https://developers.googleblog.com/using-decision-models-with-a2ui/)). That is a tie on pass rate, and the post gives no run count or variance.
+
+The A2UI guide reports Typeahead median batch latencies of 117 ms on Jev (`jev-1.14.0`) and 289 ms on `gemini-decision-2`, over 30 batches per model with a median of six questions. These are per-batch figures, not end-to-end turn times, and they vary by region and network ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
+
+## Why it works
+
+An LLM writing in Express spells out each choice token by token. Often the options are only components and templates you already defined. Before its first token it also has to read the full component catalog, and the screen cannot fill in faster than it generates tokens ([Google](https://developers.googleblog.com/using-decision-models-with-a2ui/)). The `DecisionFormat` prompt rules contain no catalog schema ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)). A decision model answers a batch of closed questions in parallel. Each decision has its own probability, so you can log, test and tune it on its own ([Google](https://developers.googleblog.com/using-decision-models-with-a2ui/)).
+
+## When this backfires
+
+- Most turns miss your templates. A `DecisionFormat` turn that falls back "costs the same as an Express turn" ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
+- A request has no right option. TypedBench withheld the true option on ticket-routing items. The hosted model Jev 1.13.0 then abstained "only about half the time", even with a "none of the above" option ([Sharma et al., TypedBench](https://arxiv.org/abs/2610.11392v2)). This was not a UI task, but the SDK's choice questions also offer `none` ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
+- Wording or model changes. In the same benchmark, restating one priority rule moved Jev's accuracy by 24 points. The authors conclude that calibration has to be "measured per model, primitive, and question" ([TypedBench](https://arxiv.org/abs/2610.11392v2)). The guide warns that thresholds tuned for one model do not carry over to another ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
+- Your stack does not fit. The package is Python only, "can change or be removed in any release", and ships no network client, so you write the model call. `DecisionFormat` and `ProseSurfaceUpgrader` accept only v1.0 catalogs, while the router also accepts v0.9 and v0.9.1 ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
+
+Keeping the choice with the main LLM has a case. Express streams the screen as the LLM writes it ([Google](https://developers.googleblog.com/using-decision-models-with-a2ui/)). It needs no registered templates and no decision thresholds.
+
+## Example
+
+The guide runs `DecisionFormat` on a mock model with scripted answers, so it shows wiring and not model quality ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)). The LLM writes content and no components:
+
+```json
+{
+  "surfaceId": "order",
+  "intent": "Show the status of one order and let the user track it.",
+  "title": "Order A-1042",
+  "payload": {"order": {"id": "A-1042", "status": "Delayed", "eta": "Dec 14"}},
+  "actions": {"track": "Track package"}
+}
+```
+
+This excerpt scripts a confident answer for the `detail` template:
+
+```python
+model = MockDecisionModel(
+    scripted_answers={
+        "route:tier": ("template", 0.9),
+        "route:template": ("detail", 0.9),
+        "fit:preset_sufficient": 0.9,
+    }
+)
+fmt = DecisionFormat(
+    [BasicCatalog("v1.0")],
+    model,
+    presets=[BASIC_CATALOG_PRESET],
+)
+```
+
+In the guide's run, the block takes two decision calls and emits `createSurface`, `updateComponents` and `updateDataModel`.
+
+## Key Takeaways
+
+- Label a sample of real turns first. It shows your fallback share and whether the default cutoffs hold.
+- Treat a degraded render as an incident signal, not a success.
+- For an act, confirm or do-not-act band in place of one cutoff, use the [calibrated decider](calibrated-deciders-in-loop-decisions.md) shape.
+
+## Related
+
+- [A2UI: Framework-Agnostic Generative UI Standard](../../standards/a2ui.md) — the spec and the catalog trust boundary this layer picks inside.
+- [Calibrated Deciders for In-Loop Agent Decisions](calibrated-deciders-in-loop-decisions.md) — when a confidence value can carry a threshold, and how to derive one.
+- [Decision Unbundling: What Moves Into the Orchestrator](decision-unbundling-orchestrator-load.md) — what your code owns once a decision leaves the LLM.
+- [Treating a Gate Model's Option Labels as Trusted Configuration](../anti-patterns/option-labels-as-trusted-config.md) — the risk when a caller controls the option names a decision model reads.
 
 ---
 
@@ -76131,7 +76235,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/prefer-simplest-agent-ar
 
 Over-orchestration is the per-task design error of reaching for an orchestrator, sub-agents, or a multi-agent topology before the simplest loop that meets the requirement has been tried and found wanting. The default should invert: start with one agent holding the full context, and add structured complexity only on the narrow class of tasks where the benchmarks show it pays back its token cost ([Anthropic Engineering, *Building Effective Agents*](https://www.anthropic.com/engineering/building-effective-agents)).
 
-## When Multi-Agent Earns Its Complexity
+## When multi-agent earns its complexity
 
 Three boundary conditions justify the orchestration cost. Outside these, default to a single loop.
 
@@ -76147,13 +76251,15 @@ A team has a working single-agent loop or has not yet built one, and adds an orc
 
 The architecture is often shaped by org structure rather than task structure. As Sierra's Zack Reneau-Wedeen puts it: *"If you want a multi-agent system so that one team can work on one agent and one team can work on another agent, then you're shipping your org chart"* ([LangChain Blog, 2026-06-25](https://www.langchain.com/blog/why-the-best-agents-are-simpler-than-you-think-sierra-max-agency-podcast)).
 
-## Why It Works
+## Why it works
 
 Multi-agent fails on most tasks because every handoff loses the context the receiving agent did not see. The receiver has to reconstruct it (expensive and lossy) or act on a degraded picture (incorrect). Cognition's "Don't Build Multi-Agents" post names the mechanism: in naive multi-agent setups *"sub-agents have no context of each other's work"*, and *"failure generally boils down to missing context within the system"* ([Cognition, *Don't Build Multi-Agents*, June 2025](https://cognition.com/blog/dont-build-multi-agents)).
 
 Compute-equalized benchmarks confirm the mechanism. With reasoning-token budget held constant, single-agent systems "consistently match or outperform" multi-agent ones on multi-hop reasoning across the Qwen3, DeepSeek-R1, and Gemini 2.5 families; the earlier multi-agent gains reflect "unaccounted computation and context effects rather than inherent architectural benefits" ([Tran & Kiela, 2026, *arxiv:2604.02460*](https://arxiv.org/abs/2604.02460v2)). Shopify's ICML 2025 Sidekick lessons reach the same conclusion from production: *"avoid multi-agent architectures early — simple single-agent systems can handle more complexity than you might expect"* ([Shopify Engineering, 2025](https://shopify.engineering/building-production-ready-agentic-systems)).
 
 A synthesis of nine studies reached the same direction at a larger count. Against baselines matched on sample count or budget, the multi-agent system's accuracy equals or falls below its baseline's in 352 of 474 contrasts (74%) from eight studies, with a mean accuracy difference of −0.042 ([Mohammadabadi, 2026, *arxiv:2611.17610*](https://arxiv.org/abs/2611.17610v1), §5.3). The author notes the five initial studies were chosen without a search protocol, which permits selection bias, and the contrasts cover LLM reasoning and agent tasks only (§5.7, §6.5).
+
+A further arXiv study compares optimized single-agent systems (SAS) with optimized multi-agent systems (MAS) across several backbone models ([arXiv, *arxiv:2612.28759*](https://arxiv.org/abs/2612.28759v1)). It reports that "With the newest models tested (Sonnet 5 and Gemini 3.8 Flash), SAS match or beat every MAS across our benchmarks". On those models, "no MAS outperforms running the same workflow in one context, provided the SAS uses the same test-time compute". In its optimizer survey on those two models, the selected MAS "significantly outperforms the selected SAS only on AutomationBench with Gemini 3.8 Flash". There, that SAS overfit validation, and FlowBank's workflow run in one context matches the MAS (55.5% versus 56.0%, §3.2). Across all settings, "a MAS outperforms the best SAS only on the older or weaker backbones, Sonnet 4.6 and Qwen3-235B".
 
 ## Signals of Over-Engineering
 
@@ -76162,7 +76268,7 @@ A synthesis of nine studies reached the same direction at a larger count. Agains
 - The topology matches the org chart. Each agent maps to a team or vendor rather than a task that genuinely decomposes.
 - Variance dominates accuracy. Across 260 multi-agent configurations and six benchmarks, the same architecture swings from *+80.8% on decomposable financial reasoning to -70.0% on sequential planning* ([Kim et al., 2025, *arxiv:2512.08296*](https://arxiv.org/abs/2512.08296v3)) — a configuration that wobbles by 150 points across tasks is being run on the wrong task.
 
-## When This Backfires
+## When this backfires
 
 - Genuinely breadth-first research at production scale. Inside the Anthropic envelope (independent sub-queries, breadth-first, information exceeding one context window), defaulting to single-agent leaves the documented 90.2% accuracy lift on the table ([Anthropic Engineering, *Multi-Agent Research System*](https://www.anthropic.com/engineering/multi-agent-research-system)).
 - Decomposable parallel work above the coordination threshold. Multi-agent topologies show measured gains specifically on decomposable financial reasoning, multi-vendor extraction, and batch processing ([Kim et al., 2025, *arxiv:2512.08296*](https://arxiv.org/abs/2512.08296)).
@@ -95363,6 +95469,7 @@ Structural patterns for tool interfaces, schemas, error handling, and output for
 - [Chance-Corrected Shortlist Depth Sizing](chance-corrected-shortlist-depth-sizing.md) — Bits-over-Random measures whether retrieval at depth K beats random at depth K; the missing chance-corrected metric for sizing fixed or adaptive tool-retrieval shortlists
 - [One Allowed-Tool List, Three Channels (TagOut)](one-allowed-tool-list-three-channels.md) — Derive the tool schemas, a redirect notice, and the dispatcher guard from one allowed-tool list; on two Gemma 4 models it showed zero leaked calls and zero false promises on the restricted requests tested
 - [Probe Tools Once and Bank Raw Responses (Lightweight Tool Probing)](lightweight-tool-probing.md) — Keep raw responses from a one-time sandbox probe and retrieve a few per step; on BFCL it added 8.0 points for one model and 1.63 for another
+- [Interface Description Design for Agents](interface-description-design.md) — In one study, a generated command sheet cut CLI cost on dependent chains more than composition did; treat the ratios as hypotheses
 
 ## MCP (Model Context Protocol)
 
@@ -99811,6 +99918,102 @@ A trigram decomposition of `func (s *Server) Handle` against a corpus yields req
 
 ---
 
+### Interface Description Design for Agents
+Source: https://agentpatterns.ai/tool-engineering/interface-description-design/
+
+# Interface Description Design for Agents
+
+> On multi-step chains in one study, what the agent was told about an interface moved cost more than CLI-versus-MCP did.
+
+Interface description design treats what an agent reads before its first call as part of the interface. That reading can be `--help` output, a skill, a command sheet, or a Model Context Protocol (MCP) tool catalog.
+
+The evidence is one preprint on one personal-finance product. Its author built the product, has a commercial interest in it, and wrote all six tasks. The runs used Claude Haiku 5.5 and Sonnet 5.5 in Claude Code 2.1.293 with [MCP tool search](https://code.claude.com/docs/en/mcp) switched off ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)). The study measured cost under a warm shared prompt cache. Treat every ratio below as a hypothesis about your own product.
+
+## What the study measured
+
+Each figure is cost relative to a curated MCP server with 24 tools, shown as Haiku / Sonnet. Below 1 is cheaper than that server ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2), Table A2).
+
+| What the agent got | Dependent chains | Repeated operations |
+|---|---|---|
+| CLI, help output only, composed | 1.99 / 1.62 | not run |
+| CLI, rules skill without options, composed | 2.08 / 1.22 | 0.79 / 0.64 |
+| CLI, five skills loaded on demand, composed | 2.74 / 1.95 | 1.18 / 1.11 |
+| CLI, command sheet, one command per call | 1.28 / 1.24 | 1.15 / 2.90 |
+| CLI, command sheet, composed | 1.21 / 0.89 | 0.64 / 0.61 |
+| MCP, 102 tools generated from the CLI | 1.79 / 1.57 | 1.53 / 1.34 |
+
+"Composed" means the agent could join commands with pipes and scripts. Some figures do not differ reliably from 1: Sonnet's 0.89 and 1.22 on chains, both skill rows on repetition, and Haiku's 1.15. The repetition column rests on two tasks.
+
+On chains, the sheet did more than composition. It was 1,134 tokens of usage, options, and JSON output shapes for 14 commands, generated from the CLI's own definitions. The author concludes that "what the agent was told had a larger effect on cost than the protocol did". On repeated operations, composition did most of the work ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+
+The generated server also returned fuller results than the curated one, so its extra cost is not all catalog size. The author estimates that tool search would lower its chain ratios to 1.43 / 1.24 ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+
+A later wave reran the tasks on the rewritten product, whose server had grown to 46 tools. The composed CLI with a regenerated sheet then cost 0.60 to 0.90 times that server on chains, partly because of the growth. Help-only still cost 1.34 to 2.00 times as much on chains. With a cold cache, it cost 1.10 times as much for Haiku and 0.78 times for Sonnet. The author did the rewrite and designed this wave after seeing the first results ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+
+## Why it works
+
+An agent without the commands in front of it spends extra model passes reading help. On the study's chains, "those passes cost more than the CLI saved elsewhere" ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)). A sheet supplies that knowledge up front, in the prompt prefix that caching can hold. The author's cost model finds that what each pass carries predicts the ratios, and a pass count alone does not. That check used the data the model was built for.
+
+## Writing the description
+
+- Give options and output shapes for the commands your tasks need. With only the options removed, Haiku's chains cost 1.18 times as much and Sonnet's did not rise, so measure per model.
+- Keep output shapes. Without them, agents discarded write output in 17 of 32 repetition runs, against 4 of 32 with the full sheet.
+- Size the sheet for your cache. A 4,620-token sheet covering 111 of 125 commands cost about the same with a warm shared cache. Priced as if each run wrote its own cache, it cost 1.27 to 1.59 times as much as the 14-command sheet.
+- Curate an MCP catalog, or defer it with tool search, instead of exposing every command.
+
+The sheet ablation ran after the first results, and the tool search advice rests on an estimate ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+
+## When this backfires
+
+- You need approval for each write, or the agent has no shell. On bulk entry, a median of 25 writes sat behind one composed call. A curated server shows every write's arguments before it runs. No person reviewed any run, so the effect on oversight is untested ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+- Speed matters more than tokens. The curated server took a median of 9.5 seconds per chain run, against 15.3 to 39.3 for the CLI setups ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+- The sheet drifts from the CLI. A wrong line costs failed calls, as the example below shows.
+- Volume is low. Differences ran from under a tenth of a cent to a few cents per task. At a hundred tasks a day, the author calls that noise next to developer time ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+- The model already knows the CLI. The study's CLI was absent from training data, so it did not measure familiar tools such as `git` or `gh` ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+
+The sheet is also a best case, because it was generated for the operations the tasks needed ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+
+Other work leaves the choice open. Claude Code [defers MCP tools behind tool search](https://code.claude.com/docs/en/mcp) by default. Anthropic describes [presenting MCP servers as code APIs](https://www.anthropic.com/engineering/code-execution-with-mcp), which lets agents compose without a CLI but needs a sandbox. A study of enterprise platforms found that giving terminal agents official documentation gave no clear overall success benefit ([Terminal Agents Suffice, arXiv:2604.00073v4](https://arxiv.org/abs/2604.00073v4)). Its agents retrieved that documentation during the task, which differs from a short sheet in the prompt. Irugalbandara's related work also reports that Smithery found native MCP ahead of a CLI with descriptions on GitHub's REST API in success, tokens, and time ([arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+
+## Example
+
+This excerpt comes from the [command sheet used in the runs](https://github.com/leafmonkeylabs/cli-first-paper/blob/2df6e81bbd0d803d3f822b59d95709c011fbd611/pilot/cli_reference.md). Each entry gives usage, options, and output shape.
+
+```markdown
+Every command prints one JSON document on stdout with --json; messages go to stderr; a non-zero exit code means it failed. Money is a decimal string. Ids can be shortened to a unique prefix. `jq` is available.
+
+### `salli accounts add CODE NAME TYPE [options] --json`
+Add an account to the chart of accounts.
+  --currency: ISO currency code [default: LKR]
+Output: `{id: str, code: str, name: str, type: str, currency: str}`
+
+### `salli ledger trial-balance [options] --json`
+Print the trial balance (must net to zero).
+  --from: YYYY-MM-DD
+  --to: YYYY-MM-DD
+Output: `{<account_id>: "<decimal>"}`
+```
+
+The sheet's header, the core's documentation and the author's prompt all promised shortened ids, and `entry add` rejected them. Raw tracebacks reached the context in 48 of 512 CLI runs, and 30 of those followed a shortened id ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)).
+
+Test the sheet like code. In CI, run each documented input form against a test instance and compare the output with the stated shape. Include flags that change the shape. The study's regenerated sheet missed that `accounts list --balances` returns a different one.
+
+## Key Takeaways
+
+- Price a description change in your own harness before you switch between CLI and MCP.
+- Before you allow composed scripts, decide what a reviewer must still see for each write.
+- Re-measure after a model change, because the parts of the sheet that mattered differed between two models.
+
+## Related
+
+- [MCP-vs-CLI Cost Ratios Depend on Interface and Scaffolding](mcp-cli-cost-ratio-scaffolding-bound.md) — why a ratio from one harness does not transfer to yours
+- [Choosing an Agent Tool Interface: Shell or Typed Catalog](agent-tool-interface-selection.md) — the success-rate side of the same choice
+- [Write Tool Descriptions as Agent Onboarding Documents](tool-descriptions-as-onboarding.md) — what to put inside each description
+- [Task-Described CLI Command Discovery](../context-engineering/task-described-cli-command-discovery.md) — for CLIs too large to preload, search commands on demand
+- [Auth-Isolation as the MCP-vs-CLI Selection Heuristic](mcp-auth-isolation-vs-cli-selection.md) — when the credential boundary decides before cost does
+
+---
+
 ### Interrupt Hook: Cleanup and Who Stopped a Claude Code Turn
 Source: https://agentpatterns.ai/tool-engineering/interrupt-hook-event/
 
@@ -101232,6 +101435,7 @@ A run that reports success while the log shows four commits is a failure that a 
 
 ## Related
 
+- [Interface Description Design for Agents](interface-description-design.md) — how the text an agent gets about a CLI or MCP server changes the ratio inside one harness
 - [Auth-Isolation as the MCP-vs-CLI Selection Heuristic](mcp-auth-isolation-vs-cli-selection.md) — the non-cost axis of the same decision, where the credential boundary settles it regardless of token arithmetic
 - [Unix CLI as the Native Tool Interface for AI Agents](unix-cli-native-tool-interface.md) — the case for the CLI side of this comparison, which this page declines to size with a borrowed number
 - [Harness-Controlled Token Economics](../token-engineering/harness-token-economics.md) — the mechanism behind the scaffolding term, measured against the model rather than the tool interface
@@ -144566,6 +144770,7 @@ Isolation limits what a compromised or misbehaving agent can affect.
 - [Pin Sandbox Helper Binaries Instead of Resolving Them From PATH](pin-sandbox-helper-binaries.md) — Claude Code 2.1.346 starts the system `bwrap` and `socat` on Linux whatever comes first on `PATH`; the pin suits hosts where the system copy is the intended one and is marked breaking in the changelog, and the threat rationale is an inference
 - [Keep the Agent's Own Program Read-Only Inside Its Sandbox](keep-agent-program-read-only-in-sandbox.md) — Claude Code 2.1.346 keeps its own program read-only in the macOS and Linux sandbox; a project-local install updates outside it, and the vendor names no path, WSL2 status or threat
 - [Sandbox New-Repository Opt-In: allowNewRepositories on macOS](sandbox-new-repository-opt-in.md) — Claude Code 2.1.346 lets sandboxed commands clone or create a git repository in a new folder on macOS when you set a user or managed key; it is off by default, the docs say it weakens the sandbox, and the docs name only macOS
+- [Sandbox Policy Settings: Prompts, Admin Locks and Local Ports](sandbox-policy-settings.md) — Claude Code can defer a sandbox path to a user prompt, reserve command exclusions to admins, or open only named localhost ports on macOS; two of the three keys are documented only in the changelog
 - [Scope Sandbox Rules to Harness-Owned Tools, Not Third-Party MCP Tools](sandbox-rules-harness-tools.md) — Define guardrail rules only for tools your harness controls; external tools must enforce their own
 - [Selective Network Access in Agent Sandboxes: The `allowNetwork` Pattern](selective-network-sandbox-mode.md) — A sandbox mode that keeps filesystem isolation but lifts network restrictions; safe only when egress is enforced at a layer below the harness
 - [Subprocess PID Namespace Sandboxing in Claude Code](subprocess-pid-namespace-sandboxing.md) — A third isolation layer that prevents Bash subprocesses from persisting daemons across sessions and leaking secrets through inherited environment variables
@@ -148262,10 +148467,10 @@ The first entry refuses. The second asks. The release holds no other entry on si
 | Question | What the sources show |
 |---|---|
 | Why was it added? | Neither entry names a threat or an incident. |
-| Which files and tools? | "Claude's file tools" is not enumerated. One file is named, `.credentials.json`. The sandbox docs list "the `.credentials.json` credential store" among the paths a sandboxed command cannot write ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#protected-paths)). The changelog does not say the file tools use that list. |
+| Which files and tools? | "Claude's file tools" is not enumerated. One file is named, `.credentials.json`. The sandbox reference says a sandboxed command's writes to some configuration files can fail, including "most of `~/.claude`", and does not name `.credentials.json` there ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#protected-paths)). The changelog does not say the file tools follow that list. |
 | What is "more commands"? | No example and no earlier baseline. "Reach" does not say read or write. |
 | Does it cover reads? | The file-tool entry names writes. Neither entry mentions the Read tool or a read-only command. |
-| Do permission modes change it? | No entry says so. The permission modes page says `bypassPermissions` mode disables "permission prompts and safety checks so tool calls execute immediately, including writes to protected paths" ([permission modes](https://code.claude.com/docs/en/permission-modes#skip-all-checks-with-bypasspermissions-mode)). Its list of actions no mode auto-approves has no sign-in entry. |
+| Do permission modes change it? | No entry says so. The permission modes page says `bypassPermissions` mode disables "most permission prompts and safety checks so tool calls execute immediately, including writes to protected paths" ([permission modes](https://code.claude.com/docs/en/permission-modes#skip-all-checks-with-bypasspermissions-mode)). Its list of actions no mode auto-approves has no sign-in entry. |
 | What about unattended runs? | Not mentioned. A separate 2.1.326 entry covers "some tool calls in bypass permissions mode" that ask "for approval, or be denied where no one can be asked", and does not link to these two. |
 
 ## Where the file lives
@@ -148284,7 +148489,7 @@ On a default macOS login, the file the changelog names is the fallback, not the 
 | Control | What it covers | Where its scope is stated |
 |---|---|---|
 | File-tool refusal and Bash ask (2.1.326) | File-tool writes, and "more commands" that reach the file | The two changelog entries only |
-| Sandbox protected paths | Writes by a command already running inside the sandbox | Sandboxing docs, which name the `.credentials.json` credential store |
+| Sandbox protected paths | Writes by sandboxed commands, which can fail on some configuration files, including "most of `~/.claude`" | [Sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#protected-paths), which does not name `.credentials.json` there |
 | Credential read protection | Reads by sandboxed commands. From 2.1.341, on macOS, Linux and WSL2, a default list hides "Its sign-in token files" for Claude Code ([hidden credential locations](sandbox-hidden-credential-locations.md)). Earlier versions do not apply the list. Some Claude Desktop sessions leave the locations readable. | Sandbox reference: "On macOS, Linux, and WSL2, the sandbox hides these credential locations from sandboxed commands by default." "Requires Claude Code v2.1.341 or later." ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)) |
 
 [Credential-free subprocesses](credential-free-agent-subprocesses.md) cover a fourth path, the tokens in a child process's environment. They say nothing about file writes.
@@ -148299,7 +148504,7 @@ The authentication docs say "Claude Code manages `.credentials.json` through `/l
 
 - A mode may lift it. The permission modes page lists protected-path writes as "Allowed" under `bypassPermissions`. None of the cited docs says whether the sign-in refusal follows that table.
 - The 2.1.326 changelog entries do not mention reads. From 2.1.341, on macOS, Linux and WSL2, sandboxed commands cannot read the sign-in token files by default, except in some Claude Desktop sessions, and the 2.1.341 changelog describes that as a change to "no longer read" saved logins ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)). The hiding has limits: "The list applies only to sandboxed commands. Claude's Read tool, unsandboxed retries, and other things that run outside the sandbox can still read these locations" ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)).
-- Another write path may exist. The permissions docs say "A write can still pass through a symlink when a directory on the way to the file is a symlink, or when a Bash or PowerShell command does the writing", and the outcome then depends on the working directories and the protected paths ([permissions docs](https://code.claude.com/docs/en/permissions#symlinks)). The docs do not say whether the sign-in refusal applies to those writes. With `allowNestedUserNamespaces` set to `true` on Linux or WSL2, the sandbox docs say "don't rely on protected paths".
+- Another write path may exist. The permissions docs say "A write can still pass through a symlink when a directory on the way to the file is a symlink, or when a Bash or PowerShell command does the writing", and the outcome then depends on the working directories and the protected paths ([permissions docs](https://code.claude.com/docs/en/permissions#symlinks)). The docs do not say whether the sign-in refusal applies to those writes. With `allowNestedUserNamespaces` set to `true` on Linux or WSL2, the settings reference says "Don't rely on any of the sandbox's restrictions, including protected paths and `credentials.files` entries, to stop a malicious command." ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-allownestedusernamespaces))
 - The Bash side asks and does not refuse, so an approved prompt lets the command through.
 - A Keychain or environment-credential setup may have no file to guard.
 - A fleet pinned below 2.1.326 has no stated refusal.
@@ -148314,7 +148519,7 @@ Test the refusal before you rely on it, since the entries state no behavior per 
 3. Repeat with a Bash command that redirects into the same file.
 4. Repeat both in an unattended run, where no one can answer a prompt.
 
-The file-tool entry does not describe reads. A `sandbox.credentials` entry denies them inside the sandbox ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#protect-credentials)):
+The file-tool entry does not describe reads. A `sandbox.credentials` entry denies them inside the sandbox ([sandbox setup docs](https://code.claude.com/docs/en/sandbox-setup#protect-credentials)):
 
 ```json
 {
@@ -148329,7 +148534,7 @@ The file-tool entry does not describe reads. A `sandbox.credentials` entry denie
 }
 ```
 
-The setting "affects sandboxed Bash commands only". The Read tool follows permission rules instead, so add a `Read` deny rule as in [Protecting Sensitive Files](protecting-sensitive-files.md).
+The entry applies to sandboxed commands only. Claude's Read tool, unsandboxed retries and other processes outside the sandbox can still read the file ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#what-runs-outside-the-sandbox)). The Read tool follows permission rules instead, so add a `Read` deny rule as in [Protecting Sensitive Files](protecting-sensitive-files.md).
 
 ## Key Takeaways
 
@@ -155049,7 +155254,7 @@ Once a single pass produces tractable output, scaling fans it out. Mozilla "para
 
 ### Stacking: filter in inference, not maintainer hours
 
-Stacking is the lifecycle wrapper around discovery: "deduplicating against known issues, tracking bugs, triaging them, and getting fixes shipped" ([Mozilla Hacks](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/)). Each pass discards non-actionable findings at machine cost rather than letting them reach humans. A finding must survive [reproducibility](../code-review/reproduce-before-report-verification-gate.md), deduplication, and severity triage before a Firefox engineer sees it.
+Stacking is the lifecycle wrapper around discovery: "deduplicating against known issues, tracking bugs, triaging them, and getting fixes shipped" ([Mozilla Hacks](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/)). Each pass discards non-actionable findings at machine cost rather than letting them reach humans. A finding must survive [reproducibility](../code-review/reproduce-before-report-verification-gate.md), deduplication, and severity triage before a Firefox engineer sees it. OpenAI's account of Mozilla's Firefox pipeline describes two gates ([OpenAI customer story, a vendor account](https://openai.com/business/customer-stories/mozilla-firefox-security)). A finding "must pass a deterministic check, such as producing a test case that crashes Firefox". A second agent then checks validity, "including whether the first agent altered the code to create the crash".
 
 This is the load-bearing primitive. Steering and scaling without stacking produce slop at higher throughput.
 
@@ -158987,7 +159192,7 @@ Two releases, one day apart, fixed the direction of two compaction controls.
 | [2.1.311](https://code.claude.com/docs/en/changelog#2-1-311), Oct 26, 2026 | `DISABLE_COMPACT` | Settings files and a mod's `$.env.set` | Compaction off only |
 | [2.1.312](https://code.claude.com/docs/en/changelog#2-1-312), Oct 27, 2026 | A subagent's `autoCompactWindow` | The subagent definition | Lowers an explicit `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; never raises it |
 
-The 2.1.311 entry reads: "Changed `DISABLE_COMPACT` in settings files and in a mod's `$.env.set` so they can only turn compaction off, not back on" ([changelog](https://code.claude.com/docs/en/changelog#2-1-311)). The variable disables "all compaction: both automatic compaction and the manual `/compact` command" ([environment variables](https://code.claude.com/docs/en/env-vars)).
+The 2.1.311 entry reads: "Changed `DISABLE_COMPACT` in settings files and in a mod's `$.env.set` so they can only turn compaction off, not back on" ([changelog](https://code.claude.com/docs/en/changelog#2-1-311)). Setting the variable to `1` will "disable all compaction, including `/compact` and the rewind menu's summarize options" ([environment variables](https://code.claude.com/docs/en/env-vars)).
 
 The 2.1.312 entry reads: "Changed a subagent's `autoCompactWindow` to lower the window set by `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, where it had no effect before; it still never raises that window" ([changelog](https://code.claude.com/docs/en/changelog#2-1-312)). The field arrived in 2.1.296 ([Per-Agent Compaction Windows](../context-engineering/per-agent-compaction-window.md)).
 
@@ -159001,19 +159206,20 @@ The changelog gives no reason for the change. That the rule protects an operator
 
 ## The quiet failure it replaces
 
-Before 2.1.312, a subagent's `autoCompactWindow` "had no effect" while the variable was set. As of 2026-10-31 the sub-agents page still describes that rule: "the subagent uses that variable's window instead and the field has no effect" ([sub-agents](https://code.claude.com/docs/en/sub-agents)). The changelog is newer, so treat the page as stale for 2.1.312 and later.
+The sub-agents page records the old behavior: "Before v2.1.312, the field had no effect while the variable set the window" ([sub-agents](https://code.claude.com/docs/en/sub-agents)). Since that release the subagent "uses the lowest of the `autoCompactWindow` value, the model's context window, and the window the variable sets".
 
 A field that reads as configured and does nothing is worse than a refused write. A refusal can be reported, and a no-op cannot be seen. A one-way write has three outcomes: it applies, it is clamped, or it is refused. Each needs a signal. The changelog does not say whether a refused `DISABLE_COMPACT` re-enable throws or is dropped.
 
 ## Other keys with a fixed direction
 
-Tightening applies only where a key restricts something, as the last two rows do. For the compaction keys the changelog fixes a direction but does not call either direction safer.
+Both keys below restrict something, so their fixed direction is the tighter one. For the two compaction controls above, the changelog fixes a direction and does not call it safer.
 
 | Key | Direction fixed by the docs |
 |---|---|
-| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | "the variable can't raise the threshold, so values above the default percentage are ignored" ([environment variables](https://code.claude.com/docs/en/env-vars)) |
 | `maxEffortLevel` | "A lower cap from any scope, including `--settings`"; "the lowest cap applies" ([exceptions](https://code.claude.com/docs/en/settings#exceptions-to-managed-settings-precedence)) |
 | `crossSessionInbound` | "A stricter value from `.claude/settings.json` or `.claude/settings.local.json`, on the `accept` < `hold` < `refuse` ladder" ([exceptions](https://code.claude.com/docs/en/settings#exceptions-to-managed-settings-precedence)) |
+
+`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is only partly one-way. Within the auto-compact window, "higher ones stop at its default threshold", so a high percentage cannot push the trigger past it. The same entry adds: "On native 1M models outside cloud sessions, it makes the default window 1M" ([environment variables](https://code.claude.com/docs/en/env-vars)). There, setting the variable can delay compaction compared with the 400K `auto` window ([model configuration](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model)). A bound on one quantity does not make the key one-way if the key also moves a second quantity.
 
 A boolean is one-way when one value always wins. A number is one-way under a minimum or maximum rule. A ladder is one-way when its positions have an order. Without an order on the values, a key has no direction.
 
@@ -163988,6 +164194,99 @@ The troubleshooting page adds that after a sandboxed command ends, Claude Code c
 - [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](host-environment-sandbox-residual-risks.md) — a sandbox in another product that keeps `.git` read-only
 - [Docker sbx Adoption for Coding Agents](docker-sbx-adoption.md) — the audit of `.git/hooks` after an agent session
 - [Dual-Boundary Sandboxing](dual-boundary-sandboxing.md) — why one isolation boundary alone is not enough
+
+---
+
+### Sandbox Policy Settings: Prompts, Admin Locks and Local Ports
+Source: https://agentpatterns.ai/security/sandbox-policy-settings/
+
+# Sandbox Policy Settings: Prompts, Admin Locks and Local Ports
+
+> Claude Code sandbox settings can defer paths to a prompt or reserve command exclusions to admins, but the sandbox is no security boundary.
+
+Use an ask path when someone is at the session to answer. The admin-only exclusion key suits organizations that manage settings centrally. The docs say "Bash sandboxing isn't a security boundary", because anyone who can choose the commands Claude runs can get around it ([sandboxing](https://code.claude.com/docs/en/sandboxing)).
+
+## Who decides under each setting
+
+| Setting | Who decides | Platform | Since |
+|---|---|---|---|
+| `sandbox.filesystem.ask` | The person at the session, at a prompt | No limit stated | 2.1.354, December 21, 2026 |
+| `sandbox.allowManagedExcludedCommandsOnly` | Admins | No limit stated | 2.1.345, December 10, 2026 |
+| `sandbox.network.allowLocalPorts` | No decision moves; the grant is narrower | macOS | 2.1.352, December 17, 2026 |
+
+Dates come from the [changelog](https://code.claude.com/docs/en/changelog). As of December 23, 2026, the [settings reference](https://code.claude.com/docs/en/settings-reference) documents only the first key.
+
+## Ask paths
+
+`sandbox.filesystem.ask` lists "paths that sandboxed commands can't open until you allow them on a prompt" ([changelog 2.1.354](https://code.claude.com/docs/en/changelog#2-1-354)). The prompt does not pause the blocked command. The reference says: "If a blocked command's error names the path, you see a permission prompt after Claude finishes responding" ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)).
+
+Your approval lasts for the session, and the prompt can offer to save it as an allow rule. In user settings, managed settings or `--settings`, approval allows reads, plus writes as with `allowWrite`. In project or local settings, it allows only the access commands would have without the entry ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)). A user-level entry can therefore widen writes, and a repository entry cannot.
+
+Your approval does not always decide access to a listed path. The reference names cases that include these ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)):
+
+- Claude's file tools and commands outside the sandbox are not blocked. An applied `allowRead` entry at or inside the path also allows reads.
+- On Linux and WSL2, the session's starting folder or an added working directory stays readable if it is at or inside the path.
+- `claude -p` runs, Enterprise Admin Console entries and parent-settings entries block with no prompt, so the entry acts as a deny.
+- `denyRead`, `denyWrite` and `Read` or `Edit` deny rules still block after you approve.
+
+## Admin-only command exclusions
+
+With `sandbox.allowManagedExcludedCommandsOnly`, "only admins can exclude commands from the sandbox" ([changelog 2.1.345](https://code.claude.com/docs/en/changelog#2-1-345)). I found no other vendor description of it, so its value type and its effect on other entries are unknown. The [sandbox admin page](https://code.claude.com/docs/en/sandbox-admin-config) still says developers can add to `excludedCommands`, so test your policy on your own version.
+
+Exclusions matter because an excluded command "runs unsandboxed, with the same access to files, credentials, and hosts that you have" ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-excludedcommands)).
+
+Repository entries already have a separate lock. With managed `sandbox.enabled: true` plus `allowManagedDomainsOnly: true` or `allowUnsandboxedCommands: false`, Claude Code v2.1.285 and later ignores a repository's `excludedCommands` entries ([sandbox admin](https://code.claude.com/docs/en/sandbox-admin-config#limit-how-a-repository-can-loosen-bash-sandboxing)). That lock does not cover a developer's user settings.
+
+## Named localhost ports
+
+The key `sandbox.network.allowLocalPorts` lets "sandboxed commands on macOS connect to specific localhost ports" ([changelog 2.1.352](https://code.claude.com/docs/en/changelog#2-1-352)). It hands no decision to a prompt or an admin. It narrows the grant compared with `allowLocalBinding`, which lets commands listen on ports and connect to any localhost port ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-network-allowlocalbinding)).
+
+The changelog says "connect", so do not assume the new key lets a command start a server. It gives no value format and no allowed settings files. The risk the reference names for localhost applies to whatever you open: "A localhost service with no authentication, such as a debugger, can act for the command outside the sandbox" ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-network-allowlocalbinding)).
+
+## Why it works
+
+The first two keys change who can widen the boundary. An ask entry withholds access until a person answers, after the command has failed on that path ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)). The managed key takes exclusions away from everyone but admins ([changelog 2.1.345](https://code.claude.com/docs/en/changelog#2-1-345)). A port list instead shrinks what is open to the ports you name.
+
+## When this backfires
+
+- Prompts are a weak control. Anthropic reports that users accept 93% of manual permission prompts ([auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)), and warns that constant approving can lead to approval fatigue ([sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing)). Neither source studies ask paths.
+- An unsandboxed retry skips the list. A matching allow rule, auto mode or `bypassPermissions` mode can approve the retry with no prompt ([sandbox setup](https://code.claude.com/docs/en/sandbox-setup#turn-off-the-retry-with-strict-sandbox-mode)). Strict mode (`allowUnsandboxedCommands: false`) closes retries, but excluded commands and `!` commands can still run outside.
+- Admin-only exclusions put tool failures in the admin queue. The troubleshooting page sends failing `docker` commands to `excludedCommands` ([troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting#docker-commands-fail)), so under the new key each such exclusion would wait for an admin.
+
+For paths that sandboxed commands should not read or write, a `denyRead` or `denyWrite` entry is simpler because nobody has to answer a prompt. Neither covers commands that run outside the sandbox, such as excluded commands, unsandboxed retries and `!` commands ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference#what-runs-outside-the-sandbox)). An [`allowRead`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowread) entry can re-open reads inside a `denyRead` region. On Linux and WSL2, your working directory and write-granted paths stay readable if they are at or inside a `denyRead` path ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-denyread)). Put the work in a container or virtual machine when containment matters ([sandboxing](https://code.claude.com/docs/en/sandboxing)).
+
+## Example
+
+The settings reference gives this user-settings entry, which this page did not run. It blocks access to `~/Notes` and write access to `~/Reports` until you allow each path. The `yesLasts` field removes the choice to save the `~/Reports` approval for later sessions ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)):
+
+```json
+{
+  "sandbox": {
+    "filesystem": {
+      "ask": [
+        "~/Notes",
+        { "path": "~/Reports", "access": "write", "yesLasts": "session" }
+      ]
+    }
+  }
+}
+```
+
+Approving `~/Notes` here grants writes as well as reads, because the entry sits in user settings.
+
+## Key Takeaways
+
+- Check which settings file holds an ask entry before you approve it.
+- Add a `denyRead` or `denyWrite` entry when approving an ask prompt must not open a path. The entry does not reach commands outside the sandbox, and on Linux and WSL2 `denyRead` can leave your working directory readable.
+- Confirm on your own version what the two changelog-only keys accept.
+
+## Related
+
+- [Working Inside an Enterprise-Managed Agent Sandbox Policy](enterprise-managed-agent-sandbox.md)
+- [Which Committed Settings Claude Code Ignores, and at What Scope](repo-committed-settings-scope-demotion.md)
+- [Sandbox New-Repository Opt-In: allowNewRepositories on macOS](sandbox-new-repository-opt-in.md)
+- [Selective Network Access in Agent Sandboxes](selective-network-sandbox-mode.md)
+- [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](../patterns/agent-design/sandbox-auto-allow-opt-in.md)
 
 ---
 
@@ -174530,6 +174829,7 @@ The host receives the blueprint over A2A, AG-UI, or MCP transport. It looks each
 - [Agent Skills: Cross-Tool Task Knowledge Standard](agent-skills-standard.md)
 - [Interactive Canvases: Agent-Generated Visual Artifacts as Outputs](../patterns/agent-design/interactive-canvas-outputs.md)
 - [Tool Calling Schema Standards](tool-calling-schema-standards.md)
+- [Decision Models as a Typed Choice Layer for Generative UI](../patterns/agent-design/decision-model-ui-choice-layer.md) — moving an agent's component and layout choices onto a decision model.
 
 ---
 
@@ -197540,7 +197840,7 @@ The `modelOverrides` setting (v2.1.73) maps picker entries to custom provider mo
 
 | Variable | Effect | Default |
 |----------|--------|---------|
-| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | Auto-compaction threshold (1-100) | 95% ([settings docs](https://code.claude.com/docs/en/settings)) |
+| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | Percentage (1-100) of the auto-compact window at which compaction triggers; [on native 1M models outside cloud sessions it makes the default window 1M](https://code.claude.com/docs/en/env-vars) | Unset; see [default thresholds](https://code.claude.com/docs/en/model-config#default-auto-compact-thresholds) |
 | `CLAUDE_CODE_DISABLE_AUTO_MEMORY` | Disable auto MEMORY.md persistence | Enabled |
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT` | Remove 1M-context models from picker | Enabled ([model config docs](https://code.claude.com/docs/en/model-config)) |
 | `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING` | Revert to fixed `MAX_THINKING_TOKENS` budget | Adaptive |
@@ -197596,7 +197896,7 @@ A `settings.json` for a cost-conscious team deploying through Bedrock, with tele
 {
   "env": {
     "CLAUDE_CODE_EFFORT_LEVEL": "low",
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "160000",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-20250514",
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4317"
@@ -197607,13 +197907,13 @@ A `settings.json` for a cost-conscious team deploying through Bedrock, with tele
 }
 ```
 
-`CLAUDE_CODE_EFFORT_LEVEL=low` reduces reasoning depth for routine tasks. `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80` compacts earlier, keeping context from saturating. The model pin prevents silent upgrades when Anthropic ships a new Sonnet.
+`CLAUDE_CODE_EFFORT_LEVEL=low` reduces reasoning depth for routine tasks. `CLAUDE_CODE_AUTO_COMPACT_WINDOW=160000` [sets how full the context gets before compaction](https://code.claude.com/docs/en/env-vars), keeping context from saturating. The model pin prevents silent upgrades when Anthropic ships a new Sonnet.
 
 ## Key Takeaways
 
 - `ENABLE_*` flags are experimental opt-ins, `DISABLE_*` flags suppress defaults, `CLAUDE_CODE_*` flags tune stable behavior — but the convention is a heuristic, not a contract
 - Pin `ANTHROPIC_DEFAULT_*_MODEL` on Bedrock, Vertex AI, and Foundry to prevent silent model upgrades when aliases shift
-- `CLAUDE_CODE_EFFORT_LEVEL` and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` are the two highest-leverage cost knobs — lowering effort and compacting earlier curbs token spend without disabling capability
+- `CLAUDE_CODE_EFFORT_LEVEL` and `CLAUDE_CODE_AUTO_COMPACT_WINDOW` are two high-leverage cost knobs — lowering effort and compacting earlier curbs token spend without disabling capability
 - `CLAUDE_CODE_ENABLE_TELEMETRY=1` is the prerequisite for any OTEL export — without it the exporter env vars are ignored
 - Treat the [release notes](https://github.com/anthropics/claude-code/releases) as authoritative for flag promotion and rename churn — pinning a specific `ENABLE_*` in a managed drop-in can silently stop working after an upgrade
 
@@ -206948,6 +207248,7 @@ Learn it hands-on: [Capstone — The Workflow Decision Table](https://learn.agen
 
 ## Pages
 
+- [Point-Release Model Re-Test and Rollback for Coding Agents](model-upgrade-retest-and-rollback.md) — Keep the prompt on a point release, re-test effort and token budgets on your own tasks, and switch in a way you can revert
 - [Agent Debugging](../observability/agent-debugging.md) — Diagnosing bad agent output
 - [Agent Commit Attribution: Signed Commits and Agent Identity](agent-commit-attribution.md) — Use signatures, commit trailers, and the authenticated pusher record to tell an agent's commits apart and to know who put them on the branch
 - [Agent-Driven Greenfield Product Development](agent-driven-greenfield.md) — Build a new product agent-first by defining skills and instructions, decomposing to context-safe tasks, and executing through autonomous agent loops
@@ -214605,7 +214906,7 @@ PreToolUse hooks — Claude Code [hooks](https://code.claude.com/docs/en/hooks) 
 
 Replan gates — [The nibzard agentic handbook](https://www.nibzard.com/agentic-handbook) recommends hard interruption points: stop on unexpected tool use, stop if the diff exceeds N lines, stop on failing tests twice without narrowing scope. These deterministic checks prevent drift before it becomes a stuck loop.
 
-Auto-compaction — Claude Code sub-agents [trigger automatic compaction](https://code.claude.com/docs/en/sub-agents) at approximately 95% context capacity (configurable via `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`). This prevents context overflow from silently degrading output.
+Auto-compaction — Claude Code sub-agents [trigger automatic compaction](https://code.claude.com/docs/en/sub-agents#auto-compaction) as their context approaches the auto-compact window. This prevents context overflow from silently degrading output. To compact one subagent earlier, [set `autoCompactWindow` in its frontmatter](../context-engineering/per-agent-compaction-window.md). `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` also applies to subagents, but [on native 1M models outside cloud sessions it makes the default window 1M](https://code.claude.com/docs/en/env-vars).
 
 ## Error preservation versus error hiding
 
@@ -219276,7 +219577,7 @@ Two canary-specific concerns arise for model migrations. First, new tokenizers c
 
 ### 4. Fallback routing
 
-Until the successor passes the eval suite and completes a successful canary, keep the previous model reachable. Two fallback patterns:
+Until the successor passes the eval suite and completes a successful canary, keep the previous model reachable. A switch back does not restore everything; see [point-release re-test and rollback](model-upgrade-retest-and-rollback.md). Two fallback patterns:
 
 - Deprecation-aware fallback: when the successor is the default and the incumbent is deprecated-but-not-retired, fall back to the incumbent on successor failure. This terminates at the retirement date.
 - Cross-provider fallback: if both Anthropic and a provider-routed Copilot path are configured, failing one provider's successor routes to the other. This is cheap when [provider abstraction](../token-engineering/cost-aware-agent-design.md) is already in place.
@@ -221104,6 +221405,108 @@ The diffs show only variation-specific logic differs — file structure, error h
 - [Skeleton Projects as Scaffolding](skeleton-projects-as-scaffolding.md)
 - [Spec-Driven Development](spec-driven-development.md)
 - [Lay the Architectural Foundation by Hand Before Delegating](architectural-foundation-first.md)
+
+---
+
+### Point-Release Model Re-Test and Rollback for Coding Agents
+Source: https://agentpatterns.ai/workflows/model-upgrade-retest-and-rollback/
+
+# Point-Release Model Re-Test and Rollback for Coding Agents
+
+> On a point release, keep your prompt, re-test effort and token budgets on your own tasks, and make the switch one you can revert.
+
+Use this when you own the prompt, the effort setting and the model ID, and you have tasks you can run again. A jump across model generations needs a [fresh prompt baseline](../instructions/prompt-rewrite-on-cross-generation-migration.md) instead. The worked case is Claude Opus 5.5 to Claude Opus 5.6.
+
+## Why a point release still needs a re-test
+
+The same setting name can mean something different on the new model. For Claude Opus 5.6, Anthropic says "A level doesn't produce the same amount of thinking as on Claude Opus 5.5" ([Anthropic: Effort](https://platform.claude.com/docs/en/build-with-claude/effort)). Defaults move too. The Opus 5.6 default is `medium`, one level lower than on Claude Opus 5 and earlier Opus models ([Anthropic: Effort](https://platform.claude.com/docs/en/build-with-claude/effort)). A request moved from one of those models that omits effort [runs one level lower](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide) with no edit on your side.
+
+## Two implementation layers
+
+### Layer 1: Re-test
+
+Start from the prompt you have. Anthropic's advice for Opus 5.6 is to keep your Opus 5.5 prompts and "change them only where you see a behavior that this guide describes" ([Anthropic: Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)). OpenAI gives the same shape of advice for GPT-6.3: start with your existing prompt, then "Compare each change on the same tasks with the reasoning settings you use in production" ([OpenAI: latest model guide](https://developers.openai.com/api/docs/guides/latest-model)).
+
+Run the old and new model on the same tasks and compare quality, time and cost. Anthropic's playbook says to compare time and cost before you switch a prompt that already works on Opus 5.5 ([Osmani, claude.dev](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)). Then check these settings. The last column separates the check from the numbers, which belong to one model.
+
+| Re-test | What Anthropic reports for Opus 5.6 | Applies beyond this release |
+|---------|-------------------------------------|-----------------------------|
+| Effort level | Set it explicitly and test other levels, including `low` ([Effort](https://platform.claude.com/docs/en/build-with-claude/effort), [Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)) | The sweep does; the chosen level does not |
+| Testing instructions | It does more self-checking than Opus 5.5 ([Osmani](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)) | Re-read them; the direction can differ |
+| Old style rules | If its writing is hard to follow, remove outdated rules, such as ones that drop grammar for brevity ([Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)) | Re-read them |
+| Output limit | For agentic coding, set `max_tokens` to 128,000 and stream, because thinking counts toward it ([Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)) | The check does; the number does not |
+| Compaction summaries (beta) | At a 4,096 limit it often returned no summary for a long conversation; set at least 16,000, or 64,000 with streaming at `xhigh` or `max` effort ([Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)) | The check does; the number does not |
+| Context editing (beta) | No warning before tool results are cleared, unlike Claude 5.5 and earlier models ([Migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)) | Check that your agent saves the results it needs in time |
+| Prompt cache | It can be more likely to run long commands; use the 1-hour cache if they exceed 5 minutes, and weigh the higher write price ([Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)) | Check your command times |
+| Edits to earlier turns | A Messages API request that fails the check on earlier turns returns a 400 error by default, and might succeed on Opus 5.5 ([What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)) | Check whether your code edits earlier turns |
+
+Test any line you add to fix a behavior. In Anthropic's testing, its sample text against unneeded check-ins also made the model less likely to follow some system prompt and tool instructions ([Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)). Include tasks where the model should stop.
+
+The prompting page targets applications that call the API directly. It says Claude Code builds its own requests and prompts, so you do not need to add the page's prompts to Claude Code ([Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)).
+
+### Layer 2: Rollback
+
+Changing the model ID back does not undo everything. Plan these before the switch.
+
+1. Pin the full model ID. Claude Code aliases update over time, so an alias is not a fixed rollback target ([Claude Code: model configuration](https://code.claude.com/docs/en/model-config)).
+2. Put the model ID, effort level, prompt and instruction-file edits in one revertible change. This is this page's recommendation, so a revert restores the combination you tested.
+3. Apply and revert system prompt edits in new conversations only. An edit mid-conversation can fail the check on earlier turns and return a 400 error ([Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)).
+4. Expect the old model to work without the new model's reasoning. Opus 5.6 reasoning "doesn't carry over to any other model, even in a rollback or a refusal fallback" ([Migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)). Keep sending the full history: the API drops thinking blocks the model cannot read and does not bill them.
+5. Check the old model's retirement date. Anthropic gives at least 60 days of notice for publicly released models. It lists `claude-opus-5-5` as not retiring sooner than September 22, 2027 on Anthropic-operated platforms ([Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)).
+
+Set the rollback trigger yourself before the switch, such as a failed task count or a cost per task you will not accept.
+
+## Triggers and constraints
+
+Run both layers when your vendor ships a point release, before you move an alias or a pin. For a forced move, where the old model is being retired, follow [the deprecation lifecycle](model-deprecation-lifecycle.md).
+
+## Multi-tool coverage
+
+Keeping the prompt and comparing on the same tasks is tool-agnostic. The table and the rollback details are for the Claude API and Claude Code. For another tool, check its own documentation for how effort, history and model pins behave.
+
+## Why it works
+
+Claude Opus 5.6 has the same effort levels as Claude Opus 5.5, but a level does not mean the same amount of thinking on each ([What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)). The working style differs too ([What's new](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)). Settings tuned against the old model are untested on the new one until you run them. Rollback loses something because Opus 5.6 reasoning cannot be read by other models ([Migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)).
+
+## When this backfires
+
+- You have no repeatable tasks. One run per side on a non-deterministic model can favor either. Ma and colleagues argue that regression testing LLMs needs changes to traditional testing, partly because of prompt brittleness and non-determinism ([arXiv:2311.11123v2](https://arxiv.org/abs/2311.11123v2)).
+- Your setup is interactive and low-stakes. Anthropic reports that Opus 5.6 at default effort outperforms Opus 5.5 at a similar or lower cost per task on the benchmarks its announcement charts ([announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)). Switching, watching and switching back can cost less than a sweep.
+- One instruction file serves several models. A testing limit tuned for Opus 5.6 also reaches Sonnet 5.6, which already [checks its work less at `low` effort](https://platform.claude.com/docs/en/build-with-claude/effort).
+- Long conversations are in flight. Rolling back mid-conversation loses the new model's reasoning, so move at a session boundary.
+- The old model is close to retirement. Rollback then lasts only until that date.
+
+## Example
+
+A Claude Code project that commits its settings can switch and revert in one commit. A top-level `effortLevel` in project settings sets a default level for every model ([Claude Code: model configuration](https://code.claude.com/docs/en/model-config)). Project settings outrank user settings, while local and managed settings outrank both ([settings precedence](https://code.claude.com/docs/en/settings#settings-precedence)). The effort values here stand for whatever your sweep picks.
+
+```diff
+ // .claude/settings.json
+ {
+-  "model": "claude-opus-5-5",
+-  "effortLevel": "high"
++  "model": "claude-opus-5-6",
++  "effortLevel": "medium"
+ }
+```
+
+Reverting the commit restores both values for new sessions that nothing overrides. `ANTHROPIC_MODEL`, `--model`, `--effort` and `CLAUDE_CODE_EFFORT_LEVEL` still win over the file ([Claude Code: model configuration](https://code.claude.com/docs/en/model-config)). Claude Code saves a level you set as your default per model, in your user settings, so that saved level does not travel with the change.
+
+If the new model tests more than you want, the playbook offers `CLAUDE.md` lines you can commit with the switch. They include "Run the tests for what you changed, once. Run the full suite once at the end." ([Osmani](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)).
+
+## Key Takeaways
+
+- Separate the check from the number: the effort sweep carries to the next release, the level and the token limits may not.
+- A rollback restores your settings, and Opus 5.6 reasoning stays behind.
+- Write the rollback trigger down before the switch, or the decision rests on impressions.
+
+## Related
+
+- [Model Deprecation Lifecycle for Agent Workloads](model-deprecation-lifecycle.md): canary and regression eval for forced model moves
+- [Prompt-Rewrite Discipline on Cross-Generation Model Migration](../instructions/prompt-rewrite-on-cross-generation-migration.md): when keeping the prompt is the wrong call
+- [Re-Auditing Context Engineering Across Model Generations](../context-engineering/generation-scoped-context-engineering.md): which instructions to delete after a capability jump
+- [Auditing Agent Harness Code When the Model Changes](../patterns/agent-design/model-change-harness-code-audit.md): the code side of the re-test
+- [Stale Thinking Triggers in Saved Instructions](../patterns/anti-patterns/stale-thinking-triggers.md): saved thinking nudges that keep asking for more reasoning
 
 ---
 

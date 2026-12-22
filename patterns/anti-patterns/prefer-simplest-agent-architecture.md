@@ -11,7 +11,7 @@ aliases:
   - over-orchestration
   - premature multi-agent
   - agent topology over-engineering
-last_reviewed: 2026-11-19
+last_reviewed: 2026-12-22
 maturity: adopted
 ---
 
@@ -21,7 +21,7 @@ maturity: adopted
 
 Over-orchestration is the per-task design error of reaching for an orchestrator, sub-agents, or a multi-agent topology before the simplest loop that meets the requirement has been tried and found wanting. The default should invert: start with one agent holding the full context, and add structured complexity only on the narrow class of tasks where the benchmarks show it pays back its token cost ([Anthropic Engineering, *Building Effective Agents*](https://www.anthropic.com/engineering/building-effective-agents)).
 
-## When Multi-Agent Earns Its Complexity
+## When multi-agent earns its complexity
 
 Three boundary conditions justify the orchestration cost. Outside these, default to a single loop.
 
@@ -37,13 +37,15 @@ A team has a working single-agent loop or has not yet built one, and adds an orc
 
 The architecture is often shaped by org structure rather than task structure. As Sierra's Zack Reneau-Wedeen puts it: *"If you want a multi-agent system so that one team can work on one agent and one team can work on another agent, then you're shipping your org chart"* ([LangChain Blog, 2026-06-25](https://www.langchain.com/blog/why-the-best-agents-are-simpler-than-you-think-sierra-max-agency-podcast)).
 
-## Why It Works
+## Why it works
 
 Multi-agent fails on most tasks because every handoff loses the context the receiving agent did not see. The receiver has to reconstruct it (expensive and lossy) or act on a degraded picture (incorrect). Cognition's "Don't Build Multi-Agents" post names the mechanism: in naive multi-agent setups *"sub-agents have no context of each other's work"*, and *"failure generally boils down to missing context within the system"* ([Cognition, *Don't Build Multi-Agents*, June 2025](https://cognition.com/blog/dont-build-multi-agents)).
 
 Compute-equalized benchmarks confirm the mechanism. With reasoning-token budget held constant, single-agent systems "consistently match or outperform" multi-agent ones on multi-hop reasoning across the Qwen3, DeepSeek-R1, and Gemini 2.5 families; the earlier multi-agent gains reflect "unaccounted computation and context effects rather than inherent architectural benefits" ([Tran & Kiela, 2026, *arxiv:2604.02460*](https://arxiv.org/abs/2604.02460v2)). Shopify's ICML 2025 Sidekick lessons reach the same conclusion from production: *"avoid multi-agent architectures early — simple single-agent systems can handle more complexity than you might expect"* ([Shopify Engineering, 2025](https://shopify.engineering/building-production-ready-agentic-systems)).
 
 A synthesis of nine studies reached the same direction at a larger count. Against baselines matched on sample count or budget, the multi-agent system's accuracy equals or falls below its baseline's in 352 of 474 contrasts (74%) from eight studies, with a mean accuracy difference of −0.042 ([Mohammadabadi, 2026, *arxiv:2611.17610*](https://arxiv.org/abs/2611.17610v1), §5.3). The author notes the five initial studies were chosen without a search protocol, which permits selection bias, and the contrasts cover LLM reasoning and agent tasks only (§5.7, §6.5).
+
+A further arXiv study compares optimized single-agent systems (SAS) with optimized multi-agent systems (MAS) across several backbone models ([arXiv, *arxiv:2612.28759*](https://arxiv.org/abs/2612.28759v1)). It reports that "With the newest models tested (Sonnet 5 and Gemini 3.8 Flash), SAS match or beat every MAS across our benchmarks". On those models, "no MAS outperforms running the same workflow in one context, provided the SAS uses the same test-time compute". In its optimizer survey on those two models, the selected MAS "significantly outperforms the selected SAS only on AutomationBench with Gemini 3.8 Flash". There, that SAS overfit validation, and FlowBank's workflow run in one context matches the MAS (55.5% versus 56.0%, §3.2). Across all settings, "a MAS outperforms the best SAS only on the older or weaker backbones, Sonnet 4.6 and Qwen3-235B".
 
 ## Signals of Over-Engineering
 
@@ -52,7 +54,7 @@ A synthesis of nine studies reached the same direction at a larger count. Agains
 - The topology matches the org chart. Each agent maps to a team or vendor rather than a task that genuinely decomposes.
 - Variance dominates accuracy. Across 260 multi-agent configurations and six benchmarks, the same architecture swings from *+80.8% on decomposable financial reasoning to -70.0% on sequential planning* ([Kim et al., 2025, *arxiv:2512.08296*](https://arxiv.org/abs/2512.08296v3)) — a configuration that wobbles by 150 points across tasks is being run on the wrong task.
 
-## When This Backfires
+## When this backfires
 
 - Genuinely breadth-first research at production scale. Inside the Anthropic envelope (independent sub-queries, breadth-first, information exceeding one context window), defaulting to single-agent leaves the documented 90.2% accuracy lift on the table ([Anthropic Engineering, *Multi-Agent Research System*](https://www.anthropic.com/engineering/multi-agent-research-system)).
 - Decomposable parallel work above the coordination threshold. Multi-agent topologies show measured gains specifically on decomposable financial reasoning, multi-vendor extraction, and batch processing ([Kim et al., 2025, *arxiv:2512.08296*](https://arxiv.org/abs/2512.08296)).
