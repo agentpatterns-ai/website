@@ -110,3 +110,4 @@ Human approval is the scarce input, and the team's stated target was to "minimiz
 - [Risk-Score Threshold Calibration for Auto-Approval](risk-score-threshold-calibration.md) — a learned score with a tunable cutoff instead of a described-system classifier
 - [Incident-to-Eval Synthesis: Production Failures as Evals](../verification/incident-to-eval-synthesis.md) — turning incidents into regression evals
 - [Agent Approval Authority in Code Review](agent-approval-authority.md) — what an AI approval may clear once enabled
+- [Gate Merges with a Path-Scoped Claude Approvals Policy](claude-approvals-path-policy.md) — making a required check ask for a non-author on chosen paths

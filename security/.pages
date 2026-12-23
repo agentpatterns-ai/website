@@ -73,6 +73,7 @@ nav:
       - cognitive-poisoning-tool-feedback.md
       - history-anchor-consistency-injection.md
       - plan-then-execute-web-agents.md
+      - post-injection-persistent-state-audit.md
   - "Sandboxing":
       - browser-sandbox-agent-generated-html.md
       - capability-additive-interpreter.md
@@ -119,6 +120,7 @@ nav:
       - system-prompt-not-a-secret-store.md
       - url-exfiltration-guard.md
       - per-call-egress-confirmation.md
+      - connector-file-transfer-egress.md
       - agent-authored-message-rendered-image-exfiltration.md
       - multitenant-rag-authorization-gap.md
       - mcp-server-credential-isolation.md

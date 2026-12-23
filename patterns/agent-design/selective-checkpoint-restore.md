@@ -101,6 +101,7 @@ The work is preserved; only the planning thread is rewound.
 ## Related
 
 - [Rollback-First Design: Every Agent Action Should Be Reversible](rollback-first-design.md)
+- [Persistent-State Audit After a Detected Prompt Injection](../../security/post-injection-persistent-state-audit.md)
 - [Delta Channels: Bounded Checkpoint Storage for Append-Only Agent State](delta-channels-checkpoint-storage.md)
 - [Session Recap](session-recap.md)
 - [ACID for Agent Repository State](acid-for-agent-repository-state.md)

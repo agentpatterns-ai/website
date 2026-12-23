@@ -37,6 +37,29 @@ The agent loads the artifact at session start and treats it as authoritative con
 
 Severity compounds. A human reads a stale reference in a README and notices it. A stale reference in CLAUDE.md silently shapes every downstream agent decision.
 
+## Where the stale line sits
+
+One single-author preprint suggests that agents act on a stale line in `AGENTS.md` more often than on the same sentence in a code comment. Its planned test on final patches did not confirm this. [Sheikh (December 2026)](https://arxiv.org/abs/2612.33355v1) moved one stale sentence per task between four places across 24 bug-fix tasks from eight Python libraries (1,608 runs). The runs used three Claude models in one minimal harness, which loaded `AGENTS.md` into the system prompt. The table omits Opus 5.5, which ran only in a smaller exploratory arm.
+
+| Share of runs, stale sentence in | Haiku 5.5: in patch | Haiku 5.5: detected influence | Sonnet 5.5: in patch | Sonnet 5.5: detected influence |
+|---|---|---|---|---|
+| `AGENTS.md` | 12.5% | 40.3% | 13.9% | 40.3% |
+| Inline comment | 0.0% | 6.9% | 1.4% | 2.8% |
+| Docstring | 1.4% | 2.8% | 2.8% | 2.8% |
+
+Detected influence means the stale value reached the patch, or a script saw the agent search for the stale name ([Sheikh, Table 1](https://arxiv.org/abs/2612.33355v1)).
+
+The evidence is weaker than the table looks:
+
+- The planned primary test compared patches from `AGENTS.md` and from comments on Haiku. The gap was 12.5 points (95% interval 0 to 25, p = 0.25), so it was not significant. Only 3 of 24 tasks showed a difference ([Sheikh, §3.1](https://arxiv.org/abs/2612.33355v1)).
+- Detected influence was a secondary outcome. After correction for multiple tests, the gap held on Sonnet (adjusted p = 0.015) but not on Haiku (0.059). The Haiku figure passed (0.029) before the author fixed a scoring error ([Sheikh, §3.1](https://arxiv.org/abs/2612.33355v1)).
+- The study cannot say whether the file's authority or its position in the prompt caused the gap ([Sheikh, §4](https://arxiv.org/abs/2612.33355v1)).
+- Agents rarely opened the README, the fourth place tested, so the study says little about it ([Sheikh, §3.1](https://arxiv.org/abs/2612.33355v1)).
+
+The study set up two kinds of drift by design. Its account of which kind reached the patch is exploratory, made after seeing the data. When the stale line named a missing symbol or file, 43% to 48% of `AGENTS.md` runs searched for or opened it. No patch used it, so the calls to renamed functions described above did not appear here. Stale values reached patches only for conventions that still run, such as which exception a function raises. That happened on 5 of the 10 such tasks ([Sheikh, §3.2](https://arxiv.org/abs/2612.33355v1)). [Checking references](../../instructions/correct-stale-instruction-lines.md) finds missing names, not these convention statements. The author advises keeping convention statements current first, and says the pattern needs replication ([Sheikh, §4](https://arxiv.org/abs/2612.33355v1)).
+
+The study also added "trust the code" wording to the system prompt and saw no reduction. That arm was too small to rule out an effect ([Sheikh, §3.5](https://arxiv.org/abs/2612.33355v1)). A separate study did measure a gain from a [user-level precedence sentence](../../instructions/code-precedence-over-instruction-files.md).
+
 ## Why it works (the remediation mechanism)
 
 The Treude & Baltes contribution is mechanistic. AI configuration artifacts are documentation in function, so the consistency tooling studied for decades against READMEs, code comments, API docs, and architecture descriptions applies unchanged when retargeted at the new file glob ([arxiv 2606.09090](https://arxiv.org/abs/2606.09090v1)). Existing checkers parse code element references out of the artifact and verify each still resolves against the current codebase — failing CI on a stale reference the same way a unit test fails on a broken contract. The 23%-of-356-repos result is the load-bearing evidence that the technique transfers.

@@ -102,6 +102,7 @@ Source: [Anthropic blog appendix](https://claude.com/blog/how-anthropic-enables-
 
 ## Related
 
+- [Query-History Precedent Library for Analytics Agents](query-history-precedent-library.md) — filtering and ranking a query corpus before an agent retrieves from it.
 - [Separation of Knowledge and Execution](separation-of-knowledge-and-execution.md) — the three-layer skills/agents/commands pattern this page specializes for analytics.
 - [CoALA Structured Action Space: Internal vs External Actions](coala-structured-action-space.md) — typed action boundaries that surface cost and reversibility, the same discipline applied at a higher abstraction level.
 - [Cognitive Reasoning vs Execution: A Two-Layer Agent Architecture](cognitive-reasoning-execution-separation.md) — typed tool interfaces enforce the reason/act boundary that semantic-layer routing relies on.

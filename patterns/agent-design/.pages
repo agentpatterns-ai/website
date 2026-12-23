@@ -78,6 +78,7 @@ nav:
       - knowledge-graph-shared-memory.md
       - memory-retrieval-as-control.md
       - memory-synthesis-execution-logs.md
+      - query-history-precedent-library.md
       - memory-transfer-learning.md
       - scope-matched-memory-retrieval.md
       - rag-over-thinking-traces.md
@@ -349,6 +350,7 @@ nav:
       - lane-based-execution-queueing.md
       - managed-vs-self-hosted-harness.md
       - open-framework-compose-or-fork.md
+      - company-coding-agent-ownership.md
       - local-model-viability-for-coding.md
       - multi-shape-byok-provider.md
       - observability-driven-harness-evolution.md

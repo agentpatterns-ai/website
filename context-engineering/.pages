@@ -145,6 +145,7 @@ nav:
       - truthful-error-notes-under-compaction.md
       - retry-failure-memory.md
       - goal-recitation.md
+      - completed-check-cue.md
       - pending-task-registry.md
       - trajectory-attribution-context-repair.md
   - ...

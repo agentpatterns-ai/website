@@ -70,6 +70,7 @@ A host-keyed rule returns the same verdict for both, because the host did not ch
 ## Related
 
 - [Guarding Against URL-Based Data Exfiltration in Agentic Workflows](url-exfiltration-guard.md)
+- [Connector File Transfer as an Egress Boundary](connector-file-transfer-egress.md)
 - [Agent Network Egress Policy: Admin-Controlled Domain Allow/Deny](agent-network-egress-policy.md)
 - [Human-in-the-Loop Confirmation Gates for Consequential Agent Actions](human-in-the-loop-confirmation-gates.md)
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md)

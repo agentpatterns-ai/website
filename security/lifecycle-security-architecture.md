@@ -139,6 +139,7 @@ On Agent-SafetyBench with DeepSeek-V3.2 across three configurations (ReAct, Mult
 - [Enterprise Agent Hardening](enterprise-agent-hardening.md)
 - [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md)
 - [Prompt Injection Threat Model](prompt-injection-threat-model.md)
+- [Persistent-State Audit After a Detected Prompt Injection](post-injection-persistent-state-audit.md)
 - [Tool Signing and Signature Verification](tool-signing-verification.md)
 - [Dual-Boundary Sandboxing](dual-boundary-sandboxing.md)
 - [Computer-Systems Lens for Always-On Agent Security](computer-systems-lens-agent-security.md) — maps runtime, Skills, and Plugins onto OS components to locate the same cross-component gaps

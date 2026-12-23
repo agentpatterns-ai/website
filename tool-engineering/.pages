@@ -45,6 +45,7 @@ nav:
       - tool-cloning-provenance-assessment.md
       - read-only-hint-concurrency.md
       - push-event-mcp-channels.md
+      - mcp-event-subscriptions.md
       - mcp-auth-isolation-vs-cli-selection.md
       - mcp-capability-readiness.md
       - mcp-cli-cost-ratio-scaffolding-bound.md

@@ -19,6 +19,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Sub-Agents](sub-agents.md) — Ephemeral, isolated agents for focused task execution
 - [Claude Code Subagent Model Fallback: What Carries Down](subagent-fallback-carry-over.md) — From v2.1.330, agents with no model and forks started by a subagent on a fallback run on it; how to check each agent's model
 - [Claude Code Flagged-Message Model Switch: What Changes and How to Control It](flagged-message-model-switch.md) — A flagged message re-runs on a fallback model; routing by model, the controls by run type, and what the docs leave open
+- [Claude Code Model Availability Fallback on Cloud Providers](model-availability-fallback.md) — When a cloud account lacks the planned model, Claude Code can use another; how to make it fail and check which model ran
 - [Claude Code /status Diagnostics for Broken and Ignored Config](status-config-diagnostics.md) — From 2.1.327, `/status` lists broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings and dead hook matchers
 - [Claude Code 64 KB Frontmatter Limit for Skills and Agents](frontmatter-size-limit.md) — From 2.1.340, project and plugin skills, commands and agents with over 64 KB of frontmatter do not load; check size in CI and required names before headless runs
 - [Agent Teams](agent-teams.md) — Coordinated multi-agent sessions with shared task lists

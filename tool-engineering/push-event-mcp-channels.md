@@ -18,11 +18,11 @@ maturity: adopted
 
 > MCP channels invert pull-tool polarity — the server pushes events into a running session through one capability declaration, gated by a sender allowlist.
 
-A push-event MCP channel is an MCP server that declares `claude/channel` under `capabilities.experimental`, so the host registers a notification listener. The server then emits `notifications/claude/channel` events that arrive in context as `<channel source="...">` tags between turns ([Channels reference](https://code.claude.com/docs/en/channels-reference)). Standard MCP servers are pull-only, and Claude queries them during a task ([how channels compare](https://code.claude.com/docs/en/channels#how-channels-compare)). Channels flip that polarity so the agent reacts to webhooks, chat messages, and monitoring alerts in the session it already has open, with files still in context.
+A push-event MCP channel is an MCP server that declares `claude/channel` under `capabilities.experimental`, so the host registers a notification listener. The server then emits `notifications/claude/channel` events that arrive in context as `<channel source="...">` tags between turns ([Channels reference](https://code.claude.com/docs/en/channels-reference)). Claude queries a standard MCP server during a task or [subscribes to its events](mcp-event-subscriptions.md) ([how channels compare](https://code.claude.com/docs/en/channels#how-channels-compare)). Channels flip that polarity so the agent reacts to webhooks, chat messages, and monitoring alerts in the session it already has open, with files still in context.
 
 ## The polarity flip
 
-The capability declaration is the host primitive. Without it, the server is a pull-only tool surface. With it, the host wires a side-band notification stream over the same stdio transport ([Channels reference, server options](https://code.claude.com/docs/en/channels-reference#server-options)).
+The capability declaration is the host primitive. Without it, Claude Code registers no channel listener. With it, the host wires a side-band notification stream over the same stdio transport ([Channels reference, server options](https://code.claude.com/docs/en/channels-reference#server-options)).
 
 | Dimension | Standard MCP tool | Push-event channel |
 |-----------|-------------------|--------------------|
@@ -115,7 +115,7 @@ The agent reads it in the next turn with the same files open it was using when t
 
 ## Key Takeaways
 
-- The polarity flip is a one-line capability declaration: `capabilities.experimental['claude/channel']: {}` registers the listener; absent it, the same server stays pull-only
+- The polarity flip is a one-line capability declaration: `capabilities.experimental['claude/channel']: {}` registers the listener; without it, the same server is not a channel
 - Notifications are fire-and-forget — `await mcp.notification()` resolves on transport write, not on Claude processing; sessions that aren't open silently drop events
 - The session-must-be-open prerequisite bounds the pattern to "warm-context worth keeping" cases — fresh-session-per-event (Claude Code on the web, Slack, GitHub Actions routing) is cheaper for stateless reactions
 - Sender allowlists are mandatory and gate on `from.id` (not chat or room ID); the lethal-trifecta failure mode is loose gating combined with repo access and egress
@@ -125,6 +125,7 @@ The agent reads it in the next turn with the same files open it was using when t
 
 - [MCP Server Design](mcp-server-design.md) — server-author checklist; the pull-tool baseline this pattern inverts
 - [MCP Client/Server Architecture](mcp-client-server-architecture.md) — transport selection and capability negotiation, the substrate the `claude/channel` capability rides on
+- [MCP Event Subscriptions](mcp-event-subscriptions.md) — the other way a server wakes a session: Claude subscribes to a named event and you approve it
 - [MCP Elicitation](mcp-elicitation.md) — the inverse direction: server requests structured input from the user mid-task, still initiated by the agent's tool call
 - [Channels Permission Relay](../tools/claude/channels-permission-relay.md) — the opt-in `claude/channel/permission` capability that uses the same allowlist to relay tool-use approvals
 - [Event-Driven Agent Routing](../patterns/agent-design/event-driven-agent-routing.md) — the fresh-session-per-event alternative when warm context is not worth keeping

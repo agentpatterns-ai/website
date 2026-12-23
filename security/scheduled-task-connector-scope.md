@@ -75,3 +75,4 @@ Claude collects the same information as the web dialog and saves the task to you
 - [Per-Agent Capability Stores Beat One Task-Wide Allowlist](per-agent-capability-scoping.md) — why a union grant hands every subtask's reach to whichever step reads poisoned input
 - [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md) — the general least-privilege case for agent tool access
 - [Lethal Trifecta Threat Model for AI Agent Development](lethal-trifecta-threat-model.md) — what an unneeded egress connector completes
+- [Connector File Transfer as an Egress Boundary](connector-file-transfer-egress.md) — which file uploads to a connector prompt you, and which do not
