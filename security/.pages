@@ -214,6 +214,7 @@ nav:
       - flattened-tool-specs-safety-judgment.md
       - hybrid-deterministic-semantic-tool-authorization.md
       - judge-gated-tool-calls-gateway-intent-check.md
+      - honey-tool-hijack-tripwires.md
       - mcp-execution-security-invariants.md
       - mcp-metadata-approval-view-gap.md
       - log-to-leak-post-hoc-mcp-exfiltration.md

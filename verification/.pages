@@ -33,6 +33,7 @@ nav:
       - trajectory-decomposition-diagnosis.md
       - decision-fork-replay.md
       - valid-completion-rate-second-axis.md
+      - ideal-trajectory-efficiency-ratios.md
       - action-class-decomposition-tool-calling-evals.md
       - prefix-executability-agent-evaluation.md
       - repository-perturbation-context-reasoning-diagnosis.md
@@ -67,6 +68,7 @@ nav:
       - stateful-agent-state-and-transition-evals.md
       - long-horizon-simulation-evals.md
       - macro-evals-agentic-systems.md
+      - evaluator-surrogate-models.md
       - variance-based-rl-sample-selection.md
       - adaptive-validation-task-selection.md
       - cot-robustness-code-generation.md
@@ -192,6 +194,7 @@ nav:
       - claim-to-evidence-trace-graphs.md
       - claim-obligation-certificates.md
       - check-agent-work-reports-against-records.md
+      - excess-access-failure-modes-current-models.md
       - post-merge-fix-signals-agent-merges.md
       - named-check-over-evaluation-confidence.md
       - asymmetric-check-evidence.md

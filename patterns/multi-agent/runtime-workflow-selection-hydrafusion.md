@@ -12,7 +12,7 @@ aliases:
   - runtime orchestration shape selection
   - per-request workflow routing
   - compound model workflow selection
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-25
 maturity: emerging
 ---
 
@@ -89,6 +89,21 @@ GitHub's best tuned preview configuration compared with Claude Opus 5 as follows
 
 Each policy used the same task inputs, tools, and execution limits. Two of the three benchmarks came in below Opus 5 on quality. The post notes that TerminalBench 2.1's "relative saturation makes broader validation important". These were offline runs tied to fixed benchmark revisions, workflow configurations, model pool, and pricing assumptions, with every model at medium reasoning.
 
+## Estimated energy per attempt
+
+GitHub's analysis with Microsoft's AI for Good Lab puts Fusion Max at an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1 ([GitHub Blog, 2026-12-15](https://github.blog/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)). The runner-up at the time was Claude Code with Claude Opus 5.5 (max). Each configuration ran five times on the same 66 tasks, and each configuration's figures average all 330 attempts, including unsuccessful ones.
+
+| Configuration | Successful attempts | Cost per attempt | Estimated energy per attempt |
+|---|---|---|---|
+| Copilot Fusion Max | 235 (71.2%) | $6.02 | 471 Wh |
+| Claude Code, Claude Opus 5.5 (max) | 217 (65.8%) | $14.30 | 800 Wh |
+
+The energy figures are estimated from token usage and not measured from telemetry. The authors count output, fresh input, and cached input tokens for each model, apply per-token energy rates, and add data center overhead. For closed models they borrow rates from open-weight counterparts, a modeling assumption. The 800 Wh in particular is "based on estimation matching to open-source models of comparable performance".
+
+With the runner-up held at 800 Wh, the interquartile range of the simulations (the middle half of the draws) puts the estimated saving at 36% to 46%. The range reflects uncertainty in relative token energy and data center overhead. Hardware, model specifications, and serving concurrency could move results outside it.
+
+The authors also priced every Fusion Max token at the runner-up's energy cost. In that comparison, about two-thirds of the estimated saving came from Fusion Max's mix of models. The rest came from how many tokens the agents read, reused, and wrote. Fusion Max was not the lowest-energy entry. Claude Code with Kimi K3.1 Pro, the highest-scoring open-weight entry, used an estimated 258 Wh and resolved 59.7% of attempts. For energy metered on self-hosted models, see [the energy cost of each agent escalation step](../agent-design/agent-escalation-ladder-energy.md).
+
 ## Why it works
 
 The cost mechanism is selective spending. In a cascade, the stronger model runs only when the judge scores the draft below 3, and most turns run as Single ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)). FrugalGPT's learned cascade matched the best individual LLM with up to 98% lower cost in its experiments ([arxiv 2305.05176v1](https://arxiv.org/abs/2305.05176v1)). The wider design space is mapped in [Dynamic Model Routing and Cascading for Efficient LLM Inference (arxiv 2603.04445v3)](https://arxiv.org/abs/2603.04445v3).
@@ -110,6 +125,7 @@ The quality mechanism is outside feedback. In reasoning tasks, LLMs "struggle to
 
 - Before you credit the router with a quality gain, run it against a pinned model in the same client on your own tasks. The December comparisons do not hold the harness fixed.
 - Log which shape ran and grade quality per shape. Aggregate cost tells you nothing about whether the gate is accepting bad drafts.
+- Read the 41% energy figure as a token-based estimate for Fusion Max on one benchmark. The post gives no energy figure for Standard or High.
 - Keep a pinned model available for conversational sessions and for repository work where a missed fix is expensive.
 - If you build the critique shape yourself, take the critic from a different model family and give it no tools.
 
@@ -119,4 +135,5 @@ The quality mechanism is outside feedback. In reasoning tasks, LLMs "struggle to
 - [Adversarial Multi-Model Development Pipeline (VSDD)](adversarial-multi-model-pipeline.md) — the critique shape run to convergence.
 - [Auto Model Selection](../agent-design/auto-model-selection.md) — the earlier Copilot layer that picks a model per request rather than a workflow.
 - [Routing Break-Even: When a Cheaper Model Actually Pays](../agent-design/routing-break-even.md) — the arithmetic deciding whether the gate's own cost is affordable.
+- [The Agent Escalation Ladder Priced in Energy and Latency](../agent-design/agent-escalation-ladder-energy.md) — energy metered per added agent on self-hosted open-weight models.
 - [Cost-Driven Model Routing Without Quality Monitoring](../anti-patterns/cost-routing-without-quality-monitoring.md) — what happens when the cost win is measured and the quality cost is not.

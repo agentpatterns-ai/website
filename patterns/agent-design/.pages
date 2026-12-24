@@ -202,6 +202,7 @@ nav:
       - dispatch-time-reasoning-level.md
       - dual-budget-control-search-agents.md
       - container-operational-contracts-agent-state.md
+      - sizing-coding-agent-containers.md
       - durable-turn-log-crash-recovery.md
       - effective-feedback-compute.md
       - effort-as-verification-dial.md
@@ -280,6 +281,7 @@ nav:
       - metadata-index-for-agent-file-search.md
       - interface-realization-repair.md
       - agent-sdk-hosting-topology.md
+      - agent-serving-prebuild-checklist.md
       - cloud-agent-state-layer-decoupling.md
       - continuation-authority-agent-migration.md
       - agent-harness.md

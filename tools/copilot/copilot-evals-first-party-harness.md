@@ -10,7 +10,7 @@ aliases:
   - Copilot Evals public preview
   - Vally eval engine for Copilot
 applies_to: "copilot@1.x"
-last_reviewed: 2026-11-23
+last_reviewed: 2026-12-24
 status: current
 ---
 
@@ -43,6 +43,8 @@ By default a trial passes only when every grader passed. The aggregate score is 
 
 Start with the failure you already know about. That is my recommendation, not GitHub's. The README's worked example is a release-notes skill tested on "one completed issue and one open issue", with three checks: only completed work appears, issue IDs survive, and the input files stay unchanged ([Copilot Evals README](https://github.com/github/evals)). Each check can pass or fail on its own, so a failure points at one behavior.
 
+GitHub's walkthrough for evaluating a Copilot skill has three numbered steps and a bonus. You define a recurring task and what a good result looks like. Then you build the eval from those expectations and build the skill until it passes. The bonus step compares models ([How to use evals to make GitHub Copilot more effective](https://github.blog/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/)).
+
 The product site shows a `pr-description` skill with three suggested scenarios (shipped versus deferred work, missing verification, instructions hidden in change notes) and starts with the first. GitHub labels that walkthrough "an illustrative workflow" ([Copilot Evals site](https://github.github.io/evals/)). Vally specs carry a `type` of `capability` or `regression` ([Vally: Writing eval specs](https://microsoft.github.io/vally/guides/writing-eval-specs/)). Once a case catches a real failure, keep it as a regression case.
 
 ## Feed a review gate
@@ -68,7 +70,7 @@ That quickstart targets Vally's own CLI and spec files. The pages I read do not 
 
 - Plans. Public preview covers Copilot Individual, Business, and Enterprise ([GitHub Changelog](https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/)).
 - Host requirements. The `/eval` commands and Evals Canvas "currently require Copilot CLI experimental mode", though the six skills work without it. Minimums are Node.js 24.0.0 for the CLI plugin (22.15.0 for VS Code), `@microsoft/vally-cli` 0.21.0, Copilot CLI 1.0.85, and Git 2.28.0 ([Copilot Evals README](https://github.com/github/evals)). VS Code needs 1.138.0 or later and a trusted local project ([Copilot Evals: Get started](https://github.github.io/evals/getting-started/)).
-- Cost. "Evals does not enforce a total token or credit cap", although each run needs one approval of its costs, tools, and execution effects ([Copilot Evals: Get started](https://github.github.io/evals/getting-started/)).
+- Cost. "Evals does not enforce a total token or credit cap", although each run needs one approval of its costs, tools, and execution effects ([Copilot Evals: Get started](https://github.github.io/evals/getting-started/)). GitHub's walkthrough states that running an eval and running an AI-judged grader both use Copilot AI credits. By default nothing runs until you approve it ([How to use evals to make GitHub Copilot more effective](https://github.blog/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/)).
 - Execution. Setup scripts, tools, custom graders, and AI judges "can execute code and incur charges under your normal local permissions" ([Copilot Evals README](https://github.com/github/evals)).
 - Telemetry. Released standalone plugin versions send telemetry by default. `COPILOT_EVALS_TELEMETRY=off`, `DO_NOT_TRACK=1`, or `OTEL_SDK_DISABLED=true` turns it off ([Copilot Evals README](https://github.com/github/evals)).
 - License. The project is "source available", "not open-source software" ([Copilot Evals README](https://github.com/github/evals)).

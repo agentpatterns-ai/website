@@ -104,6 +104,7 @@ The pDFA firewall layers cleanly with the rest of the security stack:
 
 ## Related
 
+- [Honey-Tools and Honey-Data as Agent Hijack Tripwires](honey-tool-hijack-tripwires.md) — a detection layer for calls no legitimate task makes
 - [Mid-Trajectory Guardrail Selection](mid-trajectory-guardrail-selection.md) — model-based complement when trajectory shapes drift beyond a finite automaton
 - [Detecting Memory-Poisoning Exfiltration by Tool-Call Order (Recall-Before-Send Signature)](recall-before-send-memory-poisoning-detection.md) — a detection counterpart over the same tool-call trajectories, keyed to one attack-forced ordering rather than a whole benign automaton
 - [Tool-Invocation Attack Surface](tool-invocation-attack-surface.md) — the argument-generation and return-processing vectors a behavioral firewall constrains
