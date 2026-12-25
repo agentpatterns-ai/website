@@ -26,6 +26,7 @@ Core principles for designing agent tools that are discoverable, unambiguous, an
 Structural patterns for tool interfaces, schemas, error handling, and output formatting.
 
 - [Designing for Agent Consumers (Agent Experience)](designing-for-agent-consumers.md) — Treat the agent as a first-class consumer of your public SDK, CLI, API, and docs; the AX discipline that routes the surface-design tactics, distinct from harness engineering
+- [Library Design for Coding Agents](library-design-for-coding-agents.md) — Make wrong output fail a check, keep inputs visible, and ship version-matched docs, then watch which commands agents run
 - [Contradictory Product Docs and What They Cost Coding Agents](contradictory-product-docs.md) — In one Microsoft test, agents often noticed two pages disagreed and still followed the wrong one first; update every page when a name changes
 - [Agent-Computer Interface (ACI)](agent-computer-interface.md) — Tools are the agent's UI; the same principles that make human interfaces usable make agent tools effective
 - [Tool Architecture Moves Consistency, Not Resolve Rate](tool-architecture-consistency-lever.md) — Holding capabilities constant and changing only how tools are organized shifts run-to-run consistency, while the task resolve rate stays flat

@@ -271,6 +271,7 @@ nav:
       - locked-desktop-agent-safeguards.md
       - runtime-guard-as-installed-skill.md
       - runtime-control-path-coverage.md
+      - safety-case-pre-run-gate.md
       - security-constitution-ai-code-gen.md
       - security-drift-iterative-refinement.md
       - three-depth-in-session-security-review.md

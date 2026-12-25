@@ -157,6 +157,7 @@ last_reviewed: 2026-05-27
 
 ## Eval-Driven Development
 
+- [Agent Eval Readiness: Checks Before Datasets and Graders](agent-eval-readiness-gate.md) — Read real traces and rule out pipeline, resource and grader faults before building datasets and graders
 - [Eval-Driven Development: Write Evals Before Building Agent Features](../workflows/eval-driven-development.md) — Define correctness criteria before implementation so every agent change is validated against a stable, reusable test suite
 - [Skill Evals](skill-evals.md) — Treat each skill as an evaluable unit with a labeled dataset, paired with-skill vs baseline runs, and a benchmark that quantifies pass-rate, time, and token trade-offs
 - [Skill Lift: Measuring What a Skill Adds at Runtime](skill-lift.md) — Grade a release-candidate skill on the paired with-versus-without delta, because structural and LLM-judge scan scores correlate with live lift at ρ = −0.0181 and ρ = −0.0266

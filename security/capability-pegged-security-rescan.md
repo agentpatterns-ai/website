@@ -49,6 +49,21 @@ Findings from a whole-codebase pass are not pull-request findings with a longer 
 
 Scope the pass to surfaces where an escape is expensive. Per-diff coverage stays with the [always-on PR security reviewer](always-on-pr-security-review.md); the re-scan covers resident risk the diff path never reaches.
 
+## Re-score exploitability when a model can adapt
+
+A fixed exploit that fails can understate the priority of a finding. OpenAI describes a technique in which a model in the loop tailors its payload to the running target as it observes it. In its author's words, this can change a vulnerability's realistic exploitability, "and thus how important it is to prioritize fixing it" ([Aitel, OpenAI, 2026](https://openai.com/index/dynamic-weird-machine-programming/)).
+
+The evidence is narrow. It is a vendor's report on its own model, covering one NGINX HTTP/2 vulnerability. On a heavily loaded test server, the hardcoded exploit stopped in every observed run, while GPT-6 Cyber reached code execution in every run. The post gives no run count.
+
+For triage, the post recommends that defenders add AI-assisted testing and "revise CVSS scores where the evidence indicates higher exploitability". It does not say to lower a score when a model fails. Test in a realistic environment, with expert help where needed, and record:
+
+- what the model achieves
+- how reliably it succeeds
+- which deployments it handles
+- how much time and human help it takes
+
+Weigh that evidence with the number and importance of your exposed systems to decide what to fix first.
+
 ## Example
 
 Vercel reports running "full deepsec reviews across mission-critical repositories every quarter and whenever a stronger model becomes available, in addition to automated security reviews on every pull request" ([Vercel, 2026](https://vercel.com/blog/everything-hackable-will-get-hacked)). Three triggers stack there: per-diff, calendar, and capability.

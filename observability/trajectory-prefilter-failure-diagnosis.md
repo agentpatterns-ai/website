@@ -12,7 +12,7 @@ aliases:
   - trajectory noise filtering
   - investigator pre-filter pattern
   - automated failure diagnosis pre-filter
-last_reviewed: 2026-12-19
+last_reviewed: 2026-12-25
 maturity: emerging
 ---
 
@@ -48,6 +48,8 @@ graph LR
 Pattern matching and keyword detection strip failure-irrelevant content before the investigator sees it. The named targets are redundant program structure (repeated imports, scaffolding boilerplate) and verbose code context — full file dumps where a function suffices ([arxiv 2605.26563](https://arxiv.org/abs/2605.26563)). The filter is heuristic, not semantic: it compresses the attention budget, not the meaning.
 
 LangChain's raven-1 applies a model-based pre-filter to a different job, answering evaluation questions about a trajectory. Its projection model is "a 70M-parameter model that reads the whole trajectory in 128-token chunks" and "scores each chunk against the evaluation questions" ([LangChain: How we built raven-1](https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories)). In one two-question example, the projection drops most file contents and edit arguments, "cutting the trajectory from 23,300 tokens to 1,400".
+
+LangChain's [raven-1 launch post](https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories) says the model "returns evidence spans that allow you to jump directly to the messages and tool calls that support an evaluation result". It also says raven-1 "makes continuous evaluation feasible across your entire production agent traffic".
 
 ### 2. Preliminary diagnosis
 

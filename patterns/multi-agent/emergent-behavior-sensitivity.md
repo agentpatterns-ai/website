@@ -138,4 +138,5 @@ Framework prompts assume subagents handle ambiguity well. This breaks down in th
 - [Staggered Agent Launch](staggered-agent-launch.md)
 - [Subagent Schema-Level Tool Filtering](subagent-schema-level-tool-filtering.md)
 - [Multi-Agent Topology Taxonomy](multi-agent-topology-taxonomy.md)
+- [Self-Chosen Side Activity in Long-Running Agent Teams](self-chosen-activity-long-running-agent-teams.md)
 - [Sub-Agents for Fan-Out](sub-agents-fan-out.md)

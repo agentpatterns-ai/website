@@ -150,6 +150,7 @@ nav:
       - harness-change-belief-check.md
       - shadow-production-traffic-migration-verifier.md
   - "Eval-Driven Development":
+      - agent-eval-readiness-gate.md
       - skill-evals.md
       - skill-lift.md
       - skill-use-gate-decomposition.md

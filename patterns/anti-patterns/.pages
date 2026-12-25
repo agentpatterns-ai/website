@@ -33,6 +33,7 @@ nav:
       - configuration-smells-agents-md.md
       - model-judged-hook-as-deterministic-control.md
       - stale-ai-configuration-artifacts.md
+      - stale-test-file-do-not-use-warning.md
       - compound-prompt-constraints.md
       - constraint-evasive-fabrication.md
       - prompt-debt.md
@@ -233,6 +234,7 @@ nav:
       - detector-benchmark-score-as-deployment-evidence.md
       - english-only-guard-evaluation.md
       - local-trace-as-audit-evidence.md
+      - patch-review-as-run-code-evidence.md
       - read-denial-on-a-build-input.md
       - trusting-claimed-prior-approval.md
       - deliberate-agent-code-sabotage.md

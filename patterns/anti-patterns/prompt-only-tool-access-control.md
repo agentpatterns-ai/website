@@ -102,3 +102,4 @@ The model never sees the dangerous tools at discovery. If an injection convinces
 - [Assuming a CLAUDE.md Security Rule Is Enforced](unenforced-claude-md-security-rules.md)
 - [Treating Memory-Injection Rate as Security Evidence](memory-injection-rate-as-security-evidence.md) — the measurement counterpart, where a control that does work at its own layer still leaves the exposure in place
 - [Self-Justification as a Tool-Scope Control](self-justification-as-scope-control.md) — the in-agent version of the same mistake, where the model's own rationale is read as the boundary
+- [Do-Not-Use Warnings for Stale Test Files](stale-test-file-do-not-use-warning.md) — the same prose-only restriction applied to a file rather than a tool

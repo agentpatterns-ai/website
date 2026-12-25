@@ -40,7 +40,7 @@ AX is the surface-design discipline that those diagnostics point at when the fai
 
 ## The design rules
 
-Each rule maps to a tactic page that develops it in depth:
+Each rule maps to a tactic page that develops it in depth. For a library's own checks, inputs, and bundled docs, see [Library Design for Coding Agents](library-design-for-coding-agents.md).
 
 1. Write errors as recovery instructions, not status codes. Agents "have no intuition to fall back on. They take your error message literally"; a cryptic `Error: operation failed` leaves the agent unable to self-correct ([Mastykarz](https://developer.microsoft.com/blog/how-ai-coding-agents-actually-use-your-technology)). Emit typed, structured errors with an explicit next step — see [Machine-Readable Error Responses (RFC 9457)](rfc9457-machine-readable-errors.md).
 2. Size responses to the decision, not to completeness. "Return too much content and the model ignores parts of it or gets confused. Return too little, and the model fills gaps with assumptions" — 3,000 tokens of docs where 200 suffice "pushed other relevant context out of the window" ([Mastykarz](https://developer.microsoft.com/blog/how-ai-coding-agents-actually-use-your-technology)). See [Token-Efficient Tool Design](../token-engineering/token-efficient-tool-design.md).

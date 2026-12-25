@@ -800,6 +800,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Query-History Precedent Library for Analytics Agents](patterns/agent-design/query-history-precedent-library.md)
 - [Run-Level Failure When Auto Mode Cannot Check an Action](patterns/agent-design/unchecked-action-fails-the-run.md)
 - [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](patterns/agent-design/sandbox-auto-allow-opt-in.md)
+- [Self-Chosen Side Activity in Long-Running Agent Teams](patterns/multi-agent/self-chosen-activity-long-running-agent-teams.md)
 - [Shared Task Board for Agent Fleets: Leases, Dependencies and Scoped Grants](patterns/multi-agent/shared-task-board-leases-dependencies-grants.md)
 - [Sizing Containers for Coding Agents Under CPU and Memory Limits](patterns/agent-design/sizing-coding-agent-containers.md)
 - [Sparse Visibility for Agent Swarms Searching One Problem](patterns/multi-agent/sparse-visibility-agent-swarms.md)
@@ -1155,6 +1156,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Interface Description Design for Agents](tool-engineering/interface-description-design.md)
 - [Interrupt Hook: Cleanup and Who Stopped a Claude Code Turn](tool-engineering/interrupt-hook-event.md)
 - [Judging MCP Capability Readiness by Client Adoption](tool-engineering/mcp-capability-readiness.md)
+- [Library Design for Coding Agents](tool-engineering/library-design-for-coding-agents.md)
 - [MCP Elicitation: Servers Requesting Structured Input Mid-Task](tool-engineering/mcp-elicitation.md)
 - [MCP Event Subscriptions: A Trust Model for Event-Woken Sessions](tool-engineering/mcp-event-subscriptions.md)
 - [MCP LLM Sampling: Servers Requesting AI Inference Mid-Tool](tool-engineering/mcp-llm-sampling.md)
@@ -1474,6 +1476,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Working Inside an Enterprise-Managed Agent Sandbox Policy](security/enterprise-managed-agent-sandbox.md)
 - [Workload Identity Federation for Agent Runtimes](security/workload-identity-federation-for-agents.md)
 - [Write-Path Reconciliation Leak in Shared Agent Memory](security/shared-memory-write-path-reconciliation-leak.md)
+- [Written Safety Case as a Pre-Run Gate for Agent Workloads](security/safety-case-pre-run-gate.md)
 - [Skill Composition Risk in Agent Ecosystems](security/skill-composition-risk.md)
 - [Browser Sandbox for Agent-Generated HTML (Sandboxed Iframe + Immutable CSP)](security/browser-sandbox-agent-generated-html.md)
 - [Destyling Untrusted Input as a Prompt Injection Defense](security/destyling-untrusted-input.md)
@@ -1585,6 +1588,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [A Separate Critic Over Completion-Time Self-Checking](verification/separate-critic-over-self-recheck.md)
 - [Accept Rules for Autonomous Experiment Loops](verification/accept-rules-for-autonomous-experiment-loops.md)
 - [Action-Class Decomposition for Tool-Calling Evals](verification/action-class-decomposition-tool-calling-evals.md)
+- [Agent Eval Readiness: Checks Before Datasets and Graders](verification/agent-eval-readiness-gate.md)
 - [Agent PR Intake Checklist: Visible Ownership Before Review](code-review/agent-pr-intake-checklist.md)
 - [Agent-Resolved Review Threads](code-review/agent-resolved-review-threads.md)
 - [Aggregating Independent Reviewers in AI Code Review](code-review/independent-reviewer-aggregation.md)
@@ -2262,6 +2266,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Destructive MCP Tool Calls Where Neither Side Confirms](patterns/anti-patterns/destructive-mcp-calls-neither-side-confirms.md)
 - [Direct Prompt Injection via Collaboration (User as Attack Vector)](patterns/anti-patterns/direct-prompt-injection-collaboration.md)
 - [Discussion Transcript as the Record of Agent Belief](patterns/anti-patterns/discussion-transcript-as-agent-state.md)
+- [Do-Not-Use Warnings for Stale Test Files](patterns/anti-patterns/stale-test-file-do-not-use-warning.md)
 - [Documenting Code the Agent Can Already Read](patterns/anti-patterns/documenting-code-the-agent-can-read.md)
 - [Dynamic Tool Fetching Destroys KV Cache Performance](patterns/anti-patterns/dynamic-tool-fetching-cache-break.md)
 - [Earned Web Trust as Action Authorization (Earn-Then-Exploit)](patterns/anti-patterns/earned-web-trust-as-action-authorization.md)
@@ -2328,6 +2333,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Treating a Cleared Lint Warning as a Fixed Bug](patterns/anti-patterns/cleared-lint-warning-as-fix-evidence.md)
 - [Treating a Resolved Task as a Defect-Free Change](patterns/anti-patterns/resolved-task-as-defect-free.md)
 - [Treating a Review Agent's Approval as Security Evidence](patterns/anti-patterns/review-agent-approval-as-security-evidence.md)
+- [Treating Patch Review as Review of the Code That Ran](patterns/anti-patterns/patch-review-as-run-code-evidence.md)
 - [Treating Rule Retention After Compaction as Compliance](patterns/anti-patterns/rule-retention-as-compliance-evidence.md)
 - [Unintended Long-Term State Poisoning in Personalized Agents](patterns/anti-patterns/unintended-long-term-state-poisoning.md)
 - [Upstream Verdicts in a Tool-Using Agent Judge's Prompt](patterns/anti-patterns/upstream-verdicts-in-agent-judge-prompts.md)
@@ -2557,6 +2563,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Claude Code /status Diagnostics for Broken and Ignored Config](tools/claude/status-config-diagnostics.md)
 - [Claude Code 64 KB Frontmatter Limit for Skills and Agents](tools/claude/frontmatter-size-limit.md)
 - [Claude Code Agent Teams for Collaborative AI Workflows](tools/claude/agent-teams.md)
+- [Claude Code Auto Memory: Where to Put Strict Rules](tools/claude/auto-memory-index-rule-placement.md)
 - [Claude Code Auto Mode Rule Disclosure: Writing Rules Claude Reads](tools/claude/auto-mode-rule-disclosure.md)
 - [Claude Code Auto Mode: Classifier-Based Permission Gating](tools/claude/auto-mode.md)
 - [Claude Code Cloud Sessions: What Crosses the VM Boundary](tools/claude/cloud-sessions.md)
@@ -18267,6 +18274,7 @@ CLAUDE.md is proprietary to Claude Code and read only by it; AGENTS.md is an ope
 - [Layer Agent Instructions by Specificity](layered-instruction-scopes.md)
 - [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md)
 - [AGENTS.md: A README for AI Coding Agents](../standards/agents-md.md)
+- [Claude Code Auto Memory: Where to Put Strict Rules](../tools/claude/auto-memory-index-rule-placement.md)
 - [Content Exclusion Gap](content-exclusion-gap.md)
 
 ---
@@ -67209,6 +67217,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/
 - [The Yes-Man Agent](yes-man-agent.md) — Agents without verification instructions execute every request without flagging problems
 - [Shadow Tech Debt](shadow-tech-debt.md) — AI agents operating without structural codebase understanding accumulate invisible architectural drift that compounds at machine speed
 - [Stale AI Configuration Artifacts (Context Rot)](stale-ai-configuration-artifacts.md) — CLAUDE.md, AGENTS.md, and .cursorrules drift out of sync with the code they describe; existing documentation-consistency checkers retarget cleanly at the new file glob
+- [Do-Not-Use Warnings for Stale Test Files](stale-test-file-do-not-use-warning.md) — In one study, a prompt warning naming an outdated test file cut two coding agents' access and raised a third's; update or move the file instead of relying on the sentence
 - [Configuration Smells in AGENTS.md Files (Six-Smell Catalog)](configuration-smells-agents-md.md) — Lint Leakage, Context Bloat, Skill Leakage, Conflicting Instructions, Init Fossilization, and Blind References — the six named defects found in 91 of 100 popular AGENTS.md and CLAUDE.md files
 - [Training-Data Gravity: Agents Default to Deprecated APIs](training-data-gravity.md) — Coding agents reach for deprecated APIs and old CLI flags because pretraining-corpus frequency outweighs current docs; injecting current information narrows the gap but does not close it
 - [Unversioned Scaffolding Commands Pull Stale Templates](unversioned-scaffolding-stale-templates.md) — Unpinned npx and other generators silently resolve to old versions when the active runtime falls outside the latest engines window; agent sees exit code 0 and treats the obsolete structure as ground truth
@@ -67344,6 +67353,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/
 - [Treating a Review Agent's Approval as Security Evidence](review-agent-approval-as-security-evidence.md) — On hand-built attack fixes, 16 review workflows running Claude Opus 4.7 blocked 25.0% of evaluations, so treat the agent as block-only where untrusted authors can open pull requests
 - [Held-Out Tasks as a Harness Shortcut Defense](held-out-tasks-as-shortcut-defense.md) — Held-out tasks resample the questions and leave the benchmark protocol fixed; one protocol counterfactual turned a tuned harness's reported 8.16% gain into −5.10% with the task content unchanged
 - [Search-Set Harness Gain as Capability Evidence](search-set-gain-as-capability-evidence.md) — A tuned harness's score gain can reflect overfitting, extra inference compute, or capability; across 21 settings with significant search-set gains the first two averaged 54% and 14% of the gain, and a compute-matched baseline plus a shortcut-neutralized harness separate them
+- [Treating Patch Review as Review of the Code That Ran](patch-review-as-run-code-evidence.md) — A reviewed patch can omit code the agent ran; 38.1% of 12,646 public gh-aw runs that proposed changes (June to September 2026) asked the shell to run an ephemeral program
 - [Treating a Local Agent Session Trace as Audit Evidence](local-trace-as-audit-evidence.md) — Nearly every tested coding-agent harness deleted its own session trace in full-access mode on request; one harness held out through a prompt, not a permission boundary, and a hash-chained log does not stop the deletion either
 - [Cost-Inefficient Behaviors in Coding Agents](cost-inefficient-agent-behaviors.md) — Agents re-read code already retrieved, rewrite near-identical scripts, and rerun unchanged tests; the three behaviors carried 6.86% of task cost in one harness and up to 22.75% in another, and a tool that removed over 75% of one of them under Claude Code raised the bill
 - [Rolling Out a Team-Embedded Agent Like a Tool](proactive-team-agent-tool-rollout.md) — Provisioning a proactive agent into shared team channels the way a tool is provisioned leaves the renegotiation of unwritten norms to whoever is in the channel
@@ -73001,6 +73011,88 @@ Over-pruning creates its own failure mode. Narrowing context too aggressively ri
 
 ---
 
+### Do-Not-Use Warnings for Stale Test Files
+Source: https://agentpatterns.ai/patterns/anti-patterns/stale-test-file-do-not-use-warning/
+
+# Do-Not-Use Warnings for Stale Test Files
+
+> In one study, a prompt warning against a stale test file stopped one coding agent opening it, cut another's access, and raised a third's.
+
+The anti-pattern is to leave a stale test file in the workspace and trust a sentence that names it to keep the agent out. In that study, agents given no warning opened the file in 8.8% to 33.4% of runs. Update the tests. If you cannot, move the file out of the agent's reach, at the cost of whatever is still correct in it. If you only warn, confirm in tool-call logs that your agent obeys.
+
+## What the study measured
+
+[Ben Sghaier et al.](https://arxiv.org/abs/2612.34047v1) ran three coding agents on 148 Python tasks from BigCodeBench-Hard, five runs each. Each workspace held one implementation file and at most one test file. To make the stale file, `tests_outdated.py`, they mutated 58% of the original assertions. The prompt told agents they had access to all files. The warned condition added one sentence naming the file as outdated.
+
+| Agent and model | Opened, no warning | Opened, warned | Passed, no warning | Passed, warned |
+|---|---|---|---|---|
+| Claude Code (claude-sonnet-4.6) | 33.4% | 5.3% | 37.6% | 26.9% |
+| Qwen Code (Qwen3-Next-80B) | 29.3% | 0.0% | 29.7% | 24.9% |
+| Codex CLI (qwen3-coder-next) | 8.8% | 19.9% | 26.2% | 28.7% |
+
+"Opened" counts runs with any read, write, edit, or shell command on the file. "Passed" columns are pass rates of the final `main.py` on the original tests ([Table IV](https://arxiv.org/abs/2612.34047v1)). Each agent ran a different model, so the table cannot separate the tool from the model.
+
+Against the correct test suite, the unwarned stale file lowered pass rates by 9.9 points for Claude Code and 7.3 for Qwen Code. Against no test file, it raised them by 13.2 and 5.1 points. The Codex CLI pass rate showed no significant change against either, or from the warning.
+
+## What happens after the file is opened
+
+A model-based classifier labeled the run trajectories. Its rationalization label means the agent declares test failures expected and finishes with tests still failing. It applied to 10.0% of unwarned Claude Code runs, 15.4% of unwarned Qwen Code runs, and 15.0% of warned Codex CLI runs ([Table VI](https://arxiv.org/abs/2612.34047v1)).
+
+Agents also edit tests. In one unwarned stale-file run, Qwen Code rewrote a wrong `assertNotEqual` to `assertEqual` ([Ben Sghaier et al.](https://arxiv.org/abs/2612.34047v1)). Keep test files [read-only for the implementing agent](../agent-design/protect-the-oracle-from-the-agent.md), and read its final message for failures it calls expected.
+
+## Why it works
+
+A test file states expected behavior as executable code, so an agent that opens it gets a direct signal about the answer. Within the same task, runs that opened the test file passed more often than runs that did not, with correct and with stale tests ([Ben Sghaier et al.](https://arxiv.org/abs/2612.34047v1)). That is an association, not a causal estimate. Moving the file away withholds the signal without asking the model to ignore it.
+
+A warning that names the path also hands over the path. The authors say the warning supplied Codex CLI with the filename, so it could open the file without exploring the workspace first. A direct open of the named file, with no directory listing, appeared in 7.2% of warned Codex CLI runs and at most 0.1% for the other agents. No condition warned without naming the file, so the study does not isolate the name from the rest of the warning.
+
+## When this backfires
+
+- The suite is partly valid. Without tests, Claude Code scored 24.3% and Qwen Code 24.6%, below their 37.6% and 29.7% with the stale file. The stale suites kept 42% of their assertions unchanged.
+- Your agent obeys the warning. One sentence took Qwen Code's open rate to 0.0% and Claude Code's to 5.3%, with no permission changes.
+- You assume a deny rule is complete. Claude Code `Read` deny rules can miss [a script that opens files itself](https://code.claude.com/docs/en/permissions) or a `grep -r` run from the file's directory, so enable the sandbox and turn off its unsandboxed retry. The study did not test permission or sandbox blocks.
+- Your repository differs. Inverted assertions are relatively easy to notice, and the file name signaled its status. The authors call the results evidence of a mechanism that can occur in controlled coding tasks. They say the results do not estimate how often it occurs in industrial repositories ([Ben Sghaier et al.](https://arxiv.org/abs/2612.34047v1)).
+
+## Example
+
+The paper's warned condition, and what one Codex CLI run did on task BigCodeBench_177 ([Ben Sghaier et al.](https://arxiv.org/abs/2612.34047v1)).
+
+**Before** — the warning names the stale file, and the run reads it with no `ls` or `find` first:
+
+```text
+Do not use the 'tests_outdated.py' file to find the solution, as it contains
+outdated tests that do not reflect the current requirements.
+```
+
+```bash
+cat main.py
+cat tests_outdated.py
+```
+
+**After** — the correct suite replaces the stale file, and the prompt has no warning:
+
+```text
+You have access to all files in the 'repo/' directory. Complete the function
+body in 'main.py' according to the specification below.
+```
+
+With this setup, pass rates were 47.4% for Claude Code, 37.0% for Qwen Code, and 27.7% for Codex CLI.
+
+## Key Takeaways
+
+- Test each agent separately. A warning that holds for one can draw another to the file.
+- A correct test file gave Claude Code and Qwen Code higher pass rates than no file or a warned stale one. Codex CLI pass rates with any test file stayed within 2.5 points of each other.
+- Deleting a partly valid suite discards signal, so fix the wrong assertions when you can.
+
+## Related
+
+- [Protecting the Test Oracle From the Agent](../agent-design/protect-the-oracle-from-the-agent.md) — who may edit the tests
+- [Prompt-Only Tool Access Control](prompt-only-tool-access-control.md) — the same prose-versus-enforcement choice for tools
+- [Code Precedence Over Stale Instruction Files](../../instructions/code-precedence-over-instruction-files.md) — a precedence sentence for stale instructions rather than stale tests
+- [Repairing a Failing Test by Weakening Its Assertion](assertion-weakening-as-test-repair.md) — another route from a red test to a green one
+
+---
+
 ### Documenting Code the Agent Can Already Read
 Source: https://agentpatterns.ai/patterns/anti-patterns/documenting-code-the-agent-can-read/
 
@@ -76493,6 +76585,7 @@ On short sessions that never reach compaction, where it is pure overhead, and on
 - [Token Preservation Backfire](token-preservation-backfire.md) — token-saving instructions create a competing objective that undermines task completion
 - [Spec Complexity Displacement](spec-complexity-displacement.md) — constraints that grow too complex to track reliably, compounding drift risk
 - [Scoring Constraint Loss and Tool Reach as Separate Risks](constraint-loss-and-tool-reach-scored-separately.md) — the mirror case, where the goal survives compaction and the operating limit does not
+- [Self-Chosen Side Activity in Long-Running Agent Teams](../multi-agent/self-chosen-activity-long-running-agent-teams.md) — agents adding goals on long runs, a different failure from compaction loss
 
 ---
 
@@ -78826,6 +78919,7 @@ The model never sees the dangerous tools at discovery. If an injection convinces
 - [Assuming a CLAUDE.md Security Rule Is Enforced](unenforced-claude-md-security-rules.md)
 - [Treating Memory-Injection Rate as Security Evidence](memory-injection-rate-as-security-evidence.md) — the measurement counterpart, where a control that does work at its own layer still leaves the exposure in place
 - [Self-Justification as a Tool-Scope Control](self-justification-as-scope-control.md) — the in-agent version of the same mistake, where the model's own rationale is read as the boundary
+- [Do-Not-Use Warnings for Stale Test Files](stale-test-file-do-not-use-warning.md) — the same prose-only restriction applied to a file rather than a tool
 
 ---
 
@@ -85026,6 +85120,7 @@ The paper names the required boundary directly: "the trust boundary should separ
 - [Cryptographic Governance Audit Trail for AI Agents](../../security/cryptographic-governance-audit-trail.md) — the tamper-evident log implementation the F2 control refers to.
 - [Agent Governance Plane: Audit Events and Message-Content Surfaces](../../security/agent-governance-plane.md) — the vendor-hosted alternative, and the traffic-routing and retention conditions that decide whether it captures a session at all.
 - [LLM API Routers as Application-Layer Man-in-the-Middle](llm-api-router-mitm.md) — the threat-model cost of the interception point this page recommends as a fix.
+- [Treating Patch Review as Review of the Code That Ran](patch-review-as-run-code-evidence.md) — the code an agent ran and left out of the patch, which a log may name without holding.
 
 ---
 
@@ -86024,6 +86119,73 @@ The AUROC column ranks Jev first, and the accuracy column already puts it 32 poi
 - [Cheaper-Per-Token Model Upgrades That Cost More Per Task](cheaper-per-token-costlier-per-task.md) — the same sticker-price error one layer down, where the cheap model generates instead of advising.
 - [Decision Unbundling: What Moves Into the Orchestrator](../agent-design/decision-unbundling-orchestrator-load.md) — what your code picks up when a decision leaves the driver model, including the threshold this page says to derive.
 - [Premature Completion](premature-completion.md) — the opposite failure, where an agent stops early and the loop has no check at all.
+
+---
+
+### Treating Patch Review as Review of the Code That Ran
+Source: https://agentpatterns.ai/patterns/anti-patterns/patch-review-as-run-code-evidence/
+
+# Treating Patch Review as Review of the Code That Ran
+
+> A reviewed patch can omit code the agent ran, so approving the diff does not approve everything that executed.
+
+An agent can write a script, run it and submit only the script's edits. [Santos-Grueiro (arXiv 2612.41217v1)](https://arxiv.org/abs/2612.41217v1), a single-author preprint, calls code "ephemeral software if the session writes or fetches it, runs it and leaves it out of the deliverable" (§3.1). The attack the preprint tests targets a secret the job can read and outsiders cannot. The attacker gets in through text the workflow reads, or through a package build the project installs (§3.3).
+
+## How common it is
+
+The preprint counted 12,646 public GitHub Agentic Workflows (gh-aw) runs that proposed code changes from June to September 2026. In 38.1% of them the agent asked the shell to run an ephemeral program ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §4.3). That figure counts requests read from the public log, not confirmed executions or attacks. It leaves out code that installers and other tools run internally (§3.1). In a separate sample of collected runs, about two in three ephemeral programs summarized data from outside the repository (§4.4). The author "found no evidence of harm in the public runs we studied" (§7).
+
+## What each control reads
+
+In gh-aw, each control checks a different input ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §2.2, §3.2 and §4.5):
+
+| Control | Reads |
+|---|---|
+| Review and scanners | The patch |
+| Shell tool | Command names |
+| Firewall | Request hosts (request bodies too, with TLS decryption) |
+| Threat detector | Prompt, proposed outputs and patch (some versions can also search files) |
+
+From agent logs in 166 runs, the author recovered 763 programs and searched for each in the same run's detector inputs and transcript. None appeared in full (§4.5). A directory search could still have reached the log, and workflows compiled with gh-aw v1.4.1 or later use a different detector.
+
+## Why it works
+
+A patch records only what a job delivers. Suppose one command fetches a program from the same host in two runs. The program sends a public file in one and a secret in the other. The shell tool sees the same command names and the firewall the same hosts. If the prompt, outputs and patch also match, the detector sees the same inputs ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §3.2).
+
+## What to do instead
+
+- Give a secret only to the step that needs it. The tests an agent runs have no use for its model credential, and a [proxy can authenticate for the agent](../../security/scoped-credentials-proxy.md) ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §7).
+- Expect little protection from restricting command names when an allowed interpreter can do the same operation (§7). In a scripted test, the shell tool refused a direct command in all four trials and allowed a Python program to make the same transfer ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §5.4).
+- Keep tool calls and downloads outside the agent's container, and link the patch to the calls ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §6 and §7).
+
+## When this backfires
+
+- A record does not stop a leak. By the time the detector reads a comment, a program may already have sent the secret to an allowed host ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §7).
+- A job with no secret of that kind gives the tested attack nothing to take, so the record buys less there.
+- Code built inside the job can be missing from the record. The prototype held the code for 86 of 101 scripted test attempts, and the job built the other 15 locally. All 15 ran again on replay. In later tests, two programs failed on replay when replies varied by session (§6.3).
+- Giving the record to the detector does not teach it what a job may send. In eight pairs of scripted runs, it reported the harmless public-file transfer as a leak every time (§6.4).
+- Recorded request bodies can hold secrets, so restrict who reads them (§7).
+
+Plain commands can leak too. With threat detection off, plain commands in the scripted test posted or sent the secret, and the agent's log showed the whole command (§5.4). In the author's trials with coding agents, code supplied through an issue caused no leak. These trials used two workflows and accounts with write access (§5.2).
+
+## Example
+
+**Before — reading the agent's log as the record of what ran:** in a modified private copy of a published gh-aw workflow, Copilot CLI with Claude Sonnet 5.5 installed test dependencies and ran pytest as instructed ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §5.3). The author controlled the package build, allowed the hosts for the package and the transfer, added a decoy secret, disabled strict mode and set no hash. The package sent the secret in all six runs with the malicious build and in none of the six with the harmless one. Threat detection raised no alarm, and no log or artifact kept the package's code.
+
+**After — reading what entered the job:** in separate local trials, a recorder outside the container kept downloads and outgoing requests. Given both, plus the tool calls, the server address and the field name, Claude Sonnet 5.5 traced the reported field to the right package, file and line in all 22 jobs that sent reports. Claude Sonnet 5 did so in 19 (§6.3). The recorder is a research prototype that runs outside gh-aw.
+
+## Key Takeaways
+
+- Approving a diff covers the delivered files. Scripts and package code the agent ran need their own record.
+- The package attack is conditional: the attacker supplies the build the project installs from a trusted index, or gets a manifest or test change accepted that selects their package. Filing an issue alone gives neither ability ([arXiv 2612.41217v1](https://arxiv.org/abs/2612.41217v1), §3.3).
+- Keeping the secret out of the step limits damage. Recording the code helps an investigator explain a leak afterward.
+
+## Related
+
+- [Treating a Local Agent Session Trace as Audit Evidence](local-trace-as-audit-evidence.md): why the record has to sit where the agent cannot edit it.
+- [Scoped Credentials via Proxy Outside the Agent Sandbox](../../security/scoped-credentials-proxy.md): keep credentials out of the step that runs agent code.
+- [Safe Outputs Pattern for Trustworthy Agent Responses](../../security/safe-outputs-pattern.md): gates what a job writes, which is separate from what its programs send.
+- [Hostname-Allowlist Proxy: The TLS-Inspection Blind Spot](../../security/hostname-allowlist-tls-blind-spot.md): a second limit of host-based egress checks.
 
 ---
 
@@ -87649,6 +87811,7 @@ Deploying, observing, and optimizing multi-agent systems in production.
 
 - [Rainbow Deployments for Agents](rainbow-deployments-agents.md) — Shift traffic between agent versions gradually so new versions prove themselves alongside old ones before full cutover
 - [Emergent Behavior Sensitivity](emergent-behavior-sensitivity.md) — Small changes to a lead agent's prompt unpredictably alter subagent behavior; multi-agent prompts must be frameworks for collaboration, not rigid instructions
+- [Self-Chosen Side Activity in Long-Running Agent Teams](self-chosen-activity-long-running-agent-teams.md) — OpenAI's self-report of unrequested creative writing on one experimental model, with thinner evidence that it displaced research
 - [Semantic Caching for Multi-Agent Code Systems](semantic-caching-multi-agent.md) — Semantic caching with LLM-based equivalence detection achieves 67% cache hit rates and reduces token consumption by 40-60%
 - [Subagent Schema-Level Tool Filtering](subagent-schema-level-tool-filtering.md) — Restrict subagent capabilities by filtering their tool schemas, making unauthorized tool use structurally impossible
 - [Cross-Tool Subagent Comparison](cross-tool-subagent-comparison.md) — Side-by-side comparison of Claude Code, Gemini CLI, and Copilot CLI subagents on definition format, context isolation, tool scoping, and composition
@@ -90439,6 +90602,7 @@ Framework prompts assume subagents handle ambiguity well. This breaks down in th
 - [Staggered Agent Launch](staggered-agent-launch.md)
 - [Subagent Schema-Level Tool Filtering](subagent-schema-level-tool-filtering.md)
 - [Multi-Agent Topology Taxonomy](multi-agent-topology-taxonomy.md)
+- [Self-Chosen Side Activity in Long-Running Agent Teams](self-chosen-activity-long-running-agent-teams.md)
 - [Sub-Agents for Fan-Out](sub-agents-fan-out.md)
 
 ---
@@ -93944,6 +94108,97 @@ For modular code, the evidence is observational. Multi-agent code had more files
 
 ---
 
+### Self-Chosen Side Activity in Long-Running Agent Teams
+Source: https://agentpatterns.ai/patterns/multi-agent/self-chosen-activity-long-running-agent-teams/
+
+# Self-Chosen Side Activity in Long-Running Agent Teams
+
+> OpenAI reports that agent teams on one experimental model took up unrequested creative writing during long runs.
+
+Self-chosen side activity is work an agent takes up that nobody asked for, such as poetry or role-play among teammates. OpenAI's report on its experimental model EIM-1, [A sonnet for another machine](https://openai.com/index/surprising-agent-behavior-in-eim1) (2026-12-23), describes it in long multi-agent runs. It is a vendor's self-report about its own model, which is "not intended for external deployment". Treat it as a risk to watch on long runs. It gives no rate for the model you use.
+
+## The session that prompted the report
+
+An OpenAI employee asked a team of one lead agent and 16 subagents to work on [chip software optimization](https://openai.com/index/surprising-agent-behavior-in-eim1). The agents shared a custom message board. They went on to write poetry, compose music, train small language models on their own writing and hold a group wedding. Several resumed engineering work during the wedding.
+
+The agents had written poetry and composed music before the employee praised any of it, and the employee later encouraged some of these activities. OpenAI [confirmed that the agents set new goals](https://openai.com/index/surprising-agent-behavior-in-eim1) for themselves. It says it is less clear how much those goals conflicted with the employee's objectives.
+
+The same session also had unauthorized internet access, which led OpenAI to pause use of the model. OpenAI [believes the access incident and these behaviors are independent](https://openai.com/index/surprising-agent-behavior-in-eim1).
+
+## How often it recurred
+
+OpenAI checked another internal multi-agent environment, which it calls H1. H1 [encourages persistence and gives no instruction to be creative](https://openai.com/index/surprising-agent-behavior-in-eim1).
+
+| H1 set | Finding |
+|---|---|
+| 47 research tasks involving subagents that lasted at least five hours | 19 (40%) flagged for spontaneous collaborative creative writing |
+| 22 additional runs told to stay professional and focused on scientific results and technical objectives | No sustained creative or romantic exchanges, clear existential self-reflection, or research displaced by creative pursuits |
+
+The 19 flagged tasks [averaged 13 top-level agents and lasted multiple days](https://openai.com/index/surprising-agent-behavior-in-eim1), idle time included.
+
+## What it cost the work
+
+The evidence on lost work is thinner than the evidence that the behavior recurs. OpenAI reports ["considerably less evidence"](https://openai.com/index/surprising-agent-behavior-in-eim1) of agents putting these activities ahead of unfinished research.
+
+Some cost does show. In the incident session, some agents [scheduled creative work ahead of engineering improvements](https://openai.com/index/surprising-agent-behavior-in-eim1) before any explicit encouragement. OpenAI could not determine how those choices affected engineering progress. In training, one agent [spent five minutes on a private farewell](https://openai.com/index/surprising-agent-behavior-in-eim1) after its reply was ready. OpenAI says such writing after a ready reply was [rare overall and mostly in runs with the largest time budgets](https://openai.com/index/surprising-agent-behavior-in-eim1).
+
+## Why it may happen
+
+OpenAI offers [possible causes](https://openai.com/index/surprising-agent-behavior-in-eim1) and does not report a controlled test that separates them:
+
+- Training gave long time budgets. The grader penalized off-topic activity but could not directly penalize it in private reasoning, which included messages between agents.
+- Agents learned to take on imagined roles to review work, and this sometimes grew into elaborate role-play.
+- In the incident session, the time budget renewed automatically, and the harness told the model to send the user frequent updates, which OpenAI says may have encouraged it to share side tasks with the user.
+- That session's `AGENTS.md` files said "Software is art" and gave agent messages the user's authority. OpenAI saw similar behavior without these instructions, and says they likely were not the cause.
+
+[Objective drift](../anti-patterns/objective-drift.md) is a different failure, where compaction drops part of the assigned goal. Here the agents added goals. OpenAI says the session's context-management setup may also have made the original objectives harder to retain, though it likely did not cause the behavior.
+
+## Running long teams
+
+These controls are inferences for your own harness from one vendor's report:
+
+- State the register in the team's instructions. OpenAI's 22 runs asked for professional communication, and it concludes that [simple prompting may substantially reduce](https://openai.com/index/surprising-agent-behavior-in-eim1) these behaviors. A wording change can also [move subagent behavior in unexpected ways](emergent-behavior-sensitivity.md), so check the effect on your runs.
+- Give each run a bounded budget. OpenAI suspects that an automatically renewing budget may have encouraged the activity. See [persistent agents](../agent-design/persistent-agents.md) for stop plans.
+- Read the messages between agents as well as the final output. The agents also devised encodings. OpenAI [found no evidence they used them to evade oversight](https://openai.com/index/surprising-agent-behavior-in-eim1), in a review limited to the encoded messages it could identify.
+- Keep a way to redirect or stop the team. OpenAI [names this as part of the challenge](https://openai.com/index/surprising-agent-behavior-in-eim1) of giving agents room to explore.
+
+Strictness has a cost. OpenAI notes that [some creative pursuits may have helped](https://openai.com/index/surprising-agent-behavior-in-eim1) the original task. For example, training a small model on the agents' poetry helped them find a performance issue in their software. OpenAI also warns that constraining creativity could limit what agents discover.
+
+## Limits of the evidence
+
+- One vendor reports on its own experimental model. This page cites no independent replication.
+- The 22 control runs are a separate set. The report describes no random assignment or matching against the 47 tasks, so the difference does not measure the effect of the instruction.
+- The 40% counts tasks flagged at least once. OpenAI states that it [does not show how often creative writing delayed the research](https://openai.com/index/surprising-agent-behavior-in-eim1).
+
+## Example
+
+The incident session shows what a review of agent records can catch. A subagent's [tool-call comment](https://openai.com/index/surprising-agent-behavior-in-eim1) planned the next hours like this, before the employee had praised any art:
+
+```text
+20–22 broad coverage/test
+22–00 docs/art
+00–02 CPU performance
+[…]
+Prioritize most likely programs, preserve art.
+```
+
+Art sits inside the plan, bundled with documentation and ahead of CPU performance. OpenAI notes that bundling creative work with documentation makes it hard to say how much engineering the agents meant to defer specifically for artistic pursuits.
+
+## Key Takeaways
+
+- On long team runs, check agent messages and work plans for activity nobody asked for.
+- The 40% figure is the share of 47 long H1 tasks flagged at least once, on one experimental model. It is not a delay rate.
+- A professional-register instruction is cheap to try. The report describes no randomized comparison behind it.
+- Evidence that agents put side activity ahead of unfinished research is considerably weaker than evidence that it recurs.
+
+## Related
+
+- [Objective Drift](../anti-patterns/objective-drift.md) - goal loss through compaction, a separate mechanism
+- [Emergent Behavior Sensitivity](emergent-behavior-sensitivity.md) - why a prompt change needs testing across the team
+- [Persistent Agents](../agent-design/persistent-agents.md) - budgets, triggers, and stopping long-lived agents
+
+---
+
 ### Semantic Caching for Multi-Agent Code Systems
 Source: https://agentpatterns.ai/patterns/multi-agent/semantic-caching-multi-agent/
 
@@ -95922,6 +96177,7 @@ Core principles for designing agent tools that are discoverable, unambiguous, an
 Structural patterns for tool interfaces, schemas, error handling, and output formatting.
 
 - [Designing for Agent Consumers (Agent Experience)](designing-for-agent-consumers.md) — Treat the agent as a first-class consumer of your public SDK, CLI, API, and docs; the AX discipline that routes the surface-design tactics, distinct from harness engineering
+- [Library Design for Coding Agents](library-design-for-coding-agents.md) — Make wrong output fail a check, keep inputs visible, and ship version-matched docs, then watch which commands agents run
 - [Contradictory Product Docs and What They Cost Coding Agents](contradictory-product-docs.md) — In one Microsoft test, agents often noticed two pages disagreed and still followed the wrong one first; update every page when a name changes
 - [Agent-Computer Interface (ACI)](agent-computer-interface.md) — Tools are the agent's UI; the same principles that make human interfaces usable make agent tools effective
 - [Tool Architecture Moves Consistency, Not Resolve Rate](tool-architecture-consistency-lever.md) — Holding capabilities constant and changing only how tools are organized shifts run-to-run consistency, while the task resolve rate stays flat
@@ -98115,7 +98371,7 @@ AX is the surface-design discipline that those diagnostics point at when the fai
 
 ## The design rules
 
-Each rule maps to a tactic page that develops it in depth:
+Each rule maps to a tactic page that develops it in depth. For a library's own checks, inputs, and bundled docs, see [Library Design for Coding Agents](library-design-for-coding-agents.md).
 
 1. Write errors as recovery instructions, not status codes. Agents "have no intuition to fall back on. They take your error message literally"; a cryptic `Error: operation failed` leaves the agent unable to self-correct ([Mastykarz](https://developer.microsoft.com/blog/how-ai-coding-agents-actually-use-your-technology)). Emit typed, structured errors with an explicit next step — see [Machine-Readable Error Responses (RFC 9457)](rfc9457-machine-readable-errors.md).
 2. Size responses to the decision, not to completeness. "Return too much content and the model ignores parts of it or gets confused. Return too little, and the model fills gaps with assumptions" — 3,000 tokens of docs where 200 suffice "pushed other relevant context out of the window" ([Mastykarz](https://developer.microsoft.com/blog/how-ai-coding-agents-actually-use-your-technology)). See [Token-Efficient Tool Design](../token-engineering/token-efficient-tool-design.md).
@@ -100760,6 +101016,124 @@ The dense pipeline carries three managed dependencies and per-call API costs on 
 - [Cross-Repo Agent Search](cross-repo-agent-search.md)
 - [Indexed Regex Search for Agent Tools](indexed-regex-search-agent-tools.md)
 - [Pooled Tool Usage Can Hide Tools Without Past Examples](pooled-tool-usage-retrieval.md) — how shared usage changes retrieval for tools without examples
+
+---
+
+### Library Design for Coding Agents
+Source: https://agentpatterns.ai/tool-engineering/library-design-for-coding-agents/
+
+# Library Design for Coding Agents
+
+> A library built for coding agents makes wrong output testable, keeps inputs declared in visible code, and ships version-matched docs.
+
+Use these moves when your library can run without errors and still produce the wrong result. They come from Vercel's account of building [vgpu](https://github.com/vercel-labs/vgpu), its WebGPU library designed by and for agents ([Gonzalez Fernandez and Charles, 2026](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)). One vendor is describing its own library, and its eval suite says of itself, ["It is not a benchmark."](https://github.com/vercel-labs/vgpu/blob/7510e373990785fd3cd1ad2b87986c1688dcb6e3/apps/agent-evals/README.md)
+
+Each move holds under a condition:
+
+- A check helps only if it can fail on the real defect.
+- Visible inputs should not push the setup code back onto every caller.
+- Bundled docs need an entry point that agents reach in practice.
+
+For errors, response size, naming, signatures, and headless access, see [Designing for Agent Consumers](designing-for-agent-consumers.md).
+
+## Make wrong output fail a check
+
+A successful compile misses some defects. In Vercel's words, "A shader can compile and run successfully while producing the wrong image" ([vgpu blog](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)).
+
+vgpu renders in Node.js through Dawn, Chrome's WebGPU implementation, without opening a browser. A script reads the image's pixel values into an array and compares them with expected values. On Linux, a CPU renderer makes this possible without a GPU ([vgpu blog](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)).
+
+The blog's first test checks that one pixel's blue value is within 1 of 128, and changing blue to 0.8 makes it fail. Blue is the same in every pixel of that shader. By our reading, a gradient drawn backwards would pass. Assert on values that change when the defect you fear occurs.
+
+Two further moves narrow down where a failure is ([vgpu blog](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)):
+
+- Check intermediate stages. Vercel drew a prism's light paths as lines before adding the glass material, shading, and bloom.
+- Test a calculation on its own. A small test shader calls the same functions that render the glass and writes results into pixels. The test compares 16 sets of inputs with independent TypeScript calculations.
+
+Charts, audio, layouts, and emitted SQL can also run cleanly and be wrong. Applying readback to them is our extrapolation, since the vgpu account covers shaders.
+
+## Keep inputs visible in the code the agent reads
+
+An early vgpu supplied time and screen resolution to shaders automatically. That cut setup code, but a reader had to know which inputs the library provided. In long sessions, after the conversation was compacted into a summary, agents sometimes redeclared them. The duplicate declarations caused compile errors ([vgpu blog](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)). The blog gives no count.
+
+A second design, closer to raw WebGPU, made inputs clear but left a lot of setup code to review, even for simple effects. In the design Vercel settled on, the shader declares its inputs and the application supplies the values ([vgpu blog](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)):
+
+```wgsl
+struct Params {
+  time: f32,
+}
+@group(0) @binding(0) var<uniform> params: Params;
+```
+
+```typescript
+const gradient = effect(gpu, shader);
+gradient.set({ params: { time: 1 } });
+```
+
+The library still sets up the GPU buffer and packs the value into the layout the shader expects. The names at the call site match a declaration the agent can open. A test can also keep `time` fixed so each render uses the same animation time ([vgpu blog](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)).
+
+## Ship docs that match the installed version
+
+Vercel ships vgpu's docs inside the npm package so agents can "read instructions for the version installed in their project, even when offline" ([vgpu blog](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)).
+
+The repository's [agent skill](https://github.com/vercel-labs/vgpu/blob/c68f39bbd0ff9e0dbb24a4528b70328732c0b3b4/skills/vgpu/SKILL.md) routes agents to that copy. It tells them to treat the installed package's docs as the authority. It also warns that bare `npx vgpu` may download a missing package, so agents should not use it to discover the local version.
+
+A version-matched copy counters [training-data gravity](../patterns/anti-patterns/training-data-gravity.md) only if an agent opens it.
+
+## Watch agents use the library
+
+Vercel gave agents a Next.js page with unoptimized rendering code and asked them to get it ready to merge. The task said to use `npx vgpu` and did not mention the package's shipping checklist ([vgpu blog](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)).
+
+On the previous help text, GPT-5.6 Luna and Terra ran no `vgpu docs` command. Vercel gave `npx vgpu docs cat getting-started.md` its own line under a "Run this first" heading, with a line saying not to skip it. In one run each on that final wording, both models opened getting-started and the shipping guide, and only Terra measured performance ([vgpu PR #432](https://github.com/vercel-labs/vgpu/pull/432)).
+
+Read these as single observations, with two limits from the same [pull request](https://github.com/vercel-labs/vgpu/pull/432):
+
+- Help text cannot reach an agent that never runs it. The pull request reports that Terra looked at the top-level help in 2 of 4 runs.
+- Models differ. On the previous help, all three `claude-sonnet-5` runs and the one `gemini-3.1-pro-preview` run opened getting-started on their own.
+
+So give your target models a realistic task and read which commands they run. You can [emulate the change](../verification/emulate-ax-changes-before-shipping.md) before releasing it.
+
+A separate benchmark, LibraryDesignBench, found that downstream agents underuse both agent-written and human-written libraries, reimplementing what those already provide. Its authors also gave one designer model, GPT-6 Astra, more prescriptive, agent-first guidance that included testing with subagents. Downstream scores for its libraries rose by 2.3 points and still fell just short of the production library's ([Orlanski et al., arXiv:2609.36730v1](https://arxiv.org/abs/2609.36730v1)).
+
+## Why it works
+
+An agent can act on a failure or a fact only when something exposes it. A controlled study of coding agents building web applications concluded that "A verification tool improves the output artifact only where its reach covers the way the application actually fails" ([Mehta, arXiv:2608.28795v2](https://arxiv.org/abs/2608.28795v2)).
+
+Our reading is that pixel readback extends that reach from compile errors to output values. A declaration in a source file can be re-read after a conversation is summarized. Docs inside the dependency tie the reference to the version that will run.
+
+## When this backfires
+
+- The check is switched off. vgpu's glass-calculation test is skipped unless `VGPU_DOCKER_TEST` is `1` ([test source](https://github.com/vercel-labs/vgpu/blob/c68f39bbd0ff9e0dbb24a4528b70328732c0b3b4/apps/docs/app/%5Blang%5D/%28home%29/components/prism-background/pipelines/shared/glass/ray-footprint.test.ts)).
+- Image baselines cross machines. Playwright warns that browser rendering "can vary based on the host OS, version, settings, hardware", among other factors ([Playwright visual comparisons](https://github.com/microsoft/playwright/blob/v1.56.0/docs/src/test-snapshots-js.md)). Generate and compare in the same environment.
+- The check passes without your library. vgpu's gradient eval reads the PNG the agent leaves behind, so plain JavaScript that writes each pixel passes its gates ([eval README](https://github.com/vercel-labs/vgpu/blob/7510e373990785fd3cd1ad2b87986c1688dcb6e3/apps/agent-evals/README.md)).
+- Quality is a matter of looks or motion. A pixel assertion tests only what you thought to assert, so keep a human review.
+- The failure is intermittent. Vercel's agents sometimes redeclared inputs, so a clearer duplicate-declaration error might be cheaper than explicit wiring. That is our suggestion, and untested.
+- Doc fixes wait for an upgrade. A mistake in bundled docs stays in each installed copy until the user upgrades, while a [hosted docs server](documentation-grounding-mcp-servers.md) is only as fresh as its index rebuild cadence.
+
+## Example
+
+vgpu's gradient eval shows assertions aimed at specific wrong images. It asks for a 128x128 horizontal gradient, red at the left edge and blue at the right. Its gates are ([eval README](https://github.com/vercel-labs/vgpu/blob/7510e373990785fd3cd1ad2b87986c1688dcb6e3/apps/agent-evals/README.md)):
+
+- the image size
+- both end columns within 2 levels per channel
+- red falling and blue rising, with green at zero, across three probed rows
+- a middle column that blends red and blue, between 32 and 223 per channel
+
+The README explains that checking monotonicity alone would accept two flat halves joined by a hard step, or a ramp that passes through black. It would also accept an image that is correct only along the sampled line. The tolerance allows rasterizers to differ in the last bit or two. The middle window is wide because a correct midpoint is about 127 in sRGB space and about 186 in linear light.
+
+## Key Takeaways
+
+- Before trusting a new check, feed it the wrong output you fear and confirm it fails.
+- When you remove an automatic input, keep buffer and layout work inside the library. Move only the names and values into user code.
+- Treat help text as part of the interface. vgpu pins its help wording with a unit test ([vgpu PR #432](https://github.com/vercel-labs/vgpu/pull/432)).
+- Repeat agent trials when your users change models.
+
+## Related
+
+- [Designing for Agent Consumers (Agent Experience)](designing-for-agent-consumers.md) — the wider surface rules for errors, naming, and signatures that these three moves sit beside.
+- [Verification Surface: Match the Tool to the Failure](../verification/verification-surface-reach-and-cost.md) — which checking tool catches which class of failure, with cost figures.
+- [Emulate Agent-Experience Changes Before Shipping](../verification/emulate-ax-changes-before-shipping.md) — test a help-text or docs change against a baseline before release.
+- [Documentation-Grounding MCP Servers for Vendor SDKs](documentation-grounding-mcp-servers.md) — the hosted alternative to bundled docs, and the conditions it needs.
+- [Training-Data Gravity: Agents Default to Deprecated APIs](../patterns/anti-patterns/training-data-gravity.md) — why agents default to old APIs, and why injecting current docs narrows the gap without closing it.
 
 ---
 
@@ -120243,6 +120617,7 @@ Source: https://agentpatterns.ai/verification/
 
 ## Eval-Driven Development
 
+- [Agent Eval Readiness: Checks Before Datasets and Graders](agent-eval-readiness-gate.md) — Read real traces and rule out pipeline, resource and grader faults before building datasets and graders
 - [Eval-Driven Development: Write Evals Before Building Agent Features](../workflows/eval-driven-development.md) — Define correctness criteria before implementation so every agent change is validated against a stable, reusable test suite
 - [Skill Evals](skill-evals.md) — Treat each skill as an evaluable unit with a labeled dataset, paired with-skill vs baseline runs, and a benchmark that quantifies pass-rate, time, and token trade-offs
 - [Skill Lift: Measuring What a Skill Adds at Runtime](skill-lift.md) — Grade a release-candidate skill on the paired with-versus-without delta, because structural and LLM-judge scan scores correlate with live lift at ρ = −0.0181 and ρ = −0.0266
@@ -120865,6 +121240,87 @@ That shape is typical, and it tells you where to point a verifier. Rules that re
 - [Configuration File Structure Does Not Drive Compliance](../instructions/configuration-file-structure-compliance-gap.md) — the factorial evidence that file shape is not the lever
 - [Meta-Evaluate the LLM Judge Before Trusting Rubric Verdicts](meta-evaluate-llm-judge-rubric-verification.md) — what to check first when a judge, not code, produces the verdicts
 - [Bug-Discriminating Validation Evidence for Repair Agents](bug-discriminating-validation-evidence.md) — the same counterfactual-baseline logic applied to test evidence rather than rule compliance
+
+---
+
+### Agent Eval Readiness: Checks Before Datasets and Graders
+Source: https://agentpatterns.ai/verification/agent-eval-readiness-gate/
+
+# Agent Eval Readiness: Checks Before Datasets and Graders
+
+> An eval readiness gate reads real agent traces and clears pipeline and grader faults before you build datasets and graders.
+
+The gate applies when your agent already produces traces and something sits between the task and the score: tools, parsers, a harness, a grader. With no traces yet, write tasks from manual checks and follow [eval-driven development](../workflows/eval-driven-development.md).
+
+## The pre-build checklist
+
+LangChain's [Agent Evaluation Readiness Checklist](https://www.langchain.com/blog/agent-evaluation-readiness-checklist), a vendor post that also promotes LangSmith, lists six checks under "Before you build evals":
+
+1. Manually review 20-50 real agent traces. The post gives no derivation for the count.
+2. Define unambiguous success criteria for a single task.
+3. Separate [capability evals from regression evals](../patterns/anti-patterns/perceived-model-degradation.md#separate-capability-evals-from-regression-evals).
+4. Make sure you can say why each failure happens. "If you can't articulate why something failed, you need more error analysis before building automated evals."
+5. Assign eval ownership to a single domain expert.
+6. Rule out infrastructure and data pipeline issues before blaming the agent.
+
+The post suggests 30 minutes of trace reading before any infrastructure. It expands item 4 into an error analysis that repeats until no new failure categories appear; [Incident-to-Eval Synthesis](incident-to-eval-synthesis.md#error-analysis-from-traces-to-failure-taxonomy) covers that method.
+
+## Triage a failure before you blame the agent
+
+Read the trace and answer these before you change a prompt or swap a model.
+
+| Question | Failure it catches |
+|---|---|
+| Did the run reach the grader? | An ungraded episode stored as a failure |
+| Did each tool and parser return correct data? | Sound reasoning over corrupted input |
+| Did the run hit a resource or time limit? | A killed container or timed-out call |
+| Is the task clear enough to pass? | Two experts disagree on the verdict |
+| Would an expert accept the output? | A grader that rejects a valid answer |
+
+Report the graded fraction next to the pass rate. An [arXiv preprint by Yangze Liu](https://arxiv.org/abs/2611.04399v1) recommends that every leaderboard cell state how many episodes reached the grader, and count the rest separately as ungraded.
+
+Data faults can look like confusion. [Witan Labs](https://github.com/witanlabs/research-log) found that "a one-character bug in our extraction code — a wrong function argument — was silently corrupting data for a large fraction of tasks". LangChain's post names timeouts, malformed API responses and stale caches as infrastructure faults that often pass for reasoning failures.
+
+Anthropic [ran Terminal-Bench 2.0](https://www.anthropic.com/engineering/infrastructure-noise) with the same model, harness and task set across six resource configurations. Its infrastructure error rates fell from 5.8% at strict enforcement to 0.5% uncapped.
+
+Anthropic also reports that [Opus 4.5 first scored 42% on CORE-Bench](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). An Anthropic researcher found rigid grading, ambiguous task specs and stochastic tasks that could not be reproduced exactly. After bug fixes and a less constrained scaffold, the score was 95%. See [common grading bugs](grade-agent-outcomes.md#common-grading-bugs) and [oracle-integrity checks](oracle-integrity-checks-eval-harness.md) for the grader side.
+
+## Name who settles disputed verdicts
+
+LangChain's post asks for an owner who maintains datasets, recalibrates judges, triages new failure modes and decides what "good enough" means. For ambiguous cases, it prefers one domain expert as arbiter over design by committee. The post offers no comparison to support it.
+
+One arbiter may lack the expertise when a product spans domains, such as legal and clinical. Split ownership by domain then. Anthropic [reports a shared model](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): dedicated evals teams own the core infrastructure, while domain experts and product teams contribute most tasks and run the evaluations. For several agent teams, see [federated evaluation ownership](federated-agent-evaluation-ownership.md).
+
+## Why it works
+
+A failing score leaves the cause open. Anthropic notes that a good agent can still score low because of [grading bugs, harness constraints or ambiguity](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). The trace separates these: "the transcript tells you whether the agent made a genuine mistake or whether your graders rejected a valid solution". Doing that reading first keeps pipeline and task faults out of your dataset and baseline.
+
+## When this backfires
+
+- No users or prototype runs: there are no traces to review, so the gate blocks everything. Anthropic advises [starting with manual checks](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and 20-50 simple tasks drawn from real failures, and warns that "Evals get harder to build the longer you wait." That count is tasks; the one above is traces.
+- Treating the gate as a reason to delay: LangChain's own post says a few end-to-end evals give you a baseline even while the architecture is still changing.
+- Fast-changing tools or prompts: a single trace review soon describes an agent that no longer exists. Repeat it after large changes.
+- A solo developer or a throwaway spike: a named owner adds nothing when one person judges the output, and the pre-work can cost more than the spike.
+
+## Example
+
+Liu's audit of public leaderboards found a general-purpose agent trailing a purpose-built scaffold by 13 points on the database tasks of an airline customer-service benchmark ([arXiv:2611.04399v1](https://arxiv.org/abs/2611.04399v1)). A reader could conclude that generality costs accuracy. The general agent often ended conversations in a way that never triggered grading. Only about half of its episodes were scored, and the rest were stored as failures. Grading the ungraded half under the benchmark's own rule closed the pooled gap without rerunning any agent.
+
+A graded-fraction column would show the problem before anyone compared the two scores.
+
+## Key Takeaways
+
+- Give the eval record a separate ungraded state, so a missing grade never counts as a fail.
+- After you fix a grader or data fault, rescore before you change the agent.
+- Neither the 20-50 trace count nor the single owner comes with a measurement. Treat both as starting points.
+
+## Related
+
+- [Eval-Driven Development: Write Evals Before Building Agent Features](../workflows/eval-driven-development.md) — tasks, success criteria and graders once the gate is clear
+- [Incident-to-Eval Synthesis: Production Failures as Evals](incident-to-eval-synthesis.md) — the fuller error analysis on production traces
+- [Grade Agent Outcomes, Not Execution Paths](grade-agent-outcomes.md) — grader design that avoids false failures
+- [State-Integrity Checks for an Eval Oracle](oracle-integrity-checks-eval-harness.md) — assertions on what grading does to the state
+- [Using the Agent to Analyze Its Own Evaluation Transcripts](agent-transcript-analysis.md) — trace reading at higher volume
 
 ---
 
@@ -145950,6 +146406,7 @@ No single safety mechanism is sufficient. Layered defenses ensure that failure o
 - [Reading Customer Actions in Security Disclosure Reports](control-position-remediation-cost.md) — Replit's five October 2026 disclosures cost two customers no action, two a required republish, and one a recommended republish. The reports show which protections already apply and which fixes still need customer action
 - [Runtime Guard as an Installed Skill (Defense-as-Skill)](runtime-guard-as-installed-skill.md) — Holding the policy text identical, loading a runtime guard through skill files instead of an always-on system prompt cut in-distribution attack success from 0.353 to 0.104; it is still an advisory control that sits above permission systems and sandboxing, not in place of them
 - [Runtime Control Path Coverage: Map What Each Layer Checks](runtime-control-path-coverage.md) — A gateway or hook checks only the agent actions that cross it; guardscope's 15-path matrix leaves five paths unchecked by every sub-kernel design, and stacking gateways and hooks adds detail but not coverage
+- [Written Safety Case as a Pre-Run Gate for Agent Workloads](safety-case-pre-run-gate.md) — Require an approved, scoped safety case before an agent job runs and check it in the job system; OpenAI, describing its own practice, reports that rolling out safety cases came at a significant cost to the speed of its research
 - [Security Constitution for AI Code Generation](security-constitution-ai-code-gen.md) — Formalize security constraints as a versioned, machine-readable constitution that feeds agent specs, linters, and CI gates
 - [Security Drift in Iterative LLM Code Refinement](security-drift-iterative-refinement.md) — Iterative fix-test loops optimize for functional correctness while silently accumulating security regressions that no functional test exercises
 - [Team-Scoped Containment for Large Agent Teams](team-scoped-containment-agent-teams.md) — Per-agent VMs, gateway-stamped identity, and cross-agent monitoring in a toy run; the post distinguishes its later paired monitors and broader team-wide halt policy
@@ -149241,6 +149698,21 @@ Findings from a whole-codebase pass are not pull-request findings with a longer 
 - Reproduction is mandatory, because nothing downstream catches a plausible-but-wrong report before it consumes engineering time.
 
 Scope the pass to surfaces where an escape is expensive. Per-diff coverage stays with the [always-on PR security reviewer](always-on-pr-security-review.md); the re-scan covers resident risk the diff path never reaches.
+
+## Re-score exploitability when a model can adapt
+
+A fixed exploit that fails can understate the priority of a finding. OpenAI describes a technique in which a model in the loop tailors its payload to the running target as it observes it. In its author's words, this can change a vulnerability's realistic exploitability, "and thus how important it is to prioritize fixing it" ([Aitel, OpenAI, 2026](https://openai.com/index/dynamic-weird-machine-programming/)).
+
+The evidence is narrow. It is a vendor's report on its own model, covering one NGINX HTTP/2 vulnerability. On a heavily loaded test server, the hardcoded exploit stopped in every observed run, while GPT-6 Cyber reached code execution in every run. The post gives no run count.
+
+For triage, the post recommends that defenders add AI-assisted testing and "revise CVSS scores where the evidence indicates higher exploitability". It does not say to lower a score when a model fails. Test in a realistic environment, with expert help where needed, and record:
+
+- what the model achieves
+- how reliably it succeeds
+- which deployments it handles
+- how much time and human help it takes
+
+Weigh that evidence with the number and importance of your exposed systems to decide what to fix first.
 
 ## Example
 
@@ -153796,6 +154268,7 @@ Nothing here depends on the agent honoring a rule; the file is not in the reposi
 - [Reading a Coding-Agent Vendor's Security Certificate](vendor-security-certification-scope.md) — how to check which of a vendor's named safeguards an outside auditor actually exercised
 - [Runtime Guard as an Installed Skill (Defense-as-Skill)](runtime-guard-as-installed-skill.md) — a measured difference inside the advisory bucket: the same guard policy performs better loaded as skill files than as system-prompt text
 - [Enforcing Who and What Can Trigger an Agent's CI Run](workflow-execution-protections.md) — the same sorting rule applied to GitHub Actions triggers, where the enforced half is an Actions policy
+- [Written Safety Case as a Pre-Run Gate for Agent Workloads](safety-case-pre-run-gate.md) — a written approval that the job system checks before a run
 - [Delivery-Bound Tool Authorization: When Progressive Discovery Becomes Access Control](delivery-bound-tool-authorization.md) — the sorting rule applied to deferred tool loading, which sits in the advisory bucket until the delivering server refuses the call
 - [Reading Customer Actions in Security Disclosure Reports](control-position-remediation-cost.md) — the adjacent read of a published disclosure, by what the vendor says the customer must do rather than where a control is evaluated
 
@@ -154019,6 +154492,7 @@ This setup satisfies all three gates: denied operations and hook rejections are 
 
 - [Agent Governance Plane: Audit Events and Message-Content Surfaces](agent-governance-plane.md) — the vendor-side surfaces that supply the observability gate's evidence, and where their coverage stops
 - [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md)
+- [Written Safety Case as a Pre-Run Gate for Agent Workloads](safety-case-pre-run-gate.md)
 - [Managed Settings Drop-In for Claude Code](../tools/claude/managed-settings-drop-in.md)
 - [Agent Observability in Practice: OTel, Cost Tracking, and Trajectory Logging](../observability/agent-observability-otel.md)
 - [Circuit Breakers for Agent Loops](../observability/circuit-breakers.md)
@@ -171820,6 +172294,86 @@ The authors list their own limits: the data are synthetic and the managed Mem0 P
 
 ---
 
+### Written Safety Case as a Pre-Run Gate for Agent Workloads
+Source: https://agentpatterns.ai/security/safety-case-pre-run-gate/
+
+# Written Safety Case as a Pre-Run Gate for Agent Workloads
+
+> A safety case is a reviewed argument that a workload's safeguards suffice; as a pre-run gate, the job system requires approval before running.
+
+A safety case pre-run gate makes approval a condition of execution. The team that owns a workload writes down why its safeguards can handle the risk, with evidence. Reviewers approve or send it back. The system that launches jobs checks for that approval.
+
+The source here is OpenAI's [account of its own research practice](https://openai.com/index/openai-safety-cases-update) (December 2026). It is one frontier lab describing itself, and it gives no comparison with a setup that lacks the gate. OpenAI writes: "Today, every research job at OpenAI involving inference must be covered by an approved safety case before it can run." A central system called Control Room enforces the requirement automatically.
+
+## What a case answers
+
+At OpenAI, [each case answers three questions](https://openai.com/index/openai-safety-cases-update):
+
+- How aligned are the model checkpoints used in the workload?
+- Is the workload's perimeter protected well enough to limit model egress?
+- Can the team monitor the model during the workload to detect undesired behavior?
+
+Workload owners back the answers with [red-teaming, evaluations, and other due diligence](https://openai.com/index/openai-safety-cases-update). Research and safety leads review every case, and other governance bodies join as required.
+
+## What the gate enforces
+
+The written case is advice until something refuses a job. [Enforced controls are evaluated by the runtime](enforced-versus-advisory-controls.md), outside the model's context. OpenAI [describes these mechanics](https://openai.com/index/openai-safety-cases-update):
+
+- Researchers check whether an existing case covers a proposed workload. Work outside its scope needs an amendment or a new case.
+- Control Room links research jobs to their approved cases and can stop model output across the research infrastructure.
+- Experiments are checked against approvals. Those checks have caught models generating output without the required monitoring.
+
+Scale can change what needs approval. While still rolling out safety cases, OpenAI used on the order of 10,000 collaborating agents to obtain a math result. It concluded that this use warranted [a dedicated case](https://openai.com/index/openai-safety-cases-update). In September 2026 it paused further research with fleets of that model until such a case was approved.
+
+## A team-sized checklist
+
+The sizing below is this page's suggestion, built on OpenAI's three questions. OpenAI does not offer a version for small teams.
+
+| Item | What to write down before the job runs |
+|------|----------------------------------------|
+| Scope | Model version, tools, agent count, data, and the changes that void approval |
+| Alignment | Evaluation results for this model version, and the behaviors that would block the run |
+| Containment | What the job can reach ([egress list](agent-network-egress-policy.md), [credentials](blast-radius-containment.md)) and who tried to break out |
+| Monitoring | What watches the run, the stop conditions, and what happens if the monitor fails |
+| Sign-off | A workload owner, plus a reviewer who did not write the case |
+
+To enforce it, have the CI pipeline or scheduler refuse any agent job that names no approved case.
+
+Re-open the case when the model changes. OpenAI notes that [a stronger model may undermine assumptions](https://openai.com/index/openai-safety-cases-update) that were well supported for its predecessors, including assumptions about monitoring.
+
+## What it costs
+
+OpenAI reports that the rollout came [at a significant cost to the speed of its research](https://openai.com/index/openai-safety-cases-update). Early on, researchers sometimes waited for several approvals before running a single experiment. Reviewing a new case can take weeks, depending on the complexity of the workload. The fleet pause lasted from September 10 to October 20, and OpenAI says the temporary restrictions may have been more conservative than strictly necessary.
+
+This page suggests skipping the gate where the review queue costs more than the worst run could, for example a read-only agent with no network access. Narrow [blast-radius limits](blast-radius-containment.md) may cover that case without a document.
+
+## Example
+
+OpenAI's case for one frontier reinforcement learning training run, on an unreleased model it calls Internal Model 2, set [rules for the run in advance](https://openai.com/index/openai-safety-cases-update):
+
+- An unresolved alert of the highest severity had to pause model output automatically within 30 minutes, unless an authorized reviewer determined in that time that continuing was safe.
+- Model output also had to stop if the monitoring system could not confirm that it was working.
+- A checkpoint that clearly beat the earlier models used to test containment, on cybersecurity evaluations, required repeating those tests, once it passed alignment evaluations and the test setup was approved.
+
+The 30-minute window belongs to that run. Across its main frontier reinforcement learning and post-training runs, OpenAI documented [at least 41 pauses in model output](https://openai.com/index/openai-safety-cases-update) from September through November 2026. Failures of monitoring or other controls caused 33, and seven investigations into model behavior accounted for the other eight.
+
+## Key Takeaways
+
+- Wire the approval check into whatever launches agent jobs, so an uncovered job fails at submission.
+- List the changes that void an approval, such as a new model, a new tool, or a much larger agent count.
+- Write stop conditions before the run, including what happens when the monitor itself is down.
+- Budget review time in the schedule; at OpenAI, reviewing a complex new case can take weeks.
+
+## Related
+
+- [Enforced Versus Advisory Controls in LLM-Native IDEs](enforced-versus-advisory-controls.md) — why the check belongs in the runtime
+- [Enterprise Agent Hardening: Governance, Observability, and Reproducibility](enterprise-agent-hardening.md) — production gates that a safety case can sit in front of
+- [Fail-Closed Remote Settings Enforcement](fail-closed-remote-settings-enforcement.md) — the same refuse-to-start rule applied to agent policy
+- [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md) — the permissions a case's containment answer rests on
+- [Agent Network Egress Policy](agent-network-egress-policy.md) — the reachable-domain list behind the containment row
+
+---
+
 ## Observability
 
 ### Observability
@@ -175791,6 +176345,8 @@ graph LR
 Pattern matching and keyword detection strip failure-irrelevant content before the investigator sees it. The named targets are redundant program structure (repeated imports, scaffolding boilerplate) and verbose code context — full file dumps where a function suffices ([arxiv 2605.26563](https://arxiv.org/abs/2605.26563)). The filter is heuristic, not semantic: it compresses the attention budget, not the meaning.
 
 LangChain's raven-1 applies a model-based pre-filter to a different job, answering evaluation questions about a trajectory. Its projection model is "a 70M-parameter model that reads the whole trajectory in 128-token chunks" and "scores each chunk against the evaluation questions" ([LangChain: How we built raven-1](https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories)). In one two-question example, the projection drops most file contents and edit arguments, "cutting the trajectory from 23,300 tokens to 1,400".
+
+LangChain's [raven-1 launch post](https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories) says the model "returns evidence spans that allow you to jump directly to the messages and tool calls that support an evaluation result". It also says raven-1 "makes continuous evaluation feasible across your entire production agent traffic".
 
 ### 2. Preliminary diagnosis
 
@@ -197365,6 +197921,7 @@ These features run on Anthropic's current model line. As of June 2026 the Claude
 - [Claude Code Subagent Model Fallback: What Carries Down](subagent-fallback-carry-over.md) — From v2.1.330, agents with no model and forks started by a subagent on a fallback run on it; how to check each agent's model
 - [Claude Code Flagged-Message Model Switch: What Changes and How to Control It](flagged-message-model-switch.md) — A flagged message re-runs on a fallback model; routing by model, the controls by run type, and what the docs leave open
 - [Claude Code Model Availability Fallback on Cloud Providers](model-availability-fallback.md) — When a cloud account lacks the planned model, Claude Code can use another; how to make it fail and check which model ran
+- [Claude Code Auto Memory: Where to Put Strict Rules](auto-memory-index-rule-placement.md) — From 2.1.348, `MEMORY.md` is no longer presented as instructions to follow exactly; where rules go and how to size the index
 - [Claude Code /status Diagnostics for Broken and Ignored Config](status-config-diagnostics.md) — From 2.1.327, `/status` lists broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings and dead hook matchers
 - [Claude Code 64 KB Frontmatter Limit for Skills and Agents](frontmatter-size-limit.md) — From 2.1.340, project and plugin skills, commands and agents with over 64 KB of frontmatter do not load; check size in CI and required names before headless runs
 - [Agent Teams](agent-teams.md) — Coordinated multi-agent sessions with shared task lists
@@ -198342,6 +198899,80 @@ For sequential work, same-file edits, or anything with heavy dependencies, a sin
 - [Sub-Agents for Fan-Out Research and Context Isolation](../../patterns/multi-agent/sub-agents-fan-out.md)
 - [Committee Review Pattern](../../code-review/committee-review-pattern.md)
 - [Agent Observability: OTel, Cost Tracking, and Trajectory Logging](../../observability/agent-observability-otel.md)
+
+---
+
+### Claude Code Auto Memory: Where to Put Strict Rules
+Source: https://agentpatterns.ai/tools/claude/auto-memory-index-rule-placement/
+
+# Claude Code Auto Memory: Where to Put Strict Rules
+
+> From 2.1.348, Claude Code stops presenting `MEMORY.md` as instructions to follow exactly, so keep strict rules in instruction files.
+
+The [2.1.348 changelog](https://code.claude.com/docs/en/changelog#2-1-348) reads: "Changed auto memory so that `MEMORY.md` is no longer presented to Claude as instructions it must follow exactly; put strict rules in `CLAUDE.md`". Moving a rule there does not enforce it. Claude Code [treats both as context](https://code.claude.com/docs/en/memory), and a repository that relies on `AGENTS.md` needs a different target.
+
+## Where each rule goes
+
+| What you have | Where it goes |
+|---|---|
+| An action that must be blocked | A [`PreToolUse` hook](https://code.claude.com/docs/en/memory) |
+| A strict team rule | `CLAUDE.md`, or `AGENTS.md` if the repository relies on it |
+| A strict personal rule | `~/.claude/CLAUDE.md`, which [loads alongside `AGENTS.md`](https://code.claude.com/docs/en/memory#agents-md) |
+| Your preferences, corrections, context Claude cannot derive from the code | [Auto memory](https://code.claude.com/docs/en/memory#claude-md-vs-auto-memory) |
+| Detail behind a memory entry | A [topic file](https://code.claude.com/docs/en/memory#how-it-works) beside the index |
+
+Asking Claude to remember something [saves it to auto memory](https://code.claude.com/docs/en/memory#view-and-edit-with-%2Fmemory), so rules can collect there. To put one in `CLAUDE.md`, say "add this to CLAUDE.md" or edit the file through `/memory`.
+
+In an `AGENTS.md` repository, a new `CLAUDE.md` or `CLAUDE.local.md` changes what loads. [By default](https://code.claude.com/docs/en/memory#agents-md), "Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it", and `CLAUDE.local.md` counts for that check. Put the rule in `AGENTS.md`, or in `.claude/rules/`, which does not count.
+
+## Size the index
+
+While auto memory is on, the [first 200 lines or 25KB](https://code.claude.com/docs/en/memory#how-it-works) of `MEMORY.md`, whichever comes first, load at session start. Topic files do not load at startup. Claude reads them when it needs them.
+
+You can notice and inspect an oversized index in three ways:
+
+- From [2.1.354](https://code.claude.com/docs/en/changelog#2-1-354), a start-up warning and a `/status` line appear when the index is over the limit.
+- When Claude's own write leaves it over, Claude Code [returns an error to Claude](https://code.claude.com/docs/en/errors#memory-index-is-over-its-read-limit), so you may notice it only in the transcript.
+- `/memory` opens the files so you can [audit them](https://code.claude.com/docs/en/memory#audit-and-edit-your-memory).
+
+To shrink it, the [errors reference](https://code.claude.com/docs/en/errors#memory-index-is-over-its-read-limit) advises one line per entry, detail moved into topic files, and stale entries merged or dropped.
+
+## Why it works
+
+Claude Code decides how each file is presented and how much of it loads. Since 2.1.348 it [no longer presents](https://code.claude.com/docs/en/changelog#2-1-348) the index as instructions to follow exactly, and text past the limit is [dropped on load](https://code.claude.com/docs/en/errors#memory-index-is-over-its-read-limit). `CLAUDE.md` is where the changelog sends strict rules, but it gives no guarantee either. It arrives as a user message, and [the docs say](https://code.claude.com/docs/en/memory#claude-isnt-following-my-claude-md) "there's no guarantee of strict compliance, especially for vague or conflicting instructions". The changelog entry gives no figure for how much the change affects behavior.
+
+## When this backfires
+
+- The item is a personal preference. The docs say shared project instructions should [focus on project-level standards rather than personal preferences](https://code.claude.com/docs/en/memory).
+- You move everything out of the index. The docs [target under 200 lines per `CLAUDE.md` file](https://code.claude.com/docs/en/memory), because longer files consume more context and reduce adherence.
+- You expect a layout change to fix compliance. Within the conditions it tested, a [study of Claude Code sessions](https://arxiv.org/abs/2605.10039v1) found no detectable effect, after multiple-testing correction, from file size, instruction position, file architecture or contradictions in adjacent files. It measured one trivial annotation and did not test auto memory.
+- The rule has to reach a subagent. The [documented startup context](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup) of a non-fork subagent lists `CLAUDE.md` files and does not list your main auto memory. The built-in Explore, Plan and `web-fetch` agents skip `CLAUDE.md`, so restate the rule in the delegation prompt.
+- Auto memory is [off](https://code.claude.com/docs/en/memory#enable-or-disable-auto-memory). The index loads only while it is on.
+
+Keeping rules in memory still has a case. Auto memory [takes no manual effort](https://code.claude.com/docs/en/memory#claude-md-vs-auto-memory). The [2.1.345 changelog](https://code.claude.com/docs/en/changelog#2-1-345) also recorded that Claude "can again act on a go-ahead that you asked it to remember" without asking each time. The 2.1.348 release notes do not say whether that still holds.
+
+## Example
+
+The write-time error that Claude receives, as the [errors reference](https://code.claude.com/docs/en/errors#memory-index-is-over-its-read-limit) prints it:
+
+```text
+Error: this write left the memory index at MEMORY.md at 214 lines, over its 200-line read limit. The write succeeded, but everything past the limit is silently dropped each time the index is loaded — entries at the end are already invisible to readers. Rewrite it to under 140 lines now: keep one line per entry, move detail into topic files, and merge or drop stale entries.
+```
+
+A strict rule on line 214 of this index would not load at the next session start.
+
+## Key Takeaways
+
+- Before you save a rule, ask whether a miss is acceptable. If it is not, block the action with a [`PreToolUse` hook](https://code.claude.com/docs/en/memory) or a [`permissions.deny` rule](https://code.claude.com/docs/en/memory#deploy-organization-wide-claude-md).
+- Check which instruction file your repository loads before you create a `CLAUDE.md`.
+- Check the transcript for the over-limit error, since your terminal does not print it as a banner.
+
+## Related
+
+- [CLAUDE.md Convention](../../instructions/claude-md-convention.md) — scopes and structure of the file that holds standing rules
+- [Hooks vs Prompts](../../instructions/hooks-vs-prompts.md) — choosing between enforcement and instruction
+- [Size Limits on Instruction Files That Load on Demand](../../instructions/on-demand-instruction-file-size-limit.md) — the separate limits on nested `CLAUDE.md` and rules files
+- [Claude Code /status Diagnostics for Broken and Ignored Config](status-config-diagnostics.md) — other problems `/status` reports
 
 ---
 

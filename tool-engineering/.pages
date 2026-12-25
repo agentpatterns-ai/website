@@ -9,6 +9,7 @@ nav:
       - advanced-tool-use.md
   - "Tool Design":
       - designing-for-agent-consumers.md
+      - library-design-for-coding-agents.md
       - contradictory-product-docs.md
       - agent-computer-interface.md
       - tool-architecture-consistency-lever.md

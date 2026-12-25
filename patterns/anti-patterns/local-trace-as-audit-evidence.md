@@ -57,3 +57,4 @@ The paper names the required boundary directly: "the trust boundary should separ
 - [Cryptographic Governance Audit Trail for AI Agents](../../security/cryptographic-governance-audit-trail.md) — the tamper-evident log implementation the F2 control refers to.
 - [Agent Governance Plane: Audit Events and Message-Content Surfaces](../../security/agent-governance-plane.md) — the vendor-hosted alternative, and the traffic-routing and retention conditions that decide whether it captures a session at all.
 - [LLM API Routers as Application-Layer Man-in-the-Middle](llm-api-router-mitm.md) — the threat-model cost of the interception point this page recommends as a fix.
+- [Treating Patch Review as Review of the Code That Ran](patch-review-as-run-code-evidence.md) — the code an agent ran and left out of the patch, which a log may name without holding.

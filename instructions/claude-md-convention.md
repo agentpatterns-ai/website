@@ -198,4 +198,5 @@ CLAUDE.md is proprietary to Claude Code and read only by it; AGENTS.md is an ope
 - [Layer Agent Instructions by Specificity](layered-instruction-scopes.md)
 - [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md)
 - [AGENTS.md: A README for AI Coding Agents](../standards/agents-md.md)
+- [Claude Code Auto Memory: Where to Put Strict Rules](../tools/claude/auto-memory-index-rule-placement.md)
 - [Content Exclusion Gap](content-exclusion-gap.md)
