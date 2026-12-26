@@ -59,6 +59,7 @@ nav:
       - subagent-return-framing.md
       - guardrail-input-tagging.md
       - field-level-source-ownership.md
+      - memory-derived-argument-authorization.md
       - human-in-the-loop-confirmation-gates.md
       - intent-graph-tool-call-audit.md
       - monotonic-capability-attenuation.md
@@ -274,6 +275,7 @@ nav:
       - safety-case-pre-run-gate.md
       - security-constitution-ai-code-gen.md
       - security-drift-iterative-refinement.md
+      - selective-code-site-threat-obligations.md
       - three-depth-in-session-security-review.md
       - usability-pressure-security-regression.md
       - llm-cryptographic-code-verification.md

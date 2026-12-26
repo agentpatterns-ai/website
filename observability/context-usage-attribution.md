@@ -62,7 +62,7 @@ Grouping by `query_source` produces the subagent-vs-main split. Grouping by `typ
 
 A breakdown without thresholds is just a chart. Useful signals:
 
-- MCP returns above 30% and rising — at least one server's outputs are unbounded. Drill into per-server tool-output token cost to find it.
+- MCP returns above 30% and rising — at least one server's outputs are unbounded. [Measure response size per tool](mcp-response-size-observability.md) to find it.
 - Skills above 20% on a session that did not invoke them — descriptions are too long. Move low-priority skills to `name-only`.
 - Subagent transcripts above 15% — handoff schemas are missing. Agents forward raw transcripts.
 - Cache prefix above 50% with active below 30% — the harness pays full attention cost on cached tokens. Confirm cache hit rate via OTel `cacheRead`.

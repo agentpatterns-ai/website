@@ -107,6 +107,7 @@ This pattern sits one layer above [golden query pairs](golden-query-pairs-regres
 ## Related
 
 - [Golden Query Pairs as Continuous Regression Tests for Agents](golden-query-pairs-regression.md)
+- [SME-Defined, Engineer-Built Agent Evals](sme-defined-engineer-built-evals.md) — who defines good behavior and who builds the evaluator
 - [Incident-to-Eval Synthesis: Production Failures as Evals](incident-to-eval-synthesis.md)
 - [Measuring Synthetic Eval Data Quality (SynAE)](synae-synthetic-eval-quality.md)
 - [Anti-Reward-Hacking: Rubrics That Resist Gaming](anti-reward-hacking.md)

@@ -92,3 +92,4 @@ A compiler that proposes `repository: attacker/repo` produces a lease whose repo
 - [Intent-Governed Tool Authorization for AI Agents (IGAC)](intent-governed-tool-authorization.md) — narrows the tool manifest from the user request alone, the single-source form of the same monotone rule.
 - [Monotonic Capability Attenuation for Composition-Safe Tool Use](monotonic-capability-attenuation.md) — the prior art for authority that only shrinks, tracked per value instead of per field.
 - [CaMeL: Defeating Prompt Injections by Separating Control and Data Flow](camel-control-data-flow-injection.md) — the two-level partition this design subdivides, with a published utility cost.
+- [Argument-Level Authorization for Agent Long-Term Memory](memory-derived-argument-authorization.md) — covers tool arguments that long-term memory steers.

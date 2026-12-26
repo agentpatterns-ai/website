@@ -239,6 +239,7 @@ last_reviewed: 2026-05-27
 - [Reference Dependence Decides Which Evals Run in Production](reference-dependence-online-evals.md) — Production traces usually lack expected answers; check evaluator inputs and calibrate reference-free judges before comparing online and offline scores
 - [Federated Agent Evaluation with a Central Evaluator Contract](federated-agent-evaluation-ownership.md) — Each agent team owns its evals as code and a central team owns the evaluator contract and shared harness; one vendor-hosted case study backs the split, so check the conditions first
 - [Domain-Tuned Agent Metrics: Fixed Checks Calibrated on Caught Failures](domain-tuned-agent-metrics.md) — Pair a generic rater with fixed checks for your agent's own rules and calibrate each on failures caught and passes kept; one vendor tutorial, 24 simulated sessions, 2 true failures for the payment rubric
+- [SME-Defined, Engineer-Built Agent Evals](sme-defined-engineer-built-evals.md) — Subject-matter experts define good behavior and engineers build the evaluators; one vendor post proposes the split and Anthropic reports a related one, with no outcome numbers for either
 
 ## Guardrails
 

@@ -9,7 +9,7 @@ tags:
 aliases:
   - model upgrade harness audit
   - harness re-audit after a model change
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-27
 maturity: emerging
 ---
 
@@ -41,6 +41,8 @@ OpenAI reports both directions in instructions. GPT-6 Astra runs tests on its ow
 ## Remove one component per run
 
 Anthropic's first simplification was a radical cut, and the author "wasn't able to replicate the performance of the original." The fix was "removing one component at a time and reviewing what impact it had on the final result" ([Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps)). Apply an audit diff the same way: score the unchanged harness on the new model, then keep a change only if its rerun holds. [Isometric harness ablation](isometric-harness-ablation.md) gives the measurement method, and [temporary compensatory mechanisms](temporary-compensatory-mechanisms.md) separates compensatory parts from structural ones before you cut.
+
+Moving a whole harness to a new model does not show which parts earned the gain. A [review of 35 studies](https://arxiv.org/abs/2612.33451v2) (Liu et al., a preprint) reports two coding-agent studies that moved a complete harness unchanged across model families. Task success rose 3.4 to 10.1 percentage points over each initial harness, on Terminal-Bench 2 and SWE-bench Verified. The Terminal-Bench 2 study tested on the same tasks used in development. Neither study isolated what individual tools or middleware contributed on the new models. The authors conclude that choosing which of those to retain "requires component ablations on the receiving model".
 
 ## Why it works
 

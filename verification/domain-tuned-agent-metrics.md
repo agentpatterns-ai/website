@@ -94,4 +94,5 @@ Google's built-in rater writes new rubrics on every run, so no session got the s
 - [Meta-Evaluate the LLM Judge Before Trusting Rubric Verdicts](meta-evaluate-llm-judge-rubric-verification.md) — measuring a judge's error rate against human labels
 - [Judge Agreement Is Not Correctness in AI Agent Evals](judge-agreement-is-not-correctness.md) — why a self-consistent judge can still be wrong
 - [Human-Review-Driven Curation of Golden Eval Datasets](human-review-golden-dataset-curation.md) — the human labeling loop behind a golden set
+- [SME-Defined, Engineer-Built Agent Evals](sme-defined-engineer-built-evals.md) — who defines good behavior and who builds the evaluator
 - [Deciding an Agent Upgrade on a Frozen Judge's Verdict](../patterns/anti-patterns/frozen-judge-release-decisions.md) — why a calibration may not carry across agent versions

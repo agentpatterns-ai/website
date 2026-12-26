@@ -234,6 +234,7 @@ nav:
       - reference-dependence-online-evals.md
       - federated-agent-evaluation-ownership.md
       - domain-tuned-agent-metrics.md
+      - sme-defined-engineer-built-evals.md
   - "Guardrails":
       - verification-capacity-quality-ceiling.md
       - verification-capacity-saturation.md

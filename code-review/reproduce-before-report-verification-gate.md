@@ -10,7 +10,7 @@ aliases:
   - reproduce-before-report gate
   - verifier-gated code review
   - finding verification gate
-last_reviewed: 2026-06-13
+last_reviewed: 2026-12-25
 maturity: established
 ---
 
@@ -40,6 +40,8 @@ A reproduction is harder to fake than a judgment. A reviewer can hallucinate a d
 ## Silent drop is the default
 
 Non-reproducing findings are dropped, not appended with a low-confidence flag. The `/code-review ultra` docs state the purpose: "every reported finding is independently reproduced and verified, so the results focus on real bugs rather than style suggestions" ([ultrareview docs](https://code.claude.com/docs/en/ultrareview)). Surfacing unverified findings re-creates the noise problem the gate exists to solve.
+
+OpenAI describes a similar reviewer-then-verifier design at Meesho. Its mReview, built with the Codex SDK, has review agents that "flag possible issues even when they’re unsure". A separate agent then checks each finding against the code. If it "can’t point to code that supports the finding", mReview "leaves it out of the comments on the pull request" ([OpenAI, Meesho customer story](https://openai.com/business/customer-stories/meesho-code-review-codex)).
 
 ## Implementing the gate
 
