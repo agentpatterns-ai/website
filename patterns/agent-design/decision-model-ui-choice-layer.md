@@ -116,6 +116,7 @@ In the guide's run, the block takes two decision calls and emits `createSurface`
 ## Related
 
 - [A2UI: Framework-Agnostic Generative UI Standard](../../standards/a2ui.md) — the spec and the catalog trust boundary this layer picks inside.
+- [The Response Format Ladder for Model-Generated Interfaces](response-format-ladder.md) — the earlier choice of what format the model writes its reply in.
 - [Calibrated Deciders for In-Loop Agent Decisions](calibrated-deciders-in-loop-decisions.md) — when a confidence value can carry a threshold, and how to derive one.
 - [Decision Unbundling: What Moves Into the Orchestrator](decision-unbundling-orchestrator-load.md) — what your code owns once a decision leaves the LLM.
 - [Treating a Gate Model's Option Labels as Trusted Configuration](../anti-patterns/option-labels-as-trusted-config.md) — the risk when a caller controls the option names a decision model reads.

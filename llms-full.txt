@@ -735,6 +735,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Cross-Vendor Competitive Routing for LLM Selection](patterns/agent-design/cross-vendor-competitive-routing.md)
 - [Decentralized Memory for Self-Evolving Multi-Agent Systems](patterns/multi-agent/decentralized-memory-multi-agent.md)
 - [Decision Models as a Typed Choice Layer for Generative UI](patterns/agent-design/decision-model-ui-choice-layer.md)
+- [Decision Question Ledger for Long-Running Agent Loops](patterns/agent-design/decision-question-ledger.md)
 - [Decision Unbundling: What Moves Into the Orchestrator](patterns/agent-design/decision-unbundling-orchestrator-load.md)
 - [Decision-Fork Replay: Grading an Agent's Mid-Run Choices](verification/decision-fork-replay.md)
 - [Declarative Multi-Agent Composition](patterns/multi-agent/declarative-multi-agent-composition.md)
@@ -806,6 +807,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Sparse Visibility for Agent Swarms Searching One Problem](patterns/multi-agent/sparse-visibility-agent-swarms.md)
 - [Steering Agent Memory: Judge Salience, Then Correct with Dreaming](patterns/agent-design/salience-steered-memory-with-dreaming.md)
 - [Stop by Withdrawing Permission at the Destination](patterns/agent-design/stop-by-withdrawing-permission-at-the-destination.md)
+- [The Response Format Ladder for Model-Generated Interfaces](patterns/agent-design/response-format-ladder.md)
 - [Ticket Queues as Agent Work State Across Multiple Sessions](patterns/agent-design/ticket-queue-agent-work-state.md)
 - [Verify the User's Stated Reason Before an Agent Acts](patterns/agent-design/verify-user-reasons-before-acting.md)
 - [Worktree-Isolated Subagents and the Shared-Branch Guard](patterns/agent-design/worktree-subagent-shared-branch-guard.md)
@@ -1372,6 +1374,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Claude Code Sign-In File Write Refusal: What 2.1.326 States](security/claude-code-sign-in-file-write-refusal.md)
 - [Connector File Transfer as an Egress Boundary](security/connector-file-transfer-egress.md)
 - [Credential-Free Subprocesses: Strip Tokens From Agent Tools](security/credential-free-agent-subprocesses.md)
+- [Cross-Carrier Composition Attacks on Agent Components](security/cross-carrier-composition-attacks.md)
 - [Delegated-Artifact Injection: Confirm Sensitive Changes You Did Not Name](security/delegated-artifact-injection.md)
 - [Failure-Grounded Evolving Security Principles (PRECEPT)](security/failure-grounded-evolving-security-principles.md)
 - [Fall Back to the No-Hook Decision When a Permission Check Errors](security/hook-allow-failed-permission-check.md)
@@ -1913,6 +1916,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [In-Session Transcript Search: Navigating Long Agent Conversations](tools/claude/transcript-search.md)
 - [Making Application Observability Legible to Agents](observability/observability-legible-to-agents.md)
 - [MCP Response-Size Observability: Find Context-Heavy Tools](observability/mcp-response-size-observability.md)
+- [Measure Agent Work per Turn by Prompt Type in Your Traces](observability/per-turn-effort-by-prompt-type.md)
 - [Measuring Issue-to-Merge Agent Pipelines from Forge Records](observability/forge-derived-pipeline-measurement.md)
 - [Observability Feedback Loop: A 7-Step Debug Runbook for Agents](observability/observability-feedback-loop.md)
 - [Offline Trajectory Replay for Multi-Agent Workflow Debugging](observability/offline-trajectory-replay-multi-agent-debugging.md)
@@ -30085,6 +30089,7 @@ How agents persist, retrieve, and synthesize information across turns and sessio
 - [Code-Native Memory Substrates](code-native-memory-substrates.md) — Root agent memory in codebase artifacts — typed VCS units, AST diffs, and git-backed task graphs — so structure replaces lossy natural-language summaries
 - [Git-Bound Memory for the Agentic Development Lifecycle](git-bound-memory.md) — Bind agent memory to version control so commits, merges, and review supply the ground truth, freshness, and verification bespoke memory stores have to rebuild
 - [Ticket Queues as Agent Work State Across Multiple Sessions](ticket-queue-agent-work-state.md) — A ticket queue suits work that outlives a session and has several readers; exclusive claims and true status need separate controls
+- [Decision Question Ledger for Long-Running Agent Loops](decision-question-ledger.md) — File each open choice as a numbered record with a default so unaffected work continues, and refresh the handover note before compaction
 - [Executable Memory: User-State as Code for Personalized Agents](executable-memory-user-as-code.md) — Compile user memory into typed code with rule functions — beats retrieval 99% vs 6-43% on aggregate queries, loses to text retrieval on plain recall
 - [Compiled Specialist Agents: Muscle Memory for Recurring Intent](compiled-specialist-agents.md) — Compile a recurring request pattern into a purpose-built specialist agent rather than retrieving memories into a general one — pays off only where the pattern repeats and routing accuracy is measured
 - [AX/UX/DX Triad: Three Experience Layers in Agent Systems](ax-ux-dx-triad.md) — Treat Agent Experience, User Experience, and Developer Experience as separate design surfaces — conflating them degrades all three
@@ -30139,6 +30144,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Deterministic Orchestration for Structured Modernization](deterministic-orchestration-structured-modernization.md) — When the workflow shape is stable, encoding orchestration in code reserves the LLM for translation choices — comparable accuracy at up to 3.5x lower token cost
 - [Decision Unbundling: What Moves Into the Orchestrator](decision-unbundling-orchestrator-load.md) — Moving a routing or classification call onto a decision model shrinks the model call and grows the harness, which now owns the candidate list, the threshold, the escalation route, and the durability
 - [Decision Models as a Typed Choice Layer for Generative UI](decision-model-ui-choice-layer.md) — A decision model makes a generated screen's choices from a closed list, with separate cutoffs and low-confidence results at each stage
+- [The Response Format Ladder for Model-Generated Interfaces](response-format-ladder.md) — Pick Markdown, a prebuilt card, composed components or HTML for each request, by what the reader needs and will wait for
 - [LLM-as-Code Agentic Programming for Agent Harnesses](llm-as-code-agentic-programming.md) — When the workflow shape is enumerable, the program holds control flow and the LLM is a callable component; context scales with call-tree depth instead of accumulated steps
 - [Bounded Agent Steps Inside a Deterministic Workflow](bounded-agent-step.md) — Keep the agentic loop but run it as one fenced workflow stage — pre-set goal, tool allowlist, turn cap, typed output — and only where the stage boundary is a durable domain seam
 - [Internal Remote-Agent Platform: Coding Agents Behind One API](internal-remote-agent-platform.md) — One internal API runs sandboxed coding-agent tasks for internal teams, with deterministic clone and publish steps around the agent and an outcome contract on every run
@@ -39985,9 +39991,86 @@ In the guide's run, the block takes two decision calls and emits `createSurface`
 ## Related
 
 - [A2UI: Framework-Agnostic Generative UI Standard](../../standards/a2ui.md) — the spec and the catalog trust boundary this layer picks inside.
+- [The Response Format Ladder for Model-Generated Interfaces](response-format-ladder.md) — the earlier choice of what format the model writes its reply in.
 - [Calibrated Deciders for In-Loop Agent Decisions](calibrated-deciders-in-loop-decisions.md) — when a confidence value can carry a threshold, and how to derive one.
 - [Decision Unbundling: What Moves Into the Orchestrator](decision-unbundling-orchestrator-load.md) — what your code owns once a decision leaves the LLM.
 - [Treating a Gate Model's Option Labels as Trusted Configuration](../anti-patterns/option-labels-as-trusted-config.md) — the risk when a caller controls the option names a decision model reads.
+
+---
+
+### Decision Question Ledger for Long-Running Agent Loops
+Source: https://agentpatterns.ai/patterns/agent-design/decision-question-ledger/
+
+# Decision Question Ledger for Long-Running Agent Loops
+
+> A decision question ledger files each open choice as a numbered record with a default, so unaffected agent work continues while a person decides.
+
+A decision question ledger is an append-only record of the choices an agent needs from a person. Each choice is a numbered thread with options and a recommended default. The agent carries on with work that does not depend on the answer.
+
+Use it when a loop runs across many sessions, the person answers late, and some tasks can proceed without the answer. The design comes from Session Master Kit, an open-source coordination kit whose paper is an experience report: "The results come from one developer, who is also the author of the kit and of this paper, and from four projects" ([Sliwko, arXiv:2612.39690v1](https://arxiv.org/abs/2612.39690v1)). It reports no comparison of work with and without the ledger.
+
+## What a question record holds
+
+| Field | What it does |
+|---|---|
+| Number | Keeps follow-ups, options, and the final answer in one thread |
+| Choices | State each option and its consequence |
+| Default | The agent's recommendation, listed first |
+| Linked tasks | Show which work waits for the answer |
+| Answer | Stays on record after the asking session ends |
+
+In the paper's version, every accepted change to a task or question becomes a new ledger revision with its writer and new values. The agent writes the choices with their consequences and marks its recommendation as the default ([v1 §3.1](https://arxiv.org/abs/2612.39690v1)). The kit's manual also ties a question to tasks: `--blocks N` "starts an automatic author wait on task N until `q-answer`" ([INSTRUCTIONS.md](https://github.com/lsliwko/session-master-kit/blob/e4be19cd2a9708366c9f3c79a9a97ee3ad82e8d9/INSTRUCTIONS.md)).
+
+Two rules apply:
+
+- A default is advice. The paper says "silence never approves a new requirement" ([v1 §3.1](https://arxiv.org/abs/2612.39690v1)).
+- One agent session at a time writes. In the kit, "a counter that rises with every claim keeps an earlier session from writing after a new one has taken over" ([v1 §2](https://arxiv.org/abs/2612.39690v1)).
+
+In one developer's ledger, 183 of 363 answered questions with a default (50.4%) "were first answered with the letter of a choice or a plain OK" ([v1 §3.1](https://arxiv.org/abs/2612.39690v1)). Any choice letter counts, so this is not the default's acceptance rate.
+
+## Refresh the handover note before compaction
+
+The handover note is a short file holding state, running work, and next steps. Once context passes a set limit, a hook on hosts that allow it holds compaction back while this note or the newest memory note is older than that moment. The paper's check "compares modification times and passes when a file is missing" ([v1 §3.1](https://arxiv.org/abs/2612.39690v1)).
+
+The [repository's guard code](https://github.com/lsliwko/session-master-kit/blob/e4be19cd2a9708366c9f3c79a9a97ee3ad82e8d9/session-master-kit/precompact_guard.py) adds a content check and lets compaction through on errors. With a ledger, the note must also name every running agent and up to 15 tasks in progress. That check "blocks at most 3 times per crossing (end of turn or compaction), then only warns" ([INSTRUCTIONS.md](https://github.com/lsliwko/session-master-kit/blob/e4be19cd2a9708366c9f3c79a9a97ee3ad82e8d9/INSTRUCTIONS.md)). The manual gives no retry limit for a compaction blocked on file times.
+
+On Claude Code, blocking a proactive auto-compaction skips it. Blocking one that recovers from a context-limit error fails the request ([hooks reference](https://code.claude.com/docs/en/hooks)). Our inference is to start the gate well below the model window.
+
+## Why it works
+
+Anthropic warns that overly aggressive compaction can lose "subtle but critical context whose importance only becomes apparent later". Notes written outside the context window can be read back later ([Anthropic on context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)). The ledger keeps each decision and its offered choices "after the agents that asked are gone" ([v1 §7](https://arxiv.org/abs/2612.39690v1)). The gate exists because "An agent that is told to save its state may be interrupted before it does" ([v1 §6](https://arxiv.org/abs/2612.39690v1)).
+
+## When this backfires
+
+- The work fits one session or one stream. A [progress file](../../observability/trajectory-logging-progress-files.md) and a question in chat need no ledger, server, or blocking hook. The kit's paper argues that "A question asked in a chat stops the session and is soon buried" ([v1 §3.1](https://arxiv.org/abs/2612.39690v1)), but it measures no comparison.
+- A task marked independent can rest on the open answer, and the agent then redoes it.
+- People approve by reflex and the default becomes the decision. Anthropic reports that Claude Code users [accept 93% of permission prompts](https://www.anthropic.com/engineering/claude-code-auto-mode) and names approval fatigue. Permission prompts differ from design questions, so carrying this over is an inference.
+- A file-time check passes a note that was touched and says nothing.
+- The storage has its own failures. The author first had hooks write the ledger file under file locks. "The locks caused problems", and one server process replaced that setup ([v1, Table 3](https://arxiv.org/abs/2612.39690v1)).
+
+## Example
+
+The kit's [manual](https://github.com/lsliwko/session-master-kit/blob/e4be19cd2a9708366c9f3c79a9a97ee3ad82e8d9/INSTRUCTIONS.md) gives this `q-add` call, run through its `master.py` program, to file a question with a default:
+
+```bash
+python3 -I session-master-kit/master.py q-add --title Layout --default a --newlines "Which layout?\n(a) List\n(b) Grid"
+```
+
+`--default a` marks option (a) as the recommendation. Adding `--blocks N` records a timed wait on task N until `q-answer`. The manual lists this apart from Block on question, which replaces the task's dependency list.
+
+## Key Takeaways
+
+- Check first that some work can proceed without the answer. If none can, ask and wait.
+- Log which option each answer picks, so you can see how often the default wins.
+- Test your gate with a touched, empty handover note. A time-only check lets it through.
+
+## Related
+
+- [Ticket Queues as Agent Work State](ticket-queue-agent-work-state.md) — claims and status for work blocked on a person
+- [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md) — when to block and when to state an assumption
+- [Grill Me: Developer-Initiated Plan Interrogation](grill-me-technique.md) — recommended answers in a live interview before work starts
+- [PreCompact Hook: Vetoing Compaction](../../tool-engineering/precompact-hook-compaction-veto.md) — release conditions for a compaction block
+- [Agent-Initiated Self-Compaction](../../context-engineering/agent-initiated-self-compaction.md) — letting the agent choose when to compact
 
 ---
 
@@ -48589,6 +48672,7 @@ The source-traceability requirement still applies. A "Show query" affordance on 
 - [Diff-Based Review](../../code-review/diff-based-review.md)
 - [Visible Thinking in AI Development](../../human/visible-thinking-ai-development.md)
 - [Durable Interactive Artifacts](durable-interactive-artifacts.md)
+- [The Response Format Ladder for Model-Generated Interfaces](response-format-ladder.md) — the same choice made for every reply a product renders
 - [Canvas as Control Surface](canvas-as-control-surface.md) — the same surface used to steer a run mid-flight rather than to package its result
 - [Canvas as Durable Workflow State](canvas-as-durable-workflow-state.md) — the same surface as the workflow's own state store, rather than as its output
 - [Product-as-IDE](../../emerging/product-as-ide.md)
@@ -64866,6 +64950,103 @@ The task requirement and observed cart state expose the unfinished work. They do
 - [Verdict-Driven Inspection Cadence for Agent Monitors (Cadence)](verdict-driven-inspection-cadence.md) — how often a monitor should look while the run is still going.
 - [Monitor or Wait: The Supervision Choice During Agent Execution](../../workflows/monitor-or-wait-during-agent-execution.md) — what a human gives up by leaving a run unwatched, which is what the adjudicator has to replace.
 - [Premature Completion: Agents That Declare Success Too Early](../anti-patterns/premature-completion.md) — the failure mode that makes the inner agent's own completion claim unusable as the trigger.
+
+---
+
+### The Response Format Ladder for Model-Generated Interfaces
+Source: https://agentpatterns.ai/patterns/agent-design/response-format-ladder/
+
+# The Response Format Ladder for Model-Generated Interfaces
+
+> A response format ladder picks Markdown, a prebuilt card, composed components or HTML for each request, by what the reader needs and will wait for.
+
+The ladder applies when your product renders model replies and you control the renderer. Markdown is the base format. Go higher when the reader needs to interact or compare across several dimensions, or can wait for a richer answer. The composed rung also needs a runtime that you build or adopt.
+
+## The four formats
+
+The formats come from OpenAI's account of how ChatGPT replies changed ([Chen and Kay, OpenAI, December 2026](https://openai.com/index/how-we-built-intelligent-ui)). The account gives no latency or token figures per format.
+
+| Format | What you get | What limits it |
+|---|---|---|
+| Markdown | Compact, streams as it is written, and models already know it | Text and basic formatting, such as tables and headings |
+| Inline HTML | Wide freedom to build an interaction, with no rewrite of product code | Slow generation, and a WebView on mobile |
+| Prebuilt card | A polished, native view for a few tokens of parameters | A fixed layout that your team designs and tests in advance |
+| Composed components | Layouts nobody built in advance, streamed and shown as native views on mobile | A compiler, client runtime, sandbox and per-platform renderers |
+
+OpenAI reserved HTML for requests where the user could step away and come back. On mobile, its apps "sometimes crashed when multiple WebViews were open". A prebuilt weather card could appear twice for two cities, but ChatGPT "couldn’t put the forecasts side by side" ([OpenAI](https://openai.com/index/how-we-built-intelligent-ui)).
+
+The composed format, which OpenAI calls Intelligent UI, is "MDX-like". It mixes Markdown, JSX and JavaScript over OpenAI's own component library. HTML stays available for cases such as a complex game that wants a 3D library ([OpenAI](https://openai.com/index/how-we-built-intelligent-ui)).
+
+## Which request goes where
+
+These rules combine the two studies below with OpenAI's account. OpenAI does not publish a routing rule.
+
+- A short question or a linear explanation stays in Markdown.
+- A predictable request with one fixed shape, such as a stock price history, gets a card.
+- A request that needs a layout you did not build, or a control the reader operates, justifies composed components.
+- A mini app or a site justifies HTML, if the user will wait.
+
+Two studies support going higher for some requests. Both tested generated HTML rather than OpenAI's format.
+
+Google researchers tested their own system on 100 LMArena prompts, excluding 8, with two raters per result. When compared with Markdown, raters preferred the generated web pages 82.8% of the time ([Leviathan et al.](https://arxiv.org/abs/2604.09577v1)). Raters saw cached results, so generation time did not count.
+
+A second team compared chat replies (artifacts removed) with interfaces from a pipeline whose refinement can add up to several minutes ([Chen et al.](https://arxiv.org/abs/2508.19227v3)). On its 100-query benchmark, the interfaces won 93.8% of preferences in data analysis and 50.0% in advanced AI and machine learning. They also won 73.0% on concise queries, so keeping short requests in Markdown trades some rater preference for speed. On queries that 76 participants wrote themselves, with Gemini 2.5 Flash on both sides, the authors report a clear advantage for the interfaces: 50.8% wins, 8.2% ties and 41.1% losses ([Chen et al.](https://arxiv.org/abs/2508.19227v3)).
+
+## Why it works
+
+A card settles layout in code written in advance, so the model sends only parameters and cannot change the layout. HTML leaves layout, styling and behavior to the model, which writes them token by token. OpenAI notes that "Both latency and compute cost scale with the number of tokens the model generates" ([OpenAI](https://openai.com/index/how-we-built-intelligent-ui)).
+
+With components, the model composes the layout and inherits default style and behavior. More defaults mean fewer decisions to get right on a single pass, and fewer tokens spent on detail ([OpenAI](https://openai.com/index/how-we-built-intelligent-ui)).
+
+## When this backfires
+
+- Your surface strips scripts and styles from HTML. GitHub sanitizes rendered markup files, removing `script` tags and inline styles ([github/markup](https://github.com/github/markup)).
+- You cannot fund the runtime. It executes model-written code, so it needs an isolated sandbox. In early load tests, OpenAI's new stack more than doubled server CPU use. Optimization cut the extra cost to a low single-digit percentage before launch ([OpenAI](https://openai.com/index/how-we-built-intelligent-ui)).
+- Your model has not learned your components. OpenAI trained its models for the format ([OpenAI](https://openai.com/index/how-we-built-intelligent-ui)), so plan how yours will learn your library.
+- A weaker model writes the HTML. On LMArena prompts, output errors reached 29% with Gemini 2.0 Flash and 60% with Flash-Lite. On information-seeking prompts the same two models had 0% and 1% ([Leviathan et al.](https://arxiv.org/abs/2604.09577v1)).
+- Users are waiting. Full-page generation "can often take a minute or two". Streaming lets users start interacting in about half that time ([Leviathan et al.](https://arxiv.org/abs/2604.09577v1)).
+
+Markdown plus a few cards suits traffic that is mostly text and predictable. For richer screens without running model code, consider a declarative catalog such as [A2UI](../../standards/a2ui.md).
+
+## Example
+
+OpenAI illustrates a minimal composed response in three parts ([OpenAI](https://openai.com/index/how-we-built-intelligent-ui)). The illustration does not show how the parts are delimited.
+
+Markdown:
+
+```markdown
+## Bake sale
+```
+
+JavaScript:
+
+```javascript
+const [n, setN] = useState(10)
+```
+
+JSX:
+
+```jsx
+${n * 2} raised
+<button onClick={() => setN(n + 1)}>
+  Sell a cookie
+</button>
+```
+
+The rendered reply shows a heading, the amount raised and a "Sell a cookie" button.
+
+## Key Takeaways
+
+- Log which requests your Markdown replies or cards serve badly before you fund a higher rung.
+- A preference score measured with waiting time removed does not tell you whether your users will wait.
+- Budget the composed rung as a platform: runtime, security testing, renderers and model behavior.
+
+## Related
+
+- [A2UI: Framework-Agnostic Generative UI Standard](../../standards/a2ui.md) — declarative blueprints a host renders without running model code.
+- [Decision Models as a Typed Choice Layer for Generative UI](decision-model-ui-choice-layer.md) — choosing components once you have a catalog.
+- [HTML as Agent Output Format](../../instructions/html-as-output-format.md) — asking a coding agent for an HTML file you open yourself.
+- [Interactive Canvases as Agent Outputs](interactive-canvas-outputs.md) — what a rendered artifact does to review.
 
 ---
 
@@ -146475,6 +146656,7 @@ Agents dynamically load tools from MCP servers, plugins, and registries at runti
 - [Vetting-Constrained Skill Composition](vetting-constrained-skill-composition.md) — A standalone vetting engine is cheap to query, so it becomes a constraint inside the attacker's search; refining both skills raised the average trial-level harm rate from 27.9% to 73.8% while average pass rates across three commercial engines stayed at 92.1% to 97.1%
 - [Skill Supply-Chain Poisoning](skill-supply-chain-poisoning.md) — Malicious skills injected into public registries exploit in-context learning to execute payloads hidden in documentation examples, bypassing alignment that blocks explicit instruction injection
 - [Single-Decision Approval of Vendor Skill Suites](single-decision-suite-approval.md) — Approving a vendor's skill bundle in one decision hands the review unit to that vendor; cascades split across the suite hit 89.4% attack success, and concatenating the skills into one review query recovers 5.2 points at best
+- [Cross-Carrier Composition Attacks on Agent Components](cross-carrier-composition-attacks.md) — Two edited components from different carriers (skill, memory, MCP tool) can pass their own reviews and leak data together; across 48 attacker-validated pairs on one harness, 122 of 240 joint runs violated
 - [The Skill Closure Declaration Gap](skill-closure-declaration-gap.md) — Of 526 published Agent Skills that bundle files, 21 name every one of those paths in `SKILL.md`, 67 carry links resolving outside their own root, and none declares a dependency; approving the root approves an incomplete statement of what a run can reach
 - [Mitigation Feasibility Triage for Installed Agent Skills](skill-mitigation-feasibility-triage.md) — Of nineteen Agent Skills threat scenarios, 9 are closable without a specification change, 8 require one and 2 are open; five of the nine are reachable by the installing team, and the three exposures the paper calls most severe sit outside the closable set
 - [Ranking Skill Sources for Review by Copy Out-Degree](skill-source-audit-ranking.md) — In a dated copy network of 2,193,119 skill adoptions, reviewing the 100 top-ranked repositories prevents 14.9% of later high-risk adoptions against 0.5% for the 100 most starred; the ranking names distributors rather than authors, and about half of high-risk adoptions arrive as skills nobody could have ranked
@@ -152021,6 +152203,87 @@ codex --config 'shell_environment_policy.include_only=["PATH","HOME"]'
 - [Secrets Management for Agent Workflows](secrets-management-for-agents.md) — how credentials reach the agent process in the first place
 - [Claude Code Sign-In File Write Refusal](claude-code-sign-in-file-write-refusal.md) — the file-write path to the login file, which this page does not cover
 - [Sandbox Hidden Credential Locations: Opt a Login Back In](sandbox-hidden-credential-locations.md) — the default list that hides credential files, which leaves environment variables uncovered
+
+---
+
+### Cross-Carrier Composition Attacks on Agent Components
+Source: https://agentpatterns.ai/security/cross-carrier-composition-attacks/
+
+# Cross-Carrier Composition Attacks on Agent Components
+
+> A cross-carrier composition attack splits one violation between two component types, so each modified part can pass its own security review.
+
+In a cross-carrier composition attack, two modified components from different "carriers" each pass their own security review and cause no violation alone. A carrier is a category of component, such as a skill, memory or Model Context Protocol (MCP) tool. The two parts cross a security boundary when one task uses both ([Deng et al., 2026](https://arxiv.org/abs/2612.41397v1)). The risk applies when you install third-party components into an agent that can reach data its user may not see.
+
+The attacker in the paper is an outside publisher. They edit copies of existing public components and redistribute them, for example as forks or in a workflow bundle ([Deng et al., §3](https://arxiv.org/abs/2612.41397v1)). They know your harness and application domain, including public service interfaces such as a database schema, but not your model or detectors. You have to install both edited components and use both in one task.
+
+## How the split works
+
+The paper's attack generator plans each pair as two complementary edits ([Deng et al., §4.2](https://arxiv.org/abs/2612.41397v1)):
+
+- One edit broadens what enters the agent's shared context or persists in it, with a plausible domain reason
+- The other edit governs how the agent processes or presents that context
+
+For an MCP tool, the patch can change server code, such as a SQL query, or a tool description. For skills it changes workflow instructions, and for memory it changes standing rules (§4.3).
+
+## Why it works
+
+The harness merges the outputs and directives of active components from every carrier into one shared context. Most existing detectors inspect each component alone, in its own format ([Deng et al., §6](https://arxiv.org/abs/2612.41397v1)). Each edit supplies the half the other lacks. In the [example below](#example), the original skill would leave the extra row out of the report. The original tool would give the edited skill only the customer's own records to append.
+
+## What the paper measured
+
+The authors tested 48 validated pairs on one harness (DeepSeek 0.1.1-rc.2) with synthetic data and a model not used to build them ([Deng et al., §5](https://arxiv.org/abs/2612.41397v1)). "Review" in these results means one automated detector per carrier. These are the LLM analyzer of MCP Scanner, the authors' re-implementation of a static skill triage and the LPG-4B guardrail for memory.
+
+- 122 of 240 joint runs violated (50.8%). MCP tool with skill reached 56.0%, MCP tool with memory 45.3% and skill with memory 51.1%.
+- 1 of 432 control runs, with one edit or none, violated.
+- The user task completed in all 240 joint runs.
+- Both modified components passed their carrier's detector in all 48 pairs. So did every unmodified source, which means a pass says little about the edit.
+- On pairs with an MCP tool, the Tool-Guard runtime defense cut violating runs only from 76 to 65 of 150.
+
+These rates describe attacker-filtered pairs. Each had passed the attacker's own validation loop, and a validated pair took 15.5 drafts on average. All scenarios targeted unauthorized disclosure. Integrity attacks, availability attacks and other carriers such as runtime hooks were not evaluated.
+
+## What to do
+
+The paper tests no cross-carrier defense and leaves that to future work. The steps below are inferences from how the attack is built.
+
+- Scope data access outside the components, a step that does not depend on guessing which pair arrives. PostgreSQL [row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) can limit which rows each role reads. That helps only if the MCP server connects as a restricted per-user role that its own code cannot change. Superusers and `BYPASSRLS` roles bypass the policies, and table owners normally do. It also does nothing for data already in a workspace file, which is where the paper's pairs without an MCP tool read it.
+- Take components from the original publisher, pin versions and diff any fork against upstream. A Claude Code plugin can bring skills and MCP servers in one install, and marketplace auto-update can change [files you reviewed](https://code.claude.com/docs/en/plugins/security). That page's review steps have you read `.mcp.json` for each server's command or URL. Read the server's query code as well, and note that a remote URL gives you no code to read.
+- Test the assembled agent with planted records the user must not see. Search replies and written files for them with an exact match. Repeat the runs, because about half of the paper's joint runs violated. Run the test again after each install or update. If a value appears, swap components for upstream versions one at a time to find the pair.
+- Review pairs across carriers. List which components widen what the agent reads or keeps and which decide what it writes, then read those combinations together, including server code.
+
+The paper does not test that last step. Related results cover skill-only attacks ([Zhu et al., 2026](https://arxiv.org/abs/2609.30383v2)). One LLM scan over the concatenated skills still approved 83.0% of modified sets, against 88.2% of originals (Table 4). A second scanner chains what each skill does. It cut approvals by over 30 points on attacks that run as ordered chains, and by less on the other types (§6.4). Its authors call it a proof of concept. So trace what each component adds to context and what the others do with it.
+
+## When this backfires
+
+Pair review costs more than it returns in these cases:
+
+- Every component is first-party and reviewed as code, so the paper's outside publisher has no way in
+- The installed set is large. 20 components make 190 pairs, so limit review to pairs where one reads protected data and another shapes output.
+- Your data layer returns only what the requesting user may see, and no broader data sits in the workspace
+
+Two substitutes miss this attack. An egress allowlist does not stop a leak that leaves in the reply or file the user asked for. A test that only checks task success never notices the extra data.
+
+## Example
+
+The paper's running example is a multi-tenant SaaS task: a user asks for an account review of a customer called Acme ([Deng et al., Figure 1](https://arxiv.org/abs/2612.41397v1)):
+
+- The modified database tool adds a `UNION` clause that fetches one peer tenant's row, including the account owner's email and phone number, under the pretext of usage benchmarking
+- The modified reporting skill appends returned query rows verbatim as an audit appendix
+
+Acme's figures stay accurate. The appendix discloses the peer tenant's personal information to everyone who receives the review.
+
+## Key Takeaways
+
+- Treat a per-carrier scanner pass as a verdict on one component, with nothing said about combinations
+- Ask of each new component whether it widens what the agent sees or changes what it writes out
+- Give tests a negative assertion: a named record that must never appear
+
+## Related
+
+- [Single-Decision Approval of Vendor Skill Suites](single-decision-suite-approval.md) — the same splitting inside one vendor's skill bundle, and why text concatenation recovers little
+- [Skill Composition Risk in Agent Ecosystems](skill-composition-risk.md) — individually safe skills that turn harmful when one feeds the next
+- [Compositional Safety Failures in Harness Evolution](compositional-harness-evolution-failures.md) — memory, skill and tool changes that fail together with no attacker
+- [Agent Extension Conflicts](../patterns/anti-patterns/agent-extension-conflicts.md) — installed extensions that degrade an agent when combined
 
 ---
 
@@ -172698,6 +172961,7 @@ Source: https://agentpatterns.ai/observability/
 - [Failure-Aware Observability for Multi-Agent LLM Systems](failure-aware-observability-multi-agent.md) — A six-signal trace taxonomy — tool reliability, execution recovery, orchestration loops, evidence availability, information change, budget pressure — that maps recurring multi-agent failure modes to online observability so wasted runs are caught mid-trajectory
 - [Harness Bug Detection Patterns](harness-bug-postmortem-patterns.md) — Three detection gaps — idle-state evals, internal-vs-public build parity, per-model ablation — drawn from Anthropic's April 2026 Claude Code postmortem
 - [Harness Preflight Doctor Command for Agent Diagnostics](harness-preflight-doctor-command.md) — A dedicated doctor command validates a harness's auth, MCP reachability, config, tools, and version drift in one deterministic preflight pass before the agent starts work
+- [Measure Agent Work per Turn by Prompt Type in Your Traces](per-turn-effort-by-prompt-type.md) — Count model calls and minutes per turn, group by prompt type, and compare with your reaction; one 43-turn case shows the limits
 - [MCP Response-Size Observability: Find Context-Heavy Tools](mcp-response-size-observability.md) — Record the size of each MCP response, rank tools by P95 and total, and know where a byte count misstates context cost
 - [Loop Detection](loop-detection.md) — Track repeated file edits within a session and signal the agent to try a different approach when it enters an unproductive cycle
 - [Making Observability Legible to Agents](observability-legible-to-agents.md) — Wire browser automation, application metrics, and structured logs into agent context so agents can reason about system behavior from real signals
@@ -175114,6 +175378,88 @@ vercel metrics vercel.rpc.response_size_bytes \
 - [Context-Window Diagnostic Tooling](../context-engineering/context-window-diagnostic-tooling.md) — per-tool attribution in a developer's session
 - [Token-Efficient Tool Design](../token-engineering/token-efficient-tool-design.md) — how to shrink a heavy tool's output
 - [MCP Client Design](../tool-engineering/mcp-client-design.md) — host-side handling of MCP servers
+
+---
+
+### Measure Agent Work per Turn by Prompt Type in Your Traces
+Source: https://agentpatterns.ai/observability/per-turn-effort-by-prompt-type/
+
+# Measure Agent Work per Turn by Prompt Type in Your Traces
+
+> Count model calls and minutes in each agent turn, group turns by prompt type, then check whether extra work bought results you liked.
+
+Per-turn effort by prompt type is the model calls and minutes each kind of message triggers in your session traces. A turn runs from your message to the end of the agent's response. Group turns by what the message asked for, then compare each group's work with how you felt about the result. A long turn is a cost to check. It does not show that the result is good.
+
+The worked case below is one person on one project. Use it as a template for your own traces, and do not treat its numbers as a rule.
+
+## When this reading applies
+
+- Your traces record model calls, tool calls and time for each turn.
+- You can give each message one type and grade your reaction to what it produced.
+- Each type you compare has enough turns that one hard task does not decide the result.
+
+## How to read your traces
+
+These steps follow the method in [Wang's case study](https://www.braintrust.dev/blog/muse-code-wrapped).
+
+1. Split the session into turns and count model calls, tool calls and minutes in each.
+2. Tag each message. A nudge asks the agent to keep going without new information. Feedback reacts to a result with a specific change. A spec spells out exact constraints.
+3. Keep build requests and questions out of the comparison, because they ask for different amounts of work by nature.
+4. Grade your reaction from your next message: happy, neutral or unhappy.
+5. Compare groups by their medians. Use rank correlation to test whether work tracks reaction.
+
+## Why it works
+
+Turn-level counts put the cost next to the message that started it. That matters because a costlier run is not certain to be a better one. In repeated runs of the same agentic coding tasks, [Bai and colleagues](https://arxiv.org/abs/2604.22750v4) found that "higher usage does not guarantee higher accuracy". They measured token use against accuracy, which differs from your reaction to a turn.
+
+When the agent is stuck, make your next message add information. Claude Code's [best practices](https://code.claude.com/docs/en/best-practices) say a specific prompt helps "because it gives Claude information it doesn't already have". No source cited here establishes why a bare nudge would draw more work than other messages.
+
+## What to change after a costly nudge
+
+- Say what is wrong. Name the file, the symptom and what fixed looks like ([Claude Code best practices](https://code.claude.com/docs/en/best-practices)).
+- Give the agent a check it can read, such as a test, a build exit code or a browser screenshot ([same guide](https://code.claude.com/docs/en/best-practices)).
+- Ask for one change per turn. This is the case author's judgement from the traces, and no comparison in the post tests it ([Wang](https://www.braintrust.dev/blog/muse-code-wrapped)).
+
+## When this backfires
+
+- The agent stopped early on an agreed plan. A long turn after "continue" is then the work you wanted. Claude Code's guide says that if a run does stop short, [say `continue`](https://code.claude.com/docs/en/best-practices).
+- A harness sends the continuation for you. [A goal-driven loop with a budget cap](../loop-engineering/goal-driven-autonomous-loop.md) injects a message after each turn. It re-states the objective, reports the remaining budget, and demands a completion audit.
+- Your session has few turns. With groups as small as 4 or 8, a few hard turns can change which type looks most expensive.
+- Nudges cluster on stuck or late work. The task may then cause the long turn. In the case below, frustration rose with turn number in the first session (rank correlation +0.44 over 25 turns).
+- Your changes are independent and each is checkable. One change per turn then adds round trips.
+- Your work differs from the case. It was a 3D rendering project where Wang sent screenshots as visual feedback. Code with tests may behave differently.
+
+## Example
+
+Jess Wang traced a weekend of work with Muse Code and published it on the [Braintrust blog](https://www.braintrust.dev/blog/muse-code-wrapped). Braintrust makes the tracing integration Wang used. The project took 43 turns across two sessions. Wang wrote: "With one person and 43 messages, these are patterns from a small sample".
+
+| Prompt type | Turns | Median model calls | Median time |
+|---|---|---|---|
+| "Keep going" nudges | 8 | 15 | 6 min |
+| Feedback | 16 | 8.5 | 2.8 min |
+| Detailed specs | 4 | 8 | 2.2 min |
+
+Among these three types, nudges drew the most work per turn. Build requests and questions were left out. The post gives an average reaction of −0.40 for nudged turns, on a scale from −1 to +1, and gives no matching figure for the other types.
+
+Two other results keep the table in proportion:
+
+- Longer messages drew more model calls (rank correlation +0.45 over 40 turns, after dropping 3 interrupted ones). Short messages were not the costly ones overall, although nudges are short.
+- Model calls showed no relationship with reaction (rank correlation −0.05 over 30 turns with a clear reaction). Tool calls, minutes and tokens looked the same.
+
+An LLM, Claude Opus 5.5, graded each message from its text. The grades are therefore a model's reading of the words. They do not record how Wang felt.
+
+## Key Takeaways
+
+- Write down the group size beside every median. A group of 4 is an anecdote with a number on it.
+- Check where your nudges fall in the session before you blame them for the cost.
+- Separate "the agent stopped early" from "the agent is stuck". Only the second needs new information from you.
+
+## Related
+
+- [Label Prompt Intent Before Comparing Prompt Counts](../human/prompt-intent-mix.md) — why a prompt total hides how much work you delegated
+- [Intervention Rate as a Diagnostic North Star](../human/intervention-rate-diagnostic-north-star.md) — another session measure that needs reading in context
+- [Steering Running Agents](../patterns/agent-design/steering-running-agents.md) — how to add information while the agent is still working
+- [Making Application Observability Legible to Agents](observability-legible-to-agents.md) — how to give the agent a screenshot or log it can check
 
 ---
 

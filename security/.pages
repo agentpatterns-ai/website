@@ -236,6 +236,7 @@ nav:
       - vetting-constrained-skill-composition.md
       - skill-supply-chain-poisoning.md
       - single-decision-suite-approval.md
+      - cross-carrier-composition-attacks.md
       - skill-closure-declaration-gap.md
       - skill-mitigation-feasibility-triage.md
       - skill-source-audit-ranking.md
