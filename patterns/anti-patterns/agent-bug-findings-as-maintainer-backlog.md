@@ -58,3 +58,4 @@ Reading the list as a backlog is the error. Discarding the list is a different e
 - [Unstated-Contract Bugs: Sort Tickets by Information Gap](../../verification/unstated-contract-bug-triage.md) — the other axis for ordering a bug queue.
 - [Treating a Detector's Benchmark Score as Deployment Evidence](detector-benchmark-score-as-deployment-evidence.md) — the same gap between a benchmark number and a deployment decision.
 - [Passing Tests Are Not Evidence a Patch Is Fast](passing-tests-as-performance-evidence.md) — a gate that answers a narrower question than the one being asked of it.
+- [Telemetry-Gated Severity for Agent-Found Bugs](../../verification/telemetry-gated-bug-severity.md) — for products with queryable production telemetry, a severity limit set by what production has shown.

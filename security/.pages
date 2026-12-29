@@ -142,12 +142,14 @@ nav:
       - authority-confusion-untrusted-context.md
       - authorization-continuity-across-agent-mutation.md
       - authorization-drift-policy-updates.md
+      - guard-acquired-authorization-evidence.md
       - blast-radius-containment.md
       - centrally-provisioned-mcp-servers.md
       - constraint-substrate-scalable-oversight.md
       - tool-intent-effect-journals.md
       - explanation-bound-tool-execution.md
       - exact-limits-in-code-judgment-in-model.md
+      - agent-purchase-approval.md
       - fail-closed-remote-settings-enforcement.md
       - gateway-loaded-settings-check.md
       - gate-agent-writes-to-executable-config.md

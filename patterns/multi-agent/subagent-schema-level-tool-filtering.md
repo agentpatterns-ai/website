@@ -144,3 +144,4 @@ When the task is simple and linear. Spawning multiple filtered subagents adds or
 - [Typed Schemas at Agent Boundaries](typed-schemas-at-agent-boundaries.md)
 - [Tool Calling Schema Standards](../../standards/tool-calling-schema-standards.md)
 - [Tool Minimalism and High-Level Prompting](../../tool-engineering/tool-minimalism.md)
+- [Treating a Read-Only Planner as a Safe Handoff Boundary](../anti-patterns/read-only-planner-as-security-boundary.md)

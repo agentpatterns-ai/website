@@ -11,7 +11,7 @@ aliases:
   - deployed-state grounding for flag removal
   - target value determination
   - agent feature flag cleanup
-last_reviewed: 2026-10-27
+last_reviewed: 2026-12-29
 maturity: emerging
 status: current
 ---
@@ -73,6 +73,8 @@ The split also explains the observed failure mode. Across all 50 pull requests t
 ## Triggers and constraints
 
 The trigger is a schedule, not a push. A flag counts as stale after 90 days without modification, while it is still referenced in code and not archived, retired, or on an exclusion list. A daily cron job finds them and files a ticket against each flag's creator ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), §II-A). The same cadence makes this a [codebase-hygiene loop](entropy-reduction-agents.md) rather than an incident response.
+
+Vercel documents a vendor cleanup feature that a developer starts on demand from the CLI or the dashboard ([Vercel changelog, 2026](https://vercel.com/changelog/vercel-agent-can-now-clean-up-vercel-flags)). The changelog says you can "list stale flags with a reason for each" and "have Vercel Agent open the pull request for you to review and merge". The dashboard offers cleanup "once a flag has served a single value in production for 3 days". The changelog, dated 14 December 2026, says "Flags Cleanup Automation is in public beta on Pro and Enterprise plans".
 
 Two bounds cap authority. The agent's output is a pull request assigned to the flag's owner. A one-hour hard timeout bounds each agent session ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), §III). The authors suggest three practical prerequisites for teams copying the design: "a reliable source of deployed flag state, worktree isolation for parallel edits, and deterministic validation gates before PR creation" ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), §V).
 

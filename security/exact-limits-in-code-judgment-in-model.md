@@ -82,8 +82,10 @@ Under the split, the model reads the paragraph and proposes a structured purchas
 
 ## Related
 
+- [Agent Purchases with Two-Key Approval and a Budget Ceiling](agent-purchase-approval.md) — a code check on a purchase before payment
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](authority-confusion-untrusted-context.md) — rule 3 of the split as a dispatch-layer check
 - [Hybrid Deterministic + Semantic Authorization for Agent Tool Calls](hybrid-deterministic-semantic-tool-authorization.md) — structural checks plus a semantic matcher at the tool boundary
 - [Choose Agent Gate Layers by Mechanism Class, Then Measure](../verification/mechanism-class-gate-stacking.md) — a rule layer plus one judge composed close to two independent layers
 - [Permission Framework Choice Outweighs Model Choice for Limiting Overeager Actions](permission-framework-over-model.md) — framework choice moved the overeager-action rate more than model choice
 - [Explanation-Bound Tool Execution for Agent Gateways](explanation-bound-tool-execution.md) — check the agent's stated reason against server-held facts
+- [Fetch Authorization Evidence Independently of the Agent](guard-acquired-authorization-evidence.md) — who chooses the records a code guard decides from

@@ -11,7 +11,7 @@ tags:
   - agent-design
   - claude
 applies_to: "claude-code@2.x"
-last_reviewed: 2026-08-18
+last_reviewed: 2026-12-29
 maturity: emerging
 ---
 
@@ -52,6 +52,8 @@ A proxy cannot fix an AWS request by swapping a header value. "AWS requests carr
 ## Why it works
 
 The sentinel-to-value mapping lives in a process the agent cannot address. Every channel the agent can read or exfiltrate through carries the placeholder, while the proxy outside the sandbox holds the only copy of the real value and injects it on egress ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#mask-environment-variables)). Anthropic's earlier sandbox design took the same line: "sensitive credentials (such as git credentials or signing keys) are never inside the sandbox with Claude Code", with a proxy that validates the request and attaches the token ([Anthropic: Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing)).
+
+Vercel Sandbox follows the same split for AI Gateway access. Vercel reports that it "issues a short-lived credential for each sandbox session and keeps it outside the sandbox", that `AI_GATEWAY_API_KEY` holds a placeholder inside the sandbox, and that the firewall adds the real credential to outgoing AI Gateway requests. Each sandbox request counts toward budgets "set for its project, its team, and the team member who started the sandbox" ([Vercel changelog](https://vercel.com/changelog/vercel-sandbox-now-supports-managed-ai-gateway-credentials)).
 
 Settings provenance is the second half. A `mask` entry authorizes the proxy to release a real secret to named hosts, so honoring one from a repo file would let anything with write access, including the agent, nominate its own `injectHosts`. Restricting the options to user, managed, and `--settings` sources makes the boundary non-self-modifiable, which turns it into an [enforced rather than advisory control](enforced-versus-advisory-controls.md).
 

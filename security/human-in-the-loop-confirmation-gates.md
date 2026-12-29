@@ -157,3 +157,4 @@ No. Gates placed too early create alert fatigue, and frequent confirmations push
 - [Indirect Injection Discovery](indirect-injection-discovery.md)
 - [Permission-Gated Custom Commands](permission-gated-commands.md)
 - [Non-Human Event Provenance Markers to Block Fabricated Approvals](non-human-event-provenance-markers.md)
+- [Agent Purchases with Two-Key Approval and a Budget Ceiling](agent-purchase-approval.md)

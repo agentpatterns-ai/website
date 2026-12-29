@@ -108,3 +108,4 @@ A path or ID still puts the injected text in the child's context through its own
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](authority-confusion-untrusted-context.md) — untrusted text read as instruction
 - [Action-Selector Pattern: LLM as Intent Decoder with Deterministic Execution](action-selector-pattern.md) — another design that limits what untrusted data can influence
 - [Treating Compaction Prompt Rules as a Provenance Defense](../patterns/anti-patterns/compaction-prompt-rules-as-provenance-defense.md) — the same laundering across a compaction step instead of an agent hop
+- [Treating a Read-Only Planner as a Safe Handoff Boundary](../patterns/anti-patterns/read-only-planner-as-security-boundary.md) — the same risk at a planner-to-executor handoff in coding work

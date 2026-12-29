@@ -134,6 +134,7 @@ Control-layer behavior — abstention's structural-compatibility feature scores 
 ## Related
 
 - [Episodic Memory Retrieval](episodic-memory-retrieval.md) — what to store and how to retrieve; this page covers whether and how to inject what was retrieved
+- [Last-Place Memory Retrieval for Coding Agents](last-place-memory-retrieval.md) — an attempt order that reads a record only after memory-free attempts fail the tests
 - [Agent Memory Patterns: Learning Across Conversations](agent-memory-patterns.md) — structural memory architecture these control layers sit in front of
 - [Subtask-Level Memory for Software Engineering Agents](subtask-level-memory.md) — finer retrieval granularity that reduces but does not eliminate false-positive risk
 - [Memory Synthesis from Execution Logs](memory-synthesis-execution-logs.md) — extracting reusable lessons from traces that these controllers decide whether to inject

@@ -195,6 +195,7 @@ nav:
       - scoped-token-as-proof-of-intent.md
       - sandbox-capability-opt-in-as-compatibility-setting.md
       - mcp-contract-as-filesystem-sandbox.md
+      - read-only-planner-as-security-boundary.md
       - per-action-approval-as-episode-authorization.md
       - destructive-mcp-calls-neither-side-confirms.md
       - risky-fallback-crosses-action-boundary.md

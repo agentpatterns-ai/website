@@ -78,6 +78,7 @@ nav:
       - epistemic-working-memory-multi-hop-reasoning.md
       - knowledge-graph-shared-memory.md
       - memory-retrieval-as-control.md
+      - last-place-memory-retrieval.md
       - memory-synthesis-execution-logs.md
       - query-history-precedent-library.md
       - memory-transfer-learning.md

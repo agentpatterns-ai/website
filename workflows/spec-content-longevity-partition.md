@@ -12,7 +12,7 @@ tags:
   - instructions
   - tool-agnostic
   - arxiv
-last_reviewed: 2026-10-17
+last_reviewed: 2026-12-28
 maturity: emerging
 ---
 
@@ -74,6 +74,8 @@ The cycle runs once per change request, at three points with different authority
 
 Checks can show disagreement without deciding whether code or spec is wrong. The paper notes such checks "can show that code and spec disagree, but not which is wrong", and recommends that tools draft updates "for human confirmation" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). The study adds a constraint: do not let one agent write the spec, the code, and the tests, because "when one agent writes the spec, the code, and the tests, one misunderstanding can propagate to all three" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)).
 
+A separate arXiv paper on spec decay in spec-driven development writes: "SDD tools should link scenarios to their tests and prompt developers to update a scenario in the same commit that contradicts it" ([arXiv:2612.40537v1](https://arxiv.org/abs/2612.40537v1)).
+
 ## Multi-tool coverage
 
 Tool-agnostic. The partition concerns document content. Claude Code, Copilot, and Cursor use different instruction-file conventions; the [instruction file ecosystem](../instructions/instruction-file-ecosystem.md) page maps the names.
@@ -82,7 +84,7 @@ Tool-agnostic. The partition concerns document content. Claude Code, Copilot, an
 
 Mixed content inherits the decay rate of its fastest-moving part, and implementation detail names things refactoring changes. Agarwal et al. measure the exposure and state the consequence: "We found that 75% of the specs with implementation detail include named classes, functions or library versions, which change under refactoring while the intended behavior does not. Thus, a spec that specifies more implementation detail decays sooner (Finding 10)" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). That 75% is a share of the judged specs that carry implementation detail, not of all specs. The partition marks which content should survive a refactoring.
 
-The causal step from content to decay rate is the authors' reasoning from what files contain, not a measurement, and the study's own threats section forecloses one from this data: "Commit counts therefore cannot show spec decay, which would require checking whether the behavior a spec describes changed while the spec did not" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). Treat the partition as a well-argued convention, not a proven intervention.
+The causal step from content to decay rate is the authors' reasoning from what files contain, not a measurement. The study's threats section states "We identify associations, not causal effects" and forecloses measuring decay from this data: "Commit counts therefore cannot show spec decay, which would require checking whether the behavior a spec describes changed while the spec did not" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). Treat the partition as a well-argued convention, not a proven intervention.
 
 ## When this backfires
 

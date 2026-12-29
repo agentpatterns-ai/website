@@ -66,6 +66,7 @@ Foundational architecture decisions — how to structure agents, delegate work, 
 How agents persist, retrieve, and synthesize information across turns and sessions.
 
 - [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — Treat memory injection as a control decision — abstain, gate before action, or utility-rank retrieved memory rather than always injecting top-k
+- [Last-Place Memory Retrieval for Coding Agents](last-place-memory-retrieval.md) — Read a stored record only after memory-free attempts fail the tests, keep its result only if they pass, and budget the loss from wrong patches
 - [Agent Memory Patterns: Learning Across Conversations](agent-memory-patterns.md) — Persist knowledge across conversations using scoped memory systems so agents accumulate institutional knowledge rather than starting fresh every session
 - [Code-Native Memory Substrates](code-native-memory-substrates.md) — Root agent memory in codebase artifacts — typed VCS units, AST diffs, and git-backed task graphs — so structure replaces lossy natural-language summaries
 - [Git-Bound Memory for the Agentic Development Lifecycle](git-bound-memory.md) — Bind agent memory to version control so commits, merges, and review supply the ground truth, freshness, and verification bespoke memory stores have to rebuild

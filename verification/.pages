@@ -103,6 +103,7 @@ nav:
       - task-alignment-benchmark.md
       - specification-oracle-gap-audit.md
       - spec-test-coverage-gap-audit.md
+      - evidence-sources-agent-misbehavior.md
   - "Behavioral Testing":
       - behavioral-testing-agents.md
       - behavior-specs.md
@@ -117,6 +118,7 @@ nav:
       - handoff-boundary-fault-injection.md
       - agent-driven-chaos-loop.md
       - recovery-as-separate-eval-axis.md
+      - clean-run-effect-diff-injection-testing.md
       - behavior-partitioned-security-tests.md
       - route-parity-safeguard-auditing.md
       - timeout-oracles-agent-written-code.md
@@ -180,6 +182,7 @@ nav:
       - execution-confirmed-decision-pins.md
       - unstated-constraint-probes.md
       - unstated-contract-bug-triage.md
+      - telemetry-gated-bug-severity.md
       - pre-test-grounded-plan-assertion-annotation.md
       - agent-recorded-video-demos.md
       - execution-pass-code-review.md

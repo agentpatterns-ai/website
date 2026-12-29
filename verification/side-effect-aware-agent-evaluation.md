@@ -98,6 +98,7 @@ Two limits apply:
 - [Score the Completion Path Beside Goal Success](completion-path-compliance.md) — A path label for tasks where a skipped approval still reaches the goal.
 - [Overeager-Behavior Elicitation](overeager-behavior-elicitation-scope-trap-fragments.md) — Scores out-of-scope tool calls in coding agents with a filesystem-delta oracle; the closest sibling.
 - [Mutation Testing as a Quality Gate for AI-Generated Test Suites](mutation-testing-quality-gate.md) — Program mutation for test-suite adequacy; the audit above mutates the run instead.
+- [Test Prompt Injection by Diffing Effects Against a Clean Run](clean-run-effect-diff-injection-testing.md) — Uses a clean run as the reference instead of a declared authorization set.
 - [Valid Completion Rate as a Second Scoring Axis](valid-completion-rate-second-axis.md) — Another second axis, for run validity instead of authorization.
 - [Recovery as a Separate Eval Axis](recovery-as-separate-eval-axis.md) — A third axis, scored over faulted runs.
 - [Request Rate and Commit Rate Are Different Safety Numbers](request-vs-commit-safety-readouts.md) — Splits what the model asks for from what the tool commits.

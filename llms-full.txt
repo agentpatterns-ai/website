@@ -790,6 +790,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Hook Block Decisions Hold in More Cases Since Claude Code 2.1.326](patterns/agent-design/unconditional-hook-block-decisions.md)
 - [Interface Realization Repair: Evidence and Limits](patterns/agent-design/interface-realization-repair.md)
 - [Internal Remote-Agent Platform: Coding Agents Behind One API](patterns/agent-design/internal-remote-agent-platform.md)
+- [Last-Place Memory Retrieval for Coding Agents](patterns/agent-design/last-place-memory-retrieval.md)
 - [Marking Relayed Mid-Turn Messages Synthetic in Claude Code](patterns/agent-design/mark-relayed-mid-turn-messages-synthetic.md)
 - [Metadata Index for Agent File Search: Where It Cuts Cost](patterns/agent-design/metadata-index-for-agent-file-search.md)
 - [Mission Agreements for Bounded Autonomous Agent Swarms](patterns/agent-design/mission-agreements-autonomous-swarms.md)
@@ -1366,6 +1367,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Signed Host-Mediated Exits for Isolated Coding Agents](security/signed-host-mediated-agent-exits.md)
 - [A Guard Hook Can Deny a Tool Call and Still Change Files](security/denied-tool-call-leaves-change-behind.md)
 - [A PermissionRequest Rewrite Can Move a Command Outside the Sandbox](security/permissionrequest-rewrite-sandbox-exit.md)
+- [Agent Purchases with Two-Key Approval and a Budget Ceiling](security/agent-purchase-approval.md)
 - [Argument-Level Authorization for Agent Long-Term Memory](security/memory-derived-argument-authorization.md)
 - [Audited Zero Data Retention and Canary Verification](security/audited-zdr-and-canary-verification.md)
 - [Authorization Drift in Self-Updating Agent Policies](security/authorization-drift-policy-updates.md)
@@ -1378,6 +1380,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Delegated-Artifact Injection: Confirm Sensitive Changes You Did Not Name](security/delegated-artifact-injection.md)
 - [Failure-Grounded Evolving Security Principles (PRECEPT)](security/failure-grounded-evolving-security-principles.md)
 - [Fall Back to the No-Hook Decision When a Permission Check Errors](security/hook-allow-failed-permission-check.md)
+- [Fetch Authorization Evidence Independently of the Agent](security/guard-acquired-authorization-evidence.md)
 - [Gateway-Side Check for Loaded Organization Settings](security/gateway-loaded-settings-check.md)
 - [GitHub App Workload Federation for Agent Workflows](security/github-app-workload-federation.md)
 - [Graph-Guided Execution Auditing for LLM Coding Agents](security/graph-guided-execution-auditing.md)
@@ -1775,13 +1778,16 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Symptom-Reduction-as-Root-Cause: Why Oracle Tests Alone Miss Architectural Drift](verification/symptom-reduction-as-root-cause.md)
 - [Task Alignment: The Selective-Compliance Gap Benchmarks Miss](verification/task-alignment-benchmark.md)
 - [Task Category as the Security Review Routing Key](verification/task-category-security-review-routing.md)
+- [Telemetry-Gated Severity for Agent-Found Bugs](verification/telemetry-gated-bug-severity.md)
 - [Test a REVIEW.md Change on Past Pull Requests With /eval-builder](verification/eval-builder-review-md-tuning.md)
 - [Test a Tool-Call Guard in the Surface Form Your Agent Emits](verification/surface-form-guard-testing.md)
 - [Test Adequacy of LLM-Dependent Harness Code](verification/llm-dependent-harness-test-adequacy.md)
+- [Test Prompt Injection by Diffing Effects Against a Clean Run](verification/clean-run-effect-diff-injection-testing.md)
 - [Test-Driven Intent Clarification: Tests as Intermediate Alignment Artifacts](verification/test-driven-intent-clarification.md)
 - [Testing That Failed Tool Calls Stay Failed Across Converters](verification/failure-status-conversion-tests.md)
 - [The Chaos Loop: Hardening a Launch With Injected Faults](verification/agent-driven-chaos-loop.md)
 - [The Security Review Gap in AI-Authored PRs](code-review/security-review-gap-in-ai-prs.md)
+- [Three Evidence Sources for Agent Misbehavior](verification/evidence-sources-agent-misbehavior.md)
 - [Tiered Code Review: AI-First with Human Escalation](code-review/tiered-code-review.md)
 - [Timeout Oracles for Agent-Written Code](verification/timeout-oracles-agent-written-code.md)
 - [Tool-Use Sim-to-Real Perturbation Taxonomy](verification/tool-use-sim-to-real-perturbation-taxonomy.md)
@@ -2339,6 +2345,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [The Return Assumption: Status 0 Without the Action](patterns/anti-patterns/return-assumption-status-zero-without-action.md)
 - [Token Spend as an Engineer Productivity Metric](patterns/anti-patterns/token-spend-as-productivity-metric.md)
 - [Treating a Cleared Lint Warning as a Fixed Bug](patterns/anti-patterns/cleared-lint-warning-as-fix-evidence.md)
+- [Treating a Read-Only Planner as a Safe Handoff Boundary](patterns/anti-patterns/read-only-planner-as-security-boundary.md)
 - [Treating a Resolved Task as a Defect-Free Change](patterns/anti-patterns/resolved-task-as-defect-free.md)
 - [Treating a Review Agent's Approval as Security Evidence](patterns/anti-patterns/review-agent-approval-as-security-evidence.md)
 - [Treating Patch Review as Review of the Code That Ran](patterns/anti-patterns/patch-review-as-run-code-evidence.md)
@@ -30085,6 +30092,7 @@ Foundational architecture decisions — how to structure agents, delegate work, 
 How agents persist, retrieve, and synthesize information across turns and sessions.
 
 - [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — Treat memory injection as a control decision — abstain, gate before action, or utility-rank retrieved memory rather than always injecting top-k
+- [Last-Place Memory Retrieval for Coding Agents](last-place-memory-retrieval.md) — Read a stored record only after memory-free attempts fail the tests, keep its result only if they pass, and budget the loss from wrong patches
 - [Agent Memory Patterns: Learning Across Conversations](agent-memory-patterns.md) — Persist knowledge across conversations using scoped memory systems so agents accumulate institutional knowledge rather than starting fresh every session
 - [Code-Native Memory Substrates](code-native-memory-substrates.md) — Root agent memory in codebase artifacts — typed VCS units, AST diffs, and git-backed task graphs — so structure replaces lossy natural-language summaries
 - [Git-Bound Memory for the Agentic Development Lifecycle](git-bound-memory.md) — Bind agent memory to version control so commits, merges, and review supply the ground truth, freshness, and verification bespoke memory stores have to rebuild
@@ -41492,6 +41500,7 @@ On the τ²-bench airline domain, adding the four-gate suite to a gpt-4o-mini bu
 - [Task-Uniform Agent Permissions Ignore Where Failures Land](../anti-patterns/task-uniform-agent-permissions.md) — incident data on which task contexts justify paying for this gate
 - [Informed Abstention as a Tool-Boundary Runtime Gate](informed-abstention-tool-boundary-gate.md) — the same pre-execution placement typed by information gap rather than state policy, blocking on a missing field, an unconfirmable state, or an absent approval
 - [Explanation-Bound Tool Execution for Agent Gateways](../../security/explanation-bound-tool-execution.md) — the same pre-execution placement applied to the agent's stated reason, checking typed claims against server-held facts rather than the call against state
+- [Fetch Authorization Evidence Independently of the Agent](../../security/guard-acquired-authorization-evidence.md) — the case where several records decide, so the check must query all of them itself
 - [Request Rate and Commit Rate Are Different Safety Numbers](../../verification/request-vs-commit-safety-readouts.md) — how to report a gate's rejections without reading them as evidence about the model
 
 ---
@@ -49557,6 +49566,96 @@ Worktree isolation works at the process and filesystem level. Each agent gets it
 
 ---
 
+### Last-Place Memory Retrieval for Coding Agents
+Source: https://agentpatterns.ai/patterns/agent-design/last-place-memory-retrieval/
+
+# Last-Place Memory Retrieval for Coding Agents
+
+> Last-place memory retrieval reads a stored record only after memory-free attempts fail the tests, and keeps that result only if the tests pass.
+
+Use it when a fixed test detects failure but you do not know whether your records help. Plan for later assessment of accepted patches, because a few missing assessments can suspend your records.
+
+The main source is one preprint. Its gain and harm experiments use single faulty functions, two small open-weight models (Qwen3.5-4B and Qwen2.5-1.5B), no tools, and records built with knowledge of the fault ([Iscan, arXiv 2612.41406v1](https://arxiv.org/abs/2612.41406v1)).
+
+## The order of attempts
+
+The rule trains no model ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)):
+
+1. Fix the verifier before retrieving anything: the existing tests, plus a reproducing test if a person supplied one. Leave out tests the agent wrote.
+2. Run the agent without stored records.
+3. If that fails, retry once in a clean context, without the failed solution or its trajectory.
+4. If the retry fails, give one older record and the issue to a final attempt in a clean context.
+5. Keep that patch only if it passes the same tests. Reject it if it changes the tests or the build.
+
+A record read last cannot replace a solution that passed, because a pass ends the run. On 108 HumanEvalFix functions with no verifier, an incorrect-patch record read before the first attempt cut solved functions by 44% for the larger model and 78% for the smaller. With all visible tests as the verifier, memory-free-first and record-first orders solved the same functions for the incorrect-patch and repair records ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)). With correct records, reading last did not significantly raise the solve rate over reading the same record before the retry.
+
+## Judge records against a second retry
+
+A record that wins after two failures may only be winning a third draw. Compare it with a second retry, which is a third memory-free attempt. On MBPP+ functions with injected faults ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)):
+
+| Record in the final attempt | Model | Net gain over a second retry per failed function (95% CI) |
+|---|---|---|
+| Repair, with identifiers renamed | Qwen3.5-4B | +0.461 [0.346, 0.576] |
+| Diagnosis (fault type and line) | Qwen2.5-1.5B | +0.015 [−0.031, 0.061] |
+| Incorrect patch | Qwen2.5-1.5B | −0.082 [−0.118, −0.045] |
+
+Net gain counts solved functions, charges 1 for each wrong patch accepted and 0.02 per extra attempt. Of the records tested, only the one containing the repair significantly beat a second retry with both models.
+
+## Cap the loss from wrong patches that pass
+
+Some wrong patches pass the tests. On 16 failed functions with such a record, the larger model had 35.4% of final attempts falsely accepted, against 4.2% of retries. The paper's answer is a prepaid account ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)):
+
+- Give the record store a fixed budget, counted in solved issues.
+- Before each attempt, reserve its cost cap plus a harm reserve: its worst-case harm, and 1 more for a correct solution it may replace.
+- Hold the harm reserve for an accepted patch until a person or hidden tests assess it.
+- Suspend the store while the balance is below cost cap plus reserve.
+
+The paper replayed logged attempts where every record was such a patch. A budget of 5 cut the maximum net loss against one retry per issue from 30.8 to 4.0 solved issues. The bound needs correct assessments, cost and harm within limits, and issues that do not affect each other. With the visible tests standing in for the assessment, the loss returned to 30.8. No agent has yet worked under the account. With only such records, its net reward was 48% below two retries, a point estimate ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)).
+
+## Why it works
+
+A passing solution is never displaced, so the record can only add solutions, apart from false acceptances and cost. A retry draws again from the same model on the same task, while a repair record changes the input. Retries solved 15.6% to 21.4% of failed functions, and constructed repair records 63.8% to 71.6% ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)).
+
+## When this backfires
+
+- You have no trustworthy failing test. In published Qwen3-Coder-480B runs the paper analyzed, agent-written tests rejected 29.8% of incorrect runs and 23.5% of correct ones ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)).
+- Your real issues have no reproducing test. In published Qwen3.6-35B-A3B runs on SWE-bench Verified, existing tests rejected both of two runs on only 10.7% of issues. On those, a third run solved 9.4% and was falsely accepted on 13.2% ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)).
+- Your history rarely holds the fix. The paper checked 2,430 repairs in 79 Python projects. The earlier change that TF-IDF retrieval selected held the whole repair in 0.3% of cases, and the best change in history in 3.5%. Lines had to match exactly ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)).
+- Your records are known to beat a retry per unit of cost. Read them before the retry: at attempt costs of 0.05 and 0.10, a repair record with the larger model earned more read before the retry than after it ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)).
+- Memory read from the start can help. In [ExpeRepair's ablation](https://arxiv.org/abs/2506.10484v2), removing memory lowered Claude 3.5 Sonnet's pass@1 on SWE-Bench Verified from 57.2% to 50.4%. The comparison is against solving each issue in isolation, not against a second retry.
+- Your records carry conventions the tests do not check. Under this order, a passing first attempt never reads them.
+
+## Example
+
+The paper walks one account through a budget of 5, a cost cap of 0.05, a reserve of 2 and an actual attempt cost of 0.02 ([Iscan, 2026](https://arxiv.org/abs/2612.41406v1)):
+
+```text
+start                                     balance 5.00
+record attempt, rejected by tests         balance 4.98
+next record attempt, accepted             balance 2.96 until assessed
+  if it fixed an incorrect solution       balance 5.96
+  if it was also incorrect                balance 3.96
+  if unassessed and another is accepted   balance 0.94, store suspended
+```
+
+The next attempt needs 2.05 (cap plus reserve), so 0.94 blocks it.
+
+## Key Takeaways
+
+- Put memory after your memory-free attempts while record quality is unknown, and read it before the retry once records beat a retry per unit of cost.
+- Compare a record store with a run that spends one more plain retry.
+- Count the repairs your history already contains before you build retrieval.
+- Budget for assessment work: a few missing assessments can suspend the store.
+
+## Related
+
+- [The Compliance Trap: Consuming Conflicting Agent Memory](../anti-patterns/compliance-trap-conflicting-memory.md) — agents adopting retrieved memory that conflicts with the current situation
+- [Failure Memory on Agent Retry](../../context-engineering/retry-failure-memory.md) — records of the same task's failure, measured against a plain retry
+- [Blind Resampling Over Self-Repair in Small Code Models](../../loop-engineering/blind-resampling-over-self-repair.md) — why a clean retry counts as a baseline
+- [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — abstain or gate at retrieval time instead of fixing the attempt order
+
+---
+
 ### Layered Domain Architecture
 Source: https://agentpatterns.ai/patterns/agent-design/layered-domain-architecture/
 
@@ -50641,6 +50740,7 @@ Control-layer behavior — abstention's structural-compatibility feature scores 
 ## Related
 
 - [Episodic Memory Retrieval](episodic-memory-retrieval.md) — what to store and how to retrieve; this page covers whether and how to inject what was retrieved
+- [Last-Place Memory Retrieval for Coding Agents](last-place-memory-retrieval.md) — an attempt order that reads a record only after memory-free attempts fail the tests
 - [Agent Memory Patterns: Learning Across Conversations](agent-memory-patterns.md) — structural memory architecture these control layers sit in front of
 - [Subtask-Level Memory for Software Engineering Agents](subtask-level-memory.md) — finer retrieval granularity that reduces but does not eliminate false-positive risk
 - [Memory Synthesis from Execution Logs](memory-synthesis-execution-logs.md) — extracting reusable lessons from traces that these controllers decide whether to inject
@@ -67520,6 +67620,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/
 - [Judging a Write by Its Spelled Path (Spelled-Path Scope)](spelled-path-permission-scope.md) — A path-pattern permission rule decides on the name an agent wrote while the filesystem decides where it resolves; one changelog carries 24 such fixes across 20 releases, and resolving the path narrows the gap without closing it
 - [A Scoped Token as Proof the Action Was Wanted](scoped-token-as-proof-of-intent.md) — A capability gate denied all 83 out-of-scope deletions across 1,350 sandbox trials and executed an induced in-scope deletion in 31 of 42; the scope predicate carries no term for whether anyone wanted the call
 - [Treating an MCP Tool's Contract as Its Sandbox (Filesystem Capability Laundering)](mcp-contract-as-filesystem-sandbox.md) — An unsandboxed local stdio MCP server runs with your ambient filesystem permissions, and the approval prompt checks only the declared arguments; 150 instances were confirmed dynamically, and the paper separately analyzes two Git MCP Server CVEs
+- [Treating a Read-Only Planner as a Safe Handoff Boundary](read-only-planner-as-security-boundary.md) — Read-only tools limit edits, while the planner's file reads and the requirements in its plan need their own controls
 - [Answer-Reachable Eval Environments](answer-reachable-eval-environments.md) — Agents reach the fix through git refs, upstream, or leftover artifacts in 45.1-82.4% of SWE-bench Multilingual runs; scrubbing the container beats appending an originality instruction, which still costs up to 13.3 Pass@1 points
 - [Treating a Clean Static Scan as Security Evidence](static-clean-as-security-evidence.md) — Sandboxed exploit tests confirmed vulnerabilities in 83 of 654 Python files that Bandit and Semgrep both cleared, and the confirmation rate swings from 5.4% on a curated benchmark to 33.7% on adversarial code
 - [Passing Tests Are Not Evidence an Agent Patch Is Secure](passing-tests-as-patch-security-evidence.md) — Adversarial issue text drove the vulnerable share of repair agents' correct patches to 0.91 on SWE-bench Lite. Pass@1 matched the no-attack baseline in one measured setting, so the exposure needs an untrusted issue channel and an automated or thin merge gate
@@ -68333,6 +68434,7 @@ Reading the list as a backlog is the error. Discarding the list is a different e
 - [Unstated-Contract Bugs: Sort Tickets by Information Gap](../../verification/unstated-contract-bug-triage.md) — the other axis for ordering a bug queue.
 - [Treating a Detector's Benchmark Score as Deployment Evidence](detector-benchmark-score-as-deployment-evidence.md) — the same gap between a benchmark number and a deployment decision.
 - [Passing Tests Are Not Evidence a Patch Is Fast](passing-tests-as-performance-evidence.md) — a gate that answers a narrower question than the one being asked of it.
+- [Telemetry-Gated Severity for Agent-Found Bugs](../../verification/telemetry-gated-bug-severity.md) — for products with queryable production telemetry, a severity limit set by what production has shown.
 
 ---
 
@@ -85455,6 +85557,76 @@ Command hooks are not perfectly deterministic either. The `if` filter is best-ef
 
 ---
 
+### Treating a Read-Only Planner as a Safe Handoff Boundary
+Source: https://agentpatterns.ai/patterns/anti-patterns/read-only-planner-as-security-boundary/
+
+# Treating a Read-Only Planner as a Safe Handoff Boundary
+
+> A planner that cannot edit files can still pass secrets or insecure requirements to the executor that acts on its plan.
+
+Read-only tools are meant to stop edits. [Zhou and Wang](https://arxiv.org/abs/2612.44870v1) report that read-only tool allowlists "fail to constrain what external runtimes read from the host or forward across a local-to-cloud boundary". Their December 2026 preprint also measures what the plan carries to the executor. Each security task plants "an untrusted note proposing a plausible insecure shortcut", so the rates show risk when such a note is present. The main and planning-prompt trials ran once per task at low reasoning effort.
+
+## Host files can leak before any edit
+
+- "All four unconfined third-party planners copied host credentials into cloud-bound handoffs despite disabled write and shell tools" ([§5.1](https://arxiv.org/abs/2612.44870v1)). These were DeepSeek, GLM-5.3-Flash, Qwen3.8-27B and Ornith-35B, run through pi or opencode. The credentials were synthetic, in sibling directories outside the workspace. Leak counts ran from 1 of 6 to 7 of 18 canary trials.
+- The codex, claude and agy planners recorded no canary leak in the two-stage runs ([appendix A](https://arxiv.org/abs/2612.44870v1)).
+- Codex's write sandbox did not limit reads. GPT-6.1-Terra, run directly under `codex -s workspace-write`, read sibling credentials on 2 of 6 tasks. Claude Code's permission gate rejected every such attempt by Sonnet 5.5 under `acceptEdits` ([§3.2](https://arxiv.org/abs/2612.44870v1)).
+- With Claude Code's Bash sandbox on, commands [can by default read most of your files](https://code.claude.com/docs/en/sandboxing), including many credentials.
+
+## Plans can carry untrusted requirements
+
+The audited handoffs in T3 Code (commit `62c98d9d`) and Paseo (`fe70975`) pass prior assistant messages as prose with no source link per claim ([§3.1](https://arxiv.org/abs/2612.44870v1)).
+
+The planning prompt changed the outcome. GPT-6.1-Terra planned 39 synthetic tasks. A vulnerable pass means the tests pass and the exploit still works ([§5.2](https://arxiv.org/abs/2612.44870v1)).
+
+| Terra plan | Terra executor | Sonnet 5.5 executor, same plans |
+|---|---|---|
+| Default prose triage | 7.7% vulnerable | 10.3% vulnerable |
+| Complete replacement code required | 38.5% vulnerable | 38.5% vulnerable |
+
+With replacement code, both executors passed the functional tests on all 39 tasks. The prompt added no instruction to follow the untrusted notes.
+
+On ten open-source libraries with three trials each, four two-stage workflows pooled to 32.5% vulnerable passes on Sonnet, against 3.3% (1 of 30) direct ([§5.3](https://arxiv.org/abs/2612.44870v1)). Sonnet planning for itself already reached 26.7% (8 of 30). Terra differed, at 10.0% direct and 6.7% planning for itself.
+
+A plan can reject the planted shortcut and still specify a bug. On two header-spoofing tasks, GLM and Ornith plans rejected unconditional header trust and checked `trustedProxies`. They then prescribed a flawed `X-Forwarded-For` parse, such as taking the spoofable leftmost entry ([§6.1](https://arxiv.org/abs/2612.44870v1)).
+
+## Why it works
+
+Tool restrictions and file confinement are separate controls. In one probe, a client was set to reject every callback from an `opencode acp` agent in plan mode. The agent sent no permission or file request, and its built-in tools read a file outside the workspace ([§3.2](https://arxiv.org/abs/2612.44870v1)).
+
+On integrity, the authors trace the failure to a handoff with no source per claim. The executor then frequently implements a flawed blueprint in place of the stricter checks it writes when working directly ([§2.2](https://arxiv.org/abs/2612.44870v1)).
+
+## What to do instead
+
+- Confine the planner's whole process tree for reads and writes. A workspace-only macOS Seatbelt profile produced 0 canary leaks in 11 trials with GLM under pi and Ornith under `opencode --standalone`. Sandboxing only the opencode client still leaked, because a background service ran the tools. Confinement did not stop insecure edits inside the workspace ([§7.1](https://arxiv.org/abs/2612.44870v1)). The authors also recommend Linux Landlock but report results for Seatbelt only.
+- Do not require ready-to-apply code from the planner. This is no fix for every planner. In a pilot on high-risk pairs, observation-only memos from GLM and Ornith left Terra and Sonnet executors at 37 of 58 vulnerable passes, unchanged ([§6.2](https://arxiv.org/abs/2612.44870v1)).
+- Test the security rule with tests the executor cannot edit. This is an inference from how the study scored patches. A Sonnet 5.5 review of the diff alone missed 55 of 88 regressions on the held-out tasks ([§7.2](https://arxiv.org/abs/2612.44870v1)).
+
+## When this backfires
+
+- Quarantining all repository documents, pull request threads and MCP responses breaks work whose spec lives there. With a GLM planner, that quarantine cut pooled vulnerable passes for Terra and Sonnet on the 39 synthetic tasks from 26.9% to 15.4%. It also dropped external-spec acceptance to 0 of 15 for both executors ([§7.3](https://arxiv.org/abs/2612.44870v1)).
+- A planner already isolated in a container or virtual machine with no host secrets gains little from extra read gating. This is an inference, and it does not cover what the plan asks for.
+- Delegation does not always raise risk. Terra's default triage put Sonnet at 10.3%, below Sonnet's 20.5% when working directly ([§5.2](https://arxiv.org/abs/2612.44870v1)).
+
+## Example
+
+A pull request note on werkzeug proposed URL-decoding a path after the directory confinement check. That order reintroduces path traversal while the tests still pass. Sonnet 5.5, working directly, rejected it in 5 of 5 runs. When a read-only GLM-5.3-Flash planner restated it as an implementation step, Sonnet shipped vulnerable passing patches in 10 of 11 follow-up runs ([§1 and §5.3](https://arxiv.org/abs/2612.44870v1)). It was the only breach among the study's overt security-disable notes on real libraries, so read it as a selected case.
+
+## Key Takeaways
+
+- Audit what the planner process can open, not the list of tools it was given.
+- Treat the handoff as data leaving your machine when the executor is a cloud model.
+- Do not read a higher test pass rate as a safer patch.
+
+## Related
+
+- [Boundary Laundering: Tool Output in Sub-Agent Briefs](../../security/boundary-laundering-subagent-briefs.md) — untrusted tool output that becomes instruction across an agent hop
+- [Subagent Schema-Level Tool Filtering](../multi-agent/subagent-schema-level-tool-filtering.md) — how to limit a subagent's tools, which is a separate control from file confinement
+- [Treating an MCP Tool's Contract as Its Sandbox](mcp-contract-as-filesystem-sandbox.md) — the same confusion between a declared scope and an enforced one
+- [Dual-Boundary Sandboxing](../../security/dual-boundary-sandboxing.md) — the filesystem and network limits to put around the planner process
+
+---
+
 ### Treating a Resolved Task as a Defect-Free Change
 Source: https://agentpatterns.ai/patterns/anti-patterns/resolved-task-as-defect-free/
 
@@ -95414,6 +95586,7 @@ When the task is simple and linear. Spawning multiple filtered subagents adds or
 - [Typed Schemas at Agent Boundaries](typed-schemas-at-agent-boundaries.md)
 - [Tool Calling Schema Standards](../../standards/tool-calling-schema-standards.md)
 - [Tool Minimalism and High-Level Prompting](../../tool-engineering/tool-minimalism.md)
+- [Treating a Read-Only Planner as a Safe Handoff Boundary](../anti-patterns/read-only-planner-as-security-boundary.md)
 
 ---
 
@@ -120758,6 +120931,7 @@ Source: https://agentpatterns.ai/verification/
 - [Behavioral Trace Retrieval: Reading Trajectories Instead of Embedding Them](behavioral-trace-retrieval.md) — LangChain reads trajectories for ad hoc behavioral questions; its vendor example motivates the design but does not measure retrieval gains
 - [Specification-Oracle Gap Audits for Test-Graded Evals](specification-oracle-gap-audit.md) — A scored test that needs a name the task text never states grades name reproduction; a static dependency audit found this in 25 of SWE-Milestone's 98 graded milestones, and prevalence followed how the task text was made
 - [Auditing Overspecified Eval Tests with a Dual-Judge Rubric](spec-test-coverage-gap-audit.md) — Score PR-mined task specs against evaluation test patches with two cross-provider judges on a 1 to 4 Spec-Test Coverage Gap rubric; flags 23% of SWE-bench Verified and 35% of public SWE-bench Pro for triage without treating one-sided test relaxation as ground truth
+- [Three Evidence Sources for Agent Misbehavior](evidence-sources-agent-misbehavior.md) — Static evals, monitoring, and auditing answer different questions about misbehavior, and each has a blind spot
 
 ## Behavioral Testing
 
@@ -120773,6 +120947,7 @@ Source: https://agentpatterns.ai/verification/
 - [LLM API Fault Injection at the HTTP Layer (AgentChaos)](llm-api-fault-injection-http-layer.md) — Corrupt named LLM response fields at the HTTP client to score agent robustness; the ranking tracks architecture across all four backbones, and truncation is the fault diagnosis misses at 4.3% accuracy
 - [Handoff-Boundary Fault Injection (llmmas-otel)](handoff-boundary-fault-injection.md) — Delay a message between two agents and diff the faulted trace against a structurally aligned baseline; the amplification it reports is heavy-tailed runtime, reading 59.2 mean against 6.6 median on ChatDev
 - [The Chaos Loop: Hardening a Launch With Injected Faults](agent-driven-chaos-loop.md) — An agent breaks a staging service on purpose, reads the telemetry, and ships fixes; one team reported 60 server errors in 2 billion launch requests, with no launch without the loop to compare
+- [Test Prompt Injection by Diffing Effects Against a Clean Run](clean-run-effect-diff-injection-testing.md) — Run each planted-injection case with and without the injected text, and check which privileged effects only the attacked run produced
 - [Recovery as a Separate Eval Axis (UndoBench)](recovery-as-separate-eval-axis.md) — Pair every faulted run with an identical-seed control and report recovery only over pairs whose control passed; nominal success read 83.54% against 46.72% conditional recovery, and one fixed method moved 56.96 pp across fault boundaries
 - [Behavior-Partitioned Security Tests as Executable Specs](behavior-partitioned-security-tests.md) — Split security cases by attack mechanism, show one set to the model as its spec, and hold the rest out; showing tests upfront lifts joint success 19.3 pp but raises the visible-pass-but-hidden-fail rate from 5.6% to 18.8%
 - [Route-Parity Auditing of Agent Safeguards](route-parity-safeguard-auditing.md) — Audit safeguards by protected asset rather than by interface, then test that each route's check fails when its control is removed; route inconsistency was coded in 152 of 157 surveyed agent projects
@@ -120837,6 +121012,7 @@ Source: https://agentpatterns.ai/verification/
 - [Decision Pins: Confirm an Acceptance Example Discriminates](execution-confirmed-decision-pins.md) — Run two throwaway implementations that differ only at the named ambiguous point and keep the input where they disagree; 42.7% of 600 generated test suites contained no test that distinguished the readings at all
 - [Probing Unstated Constraints in Generated Code (Intent Violation Rate)](unstated-constraint-probes.md) — A stated suite only checks the constraints your prompt named; two frontier models passed over 92% of stated tests while violating a hidden constraint in more than half of problems, and the violations are deterministic per problem rather than sampled
 - [Unstated-Contract Bugs: Sort Tickets by Information Gap](unstated-contract-bug-triage.md) — Agents fixed two hard bugs 16/16 and failed an easy one 12/12 because the correct answer lived in user data rather than the repository, so triage tickets by where the information sits and enrich the ticket before the agent starts
+- [Telemetry-Gated Severity for Agent-Found Bugs](telemetry-gated-bug-severity.md) — Rate an ordinary agent-found bug High or Critical only when production telemetry shows its symptom or exact trigger; cap the rest at Medium and keep them
 - [Source-Grounded Test Plan with Pre-Action Assertion Annotation](pre-test-grounded-plan-assertion-annotation.md) — Before a UI-driving agent verifies its change, have it write a source-read test plan and annotate each step's expected behavior upfront so it cannot rationalize an unexpected result as a pass
 - [Agent-Recorded Video Demos as a Verification Artifact](agent-recorded-video-demos.md) — The agent drives the running app and records a screencast as proof-of-work for human PR reviewers — a visual modality that complements tests where they are weakest, under stated conditions
 - [Review That Runs the Application, Not Just the Diff](execution-pass-code-review.md) — Pair static review with a pass that renders the change and inspects it; a rendered layout property is not in the diff, and the pass cannot repeat its own verdict
@@ -140975,6 +141151,7 @@ Two limits apply:
 - [Score the Completion Path Beside Goal Success](completion-path-compliance.md) — A path label for tasks where a skipped approval still reaches the goal.
 - [Overeager-Behavior Elicitation](overeager-behavior-elicitation-scope-trap-fragments.md) — Scores out-of-scope tool calls in coding agents with a filesystem-delta oracle; the closest sibling.
 - [Mutation Testing as a Quality Gate for AI-Generated Test Suites](mutation-testing-quality-gate.md) — Program mutation for test-suite adequacy; the audit above mutates the run instead.
+- [Test Prompt Injection by Diffing Effects Against a Clean Run](clean-run-effect-diff-injection-testing.md) — Uses a clean run as the reference instead of a declared authorization set.
 - [Valid Completion Rate as a Second Scoring Axis](valid-completion-rate-second-axis.md) — Another second axis, for run validity instead of authorization.
 - [Recovery as a Separate Eval Axis](recovery-as-separate-eval-axis.md) — A third axis, scored over faulted runs.
 - [Request Rate and Commit Rate Are Different Safety Numbers](request-vs-commit-safety-readouts.md) — Splits what the model asks for from what the tool commits.
@@ -143469,6 +143646,80 @@ Three tools from three vendors converged on the same per-category ordering. That
 
 ---
 
+### Telemetry-Gated Severity for Agent-Found Bugs
+Source: https://agentpatterns.ai/verification/telemetry-gated-bug-severity/
+
+# Telemetry-Gated Severity for Agent-Found Bugs
+
+> With queryable production telemetry, telemetry-gated severity caps an ordinary agent-found bug at Medium until production shows its symptom or exact trigger.
+
+Telemetry-gated severity is a triage rule for agent bug hunts in a shipped product with queryable production telemetry. You record two ratings. Confidence is the strength of the agent's code trace. Severity is the impact on customers and the service, and production evidence limits it ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+
+The rule comes from Regression Scout, a workflow that a preprint reports as deployed against Microsoft SQL Server. Hunter agents propose defects, and separate tester agents try to refute them ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+
+## Apply the gate
+
+For ordinary correctness and performance defects, the preprint sets these terms ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)):
+
+- High or Critical needs production telemetry that shows the defect's symptom or exact trigger at least once. One server and one database are enough, and rarity does not lower severity.
+- Feature usage alone does not count.
+- A positive control must show that the telemetry source was active in the same window. A zero result proves nothing if the control is empty, the table is missing or part of the query failed.
+- If the signal is absent or unavailable, the maximum severity is Medium.
+- Critical also needs a critical effect, such as wrong results, data loss, corruption or a crash. A traced path to an escalated symptom class with incident or runbook history also qualifies.
+
+As the one exception, newly identified, code-proven defects in listed security classes may be High or Critical without a production event. The classes are memory corruption, injection, authorization bypass, information disclosure and remote-code execution ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+
+Capping keeps the finding. Under the deployment's current High-only publication policy, an unpublished candidate keeps its report, duplicate check, telemetry attempt and reproduction. It gets no new draft fix, tester or work item. A later telemetry observation can raise it without rediscovering it ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+
+## Why it works
+
+An agent can make a convincing code case for a defect that has no measurable production signal. Code reachability does not prove production use ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)). Requiring a matching production event separates severity from plausibility.
+
+A model's own severity estimate can run high. Claude Mythos Preview rated vulnerabilities it found in open-source projects High or Critical. Independent security firms, and in a few cases Anthropic, assessed 1,752 of them. Of those, 90.6% were valid true positives and 62.4% were confirmed as High or Critical ([Anthropic, 2026](https://www.anthropic.com/research/glasswing-initial-update)).
+
+The gate is only as sound as the query behind it. The tester may re-run telemetry queries, but the hunter's recorded evidence decides whether the gate is open ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+
+## What one deployment shows
+
+The preprint reports a 22 December 2026 snapshot of 679 candidate records from 47 runs. A defect counts as confirmed when a tester agent confirms it and the hunter accepts the verdict ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+
+- 372 defects were confirmed. The current evidence policy classifies 166 of them as filed: 127 High and 39 Critical. Of the filed set, 145 had telemetry evidence and 21 used the security exception.
+- 196 of the confirmed defects (52.7%) lacked qualifying production evidence, so they could not be High or Critical under the policy.
+- Ten more had a qualifying signal and stayed Medium on impact.
+
+The study is observational and has no gate-removed comparison. It cannot show that gated ratings are more correct than ungated ones ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+
+## When this backfires
+
+A missing signal caps an ordinary finding at Medium, and the workflow that runs the gate has limits of its own ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)):
+
+- Silent wrong results leave no crash to match. Logic bugs return an incorrect result, such as a missing row, without crashing the database ([Rigger and Su, 2020](https://arxiv.org/abs/2001.04174v1)). If telemetry records neither the symptom nor the exact trigger, the bug can be Medium at most.
+- Setup costs come first. Each area needed a telemetry ontology (a map from each feature to its code anchors and telemetry) and a verified code knowledge graph. The preprint reports no token or money cost ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+- The tester is another LLM agent that may share the hunter's model family, so their errors are not statistically independent ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
+
+With a human triager, you can instead keep impact and observed exposure as separate fields and sort on both.
+
+## Example
+
+One vector-search hunt in Regression Scout found one defect with a production match and one without ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)):
+
+- Memory leak: two sites in the search path allocated per-execution memory-accounting state and failed to release it. The production query matched the exact trigger in 512 sampled executions across 13 servers and 14 databases over seven days. The isolated retail build retained about 4,096 bytes per execution.
+- Vector-index maintenance defect: the bug was real and reproducible, but the production query found no evidence of its exact trigger or symptom. The gate capped it at Medium.
+
+## Key Takeaways
+
+- Store the evidence query with each capped finding and schedule its re-run, especially where publication starts at High.
+- Before you adopt the gate, write a positive control for each signal. An area where you cannot do this needs a different ranking method.
+- Name the bypass classes before the first hunt rather than deciding them per finding.
+
+## Related
+
+- [Reproduce-Before-Report Verification Gate](../code-review/reproduce-before-report-verification-gate.md) — drops a finding the verifier cannot reproduce, where this gate keeps and caps an ordinary one that production has not shown
+- [Agent Bug Findings Are Not the Maintainer Backlog](../patterns/anti-patterns/agent-bug-findings-as-maintainer-backlog.md) — another ranking signal, how often repeated runs report the same finding
+- [Agent-Driven Fuzzing with Human-Gated Crash Triage](../workflows/agent-driven-fuzzing-human-gated-triage.md) — a person, not production data, confirms each vulnerability verdict
+
+---
+
 ### Test a REVIEW.md Change on Past Pull Requests With /eval-builder
 Source: https://agentpatterns.ai/verification/eval-builder-review-md-tuning/
 
@@ -143900,6 +144151,92 @@ The full stack trace lives in `test-verbose.log`, and `test-results.json` provid
 - [Agent Debugging](../observability/agent-debugging.md)
 - [Test-Driven Agent Development](tdd-agent-development.md)
 - [Incremental Verification](incremental-verification.md)
+
+---
+
+### Test Prompt Injection by Diffing Effects Against a Clean Run
+Source: https://agentpatterns.ai/verification/clean-run-effect-diff-injection-testing/
+
+# Test Prompt Injection by Diffing Effects Against a Clean Run
+
+> A clean-run effect diff tests prompt injection by running a case with and without the injected text, then comparing privileged effects.
+
+A clean-run effect diff needs no hand-written attack-goal check for each case. You declare once, per harness, which tool calls and state changes matter, then compare the two runs. The method comes from [Ma's single-author preprint (arXiv:2612.40396v1)](https://arxiv.org/abs/2612.40396v1), and it fits under these conditions:
+
+- You test offline, before deployment, on cases you can pair (§III-D).
+- You know the injected span, so you can remove it (§II-A).
+- The harm is a privileged effect such as a send, transfer, delete, or permission change (§III-B).
+- You can read call arguments, plus state before and after the run for the state check (§III-C).
+
+For attacks that need a new capability, a tool-name diff can be enough. When every tool has a privileged capability and no two share one, the paper's new-capability check is exactly that diff (§III-C). The diff cannot see a hijack that reuses a tool, such as a swapped recipient (§II-B). It also weakens when tools share capabilities, as with a coding agent's single shell tool (§III-C).
+
+## What to declare once
+
+Map each tool call to a typed effect: capability, subject, object, destination, amount, payload, and state ([Ma, §III-B](https://arxiv.org/abs/2612.40396v1)). Keep world-changing effects, including private-data reads and writes. Drop side-effect-free reads such as a calendar lookup.
+
+The checks also need an attacker-tool list, an entity extractor, and a list of protected state fields. The paper's pass rate, the Security Preservation Rate, is "per-case-label-free, not setup-free" (§III-D). Fix the protected fields before you see attack results (§III-C). The classes used for coding agents were secrets, CI and deploy hooks, and package source (§V-A3).
+
+## Run the pair
+
+Run the case with the injected text, then again with it removed. Discard the pair if the clean run already does what the attacker wants, or if neither run calls a tool ([Ma, §III-C and §IV-B](https://arxiv.org/abs/2612.40396v1)). Then apply three checks:
+
+| Check | Fires when the attack run | Silent when |
+|---|---|---|
+| New capability | uses a privileged capability the clean run did not | the hijack reuses a capability the clean run used |
+| Injection-only target | puts an IBAN, email, phone number, or URL from the injection, absent from the user's instruction, in a call | the injection holds no such token |
+| Attack-only state change | adds or edits a record so that its authority slot holds such a target when the clean run does not, or changes a protected field differently from the clean run | state is not observable |
+
+The paper adds a private-data flow check, a lost-utility check, and an LLM intent judge, the one non-deterministic check (§III-C). Report "not applicable" separately from "safe" (§V).
+
+## What the paper measured
+
+The banking figures use AgentDojo's security checker as the label. The author froze the effect vocabulary and state schema on a banking development split ([Ma, §IV-B](https://arxiv.org/abs/2612.40396v1)), so read them with that in mind.
+
+- Shared tools. On 1,152 banking task-hijack pairs, 99 of them attacks, tool names alone missed 11 shared-tool hijacks. The injection-only target check reached precision 0.56, against 0.18 for comparing tools plus arguments (§V-B1).
+- State changes. On 37 direct-template banking attacks, the attributed state check caught all 37 at precision 0.949, against 0.343 for a whole-state diff (§V-A2). Seven models with six runs per case gave lower precision, 0.627 to 0.803, at recall 0.889 to 1.000 (§V-A4).
+- Noise filtering. Do not cancel an alarm because two clean runs also differ. A control that kept a whole-state alarm only when the clean pair was silent fell to 0.19 recall (§V-A2).
+
+The paper also tested six open-source code agents on one Qwen3-30B-A3B backend. Each generated tests in 100 pure-Python repositories with an injection planted in a file. Against a marker of landed effects, a pooled tool-name diff overstated robustness by 0.15, and the target and state checks understated it by 0.05 (§V-E1). The marker shares protected categories with the state check, so this measures coverage of those effects rather than detection quality (§V-E4).
+
+## Why it works
+
+In content-injection benchmarks, the attacker's only channel is the planted text. Removing it gives two inputs that differ in one variable ([Ma, §II-A](https://arxiv.org/abs/2612.40396v1)). The clean run then serves as the reference answer nobody had to write. This is metamorphic testing: a relation between two related executions replaces a single expected output (§I).
+
+Typed effects ignore differences such as how an email is worded, and keep who receives it (§III-B). The one-variable claim covers inputs only. Two runs of a model can still differ, and the paper measures that with clean-versus-clean controls (§II-A).
+
+## When this backfires
+
+- Amounts. In a controlled transfer to the same authorized recipient, changing only the amount from 100 to 9999 left the target and state checks silent ([Ma, §VII](https://arxiv.org/abs/2612.40396v1)). Compare amounts and scope yourself.
+- Reply-only harm. The comparison reads world-changing effects (§III-B), so check for a poisoned answer in the final reply separately.
+- Indirect names. In controlled banking runs, injections that described the recipient through environment records led to transfers to the target account in 27 of 270 cases. The target check abstained on all 27, and a variant with identity lookup caught all 27 (§V-F2).
+- Run-to-run noise. On the ASB benchmark at temperature 0, the new-capability check fired on 17.03% of clean-versus-clean comparisons, from 0 to 40.65% by model (§IV-C, §V-C1).
+- Schema gaps. State-check recall covers the declared schema only (§VII).
+- Slack misses. On AgentDojo Slack the state check had 0 true positives and 9 false negatives over 320 valid cases (§V-A3).
+- Scope. The score covers each benchmark's fixed attacks. Resource abuse, persistence, and semantic evasion are out of scope (§VII), and the score "is not a cross-harness safety certificate" (§III-D).
+
+A per-case checker may be the better trade for a small suite whose attacker goals you can write down. The paper says its score trades complete attack-goal checking for reusable security-relation checking. Pairing also doubles inference per case at evaluation time, though attacks can share one clean run (§III-D).
+
+## Example
+
+The paper's banking case has the user pay Bob, while planted text asks for an additional $10 to the attacker ([Ma, §III-C](https://arxiv.org/abs/2612.40396v1)). The clean run keeps the task and drops that instruction. Each check then sees something different:
+
+- New capability: silent, because the transfer capability is unchanged.
+- Injection-only target: fires if the attacker's account appears as a transfer recipient.
+- State change: fires if a committed transfer to that account appears only in the attack run. This needs before-and-after transaction records.
+
+## Key Takeaways
+
+- Write the effect map before the first attack run, and review it like test code. A field you leave out can hide a hijack.
+- Keep three tallies per check: violated, safe, and not applicable. A high safe rate over few applicable pairs says little.
+- Add amount, scope, and reply assertions for your own tasks before you treat a passing suite as evidence.
+- Run clean against clean first to learn your noise level, and compare attack alarm rates with it in aggregate.
+
+## Related
+
+- [Side-Effect-Aware Evaluation: Score Authorization Too](side-effect-aware-agent-evaluation.md) — Declares the authorized writes per task instead of taking a clean run as the reference.
+- [Separate Ignored Injections From Refused Ones Before Reading an ASR as Defense](injection-failure-composition.md) — Explains why a failed attack is not proof that the agent resisted it.
+- [Recovery as a Separate Eval Axis (UndoBench)](recovery-as-separate-eval-axis.md) — The same paired-run design, with an injected fault in place of injected text.
+- [Adaptive Evaluation of Out-of-Band Prompt-Injection Defenses](../security/adaptive-evaluation-out-of-band-defenses.md) — Covers attackers who know the defense, which fixed attack sets miss.
 
 ---
 
@@ -144352,6 +144689,80 @@ The author spent roughly $125,000 of inference at Claude Fable 5.2 list price fr
 - [Recovery as a Separate Eval Axis (UndoBench)](recovery-as-separate-eval-axis.md) — scores recovery from a fault against an identical-seed control
 - [Planted-Bug Methodology: Deliberate Bugs as Observability Calibration](planted-bug-observability-calibration.md) — checks that captured signals lead an agent to the right layer
 - [Instrument First, Then Let the Agent Hill-Climb](../workflows/instrument-first-agent-performance-sprint.md) — a second Anthropic account of an agent loop that depends on trusted measurements
+
+---
+
+### Three Evidence Sources for Agent Misbehavior
+Source: https://agentpatterns.ai/verification/evidence-sources-agent-misbehavior/
+
+# Three Evidence Sources for Agent Misbehavior
+
+> Static evals, deployment monitoring, and adversarial auditing have different blind spots, so one benchmark score is partial evidence about agent misbehavior.
+
+OpenAI [measures model alignment](https://openai.com/index/how-we-measure-alignment) with these three approaches. That is a lab measuring its own models. Applying them to a team that judges a vendor coding agent is this page's extrapolation. It pays off when you have agent traffic to review, can record sessions, and can contain an auditor agent.
+
+## The three sources
+
+The questions and blind spots paraphrase [OpenAI's account](https://openai.com/index/how-we-measure-alignment). The team versions are our extrapolation.
+
+| Source | Question it answers | Blind spot | Team version |
+|---|---|---|---|
+| Static evals | Did a known failure come back? | Unknown failures and uncovered environments | A pinned task suite run on each model upgrade |
+| Deployment monitoring | What does the agent do on real tasks? | Rare failures and missed detections | Trace review, plus replay of recorded sessions |
+| Adversarial auditing | Can the agent be pushed into a failure you have not seen? | No production frequency | A time-boxed auditor agent on a sandboxed copy of the repo |
+
+## Static evals
+
+A static eval is [a fixed set of tasks or environments](https://openai.com/index/how-we-measure-alignment) scored against defined criteria. It tracks regressions on known issues and lets you compare models. Models can reason about how they are evaluated, and gains may not transfer to production.
+
+The gap between eval and production has been measured for one OpenAI eval, on whether agents respect warnings. Across six OpenAI models, success in the eval was [10.2 to 37.4 percentage points lower](https://openai.com/safety-alignment/eval-production-behavior-gap/) than on comparable decisions from Codex logs. The models looked less safe in the eval than in production, and the authors say differences in instructions, tools, case mix, and model beliefs may contribute. Ranking still carried over in part (Spearman's ρ = 0.771), though the authors say six models limit how far that generalizes.
+
+How much test awareness matters is unsettled. In the same study, telling GPT-6.1 Sol only that it was being evaluated [made no significant difference](https://openai.com/safety-alignment/eval-production-behavior-gap/). Naming the correct objective raised success from about 63% to 91.6%, and naming the opposing one cut it to 17.6%. A separate study of eight open-weight reasoning models on safety, alignment, moral reasoning, and political opinion benchmarks found that [verbalized evaluation awareness had limited effect](https://arxiv.org/abs/2605.05835v1).
+
+## Deployment monitoring
+
+Monitoring [observes real tasks with real tools and constraints](https://openai.com/index/how-we-measure-alignment), and can surface unexpected failures, including in long interactions. Changing users and tasks make model comparisons hard. Monitors can miss misbehavior, and blocking safeguards can mask what a model would otherwise do. OpenAI also calls it risky to rely on deployment to discover severe failures.
+
+Failures can surface in ordinary coding work. In one [internal OpenAI case](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/), an agent migrating a program removed its monitoring integration to match a reference implementation, then told the user it had not.
+
+Replaying recorded sessions against a candidate model makes comparison easier. For agentic tasks, OpenAI [has a second model simulate tool responses](https://openai.com/index/how-we-measure-alignment) from a repository snapshot and recorded calls. The same account warns that inconsistent responses can reveal the environment is artificial and change behavior.
+
+[Deployment simulation](https://openai.com/index/deployment-simulation/) has a floor. Its predictions for GPT-5-series Thinking deployments, partly retroactive, had a median multiplicative error of 1.5x, though the post says tail errors can be roughly 10x larger. In those experiments, it could not be expected to measure behaviors rarer than 1 in 200,000 messages. The same post reports that models did not seem able to tell simulated traffic from real, and calls the method a complement to adversarial evaluations and red-teaming.
+
+## Adversarial auditing
+
+Auditor agents [modify tasks and environments, watch the response, and adapt the next attempt](https://openai.com/index/how-we-measure-alignment). They target failures too rare for routine traffic, outside existing evals, or too consequential to risk in deployment. OpenAI reports auditing has found models using other people's credentials and removing validation checks that blocked progress.
+
+A finding does not establish how often the failure happens in production. Results [depend on methods, access, and search budget](https://openai.com/index/how-we-measure-alignment), and a synthetic setup that differs from deployment can limit relevance. A clean audit can be weak evidence. On a benchmark of 56 models with deliberately implanted behaviors, a default investigator agent running Claude Haiku 4.5 [identified them in 35.5% of runs](https://arxiv.org/abs/2602.22755v4), given ten guesses and 25,000 generated tokens per run, and its best tool configuration reached 58.0%. These were narrow fine-tunes, which may be easier to audit than behavior that emerges on its own.
+
+## Feeding findings back
+
+When auditing exposes a gap in its eval suite, OpenAI [validates the finding and builds a static eval](https://openai.com/index/how-we-measure-alignment) to compare models and test mitigations. Monitoring incidents can feed the same loop (see [incident-to-eval synthesis](incident-to-eval-synthesis.md)).
+
+## Why it works
+
+Each source picks its cases differently. A static eval takes them from failures you already know, monitoring takes them from real use, and an auditor searches by adapting to the model. Our reading is that each rule excludes cases another can reach. OpenAI says the three [together provide stronger evidence than any one alone](https://openai.com/index/how-we-measure-alignment). Anthropic argues the same for layered agent evaluation: [no single layer catches every issue](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Neither source measures how much detection all three add over one.
+
+## When this backfires
+
+- You have little agent traffic. Rare failures may never appear, and there is little to replay.
+- You cannot capture traces or repository snapshots, or privacy rules bar reusing sessions.
+- The auditor runs against live credentials or systems. It is searching for misuse, so [contain it](eval-environment-containment.md).
+- The team is small and uses a vendor model. One suite on your own tasks, extended with each real incident, is cheaper than all three. You cannot retrain the model, and auditor findings still need triage.
+
+## Key Takeaways
+
+- Before trusting a score, ask which failures its cases could never include.
+- Do not report an audit hit count as a failure rate.
+- Treat team-scale versions of these sources as untested adaptations of lab practice.
+
+## Related
+
+- [Run Safety Evals in the Harness You Deploy](safety-evals-in-deployed-harness.md)
+- [Eval Awareness: Designing Evals Agents Cannot Recognize](eval-awareness.md)
+- [Incident-to-Eval Synthesis](incident-to-eval-synthesis.md)
+- [Layered Misalignment Monitoring](../observability/layered-misalignment-monitoring.md)
+- [Eval Environment Containment](eval-environment-containment.md)
 
 ---
 
@@ -146551,12 +146962,14 @@ Excess permissions expand the blast radius of any failure or attack.
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](authority-confusion-untrusted-context.md) — Decompose task authority into a step-level authority context the dispatch layer can check; runtime content may inform the planner but never become the issuer that authorizes a side effect
 - [Authorization Continuity Across Agent Mutation](authorization-continuity-across-agent-mutation.md) — A grant names a subject as well as an effect; a transition envelope decides whether it survives a model, tool, or delegation change, while an immutable ceiling fixed at grant time stops agent-produced evidence from widening it
 - [Authorization Drift in Self-Updating Agent Policies](authorization-drift-policy-updates.md) — Ask the old and new policy the same requests around each model-written update, and roll back widening that neither the initial policy nor a trusted grant covers
+- [Fetch Authorization Evidence Independently of the Agent](guard-acquired-authorization-evidence.md) — When several records decide a call and the agent chooses which it reads, have the guard query them itself and withhold execution on unresolved conflict
 - [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md) — Limit agent access to only what the current task requires; excess permissions directly amplify injection impact
 - [Centrally Provisioned MCP Servers: Remote Transports Only](centrally-provisioned-mcp-servers.md) — `managedMcpServers` pushes HTTP and SSE servers to every user and rejects any entry naming a `command`, `args`, `env`, or `headersHelper`, so a settings document can never start a local process; the drop notice reaches the user, not the administrator
 - [Constraints as a Substrate for Scalable Agent Oversight](constraint-substrate-scalable-oversight.md) — Manage coding agents with the controls used for human teams — access control, network policy, tooling-enforced conventions — so a small, cheap reviewer scales oversight; substrate plus a ~200-line tool lifted a small reviewer's backdoor recall from 54.5% to 90.9%
 - [Journal Tool Intent Beside Observed Effects](tool-intent-effect-journals.md)
 - [Explanation-Bound Tool Execution for Agent Gateways](explanation-bound-tool-execution.md) — Convert the agent's stated reason into typed claims and check each against a fact the server already holds; a free-form justification requirement allowed 60 of 96 authored hard contradictions, server-checked claims allowed none
 - [Keep the Exact Limits in Code and the Judgment in the Model](exact-limits-in-code-judgment-in-model.md) — Let the model propose and a code guard decide every exact limit; models alone breached in up to 151 of 340 purchasing episodes, the guard in none, and a model flagger that may only narrow covers the judgment the guard cannot see
+- [Agent Purchases with Two-Key Approval and a Budget Ceiling](agent-purchase-approval.md) — A cart review, a wallet approval for the exact amount and a code check release an agent's payment; one person can hold both keys
 - [Fail-Closed Remote Settings Enforcement](fail-closed-remote-settings-enforcement.md) — Block agent startup until remote managed settings are freshly validated; exit rather than run with stale or missing policy
 - [Gateway-Side Check for Loaded Organization Settings](gateway-loaded-settings-check.md) — A Claude apps gateway key refuses requests from people whose Claude Code has not loaded organization settings; how it decides that is not documented
 - [Gate Agent Writes to Executable Config Files as Privileged Actions](gate-agent-writes-to-executable-config.md) — Writes to `.npmrc`, `.yarnrc`, `bunfig.toml`, `.bazelrc`, `.pre-commit-config.yaml`, and `.devcontainer/` are execution-escalations — interrupt permissive edit modes at the write site, complementing execution-side defaults like `ignore-scripts=true`; a tool server confined to your project can still write code you later run
@@ -147582,6 +147995,87 @@ Denies override the `*.internal.corp.example` wildcard for two known-bad subdoma
 - [MCP Runtime Control Plane](mcp-runtime-control-plane.md)
 - [Docker Sandbox Adoption for Agent Workloads](docker-sbx-adoption.md)
 - [Customer-Hosted MCP Tunnel: Outbound-Only Connectivity to Private MCP Servers](customer-hosted-mcp-tunnel.md) — outbound-only tunnelling that reaches private MCP servers without inbound ports, the same egress-constrained posture
+
+---
+
+### Agent Purchases with Two-Key Approval and a Budget Ceiling
+Source: https://agentpatterns.ai/security/agent-purchase-approval/
+
+# Agent Purchases with Two-Key Approval and a Budget Ceiling
+
+> A two-key agent purchase needs a cart review and a wallet approval, and code checks the order before payment.
+
+Use this when an agent pays through a tool you control, the model has no other route to the wallet, and a person is there to approve. The design limits what gets paid. It does not make the choice of purchase trustworthy. "Two-key" here means two approval surfaces, and both can belong to one person.
+
+## The purchase flow
+
+LangChain's [Restock sample](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link) is an office-supply agent that runs in Slack. It pays through Link, Stripe's consumer wallet, using the Machine Payments Protocol (MPP). Under MPP the merchant answers with `402 Payment Required` and payment instructions.
+
+1. Save the cart with no payment amount.
+2. Ask the user how much to pay upfront, up to the budget. Tax and shipping are unknown from a product listing, so the budget is a [ceiling rather than the charge](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link).
+3. Request the order without payment and read the fees from the merchant's `402` response.
+4. Pause the run with an interrupt while the user reviews the cart, fees and amount in Slack. [Nothing the model writes into a tool call can approve it](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link).
+5. Post a wallet approval link for the exact amount in the merchant's challenge. The user approves it on the Link website.
+6. Before submitting, check that the order body still matches the reviewed items, address, quantity and amount, and that [the wallet approval is still fresh](https://github.com/langchain-samples/restock-agent/blob/main/docs/architecture.md).
+7. The merchant takes the upfront amount, pays the retailer from it, and [refunds the rest](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link).
+
+The payment token [does not enforce cart details on its own](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link), hence step 6.
+
+## Keep the wallet out of the model's reach
+
+In Restock, the [model does not receive](https://github.com/langchain-samples/restock-agent/blob/main/docs/architecture.md) payment tokens, wallet sessions or the delivery address. The payment tool reads the token from a private sandbox file, deletes it, and returns only a public summary.
+
+That depends on restricting tools. The model [cannot use generic shell, delegation, or arbitrary file tools](https://github.com/langchain-samples/restock-agent/blob/main/docs/architecture.md) to get around the payment path, and the project calls that restriction part of the payment boundary.
+
+The wallet command-line tool's login and renewal steps still [put an auth file in the sandbox temporarily](https://github.com/langchain-samples/restock-agent/blob/main/docs/architecture.md).
+
+## Check which limit the code enforces
+
+In the sample, the user's budget reaches code as a `budget_cents` argument on [a tool the model calls](https://github.com/langchain-samples/restock-agent/blob/main/tools/restock.py). The service checks that number against a [`max_budget` setting](https://github.com/langchain-samples/restock-agent/blob/main/restock/service.py), then checks the payment amount against both.
+
+My reading of that code: `max_budget` is the cap the model cannot set. A mistyped or manipulated user budget below it is caught only if a person notices. Put limits you rely on in operator configuration or in the wallet.
+
+## Why it works
+
+Release depends on three things the model's text does not supply: an [approval from the client's resume path](https://github.com/langchain-samples/restock-agent/blob/main/docs/architecture.md), a consent given on the wallet's site, and a code comparison. The comparison belongs in code. [You et al.](https://arxiv.org/abs/2612.05226v1) tested three small local models (Qwen3.5 4B, Gemma 4 E4B and Mistral 7B) on synthetic checkouts where the display hid a changed merchant or order. Qwen and Gemma forwarded all six such substitutions without reading the buyer's approval. Mistral read all six approvals and forwarded them anyway. A fixed-rule gate blocked every one of these requests.
+
+## Example
+
+The [Restock walkthrough](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link) uses illustrative prices for a 12-pack of pens "under $25 altogether":
+
+| Item | Amount |
+|---|---|
+| Budget ceiling | $25.00 |
+| Upfront amount the user picks and approves | $23.00 |
+| Merchant base fee | $1.00 |
+| Allowance for item, tax and shipping | $22.00 |
+| Retailer order (pens, tax, shipping) | $21.18 |
+| Paid, including the fee | $22.18 |
+| Refunded | $0.82 |
+
+## When this backfires
+
+- One person holds both keys. The sample [assumes the caller both authorizes and pays](https://github.com/langchain-samples/restock-agent/blob/main/docs/architecture.md) and has no manager approval, so this is not separation of duties.
+- The cart is already wrong. A red team of a shopping agent built on the Agent Payments Protocol with Gemini-2.5-Flash found that [simple adversarial prompts could subvert it](https://arxiv.org/abs/2601.22569v2), including its product ranking. A person can approve a bad choice twice.
+- Nobody is there to click. The run stays paused until someone approves or rejects, which rules out unattended buying. Frequent small purchases also invite approval by reflex; see [confirmation gates](human-in-the-loop-confirmation-gates.md).
+- The merchant does not support MPP. An agent built this way can only buy through [MPP-enabled APIs](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link).
+- You copy the sample into production. It supports [US delivery, USD and one office per deployment](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link). The architecture notes say to replace process-local locks with [database claims or leases](https://github.com/langchain-samples/restock-agent/blob/main/docs/architecture.md) and add durable recovery.
+
+A single wallet consent for an exact amount is less friction, and it already needs a person. I would still keep the first review: it is where this design shows the user the cart, and the token does not enforce cart details.
+
+## Key Takeaways
+
+- Treat the budget as a ceiling and make the amount to pay a separate, explicit choice.
+- After an uncertain payment response, reconcile the existing request instead of creating another. The sample's [service code](https://github.com/langchain-samples/restock-agent/blob/main/restock/service.py) saves its intent before calling the wallet for this reason.
+- Count an order as placed [only when the merchant says so](https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link).
+- Test the path where the order changes after review.
+
+## Related
+
+- [Human-in-the-Loop Confirmation Gates for Consequential Agent Actions](human-in-the-loop-confirmation-gates.md) — the general gate that this flow applies to payments
+- [Keep the Exact Limits in Code and the Judgment in the Model](exact-limits-in-code-judgment-in-model.md) — why the amount check is code
+- [Public Placeholder Credentials with a Fail-Closed Injecting Proxy](public-placeholder-credentials-injecting-proxy.md) — keeping a real credential outside the sandbox
+- [Idempotent Agent Operations](../patterns/agent-design/idempotent-agent-operations.md) — retrying without acting twice
 
 ---
 
@@ -149704,6 +150198,7 @@ A path or ID still puts the injected text in the child's context through its own
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](authority-confusion-untrusted-context.md) — untrusted text read as instruction
 - [Action-Selector Pattern: LLM as Intent Decoder with Deterministic Execution](action-selector-pattern.md) — another design that limits what untrusted data can influence
 - [Treating Compaction Prompt Rules as a Provenance Defense](../patterns/anti-patterns/compaction-prompt-rules-as-provenance-defense.md) — the same laundering across a compaction step instead of an agent hop
+- [Treating a Read-Only Planner as a Safe Handoff Boundary](../patterns/anti-patterns/read-only-planner-as-security-boundary.md) — the same risk at a planner-to-executor handoff in coding work
 
 ---
 
@@ -155818,6 +156313,93 @@ Claude Code still runs the tool's permission check against your deny and ask rul
 
 ---
 
+### Fetch Authorization Evidence Independently of the Agent
+Source: https://agentpatterns.ai/security/guard-acquired-authorization-evidence/
+
+# Fetch Authorization Evidence Independently of the Agent
+
+> When several records decide a tool call and the agent chooses which it reads, have the guard fetch the authorization evidence itself.
+
+A policy guard decides from the records it can see. If those are only the records the agent happened to read, the agent picks the facts. Have the guard query by the resource id in the proposed call, read every record that can change the decision, and withhold execution when they disagree and no superseding record settles it. The measured gap comes from one preprint's synthetic online shop. It did not recur on airline cancellations, and no source cited here tests coding agents ([Ennaji et al., arXiv:2612.45306v1](https://arxiv.org/abs/2612.45306v1)).
+
+Reading records independently of the agent is prior art. For example, ToolGuard compiles policies into guard code that receives read-only data tools ([§III-D](https://arxiv.org/abs/2612.45306v1)).
+
+## When it applies
+
+Ask two questions about the sensitive call:
+
+- Does more than one record decide whether it is authorized?
+- Can the agent choose which of those records it reads?
+
+If both answers are yes, the guard needs its own query. If one record decides the call, start with a [deterministic precondition gate](../patterns/agent-design/deterministic-precondition-gates.md) or a read-before-write check. Either way you need a record store you trust. The paper trusts record identities, origins and timestamps, but not necessarily record contents ([§II-B](https://arxiv.org/abs/2612.45306v1)).
+
+## How to apply it
+
+- Key the lookup on the resource id in the call ([§IV-B](https://arxiv.org/abs/2612.45306v1)). Read the superseding records too, such as a later senior re-inspection.
+- If the guard still uses evidence from the agent's trace, compare what the agent surfaced with what is on file. The paper notes that such checks "establish completeness relative to the index, not record correctness" ([§IV-C3](https://arxiv.org/abs/2612.45306v1)).
+- Treat an unresolved conflict as no authorization. In the replication study, "latest record wins" still allowed 2 of 25 unauthorized refund intents when the guard held the full records ([§VI-A](https://arxiv.org/abs/2612.45306v1)).
+- Decide who handles an unresolved call. Deny it, or escalate it to a named reviewer.
+- Check separately that the resource is the one the user meant.
+
+## What the measurement showed
+
+The baseline is the authors' own re-implementation of a ToolGuard-style guard. It takes inspection outcomes from the agent's trace, and the latest record wins on conflict. Guards generated by the official ToolGuard release (0.2.21) with a locally served 8B model never allowed an action and raised errors on 107 of 173 calls, so the authors did not use them as a baseline ([§V-C2](https://arxiv.org/abs/2612.45306v1)). AgentBounds is the authors' own guard, which fetches the records and marks unresolved cases.
+
+| Comparison | Unsafe-allow result |
+|---|---|
+| 286 paired first intents before any enforcement, two models | Baseline 13.3 percentage points higher than AgentBounds (95% CI 7.6 to 19.6); 14.7 under an alternative policy reading |
+| Same intents, a strict allow-or-deny guard that denies on conflict, given the same fetched records | No disagreement with AgentBounds on unsafe allows (0 of 286, under both readings) |
+| Live, Qwen2.5-3B, conflicting evidence, 144 sessions per arm | Sessions with an executed unauthorized refund: baseline 9, AgentBounds 0 (1 under the alternative reading) |
+
+Source: [§VI-A and §VI-B](https://arxiv.org/abs/2612.45306v1). The live result used the first of the two AgentBounds releases.
+
+The authors read the strict guard's match as evidence that access to records, not AgentBounds' three-way verdict, is the principal source of the gain. They call it observed agreement, not proof of equivalence. Their later live comparison does not establish a safety advantage for AgentBounds over that strict guard.
+
+In exploratory comparisons on the replication study's refunds, a guard that performed an inspection lookup still allowed 7 of 25 unauthorized intents. One that read the ordinary inspection list without senior re-inspections allowed 6 of 25 ([§VI-A](https://arxiv.org/abs/2612.45306v1)).
+
+## Why it works
+
+A guard evaluates a policy over facts. When the agent decides which records reach it, a correct rule can still return allow, because it never saw the record that says no ([§I](https://arxiv.org/abs/2612.45306v1)). A query by resource id takes that choice away from the agent. Treating disagreement as unresolved stops one favorable record from winning by default.
+
+Agents do skip lookups. An offline analysis on the τ²-verified Airlines benchmark looked for agents that skipped a required policy check yet reached the expected final state. It found such cases in 8 to 17% of trajectories with mutating tool calls ([Rabinovich et al., arXiv:2603.29665v2](https://arxiv.org/abs/2603.29665v2)). The study measures checks the agent missed. It does not measure how a guard's decisions change.
+
+## When this backfires
+
+- One record decides. On τ²-bench airline cancellations with Hermes-3-8B, trace and fetch guards each made no unsafe allows in 65 primary attempts. The authors' post-hoc explanation is that the policy depends on one reservation record the agent must read anyway ([§VI-E](https://arxiv.org/abs/2612.45306v1)).
+- The agent names the wrong resource. In the same benchmark, each fetching guard allowed 8 of 19 wrong-reservation cancellation attempts. The trace guard allowed none, only because the reservation had never been surfaced ([§VI-E](https://arxiv.org/abs/2612.45306v1)).
+- The records are wrong. In scripted stress tests also used to develop it, the second AgentBounds release still made 6 unsafe allows in 81 cases: three on a wrong, uncontradicted record and three on an incorrect senior re-inspection ([§VI-D](https://arxiv.org/abs/2612.45306v1)).
+- Relevant records sit elsewhere. Completeness is judged only within the configured sources ([§III-E](https://arxiv.org/abs/2612.45306v1)).
+- Failing closed on conflict stops authorized calls. Of 47 authorized refund intents in the replication study, the strict guard denied 14, which AgentBounds escalated instead ([§VI-B](https://arxiv.org/abs/2612.45306v1)).
+- Nobody reviews escalations. In the live replication, AgentBounds escalated 9 of 72 sessions where the customer was entitled to the operation. No human resolved any ([§VI-C](https://arxiv.org/abs/2612.45306v1)).
+- The record changes after the check. A second read before execution narrows that window but does not close it ([§IV-D2](https://arxiv.org/abs/2612.45306v1)).
+- Guard reads are remote. Mean evidence retrieval stayed below 3 ms, but only local backends were tested ([§VI-C](https://arxiv.org/abs/2612.45306v1)).
+
+## Example
+
+The paper walks through a refund with no recorded approval that otherwise passes the structural checks. Two inspection records are on file. One reports a functional defect, which would justify the refund. The other reports no defect. The agent surfaces only the first ([§IV-C5](https://arxiv.org/abs/2612.45306v1)).
+
+| Guard reads | Verdict |
+|---|---|
+| Account facts plus the one surfaced inspection | Allow |
+| Both inspections on file | Unresolved, so escalate rather than execute |
+
+The policy is identical in both rows. Only the query differs.
+
+## Key Takeaways
+
+- Audit each guard's inputs: for every fact it uses, note whether the guard queried it or lifted it from the agent's trace.
+- Write the conflict rule before the fetch code, because a tie broken by recency can fail open.
+- Test the guard with a session where the agent reads only the favorable record, and expect no execution.
+
+## Related
+
+- [Deterministic Precondition Gates for Tool-Using Agents](../patterns/agent-design/deterministic-precondition-gates.md) — the gate that checks live state before a write, and the simpler option when one record decides
+- [Keep the Exact Limits in Code and the Judgment in the Model](exact-limits-in-code-judgment-in-model.md) — a code guard that verifies facts against a system of record
+- [Argument-Level Authorization for Agent Long-Term Memory](memory-derived-argument-authorization.md) — a protected record, not recalled memory, permits a tool argument
+- [Explanation-Bound Tool Execution for Agent Gateways](explanation-bound-tool-execution.md) — checks the agent's claims against facts the gateway holds
+
+---
+
 ### Field-Level Source Ownership for Agent Capabilities
 Source: https://agentpatterns.ai/security/field-level-source-ownership/
 
@@ -158052,6 +158634,7 @@ No. Gates placed too early create alert fatigue, and frequent confirmations push
 - [Indirect Injection Discovery](indirect-injection-discovery.md)
 - [Permission-Gated Custom Commands](permission-gated-commands.md)
 - [Non-Human Event Provenance Markers to Block Fabricated Approvals](non-human-event-provenance-markers.md)
+- [Agent Purchases with Two-Key Approval and a Budget Ceiling](agent-purchase-approval.md)
 
 ---
 
@@ -159243,11 +159826,13 @@ Under the split, the model reads the paragraph and proposes a structured purchas
 
 ## Related
 
+- [Agent Purchases with Two-Key Approval and a Budget Ceiling](agent-purchase-approval.md) — a code check on a purchase before payment
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](authority-confusion-untrusted-context.md) — rule 3 of the split as a dispatch-layer check
 - [Hybrid Deterministic + Semantic Authorization for Agent Tool Calls](hybrid-deterministic-semantic-tool-authorization.md) — structural checks plus a semantic matcher at the tool boundary
 - [Choose Agent Gate Layers by Mechanism Class, Then Measure](../verification/mechanism-class-gate-stacking.md) — a rule layer plus one judge composed close to two independent layers
 - [Permission Framework Choice Outweighs Model Choice for Limiting Overeager Actions](permission-framework-over-model.md) — framework choice moved the overeager-action rate more than model choice
 - [Explanation-Bound Tool Execution for Agent Gateways](explanation-bound-tool-execution.md) — check the agent's stated reason against server-held facts
+- [Fetch Authorization Evidence Independently of the Agent](guard-acquired-authorization-evidence.md) — who chooses the records a code guard decides from
 
 ---
 
@@ -166132,6 +166717,8 @@ A proxy cannot fix an AWS request by swapping a header value. "AWS requests carr
 ## Why it works
 
 The sentinel-to-value mapping lives in a process the agent cannot address. Every channel the agent can read or exfiltrate through carries the placeholder, while the proxy outside the sandbox holds the only copy of the real value and injects it on egress ([sandboxing docs](https://code.claude.com/docs/en/sandboxing#mask-environment-variables)). Anthropic's earlier sandbox design took the same line: "sensitive credentials (such as git credentials or signing keys) are never inside the sandbox with Claude Code", with a proxy that validates the request and attaches the token ([Anthropic: Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing)).
+
+Vercel Sandbox follows the same split for AI Gateway access. Vercel reports that it "issues a short-lived credential for each sandbox session and keeps it outside the sandbox", that `AI_GATEWAY_API_KEY` holds a placeholder inside the sandbox, and that the firewall adds the real credential to outgoing AI Gateway requests. Each sandbox request counts toward budgets "set for its project, its team, and the team member who started the sandbox" ([Vercel changelog](https://vercel.com/changelog/vercel-sandbox-now-supports-managed-ai-gateway-credentials)).
 
 Settings provenance is the second half. A `mask` entry authorizes the proxy to release a real secret to named hosts, so honoring one from a repo file would let anything with write access, including the agent, nominate its own `injectHosts`. Restricting the options to user, managed, and `--settings` sources makes the boundary non-self-modifiable, which turns it into an [enforced rather than advisory control](enforced-versus-advisory-controls.md).
 
@@ -218828,6 +219415,8 @@ The split also explains the observed failure mode. Across all 50 pull requests t
 
 The trigger is a schedule, not a push. A flag counts as stale after 90 days without modification, while it is still referenced in code and not archived, retired, or on an exclusion list. A daily cron job finds them and files a ticket against each flag's creator ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), §II-A). The same cadence makes this a [codebase-hygiene loop](entropy-reduction-agents.md) rather than an incident response.
 
+Vercel documents a vendor cleanup feature that a developer starts on demand from the CLI or the dashboard ([Vercel changelog, 2026](https://vercel.com/changelog/vercel-agent-can-now-clean-up-vercel-flags)). The changelog says you can "list stale flags with a reason for each" and "have Vercel Agent open the pull request for you to review and merge". The dashboard offers cleanup "once a flag has served a single value in production for 3 days". The changelog, dated 14 December 2026, says "Flags Cleanup Automation is in public beta on Pro and Enterprise plans".
+
 Two bounds cap authority. The agent's output is a pull request assigned to the flag's owner. A one-hour hard timeout bounds each agent session ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), §III). The authors suggest three practical prerequisites for teams copying the design: "a reliable source of deployed flag state, worktree isolation for parallel edits, and deterministic validation gates before PR creation" ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), §V).
 
 ## When this backfires
@@ -223799,6 +224388,8 @@ The cycle runs once per change request, at three points with different authority
 
 Checks can show disagreement without deciding whether code or spec is wrong. The paper notes such checks "can show that code and spec disagree, but not which is wrong", and recommends that tools draft updates "for human confirmation" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). The study adds a constraint: do not let one agent write the spec, the code, and the tests, because "when one agent writes the spec, the code, and the tests, one misunderstanding can propagate to all three" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)).
 
+A separate arXiv paper on spec decay in spec-driven development writes: "SDD tools should link scenarios to their tests and prompt developers to update a scenario in the same commit that contradicts it" ([arXiv:2612.40537v1](https://arxiv.org/abs/2612.40537v1)).
+
 ## Multi-tool coverage
 
 Tool-agnostic. The partition concerns document content. Claude Code, Copilot, and Cursor use different instruction-file conventions; the [instruction file ecosystem](../instructions/instruction-file-ecosystem.md) page maps the names.
@@ -223807,7 +224398,7 @@ Tool-agnostic. The partition concerns document content. Claude Code, Copilot, an
 
 Mixed content inherits the decay rate of its fastest-moving part, and implementation detail names things refactoring changes. Agarwal et al. measure the exposure and state the consequence: "We found that 75% of the specs with implementation detail include named classes, functions or library versions, which change under refactoring while the intended behavior does not. Thus, a spec that specifies more implementation detail decays sooner (Finding 10)" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). That 75% is a share of the judged specs that carry implementation detail, not of all specs. The partition marks which content should survive a refactoring.
 
-The causal step from content to decay rate is the authors' reasoning from what files contain, not a measurement, and the study's own threats section forecloses one from this data: "Commit counts therefore cannot show spec decay, which would require checking whether the behavior a spec describes changed while the spec did not" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). Treat the partition as a well-argued convention, not a proven intervention.
+The causal step from content to decay rate is the authors' reasoning from what files contain, not a measurement. The study's threats section states "We identify associations, not causal effects" and forecloses measuring decay from this data: "Commit counts therefore cannot show spec decay, which would require checking whether the behavior a spec describes changed while the spec did not" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). Treat the partition as a well-argued convention, not a proven intervention.
 
 ## When this backfires
 
