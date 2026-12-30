@@ -1,6 +1,6 @@
 ---
-title: "Using the Agent to Analyze Its Own Evaluation Transcripts"
-description: "Feed evaluation transcripts back to the agent and have it identify tool design issues, propose description improvements, and surface failure patterns that manual review misses at scale."
+title: "Analyze Evaluation Transcripts for Tool Design Issues (Agent Transcript Analysis)"
+description: "Feed evaluation transcripts back to the agent to find tool design issues, propose description fixes, and catch failure patterns manual review misses at scale."
 term: "Agent Transcript Analysis"
 tags:
   - agent-design
@@ -12,19 +12,19 @@ last_reviewed: 2026-06-12
 maturity: adopted
 ---
 
-# Using the Agent to Analyze Its Own Evaluation Transcripts
+# Analyze Evaluation Transcripts for Tool Design Issues (Agent Transcript Analysis)
 
-> Feeding evaluation transcripts back to the agent surfaces tool-selection errors, description ambiguities, and cross-transcript failure patterns that manual review misses at scale.
+> Feeding an agent its evaluation transcripts surfaces tool-selection errors, description ambiguities, and cross-transcript failure patterns manual review misses at scale.
 
 Learn it hands-on with [Gates That Catch Regressions](https://learn.agentpatterns.ai/observability/gates-that-catch-regressions/), a guided lesson with quizzes.
 
-## The manual review problem
+## Why manual review misses patterns
 
 Manual transcript review is slow and inconsistent. After running evaluation tasks, someone has to read the transcripts and work out what went wrong. People miss patterns that span dozens of transcripts. They also tend to focus on the most recent failure rather than the most common one.
 
 The same agent you are building tools for can do this analysis at scale. [Source: [Writing Tools for Agents](https://www.anthropic.com/engineering/writing-tools-for-agents)]
 
-## What the agent is good at here
+## Agent analysis strengths
 
 Agents analyzing transcripts tend to surface:
 
@@ -57,7 +57,7 @@ What to ask for:
 
 What to ask for to trigger deeper analysis: tell the agent to output its reasoning before each proposed change. Anthropic's tool guidance recommends reasoning blocks before tool calls, and the same principle here separates diagnosis from prescription. [Source: [Writing Tools for Agents](https://www.anthropic.com/engineering/writing-tools-for-agents)]
 
-## Interpreting the output
+## Validating proposed changes
 
 Treat proposed changes as hypotheses, not conclusions. The agent is good at pattern recognition, but it may fix the observed failure while introducing a new one.
 
@@ -69,7 +69,7 @@ Before you apply a proposed change:
 
 After you apply changes, re-run the eval suite. Confirm the targeted failure is resolved and no regressions appear.
 
-## Combined human and agent review
+## Human and agent review
 
 Neither approach alone is enough. Human reviewers catch issues that need domain context and judgment about intended behavior. Agents apply consistent criteria across large transcript volumes without attention fatigue. [Source: [Writing Tools for Agents](https://www.anthropic.com/engineering/writing-tools-for-agents)]
 
@@ -126,7 +126,7 @@ The key instruction is to reason through the root cause before proposing a rewri
 - Apply changes as targeted hypotheses, then re-run evaluations to confirm resolution and check for regressions
 - Validate improvements against a held-out test set to avoid overfitting to development transcripts
 
-## When this backfires
+## When agent analysis backfires
 
 Agents miss by omission as much as by commission. The Anthropic engineering team notes that "what agents omit in their feedback and responses can often be more important than what they include." An agent that confidently lists five issue classes may quietly skip a sixth that is harder to put into words.
 

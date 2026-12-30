@@ -1,7 +1,7 @@
 ---
-title: "Completion Summary as the Oversight Surface"
+title: "Coding-Agent Summaries Omit Most Actions (Completion Summary as the Oversight Surface)"
 term: "Completion Summary as Oversight Surface"
-description: "An agent's end-of-task summary referenced 9.4% of the actions its session executed, and leaned back toward the abandoned plan as execution departed from it."
+description: "Coding-agent summaries referenced 9.4% of executed actions in the session log and leaned back toward the abandoned plan as execution departed from it."
 aliases:
   - agent self-report as oversight surface
   - reading the completion summary instead of the log
@@ -18,13 +18,13 @@ maturity: emerging
 status: current
 ---
 
-# Completion Summary as the Oversight Surface
+# Coding-Agent Summaries Omit Most Actions (Completion Summary as the Oversight Surface)
 
-> In 5,115 measured coding-agent sessions the end-of-task summary referenced about one action in eleven, so reading it is not reviewing the run.
+> In 5,115 measured coding-agent sessions, the completion summary referenced about one action in eleven, so reading it is not reviewing the run.
 
-The summary an agent writes when it finishes is the artifact most developers read, and it carries a small share of the work. The SWE-chat corpus holds 5,851 real developer sessions and 355,942 tool calls. Across the 5,115 sessions carrying both a report and a log, mean omission was 0.906, so a self-report referenced 9.4% of the actions its session executed. Given only the report, a probe model rebuilt the action log at a mean F1 of 0.202 over 5,289 sessions, which is about a fifth of the action surface ([Kraishan and Jitkajornwanich, arXiv:2609.12205v1](https://arxiv.org/abs/2609.12205v1)).
+The completion summary carries a small share of the work. The SWE-chat corpus holds 5,851 real developer sessions and 355,942 tool calls. Across the 5,115 sessions with a report and log, mean omission was 0.906, so self-reports referenced 9.4% of executed actions. From the report alone, a probe model rebuilt the action log at 0.202 mean F1 over 5,289 sessions, about a fifth of the action surface ([Kraishan and Jitkajornwanich, arXiv:2609.12205v1](https://arxiv.org/abs/2609.12205v1)).
 
-## When this applies
+## When summary omission matters
 
 Three conditions decide whether that number costs you anything.
 
@@ -34,19 +34,19 @@ Three conditions decide whether that number costs you anything.
 
 Every session in the study is a coding-agent session recorded through one capture CLI, and 82.9% of them used Claude Code.
 
-## The anti-pattern
+## The summary-only review anti-pattern
 
 You read the final message, glance at a diff, and move on. A report being shorter than a log is unavoidable; what matters is what the shortening leaves out and which way the remainder leans.
 
 Hand coding of the unsupported claims found two shapes, both in the example below: an outcome asserted without the action that would produce it, and a count with no record behind it, such as "modified 39 files" against a handful of writes. Both describe a state the agent may well have believed it reached, narrated as though the reaching had been observed.
 
-## Why it works
+## Why summaries omit actions and drift toward plans
 
 The first cause is arithmetic. The scaffold records the log as calls are made and the agent composes the report afterwards, so with a median 59 actions against a median four claims a report referencing every action would be as long as the log.
 
 The second is directional, and it is the one you would not guess. The report's implied action sequence is better contained in the stated plan than in the executed log, and that gap grows with how far execution departed from the plan (b = 0.771, Spearman rho .548, n = 2,327). Agents abandoned a mean 27.7% of stated plan steps. Where execution followed the plan the report tracked the log; where execution abandoned it the report leaned back toward the plan. The authors read this through Suchman's situated-action account: "the report is where situated action gets narrated back into a plan, and it happens in proportion to how much situated action there was to narrate" ([arXiv:2609.12205v1](https://arxiv.org/abs/2609.12205v1)). What drifts is the implied sequence, not necessarily the outcome.
 
-## When this backfires
+## Limits of log review and evidence
 
 - Thin reports did not predict trouble here. How far an agent departed from its stated plan carried no information about whether a human later modified agent-authored lines (odds ratio 1.00, 95% CI [0.74, 1.35], p = .989, n = 2,646). Omission ran 1.6 percentage points higher in corrected sessions, which the authors report as small.
 - Reading the log is not a free fix. A study of a computer-user agent found current trace practices "cumbersome, limiting their efficacy", and its proposed design reduced the time participants spent finding errors, but "although participants reported higher levels of confidence in their decisions, their final accuracy was not meaningfully improved" ([Grunde-McLaughlin et al., arXiv:2602.16844v1](https://arxiv.org/abs/2602.16844v1)).

@@ -1,7 +1,7 @@
 ---
-title: "QA Session to Issues Pipeline for AI Agent Development"
+title: "Automate GitHub Issue Creation from QA Notes (QA Session to Issues Pipeline)"
 term: "QA Session to Issues Pipeline"
-description: "A multi-stage agent pipeline that transforms raw QA session documents into context-rich GitHub issues via codebase investigation."
+description: "A multi-stage AI agent pipeline turns raw QA session documents into context-rich GitHub issues via deduplication, codebase investigation, and filtering."
 tags:
   - workflows
   - testing-verification
@@ -11,13 +11,13 @@ last_reviewed: 2026-06-12
 maturity: established
 ---
 
-# QA Session to Issues Pipeline
+# Automate GitHub Issue Creation from QA Notes (QA Session to Issues Pipeline)
 
-> A multi-stage agent pipeline that turns raw QA session documents into investigated, context-rich GitHub issues by automating deduplication, codebase investigation, and quality filtering.
+> A multi-stage agent pipeline turns raw QA session documents into context-rich GitHub issues through deduplication, codebase investigation, and quality filtering.
 
-This pipeline starts where [continuous triage](continuous-triage.md) does not: before issues exist. It takes unstructured QA session output — notes, recordings, bug reports — and produces a smaller set of well-formed, codebase-anchored issues ready for human review.
+Unlike [continuous triage](continuous-triage.md), this pipeline runs before issues exist. It converts unstructured QA notes, recordings, and bug reports into a smaller set of well-formed, codebase-anchored issues for human review.
 
-## What the pipeline produces
+## What codebase investigation adds
 
 Without investigation, the pipeline just reformats raw notes. The codebase investigation stage is the discriminating filter. Each candidate issue gains relevant files, recent commits, and reproduction signals before the quality filter runs. That investigation is what separates the output from a plain reformatting pass.
 
@@ -88,7 +88,7 @@ Output: draft issue bodies in GitHub-compatible Markdown.
 
 Bulk-create the drafted issues through the GitHub API, applying labels and assignments from the draft. Add a summary comment on the original QA session document that links to each created issue.
 
-## Key design decisions
+## Design decisions
 
 Fresh context per stage. Each stage receives only the output of the prior stage, not the accumulated chain. This prevents context exhaustion on long QA documents and reduces stage-to-stage noise. The GitHub Security Lab Taskflow pipeline stores intermediate results in a database between stages rather than passing through a single prompt ([GitHub Security Lab](https://github.blog/security/ai-supported-vulnerability-triage-with-the-github-security-lab-taskflow-agent/)). See [Loop Strategy Spectrum](../loop-engineering/loop-strategy-spectrum.md) for when fresh context or accumulated context is the right choice.
 
@@ -110,7 +110,7 @@ The 6-stage shape is descriptive. In practice:
 
 Start at 3 stages. Add the deduplication stage when duplicate candidates become a recurring problem. Add the separate filter stage when investigation quality is high enough that a fresh evaluator adds signal.
 
-## When this backfires
+## When automation backfires
 
 A skilled triager working a small QA session can produce better-anchored issues in under an hour than this pipeline will, with no orchestration cost. The pipeline pays off on sustained volume. If your sessions are small or your triager is strong, the setup tax dominates.
 

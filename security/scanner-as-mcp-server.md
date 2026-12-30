@@ -1,7 +1,7 @@
 ---
-title: "Scanner-as-MCP-Server: Secret and Dependency Scans as Typed Agent Tools"
+title: "Secret and Dependency Scanning as MCP Agent Tools (Scanner-as-MCP-Server)"
 term: "Scanner-as-MCP-Server"
-description: "Ship the security scanner itself as an MCP server so agents invoke typed scans pre-commit, with structured findings the model reasons over directly — distinct from CI-step and wrapped-CLI delivery shapes."
+description: "Ship security scanners as an MCP server so agents run typed pre-commit scans with structured JSON findings, distinct from CI-step and wrapped-CLI shapes."
 aliases:
   - scanner as MCP server
   - MCP-mediated security scanning
@@ -15,13 +15,13 @@ last_reviewed: 2026-06-12
 maturity: adopted
 ---
 
-# Scanner-as-MCP-Server: Secret and Dependency Scans as Typed Agent Tools
+# Secret and Dependency Scanning as MCP Agent Tools (Scanner-as-MCP-Server)
 
-> Ship the security scanner as an MCP server so the agent invokes typed scans in-loop and reasons over structured findings — distinct from CI-step delivery.
+> Expose security scanners as an MCP server so an agent invokes typed scans in-loop and reasons over structured findings, distinct from CI-step delivery.
 
-On 2026-05-05 GitHub MCP Server secret scanning went GA and dependency scanning entered preview ([Secret scanning GA](https://github.blog/changelog/2026-05-05-secret-scanning-with-github-mcp-server-is-now-generally-available/), [Dependency preview](https://github.blog/changelog/2026-05-05-dependency-scanning-with-github-mcp-server-is-in-public-preview/)). The scanners are not new. The delivery shape is: the agent calls `list_secret_scanning_alerts` or the dependency equivalent as a typed tool and parses JSON in-loop.
+On 2026-05-05, GitHub MCP Server secret scanning went GA and dependency scanning entered preview ([Secret scanning GA](https://github.blog/changelog/2026-05-05-secret-scanning-with-github-mcp-server-is-now-generally-available/), [Dependency preview](https://github.blog/changelog/2026-05-05-dependency-scanning-with-github-mcp-server-is-in-public-preview/)). Existing scanners gain a new delivery shape: the agent calls `list_secret_scanning_alerts` or the dependency equivalent as a typed tool and parses JSON in-loop.
 
-## Three delivery shapes
+## Scanner delivery shapes
 
 A scanner reaches developer code through three shapes. The shape you pick changes who scans, when they scan, and who reads the findings.
 
@@ -33,7 +33,7 @@ A scanner reaches developer code through three shapes. The shape you pick change
 
 The first two are covered by [Always-On Agentic PR Security Review](always-on-pr-security-review.md). The three shapes compose.
 
-## What scanner-as-MCP-server means concretely
+## GitHub MCP Server scanner toolsets
 
 The GitHub MCP Server exposes scanners as named toolsets, each containing typed tools the agent invokes by name ([github-mcp-server README](https://github.com/github/github-mcp-server/blob/main/README.md)):
 
@@ -44,11 +44,11 @@ The GitHub MCP Server exposes scanners as named toolsets, each containing typed 
 
 Toolsets load per session — in Copilot CLI via `copilot --add-github-mcp-toolset dependabot`, in VS Code via header `"X-MCP-Toolsets": "dependabot"` or the Copilot Chat selector ([Dependency preview](https://github.blog/changelog/2026-05-05-dependency-scanning-with-github-mcp-server-is-in-public-preview/)). That makes the scanner a JIT-loaded surface — see [MCP alwaysLoad cost rubric](../tool-engineering/mcp-eager-vs-jit-loading.md).
 
-## Why structured output is the pivot
+## Structured JSON over CLI logs
 
 Agents that parse CLI logs spend tokens on parsing. Agents that receive typed JSON spend them on reasoning. The MCP Server returns "structured results with affected packages, severity, and recommended fixed versions" ([Dependency preview](https://github.blog/changelog/2026-05-05-dependency-scanning-with-github-mcp-server-is-in-public-preview/)) and "the locations of and details on any secrets found" ([Original preview](https://github.blog/changelog/2026-03-17-secret-scanning-in-ai-coding-agents-via-the-github-mcp-server/)). The agent can group by severity, summarize, or auto-fix a Dependabot advisory by editing `package.json` — no log parsing required. This uses the same mechanism as [Typed Schemas at Agent Boundaries](../patterns/multi-agent/typed-schemas-at-agent-boundaries.md).
 
-## What MCP-mediated scanning inherits
+## Inherited push protection customization
 
 The MCP server "honor[s] your existing push protection customization" ([GA changelog](https://github.blog/changelog/2026-05-05-secret-scanning-with-github-mcp-server-is-now-generally-available/)) — the rule corpus, custom patterns, and bypass workflows apply unchanged. The MCP surface is a new front door, not a new engine.
 
@@ -63,7 +63,7 @@ Six conditions invert the pattern's value:
 5. Latency on the developer path. Each in-loop scan adds round-trip seconds. Scheduled jobs cover the whole repo without per-call cost, while agent-invoked scans cover only what the agent thought to scan.
 6. Findings are ephemeral, not a system of record. MCP scan results live in the agent's chat for the session only — they do not persist as alerts and do not appear in the Security tab or the REST/GraphQL alert APIs ([GitHub Docs](https://docs.github.com/en/code-security/how-tos/use-ghas-with-ai-coding-agents/scan-for-secrets-with-github-mcp-server)). Treat the MCP shape as a pre-commit safety check, not the audit trail. SIEM ingestion, triage queues, and compliance evidence still rely on the alert-based scanners.
 
-## Compose, do not replace
+## Compose MCP scans with CI
 
 The MCP scanner does not replace the CI step. Use each shape for what it does well:
 

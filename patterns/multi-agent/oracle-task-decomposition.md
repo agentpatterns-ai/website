@@ -1,7 +1,7 @@
 ---
-title: "Oracle-Based Task Decomposition for AI Agent Development"
+title: "Splitting Monolithic Tasks for Parallel AI Agents (Oracle-Based Task Decomposition)"
 term: "Oracle-Based Task Decomposition"
-description: "Introduce a reference oracle to generate per-unit expected outputs, converting one monolithic interconnected task into hundreds of independently verifiable subtasks."
+description: "Use a reference oracle for per-unit expected outputs to split a monolithic task so parallel AI agents verify work without waiting on integration tests."
 tags:
   - agent-design
   - testing-verification
@@ -17,17 +17,17 @@ last_reviewed: 2026-06-13
 maturity: established
 ---
 
-# Oracle-Based Task Decomposition
+# Splitting Monolithic Tasks for Parallel AI Agents (Oracle-Based Task Decomposition)
 
-> A reference oracle generates per-unit expected outputs, converting one monolithic, interconnected task into hundreds of independently verifiable subtasks.
+> A reference oracle generates per-unit expected outputs to split monolithic tasks into independently verifiable subtasks.
 
-## The monolith problem
+## The monolith bottleneck
 
 Parallelization is easy when tasks are naturally independent. Many real engineering tasks are not. Take a single end-to-end integration test that needs the whole system to compile and run. It is a sequential bottleneck: no agent can verify its work until every contribution is assembled.
 
 Without decomposition, parallel agents dispatched via [fan-out](sub-agents-fan-out.md) either block on each other's output or produce partial work no one can verify. The oracle pattern removes the bottleneck.
 
-## The oracle mechanism
+## Oracle verification
 
 A known-good reference implementation provides the expected output for each unit. Agents verify their work against that output instead of waiting for an end-to-end integration test.
 
@@ -43,7 +43,7 @@ graph TD
     G[Agent N] -->|verify against| D
 ```
 
-## What qualifies as an oracle
+## Qualifying oracles
 
 An oracle is any reference tool or dataset that produces authoritative expected outputs for isolated units:
 
@@ -54,7 +54,7 @@ An oracle is any reference tool or dataset that produces authoritative expected 
 
 The oracle does not need to be perfect. It needs to be authoritative for the task at hand. If the goal is to produce output that matches GCC, then GCC is the oracle. If the goal is to pass a test suite, the suite's expected output is the oracle.
 
-## Independence requires per-unit verification
+## Per-unit independence
 
 The oracle gives you independence because each agent's verification step does not depend on any other agent. Agent 1 verifies file-1 against oracle(file-1). Agent 2 verifies file-2 against oracle(file-2). Neither agent waits for the other.
 
@@ -65,7 +65,7 @@ This works only when:
 
 If a file's correct output depends on another file's implementation, file-level oracle verification is not enough. Cross-file dependencies push the verification boundary up.
 
-## Generalization
+## Applicable domains
 
 The [test oracle problem](https://en.wikipedia.org/wiki/Test_oracle) asks how to decide whether a program's output is correct. A trusted reference implementation solves it. The oracle pattern applies in any domain where such a reference exists:
 
@@ -76,7 +76,7 @@ The [test oracle problem](https://en.wikipedia.org/wiki/Test_oracle) asks how to
 
 Ask one question: is there a trusted artifact that can produce expected outputs at the unit level? If yes, you can decompose the monolith.
 
-## When this backfires
+## Failure modes
 
 Oracle-based decomposition fails or degrades in three conditions:
 

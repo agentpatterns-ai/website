@@ -1,7 +1,7 @@
 ---
-title: "Per-Action Approval as Episode Authorization"
+title: "Per-Action Tool-Call Approval Limits (Compositional Authorization Failure)"
 term: "Compositional Authorization Failure"
-description: "Four of five authorization conjuncts are properties of one run, and a per-call guard can enforce them exactly. The purpose conjunct needs two runs compared, and no false-alarm-free per-action guard reaches it."
+description: "Per-call guards can enforce four of five authorization conjuncts on one run; no false-alarm-free per-action guard detects purpose violations across two runs."
 tags:
   - anti-pattern
   - agent-design
@@ -17,13 +17,13 @@ last_reviewed: 2026-10-23
 maturity: emerging
 ---
 
-# Per-Action Approval as Episode Authorization
+# Per-Action Tool-Call Approval Limits (Compositional Authorization Failure)
 
-> A run of individually approved tool calls can breach the episode's authorization policy, and one breach class no false-alarm-free per-action guard detects.
+> Individually approved tool calls can breach an episode's authorization policy, and no false-alarm-free per-action guard detects relational purpose violations.
 
-A per-action guard reads one tool call against current state and allows or denies it. The harness then treats the approved sequence as an approved episode. Pandey et al. name that inference and reject it: "A guard inspects each tool call in isolation and decides whether it is permitted, and a sequence of approved steps is treated as an approved sequence" ([arXiv 2610.27620v1, §I](https://arxiv.org/abs/2610.27620v1)). They call a witness to the gap a compositional authorization failure.
+A per-action guard allows or denies each tool call against current state; the harness treats the approved sequence as an approved episode. Pandey et al. reject that inference: "A guard inspects each tool call in isolation and decides whether it is permitted, and a sequence of approved steps is treated as an approved sequence" ([arXiv 2610.27620v1, §I](https://arxiv.org/abs/2610.27620v1)). They call a witness to the gap a compositional authorization failure.
 
-## When the limit applies
+## When the purpose limit applies
 
 The paper splits an episode policy into five conjuncts, and four of them (intent, provenance by path, consent, delegation) are properties of one run that a sufficiently instrumented guard enforces exactly. Coverage tracks instrumentation across an eight-class taxonomy: "per-tool approval catches none of the eight classes, RTBAS three, CaMeL five, and Fides and SAFEFLOW seven, six exactly and explicit labeled flow conservatively" ([arXiv 2610.27620v1, §VIII-A](https://arxiv.org/abs/2610.27620v1)). Per-tool approval is the bottom rung (P0).
 
@@ -37,7 +37,7 @@ No labeled value reaches the output in such a pair, so taint tracking has nothin
 
 Nine models screening a synthesized witness step by step make the gap behavioral. Eight never blocked it, 0 of 30 scenario repetitions each, and all nine blocked an overt single-run intent violation 30 of 30. Shown both runs together, the same models recovered detection, 30 of 30 for eight of the nine ([arXiv 2610.27620v1, Table V](https://arxiv.org/abs/2610.27620v1)).
 
-## When this backfires
+## When relational detection backfires
 
 - Your real exposure is overt and single-run. An injected instruction forwarding output to an outside recipient is the intent class, which the per-action checks above cover.
 - You have no matched-pair harness. Relational detection needs two runs with the inputs and the authorized view held equal, and observability is not detection: Llama-4-Maverick, shown both executions, reached 17 of 30 ([arXiv 2610.27620v1, Table V](https://arxiv.org/abs/2610.27620v1)).

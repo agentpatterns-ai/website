@@ -85,4 +85,5 @@ An agent run is a long autoregressive loop. Bjarnason and colleagues found that 
 - [Decomposing Agent Output Variability by Layer](sampling-state-agent-variability-layers.md) — where run-to-run variance comes from.
 - [Use pass@k and pass^k to Separate Agent Capability from Consistency](pass-at-k-metrics.md) — capability versus consistency metrics.
 - [Equivalence Testing for Agent Configuration Changes](equivalence-testing-agent-config-changes.md) — testing whether a config change matters.
+- [Test Every Task Type When You Judge an Agent Change](per-task-type-change-gate.md) — pass/fail suites where you judge one change before and after.
 - [Gate Best-of-k Selection on Compliance Before Score](compliance-gated-best-of-k-selection.md) — the selection half: how to build the compliance gate and where it fails.

@@ -1,7 +1,7 @@
 ---
-title: "Headless Run Exit Status When a Skill Cannot Build Its Prompt"
+title: "When Claude Code -p Returns Exit 1 for Skill Prompt Failures"
 term: "Prompt-Build Exit Status"
-description: "Claude Code 2.1.346 exits 1 from claude -p with text or JSON output when a skill cannot build its prompt. Check an artifact for every other failure."
+description: "Claude Code 2.1.346 exits 1 from headless claude -p with text or JSON output when a user-invoked skill cannot build its prompt. Check the result too."
 tags:
   - testing-verification
   - claude
@@ -17,11 +17,11 @@ maturity: emerging
 status: current
 ---
 
-# Headless Run Exit Status When a Skill Cannot Build Its Prompt
+# When Claude Code -p Returns Exit 1 for Skill Prompt Failures
 
 > Claude Code 2.1.346 and later exit 1 from `claude -p` with text or JSON output when a skill cannot build its prompt.
 
-The exit status is a reliable signal here only under four conditions: Claude Code 2.1.346 (December 11, 2026) or later, `claude -p`, text or JSON output, and a user-invoked skill or custom command whose prompt failed to build. The changelog entry reads: "Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails" ([changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)). The words "not 0" imply that earlier versions exited 0 for the same fault. The entry gives no rationale.
+The documented exit 1 for prompt-build failure applies under four conditions: Claude Code 2.1.346 (December 11, 2026) or later, `claude -p`, text or JSON output, and a user-invoked skill or custom command whose prompt failed to build. The changelog reads: "Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails" ([changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)). The words "not 0" imply earlier versions exited 0 for the same fault. The entry gives no rationale.
 
 ## What "cannot build its prompt" covers
 
@@ -35,13 +35,13 @@ The changelog names only "such as when its shell command fails". My inference is
 
 The headless page says user-invoked skills and custom commands work, and "To run one, start the prompt with `/skill-name`" ([Run Claude Code programmatically](https://code.claude.com/docs/en/headless)).
 
-## Why it works
+## What exit 1 signals
 
 When an injected command fails, the skill invocation aborts and Claude never sees the skill content for that invocation. Anthropic states no rationale for the exit status, so any link between the abort and the exit status is my reading.
 
 The headless page already promises the general case: "Claude Code exits with code 0 on success and a non-zero code when the run fails, so your scripts can branch on the exit status." It documents no per-cause exit-code table and does not mention the prompt-build case. It gives one other code, 143 after SIGTERM. So exit 1 alone does not name its cause, and the 2.1.337 change also uses exit 1 ([Run-Level Failure When Auto Mode Cannot Check an Action](../patterns/agent-design/unchecked-action-fails-the-run.md)).
 
-## What the exit code does not cover
+## What exit 1 does not cover
 
 - A run that starts and does the wrong work. Exit 0 is still possible. [Run-Status vs Task-Status Confusion](../patterns/anti-patterns/run-status-vs-task-status-confusion.md) covers the general two-axis fix.
 - `--output-format stream-json`. The entry names "text or JSON output" only, and the headless page is silent on this case. Assume neither answer.
@@ -49,7 +49,7 @@ The headless page already promises the general case: "Claude Code exits with cod
 - A forked skill that starts and reports success wrongly. The same release fixed "skills with `context: fork` reporting only success when their agent hit `maxTurns`", a separate fix.
 - Runners older than 2.1.346. The same failure can still exit 0 there, so a mixed fleet behaves two ways.
 
-## Checks that do not depend on the exit code
+## Artifact and output checks beyond exit codes
 
 Test an observable result after the run ends:
 
@@ -77,7 +77,7 @@ On an older runner the first check passes and the artifact check is the only gua
 
 A skill whose injected command exits non-zero on purpose, such as a check that returns 1 when it finds problems, now fails the run. The skills page says to "append `|| true` to any other command you expect to exit non-zero" with the default `bash` shell. Without it, an upgrade can turn a green job red.
 
-## When this backfires
+## When exit 1 backfires
 
 - Retry wrappers that treat every exit 1 as a transient model failure.
 - Fleets on mixed versions. Runners below 2.1.346 report the same fault as success, so a gate that relies on exit 1 passes with no work done.

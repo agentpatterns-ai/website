@@ -1,7 +1,7 @@
 ---
-title: "Iterative Binary Feedback for Pattern Adherence"
+title: "Prompting LLMs to Follow Design Patterns (Iterative Binary Feedback)"
 term: "Iterative Binary Feedback"
-description: "Looping yes/no judgments through capable models beats verbose critique for getting LLMs to follow named design patterns — under specific conditions."
+description: "Looping yes/no checks from a deterministic checker beats verbose critique for getting capable LLMs to follow named design patterns when predicates are few."
 tags:
   - instructions
   - tool-agnostic
@@ -11,13 +11,13 @@ last_reviewed: 2026-06-02
 maturity: emerging
 ---
 
-# Iterative Binary Feedback for Pattern Adherence
+# Prompting LLMs to Follow Design Patterns (Iterative Binary Feedback)
 
-> Looping a capable model with yes/no pattern judgments from a deterministic checker beats verbose critique when the predicate space is small.
+> Looping capable LLMs with yes/no design-pattern judgments from a deterministic checker beats verbose critique when the predicate space is small.
 
-Iterative binary feedback is a prompting strategy where a generator LLM produces code, a deterministic checker returns a single pass/fail bit on pattern conformance, and the loop repeats with a fixed retry message — carrying no diagnostic detail — until conformance or a step cap. The strategy beat three richer alternatives (instructions, extensive feedback, extensive feedback + few-shot) for Singleton adherence across 13 LLMs on 164 Java HumanEval-X tasks ([Kjellberg et al., 2026](https://arxiv.org/abs/2605.26898v1)).
+Iterative binary feedback is a prompting strategy: a generator LLM produces code, a deterministic checker returns one pass/fail bit on pattern conformance, and a fixed retry without diagnostic detail repeats until conformance or a step cap. It beat three richer alternatives (instructions, extensive feedback, extensive feedback + few-shot) for Singleton adherence across 13 LLMs on 164 Java HumanEval-X tasks ([Kjellberg et al., 2026](https://arxiv.org/abs/2605.26898v1)).
 
-## When this applies
+## When binary feedback applies
 
 The Singleton result is narrow. The technique is the right default only when all three conditions hold:
 
@@ -29,7 +29,7 @@ The Singleton result is narrow. The technique is the right default only when all
 
 For general code repair the comparison reverses: detailed feedback wins by ~10 pp (mixed 63.6%, minimal 53.1%) on FeedbackEval ([Dai et al., 2025](https://arxiv.org/abs/2504.06939v2)).
 
-## The loop
+## Retry loop
 
 The protocol is intentionally minimal ([Kjellberg et al., 2026](https://arxiv.org/abs/2605.26898)):
 
@@ -49,7 +49,7 @@ graph LR
     C -->|fail<br/>iter = 10| E[Reject]
 ```
 
-## Reported numbers
+## Singleton results
 
 Singleton Score with iterative binary feedback (Experiment 2) ([Kjellberg et al., 2026](https://arxiv.org/abs/2605.26898)):
 
@@ -64,11 +64,11 @@ Singleton Score with iterative binary feedback (Experiment 2) ([Kjellberg et al.
 
 Llama 3.3 also hit 100% Singleton compliance on the instruction-only strategy — binary feedback added no value in that condition.
 
-## Why it works
+## Why binary feedback works
 
 Binary feedback collapses the supervision signal to its minimum while preserving the model's full self-correction pathway. Detailed feedback ("private constructor missing") biases weaker models to patch only that predicate, often at the cost of functional correctness: the paper documents models that "lost context implementing Singleton correctly but for wrong functionality" under richer feedback ([Kjellberg et al., 2026](https://arxiv.org/abs/2605.26898v1)). The bare retry instead forces a holistic regeneration on the same circuit that produced functional code initially. Self-Refine reports the same mechanism: iterative same-model feedback improved CODEX code generation by up to 13 pp absolute, with iteration, not signal richness, the active ingredient ([Madaan et al., 2023](https://arxiv.org/pdf/2303.17651v2)). Capable models probe a small predicate space by trial and error within the budget; richer specifications break this scaling.
 
-## When this backfires
+## When binary feedback backfires
 
 - Functionality-critical output — Pattern adherence and functional correctness can diverge. DeepSeek Coder lost 9.8 pp on functional tests while improving Singleton compliance; Gemma3 (4B) lost 21.3 pp ([Kjellberg et al., 2026](https://arxiv.org/abs/2605.26898v1)). Gate exits on test pass and pattern match
 - Multi-predicate or interacting patterns — Three predicates fit a 10-iteration probe budget; ten do not. FeedbackEval points to structured feedback as the safer default for richer patterns ([Dai et al., 2025](https://arxiv.org/abs/2504.06939v2))

@@ -1,7 +1,7 @@
 ---
-title: "Per-Surface Hook Matchers for Shell-Starting Tools"
+title: "Claude Code Hook Rules for Every Shell-Starting Tool (Per-Surface Hook Matchers)"
 term: "Per-Surface Hook Matchers"
-description: "A hook if condition holds one tool name, so every tool that can start a shell needs its own rule. Claude Code took 204 days to cover the third one."
+description: "A hook if condition holds one tool name, so every shell-starting tool needs a rule. Claude Code took 204 days to cover Monitor alongside Bash and PowerShell."
 tags:
   - pattern
   - agent-design
@@ -17,15 +17,15 @@ maturity: emerging
 status: current
 ---
 
-# Per-Surface Hook Matchers for Shell-Starting Tools
+# Claude Code Hook Rules for Every Shell-Starting Tool (Per-Surface Hook Matchers)
 
-> List every tool in your harness that can start a shell, then check each name against your hook rules.
+> List every shell-starting tool in your harness, then check each name against your hook rules.
 
-Three conditions decide whether this audit earns its afternoon. Your guard has to use a hook's `if` condition or a content-scoped permission rule, since those are the layers carrying a tool name. A handler that matches broadly and dispatches on `tool_name` inside its own script is not what either half of the 2.1.314 change touched. Your build has to be 2.1.314 or later. That is the release where a `Monitor(...)` condition starts matching Monitor's shell commands the way a `Bash(...)` one matches Bash's. And what you want has to be a block or a prompt rather than enforcement.
+Three conditions decide whether this audit applies. First, your guard must use a hook's `if` condition or a content-scoped permission rule, since those layers carry a tool name. Neither half of the 2.1.314 change touches a handler that matches broadly and dispatches on `tool_name` inside its script. Second, your Claude Code build must be 2.1.314 or later, the release where a `Monitor(...)` condition starts matching Monitor's shell commands the way `Bash(...)` matches Bash's. Third, your goal must be a block or prompt rather than enforcement.
 
 Where all three hold, the audit is one pass over `settings.json`. Claude Code's sandbox scope is the vendor's own enumeration of the surfaces: "Bash, PowerShell, and Monitor tool commands and their child processes" ([permissions reference](https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing)). Three names, and a rule naming one of them covers one of them.
 
-## The 2.1.314 change
+## What Claude Code 2.1.314 changed
 
 Claude Code 2.1.314 (October 30, 2026) records the gap and its repair in one release. The fix:
 
@@ -39,7 +39,7 @@ And the change:
 
 Read the fix line for what it says about the six months before it. A hook matching Bash did not run on the same command when Monitor started it, and nothing said so. That is the transferable part, whatever harness you run: a deny that does not fire and a deny that was never reached leave identical transcripts.
 
-## Why it works
+## Why name-scoped rules miss new tools
 
 A name-scoped control covers the names someone wrote. A capability-scoped control covers whatever reaches the capability.
 
@@ -58,7 +58,7 @@ Monitor shipped in 2.1.98 on April 9, 2026 ("Added Monitor tool for streaming ev
 
 The four rows and the 2.1.98 line all come from the [Claude Code changelog](https://code.claude.com/docs/en/changelog). The changelog names Monitor in more releases than these four. What the four share is that each had to be told the name. That is what a per-name coverage model gets you.
 
-## The powers are not equal
+## Monitor hooks cannot approve or rewrite
 
 The audit does not make the two surfaces behave alike. Monitor-matched hooks "can block or ask, but not approve or rewrite those commands" ([changelog 2.1.314](https://code.claude.com/docs/en/changelog#2-1-314)). Approve and rewrite are two documented `PreToolUse` outputs: `permissionDecision: "allow"`, and `updatedInput`, which "replaces a tool's arguments before it runs" ([hooks reference](https://code.claude.com/docs/en/hooks#pretooluse)).
 
@@ -91,7 +91,7 @@ A `curl` poll loop is a realistic Monitor script, which is the point of picking 
 
 Then test it, because the failure is quiet. Run the same command through each surface in one session and assert the hook fired on every one. A hook that does not run returns no decision and sends the model no feedback. A passing session proves nothing about the surfaces you did not exercise. The startup warning will not help: a deny or ask rule whose tool name matches no known tool "produces a startup warning to catch typos" ([permissions reference](https://code.claude.com/docs/en/permissions#permission-rule-syntax)). It catches a name matching no tool, never a tool matching no name.
 
-## When this backfires
+## When hook matcher audits backfire
 
 The strongest case against the audit is the vendor's, and it sits in both references the audit sends you to. On the hook side: "Because the `if` filter is best-effort, use the [permission system](https://code.claude.com/docs/en/permissions) rather than a hook to enforce a hard allow or deny" ([hooks reference](https://code.claude.com/docs/en/hooks)). On the permission side, a Bash rule "doesn't match the same program invoked in a different form, so a deny or ask rule covers the invocation Claude usually produces and isn't a security boundary around the program" — `Bash(curl *)` stops `curl https://example.com` and not `/usr/bin/curl https://example.com` ([permissions reference](https://code.claude.com/docs/en/permissions#what-a-bash-rule-doesnt-match)). A respelling beats that with no second tool involved.
 

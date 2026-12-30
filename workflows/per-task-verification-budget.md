@@ -1,7 +1,7 @@
 ---
-title: "Per-Task Verification Budget: Size the Task to Fit the Check"
+title: "Sizing Agent Tasks for Human Review (Per-Task Verification Budget)"
 term: "Per-Task Verification Budget"
-description: "Fix the human check on each agent task at 30 to 60 seconds, and let that number decide which tasks are small enough to enter the daily batch at all."
+description: "Admit agent tasks to the daily batch only if a human can verify each in 30 to 60 seconds. Give bigger tasks a separate thread."
 tags:
   - workflows
   - agent-design
@@ -17,19 +17,19 @@ maturity: emerging
 status: current
 ---
 
-# Per-Task Verification Budget: Size the Task to Fit the Check
+# Sizing Agent Tasks for Human Review (Per-Task Verification Budget)
 
-> A fixed 30-to-60-second check per agent task is a sizing rule: work that cannot be verified inside the budget does not enter the batch.
+> A fixed 30-to-60-second human review budget per agent task is a sizing rule: work that takes longer to verify stays outside the batch.
 
-Eivind Kjosbakken runs one daily Claude Code session against a ticket queue, and names the volume at which one session per task stops working: "you start having problems once you receive 50 to 100 tasks per day, where you obviously don't want to spin up that many separate coding sessions". His rule for the human end of it is a number: "I find that in most cases, it's worth just spending 30 seconds to 1 minute verifying the work for one task" ([Kjosbakken, Towards Data Science, 2026](https://towardsdatascience.com/how-to-effectively-solve-100-tasks-with-claude-code/)). As a review technique that says almost nothing. As an admission rule it says something exact. A task that cannot be checked inside a minute is not one of these tasks, and it leaves the batch for its own thread.
+Eivind Kjosbakken runs one daily Claude Code session against a ticket queue, and names the volume at which one session per task stops working: "you start having problems once you receive 50 to 100 tasks per day, where you obviously don't want to spin up that many separate coding sessions". His rule for human review is a number: "I find that in most cases, it's worth just spending 30 seconds to 1 minute verifying the work for one task" ([Kjosbakken, Towards Data Science, 2026](https://towardsdatascience.com/how-to-effectively-solve-100-tasks-with-claude-code/)). As a review technique that says almost nothing. As an admission rule it says something exact. A task that cannot be checked inside a minute leaves the batch for its own thread.
 
-## Why a fixed budget
+## Why set a fixed verification budget
 
 With no per-task figure the check inherits whatever attention is left after the queue, and the ticket records the same "verified" either way. A number makes the check schedulable and, more usefully, makes it refusable: you can tell when a task does not fit. [Verification capacity saturation](../verification/verification-capacity-saturation.md) sets out the response set once the checking station is genuinely the constraint, and a per-task budget is the intake-reduction lever in that set.
 
 Start from the observed floor rather than an ideal. In the AIDev dataset of agent-authored pull requests on GitHub, "most AI-generated PRs receive no review and, when reviewed, are largely dominated by AI agents rather than humans" ([Duma et al., arXiv:2605.02273v1](https://arxiv.org/abs/2605.02273v1)). That is a different population from one practitioner's ticket queue, and it is the population the practice competes against. Judge the budget against zero seconds, which is what most agent pull requests in that dataset get.
 
-## Three implementation layers
+## Three layers for per-task verification
 
 ```mermaid
 flowchart LR
@@ -54,13 +54,13 @@ Run the steps, decide, record. When the task does not fit, the answer is not a l
 
 The bound this places on task size is tighter than a minute sounds. In a 32-participant eye-tracking study, reviewers spent "an average time of 15 seconds" on a 6-line snippet, and on a 25-line one "an extra 15 seconds, a 60% increase" once the code was labeled as model-written — putting the unlabeled 25-line baseline at 25 seconds ([Khojah et al., arXiv:2606.26505v1](https://arxiv.org/abs/2606.26505v1)). Those are fixation times, and the authors say so: they "concern fixation time alone, not the full time spent on review". So 25 seconds for 25 lines is a floor, and the real ceiling on task size is tighter than the arithmetic below suggests, not looser. Opening the link, running the steps, and recording a verdict all come out of the same 60 seconds. Tens of lines of reading is the ceiling, and the fixation-time floor means it is an optimistic one.
 
-## Why it works
+## Why the fixed budget works
 
 The causal work happens on the producer side. Fixing the check time makes verification a service with a known duration, so the only free variable left is how much work each item carries, and task decomposition is what moves to fit it. That is why the budget and the handoff rule are the same rule stated twice.
 
 The budget is reachable at all because the report already paid the expensive part. Bird and Bacchelli's interview and survey study at Microsoft concluded that "code and change understanding is the key aspect of code reviewing" ([Bird and Bacchelli, ICSE 2013](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/)). A verbatim request plus an exact test link hands that understanding over, so the minute buys an executed check instead of an orientation.
 
-## When this backfires
+## When human review budgets backfire
 
 - A cheap machine check already covers the change. A test or a CI gate is independent of the producing agent, costs no attention per run, and re-runs on every future change. Spend the minute writing one instead.
 - The implementing agent authored the test steps. It chose what your minute checks, so you confirm what was built rather than what was asked. A separate reviewing agent or a gate the producer cannot tune against is the stronger arrangement.
@@ -71,7 +71,7 @@ The budget is reachable at all because the report already paid the expensive par
 
 The strongest case against the whole practice is broader than any of these. Monperrus argues that "the naive integration in which agents write code and humans remain the mandatory reviewers is a dead end because it neither provides meaningful assurance nor scales with AI-assisted throughput", and that agents meet the same objectives "at lower cost and higher throughput" ([Monperrus, arXiv:2606.13175v1](https://arxiv.org/abs/2606.13175v1)). If that holds, a fixed human budget is a linear cost against a day that does not grow. The defense is narrow. The budget covers behavior no cheap machine check reaches, and wherever such a check exists, the check wins.
 
-## Triggers and constraints
+## Daily session triggers and constraints
 
 The cycle runs on a human-initiated daily session rather than a schedule or a push event, because the budget is drawn against one person's attention and has to be started by that person. Three constraints bound it.
 

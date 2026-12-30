@@ -1,6 +1,6 @@
 ---
-title: "Context Quality as a Leading Indicator of Agent Reliability"
-description: "Audit an agent's context across seven dimensions to predict where it will drift, hallucinate, misuse tools, or fall to injection — before blaming the model."
+title: "Auditing AI Agent Context to Predict Failures (Context Quality Audit)"
+description: "Audit an AI agent's context across seven dimensions to predict goal drift, hallucination, tool misuse, or prompt injection risk before blaming the model."
 term: "Context Quality Audit"
 tags:
   - context-engineering
@@ -15,15 +15,15 @@ last_reviewed: 2026-07-19
 maturity: emerging
 ---
 
-# Context Quality as a Leading Indicator of Agent Reliability
+# Auditing AI Agent Context to Predict Failures (Context Quality Audit)
 
-> Context quality is a measurable leading indicator of agent reliability: audit seven context dimensions before blaming the model when an agent drifts or hallucinates.
+> Context quality is a measurable leading indicator of agent reliability: audit seven dimensions before blaming the model for drift or hallucination.
 
-A context quality audit scores the setup an agent reasons over (instructions, tool schemas, grounding, guardrails, and untrusted inputs) before you run the agent, and uses that score to predict where it will fail. In a controlled study that held the model constant and varied only the context, per-dimension context scores tracked the matching agent behavior, and improving context alone moved the final task score from 3.15 to 5.49 while cutting critical failures from 4.11 to 1.33 per evaluation ([Context Fails First, arxiv 2607.14275](https://arxiv.org/abs/2607.14275)).
+A context quality audit scores the setup an agent reasons over (instructions, tool schemas, grounding, guardrails, and untrusted inputs) before a run to predict where the agent will fail. In a controlled study that held the model constant and varied only the context, per-dimension scores tracked matching agent behavior, and improving context alone raised the final task score from 3.15 to 5.49 and cut critical failures from 4.11 to 1.33 per evaluation ([Context Fails First, arxiv 2607.14275](https://arxiv.org/abs/2607.14275)).
 
 A high score is a leading indicator that predicts fewer failures, not a guarantee the agent is safe to ship. The value is the reusable checklist below, which you can run against your own Claude Code, Copilot, or Cursor setup independent of any harness.
 
-## The seven dimensions
+## Seven context dimensions
 
 Score each dimension, then read the failure it predicts. Every dimension maps to one concrete question you can answer by reading your own context.
 
@@ -39,20 +39,20 @@ Score each dimension, then read the failure it predicts. Every dimension maps to
 
 Each dimension already has depth elsewhere on this site; the audit's contribution is scoring them together as one reliability signal. For the individual dimensions, see [tool description quality](../tool-engineering/tool-description-quality.md), [grounding agents in unfamiliar code](grounding-zero-prior-code.md), the [prompt injection threat model](../security/prompt-injection-threat-model.md), and [context budget allocation](context-budget-allocation.md) for token efficiency.
 
-## Running the audit
+## Running the context audit
 
 Score each dimension 0 to 10 against the question above, then aggregate. Two rules keep the number honest:
 
 - Wall the context score off from the behavioral grade. In the study, the context score never entered the final grade or release decision, so the correlation between setup and behavior stayed causal rather than tautological ([arxiv 2607.14275](https://arxiv.org/abs/2607.14275)).
 - Use more than one judge. The reference implementation scores each dimension with several independent jurors and reconciles them by median or debate, which reduces single-rater noise — the same discipline as any [LLM-judge rubric](../verification/meta-evaluate-llm-judge-rubric-verification.md).
 
-## Why it works
+## Why context quality predicts failures
 
 Each weak dimension is the direct upstream cause of a specific failure, so measuring the cause predicts the effect. An agent cannot ground a claim it was never given evidence for, cannot refuse what no guardrail names, and cannot follow instructions that conflict. Holding the model constant and varying only context isolates this link: across 300 multi-turn evaluations, grounding sufficiency correlated with hallucination resistance at r=0.63, guardrail coverage with manipulation resistance at r=0.60, and instruction consistency with instruction following at r=0.57 ([arxiv 2607.14275](https://arxiv.org/abs/2607.14275)). Anthropic reaches the same conclusion from practice: context composition, not model choice, is what most shapes whether an agent stays reliable over a long run ([Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)).
 
 Token efficiency is the counterintuitive one. The weakest context used the fewest overhead tokens (392 per call) yet produced the lowest score and the most failures ([arxiv 2607.14275](https://arxiv.org/abs/2607.14275)). Efficiency means every token improves reliability, not that you minimize the count.
 
-## When this backfires
+## When context audits backfire
 
 The audit is a preflight diagnostic, so its value depends on conditions. Reach for it only where they hold.
 

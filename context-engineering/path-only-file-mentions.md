@@ -61,3 +61,4 @@ Anthropic declines to settle the choice in general: "the most effective agents m
 - [Prompt Caching: Architectural Discipline for Agents](prompt-caching-architectural-discipline.md) — why the repeat cost of a resident mention is smaller than it looks
 - [Discoverable vs Non-Discoverable Context for Agents](discoverable-vs-nondiscoverable-context.md) — the test for what belongs in context up front
 - [@import Composition Pattern for Agent Instruction Files](../instructions/import-composition-pattern.md) — the other `@path` surface, expanded at session start rather than per prompt
+- [Claude Code @-Mentions of Symlinks That Leave the Project](../security/at-mention-symlink-attachments.md) — the separate 2.1.354 change that leaves some symlinks leading outside the project out of `@` mentions

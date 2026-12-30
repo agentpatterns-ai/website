@@ -1,7 +1,7 @@
 ---
-title: "The Agent Escalation Ladder Priced in Energy and Latency"
+title: "Multi-Agent Energy and Latency on Self-Hosted Models (Agent Escalation Ladder)"
 term: "Agent Escalation Ladder"
-description: "On self-hosted open-weight models one agent costs 1.20x a direct call's energy, two 3.06x and four 6.36x, while accuracy stays flat on four of five tasks."
+description: "In one study of self-hosted open-weight models, one agent averaged 1.20x direct-call energy, two 3.06x, four 6.36x (6.07x latency). Accuracy differed significantly on one of five tasks."
 tags:
   - agent-design
   - cost-performance
@@ -15,15 +15,15 @@ last_reviewed: 2026-10-06
 maturity: emerging
 ---
 
-# The Agent Escalation Ladder Priced in Energy and Latency
+# Multi-Agent Energy and Latency on Self-Hosted Models (Agent Escalation Ladder)
 
-> On self-hosted open-weight models, one agent costs 1.20x a direct call's energy, two 3.06x, four 6.36x, with accuracy flat on four of five tasks.
+> On self-hosted open-weight models, one agent averaged 1.20x direct-call energy, two 3.06x, four 6.36x, with significant accuracy differences on one of five tasks.
 
-The rungs between a stateless model call and a four-agent workflow carry separate prices. Astekin and colleagues metered 1,840 runs across five software engineering tasks, six open-weight models, two prompt strategies and three hardware platforms ([Astekin et al., 2026](https://arxiv.org/abs/2610.03010v1)). The runs used about 651.7 kWh in total. Averaged over all of it, one agent consumes 1.20x the energy of a direct stateless query and runs 1.23x as long. Two agents reach 3.06x and 3.32x. Four reach 6.36x and 6.07x. The worst individual task-hardware pair reached 160x. Log parsing on the mid-range workstation took 50,186 seconds under four agents against 313 seconds direct.
+The rungs between a stateless model call and a four-agent workflow carry separate prices. Astekin and colleagues metered 1,840 runs across five software engineering tasks, six open-weight models, two prompt strategies and three hardware platforms ([Astekin et al., 2026](https://arxiv.org/abs/2610.03010v1)). Those runs totaled about 651.7 kWh. Averaged overall, one agent uses 1.20x the energy and 1.23x the runtime of a direct stateless query. Two agents reach 3.06x and 3.32x. Four reach 6.36x and 6.07x. The worst task-hardware pair reached 160x. Log parsing on the mid-range workstation took 50,186 seconds under four agents against 313 seconds direct.
 
 Those prices hold inside one envelope. The models are 4B to 20B open-weight. They are served locally through Ollama at a 4096-token context with temperature fixed at 0, and they answer single-pass prompts over curated benchmark items. Repository-scale and tool-augmented tasks are named as future work rather than measured. The authors mark the boundary themselves: "The results may not generalize to tasks such as code review, test generation, repository-level maintenance, or autonomous development". Read the ladder as a cost curve for self-hosted inference on single-pass work rather than a verdict on agent topology generally.
 
-## What each rung buys
+## Accuracy and energy by agent count
 
 Accuracy does not climb with the price. The direct call has the highest mean score on four of the five tasks: code generation, technical debt detection, log parsing and log analysis. Four agents lead on one, vulnerability detection, at 55.4% F1 against 49.7% for the direct call ([Astekin et al., 2026](https://arxiv.org/abs/2610.03010v1)).
 
@@ -31,13 +31,13 @@ The asymmetry runs deeper than the means. Energy differs significantly by agenti
 
 That makes a frontier the evidence standard, since a win on the accuracy axis alone can still fail a multi-objective comparison. Here the only such win did.
 
-## Why it works
+## Why multi-agent costs multiply
 
 The study decomposes multi-agent latency into three parts: model loading, orchestration overhead, then inference for every agent involved ([Astekin et al., 2026](https://arxiv.org/abs/2610.03010v1)). Each added agent contributes its own token generation on top of the messages the agents exchange. A coordination round therefore multiplies the work rather than adding to it. On a local GPU that multiplier is the whole cost, because "local inference on the same hardware draws roughly constant power". Energy and wall-clock correlate at r=0.987 in log-log space. The paper reports savings on the two as largely co-achieved: "a configuration change that reduces one will almost always reduce the other".
 
 Every extra round costs its multiple whatever the task is. It pays only when it supplies information the first pass lacked. The cost is structural, the benefit contingent. Hardware adds to that: on the hardware-balanced subset accuracy varies by under 3 percentage points across the three platforms, while platform latency differences grow from about 2-3x for the direct call to about 3.4x for four agents.
 
-## Try the cheaper levers first
+## Prompt and model choice first
 
 Prompt and model choice moved these tasks further than topology did. Few-shot prompting took log-parsing accuracy from 3.4% to 54.3% and cut energy by 24% to 41% at the same time. Model choice swung log-parsing latency by up to 136.5x between two open-weight models ([Astekin et al., 2026](https://arxiv.org/abs/2610.03010v1)). Neither lever points the same way on every task: few-shot examples made code generation worse, 92.7% against 97.3% zero-shot.
 

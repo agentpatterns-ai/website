@@ -1,7 +1,7 @@
 ---
-title: "Review-Then-Implement Loop for AI Agent Development"
+title: "Coding Agent Fixes for AI Code Review (Review-Then-Implement Loop)"
 term: "Review-Then-Implement Loop"
-description: "Close the loop between AI code review and code generation: the reviewer identifies issues, a coding agent implements fixes, and a human reviews the result."
+description: "AI code review identifies issues, a coding agent implements mechanical fixes in GitHub Copilot, Claude Code, or other tools, and a human reviews the result."
 tags:
   - testing-verification
   - agent-design
@@ -15,14 +15,14 @@ last_reviewed: 2026-06-13
 maturity: established
 ---
 
-# Review-Then-Implement Loop for AI Agent Development
+# Coding Agent Fixes for AI Code Review (Review-Then-Implement Loop)
 
-> Close the loop between AI code review and code generation: a reviewer identifies issues, a coding agent implements fixes, and a human reviews the result.
+> AI code review identifies issues, a coding agent implements mechanical fixes, and a human reviews the result.
 
 !!! info "Also known as"
     Agent Self-Review Loop, Agent Review Loops
 
-## The pattern
+## How the loop works
 
 Traditional code review produces feedback you act on by hand: read the comment, understand the issue, write the fix, push again, wait for re-review. The review-then-implement loop collapses this cycle. It connects the reviewer directly to a coding agent that implements the suggested fix.
 
@@ -38,7 +38,7 @@ graph TD
     G -->|Needs changes| B
 ```
 
-## How GitHub implements this
+## GitHub Copilot code review workflow
 
 GitHub Copilot code review includes a **Fix with Copilot** button that bridges review and implementation. The [Copilot code review workflow](https://docs.github.com/copilot/using-github-copilot/code-review/using-copilot-code-review) runs as follows:
 
@@ -62,7 +62,7 @@ The pattern works best for mechanical fixes. It applies to review feedback that 
 
 Architectural feedback (for example, "this should be split into two services" or "consider an event-driven approach here") requires human judgment. The pattern's value comes from recognizing this boundary and automating only the mechanical side.
 
-## Building the pattern in other tools
+## Building the loop outside GitHub
 
 You can build the same loop for agents outside GitHub's integrated tooling:
 
@@ -73,7 +73,7 @@ You can build the same loop for agents outside GitHub's integrated tooling:
 
 Cap automated fix attempts at one pass. If the coding agent's fix does not resolve the finding cleanly (tests fail, or new issues appear), escalate to human review rather than looping. Each extra automated pass risks new issues while masking the original. The cost of a wrong fix compounds faster than the benefit of avoiding a human review.
 
-## The CLI-flag variant: in-process auto-fix
+## CLI-flag variant: in-process auto-fix
 
 The dialog-mediated loop above keeps review and apply on separate surfaces. A tighter variant collapses them: the same agent run that scores the diff also writes the corrected version. Claude Code's `/code-review --fix` ships this shape at the CLI-tool tier. The flag "also asks Claude to apply the findings to your working tree after the review" ([Review locally with /code-review](https://code.claude.com/docs/en/code-review-local)). Which findings it applies depends on the model. Claude Code 2.1.328 changed `/code-review` "on most models to report only bugs and CLAUDE.md violations; run /simplify for reuse, simplification and efficiency cleanups" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The local-review page adds that "Depending on your model and effort level, the review also covers reuse, simplification, and efficiency cleanups" ([Review locally with /code-review](https://code.claude.com/docs/en/code-review-local)). Neither source names the models. `/simplify` is the cleanup-only sibling. Four review agents cover reuse of existing helpers, simplification, efficiency, and whether the change is at the right level of abstraction, and "The review doesn't look for correctness bugs" ([Commands](https://code.claude.com/docs/en/commands)). The architectural move mirrors `cargo clippy --fix` for compiler-class lints ([Clippy usage docs](https://doc.rust-lang.org/stable/clippy/usage.html)) and LSP code actions for editor-tier refactors via `codeAction/resolve` ([LSP 3.17 specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/)).
 
@@ -85,7 +85,7 @@ Because there is no separate dispatch surface, three pre-conditions are load-bea
 
 The load-bearing claim is not the keystroke saving but that review and apply can share state safely: the rubric's confidence on a finding transfers without re-inspection to confidence on the patch. This is the same amortization argument behind [Batched Suggestion Application](batched-suggestion-application.md), applied one tier higher: there the batch is the unit of human adjudication; here the rubric is. Idempotency is the rollback proxy: re-running `--fix` on a clean tree must be a no-op, otherwise the rubric is not stable enough to trust. Two runs against the same diff that produce different patches mean "the fix" is not a reproducible artifact unless the model and rubric are pinned.
 
-## The cloud-agent variant: direct-apply review comments
+## Cloud-agent variant: direct-apply review comments
 
 A third variant sits between the dialog loop and the CLI flag: the maintainer classifies agent-eligible comments and a cloud agent pushes one fix commit back to the existing PR branch, then re-requests review. GitHub shipped it on 2026-05-19 by renaming "Implement suggestion" to "Fix with Copilot" and adding a pre-action dialog with three controls: apply directly to the PR or open a new PR targeting the branch, model selection, and optional steering instructions ([GitHub Changelog, 19 May 2026](https://github.blog/changelog/2026-05-19-easily-apply-copilot-code-review-feedback-with-copilot-cloud-agent)). "Fix batch with Copilot" in the PR Overview comment dispatches a tick-selected set of review comments in one cloud agent run.
 

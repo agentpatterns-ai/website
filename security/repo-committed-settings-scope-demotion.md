@@ -1,7 +1,7 @@
 ---
-title: "Scope Demotion for Repository-Committed Settings"
+title: "Ignored Project Settings Keys in Claude Code (Scope Demotion)"
 term: "Scope Demotion"
-description: "A repository's settings file may not widen a session. Capability-enabling and limit-relaxing keys are honored only from shell, user, or managed scope, and the settings reference publishes the answer per key."
+description: "Claude Code ignores capability-enabling and limit-relaxing values in a repository's .claude/settings.json; only shell, user, or managed scope honors them."
 tags:
   - security
   - claude
@@ -17,13 +17,13 @@ status: current
 maturity: adopted
 ---
 
-# Scope Demotion for Repository-Committed Settings
+# Ignored Project Settings Keys in Claude Code (Scope Demotion)
 
-> A settings key that grants a capability is honored only from shell, user, or managed scope, not from a repository's committed file.
+> Claude Code honors capability-enabling values only from shell, user, or managed scope and ignores them in a repository's committed file.
 
-Claude Code resolves a settings key by direction as well as by scope. A value in `.claude/settings.json` that restricts the session can apply, sometimes over managed settings. A value in the same file that grants a capability or relaxes a limit is dropped. The rule is dependable for that capability and limit-relaxing class. Each key's reference entry states the answer, so read its Scope field rather than deduce one from the precedence stack.
+Claude Code resolves each settings key by direction and scope. A value in `.claude/settings.json` that restricts the session can apply, sometimes over managed settings; one that grants a capability or relaxes a limit is dropped. The rule is dependable for that capability and limit-relaxing class. Each key's settings reference entry states the answer, so read its Scope field rather than deduce one from the precedence stack.
 
-## Where the rule applies
+## Where scope demotion applies
 
 The settings reference gives the condition in one sentence: "Project and local settings can't set variables that a checked-out repository shouldn't control; set those in your shell, user settings, or managed settings instead" ([ignored `env` variables](https://code.claude.com/docs/en/settings-reference#variables-claude-code-ignores-in-env)).
 
@@ -46,19 +46,19 @@ Release 2.1.282 carried the rule a layer down as well. On Windows and WSL, an ad
 
 An ignored telemetry variable is reported rather than dropped silently. That release also added "a startup notice, and `/status` and `claude doctor` entries, listing telemetry variables in a project's settings files that were ignored or that turned telemetry off" ([2.1.282](https://code.claude.com/docs/en/changelog#2-1-282)).
 
-## Why it works
+## Why scope demotion works
 
 A repository-committed settings file arrives by the same route as the code, through a clone or a pull request. Nothing reviews it between the commit and the behavior change. Claude Code "watches your settings files and reloads them when they change, so it applies most edits to the running session without a restart" ([when edits take effect](https://code.claude.com/docs/en/settings#when-edits-take-effect)), so a pulled branch reaches a session already in progress. The check sits in the config loader rather than in the model's context, which is why it holds where prose in the same file does not (see [Enforced Versus Advisory Controls](enforced-versus-advisory-controls.md)).
 
 Direction decides the outcome because a value that only narrows a session gives an attacker nothing. Claude Code honors that half from scopes that otherwise lose: "For a few keys whose values restrict a session, Claude Code honors a restrictive value from a scope that otherwise couldn't override managed settings" ([settings precedence](https://code.claude.com/docs/en/settings#exceptions-to-managed-settings-precedence)). `remoteControlAtStartup` carries both halves in one row. A `false` in `.claude/settings.json` is "Honored even when a managed source sets `true`; a project or local `true` is ignored". Same key, same file, opposite answers.
 
-## Where the split is not clean
+## Exceptions to the direction rule
 
 Not every demoted key grants anything. `spellcheck`, `vimInsertModeRemaps`, `bashEditDiffEnabled`, and `desktopSessionCleanupPeriodDays` sit at `User or managed` alongside the sandbox keys, and none of them widens a limit. `CLAUDE_CODE_DISABLE_ATTACHMENTS` left project scope in both directions although setting it restricts the session. For `useAutoModeDuringPlan`, `syncClaudeAiSkills`, and `syncClaudeAiPlugins`, the exceptions table honors `false` from `.claude/settings.local.json` and records that "a `false` in `.claude/settings.json` is ignored" ([settings precedence](https://code.claude.com/docs/en/settings#exceptions-to-managed-settings-precedence)). A restrictive project value loses for those three.
 
 The `env` group is also coarser than the boundary it defends. It drops a variable from `.claude/settings.local.json`, a file that the docs describe this way: Claude Code "keeps it out of git when it creates the file" ([settings files](https://code.claude.com/docs/en/settings#settings-files-and-who-they-affect)), so moving a demoted key there does not get it back.
 
-## When this backfires
+## When scope demotion backfires
 
 - Headless runs lose the audit surface. "A non-interactive run with `-p` or an Agent SDK session shows no notice, so check that your collector still receives data after you upgrade" ([settings reference](https://code.claude.com/docs/en/settings-reference#variables-claude-code-ignores-in-env)). A CI job whose repository settings enabled export stops reporting with nothing saying so.
 - A shared exemption stops being recordable in the repository. A build step that needs an unsandboxed command now depends on each developer's user settings or a `--settings` file.

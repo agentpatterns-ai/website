@@ -183,6 +183,7 @@ nav:
       - administrative-effort-ceilings.md
       - agent-circuit-breaker.md
       - agent-client-admission-control.md
+      - durable-shared-rate-limits.md
       - agent-gated-pager-escalation.md
       - agent-escalation-ladder-energy.md
       - caller-actionable-error-steps.md
@@ -207,6 +208,7 @@ nav:
       - container-operational-contracts-agent-state.md
       - sizing-coding-agent-containers.md
       - durable-turn-log-crash-recovery.md
+      - interrupted-tool-call-reporting.md
       - effective-feedback-compute.md
       - effort-as-verification-dial.md
       - enforced-stop-on-useless-results.md

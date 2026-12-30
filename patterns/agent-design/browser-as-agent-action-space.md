@@ -1,7 +1,7 @@
 ---
-title: "Browser as Agent Action Space"
+title: "Agent-Driven Browser Tool Loop Design (Browser as Agent Action Space)"
 term: "Browser Action Space"
-description: "Design an agent-driven browser tool loop — element-addressed actions, signal-triggered observation, and per-step assertions — but only when control flow genuinely depends on what the page returns."
+description: "Use element refs, signal-triggered observation, and per-step assertions in an agent browser tool loop only when control flow depends on what the page returns."
 aliases:
   - agent-driven browser tool loop
   - browser action space design
@@ -15,15 +15,15 @@ last_reviewed: 2026-11-03
 maturity: adopted
 ---
 
-# Browser as Agent Action Space
+# Agent-Driven Browser Tool Loop Design (Browser as Agent Action Space)
 
-> A browser the agent drives is a stateful action space: every step can fail silently, drift, or blow the observation budget.
+> An agent-driven browser is a stateful action space: steps can fail silently, drift, or blow the observation budget.
 
-Give an agent a browser it drives only when the task's control flow genuinely depends on what the page returns. That condition excludes most web automation. An analysis of all 860 WebArena tasks found 81.28% completable "with a purely programmatic plan, without any runtime LLM subroutine", and none requiring runtime replanning ([Piet et al., arXiv:2605.14290](https://arxiv.org/abs/2605.14290v1)). Where a script expresses the task, write the script. It is deterministic and reviewable in a diff. It also bounds what untrusted content can do: page text "may influence values or branches inside a predefined execution graph, but it cannot redefine the user task."
+Give an agent a driven browser only when control flow genuinely depends on what the page returns. That excludes most web automation. An analysis of all 860 WebArena tasks found 81.28% completable "with a purely programmatic plan, without any runtime LLM subroutine", and none requiring runtime replanning ([Piet et al., arXiv:2605.14290](https://arxiv.org/abs/2605.14290v1)). Where a script expresses the task, write one. It is deterministic and reviewable in a diff. It also bounds untrusted content: page text "may influence values or branches inside a predefined execution graph, but it cannot redefine the user task."
 
 Past that gate, the browser becomes an action space rather than a document. Three design decisions carry it.
 
-## Keep the action vocabulary element-addressed
+## Use element-addressed browser actions
 
 Expose actions that name a target rather than estimate a position. [Playwright MCP](https://playwright.dev/mcp/snapshots) returns an accessibility snapshot in which every interactive element carries a reference id. Its interaction tools — `browser_click`, `browser_hover`, `browser_drag`, `browser_select_option` — each take that `ref` instead of coordinates ([interaction tools](https://playwright.dev/mcp/tools/interaction)).
 
@@ -31,7 +31,7 @@ Refs expire. They are "stable within a single snapshot" and "valid until the nex
 
 The choice is not vendor-specific. Browser Use takes the same element-addressed approach, limiting its action space to a Playwright-controlled browser with a DOM-aware action vocabulary ([agentic framework landscape](../../frameworks/agentic-framework-landscape.md)). See LangChain's [Browser Use in Managed Deep Agents](https://www.langchain.com/blog/browser-use-in-managed-deep-agents) for one vendor's account of browser use inside a managed agent product.
 
-## Budget observations by signal, not by step
+## Budget page observations by signal
 
 Re-observing the whole page after every action is what exhausts a long-horizon run. Web agents "ingest raw DOM and accessibility trees — routinely tens of thousands of tokens — at every action step, causing progressive context degradation that erodes reasoning well before tasks complete" ([Gaur and Lane, arXiv:2606.06708](https://arxiv.org/abs/2606.06708v2)). That runs 20,000 to 80,000 tokens per step, with WorkArena pages reaching 40,000 to 500,000.
 
@@ -43,13 +43,13 @@ The characteristic long-horizon failure is silent divergence, not a visible erro
 
 Make the check a tool call with its own pass or fail result, not a prose instruction the model may skip. Playwright MCP ships assertion primitives for this: `browser_verify_element_visible`, `browser_verify_text_visible`, and `browser_verify_list_visible` ([testing and assertions](https://playwright.dev/mcp/tools/assertions)). Assert against the structured snapshot rather than a screenshot, the same trade-off that governs [making observability legible to agents](../../observability/observability-legible-to-agents.md).
 
-## Why it works
+## Why element refs and assertions work
 
 Element refs remove an estimation step. The model names a symbol instead of guessing a pixel. Playwright's own comparison records ref targeting as exact and deterministic, against coordinates that are approximate and break on layout change, at roughly 200 to 400 tokens per snapshot versus 3,000 to 5,000 for a screenshot ([Playwright MCP snapshots](https://playwright.dev/mcp/snapshots)). Removing the estimate removes the error class where a click resolves but lands on the wrong target.
 
 Assertions change when a failure becomes observable. The same study notes that planning and interaction errors "often arise early, propagate through downstream actions, and can convert recoverable local mistakes into irreversible trajectory-level failures" ([arXiv:2604.11978](https://arxiv.org/abs/2604.11978v1)). An assertion moves detection to the step that caused the divergence. The failure mode is measured; the size of the improvement from asserting is not.
 
-## When this backfires
+## When browser tool loops backfire
 
 - The task is expressible as a fixed plan. The loop then pays injection surface, latency, and per-step tokens for adaptivity it never exercises — the case for 81.28% of measured WebArena tasks ([arXiv:2605.14290](https://arxiv.org/abs/2605.14290v1)).
 - The page encodes state visually. Accessibility trees carry roles and names, not rendering, so canvas apps and charts push you back to screenshots and coordinates ([vision mode](https://playwright.dev/mcp/vision-mode)).

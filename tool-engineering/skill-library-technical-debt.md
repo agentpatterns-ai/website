@@ -1,7 +1,7 @@
 ---
-title: "Skill Library Technical Debt: Library-Time Maintenance for Agent Skills"
+title: "Maintaining Agent Skill Libraries (Skill Library Technical Debt)"
 term: "Skill Library Technical Debt"
-description: "Skill libraries accumulate library-level defects that no single-skill eval catches. Treat the library as a software ecosystem with typed debt signatures, mechanical detectors, and named maintenance actions."
+description: "Typed skill contracts and mechanical detectors catch redundant clones, stale skills, missing validators, and type mismatches that single-skill evals miss."
 tags:
   - tool-engineering
   - agent-design
@@ -16,21 +16,21 @@ last_reviewed: 2026-06-03
 maturity: emerging
 ---
 
-# Skill Library Technical Debt
+# Maintaining Agent Skill Libraries (Skill Library Technical Debt)
 
-> Skill libraries accumulate defects no single-skill eval catches: redundant clones, missing validators, type mismatches. Repair at library time with typed signals and named actions.
+> Typed signals and named library-time actions repair skill library defects no single-skill eval catches: redundant clones, missing validators, and type mismatches.
 
-Per-skill evals catch defects that break one skill. They miss interaction defects: overlapping descriptions misroute retrieval, mismatched types break composition, stale skills produce broken output. The SkillOps paper names this skill technical debt: library-level defects that degrade retrieval, composition, and execution even when each skill passes its eval. [Source: [SkillOps: Managing LLM Agent Skill Libraries as Self-Maintaining Software Ecosystems](https://arxiv.org/abs/2605.13716)]
+Per-skill evals catch local defects. They miss interaction defects: overlapping descriptions misroute retrieval, mismatched types break composition, and stale skills produce broken output. SkillOps names this skill technical debt: library-level defects that degrade retrieval, composition, and execution even when each skill passes its eval. [Source: [SkillOps: Managing LLM Agent Skill Libraries as Self-Maintaining Software Ecosystems](https://arxiv.org/abs/2605.13716)]
 
-## Why task-time repair is not enough
+## Why task-time repair misses library defects
 
 Most frameworks repair at task time: a failing skill triggers the next session to pick another or rewrite it; the library stays untouched. Defects that never surface as failures — two skills selectable for one intent, an obsolete skill, a validator that always passes — persist until they produce a confidently wrong output. The signal is structural; only library-time inspection sees it. [Source: [SkillOps arxiv:2605.13716](https://arxiv.org/abs/2605.13716)]
 
-## Typed skill contracts as the inspection surface
+## Typed skill contracts
 
 Mechanical detection requires typed signals. SkillOps models each skill as `(P, O, A, V, F)`: precondition, operation, artifact, validator, failure modes. Skills sit in a hierarchical graph, so cross-skill relationships — type compatibility, supersession, redundancy — are inspectable without running the agent. [Source: [SkillOps arxiv:2605.13716](https://arxiv.org/abs/2605.13716)]
 
-## Six debt patterns and their signals
+## Six debt patterns, signals, and actions
 
 SkillOps enumerates six debt patterns and the signal each produces. They generalize beyond the benchmark — each names a defect class real libraries accrue. [Source: [SkillOps arxiv:2605.13716](https://arxiv.org/abs/2605.13716)]
 
@@ -56,7 +56,7 @@ SkillOps groups detectors under four library-health dimensions: [Source: [SkillO
 
 Each dimension answers a different question; running only one leaves a coverage gap, like the one [Skill Library Refinement Loops](../workflows/skill-library-refinement-loops.md) describes for feedback.
 
-## Library-time vs task-time
+## Library-time vs task-time repair
 
 ```mermaid
 graph LR
@@ -74,13 +74,13 @@ graph LR
 
 The rule-based variant runs detectors with "nearly zero library-time LLM calls" — body-hash diffs, type-graph walks, log queries. Only `repair` may invoke an LLM, on the failing skill, so maintenance cost decouples from task volume. [Source: [SkillOps arxiv:2605.13716](https://arxiv.org/abs/2605.13716)]
 
-## Reported results
+## SkillOps ALFWorld results
 
 On ALFWorld (185 instances, three seeds), SkillOps reaches 79.5% standalone success, +8.8 points over the strongest baseline. As a plug-in it adds +0.68 to +2.90 points; at a 2000-skill library it held 80.5% while baselines degraded. [Source: [SkillOps arxiv:2605.13716](https://arxiv.org/abs/2605.13716v1)]
 
 Those gains are method-conditional. The paper finds retrieval-only agents benefit most, LLM-planning agents stay flat, and self-repairing agents may conflict with external maintenance: when a honing loop like SkillWeaver would recover a degraded skill at execution, library-time maintenance may retire that candidate first, so the strategies fight. Library-time repair is not strictly superior — match the maintenance layer to how the agent recovers. [Source: [SkillOps arxiv:2605.13716](https://arxiv.org/abs/2605.13716)]
 
-## When this backfires
+## When library-time maintenance backfires
 
 - Small libraries (under about 20 skills) — the lifecycle ceiling in [Skill Library Evolution](skill-library-evolution.md) applies: detection costs more than the defects it catches.
 - Prose-only skill files — Anthropic-style `SKILL.md` skills carry semantic descriptions, not typed `(P, O, A, V, F)` contracts, so detection collapses to body-hash dedup. [Source: [Anthropic SKILL.md format](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)]

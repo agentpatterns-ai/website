@@ -150,6 +150,7 @@ nav:
       - black-box-test-case-selection.md
       - per-change-deploy-monitors.md
       - harness-change-belief-check.md
+      - per-task-type-change-gate.md
       - shadow-production-traffic-migration-verifier.md
   - "Eval-Driven Development":
       - agent-eval-readiness-gate.md
@@ -198,6 +199,7 @@ nav:
       - claim-to-evidence-trace-graphs.md
       - claim-obligation-certificates.md
       - check-agent-work-reports-against-records.md
+      - check-agent-incident-records-against-logs.md
       - excess-access-failure-modes-current-models.md
       - post-merge-fix-signals-agent-merges.md
       - named-check-over-evaluation-confidence.md

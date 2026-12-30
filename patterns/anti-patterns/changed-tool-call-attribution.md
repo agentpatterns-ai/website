@@ -1,7 +1,7 @@
 ---
-title: "Attributing a Changed Tool Call to the Model (Intent-Execution Correspondence)"
+title: "Blaming the Model for Rewritten Shell Commands (Intent-Execution Correspondence)"
 term: "Intent-Execution Correspondence"
-description: "A hop between the model and the shell can rewrite a correct command. The trajectory holds only the text the model sent, so the failure gets filed against the model."
+description: "A hop between the model and the shell can rewrite a correct tool call before execution. A judge who sees only the sent command can blame the model."
 tags:
   - anti-pattern
   - tool-agnostic
@@ -15,25 +15,25 @@ last_reviewed: 2026-12-13
 maturity: emerging
 ---
 
-# Attributing a Changed Tool Call to the Model (Intent-Execution Correspondence)
+# Blaming the Model for Rewritten Shell Commands (Intent-Execution Correspondence)
 
-> A hop between the model and the shell can rewrite a correct command, and the trajectory holds only the text the model sent.
+> A hop between the model and shell can rewrite a correct command while the trajectory holds only the sent text.
 
-One condition decides whether this applies to you. A command passed to a non-interactive shell as a single argument arrives as written: on Linux, Yang et al. recorded no change across "all 1,779 calls of 4 harnesses, 4,012 calls of 9 developers, and 161,214 held-out Codex calls" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Calls change where something handles the text first: a Windows host wrapper, a layer typing into an interactive shell, a harness that splits and rejoins the command, or `/bin/sh` resolving to dash ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)).
+A command passed to a non-interactive shell as one argument arrives as written: on Linux, Yang et al. recorded no change across "all 1,779 calls of 4 harnesses, 4,012 calls of 9 developers, and 161,214 held-out Codex calls" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Calls change where something handles the text first: a Windows host wrapper, a layer typing into an interactive shell, a harness that splits and rejoins commands, or `/bin/sh` resolving to dash ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)).
 
-## The trap
+## How rewritten commands cause model misattribution
 
 Where that condition holds, the harness rewrites correct commands and the tool result says nothing. Through Claude Code's Bash launch on Windows, "12.0% of the 7,491 exposed Bash calls change", where exposed means a heredoc, a backslash pair, or at least 1,000 characters ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The wrapper merges backslash pairs, and "the wrong action runs without any reported error for 535 of the 663 such calls that ran before IntAct" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Anthropic's tracker carries the mechanism as [anthropics/claude-code#85856](https://github.com/anthropics/claude-code/issues/85856), still open on 2026-12-13. The 2.1.340 changelog entry reads "Windows: Changed how Bash commands treat backslashes, to match Git Bash" ([changelog](https://code.claude.com/docs/en/changelog#2-1-340)), and one user measured backslashes arriving intact on 2.1.345 and 2.1.346 ([comment](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7644710557)). The paper does not name the Claude Code build it replayed, so read its Windows figures as a measure of the halving path, not of a current install. A hook that works around the halving by doubling backslashes becomes the fault after that change: see [Rewriting Workaround Hooks That Outlive the Bug They Cover](stale-input-rewriting-workaround-hooks.md).
 
 Misattribution is what costs you engineering time. A judge reading the trajectory sees the agent's command and an error naming that command, so it files the failure against the model. On 102 human-labeled production failures, 56 of them caused by the path, "the all-at-once judge attributes 97 of the 102 failures to the LLM" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The agent misreads its own run the same way, reporting 665 of 949 failed runs as completed, "a false-confirmation rate of 70.1%" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)).
 
-## Why it works
+## Why unparsed channels and re-parsing work
 
 A hop changes a call by parsing its text, so more escaping cannot fix it. "More quotes or escapes only move the change to the next parse, whereas an unparsed channel leaves the hop nothing to change" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The repair is therefore a change of channel: a file the shell sources, an argument vector, or standard input. The paper's Claude Code mod sources a file for any command over 200 characters or carrying a heredoc or backslash pair, at a median 4 ms per call ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). The bug reporter does the same by hand with the Write tool.
 
 Fixing the attribution needs no new tooling. Re-parse the text you sent, with execution disabled, using the interpreter that receives it: "Text that does not parse was incorrect when emitted, a generation error" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Text that parses and still errors points at the path, not the model.
 
-## When this backfires
+## When channel or prompt fixes backfire
 
 - Your harness hands the command to a non-interactive shell as one argument. That is the measured zero-change case, so hardening the channel buys nothing.
 - The call is not exposed: no heredoc, no backslash pair, under 1,000 characters. Of those calls, "in the replay no Bash call outside this set changes" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)), so routing all of them through a file buys a cost and no correctness. The released forms "add 2.1 to 396 ms per call" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)).

@@ -1,6 +1,6 @@
 ---
-title: "Issue-Tracker as Agent Dispatch Surface"
-description: "Assigning a coding agent from Jira, Linear, or GitHub Issues works only with WRAP ticket discipline, assignment-vs-mention conventions, and status-echo gating."
+title: "Assigning Tickets to Coding Agents (Issue-Tracker as Agent Dispatch Surface)"
+description: "Assigning coding agents from Jira, Linear, or GitHub Issues works only with WRAP tickets, assignment-vs-mention rules, status-echo gating, and pickup filters."
 term: "Issue-Tracker as Agent Dispatch Surface"
 tags:
   - workflows
@@ -15,13 +15,13 @@ last_reviewed: 2026-12-07
 maturity: established
 ---
 
-# Issue-Tracker as Agent Dispatch Surface
+# Assigning Tickets to Coding Agents (Issue-Tracker as Agent Dispatch Surface)
 
-> Issue-tracker dispatch makes the ticket the agent's prompt — viable only under WRAP ticket discipline, an assignment-vs-mention convention, status-echo gating, and an opt-in pickup filter.
+> Issue-tracker dispatch turns tickets into agent prompts and works only with WRAP ticket discipline, assignment-vs-mention rules, status-echo gating, and opt-in pickup filters.
 
-Issue-tracker dispatch is the fourth invocation surface after the IDE, chat platform, and [programmatic REST API](programmatic-cloud-agent-dispatch.md). As of May 2026 it ships on three trackers — GitHub Issues (Copilot coding agent), Jira (Cursor and Copilot via Rovo), and Linear (Linear Agent and Copilot). The contract is identical across all three; what differs is the field model, the mention semantics, and the failure modes that surface in field reports. The pattern reuses every team's async work queue as the agent control plane — when ticket discipline holds. Without it, the machinery amplifies noise: agent-authored PRs on GitHub jumped from 4M in September 2025 to 17M in March 2026, with anecdotal reports that only 1 in 10 is legitimate. ([danilchenko.dev](https://www.danilchenko.dev/posts/2026-04-11-github-ai-agents-pull-requests/))
+Issue-tracker dispatch is the fourth invocation surface after the IDE, chat platform, and [programmatic REST API](programmatic-cloud-agent-dispatch.md). As of May 2026, it ships on three trackers: GitHub Issues (Copilot coding agent), Jira (Cursor and Copilot via Rovo), and Linear (Linear Agent and Copilot). All three share the same contract; field models, mention semantics, and field-reported failure modes differ. The pattern reuses every team's async work queue as the agent control plane when ticket discipline holds. Without it, dispatch amplifies noise: agent-authored GitHub PRs jumped from 4M in September 2025 to 17M in March 2026, with anecdotal reports that only 1 in 10 is legitimate. ([danilchenko.dev](https://www.danilchenko.dev/posts/2026-04-11-github-ai-agents-pull-requests/))
 
-## Preconditions
+## Dispatch preconditions
 
 Adopt this dispatch surface only when all four conditions hold. Missing one turns the ticket queue into an agent-spam generator.
 
@@ -34,7 +34,7 @@ Adopt this dispatch surface only when all four conditions hold. Missing one turn
 
 LangChain says a system where humans create tickets and agents do them "works best when you have many similar, independent tasks that are easy for humans to enumerate and verify" ([LangChain: ticketing systems for agents](https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents)). The post makes that point about enterprise internal processes such as customer support, not coding work.
 
-## The contract
+## The dispatch contract
 
 The pattern has three contract elements that recur across all three trackers.
 
@@ -68,7 +68,7 @@ The status-echo contract is what makes the ticket usable as an asynchronous coor
 | Jira | Assign work item to Cursor; `@Cursor` in comment | In-Jira notifications; auto-linked PR | Cursor (via Rovo); Copilot coding agent for Jira (public preview 2026-03-05) | Requires Cursor admin + Jira Commercial Cloud with Rovo enabled. ([Cursor changelog](https://cursor.com/changelog/05-19-26)) |
 | Linear | Linear Agent (public beta 2026-03-24); `@mention` agent in issue | In-issue comments; Slack thread routing | Linear Agent (native); Copilot cloud agent integration | Webhook-driven extensions (Cyrus + Hookdeck for Claude Code) available. ([Linear changelog 2026-03-24](https://linear.app/changelog/2026-03-24-introducing-linear-agent), [GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/integrate-cloud-agent-with-linear)) |
 
-## Diagram
+## Dispatch flow
 
 ```mermaid
 graph TD
@@ -92,7 +92,7 @@ The mechanism is infrastructure reuse. Every software team already runs an async
 
 The corollary is the failure mechanism: where ticket-writing rigor is absent, the dispatch surface amplifies the absence. The 17M-PR / ~10% legitimate ratio on GitHub is the same machinery operating without the WRAP-style discipline that made it work — the queue still dispatches, but every dispatch is a wasted run. ([danilchenko.dev](https://www.danilchenko.dev/posts/2026-04-11-github-ai-agents-pull-requests/))
 
-## When this backfires
+## When dispatch backfires
 
 - Tickets written for humans, not agents — terse, ambiguous "make the search faster" with no acceptance criteria and no file references causes the agent to fan out across the codebase and produce a PR that misses the intent. The 4-9% per-dimension merge-rate decrease in the Bui paper compounds when multiple ticket-quality dimensions fail simultaneously. ([arxiv 2512.21426](https://arxiv.org/html/2512.21426v1))
 - Vendor field-model mismatches — Atlassian community reports describe Rovo agents that "hallucinate success on write actions" and "don't distinguish cleanly between field types and their scope," meaning the status-echo contract appears to work but actually fails silently. When one user has access to multiple boards, Rovo picks the wrong board's context, breaking exactly at organizational scale. ([Atlassian Community: Rovo limitations](https://community.atlassian.com/forums/Rovo-questions/Does-anyone-else-feel-like-Rovo-is-just-A-not-AI/qaq-p/3215367))

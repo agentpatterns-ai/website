@@ -1,7 +1,7 @@
 ---
-title: "Minimum-Sufficient Control Ladder: Escalate by Failure Mode"
+title: "Escalating Agent Controls by Failure Mode (Minimum-Sufficient Control Ladder)"
 term: "Minimum-Sufficient Control Ladder"
-description: "An ordered algorithm for adding agent control mechanisms — Tool Use, Reflection, Evaluator-Optimizer, Human-in-the-Loop, Parallelization — only when a named failure mode justifies the next rung."
+description: "Add agent controls (Tool Use, Reflection, Evaluator-Optimizer, Human-in-the-Loop, Parallelization) only when a named failure mode justifies the next rung."
 tags:
   - agent-design
   - tool-agnostic
@@ -15,13 +15,13 @@ last_reviewed: 2026-06-16
 maturity: emerging
 ---
 
-# Minimum-Sufficient Control Ladder
+# Escalating Agent Controls by Failure Mode (Minimum-Sufficient Control Ladder)
 
-> Climb to the next control mechanism only when a named failure mode in the current rung demands it — for reversible, observable, bounded-blast-radius tasks.
+> Escalate to the next agent control only when a named failure mode demands it — for reversible, observable, bounded-blast-radius tasks.
 
-The minimum-sufficient control ladder is an escalation algorithm. Start every agent at the cheapest control mechanism (Tool Use). Then add a heavier mechanism — Reflection, Evaluator-Optimizer, Human-in-the-Loop, Parallelization — only when you observe a specific named failure mode in the current rung. The order and the named failure mode at each rung both carry weight. Without them the ladder collapses into the pattern-shopping that the [cargo-cult agent setup](../anti-patterns/cargo-cult-agent-setup.md) anti-pattern names. This algorithm sits apart from the [Pattern Selection Map](../selection-map.md), which compares patterns on trade-off axes once you have decided to use them. The ladder decides whether a control is needed at all.
+The minimum-sufficient control ladder is an escalation algorithm. Start every agent at the cheapest control (Tool Use), then add a heavier mechanism (Reflection, Evaluator-Optimizer, Human-in-the-Loop, Parallelization) only when you observe a specific named failure mode in the current rung. Both the order and each rung's named failure mode carry weight. Without them, the ladder collapses into the pattern-shopping of the [cargo-cult agent setup](../anti-patterns/cargo-cult-agent-setup.md) anti-pattern. This algorithm differs from the [Pattern Selection Map](../selection-map.md), which compares patterns on trade-off axes once you decide to use them. The ladder decides whether a control is needed at all.
 
-## When this ladder applies — read first
+## When this ladder applies
 
 This algorithm is qualified: it assumes the work it governs is reversible, the failure modes are externally observable, and the cost of one failure-mode cycle shipping is bounded. Three classes of work fail those assumptions. They need concurrent defense-in-depth rather than incremental escalation:
 
@@ -31,7 +31,7 @@ This algorithm is qualified: it assumes the work it governs is reversible, the f
 
 For the remaining work — most coding-agent tasks with branch-scoped writes, observable test signals, and bounded retries — the ladder applies and the rest of this page describes it.
 
-## The five rungs
+## The five control rungs
 
 The rungs are ordered by controllability cost. Each climb trades controllability for capability, so unjustified climbs add latency and token spend without improving outcomes. Augment Code's 'Five Decision Rules' name the original algorithm. The wording below adapts it to this site's pattern vocabulary, replacing Planning with Evaluator-Optimizer, HITL, and Parallelization to match the failure modes most coding agents actually observe ([Augment Code: Agentic Design Patterns](https://www.augmentcode.com/guides/agentic-design-patterns)).
 
@@ -45,13 +45,13 @@ The rungs are ordered by controllability cost. Each climb trades controllability
 
 The named failure mode at each rung is load-bearing: "this output looks wrong" is not a failure mode, "this output passes the linter but fails the test suite that the agent did not run" is. The rung climbs when the failure mode is named, reproducible, and traceable to a missing control — not when an output simply looks insufficient.
 
-## Why it works
+## Why failure-mode escalation works
 
 Each rung trades controllability for capability, and capability you do not need compounds negative return — latency, token spend, coordination bugs, new failure surfaces. Augment Code's trade-off matrix grounds the ordering: Tool Use is "low latency, predictable cost, high reliability (bounded), highest controllability"; Multi-Agent / Parallelization is "highest latency, highest token risk, lowest reliability out of the box, lowest controllability" ([Augment Code: Agentic Design Patterns](https://www.augmentcode.com/guides/agentic-design-patterns)). Anthropic's 'Building Effective Agents' makes the same observation independently: "agentic systems often trade latency and cost for better task performance," and recommends you "start with simple prompts… and add multi-step agentic systems only when simpler solutions fall short" and add complexity "only when it demonstrably improves outcomes" ([Anthropic Engineering](https://www.anthropic.com/engineering/building-effective-agents)).
 
 The naming requirement at each rung is the mechanism that keeps the ladder from collapsing into pattern shopping. Without a named failure mode, "add Reflection" becomes a reflex; tying each climb to an observable, reproducible failure forces the team to instrument what they have before adding what looks sophisticated.
 
-## When this backfires
+## When escalation backfires
 
 Three failure modes apply on top of the applicability bounds above:
 

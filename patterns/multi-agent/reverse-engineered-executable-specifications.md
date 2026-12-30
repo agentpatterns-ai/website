@@ -1,7 +1,7 @@
 ---
-title: "Reverse-Engineered Executable Specifications for Agentic Program Repair"
+title: "Spec-First Agentic Program Repair (Reverse-Engineered Executable Specifications)"
 term: "Reverse-Engineered Executable Specifications"
-description: "Infer Gherkin/BDD specifications from failing tests first, then constrain patch generation — a multi-agent decomposition of APR that shifts work from code generation to specification inference."
+description: "Spec-first multi-agent APR infers Gherkin/BDD specifications from failing tests, then constrains patch generation with a validated contract."
 tags:
   - multi-agent
   - testing-verification
@@ -14,11 +14,11 @@ last_reviewed: 2026-06-13
 maturity: emerging
 ---
 
-# Reverse-Engineered Executable Specifications for Agentic Program Repair
+# Spec-First Agentic Program Repair (Reverse-Engineered Executable Specifications)
 
-> Instead of asking an agent to propose a patch directly, a specification-inference agent first derives executable Gherkin scenarios from the failing behavior; a repair agent then generates the minimal edit that satisfies the inferred spec. The split narrows the ["Intent Gap"](../../verification/test-driven-intent-clarification.md) by making the target explicit before any code is written.
+> A specification-inference agent derives executable Gherkin scenarios from failing behavior, and a repair agent generates the minimal edit that satisfies the inferred spec.
 
-## The pattern
+## How spec-first program repair works
 
 Direct-repair agents such as [RepairAgent](https://arxiv.org/abs/2403.17134) interleave information gathering, patch generation, and test execution in one loop — inferring intent, proposing code, and validating simultaneously. Prometheus decomposes the loop into specification inference followed by constrained patch generation ([Wang & Huang, 2026](https://arxiv.org/abs/2604.17464)).
 
@@ -41,13 +41,13 @@ A single agent patching directly optimizes two objectives at once: "understand w
 
 Separating the stages produces an inspectable intermediate that the two agents [hand off](agent-handoff-protocols.md). The inferred Gherkin scenarios are the contract. If they are wrong, the failure localizes to the inference stage. The mechanism mirrors [test-driven intent clarification](../../verification/test-driven-intent-clarification.md): validating a small input-output contract is cheaper than reviewing the implementation ([Fakhoury et al., IEEE TSE 2024](https://arxiv.org/abs/2404.10100)).
 
-## The requirement quality assurance loop
+## Validating specs in the requirement quality assurance loop
 
 Inferred specs can be wrong in the same ways patches can. Prometheus adds an inner loop: the inferred Gherkin is checked against a ground-truth oracle, and specs that disagree are rejected and regenerated before patching begins ([Wang & Huang, 2026](https://arxiv.org/abs/2604.17464)).
 
 This step most constrains where the pattern applies. On Defects4J, the oracle is the curated fixed version of each bug. In production repair, no such oracle exists — if correct code existed, there would be no bug. Teams adapting the pattern replace the oracle with whatever partial ground truth is available: the original regression test, stakeholder clarification, or an independent model voting on spec correctness.
 
-## Pattern distinctions
+## Comparison with spec-driven and test-driven patterns
 
 | Pattern | Direction | When the spec is written |
 |---------|-----------|---|
@@ -58,11 +58,11 @@ This step most constrains where the pattern applies. On Defects4J, the oracle is
 
 The Prometheus contribution is running specification inference after the fact — the specification is derived from the observed failure rather than elicited from the developer.
 
-## Reported results and contamination caveat
+## Defects4J results and contamination caveat
 
 Prometheus reports a 93.97% correct patch rate (639/680) on Defects4J and a 74.4% "Rescue Rate" — bugs fixed by the spec-first pipeline that a strong baseline agent could not ([Wang & Huang, 2026](https://arxiv.org/abs/2604.17464v1)). Defects4J-family benchmarks leak into foundation-model training data. LessLeak-Bench found up to 4.9× Pass@1 inflation on leaked APPS samples, and SWE-rebench measured an 18.4-point gap between SWE-bench Verified and decontaminated fresh tasks for DeepSeek-V3 ([Zhou et al., 2025](https://arxiv.org/abs/2502.06215v1); [Badertdinov et al., 2025](https://arxiv.org/abs/2505.20411)). Treat the architectural contribution (spec inference as a first-class stage) as the transferable finding, not the percentage.
 
-## When this pattern helps
+## When spec-first repair helps
 
 - Underspecified bug reports, where the failing test captures symptoms but not the intended behavior. The inferred Gherkin forces the agent to commit to a behavioral reading before it touches code.
 - Bugs that need multi-line or cross-file edits. The explicit spec bounds the patch scope and reduces the incentive to over-rewrite ([Wang & Huang, 2026](https://arxiv.org/abs/2604.17464)).

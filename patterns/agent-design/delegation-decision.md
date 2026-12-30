@@ -1,7 +1,7 @@
 ---
-title: "The Delegation Decision: When to Use an Agent vs Do It Yourself"
+title: "When to Use an Agent vs Do It Yourself (Delegation Decision)"
 term: "Delegation Decision"
-description: "Agent delegation has overhead. Match task characteristics to agent strengths rather than delegating everything or nothing, and factor the review tax into every delegation decision."
+description: "Decide when to delegate to an agent or do it yourself by weighing overhead, the review tax, task characteristics, and the describe-it test."
 tags:
   - agent-design
   - tool-agnostic
@@ -9,11 +9,11 @@ last_reviewed: 2026-06-12
 maturity: emerging
 ---
 
-# The Delegation Decision: When to Use an Agent vs Do It Yourself
+# When to Use an Agent vs Do It Yourself (Delegation Decision)
 
-> Agent delegation has overhead; match task characteristics to agent strengths rather than delegating everything or nothing.
+> Delegation has overhead; match task characteristics to agent strengths and weigh the review tax.
 
-## The overhead reality
+## Delegation overhead
 
 Delegating to an agent costs time: writing the prompt, waiting for output, reviewing the result, fixing mistakes. For some tasks this overhead is small next to the value delivered. For others, it exceeds the task itself. To model that trade-off, see [cost-aware agent design](../../token-engineering/cost-aware-agent-design.md).
 
@@ -59,7 +59,7 @@ The review tax falls as:
 
 If you are unsure where to draw the line, start conservatively. Use agents for review and research before you use them for implementation. As trust builds with specific task types — informed by [task-feasibility awareness](task-feasibility-awareness.md) — expand delegation in those categories. This builds calibrated confidence rather than swinging between over-delegation and under-delegation.
 
-## When this backfires
+## When delegation backfires
 
 [Skill atrophy](../../human/skill-atrophy.md). Developers who delegate codebase changes without reading the diffs lose familiarity with the code. The agent does the work; the developer loses the context, and accumulates [comprehension debt](../anti-patterns/comprehension-debt.md). Reserve enough hands-on work to keep your mental model current.
 

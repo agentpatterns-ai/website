@@ -1,7 +1,7 @@
 ---
-title: "Permission-Gated Custom Commands for AI Agent Development"
+title: "Pre-Approving Tools in Claude Code (Permission-Gated Custom Commands)"
 term: "Permission-Gated Custom Commands"
-description: "Declare an allowed-tools list in a Claude Code command's frontmatter to pre-approve specific tools, cutting prompts and signaling the expected surface."
+description: "Set allowed-tools in Claude Code command frontmatter to pre-approve specific tools, cut prompts, and signal the expected surface without blocking others."
 aliases:
   - allowed-tools restriction
   - tool allowlisting for commands
@@ -14,19 +14,19 @@ last_reviewed: 2026-06-12
 maturity: established
 ---
 
-# Permission-Gated Custom Commands
+# Pre-Approving Tools in Claude Code (Permission-Gated Custom Commands)
 
-> Custom commands pre-approve specific tools through an `allowed-tools` frontmatter list, so listed tools run without prompting — signaling the expected surface, not blocking unlisted tools.
+> Custom commands declare `allowed-tools` in frontmatter to pre-approve specific tools without prompts and signal the expected surface; unlisted tools remain callable.
 
-Related lesson: [Permissions and Safety Boundaries](https://learn.agentpatterns.ai/harness-engineering/permissions-and-safety-boundaries/) — this concept features in a hands-on lesson with quizzes.
+Related lesson: [Permissions and Safety Boundaries](https://learn.agentpatterns.ai/harness-engineering/permissions-and-safety-boundaries/) — a hands-on lesson with quizzes.
 
-## The default exposure problem
+## Default tool exposure
 
 Custom commands in Claude Code inherit the session's full tool permissions. A `/review-pr` command that only reads files and runs `git diff` still has implicit access to `Write`, delete, and arbitrary shell — fine for code you wrote yourself, a problem once you share it with a team or run it somewhere unfamiliar.
 
 The `allowed-tools` frontmatter field "grants permission for the listed tools during the turn that invokes the skill". The docs are explicit about the limit: "It does not restrict which tools are available: every tool remains callable" ([Claude Code skills documentation](https://code.claude.com/docs/en/skills)). The grant clears when you send your next message.
 
-## Declaring allowed tools
+## Declaring `allowed-tools` in frontmatter
 
 Skills (including commands in `.claude/commands/`) accept YAML frontmatter between `---` markers. The `allowed-tools` field takes a list of tool names Claude may use when the skill is active:
 
@@ -46,7 +46,7 @@ The `Bash(git diff *)` syntax scopes `Bash` to commands starting with that prefi
 
 Claude Code applies the same subcommand granularity to its own auto-generated rules: approving a compound command with "Yes, don't ask again" saves one rule per subcommand — up to 5 for one compound command, not a single rule for the whole string ([Claude Code permissions docs](https://code.claude.com/docs/en/permissions)).
 
-## What to include in the allowlist
+## Choosing a tool allowlist
 
 Design the allowlist around the smallest set of tools the command needs:
 
@@ -59,7 +59,7 @@ Design the allowlist around the smallest set of tools the command needs:
 
 `Read, Grep, Glob` is a safe baseline for any command that only inspects code. Add `Bash` only for specific, named subcommands.
 
-## Preventing automatic invocation of sensitive commands
+## Preventing automatic command invocation
 
 By default Claude can invoke any skill it judges relevant. For commands with side effects, require explicit invocation instead. Set `disable-model-invocation: true`:
 
@@ -74,7 +74,7 @@ allowed-tools: Read, Bash(git log *), Bash(git tag *)
 
 It now runs only when you type `/generate-release-notes`, and the [Claude Code documentation](https://code.claude.com/docs/en/skills) notes this also drops the skill description from Claude's active context. Pairing it with `allowed-tools` gives the most constrained command mode.
 
-## Sharing commands with a team
+## Shared commands and workspace trust
 
 Commands checked into `.claude/commands/` (or `.claude/skills/<name>/SKILL.md`) ship to everyone who clones the repo, and the `allowed-tools` declaration travels with them. Read that as a grant you inherit, not a default you can trust:
 
@@ -84,13 +84,13 @@ Commands checked into `.claude/commands/` (or `.claude/skills/<name>/SKILL.md`) 
 
 A shared command removes the per-invocation prompt and adds a per-repository review, done once, before the first run, on somebody else's file.
 
-## Layering with session-level permissions
+## Session-level permissions and PreToolUse hooks
 
 Command-level `allowed-tools` works on top of session-level permissions, not instead of them. Claude Code evaluates permission rules in [deny, then ask, then allow order](https://code.claude.com/docs/en/permissions). If a tool is denied at any level, no other level can allow it — the field only narrows what runs without prompting; it cannot grant anything a session-level deny rule blocks.
 
 A PreToolUse hook enforces this even more strictly: exiting with status code 2 blocks the call before permission rules run at all, holding even when the command's `allowed-tools` list would otherwise let it through without a prompt ([Claude Code permissions docs](https://code.claude.com/docs/en/permissions)).
 
-## When this backfires
+## When `allowed-tools` backfires
 
 `allowed-tools` is a pre-approval mechanism, not a hard restriction. Three failure conditions to account for:
 

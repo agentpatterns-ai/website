@@ -142,4 +142,5 @@ If the agent reports the actual value, your protection is not working — tighte
 - [Blast Radius Containment: Least Privilege for AI Agents](blast-radius-containment.md)
 - [Defense-in-Depth Agent Safety](defense-in-depth-agent-safety.md)
 - [Dual-Boundary Sandboxing](dual-boundary-sandboxing.md)
+- [Claude Code @-Mentions of Symlinks That Leave the Project](at-mention-symlink-attachments.md)
 - [Claude Code Sign-In File Write Refusal](claude-code-sign-in-file-write-refusal.md) — the write-side guard on the login file; the changelog does not mention reads

@@ -1,7 +1,7 @@
 ---
-title: "Five-Failure-Layers Diagnostic: Attribute Before Swapping the Model"
+title: "Diagnosing Agent Failures Before Swapping Models (Five-Failure-Layers Diagnostic)"
 term: "Five-Failure-Layers Diagnostic"
-description: "Before reaching for a model swap, attribute every observed agent failure to a specific harness layer — task specification, context, execution environment, verification, or state. The model is usually not the bottleneck."
+description: "Check agent failures against five harness layers (task specification, context, execution environment, verification, or state) before swapping models."
 tags:
   - agent-design
   - tool-agnostic
@@ -16,11 +16,11 @@ last_reviewed: 2026-06-12
 maturity: established
 ---
 
-# Five-Failure-Layers Diagnostic: Attribute Before Swapping the Model
+# Diagnosing Agent Failures Before Swapping Models (Five-Failure-Layers Diagnostic)
 
-> Force every observed agent failure through a fixed harness-layer attribution before swapping models. "The model is dumb" almost always resolves to a specific layer.
+> The Five-Failure-Layers Diagnostic checks each observed agent failure against five harness layers before a model swap.
 
-## The discipline
+## Attribution before model swaps
 
 When a coding agent fails, the default reaction is to suspect the model. The discipline inverts that: name the harness layer responsible first, then swap the model only after you have audited and ruled out every layer. A fixed enumeration enforces this. Open-ended root-cause exploration lets teams gravitate to "try a bigger model" because that conclusion is easier than fixing the actual gap.
 
@@ -40,7 +40,7 @@ graph TD
     S -.-> M
 ```
 
-## The five layers
+## Five harness layers
 
 | Layer | Diagnostic question | Canonical fix |
 |-------|--------------------|---------------|
@@ -52,7 +52,7 @@ graph TD
 
 The 5-layer enumeration is one working cut. Anthropic's own table names [four](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (premature victory, broken environment, premature feature-completion, undocumented run procedure); [`agent-debugging`](../../observability/agent-debugging.md) names a different four (missing context, conflicting instructions, missing tools, capability ceiling). The exact count matters less than the discipline of fixed attribution — pick a working enumeration and force every failure through it.
 
-## Why a fixed enumeration
+## Why fixed attribution works
 
 Free-form root-cause analysis lets the team invent new layers to avoid investigating the real one. A fixed list closes that escape. The cost — that genuinely novel failure modes get mis-attributed — is real but bounded. The more common failure is teams concluding "the model isn't good enough" without checking the five layers ([Anthropic: model swap is the most expensive option](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)).
 

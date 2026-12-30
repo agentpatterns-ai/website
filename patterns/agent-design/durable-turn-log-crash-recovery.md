@@ -91,6 +91,7 @@ Two tools of the same shape get opposite automatic replay behavior from one fiel
 ## Related
 
 - [Session Harness Sandbox Separation for Long-Running Agents](session-harness-sandbox-separation.md) — the session-level version of the same split, where the append-only log holds the authoritative state
+- [Report Unknown Outcomes for Interrupted Tool Calls](interrupted-tool-call-reporting.md) — what to write in the tool result for a call with an intent and no outcome
 - [Exactly-Once Enforcement Layer: Model, Harness or Contract](exactly-once-enforcement-layer.md) — which layer has to own a duplicate write when a read-back cannot settle it
 - [Idempotent Agent Operations: Safe to Retry](idempotent-agent-operations.md) — designing the operations that a `'safe'` declaration asserts something about
 - [Container Operational Contracts for Durable Agent State](container-operational-contracts-agent-state.md) — how often deployments lose the state a turn log would need, measured across 433 LangGraph systems

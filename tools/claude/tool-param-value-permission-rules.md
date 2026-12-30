@@ -1,6 +1,6 @@
 ---
-title: "Parameter-Level Permission Rules (Tool(param:value) Syntax)"
-description: "Claude Code deny and ask rules can match one input parameter of a built-in tool, and per the v2.1.352 changelog of an MCP tool too. For example, Agent(model:opus) denies a requested Opus subagent."
+title: "Restrict Claude Code Tool Calls by Argument (Parameter-Level Permission Rules)"
+description: "Claude Code Tool(param:value) deny and ask rules, like Agent(model:opus), match one parameter on built-in tools and, per the v2.1.352 changelog, MCP tools."
 tags:
   - claude
   - security
@@ -15,13 +15,13 @@ last_reviewed: 2026-12-20
 status: current
 ---
 
-# Parameter-Level Permission Rules
+# Restrict Claude Code Tool Calls by Argument (Parameter-Level Permission Rules)
 
-> A parameter-level permission rule denies or prompts based on one argument of a tool call and leaves the tool available.
+> A Claude Code parameter-level permission rule denies or prompts on one tool argument and leaves the tool available.
 
-Claude Code v2.1.178 (June 15, 2026) [added the form](https://code.claude.com/docs/en/changelog#2-1-178): *"Added `Tool(param:value)` syntax for permission rules to match a tool's input parameters (with `*` wildcard), e.g. `Agent(model:opus)` to block Opus subagents"*. The changelog dates settings-file support for [MCP tools](#mcp-tool-parameters) to v2.1.352.
+Claude Code v2.1.178 (June 15, 2026) [added `Tool(param:value)`](https://code.claude.com/docs/en/changelog#2-1-178) with `*` wildcards for input parameters, such as `Agent(model:opus)` to block Opus subagents. The changelog dates settings-file support for [MCP tools](#mcp-tool-parameters) to v2.1.352.
 
-## Syntax and matching semantics
+## `Tool(param:value)` syntax and matching
 
 On built-in tools, a rule names a [top-level input parameter and a value](https://code.claude.com/docs/en/permissions#match-by-input-parameter):
 

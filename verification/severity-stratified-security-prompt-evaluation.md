@@ -1,7 +1,7 @@
 ---
-title: "Severity-Stratified Evaluation of Security Prompts"
+title: "Measuring Security Prompts for Code Generation (Severity-Stratified Evaluation)"
 term: "Severity-Stratified Prompt Evaluation"
-description: "Security-oriented prompts shift generated-code weaknesses from high severity to low while barely moving the total, so judge a prompt-based security intervention on a severity-stratified metric and check the output for silent construct substitution."
+description: "In one Python study, GPT-4o security prompts shifted the mix toward low-severity findings. Score severity bands and check for construct substitution."
 tags:
   - testing-verification
   - security
@@ -15,18 +15,18 @@ last_reviewed: 2026-08-29
 maturity: emerging
 ---
 
-# Severity-Stratified Evaluation of Security Prompts
+# Measuring Security Prompts for Code Generation (Severity-Stratified Evaluation)
 
-> For GPT-4o, security prompts moved weaknesses from high severity to low while barely moving the total, so an unstratified count reads that as improvement.
+> Severity-stratified evaluation scores findings by band because GPT-4o security prompts shifted the mix toward low severity in one Python study.
 
-Score a security-oriented prompt on the severity distribution of every finding, not on a headline count. Across 424 security-sensitive Python tasks scanned with Bandit and CodeQL, adding structural and security guidance to a GPT-4o prompt redistributed weakness severity without consistently reducing overall prevalence ([Urmi et al., 2026](https://arxiv.org/abs/2608.24857v1)). A count-based metric calls that a win. The same prompts did nothing of the kind to LLaMA 3.1-8B.
+Score security prompts on the severity distribution of findings instead of headline counts. Across 424 security-sensitive Python tasks scanned with Bandit and CodeQL, structural and security guidance in GPT-4o prompts redistributed weakness severity without consistently reducing overall prevalence ([Urmi et al., 2026](https://arxiv.org/abs/2608.24857v1)). Total counts can hide that shift. On LLaMA 3.1-8B, those prompts had no such effect.
 
 | Severity band | GPT-4o, structured | GPT-4o, adversarial-aware | LLaMA 3.1-8B, same progression |
 |---|---|---|---|
 | High | 20.8% | 13.6% | 21.2% to 24.4%, no trend |
 | Low | 32.0% | 43.5% | no consistent shift |
 
-## What actually changed
+## Compliance, CWE shifts, and construct substitution
 
 Three effects run together here, and only one is about security.
 
@@ -36,20 +36,20 @@ CWE composition shifted next. CWE-94 (improper control of code generation) fell 
 
 Security guidance also rewrote code the task asked for, and no metric records it. Under the security-guided variants, 60% to 67% of sampled GPT-4o outputs altered or removed an explicitly requested construct, against 20% under the plain structured prompt. Observed substitutions: AST-based evaluation for `eval()`, `subprocess` for `os.system` ([Urmi et al., 2026](https://arxiv.org/abs/2608.24857v1)).
 
-## Why it works
+## Why prompts redistribute severity
 
 Prompts change how a model implements a task. They do not change what the task requires. Urmi et al. put the split directly: prompt refinement "can influence implementation choices (e.g., avoiding dynamic execution patterns) but cannot reliably mitigate insecure implementations embedded in task semantics (e.g., command execution or deserialization)" ([2026](https://arxiv.org/abs/2608.24857v1)). Dynamic-execution weaknesses fall because a safer construct exists to swap in. Command injection persists because a task that must shell out has nowhere safer to go.
 
 The swap is the drift. Every substitution that removes a high-severity finding is the same edit that returns code you did not request, seen from the other side. Nothing flags it: the static analyzer scores the code it receives and never compares it against what you asked for.
 
-## What to measure instead
+## Metrics for evaluating security prompts
 
 - Report findings per severity band, never as one total. A summed metric cannot separate a real reduction from a redistribution.
 - Condition on generation compliance. Fix the count of valid outputs before comparing weakness rates, or normalize per valid output. Otherwise a refusal-rate improvement reads as a security improvement.
 - Diff the generated code against the requested construct on a sample. Drift is visible only by inspection, and 15 sampled tasks per configuration was enough for Urmi et al. to detect it.
 - Say which metric a claimed reduction came from. [Bruni et al. (2025)](https://arxiv.org/abs/2502.06039v1) cut GPT-4o's scanner-agreed vulnerable-sample rate from 7.43% to 3.27% with a one-sentence security prefix. That metric counts only the CWE each scenario was built to induce, and stratifies no severity. Both results can hold at once.
 
-## When this backfires
+## Limits, exceptions, and measurement bounds
 
 Treating every prompt-side gain as illusory costs a cheap control, and the result is narrower than it first reads.
 

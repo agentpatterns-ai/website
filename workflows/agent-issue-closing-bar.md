@@ -1,6 +1,6 @@
 ---
-title: "When an Agent May Close Backlog Issues Without a Person"
-description: "A scheduled issue sweep proposes closes. A bot closes only checkable ones after a second review and code checks, and people read the replies."
+title: "When to Let an AI Agent Automatically Close Backlog Issues"
+description: "A scheduled AI sweep proposes closes. A bot closes issues only for checkable duplicates or fixes after a second review and code checks; people read replies."
 tags:
   - workflows
   - agent-design
@@ -12,17 +12,17 @@ last_reviewed: 2026-12-12
 maturity: emerging
 ---
 
-# When an Agent May Close Backlog Issues Without a Person
+# When to Let an AI Agent Automatically Close Backlog Issues
 
-> VS Code lets a bot close a backlog issue only for a checkable reason, confirmed by a second review, on an issue untouched since.
+> VS Code lets a bot automatically close a backlog issue only after a second review confirms a checkable reason and the issue stays untouched.
 
-Let a bot close an issue on its own only when the reason is a claim that someone can check, such as a named duplicate or fix commit. Leave judgment reasons with a person. The evidence for this bar is one self-reported deployment, the VS Code Sweeper, an AI review tool for the VS Code team's open backlog. By December 2026 it had reviewed more than 25,000 issues and proposed closing about 3,300. Three in four of those were closed, about 670 of them by a bot ([Gamma, VS Code blog, 2026-12-10](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper)).
+Let a bot close an issue on its own only for a checkable claim, such as a named duplicate or fix commit. Leave judgment reasons with a person. The evidence for this bar is one self-reported deployment, the VS Code Sweeper, an AI review tool for the VS Code team's open backlog. By December 2026 it had reviewed more than 25,000 issues and proposed closing about 3,300. Three in four of those were closed, about 670 of them by a bot ([Gamma, VS Code blog, 2026-12-10](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper)).
 
 ## The wrong-close problem
 
 The team's concern was that someone whose careful report a bot wrongly closes does not write to correct it, and stops filing issues. The team ran the sweeper propose-only from the end of June 2026, added a second review in August, and turned on bot closes in late October ([Gamma](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper)). [Continuous triage](continuous-triage.md) says to enable duplicate closing only once detection is reliable. The bar below is one team's set of conditions.
 
-## The bar by close reason
+## Which close reasons allow automatic closing
 
 | Close reason | Who closes | What the second review sees |
 |---|---|---|
@@ -87,11 +87,11 @@ The bot's comment explains that the issue was closed automatically, why, and tha
 
 Check this point in any close bot you copy. A [script in Anthropic's Claude Code repository](https://github.com/anthropics/claude-code/blob/06f442e9ebf1cea901a420b6ea7b09e4fb34073c/scripts/auto-close-duplicates.ts) closes on silence: a bot's duplicate comment at least 3 days old, no later comment, no thumbs-down from the author. Its close comment says to re-open the issue or create a new one. A reporter without triage access can only do the second (our inference from the roles table).
 
-## Why it works
+## Why checkable claims work
 
 The two close reasons that get a second review make a claim somebody can check ([Gamma](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper)). That claim points at something outside the verdict, such as another issue, a commit or a release. A second reviewer can test it without the first model's reasoning, and code can recheck the facts that need no model. A confidence score offers nothing to check. A [calibrated decider](../patterns/agent-design/calibrated-deciders-in-loop-decisions.md) earns automation only when its score ranks right answers above wrong ones. The VS Code team concludes: "What got us to automatic closes was checking, not a better prompt" ([Gamma](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper)). No source isolates how much each precondition contributes.
 
-## When this backfires
+## When automatic closing backfires
 
 Stay propose-only, or skip the sweep, in these cases:
 

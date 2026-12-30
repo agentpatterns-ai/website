@@ -1,7 +1,7 @@
 ---
-title: "Cross-Repo Agent Search: GitHub-API-Backed Text Search Beyond the Workspace"
+title: "GitHub API Code Search Across Repos (Cross-Repo Agent Search)"
 term: "Cross-Repo Agent Search"
-description: "Expose a hosted, GitHub-API-backed text-search tool to reach code outside the workspace, and compose it with local indexed search under the rate-limit, result-cap, and trust constraints of a remote index."
+description: "Search code outside the workspace with a hosted GitHub API text-search tool and local indexed search under remote rate-limit, result-cap, and trust limits."
 tags:
   - tool-engineering
   - context-engineering
@@ -11,19 +11,19 @@ last_reviewed: 2026-06-13
 maturity: adopted
 ---
 
-# Cross-Repo Agent Search
+# GitHub API Code Search Across Repos (Cross-Repo Agent Search)
 
-> Cross-repo search exposes a GitHub-API-backed tool to reach code outside the workspace, composed with local search under a remote index's rate-limit, result-cap, and trust constraints.
+> A GitHub-API-backed tool queries code outside the workspace alongside local search under a remote index's rate-limit, result-cap, and trust constraints.
 
-## A different primitive from local search
+## Differences from local search
 
 Local indexed regex search keeps the index next to the working tree, so the agent can re-grep its own writes ([Indexed Regex Search for Agent Tools](indexed-regex-search-agent-tools.md)). Cross-repo search inverts that. The index lives on GitHub, the corpus is the rest of the org, and the agent never owns the bytes it queries. VS Code 1.118 ships this as a built-in `githubTextSearch` agent tool — "a grep-style search through the code of a GitHub repository or an entire GitHub organization" — as the precise-match counterpart to the semantic `githubRepo` tool ([VS Code 1.118 release notes](https://code.visualstudio.com/updates/v1_118#_github-text-search-across-repos-or-orgs)). The portable form is the [GitHub MCP server](https://github.com/github/github-mcp-server)'s `search_code` tool, which requires the `repo` OAuth scope and accepts GitHub's code-search syntax (`org:`, `repo:`, `language:`, `path:`, `content:`, plus `NOT`/`AND`/`OR`).
 
-## Why reach beyond the workspace
+## Searching beyond the workspace
 
 The job shifts from "explore the open project" to "look up precedent across the org": every consumer of a deprecated API before a signature change, a pattern in a sibling service the workspace lacks, or a third-party error string traced back to its emitting repo. Glob, Grep, and Read need a `git clone` first. The cross-repo tool collapses "discover candidate repos" and "search them" into one call.
 
-## Constraints the loop has to respect
+## GitHub search API limits
 
 Every query is an authenticated remote call against a hosted index. Four limits dominate tool-loop design ([REST API endpoints for search](https://docs.github.com/en/rest/search/search)):
 
@@ -53,7 +53,7 @@ flowchart TD
 
 Local first: free, immediate, reads the agent's own writes. Cross-repo second: quota-limited and snippet-only. Clone-and-index third, when the same repo will be queried more than a handful of times — by then, cross-repo search has identified which repo to clone.
 
-## The untrusted-content surface
+## Prompt injection and lockdown
 
 Cross-repo search widens lethal-trifecta exposure. Results from repos the agent owner does not control may carry prompt-injection payloads in code, comments, or test fixtures ([nibzard agentic handbook](https://www.nibzard.com/agentic-handbook)). The GitHub MCP server answers this with lockdown mode: "When enabled, the server checks whether the author of each item has push access to the repository." ([github-mcp-server README](https://github.com/github/github-mcp-server)). Two practical scopes:
 
@@ -66,7 +66,7 @@ Treat returned snippets like fetched web content: never as authoritative source 
 
 Every query is an authenticated API call attached to the user's identity. The `repo` OAuth scope on `search_code` ([github-mcp-server README](https://github.com/github/github-mcp-server)) means the result set inherits whatever the user can already read — including private repos in any org they belong to. A shared service account widens scope to the union of its memberships; per-user tokens stay closer to least privilege. GitHub also records search activity in org-level audit logs — document expected query volume up front, rather than triggering anomaly detection mid-run.
 
-## When to reach for this tool
+## When to use cross-repo search
 
 | Reach for cross-repo search | Stay local |
 |---|---|
@@ -75,7 +75,7 @@ Every query is an authenticated API call attached to the user's identity. The `r
 | Bounded query budget per turn (≤ a few queries) | The loop will iterate dozens of variants — clone instead |
 | Untrusted-content surface acceptable or filtered | Result will be executed or copied verbatim without review |
 
-## When this backfires
+## When cross-repo search backfires
 
 Cross-repo search is the wrong primitive in four common cases:
 

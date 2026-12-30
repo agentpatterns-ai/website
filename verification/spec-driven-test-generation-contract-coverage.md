@@ -1,7 +1,7 @@
 ---
-title: "Spec-Driven Test Generation: Contract Coverage Is the Lever"
+title: "Extracting Code Contracts Before Writing Tests (Spec-Driven Test Generation)"
 term: "Spec-Driven Test Generation"
-description: "Making an agent document pre-conditions, post-conditions and undefined behaviors before writing tests pays only when the extracted contract names the condition the bug violates."
+description: "Documenting pre-conditions, post-conditions, and undefined behaviors before writing tests pays only when the agent's spec names the condition a bug violates."
 tags:
   - testing-verification
   - instructions
@@ -15,13 +15,13 @@ last_reviewed: 2026-08-23
 maturity: emerging
 ---
 
-# Spec-Driven Test Generation: Contract Coverage Is the Lever
+# Extracting Code Contracts Before Writing Tests (Spec-Driven Test Generation)
 
-> A contract written before the tests earns its token premium only when it names the condition the bug violates.
+> Spec-driven test generation earns its token premium only when the extracted contract names the condition the bug violates.
 
-Spec-driven test generation adds one mandatory phase before test synthesis: the agent reads the code under test and documents its contract, then writes the suite against that artifact. Google measured the technique over 90 historical bug-fixes from its internal issue tracker, spanning C++, Java, Python and Go, and found bug detection rose from 53.4% to 63.2% across five sampling runs, a gain of 9.8 percentage points at p=0.0352 ([Tufano et al., 2026](https://arxiv.org/abs/2608.17177v1)).
+Spec-driven test generation adds one mandatory phase before test synthesis: the agent reads the code under test, documents its contract, and writes tests against that artifact. Google measured the technique over 90 historical bug-fixes in C++, Java, Python, and Go from its internal issue tracker; bug detection rose from 53.4% to 63.2% across five sampling runs, up 9.8 percentage points at p=0.0352 ([Tufano et al., 2026](https://arxiv.org/abs/2608.17177v1)).
 
-## The conditions it needs
+## Conditions the spec phase needs
 
 Three conditions have to hold before the extra phase is worth adding.
 
@@ -31,7 +31,7 @@ The defects you are chasing are boundary and contract violations rather than abs
 
 The contract is legible from the code you point the agent at. Everything depends on the agent writing down the right constraint, and even in the study's favorable setting it captured the relevant one just 61.1% of the time on a single run ([Tufano et al., 2026](https://arxiv.org/abs/2608.17177v1)).
 
-## What the spec artifact contains
+## What the spec contains
 
 The agent produces four fields for each code unit ([Tufano et al., 2026](https://arxiv.org/abs/2608.17177v1)):
 
@@ -44,7 +44,7 @@ The agent produces four fields for each code unit ([Tufano et al., 2026](https:/
 
 Every condition is marked tested or untested, which turns the artifact into a checklist the synthesis phase works through.
 
-## Why it works
+## Why contract coverage predicts detection
 
 The spec phase converts implicit behavioral constraints into an explicit enumerated list, and that list is what the synthesis phase writes assertions against. A bug is caught when the contract it violates was written down, and missed when it was not.
 
@@ -52,7 +52,7 @@ The study isolates that link rather than asserting it. Conditioning each run on 
 
 That reframes what to inspect: coverage of the contract predicts detection, not the presence of a planning step. The review question is whether the spec names the behavior you expect to break.
 
-## When this backfires
+## When contract extraction backfires
 
 A spec that documents the happy path. Per-run detection falls to 19.4% when the contract misses the violated condition. Code whose invariants live in the caller, in configuration, or in nobody's head produces exactly that spec.
 

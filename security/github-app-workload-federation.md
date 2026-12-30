@@ -1,7 +1,7 @@
 ---
-title: "GitHub App Workload Federation for Agent Workflows"
+title: "GitHub Actions OIDC for Agent Workflows (GitHub App Workload Federation)"
 term: "GitHub App Workload Federation"
-description: "In public preview, an organization's Actions workflows can use its private GitHub App with no stored key. Run the agent in a job without id-token: write."
+description: "In public preview, an organization's Actions workflows can use its private GitHub App via OIDC with no stored private key. Omit id-token: write in agent jobs."
 tags:
   - security
   - tool-agnostic
@@ -14,11 +14,11 @@ last_reviewed: 2026-12-20
 maturity: emerging
 ---
 
-# GitHub App Workload Federation for Agent Workflows
+# GitHub Actions OIDC for Agent Workflows (GitHub App Workload Federation)
 
-> GitHub App workload federation drops the stored private key, so run your agent in a job without `id-token: write`.
+> GitHub App workload federation replaces the stored private key with OIDC, so omit `id-token: write` from agent jobs.
 
-A private, organization-owned GitHub App can now trust a GitHub Actions workflow as its credential, in [public preview since 2026-12-18](https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials). The workflow presents an OpenID Connect (OIDC) token in place of a JSON web token (JWT) signed with the app's private key. To use it with an agent:
+A private, organization-owned GitHub App can trust a GitHub Actions workflow as its credential ([public preview since 2026-12-18](https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials)). The workflow presents an OpenID Connect (OIDC) token instead of a JSON web token (JWT) signed with the app's private key. To use it with an agent:
 
 1. Add a workload federation policy to the App.
 2. Run the agent in one job, and grant `id-token: write` only to a second job that publishes its result.
@@ -26,7 +26,7 @@ A private, organization-owned GitHub App can now trust a GitHub Actions workflow
 
 The key goes away, but the right to mint a token moves into a job. Step 2 decides whether your agent holds that right.
 
-## Check the preview limits first
+## Public preview limits
 
 The preview "supports private GitHub Apps installable only on their owning organization, and workflows in that same organization" ([GitHub Changelog](https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials)). GitHub Actions is [the only available issuer type](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app), and [organizations on any plan qualify](https://github.com/github/docs/blob/main/data/reusables/gated-features/github-app-workload-federation.md). You still need a private key for:
 
@@ -36,7 +36,7 @@ The preview "supports private GitHub Apps installable only on their owning organ
 - An enterprise installation, because the [token action](https://github.com/actions/create-github-app-token) does not support OIDC there.
 - A JWT endpoint outside the preview. The preview [covers five](https://docs.github.com/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps): creating an installation token, reading the authenticated app, and getting an organization, repository or user installation.
 
-## Split the agent from the job that mints
+## Split the agent from token minting
 
 Any run that matches a policy can act as the app. A policy sets a repository, workflow file, branch and events, and none of those four names a job ([GitHub Docs](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app)).
 
@@ -86,13 +86,13 @@ A `401 Federated credential authentication failed` error means the token probabl
 
 Plan the policy count. An App takes up to 10, each for one workflow file, repository and branch. The workflow match uses the top-level workflow, so [each caller of a reusable workflow needs its own policy](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app). While policies exist, you cannot make the App public or transfer it.
 
-## Why it works
+## Why workload federation works
 
 Actions issues an OIDC token whose claims describe the run. The App compares those claims with its policies, and a token must [meet every condition of at least one](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app). On a match, the action gets an installation token that [expires after 1 hour](https://github.com/actions/create-github-app-token), and no long-lived key has to sit in Actions secrets.
 
 The gain over a repository secret is specific. "Any user with write access to your repository has read access to all secrets configured in your repository" ([secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)). Each policy trusts one workflow file on one branch instead, so that branch's protection rules become protection for the App.
 
-## When this backfires
+## When workload federation backfires
 
 - The agent runs in a job with `id-token: write`. A single-job migration can open a token path for the agent, one it lacked while a separate job held the key.
 - The agent, or anyone else, can change the trusted workflow or the code it runs. Whoever does that [can act as the app](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app). Require reviewed pull requests on the trusted branch.

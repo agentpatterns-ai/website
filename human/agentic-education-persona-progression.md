@@ -1,6 +1,6 @@
 ---
-title: "Agentic Education: Persona Progression for Teaching AI Coding Tools"
-description: "A four-persona scaffold — Guide, Collaborator, Peer, Launcher — for structured onboarding to agentic coding assistants, paired with the retention tests that prevent throughput metrics from masking skill gaps."
+title: "Onboarding Developers to AI Coding Tools (Agentic Education)"
+description: "Guide–Collaborator–Peer–Launcher persona progression structures AI coding tool onboarding with retention tests so throughput metrics do not mask skill gaps."
 tags:
   - human-factors
   - workflows
@@ -13,15 +13,15 @@ last_reviewed: 2026-06-13
 maturity: adopted
 ---
 
-# Agentic Education: Persona Progression for Teaching AI Coding Tools
+# Onboarding Developers to AI Coding Tools (Agentic Education)
 
-> The Guide–Collaborator–Peer–Launcher persona scaffold fades support as a team learns an agentic coding tool, gating each transition on independent-reconstruction checks rather than self-reported confidence.
+> Guide–Collaborator–Peer–Launcher scaffolding fades support during team onboarding to agentic coding tools and gates transitions on independent reconstruction rather than self-reported confidence.
 
-## The gap this addresses
+## The onboarding gap
 
 Tool docs teach surface commands. [Team onboarding](../workflows/team-onboarding.md) aligns vocabulary and review culture. Neither shows how a developer moves from needing step-by-step instruction on a new agentic tool to using it independently. [Naboulsi's cc-self-train (2026)](https://arxiv.org/abs/2604.17460) proposes a scaffold for this transition: four instructor personas driven by engagement signals rather than elapsed time.
 
-## The four personas
+## Four instructor personas
 
 Each persona defines the support level the learner receives from the instructor (human or AI). Progression is one-way — withdrawing support as competence grows.
 
@@ -50,7 +50,7 @@ Persona transitions alone do not prevent cognitive overload inside a module. The
 
 Pauses matter most in the Guide and Collaborator phases, where the learner is absorbing new tool mechanics. They become lighter in the Peer and Launcher phases, where the learner controls their own pacing.
 
-## The measurement trap
+## Measuring retained capability
 
 The paper's pilot reported statistically significant self-efficacy gains (p < 0.001, n=27) across ten skill areas. Self-efficacy is self-reported confidence, not retained capability. The [University of Pennsylvania AI-tutor study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12036037/) documents the failure mode. Students using AI to practice solved 48% more problems in the session but scored 17% lower on a concept-understanding test afterward. Procedural throughput rose; durable learning did not.
 
@@ -64,7 +64,7 @@ A minimum gate for each transition:
 
 Without these checks, the persona scaffold risks collapsing into cognitive offloading. This is the failure mode AI-tutor research identifies, where scaffolding turns into answer-giving ([Do AI tutors empower or enslave learners?, 2025](https://arxiv.org/html/2507.06878v1)).
 
-## When this backfires
+## When persona progression backfires
 
 Structured persona progression adds curriculum and measurement overhead. It is worse than ad-hoc fading support under these conditions:
 

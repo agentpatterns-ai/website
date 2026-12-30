@@ -1,7 +1,7 @@
 ---
-title: "Standards as Agent Instructions for AI Agent Development"
+title: "Writing Project Standards for AI Agents (Standards as Agent Instructions)"
 term: "Standards as Agent Instructions"
-description: "Project standards precise enough for human reviewers work as agent instructions verbatim — one document serves both when written without interpretive gaps."
+description: "Precise project standards in STANDARDS.md, CLAUDE.md, or .github/copilot-instructions.md serve human reviewers and work verbatim as AI agent instructions."
 tags:
   - instructions
   - tool-agnostic
@@ -9,11 +9,11 @@ last_reviewed: 2026-06-13
 maturity: established
 ---
 
-# Standards as Agent Instructions
+# Writing Project Standards for AI Agents (Standards as Agent Instructions)
 
-> A standards file that is actionable for humans is, verbatim, an instruction file for agents — the same document does both jobs when written precisely.
+> A precise, actionable standards file serves humans and works verbatim as agent instructions.
 
-## The dual-audience property
+## Standards for humans and agents
 
 Two readers use a standards file: humans checking their own work, and agents producing output. The files are the same — `STANDARDS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`. A precise standard needs no translation layer. A vague one fails both readers.
 
@@ -90,11 +90,11 @@ Scope: directory name or filename stem
 
 A human reviewer reads these rules and checks a pull request against them. An agent reads the same file as its instruction set and produces output that satisfies every rule on the first pass. No translation layer, no separate prompt — one document serves both.
 
-## Why it works
+## Why precision works
 
 Agents lack the sociolinguistic context humans use to interpret vague norms. A human reading "be concise" draws on domain conventions and professional context to calibrate output. An agent pattern-matches against training data, producing output that is concise in general rather than in the project-specific sense. Precision replaces that missing context — "max 500 words for pattern pages" gives a verifiable target independent of inference. Examples work by the same mechanism: they narrow the interpretation space by showing the intended form directly.
 
-## When this backfires
+## When precision backfires
 
 Precision improves adherence only while the standards file stays short. Adherence degrades as length grows — keeping context to a minimal set of high-signal tokens is the core of [Anthropic's context engineering guidance](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), and the [Claude Code memory docs](https://code.claude.com/docs/en/memory) put a number on it: target under 200 lines per `CLAUDE.md` file, because "longer files consume more context and reduce adherence."
 

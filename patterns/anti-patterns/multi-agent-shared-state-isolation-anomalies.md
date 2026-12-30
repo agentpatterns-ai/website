@@ -1,7 +1,7 @@
 ---
-title: "Multi-Agent Shared State Isolation Anomalies"
+title: "Race Conditions in Multi-Agent Systems (Shared-State Isolation Anomalies)"
 term: "Shared-State Isolation Anomalies"
-description: "Multi-agent LLM systems sharing mutable memory, vector indices, or tool registries hit four formally verified concurrency anomalies analogous to database isolation bugs."
+description: "Multi-agent LLM systems sharing mutable memory, vector indices, or tool registries hit four formally verified race conditions like database isolation bugs."
 tags:
   - anti-pattern
   - multi-agent
@@ -16,13 +16,13 @@ last_reviewed: 2026-06-18
 maturity: emerging
 ---
 
-# Multi-Agent Shared State Isolation Anomalies
+# Race Conditions in Multi-Agent Systems (Shared-State Isolation Anomalies)
 
-> Multi-agent systems sharing mutable memory or tool registries hit four concurrency anomalies — stale-generation, phantom-tool, causal-cascade, tool-effect reordering — unless writes carry isolation discipline.
+> Multi-agent systems sharing mutable memory or tool registries hit four concurrency anomalies (stale-generation, phantom-tool, causal-cascade, tool-effect reordering) without write isolation.
 
-Shared-state isolation anomalies are race conditions that surface when two or more agents read, generate against, and write to a common memory store, vector index, or tool registry without an isolation contract, the same anomaly classes classical database concurrency control was built to prevent ([Khan 2026](https://arxiv.org/abs/2606.17182v1)). The anti-pattern is assuming that an agent stack's default coordination is safe, usually because the demo ran two agents and nothing visibly broke, then shipping without testing the interleavings that produce silent lost updates, phantom tools, and reordered tool effects.
+Shared-state isolation anomalies are race conditions that occur when two or more agents read, generate against, and write to a shared memory store, vector index, or tool registry without an isolation contract, the same classes classical database concurrency control prevents ([Khan 2026](https://arxiv.org/abs/2606.17182v1)). The anti-pattern is assuming default agent-stack coordination is safe, usually because a two-agent demo ran without visible errors, then shipping without testing interleavings that produce silent lost updates, phantom tools, and reordered tool effects.
 
-## The pattern
+## Four concurrency anomalies
 
 A team builds an orchestrator that fans work to two-plus agents writing a shared scratchpad, vector store, or `tools/list` registry. Each agent runs `read → generate → write`. Inference takes seconds to minutes. No version vector, no conflict detection, no commutative reducer — just last-writer-wins. The green-path demo passes and the system ships.
 
@@ -35,7 +35,7 @@ In production, four anomalies surface. Each is a structural analogue of a classi
 
 LangChain practitioners report the same shape: A reads shared state, B reads the same state, both write reasonable updates, one lands after the other, and the final state is syntactically fine but part of the work is gone ([LangChain forum, 2026](https://forum.langchain.com/t/are-people-hitting-race-conditions-in-multi-agent-langchain-setups/3202)).
 
-## Why it fails
+## Why unisolated state fails
 
 LLM agents are long-running read-generate-write transactions over shared mutable state. While inference runs for minutes, other agents read the same state, mutate the tool registry, or write conflicting values. Without an isolation discipline the system is structurally identical to a database with no transaction manager — the same races classical isolation prevents resurface, with a worse cost regime: aborted work is minutes of inference, not microseconds of SQL ([CoAgent: Concurrency Control for Multi-Agent Systems, arXiv:2606.15376](https://arxiv.org/html/2606.15376)).
 
@@ -68,7 +68,7 @@ def agent_turn(agent_id):
 
 Conflict detection moves the runtime up one level on Khan's lattice. The commutative append makes most conflicts non-conflicts — the LangGraph pattern, where the prebuilt ToolNode appends to `messages` exactly so this race cannot land.
 
-## Remediation
+## Preventing race conditions
 
 Four practitioner mitigations cover the common cases:
 
@@ -77,7 +77,7 @@ Four practitioner mitigations cover the common cases:
 - Version-vector mutable state. For genuine write conflicts (user profile, shared plan), version every read and detect mid-write conflicts before they overwrite — the Atomix resource-frontier pattern ([Atomix, arXiv:2602.14849](https://arxiv.org/pdf/2602.14849)).
 - Compensate, do not retry. A 90-second agent transaction that aborts wastes minutes of inference, so long-running agent transactions need saga-style compensations rather than abort-and-retry ([SagaLLM, VLDB 2025](https://www.vldb.org/pvldb/vol18/p4874-chang.pdf)).
 
-## When this backfires
+## When isolation framing backfires
 
 The framing vanishes — and the lattice vocabulary becomes overhead — under any of these conditions:
 

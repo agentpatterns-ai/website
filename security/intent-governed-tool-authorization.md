@@ -1,7 +1,7 @@
 ---
-title: "Intent-Governed Tool Authorization for AI Agents (IGAC)"
+title: "Per-Request Tool Authorization for AI Agents (IGAC)"
 term: "Intent-Governed Tool Authorization"
-description: "A server-issued intent certificate narrows — never widens — the static tool manifest per request, so the planner cannot reach unjustified tools."
+description: "Beyond static scopes, a server-issued intent certificate narrows, never widens, the tool manifest per request so the planner cannot reach tools outside the certificate's scope."
 tags:
   - security
   - agent-design
@@ -15,11 +15,11 @@ last_reviewed: 2026-06-25
 maturity: emerging
 ---
 
-# Intent-Governed Tool Authorization for AI Agents (IGAC)
+# Per-Request Tool Authorization for AI Agents (IGAC)
 
-> A server-issued intent certificate narrows the static tool manifest per request — monotone-only — so injection can suppress tools but never widen the planner's reach.
+> A server-issued intent certificate monotonically narrows the static tool manifest per request; prompt injection can suppress tools but never widen the planner's reach.
 
-## When this recommendation applies
+## When IGAC applies
 
 The pattern produces a real security delta only inside these conditions ([Zhu & Yao, 2026](https://arxiv.org/abs/2606.22916)):
 
@@ -30,13 +30,13 @@ The pattern produces a real security delta only inside these conditions ([Zhu & 
 
 Outside these conditions, tightening the static manifest plus the [task-scope security boundary](task-scope-security-boundary.md) and a [draft-first write pipeline](human-in-the-loop-confirmation-gates.md) close most of the same gap with less authorship cost. See [when this backfires](#when-this-backfires).
 
-## The gap static scopes leave open
+## Why static scopes fall short
 
 OAuth scopes, ABAC rules, and signed agent identities answer "what can this credential call?" They do not answer "does the user's current request justify this call?" A credential that can read and export records exposes export authority on every turn — including a later turn whose justification an attacker controls ([Zhu & Yao, 2026, §1](https://arxiv.org/html/2606.22916v1)). RFC 9396 Rich Authorization Requests narrow per-transaction parameters, but do not standardize provenance-aware evaluation of whether the call still reflects the user's expressed ask ([Microsoft Security, 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/authorization-and-governance-for-ai-agents-runtime-authorization-beyond-identity/4509161)).
 
 This is distinct from [task-based access control](task-based-access-control-hybrid-inspection.md), where the deterministic axis is a signed task-bound credential the user's session issues; IGAC's certificate is server-issued from the canonicalized user request itself. It is distinct from [PORTICO's epoch handles](revocable-resource-effect-capabilities.md), which close lingering authority across time, whereas IGAC narrows authority per request. And it is distinct from [CASA's hybrid checks](hybrid-deterministic-semantic-tool-authorization.md), which validate the call's form (description integrity, parameter integrity, name swap); IGAC validates the call's justification.
 
-## How the certificate lifecycle works
+## Intent certificate lifecycle
 
 IGAC inserts an intent-control layer before the existing effect-control layer. A certificate `C = (h_u, I, B_R, B_E, γ, ρ, τ, σ)` is issued server-side from the canonicalized user request — not signed by the model — and carries intent classes, resource bounds, effect bounds, confidence, review mode, expiry, and audit digest ([Zhu & Yao, 2026, §IGAC](https://arxiv.org/html/2606.22916v1)).
 
@@ -64,7 +64,7 @@ graph TD
 
 The HTTP surface is concrete: `POST /api/agent/v1/intent` issues the certificate, `GET /api/agent/v1/manifest?intentCertificateId=…` returns the narrowed tool list, `POST /api/agent/v1/preflight` and `POST /api/agent/v1/actions` accept the certificate id and refuse mismatches before any side effect ([Zhu & Yao, 2026, §Endpoints](https://arxiv.org/html/2606.22916v1)).
 
-## Why it works
+## Why monotonic narrowing works
 
 The mechanism shifts enforcement from "per-credential scope" to "per-request justification" through a structural property: the IGAC manifest is derived by filtering the static OpenPort manifest through the certificate, so no construction in `C(u)` can add tools outside `Visible_OpenPort(a)`. Classifier error, prompt injection on the planner, or certificate corruption may suppress tools; they cannot reveal unauthorized ones (Proposition 1, [Zhu & Yao, 2026](https://arxiv.org/html/2606.22916v1)). This is the same local-enforceability property [CaMeL](camel-control-data-flow-injection.md) achieves through dual-LLM control/data separation and [PORTICO](revocable-resource-effect-capabilities.md) achieves through epoch-bound handles, applied here to intent-to-manifest binding per request rather than control/data flow or effect-handle lifetime. Because the authorization rule fires as `Allow_IGAC = Allow_OpenPort ∧ Valid(C) ∧ Consistent(C, t, x, e)`, a conjunction with static policy checked first, a compromised classifier cannot override the static deny, and a compromised planner cannot override the certificate ([Zhu & Yao, 2026, Proposition 1](https://arxiv.org/html/2606.22916v1)).
 

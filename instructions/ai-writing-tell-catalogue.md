@@ -1,7 +1,7 @@
 ---
-title: "Encoding AI Writing Tells as a Prose Style Contract"
+title: "Enforcing Prose Style Rules with Linters and Instruction Files (AI Writing Tells)"
 term: "AI Writing Tells"
-description: "A catalog of AI writing tells works as a revision standard for all prose. Which entries to enforce mechanically, and which carve-outs to write first."
+description: "Use Better Tropes AI writing tells in CLAUDE.md, system prompts, and linters for all prose. Enforce decidable checks mechanically and write carve-outs first."
 aliases:
   - Better Tropes catalogue
   - AI writing tells
@@ -13,35 +13,35 @@ last_reviewed: 2026-08-21
 maturity: emerging
 ---
 
-# Encoding AI Writing Tells as a Prose Style Contract
+# Enforcing Prose Style Rules with Linters and Instruction Files (AI Writing Tells)
 
-> A catalog of AI writing tells belongs in the instruction file as a revision standard for all prose, never as an authorship test.
+> A catalog of AI writing tells belongs in instruction files as a revision standard for all prose, never as an authorship test.
 
-Adopt a tell catalog under two conditions: it governs every piece of prose regardless of who wrote it, and only the entries with a narrow false-positive surface become blocking checks. [Better Tropes](https://github.com/fromfireside/better-tropes) is the reference set, "a catalogue of 49 AI writing tells, each with a plain rewrite", released under CC BY 4.0 with the instruction to "Paste it into a system prompt, a `CLAUDE.md`, a Cursor rule, or an agent skill." Under those conditions it gives reviewers words for an objection that otherwise arrives as taste.
+Adopt a tell catalog under two conditions: it governs all prose regardless of author, and only entries with a narrow false-positive surface become blocking checks. [Better Tropes](https://github.com/fromfireside/better-tropes) is the reference set, "a catalogue of 49 AI writing tells, each with a plain rewrite", released under CC BY 4.0 with the instruction to "Paste it into a system prompt, a `CLAUDE.md`, a Cursor rule, or an agent skill." Those conditions give reviewers words for objections that otherwise arrive as taste.
 
-## The layer most style guides skip
+## Sentence patterns style guides skip
 
 A house style guide usually governs word choice: banned marketing verbs, active voice, plain alternatives to Latinate vocabulary. The tell catalog puts 8 of its 49 entries there. The other 41 sit under Sentence Structure, Paragraph Structure, Tone, Formatting, Composition, and Whole-Piece Patterns ([Better Tropes](https://github.com/fromfireside/better-tropes)). Sentence Structure names the shapes reviewers keep noticing without being able to say what they noticed: the "It's Not X - It's Y" antithesis, the rule-of-three cadence, the empty analysis tail (a sentence trailing off into `, ensuring…`), and anaphora.
 
 Scope the claim honestly. Across 284 interpretable linguistic features, outputs from 27 models, and ten text domains, "many previously proposed indicators prove strongly context-dependent, with the exception of measures of lexical richness, which remain robust signals across model families and text domains" ([arXiv:2606.04177v1](https://arxiv.org/abs/2606.04177v1)). The durable authorship signal is lexical. What sentence shape buys is a name for a defect and a rewrite that fixes it.
 
-## Why it works
+## Why LLM prose repeats tells
 
 Model prose converges on a small set of constructions because preference tuning rewards familiarity. Zhang et al. identify "typicality bias in preference data, whereby annotators systematically favor familiar text as a result of well-established findings in cognitive psychology" and show "it plays a central role in mode collapse" ([arXiv:2510.01171v4](https://arxiv.org/abs/2510.01171v4)). Annotators rate the more conventional of two adequate responses higher, and alignment sharpens the output distribution onto those conventions. Sentence architecture is where the sharpening shows, because one page repeats it dozens of times. Stylometry finds the same residue, attributing classification performance to "individual overused words, as well as a greater grammatical standardisation of LLMs with respect to human-written texts" ([arXiv:2507.00838v2](https://arxiv.org/abs/2507.00838v2)).
 
-## What to enforce mechanically
+## What to lint versus review
 
 Sort the entries by false-positive surface. How bad a tell reads is the wrong sort key, because it says nothing about whether a check can decide the case. An em-dash count per paragraph, a literal "not only… but also", a trailing `, ensuring` clause, an emoji used as a heading marker: each is a regular expression with a decidable answer, and each belongs in a linter that blocks. Rule-of-three cadence, uniform paragraph rhythm, and heading inflation need a human to read a section and judge it, so they belong in a review rubric and in the instruction file the drafting agent reads. Pasting all 49 into that file spends rule budget on top of everything else it carries ([The Instruction Compliance Ceiling](instruction-compliance-ceiling.md)).
 
 Shipping the judgement half as a blocking check is the expensive mistake. An overload of alerts produces "alert fatigue", where developers "become desensitized to warnings, potentially overlooking critical issues" ([arXiv:2511.10323v1](https://arxiv.org/abs/2511.10323v1)). Wrong findings are not the only ones ignored: across 1,425 Java projects, "contrary to expectations, false positives account for a minor proportion of suppressions" ([arXiv:2311.07482v1](https://arxiv.org/abs/2311.07482v1)). Unclear findings get suppressed too, so advisory severity is the right home for anything a writer cannot resolve in one edit.
 
-## Write the carve-outs before the bans
+## Write carve-outs before banning tells
 
 The authors say "it works unmodified, but it works better tuned to your workflow", because "a technical blog post is not a social post is not a listicle" ([Better Tropes](https://github.com/fromfireside/better-tropes)). On a reference corpus that caveat decides the whole adoption. At least five entries name things the format requires: The Definition Opener, The Restated Heading, The Signposted Conclusion, Heading Inflation, and Invented Concept Labels. A documentation site opens on definitions, restates its heading as a summary line, carries dense retrievable headings, and names the concepts it defines.
 
 Terminology carries the same risk. A ban aimed at inflated abstraction nouns will reach a page about agent harnesses and strip the word "harness". Write the exemption list next to the rule, in the same file the agent reads.
 
-## When this backfires
+## When tell catalogs backfire
 
 - Applied to code review. Detection of machine-written code collapses on the mixed case that describes every agent-assisted diff. The CoDet-M4 study's best model scores 98.65 F1 in-domain and 39.36 F1 on code combining human- and machine-written portions, where the authors write "our best model completely fails the task" ([arXiv:2503.13733v2](https://arxiv.org/abs/2503.13733v2)). Scope the contract to prose.
 - Used as an authorship test. Across six experiments, "participants (N = 4,600) were unable to detect self-presentations generated by state-of-the-art AI language models", and their judgments were "hindered by intuitive but flawed heuristics" the authors then show to be "predictable and manipulable" ([arXiv:2206.07271v4](https://arxiv.org/abs/2206.07271v4)). A reviewer treating a tell as evidence of authorship inherits that error rate.

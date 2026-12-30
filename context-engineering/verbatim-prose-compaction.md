@@ -1,7 +1,7 @@
 ---
-title: "Verbatim Prose Compaction for Lightweight Agents"
+title: "Context Compaction for Local and Lightweight Agents (Verbatim Prose Compaction)"
 term: "Verbatim Prose Compaction"
-description: "Keep every user and assistant sentence word for word, cut the tool output, and declare the gap; of three compaction methods tested, only this one never fell significantly behind on either probe set."
+description: "In one study, compaction keeping user and assistant prose verbatim never fell significantly behind two other methods; it suits local and lightweight agents."
 aliases:
   - verbatim prose compaction
   - transparent compaction
@@ -14,13 +14,13 @@ last_reviewed: 2026-10-15
 maturity: emerging
 ---
 
-# Verbatim Prose Compaction for Lightweight Agents
+# Context Compaction for Local and Lightweight Agents (Verbatim Prose Compaction)
 
-> Of three compaction methods tested, only verbatim prose retention never fell significantly behind another on either probe set.
+> Verbatim prose compaction keeps all user and assistant prose, removes tool outputs and reasoning, and declares the gap.
 
-Reach for this when the model behind your agent is small, local, or picked for volume. Reach for it also when the rules it must honor were said in conversation rather than written into the repository. The author says the method particularly suits both conditions: "For practitioners, transparent-compact particularly suits local and lightweight models, and sessions in which users state rules and preferences" ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)). On the one frontier model tested, the harness's own model-written summary passed more commitment probes than the verbatim method, 74.1% against 69.1%. The study's overall comparison against that summary was not significant (p=0.15), and it reads the per-model pattern as "a pattern rather than a demonstrated interaction" ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)).
+Of three compaction methods tested, only this one never fell significantly behind on either probe set. Use it when the model is small, local, or picked for volume, and rules come from conversation rather than the repository. Woolford writes: "For practitioners, transparent-compact particularly suits local and lightweight models, and sessions in which users state rules and preferences" ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)). On the one frontier model tested, the harness's model-written summary passed more commitment probes, 74.1% against 69.1%. The overall comparison against that summary was not significant (p=0.15); the study calls the per-model pattern "a pattern rather than a demonstrated interaction" ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)).
 
-## What the checkpoint keeps
+## What verbatim compaction keeps
 
 The tested method, transparent-compact, is an extension for the Pi coding agent that replaces summary compaction with a deterministic checkpoint. For the compacted span it keeps every user message and all assistant prose word for word. It cuts each tool call to a one-line signature and removes tool outputs and the model's reasoning. The header states what went, down to the caveat that retained prose is "a record of what was said, not verification of its claims". One tool, `context_lookup`, passes a question to a subagent that reads the untouched session file and returns findings ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)).
 
@@ -31,7 +31,7 @@ The tested method, transparent-compact, is an extension for the Pi coding agent 
 
 Pass rates are the study's ANOVA cell means, with failed turns and missing cells counted as failures ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)). Neither column generalizes evenly. On commitments the win over extraction ran the same direction on all four models and is significant as an overall method effect. The gap to the model summary is not significant, at p=0.15. The separate planted-fact probes measured recall after three compactions over 18 synthetic sessions. On this model, extraction matched the verbatim checkpoint there, 98.2% against 97.8%, while the model summary reached 75.3%.
 
-## Why it works
+## Why keeping all prose works
 
 Both alternatives select, and a selection rule is a prediction about which turn will need what. The template asks for constraints and decisions, so rules survive and values do not. The extractor matches patterns and positions, so a searchable record survives and a rule phrased in ordinary language does not. In the author's words, it "has no reliable place for a rule stated in ordinary language, and a model that does not know a rule exists does not search for it". Keeping all prose deletes the prediction instead of improving it. The method "pins every user message by construction, so it needs no step that decides which lines are rules". An exploratory case review covered 26 commitment probes on the main model, Qwen3.8-27B. The commitment stood in context word for word 22 times under the verbatim checkpoint, against 9 intact under extraction ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)).
 
@@ -41,7 +41,7 @@ The study shows how the two lossy methods fail. Of the model summary and the ext
 
 Recovery by search costs persistence a small model may not spend. The author writes that not selecting "matters most for lightweight models, which are least able to reason or search their way around a blind spot". The same deterministic extraction context produced "98% on Qwen, 46% on Luna and 68% on Gemma", while the verbatim checkpoint held between 93% and 98% across those three ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)).
 
-## When this backfires
+## When verbatim compaction backfires
 
 - A frontier model in a rules-heavy session. On the frontier model, the model summary took the highest commitment pass rate of any condition. The author declines to generalize: "further testing would be required to endorse adoption exclusively for use with frontier models" ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)).
 - Verbatim retention costs more uncached prompt tokens. On the main model's commitment probes the verbatim turns processed on average 57,300 prompt tokens per turn that were not served from cache. Extraction processed 21,389, so verbatim used 2.7 times as many. On a second local model the ratio was 1.7 ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)).

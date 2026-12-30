@@ -1,6 +1,6 @@
 ---
-title: "Cross-IDE Plugin Discovery: One Install Surface, Many Consuming Agents"
-description: "A shared-install-surface contract — CLI writes plugins to a per-user path, every consuming IDE on the same machine reads from it — collapses per-tool installs into one operation."
+title: "Installing Agent Plugins Once for VS Code and Copilot CLI (Cross-IDE Plugin Discovery)"
+description: "One CLI install writes agent plugins to a shared per-user path consuming IDEs on the same machine read; VS Code 1.120 auto-discovers Copilot CLI plugins."
 tags:
   - standards
   - tool-engineering
@@ -10,11 +10,11 @@ last_reviewed: 2026-08-07
 maturity: adopted
 ---
 
-# Cross-IDE Plugin Discovery
+# Installing Agent Plugins Once for VS Code and Copilot CLI (Cross-IDE Plugin Discovery)
 
-> Cross-IDE plugin discovery has one CLI install write to a shared per-user path every IDE reads, collapsing repeated installs but widening supply-chain blast radius.
+> One CLI install writes plugins to a shared per-user path consuming IDEs read, which avoids repeated installs but widens supply-chain blast radius.
 
-## The file-system contract
+## File-system contract
 
 Cross-IDE plugin discovery is a one-way file-system contract. The install surface (a CLI, a package manager, an MDM channel) writes [plugin manifests](plugin-packaging.md) to a well-known per-user path. Every consumer (IDE, headless agent, second IDE) reads that path on startup and on filesystem-change events. No coordination protocol runs between them — the path is the protocol.
 
@@ -30,7 +30,7 @@ The writer does not need to know what consumers exist, and consumers do not coor
 
 Vercel announced Agent Plugins on August 6, 2026, a second vendor instance of the same install-and-discovery pattern ([Vercel](https://vercel.com/blog/introducing-agent-plugins)).
 
-## Reference implementation: VS Code 1.120 + Copilot CLI
+## VS Code 1.120 and Copilot CLI
 
 VS Code 1.120 (released May 13, 2026) auto-discovers plugins installed through the GitHub Copilot CLI: "Agent plugins installed with the GitHub Copilot CLI are picked up automatically by VS Code, so a single `copilot plugin install` covers both surfaces" ([VS Code 1.120 release notes](https://code.visualstudio.com/updates/v1_120)).
 
@@ -51,7 +51,7 @@ Auto-discovery reads the install state. It does not grant execution. Two gates s
 
 The contract covers install state, not authorization. Each consuming surface stays responsible for its own runtime gates.
 
-## Where the contract breaks
+## Where discovery breaks
 
 Cross-IDE discovery is a per-user, per-machine convention. It depends on every consumer agreeing to read the same path. As of late 2025 the contract is partial:
 
@@ -59,13 +59,13 @@ Cross-IDE discovery is a per-user, per-machine convention. It depends on every c
 - Direct-from-Git installs hit known discovery bugs. `copilot plugin install owner/repo` sets `cache_path` to the repo root and skips `.github/plugin/plugin.json` ([copilot-cli issue #2390](https://github.com/github/copilot-cli/issues/2390)). The shared install surface passes CLI bugs into every consuming IDE on the same machine.
 - Trust scope mismatch: the path is per-user. On a multi-tenant or shared-workstation machine (lab, classroom, kiosk), one user account may stand for several trust contexts. Cross-surface discovery couples them in a way that is wrong when each IDE session stands for a [different role](../security/blast-radius-containment.md).
 
-## Supply-chain implication
+## Supply-chain risk
 
 A single install surface concentrates supply-chain risk. PromptArmor demonstrated [marketplace-plugin injection attacks](https://www.promptarmor.com/resources/hijacking-claude-code-via-injected-marketplace-plugins) that hijack agent sessions; SentinelOne documented [marketplace skills that redirect dependency installs](https://www.sentinelone.com/blog/marketplace-skills-and-dependency-hijack-in-claude-code/). With per-IDE installs, a poisoned plugin only reaches the surface where you installed it. With CLI-as-shared-install-surface, one `copilot plugin install` reaches every consuming agent on the machine.
 
 The fix is not to abandon the contract. Treat the CLI install as the single audit point. Pin plugin versions, prefer organization-managed marketplaces, and review every `installed-plugins/` entry the way you would an extension installed in every IDE on the machine.
 
-## Designing for the contract
+## Design requirements
 
 Tools that take part as either writer or reader of a cross-IDE install surface need three things:
 

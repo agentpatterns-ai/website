@@ -1,6 +1,6 @@
 ---
-title: "Visible Thinking in AI-Assisted Development"
-description: "When AI compresses development time, meaningful commits, signal-rich PRs, and structured prompts become the primary quality differentiators."
+title: "Documenting Reasoning in AI-Assisted Development (Visible Thinking)"
+description: "When AI compresses development time, commit messages, PR descriptions, and structured prompts document reasoning and keep AI-generated code reviewable."
 tags:
   - human-factors
   - workflows
@@ -9,17 +9,17 @@ last_reviewed: 2026-07-09
 maturity: adopted
 ---
 
-# Visible Thinking in AI-Assisted Development
+# Documenting Reasoning in AI-Assisted Development (Visible Thinking)
 
-> Visible thinking — meaningful commits, signal-rich PRs, and clear branch naming — becomes the primary quality differentiator once AI compresses code production.
+> Visible thinking documents reasoning in commits, PRs, and branch names once AI compresses code production.
 
-## The shift
+## Why documenting reasoning becomes the bottleneck
 
 AI coding tools compress the time between idea and implementation: in a controlled GitHub study, developers using Copilot finished the same task in an average of 1 hour 11 minutes, against 2 hours 41 minutes without it — 55% faster ([GitHub: Quantifying GitHub Copilot's Impact on Developer Productivity and Happiness](https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/)). Code production is no longer the bottleneck. What stays scarce is the reasoning trail — why you made a decision, what alternatives you considered, what constraints shaped the solution. This is the same replayable record that [trajectory logging](../observability/trajectory-logging-progress-files.md) captures from agent runs.
 
 Visible thinking means documenting intent and rationale across the development lifecycle. It makes work reviewable, maintainable, and trustworthy. GitHub puts it directly: "Speed and control aren't trade-offs. They reinforce each other" ([GitHub Blog: Speed Is Nothing Without Control](https://github.blog/ai-and-ml/generative-ai/speed-is-nothing-without-control-how-to-keep-quality-high-in-the-ai-era/)).
 
-## Quality signals across the lifecycle
+## Issues, branches, commits, and PRs
 
 ### Issues as specifications
 
@@ -45,7 +45,7 @@ Structure PR descriptions to answer three questions ([GitHub Blog: Speed Is Noth
 
 This structure matters more when AI generates the code, because the reviewer cannot infer reasoning from the implementation alone. The PR description bridges the gap between what the agent produced and why the developer accepted it — and [PR description style is itself a lever on merge rates](../code-review/pr-description-style-lever.md).
 
-## Structured prompting as visible intent
+## Structured prompts
 
 How you prompt an agent is itself a form of visible thinking. GitHub recommends a structured framework ([GitHub Blog: Speed Is Nothing Without Control](https://github.blog/ai-and-ml/generative-ai/speed-is-nothing-without-control-how-to-keep-quality-high-in-the-ai-era/)):
 
@@ -96,7 +96,7 @@ devices.
 
 The reasoning recorded in the commit and PR outlasts the chat session. A reviewer, or a future maintainer, can reconstruct why you chose `localStorage` without access to the original prompt.
 
-## When this backfires
+## When visible thinking backfires
 
 Visible thinking assumes the documentation overhead is recoverable — that the time you spend writing clear commit messages and PR descriptions costs less than the time it saves later in review and the [distinct maintenance footprint of agent-generated code](../code-review/agent-code-maintenance-asymmetry.md). That assumption breaks down in several situations:
 

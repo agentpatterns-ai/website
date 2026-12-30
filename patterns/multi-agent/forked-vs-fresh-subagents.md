@@ -1,7 +1,7 @@
 ---
-title: "Forked vs Fresh Subagents: When to Inherit the Parent Conversation"
+title: "When to Inherit the Parent Conversation (Forked vs Fresh Subagents)"
 term: "Forked vs Fresh Subagents"
-description: "Subagents either fork from the parent's full conversation or start fresh with a brief — the choice trades cache reuse and mental-model fidelity against bias and prompt-injection containment."
+description: "Forked subagents inherit the parent conversation and prompt cache; fresh subagents start with a brief to reset bias and contain prompt injection."
 tags:
   - multi-agent
   - agent-design
@@ -14,15 +14,15 @@ last_reviewed: 2026-09-13
 maturity: emerging
 ---
 
-# Forked vs Fresh Subagents: When to Inherit the Parent Conversation
+# When to Inherit the Parent Conversation (Forked vs Fresh Subagents)
 
-> Fork when the parent's mental model is an asset; start fresh when bias, trifecta exposure, or token budget makes inherited context a liability.
+> Fork when the parent's mental model helps; start fresh when bias, trifecta exposure, or token budget makes inherited context a liability.
 
-Learn it hands-on with the [Forked vs Fresh Subagents guided lesson](https://learn.agentpatterns.ai/multi-agent/forked-vs-fresh/), which includes quizzes.
+Take the hands-on [Forked vs Fresh Subagents guided lesson](https://learn.agentpatterns.ai/multi-agent/forked-vs-fresh/) with quizzes.
 
 A forked subagent inherits the parent's entire system prompt, tools, and message history; a fresh subagent starts with only the task brief the orchestrator constructs. Claude Code first exposed the choice through `CLAUDE_CODE_FORK_SUBAGENT=1` and `/fork`, available since v2.1.117 ([Claude docs](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation)). Since v2.1.232 fork *mode* is on by default in interactive sessions and stays off by default under `-p` and in the Agent SDK ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-232), [Claude docs](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation)). Mode on means the option is available without the variable or `/fork`: a spawn is a fork only when it asks for `subagent_type: "fork"`, and that fork then inherits the full conversation and prompt cache. The same axis exists implicitly in every harness that spawns child agents — and the choice is per-task, not global: one orchestrator can fork for one delegation and start fresh for the next.
 
-## The decision
+## Fork vs fresh decision
 
 | Spawn fresh when | Spawn a fork when |
 |---|---|
@@ -31,7 +31,7 @@ A forked subagent inherits the parent's entire system prompt, tools, and message
 | The task is one-off — no parallel siblings to amortize cache warmup | Two or more siblings will run from the same starting point |
 | The child must reset bias to disagree with the parent | The child must preserve the parent's nuance to agree intelligently |
 
-## Why it works
+## Prompt cache sharing
 
 A fork's first request shares the parent's prefix exactly — same system prompt, same tool definitions, same message history. The Claude API prompt cache matches on exact prefix, so the fork reads from cached tokens and bills only the appended fork directive. From the [Claude Code prompt-caching docs](https://code.claude.com/docs/en/prompt-caching#subagents-and-the-cache): "A fork ... inherits the parent's system prompt, tools, and conversation history exactly, so its first request reads the parent's cache." Cache reads bill at roughly 10% of the standard input rate ([same page](https://code.claude.com/docs/en/prompt-caching#check-cache-performance)).
 
@@ -41,7 +41,7 @@ LangChain's deepagents framework exposes the same choice as an explicit `mode` s
 
 The mechanism has a downside too. Forks are cheap because they carry the parent's entire input distribution. That is also why they inherit its biases, blind spots, and accumulated tool results. Fresh subagents reset that distribution, which makes them useful for adversarial work.
 
-## When this backfires
+## When forking backfires
 
 Forking a code review or audit. The fork remembers why every decision was made, so confirmation bias rubber-stamps the work. A direct test reported in [Mejba Ahmed's field write-up](https://www.mejba.me/blog/forked-subagents-claude-code-anthropic): a forked subagent reviewing authentication code returned cosmetic suggestions; a fresh subagent on the same code flagged a missing constant-time token comparison — a real security bug. Anthropic's own design rationale for making forking opt-in cites the same concern: "Clean slate is sometimes better. For example, a code review agent probably benefits from fresh perspective without anchoring bias from the conversation" ([claude-code#16153](https://github.com/anthropics/claude-code/issues/16153)).
 
@@ -53,7 +53,7 @@ Forking past the [context cliff](../../context-engineering/context-window-dumb-z
 
 Forking when the task must challenge prior decisions. Counterfactual exploration breaks when the explorer remembers why each option was rejected. Fresh context is the lever that lets a subagent disagree.
 
-## Side effects of fork mode
+## Fork mode side effects
 
 Turning fork mode on changes two things, and only one of them is about forks ([Claude docs](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation)):
 

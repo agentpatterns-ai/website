@@ -1,7 +1,7 @@
 ---
-title: "Auditing an Instruction File for Interference Between Its Own Rules"
+title: "Finding Conflicting Rules in Agent Instruction Files (Interference Audit)"
 term: "Instruction File Interference Audit"
-description: "Check an agent instruction file's rules against each other in pairs. Which interference findings are structural defects, which are maintenance debt, and what the compliance evidence rules out."
+description: "Check an agent instruction file's rules in pairs for contradictions. Separate structural defects from maintenance debt without chasing compliance bugs."
 aliases:
   - prompt interference audit
   - instruction file self-audit
@@ -15,15 +15,15 @@ last_reviewed: 2026-10-10
 maturity: emerging
 ---
 
-# Auditing an Instruction File for Interference Between Its Own Rules
+# Finding Conflicting Rules in Agent Instruction Files (Interference Audit)
 
-> Check an instruction file's rules against each other in pairs. Act on pairs no choice satisfies and on precedence rules you own.
+> Check an instruction file's rules in pairs; act on conflicts no choice satisfies and on precedence rules you own.
 
-An interference audit reads an instruction file as a document rather than as instructions, splits it into blocks, and checks block pairs for rules that cannot both hold. Run it for the findings that fail whichever way the model leans: a pair where every available action violates something, or a write path whose destination has no field for what the write produces. Precedence rules you write are a third class, covered below. The rest is duplication and drift, which is maintenance work. The one factorial study that manipulated contradictions and measured compliance found no compliance effect from contradictions ([McMillan, 2026](https://arxiv.org/abs/2605.10039v1)).
+An interference audit reads an instruction file as a document rather than as instructions, splits it into blocks, and checks block pairs for rules that cannot both hold. Run it for findings that fail whichever way the model leans: a pair where every available action violates something, or a write path whose destination has no field for what the write produces. Precedence rules you write form a third class. The rest is maintenance work: duplication and drift. The one factorial study that manipulated contradictions and measured compliance found no compliance effect from contradictions ([McMillan, 2026](https://arxiv.org/abs/2605.10039v1)).
 
 The evidence is one preprint on three vendor prompts ([Mason, 2026](https://arxiv.org/abs/2603.08993v2)), with directed analysis on one of them.
 
-## What the audit looks for
+## What an interference audit checks
 
 Arbiter classifies each block by modality (mandate, prohibition, guidance, information) and by the scope it governs, then evaluates pairs against five rules ([Mason, 2026](https://arxiv.org/abs/2603.08993v2), §3.2).
 
@@ -37,7 +37,7 @@ Arbiter classifies each block by modality (mandate, prohibition, guidance, infor
 
 Two of the five run as Python predicates with no model call, and pre-filtering on scope and modality cut Claude Code's 56 blocks "from approximately 15,680 evaluations to 100-200 relevant pairs". Most of what turned up needed no model either: "Of these 21 patterns, 20 (95%) were statically detectable - a compiler checking scope overlap and modality conflict would catch them without any LLM involvement." The one exception needed reasoning across sections, a plan mode that restricted file-editing tools while general policy prohibited doing file work through Bash.
 
-## Which findings are worth acting on
+## Which interference findings require action
 
 Sort by whether a model has a legal move, not by the severity label the audit assigns.
 
@@ -49,13 +49,13 @@ Log the rest. Thirteen of Claude Code's 21 patterns were one constraint restated
 
 Precedence findings need an owner. All three prompts "define multiple authority sources - system instructions, configuration files, user messages, tool-injected context - without fully specifying how conflicts between them resolve." Actionable where you write the precedence rule, informational where the ambiguity sits between a vendor's prompt and your file. [Layered Instruction Scopes](../instructions/layered-instruction-scopes.md) covers the layout that makes precedence explicit.
 
-## Why it works
+## Why auditing instruction files works
 
 Detection and execution want different positions in the file, and the running agent only ever holds one of them: "the heuristic that enables an LLM to navigate contradictory instructions is the same heuristic that prevents it from recognizing those instructions as contradictory" ([Mason, 2026](https://arxiv.org/abs/2603.08993v2), §5.2). Facing a mandate and its prohibition, the agent picks one and carries on, and "No error is raised. No warning is logged." The pair survives every session it governs. A pass that treats the file as a document has no conflict to resolve and can see it.
 
 The pairs cluster where teams do. Claude Code's four critical contradictions all sat on one subsystem boundary, a general task-tracking mandate against the commit and PR workflows that forbid the same tool. The paper reads this as Conway's Law in a new medium (§5.1, citing Conway, 1968).
 
-## When this backfires
+## When an interference audit backfires
 
 - You are chasing a compliance bug. A factorial study across 1,650 Claude Code CLI sessions and 16,050 function-level observations manipulated contradictions in adjacent config files and found nothing: "The size and conflict nulls are supported by affirmative-null Bayes factors (BF10 between 0.05 and 0.10); the position and architecture nulls are failures to reject without Bayes-factor support" ([McMillan, 2026](https://arxiv.org/abs/2605.10039v1)). That is evidence for no effect, not a null waiting for more statistical power. Its target was a trivial annotation on two TypeScript codebases, and the authors bound the result to the conditions tested, so it does not reach the unsatisfiable pairs above. It does rule out the general claim. The lever it did measure was session length, roughly 5.6% lower odds of compliance per additional generated function. See [Configuration File Structure Does Not Drive Compliance](../instructions/configuration-file-structure-compliance-gap.md).
 - The file is short and had one author. Codex CLI's 298-line prompt returned 15 findings, none rated alarming, against 116 findings and 12 alarming for Claude Code's 1,490 lines. The paper's verdict: "Codex's simplicity buys consistency. The prompt is the cleanest of the three." A sweep of a 200-line AGENTS.md returns scope-overlap minutiae.

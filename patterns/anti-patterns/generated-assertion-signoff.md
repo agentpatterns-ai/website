@@ -1,7 +1,7 @@
 ---
-title: "Overtrusting Human Sign-Off on Generated Assertions"
+title: "Human Review of LLM-Generated Assertions (Overtrusting Sign-Off)"
 term: "Generated-Assertion Sign-Off Gate"
-description: "Developers confirm correct LLM-generated assertions well but catch incorrect ones near chance while staying equally confident, so reviewer sign-off is a weak gate."
+description: "Human review confirms correct LLM-generated assertions well but catches incorrect ones near chance with equal confidence, so reviewer sign-off is a weak gate."
 tags:
   - human-factors
   - testing-verification
@@ -16,25 +16,25 @@ maturity: emerging
 status: current
 ---
 
-# Overtrusting Human Sign-Off on Generated Assertions
+# Human Review of LLM-Generated Assertions (Overtrusting Sign-Off)
 
-> Developers confirm correct LLM-generated assertions well but catch incorrect ones at near chance, while staying equally confident, so sign-off is a weak gate.
+> Developers confirm correct LLM-generated assertions well but catch incorrect ones near chance with equal confidence; sign-off is a weak gate.
 
 ## The anti-pattern
 
 An agent augments code with generated assertions or postconditions, often with a natural-language comment explaining each one. A developer reads them, they look right, and the reviewer signs off. The team now treats that sign-off as verification that the checks are correct. It is not. Human review of generated assertions catches correct ones far better than it catches wrong ones, and reviewers cannot tell the two situations apart from their own confidence.
 
-## The measured gap
+## Measured accuracy gap
 
 A controlled experiment with 86 Python programmers judging 260 generated postcondition assertions found the asymmetry: developers judged correct assertions at 73.9% accuracy but incorrect ones at only 49.0% — near chance ([Kaufman et al. 2026](https://arxiv.org/abs/2607.08885v1)). The odds of correctly judging a correct assertion were nearly three times the odds for an incorrect one (OR=2.94, p<0.001). Confidence stayed uniformly high across both cases (about 3.98–4.14 out of 5, no significant difference), so the reviewer's own certainty carries no signal about which judgments are wrong ([Kaufman et al. 2026](https://arxiv.org/abs/2607.08885v1)).
 
 Natural-language explanations do not rescue the gate. They gave no overall accuracy benefit, and under-specified explanations actively reduced accuracy versus exact ones (OR=0.58, p=0.037) while raising confidence versus no comment (4.25 vs 3.99, p=0.005) — more perceived understanding without real comprehension ([Kaufman et al. 2026](https://arxiv.org/abs/2607.08885v1)).
 
-## Why it works
+## Why review fails
 
 The failure has three cited causes: an acceptance bias toward AI-generated specifications, a cognitive-demand asymmetry in which confirming correct logic is easier than detecting incorrect logic, and a clause-comparison heuristic where reviewers match assertion clauses against the docstring — which breaks for implications (OR=0.69) and element-property assertions (OR=0.66) ([Kaufman et al. 2026](https://arxiv.org/abs/2607.08885v1)). The confidence inflation from a plausible-but-weak explanation is automation-induced complacency: a confident-looking rationale shifts attention away from independent cross-checking, an effect present in novices and experts alike ([Parasuraman and Manzey 2010](https://journals.sagepub.com/doi/10.1177/0018720810376055)). Warning reviewers does not close it — in a separate study, people failed to catch critical flaws in AI output even when told the AI errs and paid to find mistakes ([Kabir et al. 2025](https://arxiv.org/abs/2508.06484v1)).
 
-## When this backfires
+## Scope boundaries
 
 Treating sign-off as a weak gate is not the same as treating it as worthless — and the finding has boundaries.
 

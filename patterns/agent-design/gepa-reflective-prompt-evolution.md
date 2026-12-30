@@ -1,7 +1,7 @@
 ---
-title: "Reflective Prompt Evolution with Pareto Selection (GEPA)"
+title: "Prompt Optimization with Textual Feedback and Failure Traces (GEPA)"
 term: "Reflective Prompt Evolution with Pareto Selection"
-description: "GEPA evolves prompts by reflecting on execution traces in natural language and keeping the Pareto frontier of candidates — a different optimizer family from MIPROv2 or RL, tuned for rich textual feedback."
+description: "GEPA reflects on execution traces and rich textual feedback to optimize prompts with Pareto selection — an optimizer family distinct from MIPROv2 and RL."
 tags:
   - agent-design
   - cost-performance
@@ -14,11 +14,11 @@ last_reviewed: 2026-06-12
 maturity: emerging
 ---
 
-# Reflective Prompt Evolution with Pareto Selection (GEPA)
+# Prompt Optimization with Textual Feedback and Failure Traces (GEPA)
 
-> GEPA evolves prompts by reflecting on failure traces in natural language and keeping a Pareto frontier of candidates, reaching strong quality in hundreds of rollouts.
+> GEPA evolves prompts in hundreds of rollouts using natural-language reflection on failure traces and a Pareto frontier of candidates.
 
-## When to apply
+## When to use GEPA
 
 GEPA pays off when three preconditions hold:
 
@@ -28,7 +28,7 @@ GEPA pays off when three preconditions hold:
 
 Without all three, reach for a different optimizer: [MIPROv2](https://arxiv.org/abs/2406.11695) for joint Bayesian search on stable pipelines, [GRPO](https://arxiv.org/abs/2402.03300) when dense scalar rewards dominate.
 
-## The three mechanisms
+## How GEPA works
 
 GEPA is defined by three coupled mechanisms ([dspy.GEPA overview](https://dspy.ai/api/optimizers/GEPA/overview/)):
 

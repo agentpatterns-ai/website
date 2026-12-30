@@ -1,7 +1,7 @@
 ---
-title: "Counting Static Skill Defects as a Runtime Risk Ranking"
+title: "Why Agent Skill Defect Counts Cannot Rank Runtime Risk (Counting Static Skill Defects)"
 term: "Defect Count as Risk Ranking"
-description: "Repairing one validated skill-contract defect per task moved verifier pass rate by +0.136, +0.085 and +0.023 across three models, so one audit report is a six-fold different risk depending on who executes the skill."
+description: "Fixing one validated skill-contract defect per task moved verifier pass rate by +0.136, +0.085, and +0.023 across three models; audit counts miss runtime risk."
 aliases:
   - static skill defect count as risk
   - skill audit findings count as runtime risk
@@ -16,13 +16,13 @@ last_reviewed: 2026-10-16
 maturity: emerging
 ---
 
-# Counting Static Skill Defects as a Runtime Risk Ranking
+# Why Agent Skill Defect Counts Cannot Rank Runtime Risk (Counting Static Skill Defects)
 
-> A skill audit's defect count ranks artifacts rather than runtime risk, and the same repair list moves one model six times as much as another.
+> Static skill defect counts miss runtime risk because the same repairs improved one model's score nearly six times as much as another's.
 
-A static audit of 575 agent skills produced 1,182 manually validated contract inconsistencies, present in 67.4% of the 488 GitHub skills and 64.4% of the 87 SkillBench skills ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)). That total is what a skill linter prints. It is not a risk ranking, because how much a given inconsistency costs depends on the model that executes the skill. The authors state it plainly: "Static inconsistency counts are thus poor proxies for runtime risk and motivate runtime-aware Skill quality assessment."
+A static audit of 575 agent skills found 1,182 manually validated contract inconsistencies in 67.4% of 488 GitHub skills and 64.4% of 87 SkillBench skills ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)). A skill linter prints that total, which fails as a risk ranking because what an inconsistency costs depends on the executing model. The authors write: "Static inconsistency counts are thus poor proxies for runtime risk and motivate runtime-aware Skill quality assessment."
 
-## What the paired experiment measured
+## Repair gains across three models
 
 Forty-nine executable tasks were each built around one confirmed inconsistency and scored by a deterministic verifier, with no LLM judge. Each ran under three conditions and three replicates: no skill, the shipped skill, and a minimally repaired skill ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)).
 
@@ -34,17 +34,17 @@ Forty-nine executable tasks were each built around one confirmed inconsistency a
 
 Supplying any skill was worth +0.18 to +0.21 for all three models. The gain from repairing the defect ran almost six times higher for Haiku than for DeepSeek ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)). One audit report, three risk profiles.
 
-## Why it works
+## Why following defective instructions drives runtime harm
 
 Seeing the defect is not the variable. Across 441 paired executions the agent read the skill in 97.1% of runs, and the per-model rates of 100%, 98% and 93% do not track the repair gains ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)). The authors' coding rule names the gap in four words: "contact is not use".
 
 What does line up is adoption. The count of runs where the agent followed the inconsistency into a failed verifier check was 44 for Haiku, 35 for Qwen and 18 for DeepSeek, reproducing the repair-gain ordering exactly. The whole benefit sits in that one class, at +0.366 score points per incident, while every other response class lands within ±0.05 of zero ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)). "Fixing a skill pays off exactly when it stops the agent from delivering the inconsistency to the final artifact." A static audit counts files. Runtime harm is a count of executions in which a particular model adopted what it read, and no file carries that number.
 
-## What predicts harm instead
+## Which defect types predict runtime harm
 
 Defect type does. Of the 97 follow-into-failure cases, 41 came from over-promised documentation, where the docs commit to a capability the implementation never provides. Semantic contradictions recovered in 13 of 18 cases: "A contradiction in meaning is noticed and worked around far more often than a promised but absent capability" ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)). Where audit effort is rationed, the authors tell skill authors to "prioritize the Document Code boundary, especially cases where documentation promises behavior not supported by the implementation" ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)).
 
-## When this backfires
+## When defect triage and repairs backfire
 
 - You already know your model and it recovers well. DeepSeek-V4-Flash gained +0.023 from the whole repair effort, so a runtime triage rig built to rank defects for it costs more than the defects do.
 - Your triage harness is built to trigger the defect, as this one was. The authors withdraw the exposure figure themselves: "The high exposure rate observed in RQ3 should therefore be interpreted as a property of controlled defect-exposing tasks rather than as a general exposure rate in practical Skill use."

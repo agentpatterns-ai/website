@@ -1,6 +1,6 @@
 ---
-title: "Reasoning Effort Over Tool Scaffolding for First-Try Reliability"
-description: "When headroom exists below the model's ceiling, raising reasoning effort buys first-try functional reliability more cost-effectively than adding testing tools or design prompts."
+title: "Improving First-Try Agent Reliability (Reasoning Effort Over Tool Scaffolding)"
+description: "In one study, raising Claude Opus 4.7 from High to xHigh reasoning effort lifted first-try reliability; a browser testing tool or design prompts did not."
 term: "Reasoning Effort Over Tool Scaffolding"
 tags:
   - agent-design
@@ -15,13 +15,13 @@ last_reviewed: 2026-07-03
 maturity: emerging
 ---
 
-# Reasoning Effort Over Tool Scaffolding for First-Try Reliability
+# Improving First-Try Agent Reliability (Reasoning Effort Over Tool Scaffolding)
 
 > On an agentic generation task with headroom below the model's ceiling, raising reasoning effort buys first-try reliability more cheaply than adding tools.
 
-Apply this when you have a fixed budget for a single-shot agentic build and are deciding where to spend it: on deeper reasoning, or on extra capabilities like browser-based testing tools and design-oriented system prompts. In an observational study of 90 independent runs building one application from one detailed spec, the reasoning axis moved reliability and the capability axis did not ([Mehta, 2026](https://arxiv.org/abs/2607.02436v1)). The gain is real only under three conditions, below.
+Apply this on a fixed budget for a single-shot agentic build when deciding whether to spend on deeper reasoning or extra capabilities like browser-based testing tools and design-oriented system prompts. In an observational study of 90 independent runs building one application from one detailed spec, the reasoning axis moved reliability and the capability axis did not ([Mehta, 2026](https://arxiv.org/abs/2607.02436v1)). The gain holds only under three conditions.
 
-## When it applies
+## When reasoning effort helps
 
 Raise reasoning effort ahead of tools when all three hold:
 
@@ -39,11 +39,11 @@ Ninety runs built the same real-time retrospective board from one spec, each sco
 
 The dials that add capability improved the thing they touched — visuals, tool coverage — without moving first-try functional reliability. Only the reasoning dial did. Because the paper's full text is not published, treat these figures as illustrative of the direction, not settled magnitudes.
 
-## Why it works
+## Why reasoning effort works
 
 Extra reasoning effort is test-time compute: the model spends more forward passes exploring the solution space and reconciling the spec's functional requirements before it emits code, so it catches criteria a shallow pass drops. Tools add capability surface but do not improve the planning pass that decides whether the emitted code satisfies the spec on the first try — which is why the reliability gain concentrates on the reasoning axis ([Mehta, 2026](https://arxiv.org/abs/2607.02436v1)). This is consistent with independent tool-use studies: one systematic evaluation found tool access yielded "little consistent aggregate improvement," with 93–96% of tool-solved problems also solved without tools ([Guo et al., 2026](https://arxiv.org/abs/2606.02357v1)).
 
-## When this backfires
+## When reasoning effort backfires
 
 Spending on reasoning effort is the wrong call when:
 

@@ -1,7 +1,7 @@
 ---
-title: "Graceful Tool-Output Truncation: The PARTIAL Signal"
+title: "Handling Oversized Tool Output (Graceful Tool-Output Truncation: The PARTIAL Signal)"
 term: "Graceful Tool-Output Truncation"
-description: "When tool output overflows the token budget, return a useful prefix, a structurally distinct PARTIAL marker, and a continuation handle — not a hard error."
+description: "When agent tool output exceeds token limits, return a useful prefix, a structurally distinct PARTIAL marker, and a continuation handle instead of a hard error."
 tags:
   - tool-engineering
   - agent-design
@@ -11,15 +11,15 @@ last_reviewed: 2026-06-13
 maturity: adopted
 ---
 
-# Graceful Tool-Output Truncation: The PARTIAL Signal
+# Handling Oversized Tool Output (Graceful Tool-Output Truncation: The PARTIAL Signal)
 
-> When tool output exceeds the token budget, return a useful prefix, a structurally distinct truncation signal, and a continuation handle, not a hard error.
+> Return a useful prefix, structurally distinct PARTIAL signal, and continuation handle when tool output exceeds the token budget.
 
-Related lesson: [Result Shaping](https://learn.agentpatterns.ai/tool-engineering/result-shaping/) — this concept features in a hands-on lesson with quizzes.
+Related hands-on lesson with quizzes: [Result Shaping](https://learn.agentpatterns.ai/tool-engineering/result-shaping/).
 
 Graceful tool-output truncation is a contract. A tool that can produce variable-sized output returns the most useful state it can fit, plus an explicit signal the result is incomplete and a continuation handle. Claude Code v2.1.145 (2026-05-19) shipped this for the Read tool — a whole-file read past the token limit now returns a truncated first page with a `PARTIAL view` notice instead of a hard error ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The same shape generalizes to log readers, search results, directory listings, and MCP responses.
 
-## The contract
+## The PARTIAL contract
 
 Three load-bearing parts. Drop any one and the `PARTIAL` contract degrades into the failure it tried to fix.
 
@@ -31,15 +31,15 @@ Three load-bearing parts. Drop any one and the `PARTIAL` contract degrades into 
 
 The marker is load-bearing. A trailing `[PARTIAL]` line is the easiest implementation and the most ignored — the model reads the prefix as the document and the trailing line as commentary. Anthropic's own Read tool surfaced this as a bug: the agent treated the preview as the complete file, rules in the un-read portion were silently absent from context, and no signal reached the operator ([anthropics/claude-code#28783](https://github.com/anthropics/claude-code/issues/28783)). The marker belongs in a structurally distinct slot — a leading banner, a separate JSON field, or schema-typed metadata.
 
-## Why it works
+## Why graceful truncation works
 
 Every tool call costs a model latency turn, so error-then-retry doubles the cost of any large-output call. A tool that returns useful state plus a signal saves the retry whenever the prefix is enough, and only spends it when continuation is required. The same logic underlies [RFC 9457](rfc9457-machine-readable-errors.md) error responses and [observation contracts](../patterns/agent-design/observation-contract-preservation.md): encoding recovery into the response shape lets the agent branch on structure instead of parsing prose. MCP has an open proposal for client-negotiated response size caps but no normalized `_meta.truncated` field today ([modelcontextprotocol#2211](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/2211)). Anthropic recommends the same shape: "pagination, range selection, filtering, and/or truncation with sensible defaults" ([Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)).
 
-## Where the lever lives
+## Tool, harness, and MCP layers
 
 This is a tool-author layer that composes with three adjacent layers: harness compression ([Terminal Tool Output Compression](terminal-output-compression.md)), harness rewriting ([PostToolUse Output Replacement](posttooluse-output-replacement.md)), and the server-side size threshold ([MCP Result Persistence Annotation](mcp-result-persistence-annotation.md)). The four stack: a tool can ship a PARTIAL contract while a harness compresses the prefix and an MCP server raises the tool's save-to-file threshold.
 
-## Diagram
+## Truncation flow
 
 ```mermaid
 graph LR
@@ -53,7 +53,7 @@ graph LR
     C --> G
 ```
 
-## When this backfires
+## When graceful truncation backfires
 
 - Trailing-prose marker: a bottom-of-output `[PARTIAL]` is the most ignored signal — the model reads the prefix as a complete document and the suffix as commentary ([anthropics/claude-code#28783](https://github.com/anthropics/claude-code/issues/28783)). Put the marker in a structurally distinct slot.
 - Security-critical reads: guardrail files (CLAUDE.md, .cursorrules, policy configs) under PARTIAL semantics drop un-read rules silently. Fail-closed beats return-prefix here.

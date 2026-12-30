@@ -1,7 +1,7 @@
 ---
-title: "Failure-Driven Iteration for Improving Agent Workflows"
+title: "Feeding Error Output to Coding Agents (Failure-Driven Iteration)"
 term: "Failure-Driven Iteration"
-description: "A development technique where you deliberately run code to generate error output, then feed that output to the agent as the primary context for the next fix."
+description: "In failure-driven iteration, you run code and feed compiler errors, stack traces, or test failures to an agent as primary context for verified fixes."
 tags:
   - workflows
   - testing-verification
@@ -11,9 +11,9 @@ last_reviewed: 2026-06-12
 maturity: established
 ---
 
-# Failure-Driven Iteration for Improving Agent Workflows
+# Feeding Error Output to Coding Agents (Failure-Driven Iteration)
 
-> Failure-driven iteration feeds real error output back to the agent as the primary context for each fix, grounding solutions in signals rather than speculation.
+> Failure-driven iteration feeds real error output to the agent as primary context and grounds each fix in structured signals.
 
 ## Core loop
 

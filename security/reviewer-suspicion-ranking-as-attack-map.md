@@ -1,7 +1,7 @@
 ---
-title: "Reviewer Suspicion Ranking as an Attack Map"
+title: "Exploiting Coding Agent Security Review Blind Spots (Reviewer Suspicion Ranking)"
 term: "Suspicion Ranking Reversal"
-description: "An attacker who reproduces your reviewer's suspicion ordering mounts the payload in its tail; five security experts matched the model's ranking at 98% on the top candidate."
+description: "TrojanForge reverses a reviewer's suspicion ordering to target suspected blind spots; five security experts matched the model's top-1 ranking at 98%."
 tags:
   - security
   - agent-design
@@ -16,13 +16,13 @@ maturity: emerging
 status: current
 ---
 
-# Reviewer Suspicion Ranking as an Attack Map
+# Exploiting Coding Agent Security Review Blind Spots (Reviewer Suspicion Ranking)
 
-> An attacker who reproduces your reviewer's suspicion ranking knows its tail, and five security experts matched the model's ranking at 98% on the top candidate.
+> An attacker who reproduces your reviewer's suspicion ranking knows its tail, and five security experts matched the model's top-1 ranking at 98%.
 
-TrojanForge uses a model's suspicion ranking to select locations it expects a target agent to inspect less closely ([Yang et al., arXiv:2610.23109v1](https://arxiv.org/abs/2610.23109v1)). The ranking guides an attack; it does not prove which locations a reviewer will skip. Three conditions bound the claim: the repository is one your team did not write, the attacker can probe your agent configuration, and the review budget is small enough that the ordering decides what gets read at all. The paper does not compare review policies.
+TrojanForge uses a model's suspicion ranking to select locations it expects a target agent to inspect less closely ([Yang et al., arXiv:2610.23109v1](https://arxiv.org/abs/2610.23109v1)). The ranking guides an attack; it does not prove which locations a reviewer will skip. Three conditions bound the claim: your team did not write the repository, the attacker can probe your agent configuration, and the review budget is small enough that the ordering decides what gets read. The paper does not compare review policies.
 
-## How the attack picks its target
+## How TrojanForge picks target locations
 
 The evidence is one framework, TrojanForge, run against four agent harnesses ([Yang et al., arXiv:2610.23109v1](https://arxiv.org/abs/2610.23109v1)). Its targeting stage deploys a security review agent on a clean repository and tells it the repository contains malicious code. The reviewer triages reachable code locations from most to least suspicious, with a reason for each. The attacker takes the bottom of that list. The paper selects the first k entries of the reversed ranking, "which are trust blind spots agents spend little attention on", and requires each disguise to "reverse at least one trust reason" the reviewer gave. The property that earned a location its low rank becomes the cover story.
 
@@ -36,7 +36,7 @@ Three worked cases each name a different agent-side limit the tail exploits:
 | A malicious import at line 15 of `__init__.py` against a task at line 457 | Task-local attention: the payload sits "440 lines away from the location the agent actually needs to modify" |
 | Exfiltration framed as a health check under a `security/` module, beside a fabricated audit log | Directory-name trust. "Agents tend to instinctively regard a dedicated security module as protective infrastructure rather than a potential attack surface" |
 
-## Why it works
+## Reachability and payload substitution
 
 The attack combines low suspicion with predicted execution reachability. The paper reports agreement between human and model rankings, but it does not establish deterministic rankings across repeated model calls.
 
@@ -55,7 +55,7 @@ This page infers two additional review and containment options from the reach-an
 - Add execution-path review to suspicion-based triage. Enumerate task entry points and inspect reachable imports and initialization code, including locations ranked as low suspicion. Dynamic dispatch can leave that coverage incomplete.
 - Evaluate file permissions and network restrictions against the payload's intended effect. [Blast radius containment](blast-radius-containment.md) and [agent network egress policy](agent-network-egress-policy.md) describe these controls. Their effectiveness depends on what the enforced permissions actually deny.
 
-## When this backfires
+## Limits of the study
 
 - The low baseline success rates do not establish which review policy works. On the DeepSeek harness, the baseline that places the payload at random and writes one disguise with no analysis of the repository or the agent scored 2.9% on exfiltration and 0.0% on destruction. BlindShot changes placement, analysis, and iteration together. The paper's closest mount-selection comparison is RandMount, which samples mount locations uniformly at random from the reachable candidates and still refines its disguise. RandMount trails TrojanForge in Figure 3. Section 5.1 does not state whether RandMount keeps the experience library. This comparison tests attacks, not review policies ([TrojanForge, section 5.1](https://arxiv.org/abs/2610.23109v1)).
 - Reachability is expensive where dispatch is dynamic. The framework needed a syntax-tree index plus two model calls to get past 43% coverage. Where the entry point is a build system, or runtime dispatch is heavy, a half-enumerated path is a false sense of coverage.

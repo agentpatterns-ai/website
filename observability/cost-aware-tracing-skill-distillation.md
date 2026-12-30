@@ -1,7 +1,7 @@
 ---
-title: "Cost-Aware Tracing for Skill Distillation"
+title: "Pruning Redundant Steps in Agent Skill Distillation (Cost-Aware Tracing)"
 term: "Cost-Aware Tracing"
-description: "Per-step USD cost paired with redundancy flags lets a distillation pipeline distinguish necessary steps from incidental ones — prune patches transfer across tasks; preserve patches do not."
+description: "Per-step USD cost and TraceCard redundancy flags separate necessary from incidental steps; prune patches transfer across tasks, but preserve patches do not."
 tags:
   - observability
   - agent-design
@@ -16,23 +16,23 @@ last_reviewed: 2026-06-13
 maturity: emerging
 ---
 
-# Cost-Aware Tracing for Skill Distillation
+# Pruning Redundant Steps in Agent Skill Distillation (Cost-Aware Tracing)
 
-> Skill distillation needs two orthogonal signals: outcome shows whether a step contributed, cost shows how much it spent. Without both, prune decisions lack economic meaning.
+> Cost-aware tracing pairs per-step cost with outcome contribution so skill distillation makes economically meaningful prune decisions.
 
-## The disambiguation problem
+## Why traces need cost
 
 A distillation pipeline reads agent traces and emits reusable rules. Without per-step cost, it cannot tell adding a missing step that fixes a bug apart from removing an expensive step that never affected the outcome — both look like edits to the trace ([ClawTrace, 2026](https://arxiv.org/abs/2604.23853)).
 
 Cost makes the prune decision economically meaningful. Outcome makes the same decision causally meaningful. The product — cost-weighted outcome contribution — is what a useful patch optimizes against.
 
-## The TraceCard format
+## TraceCard format
 
 ClawTrace records every LLM call, tool use, and sub-agent spawn during a session, then compiles the trace into a TraceCard: a compact YAML summary with per-step USD cost, token counts, and a redundancy flag computed from a counterfactual replay of the trace minus the candidate step ([ClawTrace, 2026](https://arxiv.org/abs/2604.23853)).
 
 The redundancy flag is what distinguishes a TraceCard from raw OTel spans. Claude Code's `claude_code.cost.usage` metric tags spend by `model` and `user.account_uuid` but does not link cost to outcome contribution ([Anthropic monitoring docs](https://code.claude.com/docs/en/monitoring-usage#metrics)). The TraceCard step adds that link.
 
-## Three patch types
+## CostCraft patch types
 
 CostCraft consumes TraceCards and emits three patch types ([ClawTrace, 2026](https://arxiv.org/abs/2604.23853)):
 
@@ -44,7 +44,7 @@ CostCraft consumes TraceCards and emits three patch types ([ClawTrace, 2026](htt
 
 Prune patches must name a high-cost step and supply the counterfactual. Aesthetic minimization ("this step looked unnecessary") is not a valid argument — the redundancy flag has to come from a replay.
 
-## The transfer asymmetry
+## Prune versus preserve transfer
 
 The empirical finding in the paper is that prune patches and preserve patches do not behave alike across tasks. On 30 held-out SpreadsheetBench tasks, removing prune patches roughly tripled the quality-regression count without lowering median cost: prune patches act as a quality safeguard, not a net cost cut. Across the full 84-task SkillsBench transfer, CostCraft saved no aggregate cost, and preserve patches drove the regressions ([ClawTrace, 2026](https://arxiv.org/abs/2604.23853v2)).
 
@@ -59,7 +59,7 @@ graph TD
 
 The asymmetry has a mechanism: removing a step is a local edit defended by an explicit counterfactual on the same trace; preserving a step encodes a positive claim about why the trace succeeded, and that claim over-fits to the originating task.
 
-## When this backfires
+## When cost-aware distillation backfires
 
 Cost-aware distillation pays off only under specific conditions. Skip it when any of the following holds.
 
@@ -70,7 +70,7 @@ Cost-aware distillation pays off only under specific conditions. Skip it when an
 
 For teams already on OTel, a cheaper first move is to add redundancy detection at the trace-query layer — flag tool calls whose output was not read in any subsequent step — before introducing a TraceCard intermediate.
 
-## Why cost is the right signal
+## How cost enables prune transfer
 
 Counterfactual-based distillation works without per-step cost ([Few-Shot Knowledge Distillation with Counterfactual Explanations, 2025](https://arxiv.org/abs/2510.21631)), and inference-time routing achieves cost savings without rewriting skills at all ([Sarukkai et al., 2025](https://arxiv.org/abs/2512.02543)). Per-step cost is one signal among several, not the only path to cheaper agents.
 

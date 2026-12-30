@@ -1,7 +1,7 @@
 ---
-title: "Specification-Path Testing: Same Contract, Different History"
+title: "Testing Coding Agents Across Requirement Histories (Specification-Path Testing)"
 term: "Specification-Path Testing"
-description: "Restating one requirement through a different revision history flips which tasks a coding agent passes, even when the overall pass rate holds flat."
+description: "Specification-path testing tracks conditional agreement across equivalent revision histories when coding agent task outcomes flip under a flat pass rate."
 aliases:
   - specification-path sensitivity
   - conditional path violation
@@ -15,13 +15,13 @@ last_reviewed: 2026-08-11
 maturity: emerging
 ---
 
-# Specification-Path Testing: Same Contract, Different History
+# Testing Coding Agents Across Requirement Histories (Specification-Path Testing)
 
-> Requirement histories with the same final contract flip which tasks an agent gets right while the pass rate holds flat.
+> Requirement histories with the same final contract flip which tasks an agent passes while the pass rate holds flat.
 
-Specification-path testing runs one agent against several requirement histories that resolve to the same final contract, then reports which individual tasks changed outcome. It applies when a requirement reached its final form through amendment (split across turns, overridden, retracted and restated) rather than arriving consolidated. Under those conditions a pass-rate comparison tells you almost nothing, because the rate can hold steady while the set of passing tasks turns over underneath it.
+Specification-path testing runs one agent against several requirement histories that resolve to the same final contract, then reports which individual tasks changed outcome. It applies when a requirement reaches its final form through amendment (split across turns, overridden, retracted and restated) rather than arriving consolidated. Under those conditions, pass-rate comparisons reveal little because the rate can hold steady while passing tasks turn over.
 
-## What the test holds constant
+## What specification-path testing holds constant
 
 SpecPath built seven histories per task and confirmed by formal replay that each one resolves to an identical final contract ([Wu et al., 2026](https://arxiv.org/abs/2608.09799v1)):
 
@@ -37,7 +37,7 @@ SpecPath built seven histories per task and confirmed by formal replay that each
 
 Repository, verifier, and execution policy stay fixed, so history is the only variable.
 
-## Why rate parity is the wrong readout
+## Why pass-rate parity hides task flips
 
 Across five tasks, seven model deployments, and two scaffolds, the direct condition scored a 78.8% final-contract rate and the four alternative histories averaged 78.7% ([Wu et al., 2026](https://arxiv.org/abs/2608.09799v1)). Read as an aggregate, nothing happened.
 
@@ -45,11 +45,11 @@ The per-item view disagrees. Of 100 blocks that succeeded on the direct specific
 
 That number qualifies the [equivalence testing](equivalence-testing-agent-config-changes.md) posture. An equivalence test bounds how far a change moved a rate, and two conditions can sit well inside the margin while disagreeing on a third of the individual tasks.
 
-## Why it works
+## Why transcript conditioning matters
 
 The paper declines to name a single cause. It reports the mechanism as unidentified and supports only a narrow claim: under a matched execution policy, contract-equivalent presentation can change which competent blocks stay correct ([Wu et al., 2026](https://arxiv.org/abs/2608.09799v1)). That framing makes path sensitivity a family of presentation effects, not a fault in how models handle retraction. The worst condition constrains the reading: duplicate, which repeats a requirement inertly with nothing retracted and nothing to misread, produced the largest variant-specific violation rate, while the wording and added-context controls moved little ([Wu et al., 2026](https://arxiv.org/abs/2608.09799v1)). What survives is a claim about conditioning rather than comprehension. The agent conditions on the transcript it was handed rather than on a resolved contract, so changing the transcript changes what it conditions on, and inert repetition is enough to do it. A separate study reaches the same conditioning result from the cost side, finding that prompt wording changed where agent effort was spent and inflated cost by up to 18 times with success rates unchanged ([Weinberger and Hozez, 2026](https://arxiv.org/abs/2608.01347v3)).
 
-## When this backfires
+## When specification-path testing backfires
 
 - Single-turn work. With no amendment history there is no path to vary, and the test has nothing to measure.
 - Throughput as the decision. The aggregate moved 0.1 points, so a team that cannot act on per-task attribution gains nothing.

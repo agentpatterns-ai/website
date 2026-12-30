@@ -1,7 +1,7 @@
 ---
-title: "Prompt Caching: Architectural Discipline for Agents"
+title: "Prompt Caching for Agents: Immutable Prefixes and Cache Invalidation"
 term: "Prompt Caching"
-description: "Treat prompt caching as a structural constraint shaping how you compose, extend, and compact agent context — not an optimization to toggle on after the fact."
+description: "Prompt caching for agents pairs an immutable prefix, stateless requests, and cache-safe compaction with hit-rate monitoring and session-matched TTLs."
 aliases:
   - Keep Agent Loop Prompts Stateless
   - Stateless Agent Loop Design
@@ -15,16 +15,16 @@ last_reviewed: 2026-10-17
 maturity: established
 ---
 
-# Prompt Caching: Architectural Discipline for Agents
+# Prompt Caching for Agents: Immutable Prefixes and Cache Invalidation
 
-> Treat prompt caching as a structural constraint that shapes how you compose, extend, and compact agent context — not an optimization toggled on afterward.
+> Prompt caching constrains how agents compose, extend, and compact context so repeated turns reuse immutable prefixes without cache invalidation.
 
-Learn it hands-on with [The Immutable Prefix guided lesson](https://learn.agentpatterns.ai/context-engineering/caching-static-first/), which includes quizzes.
+Practice with [The Immutable Prefix guided lesson](https://learn.agentpatterns.ai/context-engineering/caching-static-first/) and its quizzes.
 
 !!! info "Also known as"
     Keep Agent Loop Prompts Stateless, Stateless Agent Loop Design
 
-## Why architecture, not configuration
+## Why prompt layout controls caching
 
 Prompt caching reuses [KV cache](https://www.dailydoseofds.com/p/kv-caching-in-llms-explained-visually/) representations of previously computed tokens. When a new request shares an exact prefix with a cached request, the provider skips recomputation for the shared portion. Cached reads cost [10% of the base input price on Anthropic's API](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), while cache writes cost 125 to 200%. A single cache-busting change wipes out savings across every subsequent call. The prompt layout — what goes where, what can change, what must not — decides whether you pay 10% or 100% on every turn.
 
@@ -48,7 +48,7 @@ graph LR
 
 The [Bui (2026) paper on OpenDev](https://arxiv.org/abs/2603.05344v3) describes this as "modular prompt composition": core identity and policies form the stable prefix; conversation history occupies the dynamic suffix. [Manus reports](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) that KV-cache hit rate is "the single most important metric for a production-stage AI agent," noting a 10x price differential on Claude Sonnet.
 
-## Three rules that break caching
+## What invalidates the prompt cache
 
 Prefix caching requires exact byte-level matches. Three patterns consistently bust the cache:
 
@@ -58,7 +58,7 @@ Prefix caching requires exact byte-level matches. Three patterns consistently bu
 
 Long-running deep agents stress all three rules at once: file-system tools and dynamically spawned subagents can each rewrite the prefix mid-run. [LangChain's deep-agents guidance](https://blog.langchain.com/blog/deep-agents-prompt-caching) frames cache discipline as a framework-level concern — pin the tool list and keep subagent system prompts stable so a spawned subagent does not re-emit a mutated prefix that invalidates the parent's cache.
 
-## Stateless requests: caching and ZDR compatibility
+## Stateless requests and ZDR compatibility
 
 The caching layout only works when each request is a pure prefix extension of the prior one. Resend the full conversation history on every call.
 
@@ -103,11 +103,11 @@ The study separates prefix stability, provider capability, and accounting safety
 
 This checklist applies the study's request-side and read-side defect categories. Its static detector, CacheLint, leaves cross-turn mutation and prefix reassembly outside its grammar; runtime checks remain necessary. [Zhang et al., arXiv:2610.34817v2, sections V–VII](https://arxiv.org/abs/2610.34817v2)
 
-## SDK cache invalidation: a case study
+## Claude Code SDK cache invalidation
 
 Claude Code's SDK `query()` method contained a bug (fixed in [v2.1.72](https://github.com/anthropics/claude-code/releases/tag/v2.1.72)) that caused cache invalidation on every call, reducing input token costs up to 12x when fixed. Cache misses are silent — the API charges the full rate without erroring. Monitor `cache_read_input_tokens` against `cache_creation_input_tokens`; anomalies indicate structural problems.
 
-## When this backfires
+## When prefix caching backfires
 
 Prefix-first discipline loses to the alternative in three conditions:
 
@@ -117,7 +117,7 @@ Prefix-first discipline loses to the alternative in three conditions:
 
 Audit the hit-rate trace first; if reads do not dominate writes after a few turns, the cost is not paid back.
 
-## Provider caching mechanics and terms
+## Anthropic, OpenAI, and Gemini caching
 
 The architectural discipline above decides whether caching activates at all; the economics decide whether it pays. Prompt caching skips recomputation for repeated token prefixes — you pay more on the first request (cache write) to pay less on subsequent ones (cache read). Net savings depend on session length, request frequency, and provider pricing.
 
@@ -177,7 +177,7 @@ Monitor per provider:
 
 A creation-token spike mid-session signals prefix mutation, not a pricing question.
 
-## Choosing a cache TTL by session shape
+## Choosing cache TTL by session shape
 
 Anthropic's prompt cache defaults to a 5-minute TTL: a cached prefix is evicted 5 minutes after its last read, and the next request pays the full cache-write cost. The 1-hour TTL is an opt-in alternative — writes cost 2x base input (against 1.25x for 5-minute) but the entry stays warm for an hour. In Claude Code, opt in via `ENABLE_PROMPT_CACHING_1H=1` (added in v2.1.108, April 14, 2026); at the raw API level, set `cache_control: {"type": "ephemeral", "ttl": "1h"}` on the breakpoint. [Source: [Anthropic prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Claude Code changelog](https://code.claude.com/docs/en/changelog)]
 

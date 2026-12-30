@@ -1,6 +1,6 @@
 ---
-title: "Factory Run Recovery and Compatible Product Rollback"
-description: "Recover interrupted delivery runs by checking external effects, assigning recovery owners, and separating factory repair from compatible product rollback."
+title: "Interrupted Delivery Recovery and Compatible Product Rollback (Factory Run Recovery)"
+description: "Recover interrupted delivery runs: check external effects and retry contracts, assign owners, and separate factory repair from compatible product rollback."
 tags:
   - factory-engineering
   - tool-agnostic
@@ -9,13 +9,13 @@ maturity: emerging
 last_reviewed: 2026-11-06
 ---
 
-# Factory Run Recovery and Compatible Product Rollback
+# Interrupted Delivery Recovery and Compatible Product Rollback (Factory Run Recovery)
 
 > Factory run recovery requires evidence of external effects before resumption and a separate compatibility decision before product rollback.
 
-Run recovery is a decision about continuing interrupted delivery work when provider contracts and recorded effects establish a safe next action. Use this workflow when recovery crosses systems with different retry rules, data formats, or owners. Its operating sequence is editorial synthesis of [AWS retry guidance](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/), [PostgreSQL rollback restrictions](https://www.postgresql.org/docs/18/pgupgrade.html#PGUPGRADE-NOTES), and [Microsoft compensation guidance](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction).
+Run recovery decides whether to continue interrupted delivery work when provider contracts and recorded effects establish a safe action. Use this workflow across systems with different retry rules, data formats, or owners. Its sequence is editorial synthesis of [AWS retry guidance](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/), [PostgreSQL rollback restrictions](https://www.postgresql.org/docs/18/pgupgrade.html#PGUPGRADE-NOTES), and [Microsoft compensation guidance](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction).
 
-## Separate the recovery decisions
+## Separate resumption and rollback decisions
 
 Use these working definitions:
 
@@ -25,7 +25,7 @@ Use these working definitions:
 
 A configuration rollback does not establish that product data is repaired. Google SRE warns that rollback alone can leave data corruption unresolved. [Google SRE on-call guidance](https://sre.google/workbook/on-call/)
 
-## Choose an action from confirmed effects
+## Choose actions from confirmed effects
 
 Start with the last confirmed stage, dispatched operations, and their recorded outcomes. The table proposes local owner assignments based on [retry contracts](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/), [compensation limits](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction), and [rollback compatibility](https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments).
 
@@ -41,7 +41,7 @@ Start with the last confirmed stage, dispatched operations, and their recorded o
 
 Use [evidence-guided recovery](../patterns/agent-design/evidence-guided-recovery-ambiguous-outcomes.md) for uncertain outcomes and [idempotent operations](../patterns/agent-design/idempotent-agent-operations.md) for provider-protected retries.
 
-## Stop unknown effects and bound attempts
+## Stop unknown effects and limit attempts
 
 Stop mutations when available evidence and the provider contract cannot establish a safe action. Escalate to the integration owner through the run operator. An internal run ID supplies no provider deduplication guarantee. AWS's design depends on a caller-provided identifier within the destination API's contract. [AWS idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -49,7 +49,7 @@ Adopt a recovery handoff record with the run ID, operation identity, request det
 
 Set an attempt limit before resuming automated repair. Stripe returns a branch to its human operator after the second push and CI run. Choose a limit for your own workflow. [Stripe Minions, part 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2)
 
-## Contain a shared factory defect
+## Contain shared factory defects
 
 Pause intake and dispatch for the affected integration or configuration. Repair it, validate recovery, then reopen that scope. This is an application of [circuit breaker isolation and restricted recovery probes](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker), not a vendor-defined factory protocol.
 

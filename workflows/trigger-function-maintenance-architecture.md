@@ -1,7 +1,7 @@
 ---
-title: "Trigger-to-Function Architecture for Unprompted Codebase Maintenance"
+title: "Automated Codebase Maintenance with Coding Agents (Trigger-to-Function Architecture)"
 term: "Trigger-to-Function Architecture"
-description: "Wire maintenance events to a small catalog of callable agent functions over a pre-built index, with the queue damped at the trigger, at dispatch, and at review."
+description: "Wire webhooks, CVEs, and alerts to a small catalog of callable agent functions over a pre-built index and damp the queue at trigger, dispatch, and review."
 tags:
   - workflows
   - agent-design
@@ -15,17 +15,17 @@ last_reviewed: 2026-09-24
 maturity: emerging
 ---
 
-# Trigger-to-Function Architecture for Unprompted Codebase Maintenance
+# Automated Codebase Maintenance with Coding Agents (Trigger-to-Function Architecture)
 
-> Wire maintenance events to a short list of callable agent functions over a pre-built index, and damp the queue at three separate points.
+> Wire maintenance events to a small catalog of callable agent functions over a pre-built index and damp the queue at three points.
 
-A trigger-to-function architecture pairs a catalog of events with a small set of callable agent operations, so maintenance work starts without anyone typing a prompt. Dan Adler, writing on the Sourcegraph blog, names both halves. The triggers are "'8am on Monday,' a new commit landed in an upstream repo, a new Common Vulnerabilities and Exposures (CVE) was published, a supply chain attack was reported, production logs showed high latency in our indexed search pod". The functions are "a Deep Search codebase-wide investigation, a notification to a human via Slack or email, a coding agent deployed to fix an issue and push a PR, a mechanism to generate batch changes across a codebase" ([Sourcegraph, 2026-09-21](https://sourcegraph.com/blog/the-autonomous-codebase)).
+A trigger-to-function architecture pairs an event catalog with a small set of callable agent operations so maintenance starts without a prompt. Dan Adler names both halves on the Sourcegraph blog. The triggers are "'8am on Monday,' a new commit landed in an upstream repo, a new Common Vulnerabilities and Exposures (CVE) was published, a supply chain attack was reported, production logs showed high latency in our indexed search pod". The functions are "a Deep Search codebase-wide investigation, a notification to a human via Slack or email, a coding agent deployed to fix an issue and push a PR, a mechanism to generate batch changes across a codebase" ([Sourcegraph, 2026-09-21](https://sourcegraph.com/blog/the-autonomous-codebase)).
 
-## The problem this exists to solve
+## The brownfield maintenance problem
 
 Brownfield maintenance is the work nobody remembers to ask for. Adler's claim is that the industry has solved the other kind: "we've pretty well nailed the prompt to PR (or issue to PR, or plan file to PR, pick your favorite jumping off point) problem", while "Maintaining existing, 'brownfield' code remains completely unsolved" ([Sourcegraph](https://sourcegraph.com/blog/the-autonomous-codebase)). He does not expect the next model to close the gap, because code quality "has begun to plateau (at pretty damn good code)". A text box gets used when a human already knows there is something to type into it, which is the condition brownfield work fails.
 
-## When this architecture pays
+## When trigger-driven maintenance pays
 
 The mechanism is real, and the only measurement of the architecture at scale shows it getting worse as it grows. Check four conditions before building one.
 
@@ -80,7 +80,7 @@ The architecture is tool-agnostic: every implementation is a webhook, a cron ent
 
 The last row is where the architecture's own author stops: "massive, unsolved problems like identity, authorization, and budget controls remain outstanding" ([Sourcegraph](https://sourcegraph.com/blog/the-autonomous-codebase)). [Comment-triggered agent dispatch](comment-triggered-agent-dispatch.md) covers what a narrow tool grant buys on that row.
 
-## Why it works
+## Why triggers and indexing work
 
 The split works because it moves two decisions out of the agent run, and agent runs are measurably bad at both.
 
@@ -90,7 +90,7 @@ The second is where the work lives. Even with interactive exploration, logged ag
 
 Dispatch is the part the mechanism does not cover, and it is why Layer 2 caps the catalog rather than growing it.
 
-## When this backfires
+## When trigger-driven maintenance backfires
 
 - The trigger fires on something already fixed. A stale bug report, a CVE your build never reaches, an alert someone silenced yesterday. The agent patches anyway in 35 to 65% of no-change cases ([arXiv:2605.07769v1](https://arxiv.org/abs/2605.07769v1)). [Evidence-conditioned execution](../verification/evidence-conditioned-execution.md) is the gate that holds an edit until the trajectory shows the observations it depends on.
 - The catalog keeps growing. Every function added makes every dispatch a little worse, and the single-function cases degrade first ([arXiv:2606.20058v1](https://arxiv.org/abs/2606.20058v1)).

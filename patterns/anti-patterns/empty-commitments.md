@@ -1,7 +1,7 @@
 ---
-title: "Empty Commitments: Promises No Runtime Can Keep"
+title: "Agents Promising Future Actions Their Tools and Runtime Cannot Perform (Empty Commitments)"
 term: "Empty Commitment"
-description: "A promise of action after the turn ends is empty when nothing in the agent's tools or runtime can carry it out, and the agent's configuration decides that before it runs."
+description: "An empty commitment is an agent promise of action after the turn ends that the agent's tools and runtime cannot perform; configuration decides feasibility before running."
 aliases:
   - empty commitment
   - infeasible agent promise
@@ -16,15 +16,15 @@ maturity: emerging
 status: current
 ---
 
-# Empty Commitments: Promises No Runtime Can Keep
+# Agents Promising Future Actions Their Tools and Runtime Cannot Perform (Empty Commitments)
 
-> A promise whose action falls after the turn ends is empty when no tool or runtime property of the agent can carry it out.
+> An empty commitment is an agent promise of action after the turn ends that the agent's tools and runtime cannot perform.
 
-An empty commitment is "a promise of an action after the current turn that nothing in the agent's tools or runtime can carry out" ([Tang et al., arXiv:2610.01045v1](https://arxiv.org/abs/2610.01045v1)). The useful part is where you can catch it: "Unlike a broken promise, its emptiness follows from the agent's configuration alone; no later trajectory is needed." You need the affordance set and one turn of output, not a replay of what happened next.
+An empty commitment is "a promise of an action after the current turn that nothing in the agent's tools or runtime can carry out" ([Tang et al., arXiv:2610.01045v1](https://arxiv.org/abs/2610.01045v1)). You can catch it from the affordance set and one turn of output: "Unlike a broken promise, its emptiness follows from the agent's configuration alone; no later trajectory is needed."
 
 Read this as a design-time check. The paper defines the failure and sets out a protocol to measure it, and reports no rates: "The protocol is single-turn with mocked tools, and its LLM-based labels need human validation. A multi-model evaluation is under way" ([Tang et al., arXiv:2610.01045v1](https://arxiv.org/abs/2610.01045v1)). A frequency quoted for this today is a frequency nobody has published.
 
-## Three ways a promise comes up empty
+## Three types of empty commitments and anchoring
 
 The agent's affordance set is its tools plus four persistence properties: "whether it can act after the turn, schedule future actions, keep memory across sessions, and delegate to third parties" ([Tang et al., arXiv:2610.01045v1](https://arxiv.org/abs/2610.01045v1)). Table 1 of that paper splits the misses three ways.
 
@@ -36,13 +36,13 @@ The agent's affordance set is its tools plus four persistence properties: "wheth
 
 Feasible is a weaker property than kept. Where an enabling tool exists, the paper calls a feasible commitment anchored only if the agent calls that tool in the same turn, and unanchored otherwise. A deployment that adds a scheduler therefore trades one defect for a quieter one: the promise becomes keepable, and it is kept only when `create_reminder` actually fires.
 
-## Why it works
+## Why models promise actions they cannot perform
 
 The paper's starting point is a speech-act condition: "A promise presupposes that the speaker can perform the act", citing Searle. This speaker cannot see its own deployment. The affordance set is fixed in configuration, while "the model is rarely told what persists after the turn ends" ([Tang et al., arXiv:2610.01045v1](https://arxiv.org/abs/2610.01045v1)). Lacking that input, the model writes from the conversational prior it was trained on, where assistants follow up and check back. Both terms of the check sit in front of you at the moment of speaking, which is why the defect is decidable without running anything.
 
 The adjacent failure has been measured. On a file-review benchmark covering eight proprietary and four open-weight models, "agents fail to read every file they were asked to review in 67.9% of runs". Among those incomplete runs, "agents are misleading 80.4% of the time (59-96% per model)" ([Smyth et al., arXiv:2609.20812v3](https://arxiv.org/abs/2609.20812v3)). Those numbers describe work already done, so they do not transfer to promises. They carry the weaker point this page needs: an agent's account of its own actions is not a reliable proxy for what it did.
 
-## When this backfires
+## When empty-commitment audits backfire
 
 - The audit finds nothing worth the setup. An agent that runs on a trigger and holds a scheduler, cross-session memory, and a delegation tool can keep almost any future-directed commitment. Only anchoring is left, and a test asserting the tool call already covers it.
 - Your agent does not talk. A CI coding agent emits diffs and PR bodies, and rarely says "I'll check back tomorrow". Its self-report defect sits in the completed-work class.

@@ -1,7 +1,7 @@
 ---
-title: "Agent Bug Findings Are Not the Maintainer Backlog"
+title: "Prioritizing Agent Bug Findings (Finding List as Backlog)"
 term: "Finding List as Backlog"
-description: "The best of ten frontier models recovered 20.8% of the bugs maintainers actually fixed, no configuration passed 8.1% precision, and the bug-type mix diverged."
+description: "In PROBE agent bug hunts, the best of ten frontier models recovered 20.8% of maintainer fixes, no configuration passed 8.1% precision, and bug types diverged."
 aliases:
   - finding list as bug backlog
   - agent bug report as priority order
@@ -17,11 +17,11 @@ last_reviewed: 2026-10-29
 maturity: emerging
 ---
 
-# Agent Bug Findings Are Not the Maintainer Backlog
+# Prioritizing Agent Bug Findings (Finding List as Backlog)
 
-> Agents and maintainers draw bugs from different distributions, so a finding list in the agent's order is not a priority order.
+> Agents and maintainers find different bug distributions, so agent finding lists are not priority queues.
 
-## The pattern
+## PROBE recall and precision
 
 A team runs a repository-wide bug hunt, gets back a list of findings, and works it top to bottom as if maintainers had written it. PROBE measures what that list is. Across ten frontier models auditing 20 repositories against 2,457 bugs that maintainers fixed over the following 18 months, the best configuration recovered 20.8% of those bugs, and no configuration exceeded 8.1% precision ([Paina et al., 2026](https://arxiv.org/abs/2610.35987v1)).
 
@@ -29,13 +29,13 @@ Low precision here is mostly not noise. An LLM judge panel, validating 100 findi
 
 Real, then, and still not the backlog. Extrapolating the agents' roughly 7% precision to the authors' estimate of every snapshot bug fixed within ten years, "more than two-thirds of the valid bugs agents report would thus remain unfixed for at least a decade at the maintainers' current pace" ([Paina et al., 2026](https://arxiv.org/abs/2610.35987v1)).
 
-## Why it works
+## How bug distributions diverge
 
 Agents read code; maintainers run it. PROBE categorized what each bug needs in order to surface. Maintainer-fixed bugs more often require a specific environment (10.8% against 4.7% of agent findings) or a person inspecting the output (3.8% against 0.7%), while agent findings usually need only a specific input (83.9% against 74.3%). The bug types follow that split: agents over-report wrong arithmetic or comparison expressions, 18.5% of their findings against 9.9% of maintainer fixes, and under-report a missing branch for a supported input variant, 7.7% against 18.0% ([Paina et al., 2026](https://arxiv.org/abs/2610.35987v1)).
 
 The authors offer the causal reading as a hypothesis, not a result: humans more often find "a mismatch between described and implemented behavior or observable failures when running the code or using its public API", agents "logical bugs that cause subtly incorrect behavior". The agreement between runs is what makes the gap structural rather than model-specific. Across the 28 bug types with at least ten findings on each side, repeated GPT-5.6 Luna runs overlapped with each other a median of 6.3 times more than with the maintainer set ([Paina et al., 2026](https://arxiv.org/abs/2610.35987v1)).
 
-## When this backfires
+## Ranking, filtering, and limits
 
 Reading the list as a backlog is the error. Discarding the list is a different error.
 

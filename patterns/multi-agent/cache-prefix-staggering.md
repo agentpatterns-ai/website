@@ -1,7 +1,7 @@
 ---
-title: "Cache-Prefix Staggering for Sibling Agent Fan-Out"
+title: "Prompt Cache Hits for Parallel Agent Fan-Out (Cache-Prefix Staggering)"
 term: "Cache-Prefix Staggering"
-description: "When the shared prompt prefix is cacheable, delaying each sibling in a fan-out until the first response begins lets later siblings read that prefix instead of each writing their own cache entry."
+description: "When a shared prompt prefix is cacheable, delay parallel fan-out siblings until the first response begins to turn N cache writes into one write and N-1 reads."
 tags:
   - multi-agent
   - cost-performance
@@ -13,13 +13,13 @@ last_reviewed: 2026-08-18
 maturity: emerging
 ---
 
-# Cache-Prefix Staggering for Sibling Agent Fan-Out
+# Prompt Cache Hits for Parallel Agent Fan-Out (Cache-Prefix Staggering)
 
-> When the shared prefix is cacheable, delaying each sibling until the first response begins turns N cache writes into one write plus N-1 reads.
+> When the shared prefix is cacheable, delaying later siblings until the first response begins can turn N cache writes into one write plus N-1 reads.
 
-A provider writes a prompt-cache entry while serving a request, not while receiving one. Siblings launched at the same instant therefore have no entry to read, so each prefills the shared prefix and is billed for it. Anthropic states the constraint directly: "For concurrent requests, note that a cache entry only becomes available after the first response begins. If you need cache hits for parallel requests, wait for the first response before sending subsequent requests" ([Prompt caching, Claude Platform Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
+A provider writes a prompt-cache entry only while serving a request. Simultaneous siblings have no entry to read, so each prefills and pays for the shared prefix. Anthropic states the constraint directly: "For concurrent requests, note that a cache entry only becomes available after the first response begins. If you need cache hits for parallel requests, wait for the first response before sending subsequent requests" ([Prompt caching, Claude Platform Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 
-## When this pays
+## When prompt-cache staggering pays
 
 All of the following have to hold before a stagger returns anything:
 
@@ -29,7 +29,7 @@ All of the following have to hold before a stagger returns anything:
 - The provider bills cache writes. Anthropic charges 1.25x base input for a 5-minute write. OpenAI charges 1.25x on GPT-5.6 and later, and states that "cache writes have no additional fee on models before the GPT-5.6 family" ([Prompt caching, OpenAI API](https://developers.openai.com/api/docs/guides/prompt-caching)).
 - The fan-out can absorb the delay. The last sibling starts N-1 intervals late.
 
-## Why it works
+## Why staggering enables prompt-cache reuse
 
 Lumer et al. define prompt caching as the "productized, provider-managed features that reuse KV tensors across API requests when prompts share common prefixes" ([2026 v2, §2.2](https://arxiv.org/abs/2601.06007v2)). That prefix-match requirement is the constraint [prompt caching as architectural discipline](../../context-engineering/prompt-caching-architectural-discipline.md) treats as structural. Creating a cache entry is a side effect of serving a request, so a read can only hit an entry that already exists. That is why Anthropic pins availability to the moment "the first response begins" rather than to request submission ([Prompt caching, Claude Platform Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 
@@ -43,7 +43,7 @@ The size of the win follows from published multipliers, not from a measurement. 
 
 That arithmetic covers the shared prefix only, and neither Anthropic nor the Claude Code changelog publishes a measured saving for the behavior.
 
-## How it differs from queue-contention staggering
+## Cache-prefix versus queue-contention staggering
 
 [Staggered Agent Launch](staggered-agent-launch.md) prescribes the same physical action for an unrelated reason: de-synchronizing queue reads so each agent claims work before the next one looks. The two motives size the delay differently.
 
@@ -56,7 +56,7 @@ That arithmetic covers the shared prefix only, and neither Anthropic nor the Cla
 
 Both can apply to one fan-out. Size the interval from whichever constraint is larger.
 
-## When this backfires
+## When prompt-cache staggering backfires
 
 - The prefix falls below the cacheable minimum. No entry is written, no error is raised, and the delay is pure added latency.
 - Siblings diverge. Distinct system text or tool definitions give each sibling its own entry at 1.25x, which costs more than a flat uncached fan-out. This is the [mid-session config-cache invalidator](../anti-patterns/mid-session-config-cache-invalidators.md) failure applied across siblings instead of across turns.

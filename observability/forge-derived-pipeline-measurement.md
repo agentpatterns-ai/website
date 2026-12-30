@@ -1,7 +1,7 @@
 ---
-title: "Measuring Issue-to-Merge Agent Pipelines from Forge Records"
+title: "Issue-to-Merge Agent Pipeline Cost and Autonomy (Forge-Derived Pipeline Measurement)"
 term: "Forge-Derived Pipeline Measurement"
-description: "Measure cost, autonomy, and escalation in an autonomous issue-to-merge pipeline from forge and billing records, and avoid the population and squash traps."
+description: "Measure cost, autonomy, and escalation in an autonomous issue-to-merge agent pipeline from forge and API billing records without population or squash traps."
 tags:
   - observability
   - cost-performance
@@ -15,13 +15,13 @@ last_reviewed: 2026-12-03
 maturity: emerging
 ---
 
-# Measuring Issue-to-Merge Agent Pipelines from Forge Records
+# Issue-to-Merge Agent Pipeline Cost and Autonomy (Forge-Derived Pipeline Measurement)
 
 > Measure an autonomous issue-to-merge pipeline from forge and billing records; in one single-repository deployment, instrumentation that relied on agents or operators failed.
 
-Forge-derived pipeline measurement computes the cost and autonomy of an issue-to-merge agent pipeline from records the forge and the API biller keep on their own: request authorship and state, label history, commit authorship, and billed cost per key per day. The evidence comes from one deployment: one repository, one team, largely one human author, one application domain, one model vendor, and one CI platform. It covers 151 daily aggregates, and two of the authors built the pipeline they measure ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)). The authors name the measurement lessons and the cost structure as the transferable part, "not the absolute figures or the exact ratios".
+Forge-derived pipeline measurement computes cost and autonomy for an issue-to-merge agent pipeline from records the forge and API biller keep themselves: request authorship and state, label history, commit authorship, and billed cost per key per day. Evidence comes from one deployment: one repository, one team, largely one human author, one application domain, one model vendor, and one CI platform. It covers 151 daily aggregates, and two of the authors built the pipeline they measure ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)). The authors name measurement lessons and cost structure as the transferable part, "not the absolute figures or the exact ratios".
 
-## The deployment behind the numbers
+## Deployment setup and regimes
 
 A person applies one label, `dev-ready`, to an issue in a Spring Boot application with real users. Triage, implementation, parallel review and test jobs, and repair loops then run without further intervention up to a merge-ready request, which a person merges. A repair loop allows at most two consecutive agent commits, then a `dev-stuck` label hands the request to a person ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)). Roughly three of the five months carried autonomous production. The paper reports per regime (R1 one monolithic key, R2 per-agent keys, R3 autonomous and instrumented, R4 review and documentation only), because the window is not homogeneous and "no figure should be averaged across it."
 
@@ -55,13 +55,13 @@ Four absence-as-zero errors reached the authors' analysis code, among them a bla
 
 Ten bot requests closed without merging, and the authors read every one: "not one was closed because the agent's implementation was wrong." Six implemented work already delivered, three were dispatched before their prerequisites existed, and one closed after the repair loop gave up ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)). A dispatch check for already-delivered work and revalidated dependencies would have prevented 9 of the 10. For the dependency half, [work dispatch and change integration](../factory-engineering/work-dispatch-and-change-integration.md) proposes integration as the event that releases dependent work.
 
-## Why it works
+## Why forge and billing records work
 
 The authors call the pattern structural: "what the forge and the biller record is not contingent on anyone's cooperation, and everything that was contingent produced nothing in five months" ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)). The structured event stream was specified and never implemented, so orchestration decisions, review rounds, and escalation categories are empty on every recorded day. The defect-linkage commit convention was never used, so the paper publishes only a lower bound of 7.4% (6 confirmed defects across all 81 merged requests), never a rate. Per-invocation cost capture diverged from billed cost by an unstable factor, so the paper never uses it as cost.
 
 Observer-side records decay too. Automated collection "was silently switched off after 21 days and unnoticed for weeks, because nothing watched the watcher." The paper's advice is to treat forge state as perishable and commit the extract ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)).
 
-## When this backfires
+## When measurement backfires
 
 - Diagnosis needs producer-side data. Forge records give each request's author, state, labels, and commits, and billing gives cost per key per day. Orchestration decisions and review rounds needed the event stream, which was never built. One end of each corrected cost range comes from the per-invocation wrapper, which covered only 41 days and left $166.05 of review cost in that span attributed to neither party ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)). For the why, pair forge records with trace data such as [agent observability with OpenTelemetry](agent-observability-otel.md).
 - Small or confounded regimes. Intervention fell from 51.9% in R1 (27 merged) to 21.3% in R3 (47 merged), but the authors make no significance claim. Several of R1's human commits were pipeline construction rather than rescue ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)).

@@ -1,7 +1,7 @@
 ---
-title: "Agent Approval Authority in Code Review"
+title: "AI Pull Request Approvals in Code Review (Agent Approval Authority)"
 term: "Agent Approval Authority"
-description: "Once an admin enables it, an AI reviewer's approval counts toward the required-approvals rule — scope which repositories, paths, and change classes it may clear before turning it on."
+description: "Once an admin enables AI pull request approvals, they count toward the required-approvals rule; scope repositories, paths, and change classes first."
 aliases:
   - AI reviewer approval authority
   - agent approving pull requests
@@ -16,19 +16,19 @@ last_reviewed: 2026-09-02
 maturity: emerging
 ---
 
-# Agent Approval Authority in Code Review
+# AI Pull Request Approvals in Code Review (Agent Approval Authority)
 
-> Once an admin enables it, an AI reviewer's approval counts toward the required-approvals rule, so scope what it may clear first.
+> Once an admin enables agent approval, it counts toward the required-approvals rule; scope what agents may clear first.
 
-A commenting reviewer produces a signal a human reads; an approving reviewer discharges a merge precondition. GitHub moved Copilot code review across that line on 1 September 2026, and the setting stays off until an admin turns it on.
+Commenting reviewers signal a human reader; approving reviewers discharge a merge precondition. GitHub moved Copilot code review across that line on 1 September 2026. The setting stays off until an admin enables it.
 
-## What shipped
+## What GitHub Copilot shipped
 
 Every review now carries an approval assessment in its overview comment, and the assessment is advisory: "An approval assessment alone does not count toward merge requirements" ([GitHub Changelog, 2026-09-01](https://github.blog/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/)).
 
 An admin can separately authorize a real approving review: "When enabled, Copilot can submit an approval that counts toward the repository's required-approvals rule" (same source). That is the behavior that puts the agent on the merge path. It ships "off by default", in public preview for the Pro, Pro+, Max, Business, and Enterprise plans (same source).
 
-## Two conditions decide whether to enable it
+## Two conditions before enabling approval
 
 Answer both before you touch the setting.
 
@@ -38,7 +38,7 @@ Did the approving agent read a change it did not write? An approval counts as a 
 
 Where both answers run against you, keep a human in the required slot for that repository. If neither does, the agent approval costs little.
 
-## What each dial bounds
+## What each level bounds
 
 | Level | What the admin sets | What it does not bound |
 |---|---|---|
@@ -50,13 +50,13 @@ All three rows come from the [changelog's configuration list](https://github.blo
 
 One hole is already closed: "If new commits are pushed after Copilot approves, its approval is dismissed just like a human reviewer's" (same source). A later push cannot carry an approval the agent never saw.
 
-## Why it works
+## Why scoping works
 
 Branch protection counts approvals. It does not ask whether anyone read the diff. Before this change a Copilot review produced comments, and only a human approval counted toward the required-approvals rule, so a second reader was invoked on every protected merge. After it, an approval from the same class of system that wrote the change counts toward it. That is why the placement has to be chosen rather than inherited.
 
 The case for keeping a reader somewhere is reviewer composition, not tool quality. Across 3,109 pull requests, agent-only reviewed PRs merged at 45.20% against 68.37% for human-only, and 12 of 13 review agents averaged signal ratios below 60% ([arXiv:2604.03196v1](https://arxiv.org/abs/2604.03196v1)). Per-comment [reception data](agentic-review-comment-acceptance.md) points the same way. A framework proposal for agentic review keeps humans "at key decision points to preserve judgment, accountability, and team-level understanding" rather than at every stage ([arXiv:2605.17548v2](https://arxiv.org/abs/2605.17548v2)).
 
-## When this backfires
+## When mandatory human approval backfires
 
 Insisting on a human in the required slot is not free, and in four cases it buys nothing.
 

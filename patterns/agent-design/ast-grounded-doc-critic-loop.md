@@ -1,7 +1,7 @@
 ---
-title: "AST-Grounded Critic Loop for Documentation Maintenance"
+title: "Updating and Verifying Code Documentation (AST-Grounded Critic Loop)"
 term: "AST-Grounded Critic Loop"
-description: "A documentation-update technique that combines AST-anchored retrieval with a critic-guided Reflexion loop, treating doc-vs-code consistency as a structural verification problem."
+description: "AST-anchored dependency retrieval and a critic-guided Reflexion loop address documentation drift and verify doc-vs-code consistency against AST diffs."
 tags:
   - agent-design
   - workflows
@@ -14,11 +14,11 @@ last_reviewed: 2026-06-12
 maturity: emerging
 ---
 
-# AST-Grounded Critic Loop for Documentation Maintenance
+# Updating and Verifying Code Documentation (AST-Grounded Critic Loop)
 
-> Constrain doc generation to the code's Abstract Syntax Tree, retrieve only the dependency neighbourhood, and loop a separate critic over the structural diff until convergence.
+> Constrain documentation generation to the Abstract Syntax Tree, retrieve only the dependency neighborhood, and loop a separate critic over structural diffs until convergence.
 
-## The composition
+## How the AST-grounded loop works
 
 The technique stacks three components that each work as standalone patterns. The novelty is the wiring, not any single piece:
 
@@ -39,7 +39,7 @@ graph TD
 
 This is the architecture proposed in DocSync ([Badrinarayan & Parthasarathy, arXiv:2605.02163](https://arxiv.org/abs/2605.02163)), which reports 3.44/5.0 on an automated judge against 1.91 for a CodeT5-base baseline using a LoRA-adapted small language model. Treat the number as a single-paper claim; no independent replication exists yet.
 
-## Why each layer carries weight
+## Why each layer matters
 
 AST grounding addresses factual incorrectness in generated docs. That is one of three failure dimensions (Completeness, Helpfulness, Truthfulness) DocAgent identifies in prior LLM doc generators ([DocAgent, ACL 2025 — arXiv:2504.08725](https://arxiv.org/abs/2504.08725)). A symbol absent from the AST cannot legitimately appear in a doc that claims to describe the file — the same property that motivates [Code-Native Memory Substrates](code-native-memory-substrates.md).
 
@@ -62,13 +62,13 @@ Avoid when:
 - The documentation surface is small or rarely-changes — manual edits beat the infrastructure cost
 - The model lacks pre-training exposure to the codebase's proprietary patterns — RAG helps but does not eliminate hallucination the critic cannot judge
 
-## Where it slots into a pipeline
+## Documentation pipeline integration
 
 This is a technique, not a workflow. The orchestration layer — schedule triggers, push triggers, safe outputs, PR labeling — belongs to [Continuous Documentation](../../workflows/continuous-documentation.md). The technique replaces that workflow's generation step with a critic-guided loop instead of a single-shot LLM call.
 
 The critic role mirrors [Critic Agent Pattern](critic-agent-plan-review.md), specialized for doc-vs-AST-diff comparison. The Reflexion-style memory carries forward like [Self-Rewriting Meta-Prompt Loop](self-rewriting-meta-prompt-loop.md), applied per-file rather than per-prompt.
 
-## Failure modes specific to this composition
+## Failure modes
 
 Drift-loop churn — stylistic rejection criteria make the generator oscillate between equivalent phrasings without converging. Cap the iteration depth and escalate non-convergence (see [Convergence Detection](../../loop-engineering/convergence-detection.md)).
 

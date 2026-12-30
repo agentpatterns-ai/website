@@ -1,7 +1,7 @@
 ---
-title: "Agent JIT Compilation: Compile Tasks Into Executable Plans"
+title: "Compile Multi-Step Tasks Into Executable Code (Agent JIT Compilation)"
 term: "Agent JIT Compilation"
-description: "Compile a natural-language task into executable code that embeds LLM and tool calls, validate against tool invariants, and schedule for parallelism — pays off only on multi-step tasks with capable code generators and contract-annotated tools."
+description: "Compile multi-step tasks into validated, parallel code with LLM and tool calls — pays off only with capable code generators, tool contracts, and stable UIs or APIs."
 tags:
   - agent-design
   - cost-performance
@@ -15,13 +15,13 @@ last_reviewed: 2026-06-01
 maturity: emerging
 ---
 
-# Agent JIT Compilation
+# Compile Multi-Step Tasks Into Executable Code (Agent JIT Compilation)
 
-> JIT compilation compiles a natural-language task into one executable, contract-validated program — replacing the per-step screenshot-inference-act loop with a single planning round plus parallel execution.
+> JIT compilation turns tasks into contract-validated code and replaces per-step screenshot-inference-act loops with one planning round and parallel execution.
 
-Agent JIT compilation translates a task description into a code program that the runtime executes directly, with embedded LLM calls and tool invocations as first-class statements ([Winston et al., ICML 2026 — arXiv:2605.21470](https://arxiv.org/abs/2605.21470)). It pays off only when four conditions hold at once. Outside them, a standard sequential ReAct loop wins.
+Agent JIT compilation translates a natural-language task into code the runtime executes directly, with LLM and tool calls as first-class statements ([Winston et al., ICML 2026 — arXiv:2605.21470](https://arxiv.org/abs/2605.21470)). It pays off only when all four conditions hold. Otherwise, a sequential ReAct loop wins.
 
-## When the conditions hold
+## Conditions for JIT compilation
 
 | Condition | Why it matters |
 |----------|----------------|
@@ -32,7 +32,7 @@ Agent JIT compilation translates a task description into a code program that the
 
 Inside this envelope, JIT-Planner reports 10.4× speedup and +28% accuracy over Browser-Use, and JIT-Scheduler reports 2.4× speedup and +9% accuracy over OpenAI's computer-use agent across five web applications ([arXiv:2605.21470](https://arxiv.org/abs/2605.21470v2)).
 
-## The three components
+## JIT-Planner, JIT-Scheduler, and tool contracts
 
 - JIT-Planner — generates several candidate code plans, validates each one statically against tool specs, and picks the lowest-cost candidate. Validation catches wrong-tool errors before any I/O ([arXiv:2605.21470](https://arxiv.org/abs/2605.21470)).
 - JIT-Scheduler — converts the chosen plan into a parallel dependency graph. It uses Monte Carlo simulation over learned per-tool latency distributions to pick a schedule that minimizes wall-clock time ([arXiv:2605.21470](https://arxiv.org/abs/2605.21470)).
@@ -53,11 +53,11 @@ graph TD
     G --> H[Runtime executes<br>with pre/post checks]
 ```
 
-## Why it works
+## Why compilation works
 
 The mechanism is cost relocation, not better reasoning. A conventional browser agent pays `inference + screenshot + parsing` on every step. In production, each screenshot adds roughly 0.8 seconds to LLM latency, and a single form interaction can take 15 to 30 seconds against 2 to 3 seconds for a scripted equivalent ([Browser-Use: Speed Matters](https://browser-use.com/posts/speed-matters)). JIT compilation invokes the LLM once per task to emit a program that covers many actions, which removes the per-step round trip. The accuracy gain is a side-effect of validation: the planner filters invalid candidate plans before any I/O happens, so the executed plan has cleared a correctness gate the baseline loop never sees ([arXiv:2605.21470](https://arxiv.org/abs/2605.21470v2)). The scheduler then runs independent tool calls at the same time, which bounds wall-clock cost by the critical path.
 
-## When this backfires
+## When compilation backfires
 
 - Dynamic UIs — shifting selectors, A/B-tested layouts, or auth flows that change between sessions invalidate pre-validated preconditions. A ReAct loop that observes after every action recovers; a plan baked with `click('#submit')` breaks the moment the selector moves.
 - Short tasks of one to three steps — compilation, validation, and scheduling are fixed overhead that exceeds the latency saved on a handful of iterations. Below about five steps the sequential loop usually wins.

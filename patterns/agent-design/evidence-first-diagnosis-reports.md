@@ -1,7 +1,7 @@
 ---
-title: "Evidence-First Reports From Failure-Diagnosis Agents"
+title: "Log Evidence Before Root Cause for RCA Agents (Evidence-First Diagnosis Report)"
 term: "Evidence-First Diagnosis Report"
-description: "Engineers valued an RCA agent's retrieved log evidence even when they rejected its root cause, and a wrong verdict kept steering the search after it was dropped."
+description: "Put retrieved log evidence and time windows above the root cause in failure-diagnosis and RCA agent reports so engineers can check the verdict."
 tags:
   - agent-design
   - observability
@@ -16,13 +16,13 @@ last_reviewed: 2026-09-21
 maturity: emerging
 ---
 
-# Evidence-First Reports From Failure-Diagnosis Agents
+# Log Evidence Before Root Cause for RCA Agents (Evidence-First Diagnosis Report)
 
-> Engineers named the Evidence section one of the most valuable parts of an agent's failure-diagnosis reports, whether or not they accepted the root cause.
+> Put retrieved log evidence above an RCA agent's root-cause verdict so engineers can check it; the cited study did not test this order.
 
-An evidence-first diagnosis report puts the retrieved artifacts first: the log lines, the time windows, and the metadata the agent pulled while investigating. The root-cause claim stays, below them, naming the evidence it rests on. Jansson and colleagues built reports of this shape for nightly test failures at Westermo Network Technologies and showed them to six practitioners. "The Evidence section was repeatedly identified as one of the most valuable parts because it directed attention to relevant logs before the proposed cause was accepted or rejected" ([Jansson et al., 2026](https://arxiv.org/abs/2609.21843v1)).
+An evidence-first diagnosis report puts retrieved artifacts first: log lines, time windows, and metadata the agent pulled. The root-cause claim stays below and cites its supporting evidence. Jansson and colleagues showed six practitioners reports on nightly test failures at Westermo Network Technologies. Those reports listed the root cause before the evidence. "The Evidence section was repeatedly identified as one of the most valuable parts because it directed attention to relevant logs before the proposed cause was accepted or rejected" ([Jansson et al., 2026](https://arxiv.org/abs/2609.21843v1)).
 
-## When this applies
+## When evidence-first reports apply
 
 Three conditions carry the ordering.
 
@@ -30,7 +30,7 @@ Three conditions carry the ordering.
 - Every cited artifact resolves. Participants asked for direct links to the referenced logs, and reported that "incorrect timestamps or time windows in the Evidence section could also make referenced logs difficult to locate" ([Jansson et al., 2026](https://arxiv.org/abs/2609.21843v1)). Evidence nobody can open is prose.
 - The failure is unfamiliar. Reports "provided little value for familiar or simple failures", and were judged more useful for unfamiliar ones or for less experienced practitioners ([Jansson et al., 2026](https://arxiv.org/abs/2609.21843v1)).
 
-## What goes where
+## Report section order
 
 The Westermo report carried Root Cause, Confidence, Evidence, Reasoning Steps, Next Steps, Assumptions and Limitations ([Jansson et al., 2026](https://arxiv.org/abs/2609.21843v1)). Participants said that "Less relevant sections, including Reasoning Steps, Assumptions, and Limitations, could initially be hidden" ([Jansson et al., 2026](https://arxiv.org/abs/2609.21843v1)).
 
@@ -43,7 +43,7 @@ The Westermo report carried Root Cause, Confidence, Evidence, Reasoning Steps, N
 
 Demoting the cause is not deleting it. Keep the candidate, and attach the lines that support it.
 
-## Why it works
+## Why evidence-first ordering works
 
 A stated conclusion changes where the reader looks, and the effect survives their rejecting it. Bansal and colleagues measured the general form: "explanations increased the chance that humans will accept the AI's recommendation, regardless of its correctness" ([Bansal et al., 2021](https://arxiv.org/abs/2006.14779v3)). Westermo's focus group watched it narrow a live search. One participant put it as "…because it [the agent] says this looks normal, then you might not even think about looking there", and the authors' own lesson is that "incorrect but plausible conclusions could also misdirect attention and increase investigation effort" ([Jansson et al., 2026](https://arxiv.org/abs/2609.21843v1)).
 
@@ -51,7 +51,7 @@ Retrieved log lines change the cost of checking. Vasconcelos and colleagues argu
 
 Ordering by verifiability beats both extremes. Le and colleagues gave 302 participants one of three framings: a recommendation with its weight of evidence, evidence with no recommendation, or evidence for and against every candidate. The third cut over-reliance against the recommendation framing (M=53.30 against M=73.86, p<0.001, r=0.45) and took the best decision accuracy (Brier 0.267 against 0.290 and 0.295) ([Le et al., 2025](https://arxiv.org/abs/2402.01292v4)).
 
-## When this backfires
+## When evidence-first reports backfire
 
 - Evidence with no candidate attached. Le's evidence-only condition carried more under-reliance than the hypothesis-driven framing, M=41.25 against M=24.42 (p<0.001, r=0.39) ([Le et al., 2025](https://arxiv.org/abs/2402.01292v4)). Strip the verdict out and readers start ignoring a signal that was often right.
 - Readers who want the answer. Of 16 professional developers asked what an ideal fault-localization explanation contains, 13 named a suggested patch as the most popular feature, and 11 found the ten explanations they were shown too many ([Kang et al., 2024](https://arxiv.org/abs/2308.05487v3)).

@@ -1,7 +1,7 @@
 ---
-title: "Classifier-Subagent Run Mode for Per-Call Permission Routing"
+title: "Per-Call Permission Routing for Agent Tool Calls (Classifier-Subagent Run Mode)"
 term: "Classifier-Subagent Run Mode"
-description: "Allowlist-then-sandbox-then-classifier routes each side-effecting tool call along three tiers, with project-specific custom instructions steering the classifier's allow/refactor/escalate verdict."
+description: "In auto-review modes, Cursor, Claude Code, and Codex use an allowlist and sandbox checks before routing remaining tool calls to a classifier."
 tags:
   - agent-design
   - workflows
@@ -16,13 +16,13 @@ maturity: established
 status: current
 ---
 
-# Classifier-Subagent Run Mode for Per-Call Permission Routing
+# Per-Call Permission Routing for Agent Tool Calls (Classifier-Subagent Run Mode)
 
-> A run mode routes each shell, MCP, and fetch call through allowlist, sandbox, then classifier subagent steered by project instructions.
+> A run mode routes shell, MCP, and fetch calls through an allowlist, then a sandbox, with a classifier subagent for remaining calls.
 
-It applies when the harness exposes a per-call routing seam, the workload is high-volume routine work, admin-enforced configuration is in place, and irreversible actions are pinned to a deterministic gate elsewhere. Outside those conditions, a static allowlist plus sandbox plus mandatory human approval is the lower-failure-surface posture.
+It applies when the harness exposes a per-call routing seam, workloads are high-volume and routine, admins enforce configuration, and irreversible actions stay pinned to a deterministic gate elsewhere. Otherwise, a static allowlist, sandbox, and mandatory human approval form the lower-failure-surface posture.
 
-## What the pattern routes
+## Three-tier tool routing
 
 Cursor, Anthropic, and OpenAI ship the same shape: every side-effecting tool call (shell, MCP, fetch) passes a three-stage router before execution.
 
@@ -50,7 +50,7 @@ graph TD
     H --> I
 ```
 
-## The three-way decision space
+## Three-way classifier verdicts
 
 Cursor's 3.6 classifier is the first shipped implementation returning one of three verdicts rather than a binary allow/block:
 
@@ -103,7 +103,7 @@ OpenAI names the boundary clearly: auto-review is "a reviewer swap, not a permis
 - Irreversible actions on the classifier path. Production deploys, money movement, IAM rotation, and credential exposure do not belong on a probabilistic auto-approval gate — they belong on deterministic deny rules with mandatory human approval. Cursor's own docs state the classifier "is non-deterministic and can make mistakes in both directions" ([Cursor terminal Run Mode docs](https://cursor.com/docs/agent/tools/terminal#run-mode)).
 - The trifecta does not close. The classifier narrows but does not close the egress decision. An agent with private-data access, untrusted content (a fetched page or MCP-returned document), and any allowlisted shell can still be steered into exfiltration the classifier permits because the call shape looks routine. The fix is removing one leg of the trifecta, not a smarter filter ([Lethal Trifecta Threat Model](../../security/lethal-trifecta-threat-model.md); [Simon Willison: the lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
 
-## Cross-tool comparison
+## Comparing Cursor, Claude Code, and Codex
 
 The three shipped implementations differ in surface but share the three-tier shape:
 

@@ -1,6 +1,6 @@
 ---
-title: "Initiatives and Community: Tracking the Agentic Engineering Landscape"
-description: "A curated map of active initiatives, communities, and learning resources for practitioners tracking the rapidly evolving agentic engineering field."
+title: "Tracking Agentic Engineering Standards and Resources (Initiatives and Community)"
+description: "Standards (AGENTS.md, Agent Skills, /llms.txt), o16g analysis, courses, and open-source repositories help practitioners track agentic engineering."
 tags:
   - human-factors
   - tool-agnostic
@@ -8,15 +8,15 @@ last_reviewed: 2026-06-13
 maturity: adopted
 ---
 
-# Initiatives and Community: Tracking the Agentic Engineering Landscape
+# Tracking Agentic Engineering Standards and Resources (Initiatives and Community)
 
-> Tracking agentic engineering standards, trend analysis, and learning communities keeps practitioners ahead of a field that moves faster than any single source covers.
+> Tracking agentic engineering standards, trend analysis, and learning communities keeps practitioners ahead in a field that outpaces any single source.
 
 ## Why community tracking works
 
 New patterns, tools, and governance frameworks appear weekly — faster than any one practitioner can track. Release notes record what shipped. Communities show what is being designed. Standards bodies and open-source repositories reveal architectural decisions weeks to months before tooling settles. Practitioners who read agents.md discussions while the spec was still a draft understood AGENTS.md conventions before tool support was common. That lowered their cost to adopt the conventions once support landed. Governance follows the same pattern: o16g tracks how organizations respond to jumps in AI capability, and those responses come months before enterprise tooling mandates. Courses and practitioners on social channels meet capability changes in daily work. They report friction or breakthroughs faster than any central source can.
 
-## Standards and open protocols
+## Open agent standards
 
 [agents.md](https://agents.md) — the AGENTS.md open standard. It defines a convention for project-specific guidance files that AI coding agents read to understand a codebase's rules, structure, and constraints. README.md is for humans; AGENTS.md is for agents. The standard formalizes what used to be ad-hoc per-tool configuration.
 
@@ -24,11 +24,11 @@ New patterns, tools, and governance frameworks appear weekly — faster than any
 
 [llmstxt.org](https://llmstxt.org) — the specification for [`/llms.txt`](../geo/llms-txt.md) files. It defines a light format for sites to expose LLM-friendly metadata: structured summaries, relevant links, and context that AI agents can read without scraping full HTML. It works like `robots.txt`, but for agent discoverability rather than crawler exclusion.
 
-## Analysis and trend tracking
+## Governance and trend analysis
 
 [o16g.com — Outcome Engineering](https://o16g.com) — gathers news, analysis, and principles on agentic AI in software development. It covers governance frameworks, sentiment from frontier AI labs, and what these mean for engineering teams. Use it to understand where the field is heading rather than just what tools exist today.
 
-## Courses and learning paths
+## Agentic engineering courses
 
 [latentpatterns.com — Geoff Huntley](https://latentpatterns.com) — AI courses and patterns focused on practical agentic development. Geoff Huntley also publishes on [X/Twitter](https://x.com/GeoffHuntley), where he shares patterns and observations from daily agentic work.
 
@@ -40,7 +40,7 @@ New patterns, tools, and governance frameworks appear weekly — faster than any
 
 [anthropics/claude-code](https://github.com/anthropics/claude-code) — Claude Code source and documentation. Watching the repository gives early sight of capability changes and architectural decisions that often predict where the broader field moves.
 
-## What to watch
+## Signals to watch
 
 The signals that matter:
 
@@ -48,7 +48,7 @@ The signals that matter:
 - Governance frameworks — o16g tracks how organizations set guardrails, which is the leading indicator for enterprise adoption patterns
 - Course content staleness rate — how quickly existing courses need major updates shows how fast foundational patterns are still shifting; courses that stay accurate after 12 months or more suggest the underlying abstractions have settled
 
-## When this backfires
+## When tracking backfires
 
 Following these communities helps only when the conditions below hold. When they do not, the tracking overhead costs more than the signal is worth:
 

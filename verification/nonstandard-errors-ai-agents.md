@@ -1,7 +1,7 @@
 ---
-title: "Nonstandard Errors in AI Agents: Model-Family Variance"
+title: "AI Agent Output Variance Across Model Families (Nonstandard Errors)"
 term: "Nonstandard Errors in AI Agents"
-description: "AI agents analyzing identical data diverge systematically by model family. Single-run outputs carry hidden methodological variance not visible in the result."
+description: "AI agents analyzing identical data diverge systematically by model family. Single-run outputs hide methodological variance; multiverse analysis measures it."
 tags:
   - testing-verification
   - agent-design
@@ -13,11 +13,11 @@ last_reviewed: 2026-06-12
 maturity: adopted
 ---
 
-# Nonstandard Errors in AI Agents
+# AI Agent Output Variance Across Model Families (Nonstandard Errors)
 
-> AI agents analyzing identical data with identical instructions reach different conclusions systematically by model family — a single run hides this nonstandard variance.
+> AI agents given identical data and instructions diverge systematically by model family; single runs hide this nonstandard variance.
 
-## The problem
+## Hidden methodological variance
 
 When 150 Claude Code agents (Sonnet and Opus) independently analyzed the same NYSE market microstructure dataset, they diverged substantially — not from random noise, but from systematic methodological preferences stable within each model family.
 
@@ -46,13 +46,13 @@ For H4 (trading volume trends), measure choice alone flipped the conclusion:
 
 Two agents with different empirical styles, given identical instructions and identical data, would report opposite conclusions.
 
-## Why peer review between agents does not fix this
+## Why AI peer review misses methodological bias
 
 A common response is to add a review loop — one agent critiques another's output. The evidence does not support it: AI peer review had minimal effect on dispersion, and agents did not revise their methodological choices based on written critiques.
 
 For pipeline designers using evaluator-critic loops: critique loops address output quality but not methodological bias.
 
-## What does reduce variance: exemplar injection
+## Exemplar injection reduces variance
 
 Showing agents exemplar outputs before analysis reduced the interquartile range of estimates by 80–99%.
 
@@ -65,7 +65,7 @@ Cross-switching produced apparent convergence, not analytical agreement.
 
 Exemplar injection reduces variance, but the exemplar determines the result. A flawed exemplar produces tight, wrong answers.
 
-## Recommended mitigation: multiverse analysis
+## Mitigation: multiverse analysis
 
 The structural fix is to treat agent analytical output as a distribution, not a point estimate. The parallel study at [arXiv:2602.18710](https://arxiv.org/abs/2602.18710) supports this and recommends multiverse-style reporting for AI-generated analysis.
 
@@ -118,7 +118,7 @@ The agents produce structurally different recommendations:
 
 Rather than picking one result, the team reports both clusters, identifies the shared constraints both agree on, and escalates the point of divergence to human review.
 
-## When this backfires
+## When multiverse analysis backfires
 
 Multiverse analysis carries real costs that make it impractical in several conditions:
 

@@ -1,6 +1,6 @@
 ---
-title: "Prompt-Rewrite Discipline on Cross-Generation Model Migration"
-description: "OpenAI advises a fresh prompt baseline for GPT-5.5, while Anthropic's Claude 5.6 guides start from existing prompts. Re-tune effort, verbosity, tool descriptions, and output format against representative examples."
+title: "Migrating Prompts Across Model Generations (Prompt-Rewrite Discipline)"
+description: "For model migration, OpenAI advises a fresh GPT-5.5 baseline while Anthropic's Claude 5.6 guides start from existing prompts; tune on representative examples."
 term: "Prompt-Rewrite Discipline on Cross-Generation Model Migration"
 tags:
   - instructions
@@ -14,11 +14,11 @@ last_reviewed: 2026-12-23
 maturity: established
 ---
 
-# Prompt-Rewrite Discipline on Cross-Generation Model Migration
+# Migrating Prompts Across Model Generations (Prompt-Rewrite Discipline)
 
-> For GPT-5.5 model migration, OpenAI advises a fresh prompt baseline. Anthropic's Claude 5.6 guides start from your existing prompts. Test either way.
+> OpenAI advises a fresh baseline for GPT-5.5 model migration, while Anthropic's Claude 5.6 guides start from existing prompts; test either way.
 
-## When the discipline applies
+## When to rewrite prompts
 
 OpenAI's GPT-5.5 guide makes this an explicit recommendation for moving to GPT-5.5 from `gpt-5.2` or `gpt-5.4`. The guide states it verbatim:
 
@@ -40,13 +40,13 @@ In this scheme, cross-generation hops sit in the middle bucket by default and mi
 
 Which way the drift runs depends on the model family, so a rewrite rule inherited from another vendor's models will point the wrong way. Rudyk et al. scored 19,620 generations across three version pairs under five prompting techniques and found the effect splits by family: newer GPT models show "diminishing or even negative marginal gains from structured prompting", while Qwen models "continue to benefit substantially from Few-Shot and CCoT" ([arXiv:2608.24641v1](https://arxiv.org/abs/2608.24641v1)). A scaffold a newer GPT model has internalized is dead weight in its prompt; the same scaffold still earns its place on a Qwen hop.
 
-## The smallest prompt that preserves the product contract
+## Smallest prompt for the product contract
 
 The product contract is the externally observable behavior the agent owes the user: input domain, output shape, tool-call discipline, refusal posture, latency envelope. The smallest prompt produces it without inherited compensation layers.
 
 Old prompts encode workarounds for prior-generation defaults, such as length controls and status-message scaffolding. The [Claude Fable 5.2 prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#review-instructions-written-for-earlier-models) reports that "some instructions and interventions designed for earlier models raised cost, caused side effects, or no longer had an effect". For a move from Claude Opus 4.6 or earlier to Opus 5.6, the [migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide) gives a case: "If you force status messages on a schedule, such as after every three tool calls, prompt for progress updates instead." Strip those workarounds first, then add back what your evals show you need.
 
-## The four-axis tuning order
+## Four-axis tuning order
 
 OpenAI's GPT-5.5 guide names the order: reasoning effort, then verbosity, then tool descriptions, then output format ([OpenAI: Using GPT-5.5](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5)). The order is not arbitrary.
 
@@ -65,11 +65,11 @@ graph TD
 3. Tool descriptions calibrate to how readily the new model calls each tool. For Claude Fable 5.2, Anthropic says: "Change your subagent tool's description only if Claude Fable 5.2 starts more subagents than your tasks need" ([Anthropic: Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#set-expectations-for-subagents)).
 4. Output format is fixed last. Constraints surface most clearly once the stack below is stable, and re-tuning against an unstable lower stack locks in transient artifacts.
 
-## The representative-example coupling
+## Representative example evals
 
 A rewrite without an eval set degenerates into vibes. OpenAI's guide tunes against representative examples. Anthropic's steps for moving a Claude Managed Agent to a new model say to test on a copy: "Run your typical tasks on both agents, and compare the results, cost, and latency" ([Anthropic: Managed Agents migration](https://platform.claude.com/docs/en/managed-agents/migration#prepare-for-the-new-model)). The eval set must predate the rewrite, or a team cannot tell whether drift came from the new model, the rewrite, or their interaction. Pair it with [Golden Query Pairs Regression](../verification/golden-query-pairs-regression.md) and the operational wrapper in [Model Deprecation Lifecycle](../workflows/model-deprecation-lifecycle.md).
 
-## When this backfires
+## When rewriting backfires
 
 - Minor-version successor with no eval drift: where the regression eval shows no behavioral change, rewriting from a fresh baseline discards working prompt-eval coupling for no measured gain. OpenAI's upgrade-guide recommends `model string only` here ([OpenAI skills upgrade-guide](https://raw.githubusercontent.com/openai/skills/724cd511c96593f642bddf13187217aa155d2554/skills/.curated/openai-docs/references/upgrade-guide.md)).
 - No representative example set: without evals, the four-axis tuning has no signal to optimize against and the rewrite produces unmeasured prompt churn.

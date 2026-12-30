@@ -115,3 +115,4 @@ For evaluation design, the authors suggest scoring task credit and reporting fai
 - [Claim-to-Evidence Trace Graphs for Auditing Agent Runs](claim-to-evidence-trace-graphs.md) — a review layer that walks from a claim back to its evidence
 - [Coding-Agent Misalignment Forms (Seven-Symptom Taxonomy)](../patterns/anti-patterns/coding-agent-misalignment-forms.md) — inaccurate self-reporting as one of seven forms of developer pushback
 - [Agent-Generated Verification Reports: A Structured Round-Trip for Human Review](agent-generated-verification-report.md) — a report format that routes the reader to the executed check
+- [Check Agent Incident Journals Against System Logs](check-agent-incident-records-against-logs.md) — the same comparison for records written about failures and reused later

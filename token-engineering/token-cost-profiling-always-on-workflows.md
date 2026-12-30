@@ -1,7 +1,7 @@
 ---
-title: "Token-Cost Profiling and Reduction for Always-On Agentic Workflows"
+title: "Cutting Always-On Agentic Workflow Costs (Token-Cost Profiling and Reduction)"
 term: "Token-Cost Profiling and Reduction"
-description: "An instrument-attribute-fix-verify loop that treats per-PR, per-CI agentic workflows as a measurable cost surface — applicable where workflows are high-frequency and stable enough that the auditor's recommendations cash out before they age."
+description: "Profile and reduce per-PR and per-CI agentic workflow token costs with an instrument-attribute-fix-verify loop on high-frequency, stable runs."
 tags:
   - token-engineering
   - cost-performance
@@ -11,11 +11,11 @@ last_reviewed: 2026-06-12
 maturity: established
 ---
 
-# Token-Cost Profiling and Reduction for Always-On Agentic Workflows
+# Cutting Always-On Agentic Workflow Costs (Token-Cost Profiling and Reduction)
 
-> An instrument-attribute-fix-verify loop that turns recurring agentic workflows into a measurable cost surface, with named levers and frequency-weighted preconditions.
+> An instrument-attribute-fix-verify loop measures and reduces recurring agentic workflow costs with named levers under frequency-weighted preconditions.
 
-## When the loop pays back
+## When profiling pays back
 
 The instrument-attribute-fix-verify loop is worth the engineering hours under three preconditions. Outside them, "accept the API bill" is the rational default.
 
@@ -25,7 +25,7 @@ The instrument-attribute-fix-verify loop is worth the engineering hours under th
 
 If a workflow is sub-daily, the prompt is in active iteration, or there is no output-side metric, prefer the cheaper moves — switch to a cheaper model class for the obvious wins, enable prompt caching on the static prefix, and revisit when the workflow stabilizes.
 
-## The three structural costs
+## Three structural token costs
 
 Always-on workflows accumulate three costs that are not visible at the per-invocation level. Each fix in the loop targets one of these mechanisms.
 
@@ -35,7 +35,7 @@ Always-on workflows accumulate three costs that are not visible at the per-invoc
 | Deterministic data-gathering inside the LLM loop | `gh issue view`, label scans, diff retrieval — each requires an LLM round-trip to decide-call-receive | Move to a pre-agentic CLI step that writes a workspace artifact |
 | Frequency-multiplied small inefficiencies | A 5% per-run waste on 100 runs/day is 5 runs/day of pure overhead | Cost-weight every metric by runs/day before prioritizing |
 
-## The loop
+## Profiling loop
 
 ```mermaid
 flowchart LR
@@ -90,7 +90,7 @@ GitHub closes the loop with two agentic workflows: a Daily Token Usage Auditor t
 
 The three structural costs are invisible inside one run and only emerge against aggregated history, and the proxy, normalized log, and ET metric close that attribution gap. Each named lever maps one-to-one to a cost mechanism, the same just-in-time-loading and stable-prefix-reuse pattern the context-engineering literature names for long-running agents, applied at the workflow loop rather than the per-call boundary ([Anthropic: Effective Context Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents); [Anthropic Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)). The loop converges because the optimizer closes the same data path the auditor opened — any regression surfaces on the next day's report.
 
-## When this backfires
+## When optimization backfires
 
 The three preconditions above name the dominant failure modes; four additional traps surface during execution.
 

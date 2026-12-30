@@ -1,7 +1,7 @@
 ---
-title: "Guardrails Beat Guidance: Rule Design for Coding Agents"
+title: "Negative Constraints for Coding Agent Rule Files (Guardrails Beat Guidance)"
 term: "Guardrails Beat Guidance"
-description: "On SWE-bench, negative constraints are the only individually beneficial rule type for coding agents; positive directives actively hurt. Rules work through context priming, not instruction specificity."
+description: "On SWE-bench, only negative constraints help coding agents individually; positive directives hurt, and rule files like CLAUDE.md work through context priming."
 tags:
   - instructions
   - context-engineering
@@ -13,16 +13,16 @@ last_reviewed: 2026-06-13
 maturity: emerging
 ---
 
-# Guardrails Beat Guidance: Rule Design for Coding Agents
+# Negative Constraints for Coding Agent Rule Files (Guardrails Beat Guidance)
 
-> For coding-agent rule files on SWE-bench, negative constraints are the only individually beneficial rule type; positive directives degrade success. Rules help mainly by priming context.
+> For coding-agent rule files on SWE-bench, only negative constraints help individually; positive directives degrade success, and rules work mainly through context priming.
 
-Learn it hands-on with the [Guardrails Beat Guidance guided lesson](https://learn.agentpatterns.ai/prompt-engineering/guardrails-beat-guidance/), which includes quizzes.
+Try the hands-on [Guardrails Beat Guidance guided lesson](https://learn.agentpatterns.ai/prompt-engineering/guardrails-beat-guidance/) with quizzes.
 
 !!! info "Also known as"
     Guardrails Over Guidance, Negative Rules for Coding Agents
 
-## The evidence
+## SWE-bench evidence
 
 The first large-scale evaluation of CLAUDE.md and `.cursorrules`-style files scraped 679 rule files (25,532 rules) from GitHub and ran 5,000+ agent runs on SWE-bench Verified ([Zhang et al., 2026](https://arxiv.org/abs/2604.11088)). Four findings matter for rule design:
 
@@ -31,13 +31,13 @@ The first large-scale evaluation of CLAUDE.md and `.cursorrules`-style files scr
 - Negative constraints ("do not refactor unrelated code") are the only individually beneficial rule type. Positive directives ("follow code style") actively hurt performance when added individually
 - Rules are "mostly harmful in isolation yet collectively helpful", with no degradation up to 50 rules in the tested range
 
-## Why it works
+## Why negative constraints work
 
 Zhang et al. analyze the asymmetry through potential-based reward shaping (PBRS): rules do not teach new behavior, they reshape the agent's search space ([Zhang et al., 2026](https://arxiv.org/abs/2604.11088)). Negative constraints remove infeasible branches, a discrete and binary cut. Positive directives add soft preferences that compete with training-time priors. That objective conflict shows up as degraded benchmark performance.
 
 The context-priming half is independent. Any domain-relevant text activates the coding-task subspace of the model's representations regardless of content, which is [context priming](../context-engineering/context-priming.md) at work. This explains why random rules match hand-written ones. Rule presence primes the model; rule content shapes the search. The two effects stack.
 
-## Applying the pattern
+## Rewriting positive directives
 
 Three rewrites follow directly from the evidence:
 
@@ -52,7 +52,7 @@ Each "after" rule defines a feasibility boundary the agent either crosses or doe
 
 Some novel conventions the agent cannot discover from the codebase: an unfamiliar build command, a project-specific tool invocation, the kind of [non-discoverable context](../context-engineering/discoverable-vs-nondiscoverable-context.md) that has to be supplied. For those, a positive directive is the only option. Keep them, and pair them with negative guardrails around the adjacent failure modes.
 
-## Reconciling with other findings
+## Scope and boundaries
 
 This result is narrower than it looks. Three boundaries matter:
 
@@ -96,7 +96,7 @@ After, negative-first with a targeted positive directive:
 
 The negative rules reshape the agent's search by removing known failure branches. The single positive directive stays because `pnpm test:integration --filter $PKG` is not inferable from the codebase, so the information has to be supplied.
 
-## When this backfires
+## When guardrails backfire
 
 - Non-coding tasks. The paper measures SWE-bench success only. Extrapolating guardrails-over-guidance to chat assistants, classification, or tool-dispatch pipelines is unsupported by this evidence.
 - Prescriptive output format. Commit-message schemas, file-naming conventions, and API response structures need positive specification. A negative-only rule set cannot define required structure.

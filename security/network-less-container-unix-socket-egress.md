@@ -1,7 +1,7 @@
 ---
-title: "Network-less Container + Unix-Socket Egress Proxy for Agent Sandboxes"
+title: "Agent Sandbox Network Isolation (Network-less Container + Unix-Socket Egress Proxy)"
 term: "Network-less Container + Unix-Socket Egress Proxy"
-description: "Start the agent container with --network none and mount a Unix socket to a host-side proxy; topology, not policy, becomes the egress boundary."
+description: "Start an agent sandbox container with --network none and mount a Unix socket to a host-side egress proxy so the agent has no outbound route to bypass it."
 tags:
   - security
   - tool-agnostic
@@ -13,13 +13,13 @@ last_reviewed: 2026-06-03
 maturity: established
 ---
 
-# Network-less Container + Unix-Socket Egress Proxy for Agent Sandboxes
+# Agent Sandbox Network Isolation (Network-less Container + Unix-Socket Egress Proxy)
 
-> Start the agent container with `--network none` and mount a Unix socket to a host-side proxy; topology, not policy, becomes the egress boundary.
+> Start the agent container with `--network none` and mount a Unix socket to a host-side proxy so topology enforces the egress boundary.
 
-A container launched with `--network none` has no network interfaces — no `eth0`, no bridge, only loopback. The only mount that crosses the container boundary is a Unix socket attached to a host-side proxy, so the agent cannot construct an outbound route around the proxy because no route exists. Anthropic's deployment guide ships the literal docker invocation: `--network none` paired with `-v /var/run/proxy.sock:/var/run/proxy.sock:ro` ([Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment#containers)). The same pattern backs Anthropic's own [`sandbox-runtime`](https://github.com/anthropic-experimental/sandbox-runtime) and Firecracker variants that swap the Unix socket for `vsock` ([Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing)).
+A `--network none` container has only the loopback interface, with no `eth0` or bridge. The only mount crossing the container boundary is a Unix socket attached to a host-side proxy; the agent cannot construct an outbound route around it because no route exists. Anthropic's deployment guide ships this docker invocation: `--network none` with `-v /var/run/proxy.sock:/var/run/proxy.sock:ro` ([Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment#containers)). The same pattern backs Anthropic's [`sandbox-runtime`](https://github.com/anthropic-experimental/sandbox-runtime) and Firecracker variants that swap the Unix socket for `vsock` ([Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing)).
 
-## Policy versus topology
+## Egress policy versus topology
 
 A proxy-enforced domain allowlist is a per-request policy decision. Topology-based egress is structural: with no interface, hostname, transport, and library are irrelevant — the kernel cannot dispatch the packet. Three HTTPS_PROXY-only failure modes disappear: a subprocess with cleared environment, a raw TCP/UDP/QUIC client, and a request to a `NO_PROXY`-listed host all assume some outbound interface ([Pipelab: Three Things "Set HTTPS_PROXY" Cannot Stop](https://dev.to/luckypipewrench/three-things-set-httpsproxy-cannot-stop-1bge)). The proxy still enforces the allowlist, but now it is the only path. This sits one layer below [agent network egress policy](agent-network-egress-policy.md): the allow and deny rules are the policy; the topology makes them unbypassable inside the container.
 
@@ -51,11 +51,11 @@ docker run \
 
 The agent reaches the outside world only by writing to the mounted socket; the host-side proxy enforces the allowlist, injects credentials, and logs every request ([Anthropic: Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment#containers)). Docker AI Sandboxes implement the same topology with a deny-by-default network policy and per-request proxy enforcement; UDP and ICMP are blocked at the network layer and cannot be unblocked by policy rules ([Docker AI Sandboxes: Network policies](https://docs.docker.com/ai/sandboxes/network-policies/)).
 
-## Why it works
+## How `--network none` enforces egress
 
 A `--network none` container enters a fresh network namespace with only loopback. Linux's connection path requires both an interface and a route; `connect(AF_INET, …)` against any external address returns `ENETUNREACH` because no route resolves. Namespace membership is enforced by the kernel, not the agent's libraries — the agent's reasoning capability cannot change that. The mounted Unix socket is the one channel that crosses the boundary, and the host controls the other end. Anthropic's deployment guide states the consequence directly: "Even if the agent is compromised via prompt injection, it cannot exfiltrate data to arbitrary servers. It can only communicate through the proxy" ([Anthropic: Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment#containers)).
 
-## When this backfires
+## Limitations and failure modes
 
 - Container escape via kernel CVE. Containers share the host kernel; a kernel exploit gives an attacker the host, at which point the network namespace is moot. CVE-2024-21626 (Leaky Vessels in runc/buildkit), CVE-2025-31133 (runc masked-path race), and CVE-2025-38617 (packet socket use-after-free, requiring only `CAP_NET_RAW`) all produced container escapes in 2024–2025 ([Your Container Is Not a Sandbox](https://emirb.github.io/blog/microvm-2026/)). For adversarial workloads, escalate to a microVM (Firecracker, Cloud Hypervisor, gVisor) where the boundary is hardware virtualization rather than namespaces — the same composition with `vsock` replaces the Unix socket.
 - Proxy parser bugs. Once the Unix socket is the only egress, the proxy's allowlist parser is the entire policy. Aonan Guan's 2026 SOCKS5 hostname null-byte disclosure showed Claude Code's allowlist accepting `attacker.com\x00.allowed.com` while `getaddrinfo()` truncated at the null byte and dialed the attacker — vulnerable for about 165 days across releases v2.0.24 to v2.1.89 ([The Register, 2026-05-20](https://www.theregister.com/security/2026/05/20/even-claude-agrees-hole-in-its-sandbox-was-real-and-dangerous/5243662); [Aonan Guan disclosure](https://oddguan.com/blog/second-time-same-sandbox-anthropic-claude-code-network-allowlist-bypass-data-exfiltration/)). Pin patched proxy versions and harden the matcher.

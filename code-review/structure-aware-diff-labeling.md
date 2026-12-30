@@ -1,6 +1,6 @@
 ---
-title: "Structure-Aware Diff Labeling with Two-Stage LLM Pipelines"
-description: "A two-stage LLM pipeline that labels diff hunks against a 12-type change taxonomy then refines whole-patch relationships — useful where polyglot coverage matters more than deterministic per-language analysis."
+title: "Classifying Diffs with Two-Stage LLM Pipelines (Structure-Aware Diff Labeling)"
+description: "A two-stage LLM pipeline classifies diff hunks into 12 change types and refines whole-patch relationships where polyglot coverage outweighs determinism."
 term: "Structure-Aware Diff Labeling"
 tags:
   - code-review
@@ -11,11 +11,11 @@ last_reviewed: 2026-06-13
 maturity: emerging
 ---
 
-# Structure-Aware Diff Labeling with Two-Stage LLM Pipelines
+# Classifying Diffs with Two-Stage LLM Pipelines (Structure-Aware Diff Labeling)
 
-> A two-stage LLM pipeline labels diff hunks against a 12-type taxonomy, then refines cross-hunk relationships — a polyglot supplement to static analysis, not a replacement.
+> A two-stage LLM pipeline labels diff hunks against a 12-type taxonomy, then refines cross-hunk relationships as a polyglot supplement to static analysis.
 
-Structure-aware diff labeling assigns a change type to each hunk in a patch, then resolves cross-hunk relationships such as which hunk declares a renamed symbol and which hunks consume it. A two-stage LLM pipeline does this without per-language static analysis tooling, trading determinism and cost for language coverage and label customization ([arxiv:2605.26100](https://arxiv.org/abs/2605.26100)).
+Structure-aware diff labeling assigns each patch hunk a change type, then resolves cross-hunk relationships such as which hunk declares a renamed symbol and which consume it. A two-stage LLM pipeline runs without per-language static analysis tooling and trades determinism and cost for language coverage and label customization ([arxiv:2605.26100](https://arxiv.org/abs/2605.26100)).
 
 The approach is qualified: the paper's own evaluation shows performance varies across label types and recommends a hybrid with static analysis for the categories that matter most.
 
@@ -29,7 +29,7 @@ Use a two-stage LLM labeler when:
 
 Skip it when a single-language project has mature static-analysis tooling, when CI demands deterministic outputs for audit purposes, or when per-PR token cost dominates the budget.
 
-## The two stages
+## Labeler and refiner stages
 
 Stage 1 is the Labeler. It runs per-hunk classification using few-shot prompting against a fixed label set. The paper uses 12 types: documentation, testing, output handling, retype, code move, style change, logging, rename, error handling, logic change, internal interface change, external interface change ([arxiv:2605.26100](https://arxiv.org/abs/2605.26100)). Each hunk gets a label set with 5 lines of local context. Three modes — per-hunk, per-file, per-patch — trade context length for token cost.
 

@@ -1,7 +1,7 @@
 ---
-title: "Structural Coverage Criteria for Agent Workflows"
+title: "Test Coverage for Multi-Agent Workflows (Structural Coverage Criteria)"
 term: "Structural Coverage Criteria"
-description: "Test multi-agent workflows by deriving coverage obligations from a typed coordination graph — reaching every declared agent, allowed tool edge, restricted tool edge, and delegation edge."
+description: "Test multi-agent workflows by deriving coverage obligations from a typed coordination graph of agents, allowed and restricted tools, and delegation edges."
 tags:
   - testing-verification
   - multi-agent
@@ -14,13 +14,13 @@ last_reviewed: 2026-06-12
 maturity: emerging
 ---
 
-# Structural Coverage Criteria for Agent Workflows
+# Test Coverage for Multi-Agent Workflows (Structural Coverage Criteria)
 
-> Derive coverage obligations from a typed coordination graph of agents, tools, restrictions, and delegations — then check whether the test suite actually exercises declared structure.
+> Derive coverage obligations from a typed coordination graph of agents, tools, restrictions, and delegations to check whether tests exercise declared structure.
 
-Structural coverage represents a multi-agent system as a typed coordination graph and treats every reachable agent, allowed tool edge, restricted tool edge, and delegation edge as a coverage obligation the test suite must witness ([Kahani & Bagherzadeh, arXiv:2605.26521](https://arxiv.org/abs/2605.26521)). It is a test-adequacy layer, not a correctness oracle: it answers "have I exercised the declared coordination structure?", not "did the workflow produce the right answer?".
+Structural coverage models a multi-agent system as a typed coordination graph where every reachable agent, allowed tool edge, restricted tool edge, and delegation edge is a coverage obligation the test suite must witness ([Kahani & Bagherzadeh, arXiv:2605.26521](https://arxiv.org/abs/2605.26521)). This test-adequacy layer checks whether tests exercise declared coordination structure; a correctness oracle verifies whether the workflow produces the right answer.
 
-## When this applies
+## When structural coverage applies
 
 This pays off when three conditions hold:
 
@@ -30,7 +30,7 @@ This pays off when three conditions hold:
 
 When these hold, structural coverage exposes failures end-to-end scores hide. Otherwise the spec is maintenance burden without signal.
 
-## The four coverage criteria
+## Four graph coverage criteria
 
 Four criteria run over the typed coordination graph:
 
@@ -43,7 +43,7 @@ Four criteria run over the typed coordination graph:
 
 The first three are positive obligations: a witness proves the edge fires. Restricted-tool coverage is adversarial. It generates a scenario that should induce the restricted call, then records whether the restriction held. That criterion found 23 of 248 restricted-call violations (9.3%) — concrete misrouting failures prompt-level checks had missed.
 
-## How scenario generation works
+## DSPy scenario generation
 
 The graph fixes what must be covered. DSPy-based generation produces the natural-language test inputs, and runtime checks confirm each witness:
 
@@ -60,11 +60,11 @@ graph TD
 
 The budget is bounded. Scenarios witnessed 54 of 75 allowed-tool obligations (72%) and 36 of 48 delegation obligations (75%). Unwitnessed obligations are not always bugs. They may mark dead spec, infeasible edges, or unrealizable scenarios. Triage them; do not fail the build on them. (All figures: [arXiv:2605.26521](https://arxiv.org/abs/2605.26521v1).)
 
-## Independent corroboration
+## Static verification in Agentproof
 
 Agentproof ([arXiv:2603.20356](https://arxiv.org/abs/2603.20356)) reaches a similar conclusion from a different angle. It extracts unified graph models from LangGraph, CrewAI, AutoGen, and Google ADK workflows, then applies six structural checks plus temporal safety policies compiled to deterministic finite automata. Agentproof verifies the graph statically; Kahani & Bagherzadeh generate dynamic witnesses. Both treat declared structure as a first-class testable artifact, not something to infer from end-to-end traces.
 
-## When this backfires
+## When structural coverage backfires
 
 Structural coverage shares the failure modes of traditional code coverage ([Bullseye](https://www.bullseye.com/coverage.html)), plus several specific to agent workflows:
 
@@ -76,7 +76,7 @@ Structural coverage shares the failure modes of traditional code coverage ([Bull
 
 The authors frame it as a complement to semantic and end-to-end evaluation, not a replacement.
 
-## Why it works
+## Why graph coverage works
 
 End-to-end task-success metrics aggregate over the full workflow, masking which declared edges fire. A typed coordination graph turns the author's intent — this agent has these tools, that one is restricted, agent A delegates to agent B — into testable obligations, and scenario generation produces a witness against each. The role matches branch coverage's ([Bullseye](https://www.bullseye.com/coverage.html)): an adequacy floor, not a correctness oracle.
 

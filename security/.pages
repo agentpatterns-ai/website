@@ -158,6 +158,7 @@ nav:
       - non-retirable-approval-rules.md
       - org-membership-gated-agent-entitlement.md
       - parser-versus-shell-permission-evasion.md
+      - at-mention-symlink-attachments.md
       - identity-in-shared-agent-sessions.md
       - per-caller-identity-for-agent-tool-calls.md
       - permission-gated-commands.md

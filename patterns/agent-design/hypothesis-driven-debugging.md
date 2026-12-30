@@ -1,7 +1,7 @@
 ---
-title: "Hypothesis-Driven Debugging: Instrument Before You Patch"
+title: "Runtime Log Instrumentation Before Patching (Hypothesis-Driven Debugging)"
 term: "Hypothesis-Driven Debugging"
-description: "A three-step debugging mode where the agent enumerates competing hypotheses, instruments the failing code with hypothesis-tagged logs, and converges on the root cause from runtime evidence before writing a fix."
+description: "Agents in a three-step debug mode list competing hypotheses, instrument code with tagged logs, and find the root cause from runtime evidence before patching."
 tags:
   - agent-design
   - workflows
@@ -13,11 +13,11 @@ last_reviewed: 2026-06-12
 maturity: established
 ---
 
-# Hypothesis-Driven Debugging: Instrument Before You Patch
+# Runtime Log Instrumentation Before Patching (Hypothesis-Driven Debugging)
 
-> Hypothesis-driven debugging enumerates competing hypotheses, instruments the failing code with hypothesis-tagged logs, and converges on the root cause from runtime evidence before writing a fix.
+> Hypothesis-driven debugging enumerates competing hypotheses, instruments failing code with hypothesis-tagged logs, and pinpoints the root cause from runtime evidence before patching.
 
-## The loop
+## Three-step loop
 
 Three steps, in order, with no shortcuts:
 
@@ -41,13 +41,13 @@ graph TD
     H --> I[Remove all instrumentation]
 ```
 
-## Why it beats fix-and-retry
+## Why instrumentation beats fix-and-retry
 
 A one-shot agent that patches from a stack trace alone ranks fixes by model prior. A hypothesis-then-instrument loop ranks them by falsifiable evidence from the running program. Cursor reports Debug Mode typically produces "a precise two or three line modification" instead of "hundreds of lines of speculative code," and notes that "human-in-the-loop verification is critical" because the agent must confirm the bug is actually gone, not just that the code compiles. [Source: [Introducing Debug Mode — Cursor Blog](https://cursor.com/blog/debug-mode)]
 
 The pattern is tool-portable. An open-source Claude Code skill, `claude-code-debug-mode`, runs the same loop for Claude Code, Codex, and Gemini CLI — generating 3 to 5 hypotheses, tagging log lines with hypothesis identifiers (`[DEBUG H1]`, `[DEBUG H2]`), writing them to `.claude/debug.log` rather than stdout to avoid context-window overflow, and stripping instrumentation on cleanup. [Source: [claude-code-debug-mode — GitHub](https://github.com/doraemonkeys/claude-code-debug-mode)] The hypothesis tag is load-bearing: unlabeled logs force a re-interpretation pass; tagged logs map output directly to the hypotheses under test.
 
-## When to enter the mode
+## When to use debug mode
 
 Enter it when:
 

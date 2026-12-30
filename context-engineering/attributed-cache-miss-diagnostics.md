@@ -1,7 +1,7 @@
 ---
-title: "Attributed Cache Misses: Reading Why a Prefix Diverged"
+title: "Prompt Cache Diagnostics for Prefix Divergence (Attributed Cache Misses)"
 term: "Attributed Cache Miss"
-description: "Anthropic and OpenAI both return a field naming where your prompt prefix diverged. Read it beside the usage counters, which report whether the cache hit."
+description: "Anthropic and OpenAI cache diagnostics name where a prompt prefix diverged. Read that reason beside usage counters, which report whether the cache hit."
 aliases:
   - Cache Diagnostics
   - Prompt Cache Diagnostics
@@ -14,13 +14,13 @@ last_reviewed: 2026-09-28
 maturity: emerging
 ---
 
-# Attributed Cache Misses: Reading Why a Prefix Diverged
+# Prompt Cache Diagnostics for Prefix Divergence (Attributed Cache Misses)
 
-> An attributed cache miss names where your request diverged. It does not say whether the cache hit, so read it beside the usage counters.
+> An attributed cache miss names where a request diverged without reporting whether the cache hit, so read it beside usage counters.
 
-An attributed cache miss is an opt-in field the provider returns naming where the current request stopped matching a baseline request you nominate. Anthropic returns it as `diagnostics.cache_miss_reason`, opted into with a `diagnostics` object carrying the previous response id ([Anthropic cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics)). OpenAI returns it as `prompt_cache_diagnostics.reason`, opted into with `prompt_cache_options.comparison_response_id` ([OpenAI prompt cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics)).
+An attributed cache miss is an opt-in provider field naming where the current request stopped matching a nominated baseline request. Anthropic returns `diagnostics.cache_miss_reason`, opted into with a `diagnostics` object carrying the previous response id ([Anthropic cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics)). OpenAI returns `prompt_cache_diagnostics.reason`, opted into with `prompt_cache_options.comparison_response_id` ([OpenAI prompt cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics)).
 
-## Read the reason beside the token counts
+## Pair the cache miss reason with token counts
 
 Anthropic states the scope outright: "The comparison is about request structure, independent of whether the cache actually hit." Its `diagnostics` field reports whether the request changed; `usage.cache_read_input_tokens` reports whether the cache hit. "Combining them tells you where to look." [Source: [Anthropic](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics)]
 
@@ -28,7 +28,7 @@ OpenAI draws the same line. Its `cache_hit` verdict means only "no cache miss wa
 
 The pairing separates two failures that look identical in a cost report. On a turn that passed a real previous message id, Anthropic reads a clean diagnostic with cold reads as "Your requests match but the cache entry was no longer available", answered by shorter turn gaps or the 1-hour TTL. A `*_changed` reason with cold reads gets a blunter verdict: "Your bug. The request changed; fix the cause indicated by `type`." [Source: [Anthropic](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics)]
 
-## What each provider documents
+## Anthropic and OpenAI cache diagnostics
 
 | | Anthropic Claude API | OpenAI Responses API |
 |---|---|---|
@@ -42,13 +42,13 @@ Sources: [Anthropic cache diagnostics](https://platform.claude.com/docs/en/build
 
 `unavailable` is where a ported harness misreads a verdict. Both vendors document it as a result with no conclusive comparison. Anthropic lists two causes: a difference in another prompt-affecting parameter, meaning the case where "`model`, `system`, and `tools` match but another prompt-affecting request parameter (`tool_choice`, `thinking`, `context_management`, `output_config`, `output_format`, or the set of active `anthropic-beta` headers) differs", and a conversation where "the divergence is beyond the comparison horizon". OpenAI says its result "does not indicate a hit or miss and is returned if the comparison is not ready".
 
-## Why it works
+## Why server-side comparison works
 
 The comparison runs server-side over the fields that key the provider's own cache, so it sees divergences the client never authored. OpenAI documents three causes a client-side prefix hash cannot see. Its `model_changed` reports that "A different model processed the request", with routing, an A/B test, and fallback given as the examples. Its remedy for `service_tier_changed` is to "Check the returned `service_tier`, which can differ from the requested value". Its `context_compacted` covers the case where "Compaction replaced earlier conversation content". [Source: [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics)]
 
 That bounds the claim. Hashing your own serialized prefix each turn costs nothing, ports everywhere, and catches every divergence you introduced yourself. The provider surface earns its opt-in on the causes you did not.
 
-## When this backfires
+## When cache diagnostics backfire
 
 - Your Claude traffic runs through Bedrock or Vertex. Anthropic is explicit: "Not available on Amazon Bedrock or Google Cloud."
 - Turns sit far apart. Both vendors expire the diagnostic record after a short period, and Anthropic advises comparing "closely spaced requests". A stale baseline returns a not-found verdict, which Anthropic warns "is not evidence that your request changed". A nightly batch pipeline collects those all day.

@@ -1,7 +1,7 @@
 ---
-title: "Sparse Visibility for Agent Swarms Searching One Problem"
+title: "Slowing Early Convergence in Agent Swarms Searching One Problem (Sparse Visibility)"
 term: "Sparse Visibility"
-description: "In one 32-agent study, full visibility made agents copy and converge early. Three fixed peers kept lineages longer, and final held-out scores were close."
+description: "In one 32-agent study, full visibility made agents copy, overfit, and converge early. Three fixed peers kept lineages longer; final held-out scores were close."
 aliases:
   - sparse agent visibility network
   - restricted swarm leaderboard visibility
@@ -14,17 +14,17 @@ last_reviewed: 2026-12-09
 maturity: emerging
 ---
 
-# Sparse Visibility for Agent Swarms Searching One Problem
+# Slowing Early Convergence in Agent Swarms Searching One Problem (Sparse Visibility)
 
-> Sparse visibility lets each agent in a swarm see only a few peers' attempts, which slowed convergence in one 32-agent study.
+> Sparse visibility shows each swarm agent only a few peers' attempts, which slowed early convergence in one 32-agent study.
 
-Sparse visibility is a rule for parallel agents that improve a solution to one problem: each reads its own graded attempts and those of a few others, not a shared leaderboard. The evidence is one study ([Cao et al., 2026](https://arxiv.org/abs/2612.10221v1)). Its main comparison ran 32 OpenCode agents on GLM-5.3-Flash in CORAL on one ALE-Bench task (AHC014), about 1 million output tokens per agent, 3 or 4 runs per condition.
+Under sparse visibility, parallel agents improving a solution to one problem read their own graded attempts and a few others' instead of a shared leaderboard. The evidence is one study ([Cao et al., 2026](https://arxiv.org/abs/2612.10221v1)). Its main comparison ran 32 OpenCode agents on GLM-5.3-Flash in CORAL on one ALE-Bench task (AHC014), about 1 million output tokens per agent, 3 or 4 runs per condition.
 
-## The follow graph
+## Follow graph variants
 
 In the sparse conditions, an agent sees its own attempts and those of the agents it follows, including their shared notes and skills. It can read their submitted code and continue from it, but not their working copies. The variants were fixed random graphs with three or six peers, random rewiring of the three-peer graph, and a dynamic graph where each agent picks up to three peers ([Cao et al.](https://arxiv.org/abs/2612.10221v1)).
 
-## What full visibility did
+## Full visibility effects
 
 - Agents copied more. At 0.7 million tokens per agent, 90% held a best program copied from another agent, against 45% with three fixed peers.
 - Diversity fell sooner. "On average, over 50% of the agents converged on a single program lineage about twice as fast as in a sparse network" (a lineage is one first attempt's descendants). That is 0.43 million tokens against 0.82 million with three fixed peers. Other sparse networks got there in only some runs. For the runs that did, each network's mean was 0.45 to 0.73 million.
@@ -33,11 +33,11 @@ In the sparse conditions, an agent sees its own attempts and those of the agents
 
 All figures are from [Cao et al.](https://arxiv.org/abs/2612.10221v1).
 
-## Why it works
+## Why sparse visibility delays herding
 
 The authors say the herding was strong "probably because the agents copy whole programs unchanged". A score does not tell an agent whether a program has a better algorithm or code written for the test cases, so both attract copies. Sparse networks delayed the commitment to one lineage while several kept improving in parallel ([Cao et al.](https://arxiv.org/abs/2612.10221v1)).
 
-## What it costs
+## Held-out score comparison
 
 The authors report that "full-visibility swarms led early on but stalled after about 0.4 million tokens per agent" ([Cao et al.](https://arxiv.org/abs/2612.10221v1)). By 0.8 million, the five sharing conditions are close. Mean held-out scores follow; 1.0 is the human contest winner, and runs that stopped early keep their final program.
 
@@ -57,7 +57,7 @@ At 0.4 million, full visibility scored highest of all six. At 0.8 million, two o
 - The study does not test a handful of agents, one-shot best-of-N, or agents that build different parts of one system.
 - The study does not firmly rank the sparse settings on diversity. In the main runs, the other sparse networks kept a similar number of lineages to three fixed peers. A rerun with a grader that hid per-case results (one run per condition, 0.55 million tokens) still left full visibility with a single code family. Six fixed peers (1.3 effective families) and random rewiring (1.6) came close to that, and three fixed peers kept 4.0. The authors say their additional runs are too few to estimate effect sizes ([Cao et al.](https://arxiv.org/abs/2612.10221v1)).
 
-## What to report
+## Swarm evaluation reporting
 
 The authors suggest that swarm evaluations "report the diversity of a swarm and its score on a grader that the agents cannot see together with its best score" ([Cao et al.](https://arxiv.org/abs/2612.10221v1)). Their diversity measure traces each agent's best program back to a first attempt, then takes the inverse Simpson index over those starting points. It reads 32 when all lineages are separate and 1 when one remains.
 

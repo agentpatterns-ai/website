@@ -1,7 +1,7 @@
 ---
-title: "Partition Spec Content by Expected Longevity"
+title: "Separating Implementation Detail in Living Specs (Spec Content Longevity Partition)"
 term: "Spec Content Longevity Partition"
-description: "Sort spec content into living intent, change-scoped implementation detail, and shared instruction files, where specs are retained and read again later."
+description: "Sort spec-driven development content into living intent, change-scoped implementation detail, and shared instruction files where retained specs are read again."
 aliases:
   - spec content longevity partition
   - partition spec content by longevity
@@ -16,13 +16,13 @@ last_reviewed: 2026-12-28
 maturity: emerging
 ---
 
-# Partition Spec Content by Expected Longevity
+# Separating Implementation Detail in Living Specs (Spec Content Longevity Partition)
 
-> Sort spec content by how long it should outlive the change, where retained specs get read again and the decay link is argued, not measured.
+> Sort spec content by expected longevity where retained specs are read again; the spec decay link is argued, not measured.
 
-Goals, requirements, and acceptance criteria can outlive an implementation. Named classes, paths, and library versions can change during refactoring. Separate retained content by expected lifetime so readers can identify which sections still apply.
+Goals, requirements, and acceptance criteria can outlive an implementation. Named classes, paths, and library versions can change during refactoring. Separate retained content by expected lifetime so readers see what still applies.
 
-## When this applies
+## When partitioning applies
 
 Use the partition when all three conditions hold.
 
@@ -32,7 +32,7 @@ Use the partition when all three conditions hold.
 
 Retention also splits by group. Agarwal et al. report that "Tool users were divided across the three practices, whereas most tool makers kept living specs", and that Reddit discussions showed a similar divide, with some posts arguing for discarding specs because "every SDD framework gets the same complaint: spec rot" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)).
 
-## The prescribed and practiced gap
+## Implementation detail in practice
 
 Spec-driven development tools prescribe the split and get a different file. OpenSpec and Spec Kit both tell users explicitly to keep implementation detail out of the spec, and most tool makers interviewed by Agarwal et al. described excluding or separating the how into design and task documents. In the study's judged repository sample the opposite is what landed: "most spec files (77.6%) contain implementation detail, including 58.2% wherein that material occupies a section or more" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)).
 
@@ -40,7 +40,7 @@ Read that figure at the scope it was measured: an LLM judged a stratified sample
 
 Most tool users routinely included implementation-level content irrespective of the task. Some added it only where they judged the agent incapable, as P10's team specifies "the how if we believe it's in a place where AI has very low capability of doing it". The authors note that "Implementation detail added because the agent performed poorly on a task may shrink as models improve" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). Partitioning retains the detail while marking its lifetime.
 
-## Three implementation layers
+## Three partition layers
 
 ### Layer 1: classify each section at write time
 
@@ -86,7 +86,7 @@ Mixed content inherits the decay rate of its fastest-moving part, and implementa
 
 The causal step from content to decay rate is the authors' reasoning from what files contain, not a measurement. The study's threats section states "We identify associations, not causal effects" and forecloses measuring decay from this data: "Commit counts therefore cannot show spec decay, which would require checking whether the behavior a spec describes changed while the spec did not" ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)). Treat the partition as a well-argued convention, not a proven intervention.
 
-## When this backfires
+## When partitioning backfires
 
 - You discard specs after implementation. With nothing retained there is no decay to prevent, and classification is pure overhead. The strong form of that position, regenerating from docs rather than maintaining specs, is its own workflow: [design docs as the durable artifact](design-docs-as-durable-artifact.md).
 - The agent needs the detail where the spec is. Moving conventions and internal APIs into instruction files helps only if the agent loads those files for the task in hand. On the tasks where practitioners added detail because they judged the agent unable to do the work without it, moving that detail out of the spec removes what they chose to supply ([arXiv:2608.25202v4](https://arxiv.org/abs/2608.25202v4)).

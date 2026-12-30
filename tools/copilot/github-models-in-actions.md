@@ -1,6 +1,6 @@
 ---
-title: "GitHub Models in Actions for AI-Driven CI Workflows"
-description: "Insert AI judgment into GitHub Actions workflows using GitHub Models — no API keys, version-controlled prompts, and deterministic branching."
+title: "AI Workflows in GitHub Actions Without External API Keys (GitHub Models)"
+description: "Add AI judgment to GitHub Actions with GitHub Models and GITHUB_TOKEN — no external API keys, version-controlled .prompt.yml files, and deterministic branching."
 tags:
   - workflows
   - agent-design
@@ -10,9 +10,10 @@ applies_to: "copilot@1.x"
 last_reviewed: 2026-05-27
 status: current
 ---
-# GitHub Models in Actions
 
-> Insert AI judgment into GitHub Actions workflows using GitHub Models — no external API keys, version-controlled prompts, and deterministic branching on probabilistic outputs.
+# AI Workflows in GitHub Actions Without External API Keys (GitHub Models)
+
+> GitHub Models runs version-controlled AI prompts in GitHub Actions without external API keys for deterministic branching on probabilistic outputs.
 
 ## Architecture
 
@@ -28,7 +29,7 @@ You can use three integration methods:
 
 You swap models with a single parameter (for example `model: openai/gpt-4.1` or `model: xai/grok-3-mini`), which keeps workflow logic separate from model choice ([GitHub Blog](https://github.blog/ai-and-ml/generative-ai/automate-your-project-with-github-models-in-actions/)).
 
-## Prompt file format
+## `.prompt.yml` format
 
 `.prompt.yml` files version-control AI prompts alongside code. The format supports multi-message conversations, template variables with `{{variable}}` syntax, JSON schema response formatting, and per-prompt parameter overrides (`temperature`, `topP`, `maxCompletionTokens`) ([`actions/ai-inference` README](https://github.com/actions/ai-inference)):
 
@@ -48,7 +49,7 @@ messages:
 
 The `response-file` output handles large responses that exceed Actions output size limits ([`actions/ai-inference` README](https://github.com/actions/ai-inference)).
 
-## Deterministic branching on AI output
+## Deterministic branching
 
 The core pattern: constrain model output to fixed return values, then branch deterministically. Instruct the model to return a known string (for example `"pass"`) when criteria are met, which enables standard workflow conditionals ([GitHub Blog](https://github.blog/ai-and-ml/generative-ai/automate-your-project-with-github-models-in-actions/)):
 
@@ -86,7 +87,7 @@ Both use the same `models: read` permission pattern with no separate API key man
 
 The `actions/ai-inference` action supports GitHub MCP for read-only access to repos, issues, PRs, users, actions, and code security toolsets. MCP needs a PAT or GitHub App token — the built-in `GITHUB_TOKEN` is not enough for MCP. You select toolsets: `github-mcp-toolsets: 'repos,issues,pull_requests'` ([`actions/ai-inference` README](https://github.com/actions/ai-inference)).
 
-## Security considerations
+## Security
 
 The main risk is prompt injection through user-controlled content (issue bodies, PR descriptions, comments) passed as model input. To reduce it ([GitHub Docs: Actions Security Hardening](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)):
 
@@ -95,7 +96,7 @@ The main risk is prompt injection through user-controlled content (issue bodies,
 - Use intermediate environment variables for untrusted input rather than inline shell interpolation
 - Sensitive headers are not automatically masked — use `::add-mask::` explicitly to redact secrets from logs
 
-## When this backfires
+## Failure conditions
 
 GitHub Models in Actions is a preview feature — model availability, API surface, and rate limits can change without notice, which makes it unsuitable for workflows where reliability guarantees matter. Specific failure conditions:
 

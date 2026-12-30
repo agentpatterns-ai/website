@@ -1,6 +1,6 @@
 ---
-title: "Agent-Emitted Dependency Version Ranges Widen the Supply-Chain Attack Surface"
-description: "AI assistants default to caret and tilde ranges in manifests because `npm install` and equivalents do; for an application with a bump-bot, replacing the range with an exact pin plus a lockfile-enforced install narrows the window in which a freshly-compromised release lands in a build."
+title: "Caret-Range Supply-Chain Risk in Manifests (Agent-Emitted Dependency Version Ranges)"
+description: "AI agents emit caret and tilde ranges as `npm install` and equivalents do; in applications with a bump-bot, exact pins and lockfile-enforced installs cut supply-chain risk."
 term: "Agent-Emitted Dependency Version Ranges"
 tags:
   - security
@@ -14,13 +14,13 @@ last_reviewed: 2026-06-01
 maturity: established
 ---
 
-# Agent-Emitted Dependency Version Ranges Widen the Supply-Chain Attack Surface
+# Caret-Range Supply-Chain Risk in Manifests (Agent-Emitted Dependency Version Ranges)
 
-> For an application with a bump-bot, replace agent-emitted caret-or-tilde ranges with exact pins plus a lockfile-enforced install — the floating range admits future-compromised releases.
+> In applications with a bump-bot, replace agent-emitted caret-or-tilde ranges with exact pins and lockfile-enforced installs because floating ranges admit future-compromised releases.
 
-This pattern applies in one specific shape: deployable applications with an active bump-bot and a lockfile-enforced install command in CI. It is wrong for libraries and net-neutral for very large dependency graphs without a transitive-side defense ([Renovate docs](https://docs.renovatebot.com/dependency-pinning/); [He et al. — arXiv:2502.06662](https://arxiv.org/abs/2502.06662)).
+This pattern applies only to deployable applications with an active bump-bot and a lockfile-enforced install command in CI. It is wrong for libraries and net-neutral for very large dependency graphs without a transitive-side defense ([Renovate docs](https://docs.renovatebot.com/dependency-pinning/); [He et al. — arXiv:2502.06662](https://arxiv.org/abs/2502.06662)).
 
-## When the pattern applies
+## When pinning applies
 
 | Condition | Why it matters |
 |---|---|
@@ -30,7 +30,7 @@ This pattern applies in one specific shape: deployable applications with an acti
 
 If any condition fails, fix that gap first. The pattern only narrows the trust boundary when all three hold.
 
-## Why it works
+## Why pins and lockfiles work
 
 A caret range (`^1.2.3`) accepts every backward-compatible release up to the next major. A tilde range (`~1.2.3`) accepts every patch release. A wildcard accepts almost anything. Each range is a standing authorization for whatever version of that package is published next — including, by construction, a version that does not exist yet and that no one has reviewed ([Sourcegraph: "Dependency prefixes are a supply chain risk"](https://sourcegraph.com/blog/dependency-prefix-supply-chain-risk)).
 
@@ -41,13 +41,13 @@ The trust boundary closes only when two surfaces both narrow:
 
 The axios attack of 2026-03-31 is the empirical demonstration: malicious versions were live on the registry for roughly three hours. Any environment that ran `npm install` against a caret range during that window resolved to the compromised release; environments that ran `npm ci` against a lockfile recorded before the attack were unaffected ([Echo Effect](https://www.echoeffect.net/blog/axios-npm-supply-chain-attack); [TurboDocx](https://www.turbodocx.com/blog/axios-npm-supply-chain-attack-how-to-protect-your-projects)).
 
-## Why agents emit ranges by default
+## Why agents emit version ranges
 
 `npm install <pkg>` writes `^<version>` to `package.json` unless you set `save-exact=true` in `.npmrc`. This has been the npm default since the 1.x era ([npm config — `save-prefix`](https://docs.npmjs.com/cli/v11/using-npm/config#save-prefix); [bytearcher: semver caret explainer](https://bytearcher.com/articles/semver-explained-why-theres-a-caret-in-my-package-json/)). Agents that shell out to `npm install`, or that copy from Stack Overflow and tutorial training data, inherit that default. The same reflex appears for tilde in Composer and for unbounded ranges in older `pip` snippets.
 
 Compounding the issue: AI assistants specify a version in only ~9% of Developer-ChatGPT conversations and 6.45–59.19% of manifest tasks ([arXiv:2401.16340](https://arxiv.org/abs/2401.16340v1); [arXiv:2605.06279](https://arxiv.org/abs/2605.06279v1)). When they do, they reach for the install-command default. Lockfile commits are also frequently missing from agent-authored PRs, leaving CI to resolve fresh.
 
-## What to change
+## Enforcing exact pins
 
 | Layer | Change | Effect |
 |---|---|---|
@@ -58,7 +58,7 @@ Compounding the issue: AI assistants specify a version in only ~9% of Developer-
 | Pre-commit / CI hook | Reject diffs to `package.json` / `requirements.txt` / `pyproject.toml` that add `^`, `~`, or `*` prefixes | A deterministic gate catches the reflex when the instruction doesn't. |
 | Optional: `min-release-age` | npm v11.10.0 added `min-release-age=7` — refuses any release published less than seven days ago ([Defending Against NPM Supply Chain Attacks](https://www.armorcode.com/blog/defending-against-npm-supply-chain-attacks-a-practical-guide)) | Complements pinning for the transitive frontier; the axios window was three hours, so a seven-day delay would have blocked it entirely. |
 
-## When this backfires
+## When pinning backfires
 
 - Libraries and SDKs. Exact pins in a published library's manifest propagate conflicting constraints to every consumer. Renovate documents this case explicitly: `rangeStrategy=widen` for libraries, `rangeStrategy=pin` for applications ([Renovate docs](https://docs.renovatebot.com/dependency-pinning/)). Apply this pattern to applications only.
 - Very large transitive graphs. He, Vasilescu and Kästner's FSE 2025 study simulated dependency resolutions across the npm registry over a 12-month window. It found that pinning direct dependencies is ineffective against malicious transitive updates for projects with ≥498 direct+transitive dependencies — 26% of GitHub repositories in their dataset ([arXiv:2502.06662](https://arxiv.org/abs/2502.06662v1)). At this scale, pinning the manifest does not close the attack surface. Pair the pattern with `min-release-age`, a curated mirror, or scanner-as-MCP-server gating ([Scanner-as-MCP-Server](scanner-as-mcp-server.md)) to cover the transitive frontier.

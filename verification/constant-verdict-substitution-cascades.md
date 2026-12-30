@@ -1,7 +1,7 @@
 ---
-title: "Constant-Verdict Substitution for Security Cascade Audits"
+title: "Auditing Prompt-Injection Security Cascades (Constant-Verdict Substitution)"
 term: "Constant-Verdict Substitution"
-description: "Pin a routed security stage's verdicts to constants beside deletion to bound reachable decisions and catch dead stages in CI."
+description: "Pin a routed security stage's verdicts to constants beside deletion in prompt-injection cascades to bound reachable decisions and catch dead stages in CI."
 tags:
   - testing-verification
   - security
@@ -16,11 +16,11 @@ last_reviewed: 2026-11-28
 maturity: emerging
 ---
 
-# Constant-Verdict Substitution for Security Cascade Audits
+# Auditing Prompt-Injection Security Cascades (Constant-Verdict Substitution)
 
 > Pin a routed security stage's verdicts to constant malicious and benign outputs beside deletion to bound reachable decisions and catch dead stages.
 
-Constant-verdict substitution audits a routed stage in a layered prompt-injection gateway by pinning its verdicts to constant malicious and benign outputs. Routing, thresholds, and enforcement stay fixed, so the two constant runs isolate what the stage's own verdicts can reach. This technique pays off in stateless, fail-closed cascades with concentrated routing or tight release rules, paired with deletion and per-stage model monitoring. On the BARBICAN Model Context Protocol gateway over 25,000 balanced prompts, deleting the neural arbitrator shifted 12 to 674 decisions depending on how off was defined ([Abasıkeleş-Turgut and Gümüş, 2026, arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2)). Constant substitution on the same stage showed its verdicts could alter at most 152 decisions, every one an attack ([arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2)).
+Constant-verdict substitution audits a routed stage in a layered prompt-injection gateway by pinning its verdicts to constant malicious and benign outputs. Routing, thresholds, and enforcement stay fixed, so both constant runs isolate what the stage's verdicts can reach. This method applies to stateless, fail-closed cascades with concentrated routing or tight release rules, paired with deletion and per-stage model monitoring. On the BARBICAN Model Context Protocol gateway over 25,000 balanced prompts, deleting the neural arbitrator shifted 12 to 674 decisions depending on how off was defined ([Abasıkeleş-Turgut and Gümüş, 2026, arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2)). Constant substitution on that stage showed its verdicts could alter at most 152 decisions, all attacks ([arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2)).
 
 ## When constant-verdict substitution applies
 
@@ -56,7 +56,7 @@ Source: [arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2), Tables 4, 5, 6
 
 To keep cascade ablations interpretable, pair every deletion with three items: band composition (`|B|`, `π`, `|A|`, `|A_ben|`), explicit deletion semantics and internal-state mapping, and both constant substitutions ([arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2), §6).
 
-## The CI substitution gate
+## CI substitution gate with verdict mutants
 
 Treating constant and random verdicts as stage-level mutants turns substitution into a continuous-integration gate (Algorithm 1, [arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2), §4.3, §5.7). Run control and negative-constant substitution on the benchmark, then derive the positive constant by blocking every band input. Compare both constants against control with exact McNemar tests at Bonferroni level `α/2`. Flag the build if either constant matches or beats the stage (`p >= α/2` or constant wins at least as many discordant cases). When `|A_ben|` meets a threshold `τ` (`τ = 25` selected on half of the simulation bands), run `m` random mutants at the stage's positive rate. Flag if fewer than `(1 - α)m` are killed as worse, or if more than `αm` are killed as better.
 

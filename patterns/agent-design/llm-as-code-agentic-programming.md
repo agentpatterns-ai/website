@@ -1,7 +1,7 @@
 ---
-title: "LLM-as-Code Agentic Programming for Agent Harnesses"
+title: "Program-Controlled Orchestration for Agent Harnesses (LLM-as-Code)"
 term: "LLM-as-Code"
-description: "When the workflow shape is stable, treat the program as the orchestrator and the LLM as a callable component — collapsing token explosion, control-flow hallucination, and unreliable completion into bounded model calls along a DAG-shaped call tree."
+description: "When the workflow shape is stable, keep control flow in code and call the LLM along a DAG call tree to curb token explosion and control-flow hallucination."
 tags:
   - agent-design
   - cost-performance
@@ -16,11 +16,11 @@ last_reviewed: 2026-06-17
 maturity: emerging
 ---
 
-# LLM-as-Code Agentic Programming for Agent Harnesses
+# Program-Controlled Orchestration for Agent Harnesses (LLM-as-Code)
 
-> When the workflow shape is enumerable, the program holds control flow and the LLM is a callable component inside an agent harness.
+> For enumerable workflows, the program holds control flow and calls the LLM as a callable component in an agent harness.
 
-## The conditions that have to hold
+## Preconditions for program-controlled harnesses
 
 This argument inverts the default harness shape. A program holds the loops, branching, sequencing, and stop conditions. The model is called only at the steps that need probabilistic reasoning. It pays back when three preconditions hold ([Qi et al., 2026](https://arxiv.org/abs/2606.15874)):
 
@@ -30,11 +30,11 @@ This argument inverts the default harness shape. A program holds the loops, bran
 
 Without these, the right architecture is the alternative: an LLM-controlled loop that re-plans on what it observes. The [SWE-bench Verified Agentic Coding leaderboard](https://llm-stats.com/benchmarks/swe-bench-verified-(agentic-coding)) shows iterative agent scaffolds still leading on open-ended repair, where the path depends on findings revealed only at runtime.
 
-## Where the LLM sits in this design
+## What the LLM owns
 
 The model is a function the program calls — neither the conductor nor the loop. It owns translation choices, classification, disambiguation, and the interpretation of failures. Everything else stays in code: what to call next, when to retry, when to stop, and what survives between steps. This is the same line [cognitive reasoning vs execution separation](cognitive-reasoning-execution-separation.md) draws between layers, pushed one step further. The layer that decides which step to take next is the program, not a second reasoning model.
 
-## Context as a call tree, not a transcript
+## Context as a DAG call tree
 
 The novel piece of the [Qi et al. (2026)](https://arxiv.org/abs/2606.15874) argument is the shape of context. An LLM-controlled orchestrator's context grows linearly with the number of steps taken — every prior tool call, observation, and reasoning trace accumulates in the window. A program-controlled harness builds context from the execution call tree instead: each model call sees only its enclosing branch of the DAG, so context length scales with call depth rather than sequence length.
 
@@ -49,7 +49,7 @@ graph TD
 
 Under LLM-as-orchestrator, the equivalent diagram would carry `M`, `A`, and `B` context, plus every prior call's tool outputs, into every node, so context grows with the sequence, not the depth. This asymmetry removes the "context bloat scales with steps" failure mode that the paper names as architectural rather than tunable. Two long-running siblings do not pollute each other's window, and a single call carries only the ancestors it logically depends on. The [discrete phase separation](discrete-phase-separation.md) pattern applies the same idea at the conversation level, where only distilled artifacts cross a phase boundary, and here it runs inside one harness.
 
-## Why it works
+## Why token cost and variance drop
 
 Three mechanisms explain why a program-controlled harness cuts token cost and improves stability when the preconditions hold.
 
@@ -59,7 +59,7 @@ Variance collapses to the model call. Every LLM-controlled decision point adds a
 
 Context length decouples from step count. Long-horizon runs no longer degrade as the window fills. The [Qi et al. (2026)](https://arxiv.org/abs/2606.15874) computer-use case study reports much better stability on long visual operation sequences. Anthropic's [building effective agents guidance](https://www.anthropic.com/research/building-effective-agents) recommends workflows for well-defined tasks for the same reason. The LLM-as-Code contribution is the framing: token explosion and unreliable completion stop being prompt bugs to tune and become consequences of the orchestration shape itself, sitting in the orchestration dimension of [harness design dimensions](harness-design-dimensions.md).
 
-## When this backfires
+## When program-controlled harnesses backfire
 
 The pattern is conditional, not universal. It backfires on workloads that violate its preconditions.
 
