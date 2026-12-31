@@ -130,3 +130,4 @@ The same flow works with Claude Code: `claude remote-control`, open `claude.ai/c
 - [Cross-Session Peer Messaging with a Posture-Keyed Inbox Gate](cross-session-peer-messaging.md) — session-to-session messages travelling over the same remote connection, gated on the receiver's permission posture
 - [Deferred Permission Pattern](deferred-permission-pattern.md) — complementary approach for headless sessions
 - [Cloud Agent: Research, Plan, Code](../../tools/copilot/cloud-agent-research-plan-code.md) — alternative when local execution context is not required
+- [Shared Agent Desktop](shared-desktop-one-input-holder.md) — input arbitration when a person and an agent share a screen

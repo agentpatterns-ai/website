@@ -96,3 +96,4 @@ The opposite case is strong. If the monitor can compute the consequence, it can 
 - [Approve Shell Commands on Observed Effects, Not Predicted](consequence-aware-approval.md) — a different consequence check: an automated approver reads the observed effects of one sandboxed shell command, with no trajectory history
 - [Context-Fractured Decomposition Attacks on Tool-Using Agents](../../security/context-fractured-decomposition-attacks.md) — the attack side: benign-looking steps recomposed through artifact provenance gaps
 - [Control/Data-Flow Separation for Prompt Injection Defense (CaMeL)](../../security/camel-control-data-flow-injection.md) — provenance tracking enforced in the agent runtime, the same lineage idea applied as a policy check
+- [Approval Field Wording: Ask What the Action Rests On](approval-request-field-wording.md) — what to ask the agent to write when its own summary is what the reviewer gets

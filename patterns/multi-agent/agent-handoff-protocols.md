@@ -140,3 +140,4 @@ Because each stage compounds the last. A downstream agent reading prose must wor
 - [Multi-Agent SE Design Patterns](multi-agent-se-design-patterns.md)
 - [Agent as Tool vs Handoff: Who Keeps the Conversation](../agent-design/agent-as-tool-vs-handoff.md) — whether to hand off at all, or delegate and take the result back
 - [Agent Handoff Binding for Identity, Workspace and Approval](handoff-binding-identity-workspace-approvals.md) — what 12 traced Claude Code handoffs show that delivery and task status miss
+- [Stale-State Handoff: Telling the Receiver Which Read Is Newer](../agent-design/stale-handoff-newer-read-cue.md) — what to add when the note records a status that may have changed

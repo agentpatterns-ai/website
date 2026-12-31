@@ -203,6 +203,7 @@ nav:
   - "Injection & Untrusted Input":
       - single-layer-injection-defence.md
       - untested-injection-defense-stacking.md
+      - sanitizer-deletion-removal-hijacking.md
       - direct-prompt-injection-collaboration.md
       - external-artifacts-as-data.md
       - step-zero-opening-untrusted-input.md

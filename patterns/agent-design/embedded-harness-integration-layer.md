@@ -10,7 +10,7 @@ aliases:
   - embedding an agent harness
   - agent harness integration layer
   - host application harness ownership split
-last_reviewed: 2026-10-27
+last_reviewed: 2026-12-31
 maturity: adopted
 ---
 
@@ -63,6 +63,8 @@ The layer choice then works because each rung fixes where conversation state liv
 OpenAI's sample application, Relay, shows the split at the app-server rung. Its logistics dashboard is a fictional sample rather than a deployed customer system. A user selects a shipment and clicks a domain action such as Compare recovery. The application supplies the relevant context and its own tools, the agent explains the available options, "and any consequential write requires approval" ([OpenAI](https://developers.openai.com/blog/codex-as-a-platform)) before the business view refreshes.
 
 The record, the action, the tools, and the refreshed view stay in the application. The harness contributes only the loop between click and proposal.
+
+Relay is a sample. For a deployment, OpenAI's customer story on Sierra reports that Sierra built its internal AI platform on the Codex harness through the Codex app server. It cites an "end-to-end cloud agent running in just one week" and says "more than 90% of Sierra was using it" three months after the internal launch ([OpenAI customer story](https://openai.com/business/customer-stories/sierra-internal-ai-codex)). Both figures come from a vendor-published story about one customer.
 
 ## Key Takeaways
 

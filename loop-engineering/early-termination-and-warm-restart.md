@@ -94,6 +94,7 @@ The restart prompt says only that an earlier attempt was stopped because it look
 
 ## Related
 
+- [Restart or Select: What a Harness Can Recover From Run-to-Run Variance](../verification/restart-or-select-run-variance.md) — a replay of restart schedules, which use no predictor, set against selecting among finished runs
 - [Loop Budgeting: Allocating Iteration and Token Budget Across Turns](loop-budgeting.md) — the static caps this replaces with a predicted stop; read it first for choosing the budget primitive at all
 - [Blind Resampling Over Self-Repair in Small Code Models](blind-resampling-over-self-repair.md) — the anchoring cost the overlay design exists to avoid, and the opposite answer at function scale
 - [Stuck-Loop Recovery: Detecting and Escaping Non-Converging Agent Loops](stuck-loop-recovery.md) — the in-place recovery ladder to climb before reaching for a kill-and-restart

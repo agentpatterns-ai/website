@@ -56,6 +56,7 @@ Two designs remove a violation rather than catch it: "putting evaluation labels 
 
 ## Related
 
+- [Restart or Select: What a Harness Can Recover From Run-to-Run Variance](restart-or-select-run-variance.md) — selecting among finished runs without tests, using an LLM judge.
 - [Size Agent Comparisons by Run-to-Run Variance](size-agent-comparisons-by-run-variance.md) — how many runs a ranking needs, from the same study.
 - [Anti-Reward-Hacking: Rubrics That Resist Gaming](anti-reward-hacking.md) — designing the score so fewer violations pay off.
 - [Protecting the Test Oracle From the Agent](../patterns/agent-design/protect-the-oracle-from-the-agent.md) — the permission-level version: deny the agent write access to what decides correctness.

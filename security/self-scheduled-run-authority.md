@@ -11,7 +11,7 @@ aliases:
   - scheduled run principal
   - deferred agent run identity
   - permissions of an agent-created schedule
-last_reviewed: 2026-10-12
+last_reviewed: 2026-12-31
 maturity: adopted
 ---
 
@@ -35,7 +35,7 @@ GitHub Actions takes the third row and splits attribution off from authority. "N
 
 ## Why it works
 
-The receiving system authorizes from the one identity a call presents, so the principal pinned at creation is the ceiling on everything the later run can reach. Pinning the requester sets that ceiling at the asker's own access and no higher. LangChain also binds the owner to the live caller: an optional `id` "must match that person" ([Schedules, LangChain docs](https://docs.langchain.com/langsmith/python/managed-deep-agents-schedules)), so the agent cannot schedule as somebody else.
+The receiving system authorizes from the one identity a call presents, so the principal pinned at creation is the ceiling on everything the later run can reach. Pinning the requester sets that ceiling at the asker's own access and no higher. LangChain's post on the Schedules SDK puts it in plainer words: "the schedule runs as the person who asked", "using their set of permissions and connections" ([LangChain blog](https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack)). LangChain also binds the owner to the live caller: an optional `id` "must match that person" ([Schedules, LangChain docs](https://docs.langchain.com/langsmith/python/managed-deep-agents-schedules)), so the agent cannot schedule as somebody else.
 
 The failure runs on the same mechanism in reverse. Maloyan and Namiot describe always-on agents that "run as a single persistent process under the owner's identity, folding messaging, memory, self-authored skills, scheduling, and shell into one authority boundary" ([2026, v1](https://arxiv.org/abs/2605.13471v1)). A schedule is the artifact in that boundary that fires with nobody watching. The authority is present and the judgment that granted it is not.
 

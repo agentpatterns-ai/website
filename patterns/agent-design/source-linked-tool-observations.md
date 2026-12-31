@@ -72,6 +72,7 @@ Large drift can turn the repair into a re-read anyway. "Large rewrites, ambiguou
 ## Related
 
 - [Selective Revalidation for Pending Agent Actions](selective-revalidation-pending-actions.md) — the same freshness problem one layer down, gating the release of a pending action rather than the content of the next prompt
+- [Stale-State Handoff: Telling the Receiver Which Read Is Newer](stale-handoff-newer-read-cue.md) — the handoff case, where the fresh value sits beside the stale one and needs an order
 - [Attention Latch: When Agents Stay Anchored to Stale Instructions](attention-latch.md) — why a later message struggles to overturn an earlier one, the instruction-side cousin of this failure
 - [Self-Correcting Memory: Evidence-Backed Claim Repair](self-correcting-memory-evidence-backed-claims.md) — version-anchored evidence applied to stored memory entries instead of transcript observations
 - [Tool Operability: Interfaces That Survive a Lost Response](tool-operability-lost-responses.md) — the other way a tool result misleads, when a lost response leaves committed and uncommitted state indistinguishable

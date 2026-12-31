@@ -7,7 +7,7 @@ tags:
   - agent-design
   - cost-performance
   - tool-agnostic
-last_reviewed: 2026-08-31
+last_reviewed: 2026-12-31
 maturity: adopted
 ---
 
@@ -54,6 +54,8 @@ Sourcegraph's Deep Search applies this to code search. Its scripts wrap the sear
 An agent that filters through a sequence of tool calls — fetch all, filter, paginate, aggregate — pays overhead at each step. The intermediate results enter context at each stage, and the agent must reason about each result before it issues the next call.
 
 Code in a sandbox replaces the chain with a single run: fetch, filter, aggregate, return. [Anthropic's MCP code execution research](https://www.anthropic.com/engineering/code-execution-with-mcp) notes that familiar programming constructs such as loops and conditionals make this consolidation possible, which cuts both time-to-first-token latency and total token use. Anthropic's [programmatic tool calling](https://www.anthropic.com/engineering/advanced-tool-use) extends the same idea: an agent-written script processes the tool results instead of the model consuming them. It reports a roughly 37% drop in token use on complex research tasks, because the intermediate results never enter context.
+
+VS Code 1.151 brings this to Copilot as "Programmatic tool calling (Preview)". Copilot writes a short JavaScript program and runs it with the `run_program` tool to "chain dependent calls, loop over items, and filter large outputs". Only the final result returns to the model. The program runs locally in a restricted environment, and each tool call it makes still follows the normal permissions, hooks, and sandbox settings. The setting is off by default ([VS Code 1.151 release notes](https://code.visualstudio.com/updates/v1_151)).
 
 ## Sandbox requirements
 

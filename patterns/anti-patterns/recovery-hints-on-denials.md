@@ -80,5 +80,6 @@ The wording fix does not close the gap alone. In other runs, those two models co
 
 - [Caller-Actionable Error Steps in Tool Responses](../agent-design/caller-actionable-error-steps.md) — when naming the next step is the right call
 - [Hooks and Lifecycle Events](../../tool-engineering/hooks-lifecycle-events.md) — where deny reasons are written
+- [Stop-or-Reroute Denial Messages for Blocked Tool Calls](../agent-design/stop-or-reroute-denial-messages.md) — what a denial can say instead
 - [Risky Fallback Crosses an Action Boundary](risky-fallback-crosses-action-boundary.md) — a substitute call after a tool fault
 - [Trusting Tool Error Messages as Implicit Authority](tool-error-implicit-authority.md) — hostile error text, where this page's hint is honest

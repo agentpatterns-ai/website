@@ -88,3 +88,4 @@ The LangSmith docs describe the Studio login flow. A card reads "The agent needs
 - [Scoped Credentials Proxy](scoped-credentials-proxy.md) — the unattended alternative when no person can take the window.
 - [Human-in-the-Loop Confirmation Gates](human-in-the-loop-confirmation-gates.md) — gating consequential actions after hand-back.
 - [Lethal Trifecta Threat Model](lethal-trifecta-threat-model.md) — the risk a logged-in driven browser closes.
+- [Shared Agent Desktop](../patterns/agent-design/shared-desktop-one-input-holder.md) — one input holder on a streamed sandbox desktop.

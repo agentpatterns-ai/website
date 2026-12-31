@@ -142,6 +142,7 @@ nav:
       - prompted-uncertainty-decomposition-clarification.md
       - underspecified-research-queries.md
       - remote-session-control.md
+      - shared-desktop-one-input-holder.md
       - self-reporting-loops.md
       - self-rewriting-meta-prompt-loop.md
       - specialized-agent-roles.md
@@ -151,6 +152,7 @@ nav:
       - agent-status-signals-as-inference.md
       - detect-turns-that-end-in-a-question.md
       - verification-gated-agent-autonomy.md
+      - stop-or-reroute-denial-messages.md
       - capability-declarations-for-agent-actions.md
       - consequence-aware-approval.md
       - deterministic-precondition-gates.md
@@ -169,6 +171,7 @@ nav:
       - worktree-subagent-shared-branch-guard.md
       - interaction-effect-obligations.md
       - consequence-oriented-approval.md
+      - approval-request-field-wording.md
       - fleet-irreversibility-budget.md
       - agent-native-filesystem-mediation.md
       - model-directed-subagent-tiering.md
@@ -268,6 +271,7 @@ nav:
       - scout-then-route.md
       - selective-checkpoint-restore.md
       - selective-revalidation-pending-actions.md
+      - stale-handoff-newer-read-cue.md
       - local-small-model-legwork.md
       - specialized-slm-as-agent-tool.md
       - cross-model-subagent-effort.md

@@ -30,6 +30,7 @@ nav:
       - size-agent-comparisons-by-run-variance.md
       - accept-rules-for-autonomous-experiment-loops.md
       - compliance-gated-best-of-k-selection.md
+      - restart-or-select-run-variance.md
       - trajectory-decomposition-diagnosis.md
       - decision-fork-replay.md
       - valid-completion-rate-second-axis.md

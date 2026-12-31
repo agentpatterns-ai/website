@@ -80,3 +80,4 @@ Only the file-modification row expires. Edits are frequent and the class is broa
 - [Verification Capacity Saturation: Three Levers, One Default](../../verification/verification-capacity-saturation.md) — what remains once the gate is already past its service rate
 - [Fleet-Level Irreversibility Budgets for Agent Effects](fleet-irreversibility-budget.md) — the aggregate a per-action gate cannot see, whatever granularity you set it at
 - [Action-Class Permission Gates Leave Task Fit and Reversibility to the Human](action-class-permission-gates.md) — which inputs each of those decisions actually carries
+- [Approval Field Wording: Ask What the Action Rests On](approval-request-field-wording.md) — what the text beside each remaining decision should say
