@@ -20,6 +20,8 @@ maturity: emerging
 
 > Gate a default-harness switch on a matched offline comparison and an online rollout comparison, and count token savings only beside completion.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/shared-runtime-default-harness-eval-gates/ · CC BY 4.0
+
 A default-harness switch replaces the runtime that every new agent session starts on. In November 2026 VS Code reported that the Copilot harness, built on the Copilot SDK, is now the default for new agent sessions, replacing its editor-specific Local harness. Copilot CLI, the GitHub Copilot app, and other Microsoft products share that runtime, so a fix to it benefits each client ([VS Code blog](https://code.visualstudio.com/blogs/2026/11/18/copilot-harness)). VS Code measured the switch online and offline. Its figures describe one vendor's migration, not a general rate for harness switches.
 
 ## What the two comparisons measured

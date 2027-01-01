@@ -18,6 +18,8 @@ maturity: adopted
 
 > Model reasoning as a directed graph to aggregate insights across independent paths — the operation that neither Chain-of-Thought nor Tree of Thoughts can express.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/graph-of-thoughts/ · CC BY 4.0
+
 ## The problem with linear and tree topologies
 
 Chain-of-Thought (CoT) forces reasoning into a single linear sequence: each step depends only on the prior step. Tree of Thoughts (ToT) adds branching, so the model can explore multiple paths in parallel. But those paths never reconverge. Once two branches diverge, each runs in isolation to its own conclusion.

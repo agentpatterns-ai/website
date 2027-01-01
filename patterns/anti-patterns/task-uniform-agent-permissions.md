@@ -22,6 +22,8 @@ status: current
 
 > Coding-agent incidents concentrate in state-mutating tasks, so one permission level for every task spends the safety budget where the failures are not.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/task-uniform-agent-permissions/ · CC BY 4.0
+
 A task-uniform permission model gives an agent the same write authority whatever it was asked to do. The session is set once, to auto-approve or to confirm every write, and that setting holds for a README edit and a build reconfiguration alike. An incident-driven study of 547 confirmed operational safety failures found the risk spread unevenly across those tasks: over 65% of incidents arose in bug fixing and setup or configuration, while read-only work such as optimization and documentation barely registered ([Hasan and Biswas, 2026](https://arxiv.org/abs/2605.30777v2)).
 
 ## Where the incidents land

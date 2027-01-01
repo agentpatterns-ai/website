@@ -14,6 +14,8 @@ maturity: established
 
 > The lethal trifecta is private data, untrusted input, and external egress on one path — remove at least one leg from every execution path.
 
+Canonical web edition: https://agentpatterns.ai/security/lethal-trifecta-threat-model/ · CC BY 4.0
+
 Learn it hands-on with [The Lethal Trifecta guided lesson](https://learn.agentpatterns.ai/security/the-lethal-trifecta/), which includes quizzes.
 
 ## The three legs

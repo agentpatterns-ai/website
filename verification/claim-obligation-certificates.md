@@ -19,6 +19,8 @@ maturity: emerging
 
 > A deterministic orchestrator coordinates six stateless roles to emit replayable claim-obligation certificates when order-of-magnitude verification latency is acceptable.
 
+Canonical web edition: https://agentpatterns.ai/verification/claim-obligation-certificates/ · CC BY 4.0
+
 Consider claim-obligation certificates for offline candidate selection, benchmark auditing, or unattended deliverables when decisive checks can run in a captured sandbox and the verification time fits the budget. In the Agent-as-a-Verifier architecture, a deterministic orchestrator coordinates six stateless LLM roles over closed-enum JSON schemas and computes every verdict itself. No LLM role can directly award a passing verdict ([Sun et al., 2026](https://arxiv.org/abs/2611.34132v1)).
 
 ## When this pattern applies

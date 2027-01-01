@@ -21,6 +21,8 @@ maturity: emerging
 
 > Configuration-scoped acceptance measures the migration on the exact target configuration, because unchanged dependencies can change semantics when the configuration does.
 
+Canonical web edition: https://agentpatterns.ai/workflows/configuration-scoped-migration-acceptance/ · CC BY 4.0
+
 Three conditions decide whether this cycle is worth its accelerator time. The target configuration has to change after the first accepted run, through chip count, backend, or dependency pins. The workload's acceptance band has to be narrower than the migration's measured effect. And a trustworthy reference run on the source hardware has to exist, or the comparison attributes inherited defects to the migration. Where all three hold, the acceptance evidence has to come from an execution on the final configuration. Where they do not, one migrated run and a look at the training curve is the proportionate answer.
 
 ## Why a clean diff is not evidence

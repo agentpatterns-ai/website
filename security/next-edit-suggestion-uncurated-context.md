@@ -21,6 +21,8 @@ status: current
 
 > A Next Edit Suggestion is built from files you only viewed, edits you undid, and cross-file symbols you never opened.
 
+Canonical web edition: https://agentpatterns.ai/security/next-edit-suggestion-uncurated-context/ · CC BY 4.0
+
 Next Edit Suggestions (NES) assemble their prompt from six channels, and only one of them is the code under your cursor. The other five are recently viewed code, an edit-history buffer that keeps content erased by undo, structural context from the language server, cross-file symbol lookups, and active diagnostics ([Lyu et al., 2026](https://arxiv.org/abs/2602.06759v3)). The highlighted diff shows you the output. It shows you nothing about the inputs, and on a multi-step transaction it is narrower than the change you are accepting.
 
 ## When this is a real risk

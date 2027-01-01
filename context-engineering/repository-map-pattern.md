@@ -1,7 +1,7 @@
 ---
 title: "Repository Map Pattern: AST + PageRank for Dynamic Code"
 term: "Repository Map Pattern"
-description: "Parse source files with tree-sitter, rank symbols by PageRank, then binary-search fit the most relevant entries into the agent's token budget."
+description: "A repository map shows an agent which functions and classes connect across files. Aider ranks symbols with PageRank and fits the top entries to a token budget."
 aliases:
   - repo map
   - repomap
@@ -18,6 +18,8 @@ maturity: established
 # Repository Map Pattern: AST + PageRank for Dynamic Code Context
 
 > The repository map pattern parses source with tree-sitter, ranks symbols by PageRank, then binary-search fits the result into the agent's token budget.
+
+Canonical web edition: https://agentpatterns.ai/context-engineering/repository-map-pattern/ · CC BY 4.0
 
 ## The orientation problem
 
@@ -62,9 +64,9 @@ The `get_ranked_tags_map()` method binary-searches for the most ranked tags that
 
 ([RepoMapper](https://github.com/pdavis68/RepoMapper))
 
-## What a repository map looks like
+## What does a repository map show?
 
-At different token budgets, the same codebase produces different levels of detail:
+Aider uses a repository map to show the agent file paths and function signatures without loading function bodies. In the example below, about 200 tokens cover the main classes. At about 800 tokens, the map includes more files and type annotations.
 
 ```
 # ~200 tokens: top-level structure only

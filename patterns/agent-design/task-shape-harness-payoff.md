@@ -20,6 +20,8 @@ maturity: emerging
 
 > On fixed-workflow issue repair a heavier harness covers for a weaker model, and its gain shrinks as the model improves. Open-ended repository work reverses that.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/task-shape-harness-payoff/ · CC BY 4.0
+
 What a heavier harness buys depends on the shape of the task as much as on the strength of the backing model. A study of two harnesses across ten open-weight models and three benchmarks found the harness-to-capability relationship running in opposite directions on different task types ([Hu et al., arXiv:2609.32459v1](https://arxiv.org/abs/2609.32459v1)).
 
 ## Read the task shape first

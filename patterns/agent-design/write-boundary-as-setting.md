@@ -21,6 +21,8 @@ status: current
 
 > Two settings keys make Claude Code's file tools refuse reads or writes outside the working directories, in every permission mode.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/write-boundary-as-setting/ · CC BY 4.0
+
 Both sides of the working-directory boundary are settings keys. `permissions.blockReadsOutsideWorkingDirectories` covers reads by Claude's file tools and requires Claude Code v2.1.257 or later ([settings reference](https://code.claude.com/docs/en/settings-reference#permissions-blockreadsoutsideworkingdirectories)). Claude Code 2.1.314, released October 30, 2026, "Added `permissions.blockWritesOutsideWorkingDirectories`: Write, Edit and NotebookEdit refuse paths outside the working directories in every permission mode" ([changelog](https://code.claude.com/docs/en/changelog#2-1-314)). The phrase "in every permission mode" is the half that matters: `acceptEdits`, auto mode, and `bypassPermissions` do not relax the refusal.
 
 ## The write key documents what the read key does

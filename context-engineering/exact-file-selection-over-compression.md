@@ -18,6 +18,8 @@ maturity: emerging
 
 > At a matched token budget, showing a few whole files verbatim resolved 6.3 points more issues than the best of three drop-in compressors.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/exact-file-selection-over-compression/ · CC BY 4.0
+
 Spend the budget on which files the model sees rather than on shrinking a larger context. This holds under three conditions: the agent writes a patch in one call, the budget is fixed before the call, and the edit format makes the model reproduce the lines it changes.
 
 Yang and colleagues matched every context to the same per-issue budget on 300 SWE-rebench issues and graded each patch with the benchmark's tests. Exact-file selection resolved 43.7% with GPT-5.6 and 46.7% with Claude Opus 5. The best of three drop-in compressors resolved 6.3 points less with either model, and the best of three untrained retrievers resolved 9.3 and 12.7 points less ([Yang et al., arXiv:2610.21073v1](https://arxiv.org/abs/2610.21073v1)).

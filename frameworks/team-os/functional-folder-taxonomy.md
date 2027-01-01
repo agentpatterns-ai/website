@@ -16,6 +16,8 @@ maturity: adopted
 
 > The folder path is the routing substrate: a coding agent loads function-scoped `CLAUDE.md` based on where a query or file lands, so naming top-level folders after business functions selects the instruction surface without any in-prompt branching.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/team-os/functional-folder-taxonomy/ · CC BY 4.0
+
 ## The folder path as routing substrate
 
 Claude Code's memory system loads subdirectory memory files lazily. The [memory docs](https://code.claude.com/docs/en/memory) put it this way: *"Claude also discovers CLAUDE.md and CLAUDE.local.md files in subdirectories under your current working directory. Instead of loading them at launch, they are included when Claude reads files in those subdirectories."* So the path of the file being read selects the instructions that come with it. That is cheaper than in-prompt branching and more precise than one monolithic root file. See [hierarchical CLAUDE.md](../../instructions/hierarchical-claude-md.md) for the atomic pattern and [progressive disclosure](../../patterns/agent-design/progressive-disclosure-agents.md) for the general shape.

@@ -20,6 +20,8 @@ status: current
 
 > In OverAct's ablation, justifying each planned tool call raised privacy exposure 9%; deleting unjustified calls cut it 36%. Filtering is the scope control.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/self-justification-as-scope-control/ · CC BY 4.0
+
 Three conditions bound this result. It was measured on OverAct, a controlled benchmark of 720 episodes with exactly six tools per domain across eight privacy-sensitive API domains. Minimal scope is defined by strict literal entailment of the user's words, which the authors call "a deliberately conservative benchmark criterion". The ablation that separates justifying from filtering ran on moderate and vague episodes across four of the seven models tested ([Zhang et al., 2026](https://arxiv.org/abs/2610.01508v1)). Inside those bounds, a justification stage is not a scope control. The deletion stage is.
 
 ## What the ablation separates

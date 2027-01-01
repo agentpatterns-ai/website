@@ -20,6 +20,8 @@ maturity: emerging
 
 > A search that tunes an agent harness picks one run out of many, so report what that pick is worth in the unlucky case.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-selection-reliability/ · CC BY 4.0
+
 Automated harness tuning produces two numbers, and the headline usually quotes the wrong one. Mean held-out lift says how the search procedure performs on average across runs. What you deploy is the harness from the single run you picked, and that pick is itself a draw. When the search is noisy, the two numbers come apart.
 
 ## The conditions where this matters

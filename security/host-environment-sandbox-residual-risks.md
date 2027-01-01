@@ -13,6 +13,8 @@ maturity: emerging
 
 > An agent sandbox that shares your environment does not cover what that environment runs later, such as an editor formatter on save.
 
+Canonical web edition: https://agentpatterns.ai/security/host-environment-sandbox-residual-risks/ · CC BY 4.0
+
 OpenAI's Codex runs commands under OS-level sandboxing inside the user's existing environment, not in a VM or container ([Inside the Codex sandbox](https://openai.com/index/inside-the-codex-sandbox), Michael Bolin, November 18, 2026). The post describes one write its default profile allows that could execute later, outside the sandbox. It also states limits on deny globs and DNS lookups.
 
 ## What the default profile covers

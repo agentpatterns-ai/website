@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > Architecture, delegation, memory, control, reliability, and harness patterns for building effective agents.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/ · CC BY 4.0
+
 ## Core Design
 
 Foundational architecture decisions — how to structure agents, delegate work, and separate concerns.
@@ -143,6 +145,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Owner-Decides Architecture Gate: Options Without a Recommendation](owner-decides-architecture-gate.md) — At a design choice with more than one defensible answer, the agent lists up to three options with failure conditions, never ranks or picks, and re-asks when told to choose
 - [Inference-Time Tool-Call Reviewer](inference-time-tool-call-reviewer.md) — A reviewer agent inspects each provisional tool call before dispatch, gated by Helpfulness-Harmfulness metrics that quantify when feedback adds net value
 - [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md) — Agents that explore the codebase first and ask targeted clarification questions recover up to 74% of the performance lost to underspecified inputs
+- [Clarifying Question Menu Design](clarifying-question-menu-design.md) — First and recommended options go with more clicks, so decide on the mark by purpose and read the typed answers
 - [Issue Requirements Preprocessing](issue-requirements-preprocessing.md) — Transforming raw issue descriptions into structured requirements before code generation improves patch resolution rates by 17% on average
 - [Splitting the Drift Judge from the Advisor (LivePlan)](judge-advisor-split.md) — Separate the component that decides whether an agent has drifted from the component that decides what to do about it, so the always-on half runs without an LLM call
 - [Watcher Side Agents: Give the Second Agent a Trigger It Did Not Pick](watcher-side-agents.md) — A concurrent, read-only agent that writes notes to the operator earns its cost on long sessions when a rule fires it, because a watcher asked continuously whether anything is wrong finds something
@@ -156,6 +159,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Proactive Idle-Time Anticipation (ProAct)](proactive-idle-time-anticipation.md) — Predict likely next user needs from dialogue history plus persistent memory during the idle window between turns, then prefetch evidence under a value gate — pays back only when need chains are predictable and push fatigue is tolerable
 - [Progressive Disclosure for Agent Definitions](progressive-disclosure-agents.md) — Keep agent definitions minimal — identity and scope only — and load detailed task knowledge on demand through skills rather than front-loading everything
 - [Three Skill Disclosure Decisions to Move Off the Model](skill-disclosure-controller.md) — Progressive disclosure leaves skill selection and tool gating to the model and fixes skill freshness at thread start; a skill file or the app holds each answer
+- [Precedent-Backed Assumption Review for Coding Agents](precedent-backed-assumption-review.md) — Confirm the consequential choices an agent took from existing code, since agents in one study asked less when the repository settled a choice
 - [Prompted Uncertainty Decomposition for Clarification Routing](prompted-uncertainty-decomposition-clarification.md) — Elicit action confidence and request uncertainty as two separate prompted scalars so a black-box agent asks the user only when ambiguity lives in the spec
 - [Underspecified Research Queries and Prior Substitution](underspecified-research-queries.md) — Omitting scope or terminology makes a deep research agent fill the gap from its training prior. Coverage of your question falls while citation precision shows no significant change
 - [Self-Reporting Loops: Autonomous Routines That File Their Own Backlog](self-reporting-loops.md) — Scheduled and autonomous runs file out-of-scope observations to the tracker so signal survives the session boundary, contingent on a trusted substrate, deduplication, and severity routing

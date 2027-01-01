@@ -19,6 +19,8 @@ maturity: established
 
 > Reviewers bikeshed small changes and rubber-stamp large ones. AI agents produce large diffs by default, so the code that needs the most scrutiny gets the least.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/law-of-triviality-ai-prs/ · CC BY 4.0
+
 ## The pattern
 
 Parkinson's Law of Triviality (1957) says attention scales inversely with complexity. Reviewers scrutinize small diffs and rubber-stamp large ones.

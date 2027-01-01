@@ -20,6 +20,8 @@ maturity: emerging
 
 > Coding agents bundle unsolicited refactors into bug-fix patches; the tangled changes break compilability without improving correctness, and stripping them recovers lost build success.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/refactoring-runaway/ · CC BY 4.0
+
 Tangled refactoring is a fix patch that also renames variables, extracts methods, or moves classes the user never asked for. [Tian et al., *Refactoring Runaway* (arXiv:2605.22526)](https://arxiv.org/abs/2605.22526v1) — 3,691 patches across SWE-agent, OpenHands, and Agentless with 12 LLMs on Multi-SWE-bench — finds agents do this in 21.43% of patches. These patches are far less likely to compile but no less likely to be functionally correct.
 
 ## When this applies

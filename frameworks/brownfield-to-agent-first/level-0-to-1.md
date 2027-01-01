@@ -16,6 +16,8 @@ maturity: adopted
 
 > A readable repo externalizes the [implicit knowledge](../../patterns/anti-patterns/implicit-knowledge-problem.md) humans hold — architecture, conventions, build commands — into machine-readable artifacts an agent can orient from.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/brownfield-to-agent-first/level-0-to-1/ · CC BY 4.0
+
 ---
 
 ## What L0 looks like

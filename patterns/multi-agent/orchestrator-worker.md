@@ -18,6 +18,8 @@ maturity: established
 
 > A lead agent decomposes a complex task and assigns independent subtasks to specialized workers running in parallel, reducing resolution time compared to sequential single-agent approaches.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/orchestrator-worker/ · CC BY 4.0
+
 Learn it hands-on with the [Orchestrator-Worker guided lesson and quizzes](https://learn.agentpatterns.ai/harness-engineering/orchestrator-worker/).
 
 !!! note "Also known as"

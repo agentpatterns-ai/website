@@ -16,6 +16,8 @@ maturity: adopted
 
 > One coding agent can answer across disciplines when every discipline commits the same shape of artifact and a single routing index joins them by feature.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/team-os/cross-functional-artifacts/ · CC BY 4.0
+
 Team OS treats the repo as a shared brain, which only pays off when each discipline contributes in a form the agent can compose. The pattern is a per-discipline artifact matrix: each role owns a subfolder with fixed filename conventions, pinned to a root `feature-index.yaml` that maps every feature to its artifacts across roles ([source](https://www.news.aakashg.com/p/claude-code-team-os)). Shape consistency, not content richness, lets the agent join analytics to product to engineering in one query.
 
 ## Preconditions

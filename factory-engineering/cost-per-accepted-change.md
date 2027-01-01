@@ -13,6 +13,8 @@ last_reviewed: 2026-11-06
 
 > Cost per accepted change divides scoped delivery costs by accepted outcomes when task class, acceptance rules, and accounting boundaries stay comparable.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/cost-per-accepted-change/ · CC BY 4.0
+
 Cost per accepted change is an outcome-based accounting proposal for a comparable class of software factory work. Use it when you can define acceptance and trace spending through failed attempts and human repair. The full-cost rules below are editorial synthesis. [Uber reports outcome costs alongside quality and volume](https://web.archive.org/web/20261016081304/https://www.uber.com/us/en/blog/efficient-software-factory/); that practice does not validate this full ledger or establish general savings.
 
 ## Define acceptance and the reporting boundary

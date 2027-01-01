@@ -20,6 +20,8 @@ status: current
 
 > Users rated agent delegation failures as more severe when they expected them to be harder to notice.
 
+Canonical web edition: https://agentpatterns.ai/human/delegation-failures-users-cannot-notice/ · CC BY 4.0
+
 An agent can finish a long task without a visible error and still do it in a way you did not intend. Mittal et al. call this an agentic delegation failure. The agent departs from how the user expected the task to be carried out ([Mittal et al., arXiv:2610.34748v1](https://arxiv.org/abs/2610.34748v1)). The paper builds a taxonomy of these failures from public posts, then asks users how severe and how noticeable each one is. Mittal and colleagues call their taxonomy MANDATE ([Mittal et al., section 3.3](https://arxiv.org/html/2610.34748v1)).
 
 ## Scope of the evidence

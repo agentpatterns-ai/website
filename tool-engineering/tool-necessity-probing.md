@@ -20,6 +20,8 @@ maturity: adopted
 
 > A linear probe on the pre-generation hidden state predicts tool necessity at AUROC 0.89–0.96 — beating the model's verbalized reasoning ([Sun et al., 2026](https://arxiv.org/abs/2605.09252)).
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/tool-necessity-probing/ · CC BY 4.0
+
 ## The over-calling problem
 
 Tool-augmented agents over-call: queries the base model could answer directly still trigger `web_search`, code scans, or MCP round-trips. The long tail dominates spend on tool-heavy harnesses ([Sun et al., 2026 — §1](https://arxiv.org/html/2605.09252v1)).

@@ -19,6 +19,8 @@ maturity: emerging
 
 > On self-hosted open-weight models, one agent averaged 1.20x direct-call energy, two 3.06x, four 6.36x, with significant accuracy differences on one of five tasks.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-escalation-ladder-energy/ · CC BY 4.0
+
 The rungs between a stateless model call and a four-agent workflow carry separate prices. Astekin and colleagues metered 1,840 runs across five software engineering tasks, six open-weight models, two prompt strategies and three hardware platforms ([Astekin et al., 2026](https://arxiv.org/abs/2610.03010v1)). Those runs totaled about 651.7 kWh. Averaged overall, one agent uses 1.20x the energy and 1.23x the runtime of a direct stateless query. Two agents reach 3.06x and 3.32x. Four reach 6.36x and 6.07x. The worst task-hardware pair reached 160x. Log parsing on the mid-range workstation took 50,186 seconds under four agents against 313 seconds direct.
 
 Those prices hold inside one envelope. The models are 4B to 20B open-weight. They are served locally through Ollama at a 4096-token context with temperature fixed at 0, and they answer single-pass prompts over curated benchmark items. Repository-scale and tool-augmented tasks are named as future work rather than measured. The authors mark the boundary themselves: "The results may not generalize to tasks such as code review, test generation, repository-level maintenance, or autonomous development". Read the ladder as a cost curve for self-hosted inference on single-pass work rather than a verdict on agent topology generally.

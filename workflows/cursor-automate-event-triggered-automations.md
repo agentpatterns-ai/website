@@ -20,6 +20,8 @@ maturity: emerging
 
 > Cursor 3.8's expanded trigger surface and natural-language authoring make event-driven automations cheap to ship — and cheap to ship with the lethal trifecta closed.
 
+Canonical web edition: https://agentpatterns.ai/workflows/cursor-automate-event-triggered-automations/ · CC BY 4.0
+
 Cursor 3.8 (2026-06-18) turns Cursor Automations from a scheduled-job surface into an event-driven dispatch system through four changes: a `/automate` skill that authors automations from plain language, five new GitHub event triggers, a Slack emoji-reaction trigger, and computer-use enabled by default for the cloud agent that runs each automation ([Cursor changelog 06-18-26](https://cursor.com/changelog/06-18-26)). That makes it the Cursor-specific instance of the event-driven dispatch family already documented across [Continuous AI](continuous-ai.md), [Chat-Platform Agent Delegation](chat-platform-agent-delegation.md), and [Programmatic Cloud-Agent Dispatch](programmatic-cloud-agent-dispatch.md) — safe to adopt only once the new surfaces are bounded and the defaults that concentrate the [lethal trifecta](../security/lethal-trifecta-threat-model.md) are closed first.
 
 ## When to use this trigger surface

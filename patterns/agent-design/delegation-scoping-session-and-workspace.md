@@ -19,6 +19,8 @@ status: current
 
 > Scoping a delegated task takes two separate choices: whether it belongs to the current session's deliverable, and whether it needs repository files.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/delegation-scoping-session-and-workspace/ · CC BY 4.0
+
 Delegation scoping is the dispatch-time decision about where a delegated task's results land and what filesystem it gets. VS Code 1.140 states the rule: "Make two separate decisions when you ask an agent to delegate work. First, decide whether the task belongs to the current session's plan or deliverable. Then specify a workspace only if the task needs repository files, and request a worktree only if file changes need isolation" ([VS Code 1.140 release notes](https://code.visualstudio.com/updates/v1_140)). The second decision does not follow from the first, and the worktree is a third choice narrower than both.
 
 ## When the choice is yours

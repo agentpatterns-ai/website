@@ -18,6 +18,8 @@ maturity: adopted
 
 > Extending a coding agent beyond the codebase only works when its scaffold — loops, verification, evals, credential boundaries — carries into the new domain.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/coding-agent-scope-expansion/ · CC BY 4.0
+
 ## The expansion decision
 
 OpenAI's April 2026 Codex release adds background computer use, an in-app browser, image generation, 90+ plugins (Jira, GitLab, Microsoft Suite, Slack, Notion), memory, and self-scheduled automations that wake up across days or weeks ([OpenAI, 2026-04-16](https://openai.com/index/codex-for-almost-everything/)). Two weeks later OpenAI reported weekly users growing from 3M to 4M and named customers deploying Codex for code review (Ramp), cross-repo reasoning (Cisco), and incident response (Rakuten) ([OpenAI, 2026-04-21](https://openai.com/index/scaling-codex-to-enterprises-worldwide/)).

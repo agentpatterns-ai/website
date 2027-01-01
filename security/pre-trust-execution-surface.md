@@ -16,6 +16,8 @@ status: current
 
 > Project-local config a coding agent loads at session start executes before the trust prompt — defer execution until after the user accepts trust.
 
+Canonical web edition: https://agentpatterns.ai/security/pre-trust-execution-surface/ · CC BY 4.0
+
 ## The failure mode
 
 Most coding-agent harnesses load project-local config eagerly at startup: settings files, hook definitions, MCP server manifests, environment variables, and localhost listeners. The trust dialog appears after the harness has parsed, and often executed, this config.

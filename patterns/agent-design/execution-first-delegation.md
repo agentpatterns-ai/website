@@ -17,6 +17,8 @@ maturity: adopted
 
 > Execution-first delegation hands the agent an outcome and a set of boundaries instead of a step list, then lets it determine how.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/execution-first-delegation/ · CC BY 4.0
+
 ## The shift
 
 In prompt-response AI, you describe each step: "read this file, extract these fields, format as JSON." You stay the orchestrator. The model executes individual instructions.

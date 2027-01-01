@@ -16,6 +16,8 @@ maturity: established
 
 > The effortless-AI fallacy is the belief that AI tools should work without effort — a belief that produces poor results and reinforces itself.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/effortless-ai-fallacy/ · CC BY 4.0
+
 ## The pattern
 
 You might believe an AI coding assistant needs less expertise than traditional development. You expect to use it with minimal context, no review, and no iteration.

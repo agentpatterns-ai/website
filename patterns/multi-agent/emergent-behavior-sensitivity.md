@@ -17,6 +17,8 @@ maturity: adopted
 
 > Small changes to a lead agent's prompt unpredictably alter subagent behavior. Multi-agent prompts must be frameworks for collaboration, not rigid instructions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/emergent-behavior-sensitivity/ · CC BY 4.0
+
 Learn it hands-on with the [Why Multi-Agent Systems Fail](https://learn.agentpatterns.ai/multi-agent/why-multi-agent-fails/) guided lesson and quizzes.
 
 ## The problem

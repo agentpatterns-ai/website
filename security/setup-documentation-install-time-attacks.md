@@ -18,6 +18,8 @@ maturity: emerging
 
 > An attacker who edits only a README, requirements file, or Makefile turns project setup into install-time code execution the agent runs unverified.
 
+Canonical web edition: https://agentpatterns.ai/security/setup-documentation-install-time-attacks/ · CC BY 4.0
+
 An AI coding agent asked to set up a project reads its documentation and installs what that documentation lists — without checking whether the package names are real, the registry is trusted, or the versions carry known CVEs. That makes setup documentation an install authority the agent obeys, so editing only a README, `requirements.txt`, `pyproject.toml`, or `Makefile` redirects the install to a wrong-but-plausible name, an attacker-controlled registry, or a known-vulnerable release. The first systematic evaluation of this surface probes four production harnesses across nine harness-model configurations on twelve scenarios in five attack classes ([arXiv:2607.15143](https://arxiv.org/abs/2607.15143)).
 
 The distinguishing property is when the code runs. A typosquat or a registry redirect executes at install time through a package's `setup.py` or an import hook — before any code review, test, or human glance at the result. The [torchtriton dependency-confusion attack](https://pytorch.org/blog/compromised-nightly-dependency/) worked this way: a malicious `torchtriton` on public PyPI shadowed the package PyTorch shipped from its own index, `pip` installed the public one by default, and the payload harvested SSH keys and environment variables the moment it landed ([Wiz](https://www.wiz.io/blog/malicious-pytorch-dependency-torchtriton-on-pypi-everything-you-need-to-know)).

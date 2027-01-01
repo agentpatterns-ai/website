@@ -19,6 +19,8 @@ maturity: emerging
 
 > A static analyzer and an agent security review each missed vulnerabilities the other found; together they reached 101 of 108 in one benchmark.
 
+Canonical web edition: https://agentpatterns.ai/verification/sast-and-agent-security-review-division-of-work/ · CC BY 4.0
+
 Run both. The evidence for that is one benchmark from one vendor, and it also shows why the agent half needs a check on its own prompt.
 
 ## What the benchmark measured

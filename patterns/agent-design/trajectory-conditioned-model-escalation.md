@@ -20,6 +20,8 @@ maturity: emerging
 
 > Run a cheap model for a few turns, then read its partial trajectory to decide whether to escalate to a stronger model.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/trajectory-conditioned-model-escalation/ · CC BY 4.0
+
 Pick the model from how a cheap model behaves on the task, not from the task description alone. A weak model runs for a small fixed number of turns, and a learned value head reads the resulting partial trajectory — the thoughts, actions, and observations so far — before deciding to keep going cheap or hand the task to an expensive model. SWE-Router names and formalizes this approach ([SWE-Router, arxiv 2607.00053](https://arxiv.org/abs/2607.00053)).
 
 ## The routing gap it closes

@@ -19,6 +19,8 @@ maturity: adopted
 
 > A durable interactive artifact is an agent-produced workspace object that survives the session, re-runs against fresh data, and anchors later prompts.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/durable-interactive-artifacts/ · CC BY 4.0
+
 ## Artifact versus transcript
 
 Most agent output collapses into transcript scrollback — hard to revisit, impossible to edit directly. A durable artifact separates two concerns the transcript conflates:

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Give the agent and the task environment a sandbox each, and the split stops the agent writing to the scorer, not reading it.
 
+Canonical web edition: https://agentpatterns.ai/verification/agent-environment-sandbox-split/ · CC BY 4.0
+
 Split the agent from its task environment when the scoring code and the held-out fixtures can sit on the environment side, and when the run can absorb the cost of keeping them there. AgentEnv, Scale AI's evaluation harness, "prepares a task's environment, runs an agent, and scores the result" ([Vercel docs](https://vercel.com/docs/sandbox/ecosystem/agentenv)), and its Vercel provider "ships in AgentEnv 0.9.1334 and later, and runs the agent and its task environment in separate Sandboxes" ([Vercel, 2026](https://vercel.com/changelog/run-scale-ais-agentenv-evals-on-vercel-sandbox)).
 
 ## Conditions that make the split worth setting

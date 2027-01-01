@@ -19,6 +19,8 @@ maturity: emerging
 
 > Trajectory-aware subset selection keeps a benchmark's pass-count strata and replaces the random draw inside each one with the instances nearest that stratum's embedding centroid.
 
+Canonical web edition: https://agentpatterns.ai/verification/trajectory-aware-benchmark-subset-selection/ · CC BY 4.0
+
 Six OpenHands runs over 500 SWE-Bench Verified instances consumed 3.44 billion tokens between them, 99.3% of that volume being input ([Ayyad et al., 2026, Table 8](https://arxiv.org/abs/2609.24928v1)). A 10% subset costs about 10% of that, so the live question is which 10%. Grouping instances by their historical pass count and sampling inside those groups gets the difficulty mix right and the behaviors wrong: stratification "controls the proportion of passes and fails in the subset, but does not control which instances are selected from each group" ([Ayyad et al., 2026, §6.1](https://arxiv.org/abs/2609.24928v1)). Picking the instances nearest each group's trajectory-embedding centroid fixes the second half, under four conditions.
 
 ## When it pays

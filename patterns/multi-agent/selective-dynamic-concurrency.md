@@ -18,6 +18,8 @@ maturity: emerging
 
 > Let a coding agent spawn parallel sub-agents only when the task splits into components it can own, compare, or check independently.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/selective-dynamic-concurrency/ · CC BY 4.0
+
 Dynamic concurrency lets an agent decide during a run whether to spawn parallel sub-agents. The policy pays off when the task has independently ownable components, when alternative attempts are cheap to compare, or when an independent sub-agent can validate the main agent's work. It costs tokens, time, and sometimes accuracy on bounded tasks. Treat it as a per-task opt-in, not a default setting. The conditions below come from one controlled study of three agents, so test them on your own tasks ([Li et al.](https://arxiv.org/abs/2610.10263v1)). A second study covers one task type, [building a whole repository](#building-a-whole-repository).
 
 ## When to turn it on

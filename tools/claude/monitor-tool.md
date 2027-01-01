@@ -18,6 +18,8 @@ status: current
 
 > Stream stdout from a background process directly to Claude — each output line arrives as a notification, no polling required.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/monitor-tool/ · CC BY 4.0
+
 The [Monitor tool](https://code.claude.com/docs/en/tools-reference#monitor-tool), added in Claude Code v2.1.98 (April 9, 2026), lets Claude watch a long-running process and react to its output mid-conversation. Claude writes a small watch script, runs it in the background, and receives each stdout line as it arrives. The conversation continues normally; Claude interjects only when an event lands.
 
 ## Push vs poll

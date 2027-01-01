@@ -15,6 +15,8 @@ maturity: emerging
 
 > Phantom Symbol Detection verifies symbols against an API knowledge base — a deterministic check catching fabricated imports and methods that probabilistic judges miss.
 
+Canonical web edition: https://agentpatterns.ai/verification/phantom-symbol-detection/ · CC BY 4.0
+
 ## The failure mode
 
 When an LLM migrates code from one API to another, it sometimes generates Phantom Symbols — imports, constructors, constants, or methods that look plausible but do not exist in the target API specification. Tileria et al. (2026) call this Scaffolding Hallucination: the model finds the right migration pattern but invents calling context that fails at link time, not at compile time. The error stays invisible to surface-level reviewers ([Hallucination Inspector: A Fact-Checking Judge for API Migration](https://arxiv.org/abs/2604.20202)).

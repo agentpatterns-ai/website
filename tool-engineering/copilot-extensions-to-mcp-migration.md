@@ -19,6 +19,8 @@ maturity: established
 
 > When a proprietary extension system gets replaced by an open protocol, the right response is to rebuild on the standard — not port the old architecture. The Copilot Extensions deprecation exemplifies this pattern.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/copilot-extensions-to-mcp-migration/ · CC BY 4.0
+
 GitHub [deprecated Copilot Extensions (GitHub Apps) on September 24, 2025](https://github.blog/changelog/2025-09-24-deprecate-github-copilot-extensions-github-apps/). It blocked new extension creation immediately and disabled all functionality on November 10, 2025. GitHub replaced the system with [MCP servers](../standards/mcp-protocol.md).
 
 ## What changed architecturally

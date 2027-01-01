@@ -16,6 +16,8 @@ maturity: emerging
 
 > Treating PR description structure as a configurable agent parameter — not a cosmetic default — measurably affects reviewer engagement and merge outcomes.
 
+Canonical web edition: https://agentpatterns.ai/code-review/pr-description-style-lever/ · CC BY 4.0
+
 ## The finding
 
 A study of 5 AI coding agents across the AIDev dataset found significant variation in PR description structure. That variation correlated with reviewer engagement and merge rates, partly independent of code quality ([arXiv:2602.17084](https://arxiv.org/abs/2602.17084)).

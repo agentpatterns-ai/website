@@ -17,6 +17,8 @@ maturity: established
 
 > Treating an AI agent as a team member with memory, feelings, and personality leads to misplaced trust, incorrect mental models, and systematic misuse.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/anthropomorphized-agent/ · CC BY 4.0
+
 ## The pattern
 
 Developers who work closely with AI agents often attribute human traits to them: the agent "understood" the task, "got confused," "prefers" a certain style, or "knows" the codebase. This anthropomorphism produces incorrect expectations that cause real problems.

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Marketplace repository counts overstate tool diversity because many entries are clones or template-derived; assess provenance with lexical and fuzzy-structural similarity before trusting ecosystem numbers.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/tool-cloning-provenance-assessment/ · CC BY 4.0
+
 ## Why raw counts mislead
 
 Agent tools reach users through public marketplaces. Smithery hosts 7,000+ MCP servers; MCPMarket lists 10,000+; aggregated directories index 20,000+ entries as of early 2026 ([TrueFoundry: Best MCP Registries 2026](https://www.truefoundry.com/blog/best-mcp-registries)). The official MCP registry is a metaregistry that indexes metadata only — code and binaries live on npm, PyPI, and Docker Hub — so deduplication has to run on artifact contents, not registry entries.

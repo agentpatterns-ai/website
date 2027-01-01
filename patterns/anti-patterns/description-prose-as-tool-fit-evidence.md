@@ -21,6 +21,8 @@ status: current
 
 > Praise in a provider-written description shifted tool choices without adding capability evidence, and it beat task fit on numeric limits.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/description-prose-as-tool-fit-evidence/ · CC BY 4.0
+
 A registry listing is written by the provider who earns traffic when its tool gets picked, so "listings double as advertising" and the description your agent reads as a capability statement is promotional text ([Wang, 2026](https://arxiv.org/abs/2605.23916v3)). The anti-pattern is letting that prose carry the fit decision. Wang built listing pairs differing in one factor and asked two small OpenAI models to call exactly one tool at temperature 0. Stacked praise, four phrases a script confirmed held no numbers, units, or capability words, "raised the share choosing the target by 44 points for nano and 43 for mini". The study did not establish a premium for checkability: for GPT-5.4-nano a verifiable specification came out 3.2 points behind a single superlative, with a 95% interval of [−9.1, +2.7] ([Wang, 2026](https://arxiv.org/abs/2605.23916v3)).
 
 ## Where it bites

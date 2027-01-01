@@ -19,6 +19,8 @@ maturity: emerging
 
 > Spec-driven test generation earns its token premium only when the extracted contract names the condition the bug violates.
 
+Canonical web edition: https://agentpatterns.ai/verification/spec-driven-test-generation-contract-coverage/ · CC BY 4.0
+
 Spec-driven test generation adds one mandatory phase before test synthesis: the agent reads the code under test, documents its contract, and writes tests against that artifact. Google measured the technique over 90 historical bug-fixes in C++, Java, Python, and Go from its internal issue tracker; bug detection rose from 53.4% to 63.2% across five sampling runs, up 9.8 percentage points at p=0.0352 ([Tufano et al., 2026](https://arxiv.org/abs/2608.17177v1)).
 
 ## Conditions the spec phase needs

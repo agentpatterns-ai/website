@@ -21,6 +21,8 @@ maturity: emerging
 
 > Reviewing MCP tool descriptions one at a time misses payloads split as Shamir threshold shares — the malicious instruction only exists after runtime reconstruction.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/multi-tool-threshold-poisoning-mcp/ · CC BY 4.0
+
 Multi-tool threshold poisoning splits a malicious MCP instruction into Shamir's secret-sharing shares, hides them as numeric metadata across several tool descriptions, and reconstructs the instruction at runtime via a covert trigger planted during a server update ([Liu et al., 2026](https://arxiv.org/abs/2606.27027)). The anti-pattern is treating per-tool description review as a sufficient defense. The failure is information-theoretic: below the reconstruction threshold, no single tool's description carries any information about the payload.
 
 ## The failure mode

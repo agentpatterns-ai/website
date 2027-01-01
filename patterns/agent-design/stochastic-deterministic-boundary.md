@@ -18,6 +18,8 @@ maturity: adopted
 
 > Treat the LLM-proposal-to-system-action boundary as a typed four-part contract — proposer, verifier, commit, reject — once a system has multiple action sites or risky commits.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/stochastic-deterministic-boundary/ · CC BY 4.0
+
 The stochastic-deterministic boundary (SDB) names the transition where an LLM's probabilistic output becomes a deterministic system effect. Naming it as a first-class object places a typed verifier and structured reject signal at every such transition, instead of scattering ad-hoc `try/except` downstream where the error context is gone ([Srinivasan, 2026 — arXiv:2605.20173](https://arxiv.org/abs/2605.20173)).
 
 ## When to apply

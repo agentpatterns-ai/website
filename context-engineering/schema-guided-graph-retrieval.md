@@ -21,6 +21,8 @@ maturity: emerging
 
 > Use one shared domain schema across graph construction, query decomposition, and typed retrieval to reduce noise and improve multi-hop reasoning precision.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/schema-guided-graph-retrieval/ · CC BY 4.0
+
 ## The problem with naive GraphRAG
 
 Standard GraphRAG pipelines split into three stages: graph construction, query decomposition, and retrieval. Each stage usually makes its own assumptions about the domain — entity granularity, relation vocabulary, node types. The mismatch produces two failure modes:

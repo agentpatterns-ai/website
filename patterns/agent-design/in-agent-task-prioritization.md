@@ -18,6 +18,8 @@ maturity: established
 
 > Prioritization is the agent's ranking of pending tasks by composite score — distinct from routing (who) and scheduling (when).
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/in-agent-task-prioritization/ · CC BY 4.0
+
 In-agent task prioritization is the decision an agent makes, every turn, about which pending item to advance next. It is distinct from [parsimonious agent routing](../multi-agent/parsimonious-agent-routing.md) (which worker handles a task) and from scheduling (when a task runs). Prioritization is the agent's own next-action ranking over work it has already accepted. Antonio Gulli treats it as a first-class pattern in 'Agentic Design Patterns' ([Chapter 20](https://link.springer.com/book/10.1007/978-3-032-01402-3)).
 
 ## When this pattern pays off

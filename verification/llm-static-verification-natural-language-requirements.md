@@ -15,6 +15,8 @@ maturity: established
 
 > Mine checkable rules from a requirements spec with one LLM, then audit the code rule by rule with a second. A human reviews flags.
 
+Canonical web edition: https://agentpatterns.ai/verification/llm-static-verification-natural-language-requirements/ · CC BY 4.0
+
 Use an LLM to statically verify code against a natural-language requirements document only when you factor the verification into two stages. An AI rule miner extracts discrete checkable rules from the spec and surfaces ambiguities. An AI code auditor then judges each rule against the implementation independently ([Zhou, Towey, Chen, 2026](https://arxiv.org/abs/2605.17926)). The single-prompt variant — handing the LLM the whole spec and the whole code base and asking "does this match?" — systematically misclassifies correct implementations as non-conforming, and gets worse with elaborate prompting ([Jin & Chen, ASE 2025](https://arxiv.org/abs/2508.12358); [Jin & Chen, 2026](https://arxiv.org/abs/2603.00539)).
 
 ## The two-stage workflow

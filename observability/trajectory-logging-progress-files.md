@@ -18,6 +18,8 @@ maturity: established
 
 > A progress file, git commits, feature-state JSON, and a bootstrap script capture a replayable audit trail of agent decisions — no observability backend required.
 
+Canonical web edition: https://agentpatterns.ai/observability/trajectory-logging-progress-files/ · CC BY 4.0
+
 Learn it hands-on with [Breaking the Loop](https://learn.agentpatterns.ai/observability/breaking-the-loop/) — a guided lesson with quizzes.
 
 !!! info "Also known as"

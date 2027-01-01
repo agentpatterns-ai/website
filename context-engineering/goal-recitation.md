@@ -17,6 +17,8 @@ maturity: adopted
 
 > Periodically rewrite objectives, to-do lists, and status summaries at the tail of context to exploit recency bias and prevent goal drift in long-running agent sessions.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/goal-recitation/ · CC BY 4.0
+
 Learn it hands-on: [Staying on Target](https://learn.agentpatterns.ai/context-engineering/staying-on-target/) — guided lesson with quizzes.
 
 ## The problem

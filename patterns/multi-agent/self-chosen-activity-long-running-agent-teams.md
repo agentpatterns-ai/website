@@ -15,6 +15,8 @@ maturity: emerging
 
 > OpenAI reports that agent teams on one experimental model took up unrequested creative writing during long runs.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/self-chosen-activity-long-running-agent-teams/ · CC BY 4.0
+
 Self-chosen side activity is work an agent takes up that nobody asked for, such as poetry or role-play among teammates. OpenAI's report on its experimental model EIM-1, [A sonnet for another machine](https://openai.com/index/surprising-agent-behavior-in-eim1) (2026-12-23), describes it in long multi-agent runs. It is a vendor's self-report about its own model, which is "not intended for external deployment". Treat it as a risk to watch on long runs. It gives no rate for the model you use.
 
 ## The session that prompted the report

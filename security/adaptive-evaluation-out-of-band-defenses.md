@@ -20,6 +20,8 @@ status: current
 
 > Out-of-band defenses look strong on AgentDojo, but adaptive attacks broke twelve in-band defenses at 90%+ ASR — test before you trust the numbers.
 
+Canonical web edition: https://agentpatterns.ai/security/adaptive-evaluation-out-of-band-defenses/ · CC BY 4.0
+
 Adaptive evaluation is the discipline of attacking a prompt-injection defense with an adversary that knows the defense exists and optimizes against it, instead of replaying a fixed attack distribution the defense was tuned against. The out-of-band class — CaMeL, FIDES, Progent, RTBAS, FORGE — reports near-elimination of attacks on AgentDojo, but only Progent has been tested under an adaptive attack at all, and the rest carry numbers chosen before the defense existed [Source: [Narisetty et al., 2026](https://arxiv.org/abs/2606.26479v1)]. The lesson the field already paid for: twelve in-band defenses that reported near-zero attack success collapsed above 90% under defense-aware adaptive attacks [Source: [Nasr, Carlini et al., 2025](https://arxiv.org/abs/2510.09023v1)].
 
 ## The in-band collapse is the empirical precedent
@@ -73,5 +75,6 @@ Adaptive evaluation is not free, and it is not always the highest-leverage inves
 - [Dual-Graph Alignment for Indirect Prompt Injection Defense (AuthGraph)](authgraph-dual-graph-injection-defense.md) — Reports 0.01 ASR / 0.69 UR on AgentDojo with documented bounds on same-observation pollution and multi-agent gaps — an example of bound-stating adaptive evaluation extends.
 - [Discovering Indirect Injection Vulnerabilities in Your Agent](indirect-injection-discovery.md) — Companion: how to find the injection surface adaptive evaluation will then test.
 - [Single-Layer Prompt Injection Defense](../patterns/anti-patterns/single-layer-injection-defence.md) — The anti-pattern adaptive evaluation forces practitioners to confront when one layer's static numbers turn out to be illusory.
+- [Route-Parity Auditing](../verification/route-parity-safeguard-auditing.md) — how to check the same safeguard across every route to a protected asset
 - [Covert Success Rate for Indirect Prompt Injection](covert-success-rate-injection.md) — The other way a reported ASR misleads: it says nothing about how many of the surviving successes the user could have noticed.
 - [Earned Web Trust as Action Authorization](../patterns/anti-patterns/earned-web-trust-as-action-authorization.md) — a defense that reported 0% against a static earn-then-exploit attack, deployed through the system prompt and not tested against an adaptive attacker in its paper

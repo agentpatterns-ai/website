@@ -18,6 +18,8 @@ maturity: established
 
 > The four major AI answer engines are four entirely different retrieval systems. Optimizing for one does not transfer to another.
 
+Canonical web edition: https://agentpatterns.ai/geo/how-ai-engines-cite/ · CC BY 4.0
+
 Learn it hands-on with the [Four Engines, Four Backends guided lesson](https://learn.agentpatterns.ai/geo/four-engines-four-backends/), which includes quizzes.
 
 Only 11% of cited domains appear on both ChatGPT and Perplexity for identical queries ([Whitehat SEO, 2025](https://whitehat-seo.co.uk/blog/ai-engines-comparison-citations)). Search backends, freshness weights, and crawlers differ by platform. Work out which engine you are targeting before you optimize.

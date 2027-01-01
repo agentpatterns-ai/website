@@ -16,6 +16,8 @@ maturity: emerging
 
 > ACDL is a notation for specifying how an LLM agent's context is assembled and evolves across interaction steps, with tooling published at acdlang.org.
 
+Canonical web edition: https://agentpatterns.ai/standards/acdl-context-description-language/ · CC BY 4.0
+
 ## What ACDL is
 
 The Agentic Context Description Language (ACDL) is a formal language for specifying the structure and dynamics of LLM input contexts. Peleg Pelc, Kaminka, and Goldberg introduced it in [arxiv:2605.01920](https://arxiv.org/abs/2605.01920) (May 2026) under a CC-BY 4.0 license, with tooling at [acdlang.org](http://www.acdlang.org).

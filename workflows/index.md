@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > End-to-end workflows for agent-assisted development — from bootstrapping to team onboarding.
 
+Canonical web edition: https://agentpatterns.ai/workflows/ · CC BY 4.0
+
 Learn it hands-on: [Capstone — The Workflow Decision Table](https://learn.agentpatterns.ai/workflows/the-workflow-decision-table/) — guided lesson with quizzes.
 
 ## Pages

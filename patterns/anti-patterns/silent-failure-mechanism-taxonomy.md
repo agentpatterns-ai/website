@@ -22,6 +22,8 @@ maturity: emerging
 
 > In unattended multi-component agent runtimes, classify silent failures by mechanism — not by location — so one defense covers every job at once.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/silent-failure-mechanism-taxonomy/ · CC BY 4.0
+
 A silent failure is one whose error signal never reaches a human in actionable form. An eight-week field study of one production personal-assistant runtime — 40 scheduled jobs, 8 providers, a tool-governance proxy, a memory plane, 4,286 unit tests, 827 governance checks — documented 22 incidents containing at least 28 silent-failure instances and proposed a five-mechanism cut: environment and platform quirks (A), design-assumption mismatch (B), error swallowing and dilution (C), chained hallucination and fabrication (D), operational omission and forensic blind spots (E) ([Wu, arxiv 2606.14589](https://arxiv.org/abs/2606.14589v1)).
 
 ## When this applies

@@ -19,6 +19,8 @@ maturity: emerging
 
 > A sandbox proxy swaps a per-session sentinel for the real credential on egress, so the agent authenticates without the secret entering its context.
 
+Canonical web edition: https://agentpatterns.ai/security/sandbox-credential-masking/ · CC BY 4.0
+
 Credential masking closes the gap that authoring-layer hygiene leaves open. Keeping secrets out of prompts, skill files, and the repo does nothing about the moment the agent calls an authenticated API, because the value still has to exist somewhere the tool can read it. Masking moves it to the network boundary: the sandboxed command sees a placeholder, and the proxy substitutes the real credential on requests to hosts you name.
 
 ## When masking is the right control

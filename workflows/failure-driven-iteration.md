@@ -15,6 +15,8 @@ maturity: established
 
 > Failure-driven iteration feeds real error output to the agent as primary context and grounds each fix in structured signals.
 
+Canonical web edition: https://agentpatterns.ai/workflows/failure-driven-iteration/ · CC BY 4.0
+
 ## Core loop
 
 The technique follows a four-step cycle: run the code, observe the failure, pass the error to the agent, verify the fix. This loop is sourced directly from GitHub's [Copilot CLI](../tools/copilot/copilot-cli-agentic-workflows.md) guide, which describes it as "run, inspect, ask, review diff — keeps the agent grounded in real output instead of abstract prompts" ([GitHub Blog](https://github.blog/ai-and-ml/github-copilot/from-idea-to-pull-request-a-practical-guide-to-building-with-github-copilot-cli/)).

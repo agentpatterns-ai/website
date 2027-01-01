@@ -12,6 +12,8 @@ last_reviewed: 2026-07-28
 
 > Tool-specific modules covering GitHub Copilot surfaces, customization, and team adoption.
 
+Canonical web edition: https://agentpatterns.ai/training/copilot/ · CC BY 4.0
+
 ## Core Modules
 
 | Module | Topic | Duration |

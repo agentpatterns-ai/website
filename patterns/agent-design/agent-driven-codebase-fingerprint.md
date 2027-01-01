@@ -18,6 +18,8 @@ maturity: established
 
 > AI coding agents produce codebases with measurable architectural biases; recognizing the fingerprint lets teams audit what agents built before the biases compound.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-driven-codebase-fingerprint/ · CC BY 4.0
+
 ## The core problem
 
 Human architects decide deliberately; agents decide locally. A codebase built by agents accumulates character through bias, not design intent. No single PR looks wrong, but the aggregate does. The agent cannot see rationale beyond its context window, picks tools by training frequency, and favors complete-looking output.

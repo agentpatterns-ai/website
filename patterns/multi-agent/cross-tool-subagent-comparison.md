@@ -17,6 +17,8 @@ maturity: adopted
 
 > Claude Code, Gemini CLI, and Copilot CLI each ship a subagent primitive with shared Markdown-plus-YAML syntax, but recursion depth, isolation, and tool scoping diverge.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/cross-tool-subagent-comparison/ · CC BY 4.0
+
 [Gemini CLI v0.38.1 shipped subagents](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) in April 2026, joining [Claude Code](https://code.claude.com/docs/en/sub-agents) and [GitHub Copilot CLI](https://github.blog/changelog/2025-10-28-github-copilot-cli-use-custom-agents-and-delegate-to-copilot-coding-agent/). All three use Markdown plus YAML frontmatter and route delegation through `description`. Gemini CLI blocks a subagent from spawning another. Claude Code raised its default subagent nesting depth to 3 in July 2026, and setting `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` restores the single-level cap ([Claude Code changelog #2.1.219](https://code.claude.com/docs/en/changelog#2-1-219)). The differences in isolation, tool scoping, and composition determine portability.
 
 ## The shared model

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Start the interpreter with zero ambient authority and bridge in each capability deliberately, so untrusted orchestration code is contained by construction, not by clawback.
 
+Canonical web edition: https://agentpatterns.ai/security/capability-additive-interpreter/ · CC BY 4.0
+
 Agents increasingly write and run code to orchestrate work — dispatching subagents in a loop instead of one tool call at a time ([Lovell, LangChain, 2026](https://www.langchain.com/blog/running-untrusted-agent-code-without-a-sandbox)). Because prompt injection is unsolved, that agent-written code must be treated as untrusted. A capability-additive interpreter constrains it without a full computer-shaped sandbox: the runtime starts with nothing, and every powerful action is bridged in through the harness with explicit limits. The pattern meets three requirements — execution isolation, capability isolation, and durable pauses.
 
 ## The additive model inverts sandbox security

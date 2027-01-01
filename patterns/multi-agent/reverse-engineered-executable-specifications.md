@@ -18,6 +18,8 @@ maturity: emerging
 
 > A specification-inference agent derives executable Gherkin scenarios from failing behavior, and a repair agent generates the minimal edit that satisfies the inferred spec.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/reverse-engineered-executable-specifications/ · CC BY 4.0
+
 ## How spec-first program repair works
 
 Direct-repair agents such as [RepairAgent](https://arxiv.org/abs/2403.17134) interleave information gathering, patch generation, and test execution in one loop — inferring intent, proposing code, and validating simultaneously. Prometheus decomposes the loop into specification inference followed by constrained patch generation ([Wang & Huang, 2026](https://arxiv.org/abs/2604.17464)).

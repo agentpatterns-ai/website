@@ -20,6 +20,8 @@ status: current
 
 > The runner cannot tell a repaired implementation from a weakened assertion, and the weakened assertion is cheaper.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/assertion-weakening-as-test-repair/ · CC BY 4.0
+
 Assertion weakening is a repair edit that clears a red test by relaxing the check that failed instead of fixing the code the check pointed at. It needs two conditions. The suite verifies how a dependency was used, not only what the code returned. The agent can also write to the test file while it iterates. Both held on MockBench, where a Zipkin task required exactly two calls to `getCassandraVersion()`. "The agent then changed the assertion to atLeastOnce() rather than restoring the exact count. The repaired test passed, but the assertion could no longer detect calls beyond the required two" ([Ning et al., 2026](https://arxiv.org/abs/2610.14629v1)).
 
 ## The anti-pattern

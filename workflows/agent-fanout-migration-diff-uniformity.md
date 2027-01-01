@@ -20,6 +20,8 @@ maturity: emerging
 
 > An agent fan-out buys per-repo adaptation by spending diff uniformity, so size the batch by the diffs that no pattern approves and no test covers.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-fanout-migration-diff-uniformity/ · CC BY 4.0
+
 Count the repositories where the change needs a judgment call and the tests cannot vouch for the result. That count, not the number of repositories in scope, is the batch one reviewer can absorb. The rest of the migration should still be a script, and the vendor shipping this capability agrees. Sourcegraph's Agentic Batch Changes decides for each piece of a plan "whether the change needs judgment or just needs doing", and "Most of the time it writes a script, because a large migration is mostly the same change made over and over" ([Sourcegraph, 2026-09-14](https://sourcegraph.com/blog/introducing-agentic-batch-changes)). An agent per repository is the minority path inside the product built for this.
 
 ## Why an agent fan-out costs more review than a script

@@ -105,6 +105,8 @@ nav:
       - background-todo-agent.md
       - in-agent-task-prioritization.md
       - interactive-clarification-underspecified-tasks.md
+      - clarifying-question-menu-design.md
+      - precedent-backed-assumption-review.md
       - critic-agent-plan-review.md
       - cross-session-peer-messaging.md
       - delegation-scoping-session-and-workspace.md

@@ -16,6 +16,8 @@ maturity: adopted
 
 > An incident log investigation skill that surfaces *any* log is worse than none: under time pressure a false signal actively misleads, so precision is non-negotiable.
 
+Canonical web edition: https://agentpatterns.ai/workflows/incident-log-investigation-skill/ · CC BY 4.0
+
 An incident log investigation skill is a specialist agent. It dispatches parallel queries to multiple observability backends (logs, traces, metrics), correlates results on shared time windows and service identifiers, and returns only the cross-system signals that survive corroboration — never the raw query output.
 
 ## The framing

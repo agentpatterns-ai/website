@@ -20,6 +20,8 @@ maturity: emerging
 
 > Triage an installed Agent Skill's threats by mitigation feasibility first. The exposures you can close and the exposures that matter most do not overlap.
 
+Canonical web edition: https://agentpatterns.ai/security/skill-mitigation-feasibility-triage/ · CC BY 4.0
+
 Mitigation feasibility triage sorts the threats an installed Agent Skill carries by whether you can close them without changing the Agent Skills specification. Li et al. annotate every scenario in their taxonomy with "the mitigation feasibility: I = incremental, deployable without specification change, S = requires a specification change, O = open problem" ([Li et al., 2026](https://arxiv.org/abs/2604.02837v2)). Of their nineteen scenarios, 9 are incremental, 8 need a specification change, and 2 are open.
 
 ## When this applies

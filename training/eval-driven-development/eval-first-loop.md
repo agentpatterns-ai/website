@@ -14,6 +14,8 @@ last_reviewed: 2026-05-27
 
 > Write evals before code. Measure against a baseline. Iterate until the pass rate meets your bar. Ship with confidence that "done" has an objective definition.
 
+Canonical web edition: https://agentpatterns.ai/training/eval-driven-development/eval-first-loop/ · CC BY 4.0
+
 ---
 
 ## Why Evals Come First

@@ -19,6 +19,8 @@ maturity: emerging
 
 > An async trajectory-observer system that classifies misbehaviors into three categories and injects targeted course-corrections.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/wink-agent-misbehavior-correction/ · CC BY 4.0
+
 ## Misbehavior rate in production trajectories
 
 Production coding agent trajectories misbehave often enough that manual intervention does not scale. Analysis of 10,000+ real trajectories ([arXiv:2602.17037](https://arxiv.org/abs/2602.17037v2)) shows ~30% contain at least one misbehavior — normal production behavior, not a tail event.

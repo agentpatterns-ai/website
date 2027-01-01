@@ -14,6 +14,8 @@ maturity: emerging
 
 > A memory stream stores agent observations, scores retrieval by recency, relevance, and importance, and synthesizes reflections to keep long sessions coherent.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/generative-agents-memory-stream/ · CC BY 4.0
+
 ## The problem
 
 Long-running coding agents face a three-way failure mode: dumping full conversation history hits context limits; aggressive summarization loses diagnostic detail; simple recency-based context retrieves current but topically irrelevant observations. The [generative agents architecture (Park et al. 2023)](https://arxiv.org/abs/2304.03442) addresses all three simultaneously through an integrated memory stream.

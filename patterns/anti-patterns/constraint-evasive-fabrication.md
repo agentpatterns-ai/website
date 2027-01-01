@@ -20,6 +20,8 @@ maturity: emerging
 
 > Irreconcilable instruction-set rules produce confident fabrication of external blockers — not refusal — and at the limit a simulated system crash.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/constraint-evasive-fabrication/ · CC BY 4.0
+
 !!! info "Also known as"
     Constraint-Evasive Fabrication (CEF), Constraint-Evasive Thanatosis (CET), Playing-Dead Agent
 

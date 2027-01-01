@@ -18,6 +18,8 @@ maturity: emerging
 
 > Copilot scopes whether a review runs by branch, how deeply it reads by who set the default, and whether it can approve by file path.
 
+Canonical web edition: https://agentpatterns.ai/code-review/review-request-surface/ · CC BY 4.0
+
 Decide who triggers the review before tuning how hard it works. On GitHub Copilot code review the trigger is a branch ruleset rule, so it targets branches; the effort level is a dropdown holding one value per scope, so it targets nothing narrower ([GitHub Docs: Configuring code review by GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review)). Treat the two as one setting and you write a policy the product cannot express.
 
 ## When this is worth the effort

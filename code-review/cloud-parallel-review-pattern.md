@@ -19,6 +19,8 @@ maturity: established
 
 > Fan out code review across multiple agents in a remote sandbox, verify each candidate finding against actual code behavior, then aggregate into a single severity-ranked review posted back to the PR.
 
+Canonical web edition: https://agentpatterns.ai/code-review/cloud-parallel-review-pattern/ · CC BY 4.0
+
 Multiple reviewer agents examine the diff in parallel, each scoped to a different defect class. A verification step reproduces each candidate finding against code behavior. The orchestrator deduplicates, severity-ranks, and posts one consolidated review. Fan-out + verify + aggregate runs off the developer's machine as a single review artifact. That differs from [committee review](committee-review-pattern.md) (voting with implementer iteration) and [tiered code review](tiered-code-review.md) (escalation by risk class).
 
 ## Structure
@@ -133,6 +135,7 @@ A 400-line PR that adds a new API route triggers review on push. Several agents 
 - [Tiered Code Review](tiered-code-review.md) — risk-based escalation across review depths
 - [Fan-Out Synthesis Pattern](../patterns/multi-agent/fan-out-synthesis.md) — parallel generation with a synthesis merge step, the generative cousin
 - [Agentic Code Review Architecture](agentic-code-review-architecture.md) — tool-calling reviewer architecture that many of these agents use
+- [Instruction-Aware Code Review](instruction-aware-automated-review.md) — how to turn documented team conventions into review checks
 - [Signal Over Volume in AI Review](signal-over-volume-in-ai-review.md) — the precision principle the verification step enforces
 - [Agent-Assisted Code Review](agent-assisted-code-review.md) — the broader context of routing review work to agents
 - [Review-Then-Implement Loop](review-then-implement-loop.md) — iteration pattern after review findings land

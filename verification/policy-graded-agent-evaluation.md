@@ -21,6 +21,8 @@ maturity: emerging
 
 > Policy-graded evaluation scores an agent at each enforced security tier and reports success and cost separately, because hardening bills the two axes differently.
 
+Canonical web edition: https://agentpatterns.ai/verification/policy-graded-agent-evaluation/ · CC BY 4.0
+
 Run your benchmark once per security tier, up to the policy the agent will actually deploy under, and report success rate and token cost as separate columns. Three conditions decide whether the extra runs pay for themselves. Outside them, the permissive leaderboard has already answered your question.
 
 ## When the extra runs are worth it

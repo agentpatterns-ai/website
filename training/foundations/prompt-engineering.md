@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > Effective agent instructions form a system of interacting constraints — altitude, polarity, scope, and volume — not a list of rules appended over time.
 
+Canonical web edition: https://agentpatterns.ai/training/foundations/prompt-engineering/ · CC BY 4.0
+
 Prompt engineering for agents is the structural discipline of designing instructions that survive attention pressure, scale across contexts, and degrade gracefully at their edges. The concepts are tool-agnostic: they apply to system prompts, `AGENTS.md` files, `CLAUDE.md` files, and any instruction surface that feeds text into an agent's context window.
 
 ---

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A router's published score belongs to the model pool it was tested on, so re-measure it on your own pool.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/pool-bound-router-results/ · CC BY 4.0
+
 RouteMatrix scored 28 routers on 19 model pools using real agent runs on SWE-bench Verified and Terminal-Bench 2. Its first finding is that "a router's rank changes from one model pool to another but hardly from one task pool to another" ([Yan et al., arXiv 2612.09311v1](https://arxiv.org/abs/2612.09311v1)). It is one preprint, dated 6 December 2026, so treat it as a reason to measure on your own pool.
 
 ## Conditions that scope the finding

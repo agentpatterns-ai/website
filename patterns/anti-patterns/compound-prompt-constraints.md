@@ -19,6 +19,8 @@ maturity: emerging
 
 > On the GPT-4o family, stacking JSON output, a persona, and urgency cost up to 12.2 points of pass@1 beyond what the single constraints predict.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/compound-prompt-constraints/ · CC BY 4.0
+
 Constraint effects do not add, and how far they miss is a property of the model rather than of the constraints. Jadhav and colleagues crossed output format (none, JSON, XML), persona (none, generic developer, senior expert), and urgency (none, moderate, extreme emergency) over all 164 HumanEval+ problems and five OpenAI models, for 22,140 greedy-decoding evaluations in a 3x3x3 design ([Jadhav et al., arXiv:2609.03156v1](https://arxiv.org/abs/2609.03156v1)). Each compound condition carries an additive prediction from its own single-factor measurements, and the residual against that prediction is the finding.
 
 ## Where this applies

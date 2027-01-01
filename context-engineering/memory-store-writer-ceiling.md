@@ -20,6 +20,8 @@ maturity: emerging
 
 > A memory store can omit facts a stronger reader needs; test rebuilding it alongside a reader upgrade.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/memory-store-writer-ceiling/ · CC BY 4.0
+
 Version a persistent memory store against the model that built it. Move the answering model to a stronger one and the store still holds whatever the old model chose to extract. The new model answers from the same retrievals. Budget a rebuild comparison into the upgrade, or preserve searchable raw records as a fallback.
 
 Two conditions scope this. An LLM extraction pass builds the store, writing facts, entity summaries or graph edges. Retrieval then reads it back without calling a model of its own. A lexical or vector index over verbatim text has no writer in this sense, because no model decided what to keep.

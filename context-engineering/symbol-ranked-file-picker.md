@@ -19,6 +19,8 @@ maturity: emerging
 
 > Ranking file-picker candidates by the symbols each file defines resolves queries that name a function or type, which filename similarity cannot.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/symbol-ranked-file-picker/ · CC BY 4.0
+
 A file picker that fuzzy-matches filenames can only answer path-shaped queries. Type the name of a function instead and there may be no filename to match at all: `@resolve_virtual_path` returned nothing in the Monty codebase, while symbol search resolved it to its defining file ([Sourcegraph, 2026](https://sourcegraph.com/blog/claude-code-file-picker-symbol-ranking)). Adding symbol definitions as a second ranking signal covers that query shape.
 
 ## When this pays off

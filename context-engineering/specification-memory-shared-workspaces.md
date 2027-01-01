@@ -20,6 +20,8 @@ status: current
 
 > Drop the transcript and carry only the constraints a session established; that workspace completed 12 of 12 trials where a replayed transcript completed 8.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/specification-memory-shared-workspaces/ · CC BY 4.0
+
 Specification memory is a cross-session store holding four categories of user-authored context: task specifications, data schemas, tool configurations and output constraints. Everything the agent produced on its way to an answer is discarded. In a replication across four public datasets, the condition carrying that store completed 12 of 12 trials at 3.9K input tokens. An agent carrying nothing completed 0 of 12 at 3.8K, and one replaying the prior transcript completed 8 of 12 at 7.7K ([Pedada et al., 2026](https://arxiv.org/abs/2607.09493v2)). Both differences from no memory survive Bonferroni-corrected exact McNemar tests, at p=0.0005 and p=0.008.
 
 ## When this applies

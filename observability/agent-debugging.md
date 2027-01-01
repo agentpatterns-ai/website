@@ -19,6 +19,8 @@ maturity: established
 
 > A systematic process for tracing why an agent produced wrong, incomplete, or unexpected output.
 
+Canonical web edition: https://agentpatterns.ai/observability/agent-debugging/ · CC BY 4.0
+
 ## Why agent debugging is different
 
 Code bugs have stack traces. Agent bugs have context windows. When an agent fails, the problem is usually not the model — it’s what the model was given. The four modes:

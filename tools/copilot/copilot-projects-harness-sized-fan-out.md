@@ -19,6 +19,8 @@ status: current
 
 > Copilot Projects lets Copilot choose how many agents to run across repositories, so you review the results it returns instead of sizing the fan-out.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-projects-harness-sized-fan-out/ · CC BY 4.0
+
 Projects in the GitHub Copilot app give work that spans several repositories "one home, with its context, agents, and results together." You describe a goal and add context. Copilot decides how many agents the work needs ([GitHub changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-github-copilot-app-universe-releases)).
 
 ## Preview status

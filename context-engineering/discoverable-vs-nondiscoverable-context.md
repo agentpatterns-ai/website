@@ -16,6 +16,8 @@ maturity: adopted
 
 > Only put non-discoverable information in agent instruction files — if the agent can find it in the codebase, let it find it.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/discoverable-vs-nondiscoverable-context/ · CC BY 4.0
+
 Learn it hands-on: [Discoverable or Not](https://learn.agentpatterns.ai/context-engineering/discoverable-or-not/) — guided lesson with quizzes.
 
 ## The cost of instruction files

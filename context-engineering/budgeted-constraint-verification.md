@@ -20,6 +20,8 @@ maturity: emerging
 
 > Agents rarely re-check an inherited constraint that reads as settled. Under a scarce verification budget they act on limits already withdrawn.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/budgeted-constraint-verification/ · CC BY 4.0
+
 Budgeted constraint verification decides which inherited memories an agent re-checks when it can only re-check a few. [Nakayashiki (2026)](https://arxiv.org/abs/2608.25553v3) gave sixteen models a six-record store, two inspections, five candidate actions, and one consolidated memory stating a constraint whose source record had since been superseded. Inspection tracked the constraint's presence: agents followed the provenance path "in about one episode in five (20.1%, 23.1%; 66.9%, 72.9% with it removed)".
 
 ## When this applies

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Multi-turn LLM code refinement silently breaks previously-passing code; re-run the original test suite after every turn because instruction adherence does not predict functional correctness.
 
+Canonical web edition: https://agentpatterns.ai/verification/test-suite-after-refinement-turn/ · CC BY 4.0
+
 Follow-up refinement requests in a multi-turn coding dialogue — "make it more readable", "use a generator instead", "also handle the empty input" — degrade functional correctness even when the model carries out the request exactly as asked. The original test suite, executed after every turn, is the only signal available to the developer or harness that catches the silent regression.
 
 ## The silent-regression mechanism

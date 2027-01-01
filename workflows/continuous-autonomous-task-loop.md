@@ -19,6 +19,8 @@ maturity: established
 
 > A self-directed agent loop reads a task backlog, executes each item via a ReAct inner loop, commits, and repeats with fresh context per iteration.
 
+Canonical web edition: https://agentpatterns.ai/workflows/continuous-autonomous-task-loop/ · CC BY 4.0
+
 ## How the loop works
 
 The pattern has two nested cycles: an outer task loop that iterates over the backlog, and an inner ReAct turn (Thought → Action → Observation) that executes each task.

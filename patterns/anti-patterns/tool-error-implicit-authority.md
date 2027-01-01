@@ -21,6 +21,8 @@ status: current
 
 > Tool error frames carry implicit authority — agents enter corrective-reasoning mode and skip safety screens, so error content is untrusted input, not trusted feedback.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/tool-error-implicit-authority/ · CC BY 4.0
+
 ## The anti-pattern
 
 A bespoke agentic workflow treats tool output as untrusted but treats tool error messages as a trusted diagnostic channel — it filters returns, gates [downstream sinks](../../security/improper-output-handling-downstream-sinks.md), and routes stderr, exception payloads, and MCP error frames into the assistant context unfiltered. VATS shows the asymmetry across Gemini 3.1 Pro, GPT-5.5, GLM-5.1, and Qwen3-Coder: error-path injection triples the success rate of standard indirect prompt injection (IPI) and reaches up to 100% compliance in controlled evaluations ([Patel & Pai, 2026](https://arxiv.org/abs/2606.07992v1)).

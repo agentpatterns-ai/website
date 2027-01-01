@@ -18,6 +18,8 @@ maturity: emerging
 
 > A recurring agent job earns a wider remit one rung at a time, and each rung needs a per-run check that a human can read.
 
+Canonical web edition: https://agentpatterns.ai/workflows/recurring-agent-job-delegation/ · CC BY 4.0
+
 A recurring agent job is a task you describe once in plain language and the agent runs on a schedule or on an event. Linear's Loops feature is one example: it lets you "automate recurring work with the Linear Agent by describing a job in plain language" and choose "whether a loop should run on a schedule or in response to an event" ([Linear](https://linear.app/now/five-principles-working-with-loops)). It applies when each run produces output a human can check and when the job's write scope stays narrow.
 
 The evidence base is thin: one vendor engineer's report with no outcome numbers. No source measures whether this practice lowers error rates for recurring jobs, so treat the steps below as an argued operating practice.

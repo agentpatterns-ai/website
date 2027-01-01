@@ -18,6 +18,8 @@ maturity: emerging
 
 > Oracle-gated delegation runs an agent past your own expertise, but only when a decisive, agent-independent check costs far less than the work.
 
+Canonical web edition: https://agentpatterns.ai/workflows/oracle-gated-delegation/ · CC BY 4.0
+
 Oracle-gated delegation puts an agent on a problem you cannot personally reason about, then accepts its output on the strength of a mechanical check instead of a review of its argument. The cycle holds only under three conditions: the check is decisive for the property you want, you can run it without the agent's cooperation, and it costs far less than producing the candidate. Where any condition fails, the expertise requirement has not gone away. It moves to the end of the job, where it costs more.
 
 ## Why the loop needs an oracle

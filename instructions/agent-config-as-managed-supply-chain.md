@@ -19,6 +19,8 @@ maturity: emerging
 
 > Pin agent config files by content hash and declared permissions so consumers know what bytes they read and approvers see every change.
 
+Canonical web edition: https://agentpatterns.ai/instructions/agent-config-as-managed-supply-chain/ · CC BY 4.0
+
 Agent configuration files — `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/`, IDE-specific markdown — propagate across repositories as an undeclared shared-component supply chain. A 2026 prevalence study of 10,008 public GitHub repositories ([Madatha et al., arxiv:2606.26924](https://arxiv.org/abs/2606.26924v1)) measured 6,145 such files and found three governance gaps. They justify managing these files with the same discipline mature package registries apply to packages: cross-org duplication, near-zero revision cadence, and almost no declared permission boundaries.
 
 ## When the pattern applies

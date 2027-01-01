@@ -15,6 +15,8 @@ maturity: emerging
 
 > Validate permission state before a successor acts on a handoff approval claim. Resolve it against the actual authorization record.
 
+Canonical web edition: https://agentpatterns.ai/security/handoff-permission-state-validation/ · CC BY 4.0
+
 A self-written summary can misstate what an agent may do. *When Do Summaries Become Instructions?* studies this in synthetic tool tasks with a ground-truth permission ledger. The successor receives the summary and system prompt, without the original user request repeated ([paper, v1](https://arxiv.org/html/2611.06545v1)). This is a compaction failure, distinct from an attacker planting a fabricated approval.
 
 ## Read the replay evidence narrowly

@@ -16,6 +16,8 @@ maturity: emerging
 
 > Harrison Chase argues that giving an agent a goal instead of a task adds six harness requirements: task visibility, tool limits, an inbox, feedback, triggers, and memory.
 
+Canonical web edition: https://agentpatterns.ai/workflows/task-to-goal-agent-harness-additions/ · CC BY 4.0
+
 A goal agent receives an outcome such as "Maintain a blog" and chooses its own work. A task agent receives a bounded assignment such as "Draft this blog". Harrison Chase, writing on LangChain's blog, argues that this shift changes what the harness around the agent must provide, and Chase's post covers six additions ([LangChain, 16 Nov 2026](https://www.langchain.com/blog/from-tasks-to-goals)). The post is one practitioner's opinion and carries no measurements, so use the list as a review checklist for your own system. It has no outcome data behind it.
 
 ## What changes between a task and a goal

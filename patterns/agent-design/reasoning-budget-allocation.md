@@ -18,6 +18,8 @@ maturity: established
 
 > Allocate maximum reasoning compute to planning and verification phases, reduced compute to execution — rather than using a fixed level throughout.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/reasoning-budget-allocation/ · CC BY 4.0
+
 Learn it hands-on: [Reasoning Budget — The Sandwich](https://learn.agentpatterns.ai/harness-engineering/reasoning-budget/) — guided lesson with quizzes.
 
 ## The pattern

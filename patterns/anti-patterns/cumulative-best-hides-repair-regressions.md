@@ -20,6 +20,8 @@ maturity: emerging
 
 > A metric defined as the best result across iterations can never fall, so a repair loop that re-breaks passing security checks looks monotone.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cumulative-best-hides-repair-regressions/ · CC BY 4.0
+
 Report a generate-validate-repair loop with a cumulative-best metric and you have chosen a number that cannot decrease. Feeding validator errors back for another repair pass sometimes re-breaks a security check that was passing one iteration earlier, and the aggregate absorbs it silently. A study of 5,968 infrastructure-as-code repair timelines found the per-iteration security trajectory had never been examined for this workload, because prior work reported the cumulative-best form ([Agyekum and Santos, 2026](https://arxiv.org/abs/2608.13404v1)).
 
 ## When this applies

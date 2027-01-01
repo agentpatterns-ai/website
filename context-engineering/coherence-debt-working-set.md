@@ -20,6 +20,8 @@ maturity: emerging
 
 > Coherence debt is the coupled facts an upcoming edit needs that sit in neither active context nor parametric memory; the shortfall decides edit correctness.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/coherence-debt-working-set/ · CC BY 4.0
+
 An edit's correctness depends on availability. When Mohammadi et al. instrumented seven models across five harnesses, supplied facts stayed useful across the whole context (up to 128,000 characters in a tool-using harness, 200,000 in a closed-book run), while withheld facts produced linear damage across five withholding levels ([Mohammadi et al., 2026 v1](https://arxiv.org/abs/2608.16630v1)). The measurable variable is coverage: what fraction of an edit's coupled facts is available at write time, from either channel.
 
 ## The two supply channels

@@ -18,6 +18,8 @@ maturity: established
 
 > Capability on one task does not predict capability on a similar-seeming task — LLM performance is jagged, not consistent.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/consistent-capability-fallacy/ · CC BY 4.0
+
 ## The belief
 
 When a model handles one complex task well, people generalize: "this model is good at this kind of problem." They then raise the autonomy level for later tasks that look related and skip per-task verification. They are surprised when the model fails a task that seems simpler than one it already passed.

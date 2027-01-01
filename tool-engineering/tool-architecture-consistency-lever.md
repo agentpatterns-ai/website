@@ -19,6 +19,8 @@ maturity: emerging
 
 > Reorganizing how an agent's tools are exposed moves its run-to-run consistency, while its resolve rate stays about where it was.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/tool-architecture-consistency-lever/ · CC BY 4.0
+
 Tool architecture is the design dimension covering how an agent's capabilities are organized and exposed to the model, held apart from what those capabilities are. A controlled comparison of six tool architectures on repository-level issue fixing found that the interface changes agent behavior. It ran 11,700 trajectories across three actor models, with the underlying information and actions held similar ([Xu et al., arXiv:2608.11386v1](https://arxiv.org/abs/2608.11386v1)). The variable it changes is not the one most teams measure.
 
 ## The measurement that moves

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Landmarking is a team-agreed convention marking which repository artifacts are written for people to understand and which exist only as agent context.
 
+Canonical web edition: https://agentpatterns.ai/human/landmarking-human-vs-agent-artifacts/ · CC BY 4.0
+
 Developers working with coding agents already invent these conventions privately. Elle O'Brien's contextual inquiry of scientific programmers found participants improvising personal schemes for marking which artifacts carry meaning for a human reader, and warns that "because each landmarking strategy is individually determined, conventions fragment across teams" ([O'Brien, 2026](https://arxiv.org/abs/2607.25975v1)). The technique is to make that scheme explicit and shared.
 
 ## When it pays back

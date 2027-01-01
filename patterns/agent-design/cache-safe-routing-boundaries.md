@@ -20,6 +20,8 @@ maturity: emerging
 
 > The prompt cache decides where a router may act: a session's first prompt, a fresh side lane, a subagent launch.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cache-safe-routing-boundaries/ · CC BY 4.0
+
 Cache-safe routing boundaries are the three points in an agent session where changing the model destroys no warm prompt cache. Move work anywhere else and the cheap cache reads a running turn lives on become a full cold write of the whole conversation. When the user returns to the original model, that is a second cold write ([Abbasi, Aqrawi and Kwartler, arXiv 2609.28919v1 §4.1](https://arxiv.org/abs/2609.28919v1)).
 
 ## The conditions that make this bind

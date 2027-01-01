@@ -20,6 +20,8 @@ status: current
 
 > Hand a delivery stage to an agent app when it only reads, or when the write lands behind an approval the agent inherits.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-apps-delivery-stage-delegation/ · CC BY 4.0
+
 An agent app is a partner AI agent installed as a GitHub App: "Agent apps are AI agents from GitHub partners, installable from the GitHub Marketplace, and integrated directly into GitHub" ([GitHub Changelog, 2026-06-02](https://github.blog/changelog/2026-06-02-extend-github-with-agent-apps/)). Because it runs on the platform rather than in an editor, it can read and act at any stage of delivery, not only while code is being written. Which of those stages you actually hand over is decided by one property of the stage, not by the agent's quality: where the agent's write lands. A stage that only reads is cheap to delegate. A stage that writes is safe to delegate only when the system being written into already enforces an approval boundary the agent's own identity cannot cross.
 
 ## Why stage selection is not a question of agent quality

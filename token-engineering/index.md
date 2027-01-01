@@ -11,6 +11,8 @@ last_reviewed: 2026-06-29
 
 > Token engineering gets the same result for fewer, cheaper tokens — routing to the right model and trimming each call, without degrading output.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/ · CC BY 4.0
+
 Cost is now a first-order constraint on agentic coding, but the techniques that control it are scattered — model routing, effort budgets, prompt compression, caching discipline, token-efficient output, small-model offload, batch scheduling. Token engineering is the name for that cluster: the deliberate practice of spending fewer *expensive* tokens at the *wrong time*, while holding output quality fixed.
 
 It cuts across the site. The canonical treatment of each technique still lives in its home discipline — [context engineering](../context-engineering/index.md), [agent design](../patterns/agent-design/index.md), [tool engineering](../tool-engineering/index.md), [observability](../observability/index.md). This section owns the pages whose primary subject *is* token cost, and crosswalks the rest under one frame so you can navigate "how do I cut token spend without losing quality?" as a single topic.

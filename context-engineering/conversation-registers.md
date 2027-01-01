@@ -18,6 +18,8 @@ status: current
 
 > Conversation registers are four interaction modes — exploring, brainstorming, deciding, implementing — and switching register signals it is time to start a fresh context.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/conversation-registers/ · CC BY 4.0
+
 A conversation register is the intent behind how you talk to an LLM. It is independent of the topic you talk about. Chelsea Troy's DDD Europe 2026 talk on keeping the context window healthy names four registers, relayed by Martin Fowler as the idea he "hadn't thought about" ([Fowler, 2026](https://martinfowler.com/fragments/2026-06-16.html)). Two disciplines follow: name the register you are in, and when it changes, start a new conversation with fresh context ([Fowler, 2026](https://martinfowler.com/fragments/2026-06-16.html)).
 
 ## The four registers

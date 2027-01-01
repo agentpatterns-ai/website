@@ -18,6 +18,8 @@ maturity: emerging
 
 > An operational run records its own steps, dead ends, and decision into a notebook, with an index file the next agent discovers it by.
 
+Canonical web edition: https://agentpatterns.ai/workflows/notebook-documented-automation/ · CC BY 4.0
+
 Notebook-documented automation makes the agent produce a durable artifact as a side effect of doing the chore. The agent writes a plan into an executable notebook, waits for approval, then documents each command, its output, and how it read the result. An engineer at OpenAI describes the outcome: "The result is a notebook that documents the steps required to complete the task, along with the dead ends" ([OpenAI Developers](https://developers.openai.com/blog/automating-repetitive-work-at-openai-with-codex)). The failed paths are the part a conventional runbook throws away.
 
 It pays off under four conditions. The work has to recur. The record has to be curated rather than appended. The environment has to be stable enough that last quarter's dead end is still a dead end. A human has to read the decision notes, for a reason covered under [when this backfires](#when-this-backfires).

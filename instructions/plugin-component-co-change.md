@@ -21,6 +21,8 @@ maturity: emerging
 
 > Inside one plugin, a bundled script and the markdown describing it are two halves of one interface. Change one and the other misleads.
 
+Canonical web edition: https://agentpatterns.ai/instructions/plugin-component-co-change/ · CC BY 4.0
+
 Pair the edit when the markdown states how the script behaves: its flags, its output shape, the conditions for reaching for it. Where the markdown names only when to invoke and never restates the implementation, there is nothing to pair, and the better move is to keep it that way.
 
 ## What the co-change data shows

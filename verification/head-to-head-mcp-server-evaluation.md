@@ -19,6 +19,8 @@ maturity: adopted
 
 > Score competing MCP servers under one fixed agent configuration, then decide on consistency and cost, because a small eval rarely separates them on quality.
 
+Canonical web edition: https://agentpatterns.ai/verification/head-to-head-mcp-server-evaluation/ · CC BY 4.0
+
 Run this comparison under four conditions. Without them it burns hundreds of agent runs and returns a tie you could have assumed.
 
 - You run the workflow often enough that a per-run cost or duration gap compounds.

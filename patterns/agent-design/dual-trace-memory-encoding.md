@@ -18,6 +18,8 @@ maturity: emerging
 
 > Dual-trace memory encoding pairs each fact with a narrative scene of when it was learned, improving cross-session and temporal recall at no retrieval cost.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/dual-trace-memory-encoding/ · CC BY 4.0
+
 ## The encoding gap
 
 Most [agent memory systems](agent-memory-patterns.md) store facts as flat records: a sentence, an embedding, optionally a timestamp. The record answers what the fact is but erases when and where it was learned. Queries that depend on that context fail, because the signal was discarded at write time. Two examples: "has the rate limit changed since last quarter?" and "what was true before the refactor?"

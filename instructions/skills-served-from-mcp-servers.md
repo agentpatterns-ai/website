@@ -17,6 +17,8 @@ maturity: emerging
 
 > Skills served from an MCP server change when the server owner changes them, and headless Claude Code runs such as `claude -p` cannot load them.
 
+Canonical web edition: https://agentpatterns.ai/instructions/skills-served-from-mcp-servers/ · CC BY 4.0
+
 A skill served from an MCP server is a `SKILL.md` folder that Claude Code fetches from a connected server instead of reading it from disk. The 2.1.332 changelog added the route as a beta, and says skills from MCP servers "show as `server:skill` in the `/` menu; other skills keep their names" ([changelog](https://code.claude.com/docs/en/changelog#2-1-332)). The MCP reference gives the floor as "Claude Code v2.1.331 or later" ([Claude Code MCP docs](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers)). Take the route when you already own the server and the skill teaches its tools. Keep a procedure you need to pin, review, or run headless somewhere else.
 
 ## When this applies

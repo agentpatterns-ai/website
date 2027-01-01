@@ -19,6 +19,8 @@ maturity: emerging
 
 > Agent-tuned code search runs its own search loop and hands the calling agent file paths and line ranges instead of a browsable results page.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/agent-tuned-code-search/ · CC BY 4.0
+
 Agent-tuned code search is a retrieval tool whose output contract is written for a coding agent rather than a human reader. You give it a task in natural language. It runs its own search loop across a repository, then returns matching file paths and line ranges with a short note on what each one does ([Jarmak and Hartman, Sourcegraph](https://sourcegraph.com/blog/code-finder-fast-code-search-for-agents)). The calling agent reads a focused answer instead of spending turns opening files and backing out of dead ends.
 
 ## When this pays off

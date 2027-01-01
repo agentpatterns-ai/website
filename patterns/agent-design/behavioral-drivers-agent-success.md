@@ -21,6 +21,8 @@ maturity: emerging
 
 > Aggregate resolve rates conceal why agents fail. On the tasks no agent solves, the agent finds the right file and patches the wrong architectural layer.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/behavioral-drivers-agent-success/ · CC BY 4.0
+
 ## The resolve rate problem
 
 SWE-bench Verified gives each agent a single percentage. The best agents still fail more than 20% of tasks as of February 2026. The score hides a more useful signal: two agents with identical resolve rates can fail on almost separate sets of tasks, for different reasons.
@@ -110,7 +112,7 @@ Behavioral-pattern auditing and ensembling have diminishing returns in several c
 - Benchmark integrity: OpenAI retired SWE-bench Verified after finding 59.4% of audited problems had flawed tests, and METR observed reward-hacking in 30%+ of frontier-model runs ([OpenAI, 2026](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/); [Berkeley RDI, 2026](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/)). Treat the trajectory-derived findings as directional, not ground truth.
 - Low divergence: agents sharing an LLM with different prompts often have overlapping failure sets, so coverage gains are much smaller than the 60%-overlap example implies.
 
-Ambiguous requirements rest on limited evidence, from a controlled experiment on four small game applications rather than production code. The experiment varied requirement-smell density and scored functional correctness against a test suite ([On the Impact of Requirement Smells in LLM-Based Code Generation, arXiv:2609.29208](https://arxiv.org/abs/2609.29208)). The abstract reports that higher density was generally associated with lower correctness, but no correlation stayed statistically significant after correction for multiple comparisons. Requirements carrying no smells still produced faulty code too. The authors report limited statistical power and warn that non-significant results are not evidence of no effect. Read it as a reason to check the requirement text before auditing the agent, not as a measured effect size.
+Ambiguous requirements rest on limited evidence, from a controlled experiment on four small game applications rather than production code. The experiment varied [requirement-smell density](../../instructions/requirement-smell-density.md) and scored functional correctness against a test suite ([On the Impact of Requirement Smells in LLM-Based Code Generation, arXiv:2609.29208](https://arxiv.org/abs/2609.29208)). The abstract reports that higher density was generally associated with lower correctness, but no correlation stayed statistically significant after correction for multiple comparisons. Requirements carrying no smells still produced faulty code too. The authors report limited statistical power and warn that non-significant results are not evidence of no effect. Read it as a reason to check the requirement text before auditing the agent, not as a measured effect size.
 
 ## Key Takeaways
 

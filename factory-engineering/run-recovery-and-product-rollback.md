@@ -13,6 +13,8 @@ last_reviewed: 2026-11-06
 
 > Factory run recovery requires evidence of external effects before resumption and a separate compatibility decision before product rollback.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/run-recovery-and-product-rollback/ · CC BY 4.0
+
 Run recovery decides whether to continue interrupted delivery work when provider contracts and recorded effects establish a safe action. Use this workflow across systems with different retry rules, data formats, or owners. Its sequence is editorial synthesis of [AWS retry guidance](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/), [PostgreSQL rollback restrictions](https://www.postgresql.org/docs/18/pgupgrade.html#PGUPGRADE-NOTES), and [Microsoft compensation guidance](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction).
 
 ## Separate resumption and rollback decisions

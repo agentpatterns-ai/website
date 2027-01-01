@@ -16,6 +16,8 @@ maturity: established
 
 > When a new model clears a previously-uneconomic task, move the target and attempt more — but only if harness and review scale with the ambition.
 
+Canonical web edition: https://agentpatterns.ai/human/ambition-scaling/ · CC BY 4.0
+
 ## The boundary is an economic line
 
 Each developer carries an implicit delegation frontier: tasks on one side are "reasonable to hand to an agent", tasks on the other are "not yet". When [a model release](progressive-autonomy-model-evolution.md) moves the frontier, you spend the gain in two ways:

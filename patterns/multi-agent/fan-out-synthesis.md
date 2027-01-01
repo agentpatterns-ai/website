@@ -20,6 +20,8 @@ maturity: adopted
 
 > Fan-out spawns N independent agents on one problem, then a synthesis agent merges the strongest elements from each attempt into a single output.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/fan-out-synthesis/ · CC BY 4.0
+
 Learn it hands-on with the [Fan-Out and Synthesis guided lesson](https://learn.agentpatterns.ai/multi-agent/fan-out-and-synthesis/), which includes quizzes.
 
 !!! note "Also known as"

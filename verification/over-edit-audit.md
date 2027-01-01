@@ -16,6 +16,8 @@ maturity: emerging
 
 > An over-edit audit tests whether individual patch blocks are necessary; use passing reversions as review candidates when your validation covers the intended behavior.
 
+Canonical web edition: https://agentpatterns.ai/verification/over-edit-audit/ · CC BY 4.0
+
 An over-edit audit reverts each independently removable block of an agent patch and reruns a stated test suite. Delta Residue Attribution (DRA) adds trajectory replay to identify which step last wrote or deleted each block. Its necessity verdict is relative to that suite: passing after removal does not establish that the edit is unwanted ([Goel et al., sections 3.1–3.4](https://arxiv.org/abs/2611.34875v1)).
 
 ## Apply the audit to a resolved patch

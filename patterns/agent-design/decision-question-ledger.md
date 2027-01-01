@@ -15,6 +15,8 @@ maturity: emerging
 
 > A decision question ledger files each open choice as a numbered record with a default, so unaffected agent work continues while a person decides.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/decision-question-ledger/ · CC BY 4.0
+
 A decision question ledger is an append-only record of the choices an agent needs from a person. Each choice is a numbered thread with options and a recommended default. The agent carries on with work that does not depend on the answer.
 
 Use it when a loop runs across many sessions, the person answers late, and some tasks can proceed without the answer. The design comes from Session Master Kit, an open-source coordination kit whose paper is an experience report: "The results come from one developer, who is also the author of the kit and of this paper, and from four projects" ([Sliwko, arXiv:2612.39690v1](https://arxiv.org/abs/2612.39690v1)). It reports no comparison of work with and without the ledger.

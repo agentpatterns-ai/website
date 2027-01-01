@@ -18,6 +18,8 @@ maturity: established
 
 > Coding agents reach for deprecated APIs because pretraining-corpus frequency outweighs current docs; injecting current information narrows the gap but never closes it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/training-data-gravity/ · CC BY 4.0
+
 ## The pattern
 
 Coding agents ship stale code confidently — `GenerativeModel()` instead of the current `google-genai` client, `npx create-react-app` instead of Vite, an `aws s3api` flag retired two releases ago, a Pydantic v1 `@validator` inside a v2 project. The agent is not guessing. It is sampling from a prior where the old API has years of Stack Overflow answers and the replacement has a handful of release notes ([Microsoft for Developers, 'Competing Against Yourself', 2026](https://developer.microsoft.com/blog/competing-against-yourself)).

@@ -18,6 +18,8 @@ maturity: adopted
 
 > Declarative composition defines agents and their coordination as structured data, then wires them into workflows explicitly rather than through imperative code.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/declarative-multi-agent-composition/ · CC BY 4.0
+
 ## Why declarative
 
 Imperative multi-agent code tangles three things together: agent capabilities, coordination logic, and runtime behavior. When a workflow fails, you have to trace through code to tell a misconfigured agent from a wrong [handoff](agent-handoff-protocols.md) or a runtime error. Declarative specs separate these layers.

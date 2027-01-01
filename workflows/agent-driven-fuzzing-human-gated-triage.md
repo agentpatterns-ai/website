@@ -20,6 +20,8 @@ maturity: emerging
 
 > An agent can run the fuzz-harness and crash triage loop unattended, but a human still confirms every vulnerability verdict before it ships.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-driven-fuzzing-human-gated-triage/ · CC BY 4.0
+
 GitHub Security Lab's fuzzing taskflow takes a single C/C++ repository, writes AFL++ harnesses for it, fuzzes them, and sorts every crash into a labeled verdict, with no person watching each step ([GitHub Blog, 2026-09-24](https://github.blog/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/)). The README lists ten verdicts ([README, seclab-taskflows-fuzzing](https://github.com/GitHubSecurityLab/seclab-taskflows-fuzzing)). The README scopes it to projects that build with clang and AFL++ flags and warns that it runs LLM-chosen build commands directly on the host, so run it only in a disposable environment without elevated privileges ([README, seclab-taskflows-fuzzing](https://github.com/GitHubSecurityLab/seclab-taskflows-fuzzing)). The blog author adds the third condition: treat the verdicts as "a very well-prepared starting point for a human, not as final result" ([GitHub Blog](https://github.blog/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/)). So every crash labeled `vulnerability` needs a person to check the call chain before anyone reports it. Drop the sandbox and a prompt-injected repository can run whatever build command the model picks. Skip the human check and the OSS-Fuzz-Gen data says most crashes that reach a person will be false positives ([arXiv:2510.02185v1](https://arxiv.org/abs/2510.02185v1)).
 
 ## The harness-and-triage bottleneck
@@ -82,6 +84,7 @@ The taskflow's benchmark shows the spread of real outcomes. Across five reposito
 ## Related
 
 - [Coverage-Guided Agents for Fuzz Harness Generation](../verification/coverage-guided-fuzz-harness-generation.md) — the harness-authoring and coverage-feedback half of this same loop
+- [Timeout Oracle](../verification/timeout-oracles-agent-written-code.md) — how to check for hangs alongside crashes
 - [AI-Powered Vulnerability Triage](ai-powered-vulnerability-triage.md) — the same taskflow framework applied to static analysis instead of fuzzing
 - [Reproduce-Before-Report Verification Gate](../code-review/reproduce-before-report-verification-gate.md) — the general form of dropping any finding a verifier cannot reproduce
 - [Agent-Laundered Bug Reports](../patterns/anti-patterns/agent-laundered-bug-reports.md) — the failure mode the human reachability check prevents

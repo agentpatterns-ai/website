@@ -18,6 +18,8 @@ status: current
 
 > Under `--trust-workspace false` and in an untrusted VS Code folder, a repository's settings cannot disable your hooks or toggle plugins.
 
+Canonical web edition: https://agentpatterns.ai/security/untrusted-workspace-settings-boundary/ · CC BY 4.0
+
 Claude Code 2.1.323 (November 12, 2026) changed this for two conditions: "self-hosted runners under `--trust-workspace false` and VS Code sessions in an untrusted folder: the repository's settings can no longer disable your hooks or turn plugins on or off" ([changelog 2.1.323](https://code.claude.com/docs/en/changelog#2-1-323)). Release 2.1.326 (November 16, 2026) widened the runner rule to "ignore more repository settings; set such values in user or managed settings" ([changelog 2.1.326](https://code.claude.com/docs/en/changelog#2-1-326)). Neither entry lists the settings. This page covers the members the docs name, and it is not the full list.
 
 ## What the docs name as ignored

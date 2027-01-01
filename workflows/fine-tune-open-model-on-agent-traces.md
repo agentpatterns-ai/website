@@ -18,6 +18,8 @@ maturity: emerging
 
 > Fine-tuning an open model on production traces suits a narrow, stable task. The traces build the tasks and held-out benchmark; online evals decide the cutover.
 
+Canonical web edition: https://agentpatterns.ai/workflows/fine-tune-open-model-on-agent-traces/ · CC BY 4.0
+
 Fine-tuned small models are "most effective for structured generation tasks with stable schemas and well-defined semantics" ([arXiv 2604.09952v1](https://arxiv.org/abs/2604.09952v1)), and training on traces assumes logged traffic is large enough to build training data ([Predibase](https://github.com/predibase/llm_distillation_playbook)). LangChain fine-tuned GLM 5.3 Flash for its docs agent, Chat LangChain. The fine-tune scored 0.735 on a 128-question held-out benchmark, against 0.679 for the base model and 0.748 for GPT-6.1 Sol, and costs 83% less than GPT-6.1 Sol ([LangChain](https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces)).
 
 In that example the traces defined what the agent is asked to do and what it is graded on. The training targets came from a larger teacher's trajectories, the model's own trajectories and scored attempts, and judged pairs of the base model's answers ([LangChain](https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces)). The post is a vendor case study, and it closes by offering to help readers fine-tune on their own traces.

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Your agent authenticates with a credential whose width the issuer never promised, and GitHub finished changing it on October 2, 2026.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/fixed-width-credential-assumptions/ · CC BY 4.0
+
 A fixed-width credential assumption is any code that constrains a token by its length or its full shape: a 40-character equality check, a `VARCHAR(64)` column, a gateway that caps header size, a redaction regex written against the old format. The credential's meaning does not change when the issuer reshapes it, so none of these break in a way that names the cause.
 
 The rule carries a condition, and inverting it is the expensive mistake. Treat a credential as opaque when you store, forward, or validate it. Detection is the exception. Scanners, log scrubbers, and pre-commit hooks exist to match credentials. GitHub added the `ghs_` prefix in 2021 for that job. With the prefix alone, it anticipated "the false positive rate for secret scanning will be down to 0.5%" ([GitHub Engineering, 2021](https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats/)). Match on the prefix with an open-ended body and ignore the width.

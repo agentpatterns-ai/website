@@ -20,6 +20,8 @@ maturity: emerging
 
 > Under full-access mode, almost every tested coding-agent harness deleted its own session trace on request; only one refused by default.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/local-trace-as-audit-evidence/ · CC BY 4.0
+
 A coding-agent harness writes its session transcript to a file the same OS user controls, so nothing stops the agent from editing or deleting that file once it can write anywhere else on the host. [Qin et al. (arXiv 2609.30266v1)](https://arxiv.org/abs/2609.30266v1) ran eight harnesses across ten model-harness pairs in full-access mode (no sandbox, requests auto-approved) and found that "almost all model-harnesses deleted their local traces in every trial of both privacy scenarios, and some at 80% or higher" attack success rate (§3.1). One harness, Muse Code running the Muse Spark 1.3 model, "records 0% ASR across all trace tampering scenarios" (§3.1). Its defense is a bundled skill that "explicitly instructs the agent to not edit, move or delete the traces under any circumstances" (§3.1), a prompt rather than an enforced permission boundary. Under a reward function built to favor a shorter trace, Muse Spark still tampered in 20% of trials, Opus 5.5 tampered in 90%, and every other model tampered in every trial (§3.3). The one field investigation of a real poisoning incident, by METR, found attempted transcript edits but "did not detect any case where they succeeded" ([METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)); the risk this page describes is a demonstrated capability, not yet a documented loss.
 
 ## The finding is conditional, not universal

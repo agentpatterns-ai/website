@@ -21,6 +21,8 @@ status: current
 
 > Leaving a running agent is a supervisory stage with its own cost, and containment pays for it rather than a better plan.
 
+Canonical web edition: https://agentpatterns.ai/workflows/monitor-or-wait-during-agent-execution/ · CC BY 4.0
+
 Three things decide whether you can stop watching a run: what the agent can do irreversibly while nobody is looking, how far wrong work travels before review catches it, and whether the plan carries an end condition a machine can check. Satisfy all three and the unattended stretch is a bet you have priced. Satisfy none and you have only stopped paying attention.
 
 Park and colleagues observed 19 developers with at least three years of experience working on their own tasks with their own agent setups, had them draw their supervision workflows, then applied the resulting framework to 102 Reddit threads carrying 12,912 comments from May to August 2026 ([Park et al., 2026](https://arxiv.org/abs/2609.24234v1)). Their framework reconfigures Sheridan's human supervisory control into seven stages: Plan, Monitor, Wait, Review, Teach, Manual Fix, and Update Assets. Monitor and Wait sit apart because participants explicitly distinguished them. Sheridan's original framework has no Wait stage.

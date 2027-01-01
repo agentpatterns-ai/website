@@ -20,6 +20,8 @@ maturity: emerging
 
 > The decoding harness is an attack surface: injected control tokens can empty reasoning while calls still fire, and some serving parsers drop calls before authorization.
 
+Canonical web edition: https://agentpatterns.ai/security/decoding-harness-attack-surface/ · CC BY 4.0
+
 The code that renders your chat template and parses your tool calls decides security outcomes the model card never mentions. Usama, Nisa and Jung measured both halves on the released gpt-oss-20b under its published tool sandbox, used Gemma as a second target for the parser half, and concluded that "agent safety is a model-times-harness property, and the reasoning channel and the tool-call parser are security-relevant surfaces that deserve to be treated as such" ([Usama et al., 2026, §10](https://arxiv.org/abs/2609.27542v1)). Treat a reasoning-trace monitor as an input-dependent control, and put the blocking check on the tool call. That check sees only the calls your serving parser delivers.
 
 ## When this reaches you

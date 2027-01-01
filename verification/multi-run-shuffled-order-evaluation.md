@@ -19,6 +19,8 @@ maturity: emerging
 
 > A self-improving agent's reported gain is only believable after several runs under shuffled task orders, with the spread reported next to the mean.
 
+Canonical web edition: https://agentpatterns.ai/verification/multi-run-shuffled-order-evaluation/ · CC BY 4.0
+
 ## When this applies
 
 The protocol has purchase under one condition: the agent writes something back between tasks and reads it on later tasks. Textual memory banks, distilled workflow libraries, and any harness that appends to an instruction file mid-stream all qualify. A stateless agent that starts each task from a fixed prompt cannot be affected by task order, and the extra runs buy nothing there beyond the sampling spread that [seed-variance reporting](seed-variance-reporting.md) already covers.

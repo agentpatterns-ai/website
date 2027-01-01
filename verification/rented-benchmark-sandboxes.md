@@ -20,6 +20,8 @@ maturity: emerging
 
 > Renting one sandbox per benchmark trial buys concurrency at a published price and leaves the machine itself unpinned.
 
+Canonical web edition: https://agentpatterns.ai/verification/rented-benchmark-sandboxes/ · CC BY 4.0
+
 Rent per-trial sandboxes when serial wall-clock is what blocks the decision, and only after you have pinned what the provider does not. Terminal-Bench 2.0 holds 89 tasks. Its authors ran each supported model and agent combination "at least five times, resulting in a total of 32,155 trials", on Daytona, at "between 32 and 100 containers in parallel"; most trials finish inside 20 minutes and some run for two hours ([Merrill and others, 2026](https://arxiv.org/abs/2601.11868v1)). No single machine absorbs that shape overnight.
 
 ## Conditions that make renting worth it

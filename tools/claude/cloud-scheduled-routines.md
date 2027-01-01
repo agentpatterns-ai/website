@@ -14,6 +14,8 @@ status: current
 
 > Cloud-scheduled Routines run on Anthropic infrastructure — trade working-tree fidelity and mid-run permission gates for uptime continuity.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/cloud-scheduled-routines/ · CC BY 4.0
+
 A [Routine](https://code.claude.com/docs/en/routines) is a saved Claude Code configuration — prompt, repos, connectors, environment — that executes on Anthropic-managed cloud infrastructure on a schedule, API call, or GitHub event. It is the cloud counterpart to in-session `/loop` and `CronCreate` ([Session Scheduling](session-scheduling.md)) and to local [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks). The deployment choice is a clean trade: cloud fixes host-uptime and env-drift failures but breaks working-tree fidelity, the permission gate, and sub-hour cadence.
 
 ## The decision axis

@@ -18,6 +18,8 @@ maturity: established
 
 > Scheduled background agents that scan for architectural violations, documentation drift, and tech debt, producing targeted refactoring PRs for human review.
 
+Canonical web edition: https://agentpatterns.ai/workflows/entropy-reduction-agents/ · CC BY 4.0
+
 Learn it hands-on with the [Garbage-Collecting Entropy guided lesson](https://learn.agentpatterns.ai/workflows/garbage-collecting-entropy/), which includes quizzes.
 
 ## The problem: silent decay

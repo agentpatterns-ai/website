@@ -18,6 +18,8 @@ maturity: emerging
 
 > After a detected prompt injection, clearing the chat leaves changes in place. Audit the state when the run's work is worth keeping.
 
+Canonical web edition: https://agentpatterns.ai/security/post-injection-persistent-state-audit/ · CC BY 4.0
+
 A persistence audit runs between detecting an injection and rerunning the task. It compares the user's state with a snapshot taken before the task, traces each change to the call that made it, and handles the suspect ones ([Hossain and Shayoni, 2026, §4](https://arxiv.org/abs/2612.31782v1)).
 
 Run it when the run made legitimate changes you want to keep. If redoing the work is cheap, restore the snapshot or discard the sandbox instead. Restore leaves less harm: 30% of successful attacks against 38% for the audit, on one model, against attacks that plan for recovery ([§5](https://arxiv.org/abs/2612.31782v1)).

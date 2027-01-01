@@ -17,6 +17,8 @@ status: current
 
 > Run Cursor cloud agents in your own infrastructure — inference stays in Cursor's cloud, tool execution runs locally.
 
+Canonical web edition: https://agentpatterns.ai/tools/cursor/self-hosted-cloud-agents/ · CC BY 4.0
+
 Cursor [announced self-hosted cloud agents on March 25, 2026](https://cursor.com/changelog). The feature "moves Cloud Agent tool execution to a machine you manage", while "Cursor runs the agent loop, inference, and planning" ([Cursor docs](https://cursor.com/docs/cloud-agent/self-hosted)). It suits teams that need the agent to reach internal resources, or that need particular hardware. Read the next section before you reach for it as a data-residency control, because it is a weaker one than the name suggests.
 
 This is distinct from bring-your-own-key (BYOK) patterns. BYOK addresses model API access and its [token visibility](../../observability/byok-model-token-visibility.md). Self-hosted agents address where tool calls execute and where code artifacts reside.

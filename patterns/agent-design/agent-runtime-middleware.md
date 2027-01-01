@@ -19,6 +19,8 @@ maturity: established
 
 > Runtime middleware composes cross-cutting concerns — retry, redaction, cost caps, observability — as ordered pre/post handlers around every model and tool call.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-runtime-middleware/ · CC BY 4.0
+
 Agent runtime middleware is a chain of pre- and post-handlers that intercepts every model invocation and tool call. Pre-handlers run in declared order before the call. Post-handlers run in reverse order after, so wrappers unwind cleanly. Google Genkit and LangChain both ship the pattern with the same shape ([Genkit announcement](https://developers.googleblog.com/announcing-genkit-middleware-intercept-extend-and-harden-your-agentic-apps/); [LangChain agent middleware](https://blog.langchain.com/agent-middleware/)).
 
 ## Pipeline shape

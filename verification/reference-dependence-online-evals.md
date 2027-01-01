@@ -19,6 +19,8 @@ maturity: emerging
 
 > Reference-dependent evaluators need an expected answer, which production traces usually lack; reference-free judges need calibration on the tasks they score.
 
+Canonical web edition: https://agentpatterns.ai/verification/reference-dependence-online-evals/ · CC BY 4.0
+
 Reference dependence means an evaluator requires an expected answer to score a run. LangChain says production traces usually lack reference outputs. Its guidance on reusing offline evaluators online therefore requires evaluators that work without those outputs ([LangChain](https://www.langchain.com/blog/common-questions-about-agent-evals)). The constraint is the available input: a reference-dependent evaluator cannot score an unlabeled trace until you supply its expected answer. Sort evaluators by their required inputs before choosing a production monitor.
 
 ## Conditions for comparing evaluation lanes

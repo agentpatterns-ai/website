@@ -18,6 +18,8 @@ maturity: adopted
 
 > Consolidate multiple file writes into a single bash script execution to reduce per-call overhead, token consumption, and sequential latency.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/batch-file-operations/ · CC BY 4.0
+
 ## The problem with sequential edits
 
 When an agent modifies multiple files one at a time, each edit adds overhead: tool-call validation, context switching, and network round-trips. For a task that modifies 20 files, that overhead multiplies by 20. The per-call cost is small on its own, but it compounds across large refactors, code generation, or configuration changes.

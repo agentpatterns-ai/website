@@ -18,6 +18,8 @@ last_reviewed: 2026-05-27
 
 > Autonomous research loops are agent architectures that run unsupervised — modifying artifacts, measuring results, and iterating — with built-in termination, grounding, and control mechanisms that prevent runaway cost and hallucination drift.
 
+Canonical web edition: https://agentpatterns.ai/training/foundations/autonomous-research-loops/ · CC BY 4.0
+
 Autonomous research agents run unsupervised for extended periods: modifying artifacts, measuring results, deciding next steps, and repeating. The engineering challenge is not making them run — it is making them stop appropriately, stay grounded, and produce trustworthy output. This module covers two variants of the pattern and the shared infrastructure that makes both reliable.
 
 ---

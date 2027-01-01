@@ -18,6 +18,8 @@ maturity: established
 
 > Vendor-operated MCP servers expose live documentation to coding agents — preventing deprecated-API generation when SDK churn outruns model retraining.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/documentation-grounding-mcp-servers/ · CC BY 4.0
+
 Learn it hands-on: [Data, Just in Time](https://learn.agentpatterns.ai/mcp-server-design/data-just-in-time/) — guided lesson with quizzes.
 
 ## When this pattern applies

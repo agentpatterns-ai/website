@@ -16,6 +16,8 @@ maturity: established
 
 > For non-trivial tasks, have the agent describe the system, correct its understanding, and co-design a written plan before it writes code — never the reverse.
 
+Canonical web edition: https://agentpatterns.ai/workflows/plan-first-loop/ · CC BY 4.0
+
 Learn it hands-on with the [Plan Before Code lesson](https://learn.agentpatterns.ai/workflows/plan-before-code/) — a guided lesson with quizzes.
 
 ## Why implementation-first fails

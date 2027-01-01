@@ -16,6 +16,8 @@ maturity: emerging
 
 > Run untrusted agent- or LLM-generated HTML in the browser by composing a sandboxed iframe, an immutable meta CSP, and a MessageChannel-scoped parent API.
 
+Canonical web edition: https://agentpatterns.ai/security/browser-sandbox-agent-generated-html/ · CC BY 4.0
+
 ## When this pattern fits
 
 The pattern fits when a coding agent emits a runnable HTML+JS artifact for execution inside an already-authenticated parent app, and all four hold:

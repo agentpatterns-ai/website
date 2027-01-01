@@ -21,6 +21,8 @@ maturity: established
 
 > A reference oracle generates per-unit expected outputs to split monolithic tasks into independently verifiable subtasks.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/oracle-task-decomposition/ · CC BY 4.0
+
 ## The monolith bottleneck
 
 Parallelization is easy when tasks are naturally independent. Many real engineering tasks are not. Take a single end-to-end integration test that needs the whole system to compile and run. It is a sequential bottleneck: no agent can verify its work until every contribution is assembled.

@@ -17,6 +17,8 @@ maturity: adopted
 
 > A local model is viable for coding only when RAM, model size, context length, and tool-calling reliability all clear the task's bar.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/local-model-viability-for-coding/ · CC BY 4.0
+
 Run a local model for coding when three conditions hold at once: you have enough unified memory to fit the model plus its context, the task is small and well defined, and a privacy or offline requirement justifies the setup cost. Miss any one and a hosted frontier model is the better default. Local models became usable for some agentic coding in 2026, but the honest practitioner verdict is "hit and miss" and "not ready for a plug-and-play experience" ([Böckeler, Thoughtworks](https://martinfowler.com/articles/exploring-gen-ai/local-models-for-coding-experiences.html)).
 
 Treat viability as a funnel, not a yes or no. A setup has to clear every stage in order: fit in RAM, respond at a bearable speed, call tools without stalling, produce functionally correct code, hold up across a longer conversation, and only then handle a larger task ([Böckeler](https://martinfowler.com/articles/exploring-gen-ai/local-models-for-coding-experiences.html)).

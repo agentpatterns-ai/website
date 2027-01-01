@@ -16,6 +16,8 @@ maturity: emerging
 
 > When your controller re-reads state after writing a handoff note, label that later read and say it is more recent.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/stale-handoff-newer-read-cue/ · CC BY 4.0
+
 A stale-state handoff passes on a recorded status that may no longer be true when the receiving agent acts. An example is a note marking a flight as canceled when the airline may have since reinstated it. The controller (the code or agent that hands off) looks the status up and adds the result to the receiver's history.
 
 The evidence for these cues is one preprint by two independent researchers, on simulated tasks with one binary decision each ([Yadav and Agnihotri, arXiv:2612.45789v1 §8](https://arxiv.org/abs/2612.45789v1)). The code repository the paper names returned HTTP 404 on 2027-01-01, so no number here was checked against it.

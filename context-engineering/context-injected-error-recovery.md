@@ -19,6 +19,8 @@ maturity: emerging
 
 > When a tool call fails, inject structured error context (the error, prior attempts, and recovery suggestions) into the next inference call to prevent retry loops.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-injected-error-recovery/ · CC BY 4.0
+
 ## The problem: blind retries
 
 When a tool call returns an error, most agent harnesses pass only the raw error message back to the model ([Bui, 2026 §2.3.5](https://arxiv.org/abs/2603.05344)). The model retries with little extra information, and often repeats the same approach. After several identical failures, the agent enters a retry loop that consumes context window and tokens without progress.

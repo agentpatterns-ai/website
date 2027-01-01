@@ -19,6 +19,8 @@ maturity: emerging
 
 > Personalized agent skills pay off only where a developer's history holds several sessions relevant to the task at hand.
 
+Canonical web edition: https://agentpatterns.ai/instructions/personalized-vs-generic-agent-skills/ · CC BY 4.0
+
 A personalized skill file distills one developer's recurring preferences from their past agent sessions into reusable guidance. A replay study measured what that buys. Across 42 held-out test sessions from 13 developers, personalized skills scored 65.99 on a 100-point rubric against a 65.02 no-skill baseline. A single skill file pooled from all 13 developers scored 68.80 ([Huang, Du and Lan, arXiv:2608.10319v1](https://arxiv.org/abs/2608.10319v1)). Handing a developer a random colleague's skill file instead scored 65.94, a gain of +0.92 against the personalized file's +0.97.
 
 ## When personalization pays

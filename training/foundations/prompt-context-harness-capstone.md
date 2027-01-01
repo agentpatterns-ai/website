@@ -15,6 +15,8 @@ last_reviewed: 2026-05-27
 
 > Prompt engineering, context engineering, harness engineering, and tool engineering are not independent skills -- they multiply, and weakness in any one caps the value of the other three.
 
+Canonical web edition: https://agentpatterns.ai/training/foundations/prompt-context-harness-capstone/ · CC BY 4.0
+
 Agent output quality is a product, not a sum. Each of the four disciplines -- prompt engineering, [context engineering](../../context-engineering/context-engineering.md), tool engineering, and harness engineering -- acts as a multiplier. A zero in any factor zeros the result, regardless of investment in the others. The implication: diagnosing which factor is the bottleneck matters more than improving any single factor in isolation.
 
 ---

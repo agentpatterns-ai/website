@@ -18,6 +18,8 @@ maturity: adopted
 
 > Skeleton projects scaffold agent-driven development with battle-tested repository templates instead of structure built from scratch.
 
+Canonical web edition: https://agentpatterns.ai/workflows/skeleton-projects-as-scaffolding/ · CC BY 4.0
+
 Skeleton projects are existing repository templates that the community maintains and runs in production. Agents can clone one and adapt it as a structural starting point. Rather than prompting an agent to build the project layout, dependency management, and testing patterns from scratch, you hand it a working foundation and tell it to adapt that foundation to your needs.
 
 ## Why scaffolding matters for agents

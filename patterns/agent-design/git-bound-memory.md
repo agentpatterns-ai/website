@@ -18,6 +18,8 @@ maturity: emerging
 
 > Git-bound memory stores agent decision history in version control, inheriting ground truth, freshness, and verification from commits, merges, and review.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/git-bound-memory/ · CC BY 4.0
+
 Git-bound memory records the reasoning behind agent-made changes inside the repository's version control rather than in a separate store. It works when a team already captures agent sessions and links each to the commit it produced. Given that link, commits, merges, and code review supply the ground truth, freshness, and verification that tiered stores, memory graphs, and compiled wikis have to reconstruct with their own machinery ([Guo, 2026](https://arxiv.org/abs/2607.14390)). Without session capture there is nothing to bind, so the approach depends on that discipline before anything else — the paper states plainly that the binding constraint is capture, not ranking.
 
 ## When it applies

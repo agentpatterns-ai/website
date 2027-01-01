@@ -19,6 +19,8 @@ maturity: established
 
 > A two-surface UX pattern: an Editor for tactical edits and a Manager for dispatching and monitoring parallel agents. The pattern matters once concurrency exceeds one.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/editor-manager-surface-separation/ · CC BY 4.0
+
 The editor-and-manager pattern splits an agent IDE into two surfaces — an Editor View coupled to cursor and buffer for inline edits, and a Manager Surface (dashboard, agents window, or mission control) for dispatching and monitoring autonomous agents running in parallel. Four major dev tools converged on this shape between October 2025 and May 2026: Google Antigravity ([Google I/O 2026](https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/)), Cursor 3 (Agents Window replaced Composer, [Cursor 3 Agents Window](../../tools/cursor/agents-window.md)), GitHub Copilot ([inline agent mode](../../tools/copilot/agent-mode.md#inline-agent-mode-jetbrains) + [Mission Control](../../tools/copilot/agent-mission-control.md)), and Claude Code (`claude agents`, [Claude Code agent view](https://code.claude.com/docs/en/agent-view)).
 
 ## When this pattern applies

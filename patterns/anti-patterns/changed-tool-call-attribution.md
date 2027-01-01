@@ -19,6 +19,8 @@ maturity: emerging
 
 > A hop between the model and shell can rewrite a correct command while the trajectory holds only the sent text.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/changed-tool-call-attribution/ · CC BY 4.0
+
 A command passed to a non-interactive shell as one argument arrives as written: on Linux, Yang et al. recorded no change across "all 1,779 calls of 4 harnesses, 4,012 calls of 9 developers, and 161,214 held-out Codex calls" ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)). Calls change where something handles the text first: a Windows host wrapper, a layer typing into an interactive shell, a harness that splits and rejoins commands, or `/bin/sh` resolving to dash ([arXiv:2610.04375v1](https://arxiv.org/abs/2610.04375v1)).
 
 ## How rewritten commands cause model misattribution

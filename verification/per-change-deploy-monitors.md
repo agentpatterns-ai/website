@@ -20,6 +20,8 @@ maturity: emerging
 
 > A deploy monitor attached to one pull request reports change health per environment, and hands off the fix instead of merging or rolling back.
 
+Canonical web edition: https://agentpatterns.ai/verification/per-change-deploy-monitors/ · CC BY 4.0
+
 A per-change deploy monitor reads one pull request's diff and writes down the checks it will run against that change. It then watches the change through each deploy and reports a verdict per environment. Cursor shipped this shape on 2026-09-23: "Rollouts attaches a monitor to every pull request and watches the change as it deploys, reporting change health per environment: verified healthy, regression detected, or inconclusive" ([Cursor changelog](https://cursor.com/changelog/rollouts-and-security-reviewer)). Then it stops. "Rollouts does not merge or roll back on its own today", and the escalation is a revert PR for review or a handoff to a coding agent.
 
 Verdicts land per environment, "so a change can be verified in staging and still flagged in production" ([Cursor changelog](https://cursor.com/changelog/rollouts-and-security-reviewer)). Inside each one, "inconclusive" is where the monitor puts the runs it cannot decide instead of rounding them up to healthy, and that row is what keeps the other two worth reading.

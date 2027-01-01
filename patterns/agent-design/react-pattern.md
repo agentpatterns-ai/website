@@ -19,6 +19,8 @@ maturity: established
 
 > ReAct interleaves thought, tool call, and observation each step — re-conditioning the next thought on real evidence, not the model's prior generation.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/react-pattern/ · CC BY 4.0
+
 ## When ReAct pays back
 
 Reach for ReAct when the next action depends on what the previous tool call returned, and a fresh inference step costs less than an unverified next reasoning step. Skip it when the action sequence is predictable enough to plan upfront — see [when this backfires](#when-this-backfires). The pattern is canonically associated with Yao et al., 2022 ([arXiv:2210.03629](https://arxiv.org/abs/2210.03629)).

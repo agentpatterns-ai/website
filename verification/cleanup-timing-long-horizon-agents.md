@@ -16,6 +16,8 @@ maturity: emerging
 
 > Cleanup at natural breakpoints in an agent run cut code slop more than one final pass, for the two weaker models in a 42-task study.
 
+Canonical web edition: https://agentpatterns.ai/verification/cleanup-timing-long-horizon-agents/ · CC BY 4.0
+
 In one study of 2,268 runs, the timing of a cleanup sub-agent inside a long agent run changed how much code slop the run left behind. "A single final cleanup pass barely reduces slop", while cleanup during the run reduced it ([Gandhi et al., arXiv:2612.01914v1](https://arxiv.org/abs/2612.01914v1)). The gain came from two of the three models tested. Claude Sonnet 4.6 got no slop reduction, and its strict resolve rate fell from 22.2% to 16.7% under breakpoint-triggered cleanup (Table 3). The authors say they "do not study cleanup as a solution to slop."
 
 ## What the study measured

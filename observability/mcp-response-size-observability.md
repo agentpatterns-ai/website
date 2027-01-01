@@ -15,6 +15,8 @@ maturity: emerging
 
 > MCP response-size observability records the size of tool responses to show which tools are likely to use the most agent context.
 
+Canonical web edition: https://agentpatterns.ai/observability/mcp-response-size-observability/ · CC BY 4.0
+
 The size ranks tools usefully for text results. It is a proxy for tokens, and the client can shorten, save to a file, or defer what the server sent. It pays off when your server has enough tools and traffic that calling each one by hand no longer answers the question.
 
 ## Where to measure

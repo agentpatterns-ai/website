@@ -15,6 +15,8 @@ maturity: emerging
 
 > Count model calls and minutes in each agent turn, group turns by prompt type, then check whether extra work bought results you liked.
 
+Canonical web edition: https://agentpatterns.ai/observability/per-turn-effort-by-prompt-type/ · CC BY 4.0
+
 Per-turn effort by prompt type is the model calls and minutes each kind of message triggers in your session traces. A turn runs from your message to the end of the agent's response. Group turns by what the message asked for, then compare each group's work with how you felt about the result. A long turn is a cost to check. It does not show that the result is good.
 
 The worked case below is one person on one project. Use it as a template for your own traces, and do not treat its numbers as a rule.

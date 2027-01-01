@@ -19,6 +19,8 @@ maturity: emerging
 
 > Behavioral trace retrieval reads candidate trajectories against a question; LangChain built AI Search for ad hoc questions that lack a reliable lexical tell.
 
+Canonical web edition: https://agentpatterns.ai/verification/behavioral-trace-retrieval/ · CC BY 4.0
+
 LangChain motivates AI Search with a claim that successful and merely claimed work can yield similar trace embeddings. Its post gives no retrieval benchmark for that example ([source](https://www.langchain.com/blog/agent-traces-ai-search-langsmith)).
 
 ## When this applies

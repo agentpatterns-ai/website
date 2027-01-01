@@ -17,6 +17,8 @@ maturity: adopted
 
 > The author-to-reviewer role inversion makes reviewing, not writing, the top developer activity — so staff and measure review capacity as the binding team constraint.
 
+Canonical web edition: https://agentpatterns.ai/human/author-to-reviewer-role-inversion/ · CC BY 4.0
+
 The author-to-reviewer role inversion is the shift, at team scale, of the dominant developer activity from writing code to reviewing it. It is a staffing and measurement problem, not a per-pull-request one. When agents produce most of the code, the scarce resource a team must hire, allocate, and measure around becomes review judgment, not authoring throughput.
 
 ## The inversion in the numbers

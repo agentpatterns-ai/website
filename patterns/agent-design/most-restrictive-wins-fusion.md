@@ -18,6 +18,8 @@ maturity: established
 
 > Fuse parallel agent-control returns by picking the strongest restriction (`deny > defer > ask > allow`) so a single deny anywhere blocks the call.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/most-restrictive-wins-fusion/ · CC BY 4.0
+
 Most-restrictive-wins is the merge function for parallel agent-control decisions. Several `PreToolUse` hooks, a permission classifier, and settings-scope rules can evaluate one tool call at once. The harness picks the strongest restriction across the set. The Claude Agent SDK documents the ordering explicitly: *"When multiple hooks or permission rules apply, `deny` takes priority over `defer`, which takes priority over `ask`, which takes priority over `allow`. If any hook returns `deny`, the operation is blocked regardless of other hooks."* ([SDK hooks reference](https://code.claude.com/docs/en/agent-sdk/hooks#outputs))
 
 The teaching is the merge itself: it lets each input be authored independently.

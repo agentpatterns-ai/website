@@ -18,6 +18,8 @@ maturity: emerging
 
 > A harness ships security controls to a whole fleet in one install, but only declarative, boundary-local, conflict-free controls survive the trip.
 
+Canonical web edition: https://agentpatterns.ai/security/harness-distributed-security-controls/ · CC BY 4.0
+
 Harness distribution works for a narrow class of control. A control survives the trip when you can express it as a versioned artifact, place it at a boundary the harness owns, and run it beside its neighbors without conflict. SHarD, a distributable harness built on the Pi agent, embedded OS sandboxing, skill scanning, and tool restriction and shipped all three in a single install command ([arXiv:2607.25890](https://arxiv.org/abs/2607.25890v1)). Its composite score rose from 52.3% to 78.3% on a 23-test suite derived from the [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/), with no regression in any category. Indirect prompt injection defense did not make the trip.
 
 ## What distributes and what does not

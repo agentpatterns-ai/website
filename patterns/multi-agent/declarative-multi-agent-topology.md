@@ -19,6 +19,8 @@ maturity: emerging
 
 > Encode an entire agent graph in one declarative file a compiler targets to any framework, making the topology auditable, portable, and reusable across runtimes.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/declarative-multi-agent-topology/ · CC BY 4.0
+
 ## The problem
 
 Multi-agent systems built imperatively scatter orchestration logic across framework-specific code. Relationships between agents stay implicit. Switching frameworks means rewriting [coordination logic](multi-agent-topology-taxonomy.md), not just adapting configs. The topology is not a reviewable artifact. It emerges from the code instead.
@@ -132,6 +134,7 @@ Running the compiler against this file emits platform-specific configs for each 
 ## Related
 
 - [Declarative Multi-Agent Composition](declarative-multi-agent-composition.md) — define agents and workflows as structured data within a single framework
+- [Swarm Skills](../../standards/swarm-skills-spec.md) — multi-agent roles and workflows in a portable skill
 - [Multi-Agent Topology Taxonomy](multi-agent-topology-taxonomy.md) — choosing between centralized, decentralized, and hybrid topologies
 - [Portable Agent Definitions](../../standards/portable-agent-definitions.md) — packaging individual agent identity as a portable, version-controlled artifact
 - [Agent Handoff Protocols](agent-handoff-protocols.md) — typed contracts between pipeline stages that flows enforce

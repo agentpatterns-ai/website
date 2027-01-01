@@ -19,6 +19,8 @@ maturity: emerging
 
 > Pass-only grading gave 1,136 agent runs one label, and a process score separated 122 of them as weak successes.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/pass-only-grading-lucky-pass/ · CC BY 4.0
+
 A Lucky Pass is a run that produces a correct patch through a weak process. One study scored 1,136 passing OpenHands trajectories on SWE-bench Verified, each against a reference merged from other passing runs of the same task. The fixed thresholds yield "229 Ideal trajectories (20.2%), 785 Solid trajectories (69.1%), and 122 Lucky trajectories (10.7%)" ([Sahoo et al., 2026, §5.1](https://arxiv.org/abs/2605.12925v4)). A pass-only gate hands all 1,136 the same label, so the split sits outside what it can report.
 
 ## Read the process only under these conditions

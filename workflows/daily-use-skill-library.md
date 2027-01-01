@@ -16,6 +16,8 @@ maturity: established
 
 > A small library of purpose-built skills that encode your engineering process beats general instructions — each skill is a process gate that compensates for agent statelessness.
 
+Canonical web edition: https://agentpatterns.ai/workflows/daily-use-skill-library/ · CC BY 4.0
+
 ## The core problem: engineers with no memory
 
 AI agents have no persistent memory across sessions. Absent an explicit [agent-memory layer](../patterns/agent-design/agent-memory-patterns.md), they do not remember decisions made last week, patterns established last sprint, or the reasoning behind architectural choices. Each session starts cold.

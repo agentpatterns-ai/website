@@ -20,6 +20,8 @@ maturity: emerging
 
 > A frontier LLM emits AND/OR/NOT logical queries against an inverted index — matching hybrid retrieval at scale and 41× lower indexing cost.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/llm-driven-logical-retrieval/ · CC BY 4.0
+
 ## When this pattern applies
 
 LogicalRAG only pays off under all four conditions:

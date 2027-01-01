@@ -18,6 +18,8 @@ maturity: established
 
 > Combine automated LLM rubric scoring with targeted human review to evaluate multi-agent output at scale without sacrificing quality on edge cases.
 
+Canonical web edition: https://agentpatterns.ai/workflows/llm-as-judge-evaluation/ · CC BY 4.0
+
 Related lesson: [Define "Done" First](https://learn.agentpatterns.ai/workflows/define-done-first/) — this concept features in a hands-on lesson with quizzes.
 
 ## The problem

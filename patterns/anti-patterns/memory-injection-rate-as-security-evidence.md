@@ -20,6 +20,8 @@ maturity: emerging
 
 > Injection rate and execution rate move independently, so a memory defense can cut one to near zero and leave the other unchanged.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/memory-injection-rate-as-security-evidence/ · CC BY 4.0
+
 This holds where the store outlives the session and the agent can act on the world. If memory is session-scoped, or every write lands through review, the two stages collapse and injection rate is the whole risk. Otherwise a control that wins at its own layer proves nothing about the exposure.
 
 ## The two numbers that disagree

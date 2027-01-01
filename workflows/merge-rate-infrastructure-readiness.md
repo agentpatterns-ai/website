@@ -18,6 +18,8 @@ maturity: emerging
 
 > When merge rate outgrows what source control, builds, and CI were sized for, the binding constraint moves from writing code to that infrastructure.
 
+Canonical web edition: https://agentpatterns.ai/workflows/merge-rate-infrastructure-readiness/ · CC BY 4.0
+
 The condition is a merge rate your chain was never sized for. Anthropic averaged around 2,500 code changes merged per day in May 2026 and over 30,000 per day by September, and states the consequence: "The bottleneck, now, is all of the developer infrastructure built for human scale: source control, builds, and CI" ([Anthropic, Redesigning source control](https://www.anthropic.com/research/redesigning-source-control)). Most teams are nowhere near that, and the same post is explicit about it: "While we don't expect many organizations to have these problems in the very near term, we suspect it won't be too long before others who use AI coding tools experience these same pressure points". Treat what follows as a readiness check against your own stack. It is not an argument for writing a version control system.
 
 ## Why source control is the stage that breaks

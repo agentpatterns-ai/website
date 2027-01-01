@@ -19,6 +19,8 @@ maturity: emerging
 
 > Measure what fraction of a skill's specified behaviors some testcase actually exercises, then block release below a threshold.
 
+Canonical web edition: https://agentpatterns.ai/verification/skill-test-coverage-release-gate/ · CC BY 4.0
+
 Skill Test Coverage is the ratio of covered operational obligations to the total extracted from a skill package ([arXiv:2607.22015](https://arxiv.org/abs/2607.22015)). It answers the question a task-success rate cannot: which behaviors the skill specifies has no test ever run?
 
 ## When this applies
@@ -66,6 +68,7 @@ A testcase runs one execution path, and its initial resource state quietly decid
 ## Related
 
 - [Skill Evals](skill-evals.md) — the dataset, assertion, and trigger layer whose adequacy this metric measures
+- [Copilot Evals](../tools/copilot/copilot-evals-first-party-harness.md) — how to compare saved skill runs in GitHub's harness
 - [Skill Lift: Measuring What a Skill Adds at Runtime](skill-lift.md) — the value half of the same release decision, measured as a paired with-versus-without delta rather than as coverage
 - [Structural Coverage Criteria for Agent Workflows](structural-coverage-agent-workflows.md) — the same adequacy idea with obligations derived from a declared coordination graph instead of natural-language prose
 - [Emulated APIs for Agent Skill Evals](emulated-apis-for-skill-evals.md) — controls what a skill's calls hit while these testcases run

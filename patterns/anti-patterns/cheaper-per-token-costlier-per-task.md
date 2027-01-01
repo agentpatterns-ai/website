@@ -18,6 +18,8 @@ maturity: emerging
 
 > A model upgrade that is cheaper per token and better-benchmarked can still cost more per task when it burns more tokens on agentic work.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cheaper-per-token-costlier-per-task/ · CC BY 4.0
+
 The anti-pattern is not upgrading models. It is deciding the upgrade from the pricing page and the leaderboard, then skipping the one measurement that settles it: effective cost per successful task on your own agentic workload.
 
 ## The trap

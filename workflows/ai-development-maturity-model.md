@@ -18,6 +18,8 @@ maturity: established
 
 > AI tool adoption follows a recognizable maturity model — knowing your current phase clarifies what to learn next and which traps to avoid.
 
+Canonical web edition: https://agentpatterns.ai/workflows/ai-development-maturity-model/ · CC BY 4.0
+
 ## Why phases matter
 
 Adoption of AI coding tools is not linear, and each phase brings different mistakes. If you over-trust the tools, you make different errors than if you under-trust them. If you are stuck in [prompt tinkering](../patterns/anti-patterns/prompt-tinkerer.md), you face different problems than if you are building multi-agent pipelines. The phases give you a map: where you are now, where the traps are, and what the next phase looks like.

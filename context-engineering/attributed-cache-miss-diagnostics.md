@@ -18,6 +18,8 @@ maturity: emerging
 
 > An attributed cache miss names where a request diverged without reporting whether the cache hit, so read it beside usage counters.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/attributed-cache-miss-diagnostics/ · CC BY 4.0
+
 An attributed cache miss is an opt-in provider field naming where the current request stopped matching a nominated baseline request. Anthropic returns `diagnostics.cache_miss_reason`, opted into with a `diagnostics` object carrying the previous response id ([Anthropic cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics)). OpenAI returns `prompt_cache_diagnostics.reason`, opted into with `prompt_cache_options.comparison_response_id` ([OpenAI prompt cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics)).
 
 ## Pair the cache miss reason with token counts

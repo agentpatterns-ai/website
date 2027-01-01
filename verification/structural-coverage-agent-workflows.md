@@ -18,6 +18,8 @@ maturity: emerging
 
 > Derive coverage obligations from a typed coordination graph of agents, tools, restrictions, and delegations to check whether tests exercise declared structure.
 
+Canonical web edition: https://agentpatterns.ai/verification/structural-coverage-agent-workflows/ · CC BY 4.0
+
 Structural coverage models a multi-agent system as a typed coordination graph where every reachable agent, allowed tool edge, restricted tool edge, and delegation edge is a coverage obligation the test suite must witness ([Kahani & Bagherzadeh, arXiv:2605.26521](https://arxiv.org/abs/2605.26521)). This test-adequacy layer checks whether tests exercise declared coordination structure; a correctness oracle verifies whether the workflow produces the right answer.
 
 ## When structural coverage applies

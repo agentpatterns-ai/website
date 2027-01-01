@@ -1,7 +1,7 @@
 ---
 title: "Circuit Breakers for Agent Loops"
 term: "Circuit Breakers"
-description: "Circuit breakers stop agent loops when progress stalls — repeated errors, escalating costs, context exhaustion, or circular behavior signal a halt."
+description: "Circuit breakers stop agent loops after repeated failures or actions that add no information. They also enforce turn, context, and cost limits."
 aliases:
   - Loop Detection & Stopping
 tags:
@@ -17,6 +17,8 @@ maturity: adopted
 
 > Circuit breakers stop agent loops when progress stalls — repeated errors, escalating costs, context exhaustion, or circular behavior signal a halt rather than continuation.
 
+Canonical web edition: https://agentpatterns.ai/observability/circuit-breakers/ · CC BY 4.0
+
 Related lesson: [Cost Controls and Circuit Breakers](https://learn.agentpatterns.ai/harness-engineering/cost-controls-and-circuit-breakers/) — this concept features in a hands-on lesson with quizzes.
 
 > Also known as: Loop Detection and Stopping. To detect repetitive edits within a session, see [Loop Detection](loop-detection.md).
@@ -25,9 +27,9 @@ Related lesson: [Cost Controls and Circuit Breakers](https://learn.agentpatterns
 
 Agents in open-ended loops consume resources without making progress. They apply the same wrong fix, or retry a flaky test 20 times. Without stopping conditions, a loop runs until the context window fills or the session is killed. That leaves degraded context and unusable partial output.
 
-## Stopping signals
+## When should circuit breakers stop an agent loop?
 
-Five signals warrant a circuit break:
+Circuit breakers should stop an agent loop when the same tool call keeps failing or the agent repeats steps without new information. Stop if the agent hits its turn limit, exhausts its context budget, or exceeds its cost budget. Check for these five signals.
 
 1. Iteration limit reached. The agent has taken N steps without completing the task. N varies by task type. Claude Code sub-agents support a `maxTurns` field ([Claude Code sub-agents docs](https://code.claude.com/docs/en/sub-agents)) that enforces this at the runtime level.
 2. Repeated failure. The same tool call fails repeatedly with the same error. A 429 three times in a row will continue to 429. A test failing for a logic error will continue to fail. A stalled stream is the same signal at the transport layer: Claude Code's streaming idle watchdog, now on by default, aborts and retries a response stream that produces no events for 5 minutes — a runtime breaker the model cannot override, disabled with `CLAUDE_ENABLE_STREAM_WATCHDOG=0` ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The client's own retry path can stall a turn too. Claude Code release 2.1.311 fixed the client retrying requests the API marked not to retry ([Claude Code changelog 2.1.311](https://code.claude.com/docs/en/changelog#2-1-311)). Those retries could hold a turn for minutes, or indefinitely in unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`).

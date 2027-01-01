@@ -17,6 +17,8 @@ status: current
 
 > Worktrees check out their own branches but share every branch ref. Claude Code 2.1.326 refuses some branch-rewriting git commands in isolated subagents, not sessions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/worktree-subagent-shared-branch-guard/ · CC BY 4.0
+
 Claude Code 2.1.326 "Changed subagents isolated in a worktree to refuse, in any repository, some git commands in Bash that can rewrite branches shared with your checkout; sessions are not affected" ([changelog](https://code.claude.com/docs/en/changelog#2-1-326)). The entry names no command. It covers subagents, Bash, and "some" commands, so a design that needs the exact list cannot read it from the release.
 
 ## Why a worktree shares branches with the checkout

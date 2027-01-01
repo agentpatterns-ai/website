@@ -19,6 +19,8 @@ maturity: established
 
 > After context compression, agents can continue working productively on a subtly wrong objective — the original intent lost in summarization.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/objective-drift/ · CC BY 4.0
+
 Learn it hands-on: work through the [Objective Drift guided lesson](https://learn.agentpatterns.ai/anti-patterns/objective-drift/), which includes quizzes.
 
 ## Why it happens

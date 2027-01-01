@@ -18,6 +18,8 @@ maturity: established
 
 > Stack three security checks at three depths — per-edit pattern, end-of-turn diff, commit-time agentic — so each layer's false-positive budget matches its frequency.
 
+Canonical web edition: https://agentpatterns.ai/security/three-depth-in-session-security-review/ · CC BY 4.0
+
 A mature in-session security-review surface is a depth ladder, not one heavy reviewer everywhere. Each rung trades model cost against contextual reach: the cheapest fires most often; the costliest fires rarely and clears with high confidence. Anthropic's [security-guidance plugin](https://code.claude.com/docs/en/security-guidance) ships this structure as a working reference that generalizes to any harness with the matching hook events.
 
 ## The three rungs

@@ -18,6 +18,8 @@ maturity: emerging
 
 > An agent breaks a staging service on purpose, reads the telemetry, and ships fixes; one launch reported 60 server errors in 2 billion requests.
 
+Canonical web edition: https://agentpatterns.ai/verification/agent-driven-chaos-loop/ · CC BY 4.0
+
 A chaos loop is a long-running agent session that repeats one cycle against a staging copy of a service: pick a failure scenario, run a load harness that causes it, read the telemetry, and ship a fix. This page draws on one product's launch, written up by the engineer who ran the loop ([Nair, 2026](https://claude.dev/blog/chaos-loop-claude-docs-launch/)). Every figure below comes from that post unless marked as my own reading.
 
 ## What the Claude Docs run did

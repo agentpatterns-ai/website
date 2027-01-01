@@ -18,6 +18,8 @@ maturity: established
 
 > Evaluate each skill as a unit: a labeled dataset, explicit assertions, paired with-skill and baseline runs, and a benchmark quantifying pass-rate, time, and token trade-offs.
 
+Canonical web edition: https://agentpatterns.ai/verification/skill-evals/ · CC BY 4.0
+
 Related lesson: [Evals at Scale](https://learn.agentpatterns.ai/verification/evals-at-scale/) — this concept features in a hands-on lesson with quizzes.
 
 Skills are edited far more often than the agent harness, yet most teams have no objective signal that a skill still works after an edit or a model upgrade. Eval discipline applied to the skill itself closes that gap. [Source: [Improving skill-creator](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills)]

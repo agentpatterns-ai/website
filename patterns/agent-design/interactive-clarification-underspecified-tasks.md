@@ -15,6 +15,8 @@ maturity: emerging
 
 > Agents that explore the codebase first, then ask targeted questions, lift resolution on underspecified tasks by up to 74% over non-interactive runs.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/interactive-clarification-underspecified-tasks/ · CC BY 4.0
+
 ## The problem: agents assume instead of asking
 
 Given incomplete instructions, agents fill the gaps with assumptions. They produce output that looks correct but solves the wrong problem. This is [assumption propagation](../anti-patterns/assumption-propagation.md), the default behavior across models. Knowing when to ask is itself an open research problem. Estimating the value of a clarifying question means reasoning over the space of possible user intents, not just the immediate input ([Zhang and Choi, NAACL 2025](https://arxiv.org/abs/2311.09469)).
@@ -113,6 +115,7 @@ The agent resolved the navigational ambiguity (which file, which bug) independen
 ## Related
 
 - [Assumption Propagation](../anti-patterns/assumption-propagation.md) — the failure mode when agents do not ask
+- [Precedent-Backed Assumption Review](precedent-backed-assumption-review.md) — checking choices the agent took from existing code without asking
 - [Agent Pushback Protocol](agent-pushback-protocol.md) — structured agent-initiated clarification on request quality
 - [Plan-First Loop](../../workflows/plan-first-loop.md) — plan review as a lightweight underspecification check
 - [Steering Running Agents](steering-running-agents.md) — mid-run redirection where underspecified follow-ups require the same clarification heuristics
@@ -120,4 +123,5 @@ The agent resolved the navigational ambiguity (which file, which bug) independen
 - [TDD for Agent Development](../../verification/tdd-agent-development.md) — tests as unambiguous executable specification
 - [Issue Requirements Preprocessing](issue-requirements-preprocessing.md) — automated clarification of issue text before execution begins
 - [Semantic Collapse Under Underspecified Prompts](../anti-patterns/semantic-collapse.md) — why you cannot detect underspecification by sampling for output variance: the model collapses onto one confident, wrong reading
+- [Clarifying Question Menu Design](clarifying-question-menu-design.md) — how option order and a recommended mark relate to what people answer
 - [Stated-Understanding Checks](../../human/stated-understanding-checks.md) — the reverse direction, where the developer states the assumption and the agent checks it

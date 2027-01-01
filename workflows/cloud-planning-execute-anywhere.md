@@ -16,7 +16,9 @@ status: current
 
 > Generate the plan in the cloud, review it inline in a browser, then choose at approval whether to execute remotely or teleport to the terminal.
 
-Cloud planning decouples plan generation from plan execution. A cloud session running in [plan mode](../tools/claude/plan-mode.md) drafts the plan asynchronously while the dispatching terminal stays free. The plan is reviewed in a browser with highlight-and-comment feedback on individual passages. At approval time, the same plan can run in the cloud (continuing as the implementer, opening a pull request) or teleport back to the original local session for execution. Claude Code ships this triad as [ultraplan](https://code.claude.com/docs/en/ultraplan), available from v2.1.91 onward.
+Canonical web edition: https://agentpatterns.ai/workflows/cloud-planning-execute-anywhere/ · CC BY 4.0
+
+Cloud planning decouples plan generation from plan execution. A [cloud session](../tools/claude/cloud-sessions.md) running in [plan mode](../tools/claude/plan-mode.md) drafts the plan asynchronously while the dispatching terminal stays free. The plan is reviewed in a browser with highlight-and-comment feedback on individual passages. At approval time, the same plan can run in the cloud (continuing as the implementer, opening a pull request) or teleport back to the original local session for execution. Claude Code ships this triad as [ultraplan](https://code.claude.com/docs/en/ultraplan), available from v2.1.91 onward.
 
 ## Why the triad
 

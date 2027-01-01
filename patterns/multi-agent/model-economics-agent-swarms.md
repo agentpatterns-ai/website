@@ -17,6 +17,8 @@ maturity: emerging
 
 > A swarm's width is capped first by whether the task decomposes, then by the model mix that sets its cost — not by fan-out alone.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/model-economics-agent-swarms/ · CC BY 4.0
+
 The model economics of an agent swarm decide how wide it pays to run and whether it pays at all: per-agent token cost, model throughput, and the planner-worker model mix set an economic ceiling on fan-out. But that ceiling only matters after a prior gate — task decomposability — has already decided whether more agents help. Treat swarm width as two sequential questions, not one topology choice.
 
 ## Gate one: decomposability decides if a swarm helps

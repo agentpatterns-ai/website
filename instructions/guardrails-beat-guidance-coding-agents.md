@@ -17,6 +17,8 @@ maturity: emerging
 
 > For coding-agent rule files on SWE-bench, only negative constraints help individually; positive directives degrade success, and rules work mainly through context priming.
 
+Canonical web edition: https://agentpatterns.ai/instructions/guardrails-beat-guidance-coding-agents/ · CC BY 4.0
+
 Try the hands-on [Guardrails Beat Guidance guided lesson](https://learn.agentpatterns.ai/prompt-engineering/guardrails-beat-guidance/) with quizzes.
 
 !!! info "Also known as"

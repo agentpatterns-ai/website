@@ -21,6 +21,8 @@ status: current
 
 > A coding agent's first editor request to change a source file provides a steering trigger detectable from the action type and target path.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/edit-request-steering-trigger/ · CC BY 4.0
+
 The harness must expose an edit request before it executes. Whether an intervention helps depends on the guidance the planner supplies. The evidence covers single-attempt bug repair; transfer to multi-stage builds needs validation. In the evaluated method, one planning intervention replaces periodic review or anomaly monitoring.
 
 ## What the trigger is

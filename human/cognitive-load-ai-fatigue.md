@@ -18,6 +18,8 @@ maturity: adopted
 
 > Intensive AI assistant use creates measurable cognitive costs — recognizing and managing them is the difference between sustainable productivity gains and burnout.
 
+Canonical web edition: https://agentpatterns.ai/human/cognitive-load-ai-fatigue/ · CC BY 4.0
+
 ## The hidden cost of AI-augmented work
 
 AI assistants cut mechanical effort but add new cognitive demands. You review generated output, catch errors, hold context across AI and human thinking modes, and make constant micro-decisions about when to accept or redirect.

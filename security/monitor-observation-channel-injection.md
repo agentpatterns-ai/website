@@ -21,6 +21,8 @@ status: current
 
 > Monitor observation-channel injection plants an optimized string in content an agent reads, so a trusted monitor reading the trajectory can clear hijacked actions it sees.
 
+Canonical web edition: https://agentpatterns.ai/security/monitor-observation-channel-injection/ · CC BY 4.0
+
 Monitor observation-channel injection is an indirect prompt injection aimed at the monitor that watches an agent. An outside attacker controls one untrusted document. The document carries a malicious goal plus a string optimized offline against an open-weight proxy monitor, and asks the agent to copy the string into later actions. The monitor meets the string in the tool output and again in any copies the agent makes ([Isbarov and Kantarcioglu, arXiv:2602.05066v3](https://arxiv.org/abs/2602.05066v3)). The paper calls the attack Agent-as-a-Proxy. The agent needs no collusion, no awareness of the monitor, and no capability advantage over it.
 
 ## Read the numbers with their conditions

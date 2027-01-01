@@ -17,6 +17,8 @@ maturity: emerging
 
 > For an AI repair agent, a bug report is the task specification — the fields that steer the fix matter more than those humans need.
 
+Canonical web edition: https://agentpatterns.ai/instructions/agent-ready-bug-reports/ · CC BY 4.0
+
 When an AI repair agent picks up an issue, the report stops being documentation for a maintainer and becomes the agent's task specification. Two independent studies of SWE-bench Verified — a set of 500 real GitHub issues with gold patches — measured which report contents raise an agent's correct-fix rate. The result is consistent: information that points at a repair direction helps most, and information that only helps a human read the report does little.
 
 ## What raises the correct-fix rate

@@ -19,6 +19,8 @@ status: current
 
 > A file an agent opens is untrusted input once it crossed a provenance boundary — the read tool, not the network, carries the payload.
 
+Canonical web edition: https://agentpatterns.ai/security/document-borne-prompt-injection/ · CC BY 4.0
+
 Draw the trust boundary at the tool result, and scope it by where the file came from rather than how it arrived. A market analysis downloaded from a compromised site, a shared spreadsheet, a vendored dependency, an artifact another agent wrote — each is third-party content the moment a read tool returns it, exactly like a fetched web page. A file your own team authored in a repository it controls is not. That distinction is the whole control; a blanket rule over every read is both unaffordable and ineffective.
 
 ## Why the document path gets missed

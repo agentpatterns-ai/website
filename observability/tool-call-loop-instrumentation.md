@@ -19,6 +19,8 @@ maturity: emerging
 
 > Instrument each hop of the tool-call loop with its own structured error class before swapping in a heavier agent framework.
 
+Canonical web edition: https://agentpatterns.ai/observability/tool-call-loop-instrumentation/ · CC BY 4.0
+
 Make the loop legible first. Log the declared tool schema, the arguments the model emitted, and the raw result at every turn, and give each hop its own error type so a failure names the hop that produced it. The practitioner framing is direct: "Stop judging a tool-calling agent by its final answer. Judge it by the model request, the schema validation, the Python execution, the compact tool result, the error path, and the final answer, together" ([Towards Data Science, 2026](https://towardsdatascience.com/i-built-a-tool-calling-agent-in-python-heres-how-i-debugged-it/)).
 
 ## When this applies

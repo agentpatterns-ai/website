@@ -20,6 +20,8 @@ maturity: emerging
 
 > Black-box test selection splits zero-history agent evaluations by objective: representative subsets estimate pass rates, while difficulty-ranked subsets expose failures early.
 
+Canonical web edition: https://agentpatterns.ai/verification/black-box-test-case-selection/ · CC BY 4.0
+
 Black-box test case selection chooses agent benchmark tasks from pre-execution inputs alone, without running the target agent or reading prior outcomes ([Asgari et al., 2026, §1 and §3.1](https://arxiv.org/abs/2611.34617v1)). Pick one evaluation objective first. Across ten public benchmarks (45 to 607 tasks, 12 to 101 agent configurations each, 298 benchmark-agent blocks) at 10%, 20%, and 50% task budgets, no strategy leads on both Success Rate estimation and early failure detection ([Asgari et al., 2026, Abstract, §4.1, and §4.3](https://arxiv.org/abs/2611.34617v1)). No single strategy performs best across all benchmarks, and task budget and monetary execution cost are not equivalent because difficulty-ranked subsets pick more expensive tasks ([Asgari et al., 2026, §5.1 and §6](https://arxiv.org/abs/2611.34617v1)).
 
 ## Choosing a selector by objective

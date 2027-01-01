@@ -18,6 +18,8 @@ maturity: emerging
 
 > Swapping in better tools does not improve an agent unless its instructions encode how the task's workflow actually gathers information.
 
+Canonical web edition: https://agentpatterns.ai/instructions/match-tool-instructions-to-workflow/ · CC BY 4.0
+
 Tool quality does not transfer to agent quality on its own. An agent's behavior comes from how its instructions tell it to use the tools, so upgrading the tools while leaving the prompt unchanged can make the agent worse. Match the instructions to how the task is actually done, then let the better tools carry it.
 
 ## Better tools, worse reviews

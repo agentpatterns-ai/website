@@ -21,6 +21,8 @@ status: current
 
 > Compaction can place a model-written summary where an authorizer reads the user's request, so permissions derived there can follow injected data.
 
+Canonical web edition: https://agentpatterns.ai/security/request-integrity-across-compaction/ · CC BY 4.0
+
 Request integrity means that after compaction the policy generator receives exactly the authenticated user turns and trusted tool outputs so far, complete and in order, or nothing ([Fei et al., 2026, §IV-A](https://arxiv.org/abs/2611.32194v1)). The preprint studies authorizers such as Progent, which defend against prompt injection by deriving permissions from the user's request ([§II](https://arxiv.org/abs/2611.32194v1)).
 
 ## When this applies

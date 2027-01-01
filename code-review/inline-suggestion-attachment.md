@@ -19,6 +19,8 @@ maturity: emerging
 
 > Attaching a ready-to-apply inline suggestion moves agent review comments to resolution more than clearer prose does, where the finding is mechanically verifiable.
 
+Canonical web edition: https://agentpatterns.ai/code-review/inline-suggestion-attachment/ · CC BY 4.0
+
 Attach an inline code suggestion to an agent review comment and developers act on it more often than on the same finding written as better prose. A study of agent-generated review comments across 342 Python repositories analyzed 54,713 of them from Copilot, Cursor, and Codex: comments carrying an inline suggestion resolved at 75.5% against 64.5% without, and suggestion attachment was the strongest predictor in the model at odds ratio 1.617 ([arXiv:2607.21997](https://arxiv.org/abs/2607.21997v2)). Clarity scored 1.022. Prose quality is measurably not the lever.
 
 ## Attach only where the finding is mechanically checkable

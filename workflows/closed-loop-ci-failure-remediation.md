@@ -18,6 +18,8 @@ maturity: established
 
 > A CI failure becomes a cloud-agent fix PR only under five controls: failure classification, payload sanitization, scoped fix, retry budget, and a load-bearing review gate.
 
+Canonical web edition: https://agentpatterns.ai/workflows/closed-loop-ci-failure-remediation/ · CC BY 4.0
+
 In closed-loop CI failure remediation, a CI failure event triggers a cloud coding agent. The agent reads the failure context, proposes a patch on the existing branch, and surfaces it as a reviewable PR. This moves CI red from "human triages then dispatches" to "agent proposes, human reviews." By mid-2026 the pattern ships in three trigger shapes. It works only when an explicit dispatcher control replaces every step the human used to do implicitly.
 
 ## When to use it

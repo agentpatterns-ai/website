@@ -1,6 +1,6 @@
 ---
-title: "Reloading Skills Mid-Session in Claude Code"
-description: "Re-scan skill directories mid-session in Claude Code with /reload-skills or a SessionStart reloadSkills hook, picking up edited skills without losing context."
+title: "How to Reload Skills in Claude Code"
+description: "Choose how to reload skills in Claude Code. Run /reload-skills after an edit or have a SessionStart hook return reloadSkills: true at startup."
 tags:
   - claude
   - tool-engineering
@@ -14,11 +14,13 @@ status: current
 
 > Claude Code can re-scan skill directories mid-session, making edited or newly installed skills available without a restart that discards accumulated context.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/reload-skills-mid-session/ · CC BY 4.0
+
 Claude Code v2.1.152 added two ways to re-scan skill directories inside a running session: the `/reload-skills` command and a `SessionStart` hook that returns `reloadSkills: true`. Both refresh the set of skills the model can invoke in place, leaving the conversation context untouched. [Source: [Claude Code changelog](https://code.claude.com/docs/en/changelog), 2026-05-27]
 
-## Two reload paths
+## How do I reload skills in Claude Code?
 
-The two paths differ by who triggers them and when they fire:
+To reload skills in Claude Code after editing `SKILL.md`, run `/reload-skills` in the current session. Claude Code scans the skill directories again and keeps your conversation. The two methods differ in who triggers the scan and when.
 
 | Path | Who triggers it | When it fires |
 |------|-----------------|---------------|

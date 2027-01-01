@@ -16,6 +16,8 @@ status: current
 
 > Enterprise Admin Console hooks and a status line can apply at sign-in in Claude Code 2.1.336 or later, subject to machine policy and gateway configuration.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/enterprise-admin-console-settings/ · CC BY 4.0
+
 Claude Code can apply an Enterprise Admin Console organization's settings at sign-in. The 2.1.330 entry reads: "Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway" ([changelog](https://code.claude.com/docs/en/changelog)). Version 2.1.336 added hooks and a status line to those settings. Three conditions decide whether the path fits your fleet:
 
 - Every client runs 2.1.336 or later. The changelog adds console hooks in that release and console sign-in in 2.1.330.

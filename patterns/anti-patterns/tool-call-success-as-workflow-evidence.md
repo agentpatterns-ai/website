@@ -20,6 +20,8 @@ maturity: emerging
 
 > A workflow whose every tool call returned success can still leave the wrong set of effects standing in the outside world.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/tool-call-success-as-workflow-evidence/ · CC BY 4.0
+
 Per-call success is evidence about one call. Workflow correctness is a property of the effects that survive, checked against how the workflow resolved. Retries, speculative branches, concurrent workers, and partial failures sit between the two, so "required effects may be missing or duplicated, aborted effects may survive, and committed effects may depend on provisional state that is later withdrawn" ([Trofimov & Novikov, arXiv:2609.15397v1](https://arxiv.org/abs/2609.15397v1)). Reading a green call log as proof the world is right is the mistake.
 
 ## When the belief is expensive

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Where per-task cost is measurable, route each task to the agent harness whose cost and failure profile fit it, not the one ranked higher.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-task-agent-routing/ · CC BY 4.0
+
 Per-task agent routing sends each piece of work to the harness whose cost and failure profile fits it, rather than naming one house agent. The criterion that survives measurement is budget, not capability. Running two models across three open-source harnesses on a 50-task Terminal-Bench Pro subset, one study found that "paired within-model pass-rate differences remain 0-8 percentage points (95% paired-task bootstrap CIs include zero except for the largest gap)", while "harness choice induces up to a 40x difference in tokens per solved task" ([The Scaffold Effect in Coding Agents](https://arxiv.org/abs/2607.22585v1)). Quality barely moved. The bill did.
 
 ## When routing pays

@@ -20,6 +20,8 @@ status: current
 
 > In Agent SDK apps and Claude Code GitHub Actions on 2.1.347 or later, read-only Bash commands with shell syntax need permission or an allow rule.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/shell-syntax-read-only-bash-approval/ · CC BY 4.0
+
 The changelog for 2.1.347 (December 14, 2026) lists under Changed: "Changed (breaking) Agent SDK apps and Claude Code GitHub Actions: read-only Bash commands with shell syntax, such as `$` or brackets, now need the app's permission or a `Bash` allow rule" ([changelog 2.1.347](https://code.claude.com/docs/en/changelog#2-1-347)). The entry names neither `claude -p` nor the interactive terminal.
 
 This page rests on Anthropic's changelogs and documentation, plus one user report. No run was tested.

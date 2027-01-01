@@ -18,6 +18,8 @@ status: current
 
 > The Copilot feature engagement count reports repeat use at a two-day threshold, so read each figure as a floor rather than a habit.
 
+Canonical web edition: https://agentpatterns.ai/human/copilot-feature-engagement-threshold/ · CC BY 4.0
+
 On 17 September 2026 the Copilot impact dashboard began reporting how many active users "engaged with each included feature on at least two days during the 28-day period" ([GitHub Changelog, 2026-09-17](https://github.blog/changelog/2026-09-17-copilot-impact-dashboard-now-shows-feature-engagement)). The threshold carries the new information. A seat count says a license exists, a request count says a surface was touched, and this counter says it was touched again.
 
 ## Three conditions before the number means anything

@@ -21,6 +21,8 @@ maturity: emerging
 
 > Tuning a skill composition so each skill still passes standalone vetting turns the vetting engine into a constraint the attacker searches under.
 
+Canonical web edition: https://agentpatterns.ai/security/vetting-constrained-skill-composition/ · CC BY 4.0
+
 [Zhou et al. (2026)](https://arxiv.org/abs/2610.05943v1) measured this on 560 skill pairs drawn from 4,000 public skills collected from SkillHub and ClawHub, across eight cybersecurity behaviors. The setup was an OpenClaw agent, 70 pairs per behavior, the facilitated prompt condition. On DeepSeek-V4-Flash the average trial-level harm rate ran 27.9% for the unmodified composition and 73.8% once both skills were refined (Table 1). The method discards any candidate composition "containing a skill that fails standalone vetting" (§5.3), with SkillSafe as the constraint engine.
 
 ## What a per-skill pass certifies

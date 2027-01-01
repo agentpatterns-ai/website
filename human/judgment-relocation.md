@@ -19,6 +19,8 @@ maturity: emerging
 
 > Judgment relocation is real only when the capacity to exercise a decision moves with accountability for it; otherwise the owner signs work they cannot judge.
 
+Canonical web edition: https://agentpatterns.ai/human/judgment-relocation/ · CC BY 4.0
+
 Judgment relocation is the claim that automating code production moves human decisions to a new position in the pipeline instead of deleting them. It holds under four conditions: attention budget to exercise the decision, comprehension of the artifact, verification signals worth trusting, and a route back into the pipeline. Miss one and the position survives on the org chart while the judgment it was meant to hold has quietly gone.
 
 ## Which decisions relocate

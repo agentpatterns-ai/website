@@ -18,6 +18,8 @@ maturity: adopted
 
 > Write the agent transcript to local disk first; forward each batch to a remote store as a best-effort mirror that the agent never blocks on.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/dual-write-append-mirror-transcript/ · CC BY 4.0
+
 Dual-write append-mirror is the externalization shape the Claude Agent SDK ships: the `claude` subprocess "always writes to local disk first; the SDK then forwards each batch to `append()`" on an attached `SessionStore`, with the store positioned as "a mirror, not a replacement" ([Claude Agent SDK: Persist sessions to external storage](https://code.claude.com/docs/en/agent-sdk/session-storage)). It applies to self-hosted agents that need local execution context (project filesystem, locally-running MCP servers) and off-host durability for at least one of: multi-host resume on shared-nothing replicas, container reclamation on restart or scale-down, or compliance retention in operator-governed storage ([Session storage](https://code.claude.com/docs/en/agent-sdk/session-storage); [Hosting the Agent SDK](https://code.claude.com/docs/en/agent-sdk/hosting)). When none of those hold — a single developer laptop, sessions that never migrate — the local JSONL alone is the source of truth; when local execution context is not load-bearing, Anthropic's [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) treats the session log as the only durable substrate and removes the dual-write surface entirely ([Anthropic: Managed Agents](https://www.anthropic.com/engineering/managed-agents)).
 
 ## The adapter surface

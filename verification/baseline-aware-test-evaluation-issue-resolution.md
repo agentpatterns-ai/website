@@ -17,6 +17,8 @@ maturity: emerging
 
 > Run the test suite twice — baseline first, patched second — and gate the agent PR on the diff, not the absolute pass rate.
 
+Canonical web edition: https://agentpatterns.ai/verification/baseline-aware-test-evaluation-issue-resolution/ · CC BY 4.0
+
 Baseline-aware test evaluation is a differential-testing gate for agent-generated patches: a regression is observable only as a change between baseline and patched runs, so the test gate compares two runs rather than judging one. Phoenix wires this gate behind a six-agent issue-to-PR pipeline (Planner, Reproducer, Coder, Tester, Failure Analyst, PR Agent) coordinated by a label-based GitHub webhook state machine ([Koech et al., 2026](https://arxiv.org/abs/2606.20243)).
 
 ## When this pattern applies
@@ -111,6 +113,7 @@ The shape is the load-bearing part — two runs, a diff on the pass set, exit no
 
 - [Staged Evidence Gates for Agentic Program Repair](staged-evidence-gates-program-repair.md) — the staging principle this gate fits into: order cheap diff signals ahead of expensive regression runs.
 - [Incremental Verification](incremental-verification.md) — the broader pattern of checking at each step against a known-good state.
+- [Flaky-Test Fix Confirmation](confirm-flaky-test-fix-later-runs.md) — how many later runs to check before trusting a repaired test.
 - [Issue-to-PR Delegation Pipeline](../workflows/issue-to-pr-delegation-pipeline.md) — the end-to-end workflow Phoenix's gate plugs into.
 - [Chain-of-Verification for Coding Agents](chain-of-verification-coding-agents.md) — adjacent verification-loop pattern that combines structural diff with self-critique.
 - [Pre-Change Impact Analysis](pre-change-impact-analysis.md) — a complementary up-front gate that surfaces at-risk tests before the patch is generated.

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Executable reproducers give maintainers runtime evidence for AI code review reports when an independently checked crash trace matches the reported defect.
 
+Canonical web edition: https://agentpatterns.ai/code-review/executable-reproducers-for-ai-review-reports/ · CC BY 4.0
+
 On 100 recent Linux kernel reviews from Google's Sashiko, ReproCue produced call-trace-matching proofs of concept (PoCs) for 49 cases and triggered crashes in 52. Wu et al. report 10 matches for their reimplementation of K-Repro and 13 for Claude Code, both on the same DeepSeek-V4-Flash model as ReproCue. SyzDirect, a directed kernel fuzzer, matched 9 cases ([Wu et al., §V-B](https://arxiv.org/abs/2611.34142v1)).
 
 Wu et al. submitted only the 49 reports with verified matching reproducers to the kernel mailing lists. Maintainers replied to 35 (71.4%) and confirmed bugs in 34 (69.4%), all of which were fixed. Separately sampled text-only Sashiko emails averaged 21.2% replies and 9.3% confirmations across 10 rounds of 100 emails from one month of reports. The maintainer study was observational and did not isolate the causal effect of attaching a reproducer ([Wu et al., arXiv:2611.34142v1](https://arxiv.org/abs/2611.34142v1)).

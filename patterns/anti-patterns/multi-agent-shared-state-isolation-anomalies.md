@@ -20,6 +20,8 @@ maturity: emerging
 
 > Multi-agent systems sharing mutable memory or tool registries hit four concurrency anomalies (stale-generation, phantom-tool, causal-cascade, tool-effect reordering) without write isolation.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/multi-agent-shared-state-isolation-anomalies/ · CC BY 4.0
+
 Shared-state isolation anomalies are race conditions that occur when two or more agents read, generate against, and write to a shared memory store, vector index, or tool registry without an isolation contract, the same classes classical database concurrency control prevents ([Khan 2026](https://arxiv.org/abs/2606.17182v1)). The anti-pattern is assuming default agent-stack coordination is safe, usually because a two-agent demo ran without visible errors, then shipping without testing interleavings that produce silent lost updates, phantom tools, and reordered tool effects.
 
 ## Four concurrency anomalies

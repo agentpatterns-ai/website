@@ -19,6 +19,8 @@ maturity: emerging
 
 > Maintain task state as a typed dictionary outside the prompt and gate write tools against executable policy predicates over ledger fields.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/ledger-agent-structured-task-state/ · CC BY 4.0
+
 ## When the ledger pays back
 
 The pattern fits one specific shape of agent and is wasted everywhere else. Apply it only when all four conditions hold ([Uddin et al. 2026 — arXiv:2606.20529](https://arxiv.org/abs/2606.20529)):

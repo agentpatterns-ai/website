@@ -19,6 +19,8 @@ status: current
 
 > Replay a real pull request as signed webhook payloads, save them as fixtures, and assert on which tools the agent ran.
 
+Canonical web edition: https://agentpatterns.ai/verification/replay-pull-requests-as-eval-fixtures/ · CC BY 4.0
+
 An agent that wakes on pull request events is hard to test without a new push to the repository. Cursor's Agent SDK removes that wait for the pull request path. `agent-sdk github replay <pr-url>` "turns a real pull request into signed webhook payloads and sends them to the bot, so GitHub-driven bots can be tested without waiting for a push" ([Cursor changelog, 2026-10-20](https://cursor.com/changelog/agent-sdk)). The evidence is one vendor changelog entry, so treat the command shapes as documented and the results as untested here.
 
 ## How replay and fixtures work

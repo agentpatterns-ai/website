@@ -18,6 +18,8 @@ maturity: emerging
 
 > AI-driven development is making custom-built software economically viable again, reversing two decades of SaaS consolidation where businesses conformed to someone else's product vision.
 
+Canonical web edition: https://agentpatterns.ai/emerging/hyper-personalized-software/ · CC BY 4.0
+
 ## The cycle
 
 Hyper-personalized software is custom-built tooling tailored to a single business's processes. It is the opposite of adopting a generic SaaS product and conforming your workflow to fit it. AI coding agents are making this model economically viable again after two decades of SaaS consolidation. Software development economics move in cycles:

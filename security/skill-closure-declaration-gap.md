@@ -20,6 +20,8 @@ maturity: emerging
 
 > A skill root names less than a run of that skill loads, so approving the root approves an incomplete statement.
 
+Canonical web edition: https://agentpatterns.ai/security/skill-closure-declaration-gap/ · CC BY 4.0
+
 The skill closure declaration gap is the distance between what a `SKILL.md` names and the files, packages, and services one run of that skill can reach. Zhu and Wang measured it across 549 public Agent Skills holding 4,872 unique local files at two fixed commits. Of the 526 roots bundling at least one file besides `SKILL.md`, 21 name every one of those paths verbatim in the manifest ([Zhu and Wang, 2026](https://arxiv.org/abs/2609.05920v1)).
 
 ## When this applies

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A project workspace is the only durable channel between subagents that start clean, so its write policy decides what every future dispatch reads.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/project-scoped-agent-workspace/ · CC BY 4.0
+
 A project-scoped agent workspace is a file set that outlives every session in it. A coordinator directs subagents against those files, each agent appends what it learned, and the set syncs to whichever machine the next agent runs on. Cursor shipped this as Projects in beta on 2026-09-10: "Each Project maintains a set of files that sync across every cloud and local machine its agents use. Agents add research and artifacts, along with what they learn about the codebase and how you prefer work to be done" ([Introducing Projects](https://cursor.com/blog/projects)).
 
 ## Three conditions before you run one

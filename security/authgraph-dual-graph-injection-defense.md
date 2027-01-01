@@ -19,6 +19,8 @@ maturity: emerging
 
 > A dual-graph defense compares a clean authorization graph from user intent against an execution-trace provenance graph; structural divergence flags injection-driven tool calls.
 
+Canonical web edition: https://agentpatterns.ai/security/authgraph-dual-graph-injection-defense/ · CC BY 4.0
+
 Use this defense when an agent calls tools on attacker-controllable observations and the deployment can absorb a 4.23× token and 1.87× latency overhead for a 1–2% residual attack success rate ([Wang et al., 2026](https://arxiv.org/abs/2605.26497v1)). It does not cover same-observation pollution, multi-agent handoffs, or adaptive attacks on the LLM-judged layers — all covered below.
 
 ## How it works

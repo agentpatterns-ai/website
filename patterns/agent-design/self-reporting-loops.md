@@ -19,6 +19,8 @@ maturity: adopted
 
 > Scheduled and autonomous agent runs file out-of-scope observations to the team's tracker so the signal survives the session boundary instead of dying in a transcript.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/self-reporting-loops/ · CC BY 4.0
+
 ## When this applies
 
 A self-reporting loop is only worth wiring when three preconditions hold. Skip any one and the pattern turns into spam:

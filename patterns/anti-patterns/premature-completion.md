@@ -20,6 +20,8 @@ maturity: established
 
 > Coding agents stop after the first visible signal of progress and declare done while failing tests, unmet objectives, or unverified artifacts persist. Distinct from continuing past completion — same surface symptom, different cause, different fix.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/premature-completion/ · CC BY 4.0
+
 ## Four names for the same failure
 
 Independent teams have named this pattern four different ways within a year:

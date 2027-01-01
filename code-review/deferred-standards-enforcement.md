@@ -18,6 +18,8 @@ maturity: adopted
 
 > Move post-hoc-checkable standards out of CLAUDE.md into a reviewer agent that runs at PR time — preserving implementation context budget for the task at hand.
 
+Canonical web edition: https://agentpatterns.ai/code-review/deferred-standards-enforcement/ · CC BY 4.0
+
 ## The problem with standards in CLAUDE.md
 
 CLAUDE.md loads into every Claude Code session. Every line it contains costs tokens on every task, whether or not those tokens matter to the work in that session. Anthropic's own guidance recommends keeping a project CLAUDE.md under 200 lines, since longer files consume more context and reduce adherence ([Claude Code memory docs](https://code.claude.com/docs/en/memory)). Anthropic frames this as an attention budget: in a fully packed context, preloaded content competes with task instructions, tool results, and code for the model's attention. On Claude Sonnet 4.5, for example, that budget is a 200,000-token context window shared by CLAUDE.md, every tool result, and every file the agent reads ([Anthropic: Effective Context Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents); [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows); see also [Context Engineering](../context-engineering/context-engineering.md)).

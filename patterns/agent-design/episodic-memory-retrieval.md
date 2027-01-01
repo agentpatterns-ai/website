@@ -20,6 +20,8 @@ maturity: adopted
 
 > Episodic memory retrieval surfaces past episodes -- not isolated facts -- so agents recall what was tried, what failed, and what worked on similar problems.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/episodic-memory-retrieval/ · CC BY 4.0
+
 ## Semantic versus episodic memory
 
 Episodic memory retrieval gives an agent access to recorded problem-solving arcs -- the sequence of what was tried, what failed, and what worked the last time a similar problem appeared. Where standard semantic memory answers "what do I know about X?", episodic retrieval answers "what happened last time I encountered X?" -- surfacing the diagnostic path rather than isolated facts.

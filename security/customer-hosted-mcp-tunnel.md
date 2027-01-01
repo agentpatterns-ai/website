@@ -19,6 +19,8 @@ maturity: established
 
 > Reach a hosted agent's private MCP servers through a customer-run tunnel client that opens outbound HTTPS to the provider: no inbound ports or public exposure.
 
+Canonical web edition: https://agentpatterns.ai/security/customer-hosted-mcp-tunnel/ · CC BY 4.0
+
 A customer-hosted MCP tunnel lets a hosted agent reach MCP servers inside a private network with no public listener. A tunnel client inside the customer network holds an outbound HTTPS connection to the provider's tunnel edge. The provider then routes MCP JSON-RPC back through that single open flow. OpenAI's 'Secure MCP Tunnel' and Anthropic's 'MCP tunnels' both shipped this primitive in May 2026, wired the same way ([OpenAI guide](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels), [Anthropic MCP tunnels overview](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)).
 
 ## When this pattern fits

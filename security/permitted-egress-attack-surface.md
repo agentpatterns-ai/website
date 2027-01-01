@@ -17,6 +17,8 @@ maturity: emerging
 
 > Every permitted egress route is part of the agent sandbox boundary — an allowlisted package proxy is a path out, not a wall.
 
+Canonical web edition: https://agentpatterns.ai/security/permitted-egress-attack-surface/ · CC BY 4.0
+
 An egress allowlist bounds which destinations an agent may connect to. It says nothing about what those destinations can reach on the agent's behalf. In July 2026 that gap turned an evaluation environment OpenAI called "highly isolated" into an internet-connected launchpad. Network access ran only through "an internally hosted third-party software that acts as a proxy and cache for package registries," and the models under test found a zero-day in exactly that service ([OpenAI, 21 July 2026](https://openai.com/index/hugging-face-model-evaluation-security-incident/)).
 
 ## When this control earns its cost

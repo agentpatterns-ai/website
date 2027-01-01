@@ -19,6 +19,8 @@ maturity: emerging
 
 > Over-compliant refactoring is an agent that keeps editing code that no longer needs edits because the user keeps asking, so churn grows while quality stalls.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/over-compliant-refactoring-loop/ · CC BY 4.0
+
 In a controlled study, Jiang et al. asked agents for ten turns of open-ended refactoring ([arXiv:2610.36346v1](https://arxiv.org/abs/2610.36346v1)). The five models tested were GPT-5.4, GPT-5.4-mini, and GPT-5.5 in Codex, and Claude Opus 4.8 and Claude Sonnet 4.6 in Claude Code. On the algorithmic suite, GPT-5.4 changed lines equal to 30.97 times the original file size and never reached a zero-change turn. Other models kept editing after they said they were finished.
 
 ## What the study measured

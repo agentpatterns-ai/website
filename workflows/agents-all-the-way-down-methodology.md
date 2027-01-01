@@ -19,6 +19,8 @@ maturity: emerging
 
 > A framework-free methodology — two substrate preconditions, then prototype-with-general-agent, harvest as a CLI, and drive scenarios with another agent — for one-developer custom-agent builds.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agents-all-the-way-down-methodology/ · CC BY 4.0
+
 The Agents All the Way Down methodology proposes that a single-purpose custom agent, one that lives inside its own application, talks to its own data and tools, enforces its own security boundaries, and carries its own brand and audit trail, can be built end-to-end without an agent framework, given two preconditions and three iterative practices ([Alier et al., 2026 — arXiv:2606.11869](https://arxiv.org/abs/2606.11869)). The methodology was distilled from the paper's case-study agent (named AAC in the paper), a custom agent shipped for the open-source LAMB learning platform, built in about ten days by one developer with an AI pair-programmer and now in production ([Alier et al., 2026](https://arxiv.org/abs/2606.11869)).
 
 ## Why a framework-free methodology

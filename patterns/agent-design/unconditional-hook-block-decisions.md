@@ -20,6 +20,8 @@ status: current
 
 > Claude Code 2.1.326 makes a hook's block decision hold in more cases. The changelog does not list them, so audit every hook that prints one.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/unconditional-hook-block-decisions/ · CC BY 4.0
+
 Claude Code 2.1.326 (November 16, 2026) "Changed a hook’s `"decision": "block"` to hold in more cases, so a hook that always prints one may start blocking calls" ([changelog 2.1.326](https://code.claude.com/docs/en/changelog#2-1-326)). The entry names no cases, so you cannot check whether your hook falls in one. Treat every block your hook prints as live, and make it print one only when it means to refuse.
 
 ## What a block does on each event

@@ -1,20 +1,22 @@
 ---
 title: "claudeMdExcludes: Selective Ancestor Instruction-File Exclusion"
 term: "claudeMdExcludes"
-description: "Skip irrelevant ancestor CLAUDE.md files in a monorepo with a glob list, so the agent's context is not burned on conventions for packages you never touch."
+description: "Use claudeMdExcludes to skip matching CLAUDE.md files in parent directories or in packages Claude visits during a session."
 tags:
   - instructions
   - claude
 applies_to: "claude-code@2.x"
-last_reviewed: 2026-05-30
+last_reviewed: 2027-01-01
 maturity: emerging
 ---
 
 # claudeMdExcludes: Selective Ancestor Instruction-File Exclusion
 
-> Skip specific ancestor CLAUDE.md files by glob so an agent launched from a monorepo root does not load conventions for packages it never touches.
+> Use `claudeMdExcludes` to skip matching CLAUDE.md files in parent directories or in packages Claude visits during a session.
 
-In a large monorepo, every ancestor CLAUDE.md loads at session start when Claude Code walks the directory tree from the working directory ([memory docs](https://code.claude.com/docs/en/memory#how-claude-md-files-load)). Subdirectory files load on demand when the agent reads a file in them. Launched from the repo root, that pulls every team's conventions into context before the first task token.
+Canonical web edition: https://agentpatterns.ai/instructions/claude-md-excludes/ · CC BY 4.0
+
+At launch, Claude Code [loads CLAUDE.md from the working directory and its parents](https://code.claude.com/docs/en/memory#how-claude-md-files-load). It skips the filesystem root when checking parents. If you start at the repository root, Claude loads package instructions [on demand](https://code.claude.com/docs/en/debug-your-config). It loads a package's CLAUDE.md when it [reads, writes, or edits another file there](https://code.claude.com/docs/en/memory#how-claude-md-files-load).
 
 The `claudeMdExcludes` setting suppresses specific files by path or glob pattern, so they never load ([memory docs](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files)).
 
@@ -31,14 +33,14 @@ The `claudeMdExcludes` setting suppresses specific files by path or glob pattern
 }
 ```
 
-This skips every CLAUDE.md and `.claude/rules/*.md` file under those packages. The root CLAUDE.md and any package you do work in still load normally ([large-codebases docs](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files)).
+This skips every CLAUDE.md and `.claude/rules/*.md` file under those packages. The root CLAUDE.md and files in packages outside the patterns load normally. [Exclusions stay in effect](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) even when Claude works in a matching package.
 
 Common pattern shapes:
 
 | Pattern | Effect |
 |---------|--------|
 | `**/packages/*/CLAUDE.md` | Excludes every package's CLAUDE.md while keeping the root |
-| `**/packages/web/**` | Excludes everything under the web package, including rules |
+| `**/packages/web/**` | Skips [CLAUDE.md and rules files](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) under `packages/web/` |
 | `/home/user/monorepo/legacy/CLAUDE.md` | Excludes one specific file by absolute path |
 
 Patterns are matched against absolute paths, so start relative-style patterns with `**/` to match anywhere in the tree ([large-codebases docs](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files)).
@@ -47,11 +49,11 @@ Patterns are matched against absolute paths, so start relative-style patterns wi
 
 Arrays merge across [settings scopes](https://code.claude.com/docs/en/settings#configuration-scopes) ([memory docs](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files)). A team can commit project-level exclusions in `.claude/settings.json` while individuals append personal exclusions in `.claude/settings.local.json`. The merge is additive, so local scopes cannot remove patterns set higher up.
 
-The [official guidance](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) is to put personal exclusions in `.claude/settings.local.json` (gitignored) rather than committing one developer's task scope to the team config.
+Put [personal exclusions](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) in `.claude/settings.local.json`. If you create the file by hand, [add it to `.gitignore`](https://code.claude.com/docs/en/settings).
 
 ## What cannot be excluded
 
-Managed-policy CLAUDE.md files cannot be excluded by `claudeMdExcludes` ([memory docs](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files)). Organization-wide instructions deployed via MDM, Group Policy, or the `claudeMd` key in managed settings always load, regardless of individual configuration. If a managed file contains the rule you wanted to skip, no project- or user-level exclusion will suppress it — the fix lives with the policy owner, not in your settings.
+`claudeMdExcludes` [cannot suppress managed CLAUDE.md instructions](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files). Organizations can [deploy these instructions](https://code.claude.com/docs/en/memory) through MDM, Group Policy, or the `claudeMd` key in managed settings. If you [disable all CLAUDE.md loading](https://code.claude.com/docs/en/memory) for a session, Claude skips managed CLAUDE.md content too. To change a managed rule, contact the policy owner.
 
 ## Where selective exclusion fits
 
@@ -59,11 +61,11 @@ Three independent levers control what reaches an agent's context in a monorepo:
 
 | Lever | What it controls | Mechanism |
 |-------|------------------|-----------|
-| [Hierarchical CLAUDE.md](hierarchical-claude-md.md) | What is written per directory | Per-directory files load only on demand |
-| [Sparse-checkout worktrees](../tools/claude/sparse-paths-monorepo-isolation.md) | What is on disk in the worktree | `worktree.sparsePaths` cone-mode checkout |
-| `claudeMdExcludes` | What loads at launch from existing files | Glob suppression during ancestor walk |
+| [Hierarchical CLAUDE.md](hierarchical-claude-md.md) | What is written per directory | Claude loads CLAUDE.md files in the [working directory and its parents](https://code.claude.com/docs/en/features-overview) at launch. It loads files in subdirectories [on demand](https://code.claude.com/docs/en/debug-your-config). |
+| [Sparse-checkout worktrees](../tools/claude/sparse-paths-monorepo-isolation.md) | What is on disk in the worktree | [`worktree.sparsePaths`](https://code.claude.com/docs/en/settings-reference) uses Git sparse-checkout to check out the [listed directories and root-level files](https://code.claude.com/docs/en/large-codebases). |
+| `claudeMdExcludes` | Which instructions Claude skips | Claude skips [matching CLAUDE.md and rules files](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) at startup and when it would load them [on demand](https://code.claude.com/docs/en/context-window). |
 
-The first two reduce upstream — fewer files exist or fewer files are checked out. `claudeMdExcludes` is the suppression layer over what is already there. Use it when you cannot or do not want to restructure the tree.
+The [directory hierarchy](https://code.claude.com/docs/en/memory#how-claude-md-files-load) controls when instructions load. [Sparse checkout](https://code.claude.com/docs/en/large-codebases) controls which files exist in the worktree. Use [`claudeMdExcludes`](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files) to skip instructions without changing the tree.
 
 ## Example
 
@@ -78,7 +80,7 @@ monorepo/
     legacy-billing/CLAUDE.md
 ```
 
-Without exclusions, every launch loads the root file plus all three package files on demand. The admin-dashboard and legacy-billing conventions burn context on rules the agent will never apply.
+Without exclusions, Claude [loads only the root CLAUDE.md](https://code.claude.com/docs/en/memory#how-claude-md-files-load) from this tree when you start at the repository root. If Claude works only in `packages/api/`, [neither sibling's CLAUDE.md enters context](https://code.claude.com/docs/en/debug-your-config).
 
 Commit a team baseline that excludes the legacy package (no one works there) in `.claude/settings.json`:
 
@@ -100,28 +102,28 @@ Append your personal exclusion for admin-dashboard in `.claude/settings.local.js
 }
 ```
 
-The merged exclusion list at launch contains both patterns. Your session loads the root CLAUDE.md plus `packages/api/CLAUDE.md` on demand. Sibling packages stay out of context until you actually need them.
+The merged exclusion list at launch contains both patterns. Claude loads the root CLAUDE.md at startup. It loads `packages/api/CLAUDE.md` when it [reads, writes, or edits another file there](https://code.claude.com/docs/en/memory#how-claude-md-files-load). [Both exclusions still apply](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) even if Claude works in `admin-dashboard` or `legacy-billing`.
 
 ## Why it works
 
-Claude Code loads CLAUDE.md content as a user message after the system prompt, and every byte counts against the same context window the conversation will use ([memory docs](https://code.claude.com/docs/en/memory#troubleshoot-memory-issues)). [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md) shows that aggregate instruction load — not file count — causes degradation: doubling the number of rules in scope makes the agent less likely to follow any one of them. `claudeMdExcludes` works because it intercepts the discovery step itself. Matched files are never read, never tokenized, never concatenated into the launch context. Scope merging preserves a team-shared baseline while letting individuals add personal suppressions without an overwrite war.
+Claude Code sends CLAUDE.md content [as a user message after the system prompt](https://code.claude.com/docs/en/memory). The text it includes shares the [conversation's context window](https://code.claude.com/docs/en/how-claude-code-works). [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md) shows that aggregate instruction load — not file count — causes degradation: doubling the number of rules in scope makes the agent less likely to follow any one of them. Claude Code [skips matching files](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) when it loads instructions. Scope merging preserves a team-shared baseline while letting individuals add personal suppressions without an overwrite war.
 
 ## When this backfires
 
 `claudeMdExcludes` is a sharp instrument. The trade-off goes the other way in these conditions:
 
-- Cross-package tasks: a refactor that touches `packages/api/` and `packages/admin-dashboard/` silently loses the admin-dashboard conventions if that package is excluded. The agent does not know it is missing context — it just guesses. For task-by-task scoping, the [official guidance](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) is to launch from the relevant subdirectory instead, which Claude treats as the new tree root.
-- Masking instruction-file bloat: if the root CLAUDE.md is itself over 1000 lines, excluding sibling files reduces token cost, but the real fix is trimming the root toward the [200-line target](https://code.claude.com/docs/en/memory#write-effective-instructions). Exclusion that hides bloat removes the pressure to prune.
-- Managed-policy carve-out misunderstood: a teammate may try to exclude an organization-deployed CLAUDE.md and see it keep loading. Managed files [cannot be excluded](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files), so the suppression silently no-ops on that one entry.
-- Absolute paths ported across machines: `/home/alice/monorepo/legacy/CLAUDE.md` works for Alice and silently fails for Bob whose checkout sits elsewhere. Use `**/`-prefixed patterns for portability across teammates and CI runners.
-- Per-developer scope committed as team policy: pushing a narrow `claudeMdExcludes` into `.claude/settings.json` forces every teammate to inherit one developer's view. Personal exclusions belong in `.claude/settings.local.json`.
+- [Excluding `packages/admin-dashboard/`](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) keeps its instructions out of refactors that also touch `packages/api/`. For a task in one package, [start there](https://code.claude.com/docs/en/large-codebases). Claude still [loads instructions from parent directories](https://code.claude.com/docs/en/features-overview).
+- Trim a long root CLAUDE.md to [fewer than 200 lines](https://code.claude.com/docs/en/memory#write-effective-instructions). Excluding a sibling saves context only if Claude would otherwise [load its instructions](https://code.claude.com/docs/en/debug-your-config).
+- A matching pattern has no effect on a [managed CLAUDE.md file](https://code.claude.com/docs/en/settings-reference).
+- Alice's [absolute path](https://code.claude.com/docs/en/settings-reference), `/home/alice/monorepo/legacy/CLAUDE.md`, misses Bob's checkout if he uses a different path. Use `**/`-prefixed patterns for portability across teammates and CI runners.
+- Everyone who loads the project's `.claude/settings.json` inherits its exclusions. Sessions that [start in a package](https://code.claude.com/docs/en/large-codebases) do not inherit the root project settings. Personal exclusions belong in `.claude/settings.local.json`.
 
 ## Key Takeaways
 
-- `claudeMdExcludes` skips ancestor CLAUDE.md and `.claude/rules/*.md` files by glob during launch-time discovery.
+- `claudeMdExcludes` skips [matching CLAUDE.md and rules files](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) at startup and when Claude would load them [on demand](https://code.claude.com/docs/en/context-window).
 - Patterns match absolute paths; start them with `**/` for portability.
 - Arrays merge across managed, project, user, and local settings scopes — team baseline plus personal additions.
-- Managed-policy CLAUDE.md files cannot be excluded; organization rules always load.
+- `claudeMdExcludes` [cannot suppress managed CLAUDE.md instructions](https://code.claude.com/docs/en/settings-reference). If you [disable all CLAUDE.md loading](https://code.claude.com/docs/en/memory), Claude skips managed CLAUDE.md content too.
 - The list is static. For task-by-task scoping, launch Claude from the relevant subdirectory.
 
 ## Related

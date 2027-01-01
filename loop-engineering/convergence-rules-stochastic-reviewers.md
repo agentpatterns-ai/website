@@ -18,6 +18,8 @@ maturity: emerging
 
 > Fresh reviewers sample differently each round, so a stochastic review loop stops on consecutive clean rounds and a settled-findings list, not on zero findings.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/convergence-rules-stochastic-reviewers/ · CC BY 4.0
+
 A review loop that spawns fresh reviewers each round rarely reaches zero findings. Stop it after N consecutive clean rounds instead, and keep explicit state for every finding. The [Elephant-Goldfish Model](../patterns/multi-agent/elephant-goldfish-design-review.md) (EGM) review skill gives the premise. "Fresh reviewers sample differently each round, so a round with zero findings is rare even when the document improves" ([egm-review-loop](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/skills/egm-review-loop/SKILL.md#L151-L152)).
 
 [Convergence detection](convergence-detection.md) watches the output for change. These rules handle noise in the reviewer instead.

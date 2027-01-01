@@ -19,6 +19,8 @@ maturity: adopted
 
 > Encode resource allocation rules in system prompts so agents spend proportional effort: few tool calls for simple lookups, many subagents for complex research.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/heuristic-effort-scaling/ · CC BY 4.0
+
 Related lesson: [Orchestrator-Worker](https://learn.agentpatterns.ai/harness-engineering/orchestrator-worker/) — a hands-on lesson with quizzes covers this concept.
 
 ## The problem with rigid instructions

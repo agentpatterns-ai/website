@@ -20,6 +20,8 @@ maturity: emerging
 
 > A one-way setting accepts writes in one fixed direction and refuses writes in the other.
 
+Canonical web edition: https://agentpatterns.ai/security/one-way-settings/ · CC BY 4.0
+
 Claude Code resolves most keys by precedence: "a key at a higher level overrides the same key anywhere below it" ([settings precedence](https://code.claude.com/docs/en/settings#settings-precedence)). Precedence decides which value wins. It does not decide who can write a key, and it says nothing about direction. Write access and value resolution are separate questions. A lower scope or a mod may write a key while a higher scope still resolves the final value. A directional rule adds a third answer. It accepts a lower-scope value only when the value moves the key in the allowed direction. A one-way key works by that rule: the writer may move the value one way and may not move it back.
 
 ## Two shipped instances

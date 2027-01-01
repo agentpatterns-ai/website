@@ -14,6 +14,8 @@ maturity: established
 
 > Verify agent output at each logical step to catch errors close to their source, before they propagate.
 
+Canonical web edition: https://agentpatterns.ai/verification/incremental-verification/ · CC BY 4.0
+
 Learn it hands-on with the [Verification Gates guided lesson](https://learn.agentpatterns.ai/harness-engineering/verification-gates/), which includes quizzes.
 
 ## The pattern

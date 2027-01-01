@@ -19,6 +19,8 @@ maturity: emerging
 
 > A persisted agent trace carries encrypted reasoning blocks its holder cannot read, so publishing one ships data nobody on your side has audited.
 
+Canonical web edition: https://agentpatterns.ai/security/replayable-encrypted-reasoning-blocks/ · CC BY 4.0
+
 A replayable encrypted reasoning block is a provider-returned chain-of-thought payload that any holder can resubmit to the provider's API, because the envelope carries no binding to the session, user, or model that produced it. Providers return reasoning this way to keep the API stateless: the client stores the block and passes it back on the next request. Anthropic documents both the field and its portability. "Full thinking content is encrypted and returned in the `signature` field on each thinking block", and `signature` values "are compatible across platforms (the Claude API, Amazon Bedrock, and Google Cloud). Values generated on one platform work on another" ([Anthropic, Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking)).
 
 ## When this applies

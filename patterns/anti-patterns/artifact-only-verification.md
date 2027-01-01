@@ -20,6 +20,8 @@ maturity: emerging
 
 > An agent skips a third to a half of the steps its own skill mandates, and the artifact still passes every output check.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/artifact-only-verification/ · CC BY 4.0
+
 This anti-pattern only bites when the procedure is part of the specification — when a skill mandates a verification, an approval, or an audit step whose absence does not change the file the agent produces. Under those conditions, a green output check is not evidence the procedure ran.
 
 ## The anti-pattern

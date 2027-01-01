@@ -20,6 +20,8 @@ maturity: emerging
 
 > Where platform API coverage is good, default an agent to terminal and API access and escalate to a browser only for session-bound or UI-bound tasks.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/terminal-first-browser-escalation/ · CC BY 4.0
+
 Give the agent a shell and a filesystem, point it at the platform's REST API, and add browser access only for the task classes with no programmatic path. Across 729 tasks on ServiceNow, GitLab and ERPNext, terminal agents running Claude Opus 4.6 reached 78.7% success at $1.22 per task against web agents' 79.9% at $3.97 ([Bechard et al., arXiv:2604.00073v3](https://arxiv.org/abs/2604.00073v3)). Success is level, cost is not.
 
 ## The conditions this default needs

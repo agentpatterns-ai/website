@@ -20,6 +20,8 @@ status: current
 
 > Shortening older tool results lifts coding-agent fix rates under a tight context window; widen the window and two of three benchmarks converged.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/half-life-tool-result-truncation/ · CC BY 4.0
+
 Adopt this only if your agent runs are ending because the transcript filled the window. That precondition is the whole finding. A harness A/B at a fixed model raised mean per-task fail-to-pass fraction on SWE-bench Verified "from 28% to 49% and complete solutions from 43 to 72" under a 20,480-token window across 169 tasks ([Lewis, arXiv:2608.26218v1](https://arxiv.org/abs/2608.26218v1)). The same frozen treatment, run at 262,144 tokens, produced a Verified difference of -0.3 percentage points with a 95% confidence interval of [-4.5, +3.9].
 
 ## Confirm the window is the bottleneck

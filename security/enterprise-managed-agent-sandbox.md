@@ -18,6 +18,8 @@ maturity: emerging
 
 > A managed sandbox is a floor your settings can only tighten, so no local edit widens it and no single file states where it sits.
 
+Canonical web edition: https://agentpatterns.ai/security/enterprise-managed-agent-sandbox/ · CC BY 4.0
+
 An enterprise-managed sandbox policy is a set of administrator-owned restrictions that a coding agent composes into your local sandbox configuration, taking the most restrictive value at every point. GitHub shipped one for Copilot in JetBrains IDEs on 8 September 2026, in public preview. It covers "sandbox enablement, filesystem and network access, proxy settings, developer-tool access, macOS Keychain access, and more", and "Copilot locks affected controls in the IDE and identifies settings managed by your organization" ([GitHub Changelog](https://github.blog/changelog/2026-09-08-enterprise-managed-sandbox-in-copilot-for-jetbrains/)).
 
 ## Read it as a floor, not an override

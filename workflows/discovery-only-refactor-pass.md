@@ -20,6 +20,8 @@ maturity: emerging
 
 > A read-only pass scans for *deepening opportunities*, emits a ranked candidate list, and proposes no edits — the human picks one for a follow-up session.
 
+Canonical web edition: https://agentpatterns.ai/workflows/discovery-only-refactor-pass/ · CC BY 4.0
+
 A discovery-only refactor pass is a named agent skill whose sole job is to produce a ranked list of refactor candidates against a fixed vocabulary, with zero code edits in the same session. Matt Pocock's open-source `/improve-codebase-architecture` skill is the worked example ([SKILL.md, mattpocock/skills](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md); [AIHero guide](https://www.aihero.dev/skills-improve-codebase-architecture)). The pattern matters because feature-driven agents either skip refactors entirely (off-task) or fold low-leverage cleanup into the feature diff — agentic refactoring in the wild is dominated by Change Variable Type (11.8%), Rename Parameter (10.4%), and Rename Variable (8.5%) edits ([Agentic Refactoring empirical study, arXiv:2511.04824](https://arxiv.org/abs/2511.04824v1)). Splitting discovery from action lets the model spend reasoning budget on candidate evaluation rather than diff synthesis.
 
 ## When this holds

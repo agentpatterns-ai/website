@@ -14,6 +14,8 @@ maturity: established
 
 > Review what changed, not the full output — mistakes live in the delta, and diffs compress review effort to the right scope.
 
+Canonical web edition: https://agentpatterns.ai/code-review/diff-based-review/ · CC BY 4.0
+
 ## Why diffs are easier to review than complete outputs
 
 Reading a 500-word page and spotting one wrong claim is hard. Reading a 20-line diff and spotting it is easy. Review effort scales with what you read. Error density is highest in what is new.

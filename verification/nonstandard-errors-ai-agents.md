@@ -17,6 +17,8 @@ maturity: adopted
 
 > AI agents given identical data and instructions diverge systematically by model family; single runs hide this nonstandard variance.
 
+Canonical web edition: https://agentpatterns.ai/verification/nonstandard-errors-ai-agents/ · CC BY 4.0
+
 ## Hidden methodological variance
 
 When 150 Claude Code agents (Sonnet and Opus) independently analyzed the same NYSE market microstructure dataset, they diverged substantially — not from random noise, but from systematic methodological preferences stable within each model family.

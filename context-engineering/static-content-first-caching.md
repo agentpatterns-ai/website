@@ -18,6 +18,8 @@ maturity: established
 
 > Place static content (instructions, tool definitions) at the prompt's start and variable content last to maximize cache hits and keep inference cost linear.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/static-content-first-caching/ · CC BY 4.0
+
 Related lesson: [The Immutable Prefix](https://learn.agentpatterns.ai/context-engineering/caching-static-first/) — this concept features in a hands-on lesson with quizzes.
 
 ## Why prompt structure affects cost

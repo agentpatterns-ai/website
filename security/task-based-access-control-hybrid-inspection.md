@@ -19,6 +19,8 @@ maturity: emerging
 
 > Task-based access control authorizes each agent tool call against the current task, not a static OAuth scope: load-bearing deterministic axis, detective semantic axis.
 
+Canonical web edition: https://agentpatterns.ai/security/task-based-access-control-hybrid-inspection/ · CC BY 4.0
+
 ## The gap OAuth leaves open
 
 OAuth 2.0 assumes a single principal with pre-defined scopes. Agentic AI breaks that. Agents adapt capabilities at runtime, spawn sub-agents through multi-hop delegation, act for users and organizations at once, and run as ephemeral instances ([2505.19301](https://arxiv.org/abs/2505.19301)). A token granting `delete:repository` tells the server what the agent can do but not which task justifies the call.

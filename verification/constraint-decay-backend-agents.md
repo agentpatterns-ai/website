@@ -19,6 +19,8 @@ maturity: emerging
 
 > Constraint decay: backend agents that pass a baseline API contract drop ~30 percentage points once framework, database, and ORM constraints stack on top.
 
+Canonical web edition: https://agentpatterns.ai/verification/constraint-decay-backend-agents/ · CC BY 4.0
+
 ## What was measured
 
 Dente, Satriani, and Papotti construct a benchmark of greenfield backend tasks under a fixed API contract, then layer structural requirements — architectural patterns, database backends, ORM mappings — on top. As structural requirements accumulate, capable configurations lose roughly 30 percentage points in assertion pass rate moving from baseline to fully specified tasks ([Dente et al., 2026](https://arxiv.org/abs/2605.06445v1)).

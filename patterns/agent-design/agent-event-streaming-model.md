@@ -18,6 +18,8 @@ maturity: established
 
 > A typed event stream the harness emits at decision points. UIs subscribe to this contract instead of raw token deltas, surviving model and harness swaps.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-event-streaming-model/ · CC BY 4.0
+
 An agent event stream is the typed, ordered sequence of events the harness emits at decision points: tool dispatched, tool returned, sub-agent spawned, state updated, run finished. It sits above the LLM's token-level SSE ([Claude API streaming](https://docs.claude.com/en/build-with-claude/streaming)) and below the app's domain model — the contract lives where the agent decides, not where the model emits letters.
 
 ## Token stream versus agent stream

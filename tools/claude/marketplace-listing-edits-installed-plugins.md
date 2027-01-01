@@ -14,6 +14,8 @@ status: current
 
 > From Claude Code 2.1.340, most listing edits from third-party marketplaces reach you only with a new plugin version or a reinstall.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/marketplace-listing-edits-installed-plugins/ · CC BY 4.0
+
 The rule comes from one line in the [2.1.340 changelog](https://code.claude.com/docs/en/changelog#2-1-340), dated December 8, 2026: "Changed plugins from third-party marketplaces: most edits to a plugin's marketplace listing now reach you only with a new version or a reinstall". Check these conditions before you rely on it:
 
 - It says "most". The line names no exception and gives no reason.

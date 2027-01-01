@@ -18,6 +18,8 @@ maturity: emerging
 
 > A typed tool surface names the domain's operations as tools, and a gate outside the loop checks what the agent hands back.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/typed-tool-surface-out-of-loop-gate/ · CC BY 4.0
+
 A typed tool surface replaces one general search tool with a few tools that name what the knowledge layer means: evidence, entity identity, typed relationships, time, change, and disagreement. Miodrag Cekikj built eight such tools and measured them against a fixed retrieval pipeline on the same 15 questions ([Towards Data Science, 2026](https://towardsdatascience.com/stop-giving-your-ai-agent-a-search-box-and-start-giving-it-typed-tools-hard-bounds-and-a-gate-it-cannot-talk-past/)). The result splits by question shape.
 
 ## Adopt it only when questions need more than one hop

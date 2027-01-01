@@ -17,6 +17,8 @@ maturity: adopted
 
 > Structure agent systems in three layers — skills (knowledge), agents (execution), and commands (orchestration) — so each layer changes independently.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/separation-of-knowledge-and-execution/ · CC BY 4.0
+
 Related lesson: [Commands vs Agents](https://learn.agentpatterns.ai/harness-engineering/commands-vs-agents/) — this concept features in a hands-on lesson with quizzes.
 
 ## The three layers

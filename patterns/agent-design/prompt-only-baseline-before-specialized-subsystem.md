@@ -20,6 +20,8 @@ maturity: emerging
 
 > A prompt-only agent loop exposing its prompt and history as code variables beat a dedicated memory harness on far recall at under half the cost.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/prompt-only-baseline-before-specialized-subsystem/ · CC BY 4.0
+
 Run the bare loop as a controlled baseline before you adopt or build a memory or self-improvement subsystem. On the StuLife long-horizon benchmark, a prompt-only loop scored 72.6% pass against the Letta memory agent's 70.9%, and 69.9% against 61.8% on the 207 far-recall tasks. It spent $18.3 where Letta spent $42.1 ([Li et al., 2026, Table 1](https://arxiv.org/abs/2609.26891v1)). On AppWorld's 417-task test-challenge split it scored 74.2% task goal completion against the ACE self-improvement harness's 69.9%, at $20.9 against $30.6 ([Table 2](https://arxiv.org/abs/2609.26891v1)).
 
 ## The condition that makes the baseline strong

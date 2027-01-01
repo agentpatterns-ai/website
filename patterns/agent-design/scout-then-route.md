@@ -20,6 +20,8 @@ maturity: emerging
 
 > Verify the scout's handoff in a sandbox, strip the false claims, then route the task to the cheapest fixer that can solve it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/scout-then-route/ · CC BY 4.0
+
 Scout-then-route sends a small, cheap model into the repository before picking any frontier model. The scout returns a short structured artifact. A sandbox then replays the reproduction command it claims and deletes that claim when the replay fails. Only after that does a router choose which expensive fixer receives the task. SuperScout implements the architecture and reports 159 of 266 solves on the Python slice of SWE-bench Pro at $0.230 per solve, against 158 solves at $1.274 per solve for Claude Opus 4.6 on its own ([Bhola et al., arxiv 2608.04804v1](https://arxiv.org/abs/2608.04804v1)).
 
 ## When this applies

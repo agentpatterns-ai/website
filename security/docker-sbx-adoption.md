@@ -17,6 +17,8 @@ maturity: emerging
 
 > `sbx` is a microVM-plus-proxy isolation harness, not a hardened container: four layers close most `docker run` leaks; the workspace mount and default wildcards stay yours.
 
+Canonical web edition: https://agentpatterns.ai/security/docker-sbx-adoption/ · CC BY 4.0
+
 Related lesson: [Two Walls, Not One](https://learn.agentpatterns.ai/security/two-walls-not-one/) — this concept features in a hands-on lesson with quizzes.
 
 ## What `sbx` actually isolates

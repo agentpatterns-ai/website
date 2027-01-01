@@ -19,6 +19,8 @@ status: current
 
 > Bind one keystroke to send the active app window's screenshot and accessibility-tree text to an agent as one context unit.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/app-window-snapshot-context/ · CC BY 4.0
+
 An app-window snapshot bundles two signals into one zero-friction event: a rendered screenshot of the active window plus a structured text extract from the OS accessibility tree, including content outside the visible scroll. The bundle becomes the agent's context unit.
 
 ## When the pattern applies

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A tampered agent extension release runs a payload as the developer. Respond to what it left on the host, because uninstalling may leave it running.
 
+Canonical web edition: https://agentpatterns.ai/workflows/compromised-agent-extension-response/ · CC BY 4.0
+
 Responding to a compromised agent extension release means scoping the fleet by version and install window, then checking each host for the payload's own artifacts. Credentials are rotated from a machine the payload never touched. The October 2026 Claude Code extension incident in Cursor shows each step. Cursor warned that uninstalling the extension may not be enough, because the payload drops persistence scripts that keep running on their own ([Cursor](https://cursor.com/blog/claude-code-extension-security-notice)).
 
 ## When this workflow applies

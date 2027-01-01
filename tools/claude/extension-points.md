@@ -14,6 +14,8 @@ status: current
 
 > Choose the right extension point — CLAUDE.md, rules, skills, hooks, subagents, MCP servers, or plugins — based on enforcement needs, context cost, and portability.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/extension-points/ · CC BY 4.0
+
 ## At a glance
 
 | Extension point | Purpose | Loads when | Context cost |

@@ -21,6 +21,8 @@ status: current
 
 > Two annotators scored states mentioned without enough detail as most of what an agent's reports left unrecovered, so counting mentions cannot measure completeness.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/mention-coverage-as-report-completeness/ · CC BY 4.0
+
 A mention-only audit checks whether a report names an event. It does not check whether the report answers a later question about that event.
 
 CTXGAP compares accumulated reports with full execution context from 37 coding-agent trajectories on SWE-bench Verified Python issues. Across 4,799 probes, reports supported 52.0% recovery against 92.7% from full context, a 40.7-point gap. The agent answered 93.6% when queried at an isolated checkpoint fork ([arXiv:2610.20003v2](https://arxiv.org/abs/2610.20003v2)).

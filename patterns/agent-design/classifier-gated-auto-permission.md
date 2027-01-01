@@ -20,6 +20,8 @@ maturity: established
 
 > Classifier-gated auto-permission inspects each tool call and re-prompts only on escalations — a probabilistic safety floor distinct from per-call quality review and static allowlists.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/classifier-gated-auto-permission/ · CC BY 4.0
+
 Classifier-gated auto-permission splits the "may I run this?" decision between a fast classifier model and a human reviewer. The doing agent stays uninterrupted on benign actions; the classifier re-introduces the prompt only on escalations — network egress to unrecognized destinations, writes outside the project, destructive shell, or content judged to have been driven by hostile input.
 
 ## When the pattern earns its complexity

@@ -17,6 +17,8 @@ maturity: adopted
 
 > When code state and conversation state are stored separately, restore is three actions — keep the mental model, keep the edits, or full reset.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/selective-checkpoint-restore/ · CC BY 4.0
+
 Selective checkpoint restore is the affordance a harness exposes when its checkpoint primitive captures code state and conversation state in separate stores: the user (or the agent) can rewind one without the other. Claude Code's `/rewind` menu names three: "Restore code and conversation", "Restore conversation" (keep current code), and "Restore code" (keep the conversation) ([Claude Code: Checkpointing](https://code.claude.com/docs/en/checkpointing)). Each axis matches a different failure mode; conflating them wastes the affordance.
 
 ## When each restore action fits

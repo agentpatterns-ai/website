@@ -19,6 +19,8 @@ maturity: emerging
 
 > Check each LLM-extracted tool-call rule against your tool schemas before enforcing it, because some extracted rules cannot run.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/schema-checked-rule-extraction/ · CC BY 4.0
+
 Schema-checked rule extraction is a verification step between an LLM that turns policy prose into deterministic rules and the gate that enforces them. It applies when a model writes the rules. It reads only each candidate rule, the tool schemas, and a table of the predicate vocabulary, so it needs no prover, solver, or model call. The evidence is one preprint on two τ²-bench domains for the compiled rule sets and task success, plus AgentDojo suites for injection, with no replication yet ([NOMOS, arXiv 2610.11030v1](https://arxiv.org/abs/2610.11030v1)).
 
 ## When this applies

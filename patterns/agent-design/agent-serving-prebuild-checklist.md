@@ -15,6 +15,8 @@ maturity: emerging
 
 > An agent serving pre-build checklist is seven design questions to settle before a persistent agent takes requests from other people and systems.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-serving-prebuild-checklist/ · CC BY 4.0
+
 Use the list for a persistent agent with long runs, stored state, several users and access to live systems. It comes from a [LangChain blog post by Ishaan Lal](https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production) (2026-12-23), a vendor source that ends by recommending LangSmith Managed Agents.
 
 A [managed runtime](managed-vs-self-hosted-harness.md) takes on part of the infrastructure.

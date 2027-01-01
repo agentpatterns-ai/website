@@ -14,6 +14,8 @@ status: current
 
 > Claude Code 2.1.157 auto-loads plugins from `.claude/skills/<name>/.claude-plugin/plugin.json`, and `claude plugin init` scaffolds the layout in one command.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/local-plugin-scaffolding/ · CC BY 4.0
+
 The pattern earns its keep when the bundle includes components beyond a single skill, when versioning or namespacing matter, or when the plugin is destined for distribution. For a single `SKILL.md` in a single repo, loose `.claude/skills/<name>/SKILL.md` stays the cheaper default: the manifest forces namespaced names (`/my-plugin:hello` instead of `/hello`) and project-scope `@skills-dir` plugins do not walk up to the repo root the way plain skills do ([Plugins — When to use plugins vs standalone configuration](https://code.claude.com/docs/en/plugins#when-to-use-plugins-vs-standalone-configuration); [Plugins reference, Skills-directory plugins](https://code.claude.com/docs/en/plugins-reference#skills-directory-plugins)).
 
 ## What 2.1.157 shipped

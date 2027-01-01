@@ -17,6 +17,8 @@ maturity: adopted
 
 > A hostname-allowlist proxy that does not terminate TLS enforces what the client says the destination is, not what the destination actually is.
 
+Canonical web edition: https://agentpatterns.ai/security/hostname-allowlist-tls-blind-spot/ · CC BY 4.0
+
 A network-egress proxy that allowlists by hostname without terminating TLS decides from the client-supplied SNI (or the HTTP `CONNECT` argument), then forwards opaque bytes. It holds no key material, so it cannot read the inner HTTP `Host` header the CDN actually routes by. Broad entries like `github.com` or `s3.amazonaws.com` then become bridges to any other tenant of the same CDN backplane, which defeats the allowlist for code inside the sandbox.
 
 ## Where the asymmetry lives

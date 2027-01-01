@@ -17,6 +17,8 @@ maturity: adopted
 
 > Write tests first, then let agents implement against them — tests define what the code must do and verify that the agent did it correctly.
 
+Canonical web edition: https://agentpatterns.ai/verification/tdd-agent-development/ · CC BY 4.0
+
 Related lesson: [Red-Green for Agents](https://learn.agentpatterns.ai/verification/red-green-for-agents/) covers this concept in a hands-on lesson with quizzes.
 
 !!! note "Also known as"

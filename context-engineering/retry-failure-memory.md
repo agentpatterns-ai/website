@@ -19,6 +19,8 @@ maturity: emerging
 
 > Failure memory shows inconclusive retry pass-rate gains; lessons show no demonstrated advantage over transcripts on bug-revealing tests in one repair study.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/retry-failure-memory/ · CC BY 4.0
+
 Failure memory is whatever you hand a retried agent about the attempt that just failed: the transcript, a model-written lesson, or a deterministic digest of the test output. One study selected 75 real Python bugs and retried 181 failed repair attempts from 52 of them, once per condition. A plain retry fixed 29.8% of them, every memory condition scored higher by between 5.5 and 9.9 points in point estimate, and none of those differences survived Holm correction ([arXiv 2610.41433v1](https://arxiv.org/abs/2610.41433v1)). The pass-rate evidence is inconclusive; it does not establish equivalence or justify choosing memory over extra plain retries at equal cost.
 
 ## What the result is conditional on

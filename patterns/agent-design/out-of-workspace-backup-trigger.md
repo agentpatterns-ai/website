@@ -20,6 +20,8 @@ status: current
 
 > Back up on whether a tool call writes outside the workspace; a destructive-command guard, wired to real backup machinery, covered 8.1% of regret moments.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/out-of-workspace-backup-trigger/ · CC BY 4.0
+
 An out-of-workspace backup trigger runs a preservation step before any tool call that changes state outside the agent's working directory, whatever the command happens to be. It runs in a pre-tool-call hook. The paper compares automatic backup against destructive-command filtering and instructions asking the agent to preserve state. The location predicate is this page's adaptation: the paper's BackUpper checks every tool call, and the paper never tests a location-only trigger.
 
 ## Where the gap is

@@ -20,6 +20,8 @@ maturity: emerging
 
 > With no test to tell right from wrong, freeze a specification as the referent and audit the code against it until two passes find nothing.
 
+Canonical web edition: https://agentpatterns.ai/workflows/specification-first-convergence/ · CC BY 4.0
+
 Specification-first convergence substitutes a written specification for a missing test oracle. An agent drafts the specification, re-audits it against the real source code until the audits stop producing findings, and freezes it. Code is then generated against that frozen document and audited back against it in fresh sessions until two consecutive passes return zero findings. Correctness is argued from repeated conformance to a fixed referent rather than from a green suite or a human reading the diff.
 
 The evidence is one instrumented case study published with a declared competing interest: the author's company designed and distributes the agent used ([Abenhaim, 2026](https://arxiv.org/abs/2608.12440v1)). Treat it as a protocol worth trying under the conditions below, not a measured success rate.

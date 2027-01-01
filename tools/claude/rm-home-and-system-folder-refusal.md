@@ -14,6 +14,8 @@ status: current
 
 > Claude Code 2.1.347 refuses an `rm` of your home folder, the whole disk or a top-level system folder on macOS, Linux and WSL, with two stated exclusions.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/rm-home-and-system-folder-refusal/ · CC BY 4.0
+
 The 2.1.347 changelog (December 14, 2026) lists under Added: "a check on macOS, Linux and WSL that refuses to `rm` your home folder, the whole disk or a top-level system folder, even in a script; not on self-hosted runners or with a temporary config folder" ([changelog](https://code.claude.com/docs/en/changelog#2-1-347)). The changelog gives that line and one side-effect line. The permission modes and permissions references do not mention the check. Release 2.1.330 had already changed more `rm` commands aimed at the root, home, a top-level folder or the working folder "to ask for approval; where nobody can answer, they're refused" ([changelog](https://code.claude.com/docs/en/changelog#2-1-330)). The [critical-path check](critical-path-rm-check.md) page covers that older check.
 
 ## Where the refusal applies

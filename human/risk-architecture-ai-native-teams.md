@@ -18,6 +18,8 @@ maturity: emerging
 
 > Reassign risk ownership, escalation, and assurance for AI-native teams, because the least-covered failures sit at the boundary with determinism-assuming dependencies.
 
+Canonical web edition: https://agentpatterns.ai/human/risk-architecture-ai-native-teams/ · CC BY 4.0
+
 Risk architecture is the set of roles, decision rights, and escalation structures an engineering manager uses to keep a system's failures owned, detected, and contained. The classic levers — ownership by feature, escalation by severity, assurance by test coverage — assume deterministic behavior, discrete change events, and a clean component-to-owner map. AI-native teams break all three assumptions at once: outputs are probabilistic, agents take autonomous multi-step actions, and the risk surface mutates silently between deployments. This framework reworks each lever for that setting and names the failure the classic levers miss ([Iyer, arXiv:2607.01421](https://arxiv.org/abs/2607.01421)).
 
 ## Three levers, reworked

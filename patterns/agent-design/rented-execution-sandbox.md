@@ -17,6 +17,8 @@ maturity: emerging
 
 > Renting a sandbox for a cloud agent moves tool execution only. The agent loop and inference stay with the vendor, and tool output flows back.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/rented-execution-sandbox/ · CC BY 4.0
+
 Cursor's Self-Hosted Machines APIs "let you supply the execution environment where agents clone repositories, edit files, and run commands and tests," while "Cursor manages the agent harness and inference loop" ([Vercel changelog, 3 Sep 2026](https://vercel.com/changelog/run-cursor-cloud-agents-vercel-sandbox)). Vercel Sandbox is one of eight named backends, alongside AWS Lambda, Cloudflare, Coder, Daytona, E2B, Modal, and Namespace ([Cursor, 2026-09-02](https://cursor.com/blog/self-hosted-machines)). It requires a Cursor Enterprise plan ([Cursor docs](https://cursor.com/docs/cloud-agent/self-hosted)).
 
 ## When the move pays

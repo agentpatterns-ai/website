@@ -21,6 +21,8 @@ maturity: emerging
 
 > Perturb the repository in semantics-preserving ways before the agent sees it — the accuracy drop measures shortcut share in an issue-resolution score.
 
+Canonical web edition: https://agentpatterns.ai/verification/repository-perturbation-context-reasoning-diagnosis/ · CC BY 4.0
+
 Repository perturbation wraps an issue-resolution benchmark (typically SWE-Bench Verified) with semantics-preserving transformations of the repository before the agent runs, then attributes the accuracy drop to multi-file context reasoning ([Li et al., 2026](https://arxiv.org/abs/2605.26177)). The task and ground-truth patch are unchanged; only the surface form differs, so the drop is the share of the original score reachable without genuine context reasoning.
 
 ## Why end-to-end scores conflate two capabilities

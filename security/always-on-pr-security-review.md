@@ -19,6 +19,8 @@ maturity: established
 
 > Pair a PR-time security reviewer with a scheduled whole-codebase scanner: the reviewer covers new risk in each diff, the scanner resident risk no PR reaches.
 
+Canonical web edition: https://agentpatterns.ai/security/always-on-pr-security-review/ · CC BY 4.0
+
 ## Two coverage gaps
 
 Security review fails along two temporal axes:

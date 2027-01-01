@@ -20,6 +20,8 @@ maturity: adopted
 
 > Remove the old path entirely on a hard deadline — irreversible deprecation forces full commitment and stops the team anchoring to what you are replacing.
 
+Canonical web edition: https://agentpatterns.ai/workflows/burn-the-boats/ · CC BY 4.0
+
 ## The problem with gradual migration
 
 When teams support old and new workflows in parallel, neither wins. Users stick with what they know. The team splits engineering attention across both. The product attracts users whose main criterion is "doesn't change things." Gradual sunset timelines extend this split indefinitely.

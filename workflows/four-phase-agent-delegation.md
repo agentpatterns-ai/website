@@ -19,6 +19,8 @@ maturity: emerging
 
 > Four phases, each closing with a curated artifact that replaces the conversation, so human effort concentrates upstream and delegation widens as artifacts firm up.
 
+Canonical web edition: https://agentpatterns.ai/workflows/four-phase-agent-delegation/ · CC BY 4.0
+
 The report scopes itself to hard work: "For non-trivial tasks, how practitioners structure their work with the coding agents determines whether reliable results follow." Treat that as the entry condition. Where the change is routine, or a failing test names its own fix, the four artifacts are cost you do not get back. Infobip's AI research team published this as an experience report, and the honest framing is theirs: they have no measurement showing the workflow beats unstructured delegation ([Kapetanovic et al., arXiv:2608.30701v1](https://arxiv.org/abs/2608.30701v1)).
 
 ## Why the phases exist

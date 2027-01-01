@@ -20,6 +20,8 @@ maturity: emerging
 
 > A skill that pins release-specific APIs and paths goes obsolete when a release moves them, with no signal, and the agent executes it anyway.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/repository-skill-release-drift/ · CC BY 4.0
+
 Two conditions have to hold before a skill decays without warning. The skill pins release-specific detail — an API signature, a script path, a config key — and nothing checks those references against the current release ([Duan et al., 2026](https://arxiv.org/abs/2608.21964v1)). Meet both and the skill keeps handing the agent confident, obsolete guidance after the repository moves on.
 
 ## The pattern

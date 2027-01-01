@@ -18,6 +18,8 @@ maturity: adopted
 
 > Pick the budget primitive by whether an external grader exists, then choose front-loaded vs even-split allocation by whether the loop has clean phases.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/loop-budgeting/ · CC BY 4.0
+
 ## The two decisions
 
 Loop budgeting is two decisions, not one.

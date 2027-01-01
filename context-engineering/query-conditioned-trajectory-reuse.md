@@ -20,6 +20,8 @@ maturity: emerging
 
 > Retrieval names a past trajectory; reuse decides what the agent is handed. A four-field target-bound note carries procedure without stale values.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/query-conditioned-trajectory-reuse/ · CC BY 4.0
+
 Query-conditioned reuse replaces a retrieved trajectory with a short note written against the task the agent is about to attempt. The note records the procedure that transfers, the values the agent has to re-obtain for itself, the conditions under which the procedure applies, and the check that proved the original run finished. Retrieval and reuse are separate stages, and a pipeline that built only the first one hands the acting agent the source run's entities, paths, and identifiers for a target where they no longer resolve ([arxiv 2608.12847v1](https://arxiv.org/abs/2608.12847v1)).
 
 ## When this is worth building

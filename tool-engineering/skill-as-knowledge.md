@@ -19,6 +19,8 @@ maturity: established
 
 > Design skills as knowledge containers — domain rules, heuristics, and reference material — not executable behavior, so they remain portable across agents, tools, and sessions.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-as-knowledge/ · CC BY 4.0
+
 Learn it hands-on with [Skills as a Tool-Engineering Surface](https://learn.agentpatterns.ai/tool-engineering/skills-as-a-tool-surface/) — a guided lesson with quizzes.
 
 ## Knowledge, not behavior

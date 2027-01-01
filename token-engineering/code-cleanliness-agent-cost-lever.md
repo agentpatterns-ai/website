@@ -14,6 +14,8 @@ maturity: emerging
 
 > Cleaner code left agent pass rate unchanged but cut token use 7-8% and file revisitations 34% — a cost lever, not a capability fix.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/code-cleanliness-agent-cost-lever/ · CC BY 4.0
+
 Cleaner code lowers token use and navigation hops for coding agents, without changing whether they finish the task. That is the operational claim, backed by [Trivedi and Schmitt's minimal-pair study](https://arxiv.org/abs/2605.20049): fewer static-analysis violations and lower cognitive complexity in a codebase cut what an agent spends working in it. The effect is real and measurable. It only pays off, though, when the cleanup is cheap and the codebase is large enough for navigation cost to matter.
 
 ## The empirical result

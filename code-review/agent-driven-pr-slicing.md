@@ -17,6 +17,8 @@ maturity: established
 
 > The agent that produced a branch proposes its own split into smaller, reviewable PRs — using session intent, not diff clustering, as the slicing signal.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-driven-pr-slicing/ · CC BY 4.0
+
 ## The pattern
 
 Defect detection drops sharply once a single review exceeds 200–400 lines or 60–90 minutes of attention, per the SmartBear/Cisco study of about 2,500 reviews across 3.2M lines ([SmartBear optimal review size](https://support.smartbear.com/collaborator/docs/working-with/concepts/optimal-size.html)). Slicing a 2,000-line branch into four 500-line PRs lands inside that envelope. Reviewer attention is the dominant cost on agent-authored PRs ([Agent PR Volume vs. Value](agent-pr-volume-vs-value.md)).

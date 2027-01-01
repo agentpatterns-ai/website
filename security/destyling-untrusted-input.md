@@ -20,6 +20,8 @@ status: current
 
 > Strip instruction-like style from untrusted input before the model sees it — destyling cut prompt-injection attack success from 61% to 10% by interrupting role perception.
 
+Canonical web edition: https://agentpatterns.ai/security/destyling-untrusted-input/ · CC BY 4.0
+
 ## The representational failure it targets
 
 Prompt injection is usually framed as a content problem — the agent sees a string that asks it to do the wrong thing. [Ye, Cui, and Hadfield-Menell (2026)](https://arxiv.org/abs/2603.12277) reframe it as a representational problem. Large language models infer who is speaking from the style of text, not from the labeled `<user>` / `<tool>` role tag wrapping it. An instruction hidden inside a tool response hijacks an agent because it sounds like a privileged role, even though its label is unprivileged.

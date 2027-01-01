@@ -19,6 +19,8 @@ maturity: emerging
 
 > A router that commits to one specialist model before any candidate output exists caps quality at that model's best answer.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/router-imposed-quality-ceiling/ · CC BY 4.0
+
 A router that picks the model before any of them has produced a candidate makes a single-commit selection, and quality on that request is capped at the picked model's best answer. The router sees a cursor position, a file type, a trigger order. It sees none of the answers it is choosing between, because none exist yet. Whatever the unpicked model would have said is unreachable, and tuning the individual models does not make it reachable.
 
 GitHub named the shape when it folded three specialist inline-suggestion models into one. Unification lets "a single model [choose] the best edit for the developer's current work end-to-end instead of using programmatic logic to choose among specialized models" ([VS Code, 16 September 2026](https://code.visualstudio.com/blogs/2026/09/16/building-the-github-copilot-inline-suggestions-model-part-one)). Two exits: delay the choice until some output exists, or fold it into generation.

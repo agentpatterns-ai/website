@@ -18,6 +18,8 @@ maturity: emerging
 
 > A harness canary is a planted instruction a script can check. In one study, failing it went with omitted commits, barely with judgment rules.
 
+Canonical web edition: https://agentpatterns.ai/instructions/harness-canaries-compliance-signal/ · CC BY 4.0
+
 A harness canary is an instruction the harness plants among an agent's other instructions. It is harmless to follow, and the harness checks it from the workspace or execution logs without another model call ([Treude, 2026, §II](https://arxiv.org/abs/2612.30697v1)). Its outcome may indicate how the agent treated the other instructions. It checks none of them.
 
 Treat a failed canary as a reason to inspect a run, and test that link on your own rules first. The evidence is one preliminary study: one model (GPT-4.1 mini, chosen to produce enough violations), 311 completed runs on 42 tasks, synthetic policies, and one canary. Its results are associations between groups of runs (§III, §IV).

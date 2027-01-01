@@ -20,6 +20,8 @@ maturity: emerging
 
 > Which layer must enforce exactly-once depends on the fault: the model when a read-back can settle it, the tool contract when nothing can.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/exactly-once-enforcement-layer/ · CC BY 4.0
+
 Split your ambiguous write failures into two classes before deciding where to spend. In the first, an immediate read-back reveals whether the effect landed, and a capable model recovers on its own. In the second it does not. The read-back is either too early or never prompted. Closing the gap needs either a documented bound on in-flight time to wait out or a change to the write contract. A September 2026 benchmark of 25,930 graded agent episodes puts it plainly: "the answer depends on the failure" ([Li, arXiv:2609.29095v1](https://arxiv.org/abs/2609.29095v1)).
 
 ## Which conditions have to hold

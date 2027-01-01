@@ -20,6 +20,8 @@ status: current
 
 > Claude Code 2.1.346 pins the sandbox helpers to the system copy, which suits hosts where the system `bwrap` and `socat` are the ones you want.
 
+Canonical web edition: https://agentpatterns.ai/security/pin-sandbox-helper-binaries/ · CC BY 4.0
+
 Pinning helps when the OS package is the copy you intend to run. It costs you when a custom `bwrap` or `socat` is the one that works on your host and no administrator can set the override keys. Claude Code 2.1.346 (December 11, 2026) made the choice for Linux, and its changelog marks the change as breaking: "Linux: Changed (breaking) the sandbox to start your system’s `bwrap` and `socat` even if others come first on `PATH`; managed `sandbox.bwrapPath` and `sandbox.socatPath` pick others" ([changelog](https://code.claude.com/docs/en/changelog#2-1-346)).
 
 ## Where the pin helps and where it hurts

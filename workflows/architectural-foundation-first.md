@@ -16,6 +16,8 @@ maturity: established
 
 > Build the structural skeleton and a few representative features by hand before delegating — the foundation is the investment that makes large-scale delegation safe.
 
+Canonical web edition: https://agentpatterns.ai/workflows/architectural-foundation-first/ · CC BY 4.0
+
 ## The cost of skipping the foundation
 
 Prompt an agent to build a feature or application from scratch with no foundation, and you get output that compiles but drifts from your architectural goals. The agent falls back on the patterns it saw most often in training. Those patterns may not match your team's standards for modularity, layer separation, or naming.

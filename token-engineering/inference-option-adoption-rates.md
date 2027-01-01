@@ -18,6 +18,8 @@ maturity: emerging
 
 > Repository adoption rates show which inference options developers make explicit, not which ones change latency, cost, or output quality.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/inference-option-adoption-rates/ · CC BY 4.0
+
 An adoption rate mined from open-source code is a visibility measurement. It ranks options by how often they appear in other people's repositories. That ranking tracks how visible an option is, not what it does to your bill.
 
 ## What the adoption numbers measure

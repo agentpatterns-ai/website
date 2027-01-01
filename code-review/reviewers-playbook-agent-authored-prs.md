@@ -14,6 +14,8 @@ maturity: established
 
 > A time-boxed inspection priority order for reviewing agent-authored PRs — CI changes first, then duplicated utilities, then the critical path, then evidence.
 
+Canonical web edition: https://agentpatterns.ai/code-review/reviewers-playbook-agent-authored-prs/ · CC BY 4.0
+
 Reviewing an agent-authored pull request checks context. The agent has already produced code that parses and usually passes its own tests. The review's job is judging whether that code fits the codebase's actual contracts and conventions. The defects that ship are the ones the agent could not catch itself: weakened CI, reimplemented utilities, boundary cases the happy path does not reach, and unsourced assumptions about contracts. This playbook is the inspection priority order GitHub's engineering team published on 7 May 2026 ([GitHub Blog](https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/)), with the conditions under which it stops working.
 
 ## The ten-minute inspection order

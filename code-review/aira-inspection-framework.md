@@ -19,6 +19,8 @@ maturity: established
 
 > A deterministic 15-check inspection framework that targets the patterns where AI-generated code preserves the appearance of functionality while silently degrading guarantees.
 
+Canonical web edition: https://agentpatterns.ai/code-review/aira-inspection-framework/ · CC BY 4.0
+
 ## The failure mode AIRA targets
 
 The [AIRA paper (Parris, 2026)](https://arxiv.org/abs/2604.17587v1) defines failure truthfulness as "the property that a system's observable outputs accurately represent its internal success or failure state, without suppression, ambiguity, or degradation masking."

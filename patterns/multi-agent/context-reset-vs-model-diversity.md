@@ -19,6 +19,8 @@ maturity: emerging
 
 > Reviewer independence comes from a fresh context, a different model family, or new evidence, each addressing different errors (inference).
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/context-reset-vs-model-diversity/ · CC BY 4.0
+
 A reviewer can differ from the author in the conversation it sees, the model it runs, and the evidence it reads. [When a Second Model Helps in LLM Review](../../verification/cross-model-review-independence.md) holds the measurements that compare the first two. The table below maps them to error classes.
 
 Two pages on this site take opposite sides. The [critic agent pattern](../agent-design/critic-agent-plan-review.md) asks for a different model. The [Elephant-Goldfish Model](elephant-goldfish-design-review.md) (EGM) runs its Claude reviewers with `model: inherit`, so reviewers use the starting session's model ([EGM Claude integration](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/docs/claude.md#L130-L131)).

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Plugin marketplaces that show each plugin's projected per-turn and per-invocation token cost beside the install button let operators rank candidates by context budget before installing.
 
+Canonical web edition: https://agentpatterns.ai/standards/marketplace-cost-projection/ · CC BY 4.0
+
 Pre-install context-cost projection is a marketplace metadata pattern. The host computes each plugin's projected token contribution from its declared components and renders it in the browse pane beside the name and install action. Claude Code v2.1.143 (2026-05-15) implements it: "Added projected context cost (per-turn and per-invocation token estimates) to the `/plugin` marketplace browse pane" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The same telemetry was available after install via `claude plugin details <name>` (v2.1.141). The marketplace projection moves it upstream, from the accountability moment to the comparison moment.
 
 ## When the projection pays off

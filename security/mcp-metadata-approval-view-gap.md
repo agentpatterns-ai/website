@@ -19,6 +19,8 @@ maturity: emerging
 
 > MCP reviews a tool's metadata once but feeds it to the model every turn, so hidden Unicode can conceal payloads the reviewer never sees.
 
+Canonical web edition: https://agentpatterns.ai/security/mcp-metadata-approval-view-gap/ · CC BY 4.0
+
 The approval-view fidelity gap is the absence of any guarantee that the tool metadata a reviewer approves matches the bytes the model later reads. The Model Context Protocol (MCP) advertises each tool through a `tools/list` handshake carrying a name, a description, and a JSON input schema. A client renders that metadata once, in a one-time approval dialog, then injects it verbatim into the model's context on every later turn. Nothing in the protocol requires the rendered view and the delivered bytes to match, so a reviewer can approve one thing while the model reads another ([Unicode TAG-Block Concealment paper, 2607.05744](https://arxiv.org/abs/2607.05744)).
 
 This gap is distinct from two neighboring attack surfaces. It is not about whether metadata is allowed to grant authority — that is [metadata non-authority](mcp-execution-security-invariants.md). It is not about poisoned arguments or tool returns — that is the [tool-invocation attack surface](tool-invocation-attack-surface.md). It is about whether the human even sees the metadata the model acts on.

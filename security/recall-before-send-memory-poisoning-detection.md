@@ -19,6 +19,8 @@ maturity: emerging
 
 > Memory-poisoning exfiltration must recall the attacker's address before sending, so a single tool-call-order rule detects it from logs alone.
 
+Canonical web edition: https://agentpatterns.ai/security/recall-before-send-memory-poisoning-detection/ · CC BY 4.0
+
 The recall-before-send signature detects [Trojan Hippo-style memory-poisoning attacks](trojan-hippo-memory-attack.md) by watching the order of tool calls in an agent's trajectory, not the content of any single call. It needs no model changes and no access to model internals — only the tool-call log ([Leong, 2026](https://arxiv.org/abs/2606.30566)).
 
 ## When the signature holds

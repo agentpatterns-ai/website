@@ -19,6 +19,8 @@ maturity: established
 
 > Mentioning a coding agent in a chat channel delegates work from where the team coordinates and concentrates the lethal trifecta on the chat principal.
 
+Canonical web edition: https://agentpatterns.ai/workflows/chat-platform-agent-delegation/ · CC BY 4.0
+
 ## The surface
 
 A cloud coding agent registers as a chat-platform participant — a bot user in Microsoft Teams, Slack, or Discord — and accepts task delegation by `@mention` from inside a channel. The agent reads the thread for context, picks a repository, runs in its sandbox, and returns either a status message or a pull-request link to the same thread.

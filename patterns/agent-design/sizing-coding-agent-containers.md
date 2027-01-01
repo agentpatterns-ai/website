@@ -17,6 +17,8 @@ maturity: emerging
 
 > Sizing a coding agent container: model wait hides part of a CPU quota's cost, while a tight memory limit can kill the agent silently.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/sizing-coding-agent-containers/ · CC BY 4.0
+
 The measurements come from one preprint, [Sehgal et al. (2026)](https://arxiv.org/abs/2612.33685v1). It ran Claude Code headless 2,199 times, mostly with Opus, under cgroup limits on Google Cloud VMs with 2, 4 and 8 vCPUs and no swap. Its real tasks are eleven Python issues from SWE-bench Verified. Treat its thresholds as starting points to check on your own agent and tests. Its CPU results hold for a quota, not for a smaller machine, which also changes the runtime's thread pools.
 
 ## CPU quotas cost less than they look

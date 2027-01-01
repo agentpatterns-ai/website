@@ -18,6 +18,8 @@ maturity: emerging
 
 > Feeding a whole corpus into a million-token window buys answer completeness; one measured head-to-head put the cost at sixteen times retrieval.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/long-context-vs-retrieval-break-even/ · CC BY 4.0
+
 Replacing a retrieval pipeline with a large context window works on one shape of problem: a corpus that fits well inside the model's usable window, queried tens of times rather than thousands, where an incomplete answer costs more than a slow one. Outside that shape the arithmetic reverses on query volume rather than on token price.
 
 ## The four gates

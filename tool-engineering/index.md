@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > Design, expose, and manage the tools that agents use to act on the world -- from description quality and schema design through MCP servers, skills, hooks, and specialized tool patterns.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/ · CC BY 4.0
+
 ## Fundamentals
 
 Core principles for designing agent tools that are discoverable, unambiguous, and cost-effective.

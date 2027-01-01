@@ -18,6 +18,8 @@ maturity: established
 
 > Stage cheap evidence gates ahead of expensive ones in repair loops so costly checks run only on candidates that already cleared cheaper signals.
 
+Canonical web edition: https://agentpatterns.ai/verification/staged-evidence-gates-program-repair/ · CC BY 4.0
+
 Related lesson: [Check at Each Step](https://learn.agentpatterns.ai/verification/check-at-each-step/) — this concept features in a hands-on lesson with quizzes.
 
 ## When this pattern applies

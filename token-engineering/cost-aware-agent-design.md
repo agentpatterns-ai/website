@@ -17,6 +17,8 @@ maturity: established
 
 > Cost-aware agent design routes each task to the cheapest model that meets its complexity, escalating tier only when validation fails.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/cost-aware-agent-design/ · CC BY 4.0
+
 Learn it hands-on with the [Cost Controls and Circuit Breakers lesson](https://learn.agentpatterns.ai/harness-engineering/cost-controls-and-circuit-breakers/), a guided lesson with quizzes.
 
 ## The routing principle

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Replay captured multi-agent trajectories offline and score each node against a rubric; the score deltas localize blame to the failing LLM call without end-to-end re-runs.
 
+Canonical web edition: https://agentpatterns.ai/observability/offline-trajectory-replay-multi-agent-debugging/ · CC BY 4.0
+
 Offline trajectory replay is a node-level debugging surface for multi-agent LLM workflows. It applies when the workflow is a fixed DAG of role-specific LLM calls, per-node rubrics are graded, and captured traces still represent production. Under those conditions, replay plus per-node scoring isolates the failing node faster than end-to-end re-runs.
 
 ## When this applies

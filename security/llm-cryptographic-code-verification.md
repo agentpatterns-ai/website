@@ -17,6 +17,8 @@ maturity: established
 
 > LLM-generated crypto code rarely compiles and is usually exploitable when it does. Verify with a crypto-specific analyzer, avoid chain-of-thought, and constrain agents to vetted APIs.
 
+Canonical web edition: https://agentpatterns.ai/security/llm-cryptographic-code-verification/ · CC BY 4.0
+
 ## The failure surface
 
 A controlled study of 240 Rust samples produced these results. The study covered three LLMs (Gemini 2.5 Pro, GPT-4o, DeepSeek Coder), two AEAD ciphers, four prompt strategies, and ten samples each ([Elsayed et al., 2026](https://arxiv.org/abs/2604.27001v1)):

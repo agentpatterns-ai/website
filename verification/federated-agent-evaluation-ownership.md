@@ -19,6 +19,8 @@ maturity: emerging
 
 > Let each agent team own its evals as code, and have a central team own the contract, templates and harness they share.
 
+Canonical web edition: https://agentpatterns.ai/verification/federated-agent-evaluation-ownership/ · CC BY 4.0
+
 Federated agent evaluation splits ownership in two. Each agent team owns its datasets, LLM judges, thresholds and release gate, kept as code in its own repository. A central team owns the evaluator contract, shared templates, calibration standard and the harness that runs them, and it sits in the path of no single agent. Expedia Group describes this split in a case study that LangChain published on December 11, 2026 ([LangChain](https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group)).
 
 The evidence is one vendor-hosted account. Its authors call all results directional, and it reports no baseline. Try the split only where several agent teams share one evaluation layer and a central team can maintain the contract; [When this backfires](#when-this-backfires) lists the cases where it does not pay.

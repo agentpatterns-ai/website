@@ -15,6 +15,8 @@ maturity: adopted
 
 > Define constrained code templates with shared signatures, then use agents to generate reliable variations at scale — shifting the developer role from implementer to reviewer.
 
+Canonical web edition: https://agentpatterns.ai/workflows/permutation-frameworks/ · CC BY 4.0
+
 ## The pattern
 
 Many codebases contain families of similar features: API endpoints with the same middleware chain, UI components with shared props interfaces, test suites following identical setup and teardown patterns. Building each by hand is linear work. A permutation framework defines the shared structure once, then tells the agent to generate each variation within strict constraints ([ClaudeLog: permutation frameworks](https://claudelog.com/mechanics/permutation-frameworks/)).

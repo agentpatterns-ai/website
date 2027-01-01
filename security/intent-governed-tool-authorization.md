@@ -19,6 +19,8 @@ maturity: emerging
 
 > A server-issued intent certificate monotonically narrows the static tool manifest per request; prompt injection can suppress tools but never widen the planner's reach.
 
+Canonical web edition: https://agentpatterns.ai/security/intent-governed-tool-authorization/ · CC BY 4.0
+
 ## When IGAC applies
 
 The pattern produces a real security delta only inside these conditions ([Zhu & Yao, 2026](https://arxiv.org/abs/2606.22916)):

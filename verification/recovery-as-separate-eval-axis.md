@@ -20,6 +20,8 @@ maturity: emerging
 
 > An agent that finishes a workflow cleanly can still fail to unwind a half-finished one, so score recovery on its own axis.
 
+Canonical web edition: https://agentpatterns.ai/verification/recovery-as-separate-eval-axis/ · CC BY 4.0
+
 Run each workflow twice under one seed: once clean, once with a single fault injected at a named point. Score the clean run for competence, score the faulted run for recovery, and report the recovery rate only over the pairs whose clean run passed. Across 2,880 such pairs on 12 held-out workflows and two open-weight models, nominal success reached 83.54% while conditional recovery reached 46.72% ([Sah et al., arXiv:2610.05622v1](https://arxiv.org/abs/2610.05622v1)).
 
 ## Three conditions before the second run pays

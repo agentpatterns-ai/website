@@ -19,6 +19,8 @@ maturity: emerging
 
 > Under a matched token budget, snapshot branching lost to plain retry everywhere except one task gated by a database version control never tracked.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/snapshot-branching-boundary/ · CC BY 4.0
+
 Snapshot branching restores a coding agent's whole sandbox from a mid-run checkpoint and starts a fresh agent there, instead of retrying from the original repository. It earns its cost on one condition: the progress worth keeping has to include state a diff cannot reconstruct. A preprint from Daytona and the University of Waterloo built Go-Explore-style search over full sandbox snapshots and measured both sides of that condition. Their finding: "higher and more efficient solve rates depend mainly on progress that sits outside the repository, such as databases, services, and other runtime state" ([Graviet and Shah, arXiv:2610.13841v1](https://arxiv.org/abs/2610.13841v1)).
 
 ## The default is plain retry

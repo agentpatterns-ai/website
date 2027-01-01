@@ -17,6 +17,8 @@ maturity: adopted
 
 > The handshake holds a teammate in read-only plan mode until the lead approves its plan; rejections round-trip with feedback before any writes happen.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/lead-teammate-plan-approval-handshake/ · CC BY 4.0
+
 Related lesson: [Handoffs and Coordination Contracts](https://learn.agentpatterns.ai/multi-agent/handoffs-and-contracts/) — this concept features in a hands-on lesson with quizzes.
 
 ## The handshake

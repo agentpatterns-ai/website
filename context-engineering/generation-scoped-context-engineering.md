@@ -18,6 +18,8 @@ maturity: emerging
 
 > Context engineering best practices expire as a model generation improves; a capability jump is the cue to re-audit and delete the guidance the model outgrew.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/generation-scoped-context-engineering/ · CC BY 4.0
+
 A system prompt encodes assumptions about one model generation's failure modes. When the model improves, those assumptions stop holding and the guardrails built on them turn from help into friction. Anthropic removed "over 80% of Claude Code's system prompt for models like Claude Opus 5 and Claude Fable 5 with no measurable loss on our coding evaluations". The capability jump made most of the scaffolding obsolete ([Anthropic — The new rules of context engineering for Claude 5 generation models](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models)). Re-auditing guidance on every generation hop, and deleting what the model has outgrown, is now part of maintaining an agent.
 
 ## The reversals a capability jump triggers

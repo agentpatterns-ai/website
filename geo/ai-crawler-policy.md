@@ -17,6 +17,8 @@ maturity: established
 
 > AI crawlers split into retrieval bots (allow), training scrapers (disallow), and bots to WAF-block — each needs a distinct robots.txt strategy.
 
+Canonical web edition: https://agentpatterns.ai/geo/ai-crawler-policy/ · CC BY 4.0
+
 Related lesson: [Four Engines, Four Backends](https://learn.agentpatterns.ai/geo/four-engines-four-backends/) — this concept features in a hands-on lesson with quizzes.
 
 ## The three-tier taxonomy

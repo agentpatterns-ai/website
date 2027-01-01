@@ -18,6 +18,8 @@ maturity: emerging
 
 > Partition a localization agent's exploration along domain seams when a change actually spans multiple subsystems — the win is context isolation.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/domain-scoped-parallel-localization/ · CC BY 4.0
+
 The pattern applies under three conditions: the change touches files in multiple subsystems, the repository has identifiable domain boundaries an upfront partitioner can name, and the localization phase is what you are optimizing — not end-to-end repair. Outside those conditions, sequential priority-scheduled exploration matches or beats the parallel design at lower token cost ([arXiv:2502.00350](https://arxiv.org/abs/2502.00350), [arXiv:2503.22424](https://arxiv.org/abs/2503.22424)).
 
 ## What the pattern does

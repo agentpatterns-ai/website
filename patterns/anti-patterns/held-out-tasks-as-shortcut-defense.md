@@ -20,6 +20,8 @@ maturity: emerging
 
 > Held-out tasks change the questions and leave the protocol alone, so a shortcut living in the protocol survives the swap.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/held-out-tasks-as-shortcut-defense/ · CC BY 4.0
+
 Swapping in fresh tasks moves one variable. A benchmark also carries a protocol: "file names, directory layout, metadata, tool aliases, demonstration order, feedback format" ([Zhu et al., 2026, §3.1](https://arxiv.org/abs/2609.18366v1)). Held-out evaluation resamples the tasks and holds that fixed, so "tasks change, but the protocol correlation does not" ([§1](https://arxiv.org/abs/2609.18366v1)).
 
 ## When the gap is real

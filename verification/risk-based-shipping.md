@@ -15,6 +15,8 @@ maturity: established
 
 > Use a risk matrix to decide which agent-generated changes auto-ship and which require manual review — graduated oversight replaces blanket review or blanket trust.
 
+Canonical web edition: https://agentpatterns.ai/verification/risk-based-shipping/ · CC BY 4.0
+
 ## The problem with blanket review
 
 Agent-driven pipelines tend to fall into one of two defaults:

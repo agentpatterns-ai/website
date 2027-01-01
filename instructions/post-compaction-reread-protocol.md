@@ -15,6 +15,8 @@ maturity: adopted
 
 > Compaction summarizes conversation history but discards the soft operational knowledge agents accumulate by reading instruction files early in a session. A targeted re-read restores that knowledge.
 
+Canonical web edition: https://agentpatterns.ai/instructions/post-compaction-reread-protocol/ · CC BY 4.0
+
 Learn it hands-on with [The Re-read Protocol](https://learn.agentpatterns.ai/prompt-engineering/the-reread-protocol/), a guided lesson with quizzes.
 
 ## Why compaction degrades rule fidelity

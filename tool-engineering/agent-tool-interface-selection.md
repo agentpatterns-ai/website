@@ -19,6 +19,8 @@ maturity: emerging
 
 > Where arbitrary execution can be isolated, a shell beats a typed tool catalog on enterprise agent work, and adding the catalog back recovers nothing.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/agent-tool-interface-selection/ · CC BY 4.0
+
 An enterprise agent can act through a shell, through a catalog of typed tools, or through a program whose actions are restricted to that catalog. The study ran 174 TheAgentCompany tasks and 480 APEX-Agents tasks on Opus-4.8 and GPT-5.5. Bash alone outscores both shell-free interfaces in every benchmark-model arm while staying among the cheapest options. On TheAgentCompany with Opus-4.8 that is $0.37 per task against $1.20 for the typed catalog ([Mak et al., arXiv:2609.11999v1](https://arxiv.org/abs/2609.11999v1)).
 
 ## The two conditions that gate the result

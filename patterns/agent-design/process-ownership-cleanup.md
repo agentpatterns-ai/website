@@ -13,6 +13,8 @@ maturity: emerging
 
 > Cleanup by recorded process ID spares other processes unless a record is wrong or another process reuses its number. Claude Code's auto mode asks for narrow cleanup, with no guarantee.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/process-ownership-cleanup/ · CC BY 4.0
+
 Process ownership cleanup means an agent records an ID when it starts a process and later stops only the IDs on that record. For any other process, it asks you first. Use it when the agent shares a machine with your own dev server or a parallel session.
 
 ## Why it works

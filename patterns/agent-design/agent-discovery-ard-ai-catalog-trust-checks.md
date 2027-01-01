@@ -18,6 +18,8 @@ maturity: emerging
 
 > A discovery record locates a publisher's agent. A verified publisher signature ties it to the publisher's domain, and neither proves the agent is safe.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-discovery-ard-ai-catalog-trust-checks/ · CC BY 4.0
+
 An agent can find a domain's agents without prior configuration. It fetches a manifest from a known location, reads each entry's `type`, and speaks that protocol next. Two specs cover the manifest. The AI Catalog is a v0.9 release candidate that is "not the final v1.0 specification" ([AI Catalog spec](https://github.com/Agent-Card/ai-catalog/blob/main/specification/ai-catalog.md)). Agentic Resource Discovery (ARD) is v1.0 with the status "Release", and its entry is a subclass of a pinned version of the AI Catalog entry ([ARD spec](https://github.com/ards-project/ard-spec/blob/main/spec/ard.md)).
 
 Entry fields and the search API are on the [ARD standard page](../../standards/agentic-resource-discovery.md), and the card format is on the [agent cards page](../../standards/agent-cards.md). This page covers conditions, discovery paths, and checks.

@@ -20,6 +20,8 @@ maturity: established
 
 > Dispatching coding agents from REST, webhooks, or cron is safe only when the caller adds dedupe, payload sanitization, budget caps, and principal logging itself.
 
+Canonical web edition: https://agentpatterns.ai/workflows/programmatic-cloud-agent-dispatch/ · CC BY 4.0
+
 Programmatic cloud-agent dispatch is the third invocation principal, after the IDE and chat surfaces. Any system that can issue an authenticated POST can hand work to a coding agent. GitHub's May 2026 Agent tasks REST API exposes the same control plane the IDE and chat paths use internally. It supports cron-triggered release notes, webhook-driven refactors, and internal-portal automation. The plumbing has shipped, but the discipline is the caller's problem.
 
 ## Preconditions

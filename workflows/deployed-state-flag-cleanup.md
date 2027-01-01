@@ -20,6 +20,8 @@ status: current
 
 > An agent removing a stale feature flag takes the surviving value from the flag platform's deployed state, never from the default written in source.
 
+Canonical web edition: https://agentpatterns.ai/workflows/deployed-state-flag-cleanup/ · CC BY 4.0
+
 The pipeline needs queryable flag state and an owner who can confirm the proposed value. Stale flags can include abandoned experiments and partial rollouts ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), §III-A).
 
 DoorDash reports the shape in production. An orchestrator reads stale-flag tickets, queries live rollout state over MCP, and proposes a target value. An engineer confirms it. Parallel removal agents edit code in isolated git worktrees and open one pull request each. Across 50 stale flags the system produced engineer-approved removal pull requests for 45, at an average of 13.8 minutes and $4.79 per cleanup ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), Table I). Each flag was processed once, and the authors note that "LLM non-determinism means re-running could yield different outcomes" ([Chandratre and Datar, 2026](https://arxiv.org/abs/2610.31351v1), §V).

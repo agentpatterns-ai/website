@@ -19,6 +19,8 @@ maturity: emerging
 
 > A router that can pick an on-device model still decides in the cloud, so local inference relocates the compute and leaves the decision remote.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cloud-routed-local-inference/ · CC BY 4.0
+
 Router-selected local inference is a narrow option with four conditions attached. It does not produce an offline or closed-path session. GitHub shipped it for Copilot Fusion on 28 October 2026 ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-github-copilot-fusion-now-supports-selection-of-local-models)), and the feature page still carries "This feature is in public preview and is subject to change" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)). Read the conditions before you treat an on-device model as a data-residency or air-gap control.
 
 ## The four conditions

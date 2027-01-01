@@ -17,6 +17,8 @@ last_reviewed: 2026-05-27
 
 > A video transcript skill orchestrates Whisper, ffmpeg, and the Files API to turn a meeting recording into skimmable markdown with inline screenshots.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/video-transcript-skill/ · CC BY 4.0
+
 Recordings are poor knowledge artifacts: unsearchable, non-linkable, and impossible to skim. A structured transcript with visual anchors at key moments turns the same content into documentation that can be indexed, shared as a decision record, or used for onboarding — without manual editing.
 
 ## Why this is a multi-tool problem

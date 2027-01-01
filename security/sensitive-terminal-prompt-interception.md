@@ -13,6 +13,8 @@ maturity: established
 
 > Detect credential prompts in an agent-driven terminal and route input to a human's TTY (or cancel the command), keeping secrets out of the model's context.
 
+Canonical web edition: https://agentpatterns.ai/security/sensitive-terminal-prompt-interception/ · CC BY 4.0
+
 Sensitive-prompt interception works on the interactive TTY path. When an agent runs a shell command (`sudo`, `ssh`, `gh auth login`, `npm publish` with OTP) and the command writes a credential prompt, the harness recognizes the prompt string. It then substitutes a synthetic "user is typing in terminal" message and routes keystrokes only to the human-controlled TTY. The model's transcript never contains the secret. The pattern covers only real TTY prompts — not credentials read from files, returned by MCP tools, or pasted into chat.
 
 ## How it works

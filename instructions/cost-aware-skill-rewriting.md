@@ -19,6 +19,8 @@ maturity: emerging
 
 > Rewriting a skill is an economic trade-off — stripping sparse operational anchors makes the agent explore and retry, raising total cost despite a shorter document.
 
+Canonical web edition: https://agentpatterns.ai/instructions/cost-aware-skill-rewriting/ · CC BY 4.0
+
 ## When this applies
 
 Apply the anchor-preservation framing only when both conditions hold:

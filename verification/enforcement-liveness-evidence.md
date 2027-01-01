@@ -19,6 +19,8 @@ maturity: emerging
 
 > A clean run cannot tell a live hook from one that was never consulted, so make the hook prove it fired.
 
+Canonical web edition: https://agentpatterns.ai/verification/enforcement-liveness-evidence/ · CC BY 4.0
+
 Enforcement liveness evidence is a positive trace that a blocking check ran, kept separate from whether it denied anything. A blocking hook shows up in the transcript only when it stops a tool call. So a run ending with no violation fits three states. The hook ran and the agent never tried, the hook was never consulted, or the hook covered files the run never touched. A single-author evaluation of an agentic rebuild pipeline hit the second state and stated the problem: "nothing distinguishes that silence from 'the hook fired and found no violation'" ([arXiv:2608.23616v3](https://arxiv.org/abs/2608.23616v3), §3.4).
 
 ## When this is worth doing

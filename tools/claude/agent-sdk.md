@@ -14,6 +14,8 @@ status: current
 
 > The Claude Code runtime exposed as a library for building custom agentic workflows.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/agent-sdk/ · CC BY 4.0
+
 ## What it is
 
 The [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/claude-code-features) is the runtime that powers Claude Code, packaged as a library.

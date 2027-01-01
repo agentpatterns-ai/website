@@ -19,6 +19,8 @@ maturity: emerging
 
 > Ranked retrieval returns the best k passages and reports no truncation, so a listing question needs a completeness signal outside the ranker.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/exhaustive-retrieval-for-listing-questions/ · CC BY 4.0
+
 A listing question asks for every item that matches. Which modules call this deprecated API, which config flags gate the rollout: the correct answer to each is a set. Ranked retrieval hands back the top k passages and says nothing about what fell below the cut, so the agent writes a fluent answer that omits the rest ([Shi, 2026](https://towardsdatascience.com/loop-engineering-for-listing-questions-when-the-answer-is-every-passage-not-the-top-one/)).
 
 ## When this applies

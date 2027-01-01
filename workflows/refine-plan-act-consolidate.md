@@ -21,6 +21,8 @@ maturity: emerging
 
 > Four phases, each started in a fresh session and closed by a file: refine requirements, plan implementation, act on the plan, consolidate the result.
 
+Canonical web edition: https://agentpatterns.ai/workflows/refine-plan-act-consolidate/ · CC BY 4.0
+
 Contributed by Stefano Borzì ([@Helias](https://github.com/Helias)) via [agentpatterns-ai/website#11](https://github.com/agentpatterns-ai/website/pull/11).
 
 RPAC is a per-task workflow described by Francesco Borzì and Stefanos Lignos in the Engineering in the Age of AI publication ([Borzì, RPAC](https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427)) and implemented by the open-source agent-toolkit skill collection ([agent-toolkit docs: Task workflow](https://eai-org.github.io/agent-toolkit-docs/task-workflow/)). A misunderstanding surfaces in a document before any code exists, and a failed attempt restarts from the last file instead of from scratch. It shares its skeleton with [Research-Plan-Implement](research-plan-implement.md) and [Discrete Phase Separation](../patterns/agent-design/discrete-phase-separation.md): phases run in separate sessions and only a file crosses each boundary, never the chat history. Two choices set it apart. The first phase is Refine, an interview that settles what to build with the human, rather than research into how the code works. And the loop does not stop at working code: a fourth phase, Consolidate, reviews the change with a clean context and writes down what the reviewers need to know.

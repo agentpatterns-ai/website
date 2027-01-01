@@ -19,6 +19,8 @@ maturity: established
 
 > Tool definitions across providers converge on JSON Schema with name, description, and parameters — but field names, strict modes, and capability constraints differ in ways that matter when porting tools between systems.
 
+Canonical web edition: https://agentpatterns.ai/standards/tool-calling-schema-standards/ · CC BY 4.0
+
 !!! info "Also known as"
     Subagent Schema-Level Tool Filtering, Tool Minimalism, Tool Schema Design
 

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Replay each tool-call rule over recorded runs that passed, and flag any rule that would have refused most of its calls there.
 
+Canonical web edition: https://agentpatterns.ai/verification/behavioral-preflight-rule-replay/ · CC BY 4.0
+
 A behavioral preflight scores a rule against recorded agent behavior before the rule goes live. It applies when the gate is deterministic, you hold outcome-labeled transcripts of the agent running without the gate, and the guarded tool appears in enough passing runs. The result is a firing rate on recorded behavior. It screens for rules that are wrong about the world, and it does not show that a rule set is safe. The agent-specific evidence is one preprint with one flagged rule on a development domain ([NOMOS, arXiv:2610.11030v1](https://arxiv.org/abs/2610.11030v1)).
 
 ## When this applies

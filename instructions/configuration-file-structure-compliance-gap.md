@@ -17,6 +17,8 @@ maturity: emerging
 
 > Within realistic file sizes, rearranging configuration files does not measurably improve agent compliance. The lever is total rule count and session length.
 
+Canonical web edition: https://agentpatterns.ai/instructions/configuration-file-structure-compliance-gap/ · CC BY 4.0
+
 !!! info "Also known as"
     Configuration File Structure Compliance Gap, CLAUDE.md Structure Null
 

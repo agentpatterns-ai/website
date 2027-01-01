@@ -21,6 +21,8 @@ status: current
 
 > Bind safeguards to the protected asset, then check every route that reaches it, because a control on one route covers only that route.
 
+Canonical web edition: https://agentpatterns.ai/verification/route-parity-safeguard-auditing/ · CC BY 4.0
+
 Route-parity auditing starts from a protected asset rather than an interface. Pick the asset: a stored credential, the workspace filesystem, shell execution, or outbound network calls. List every route the agent can take to reach it. Then check that the same control sits on all of them. A survey of 157 open-source agent projects coded "inconsistent control across overlapping action paths" in 152 of them (96.8%), one of eight execution-surface challenges it counted ([Dai et al., 2026](https://arxiv.org/abs/2609.17698v1)).
 
 ## What the survey measured, and what it did not

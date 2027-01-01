@@ -12,6 +12,8 @@ maturity: emerging
 
 > Separate work dispatch from change integration when starting a task and landing its output require different eligibility rules.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/work-dispatch-and-change-integration/ · CC BY 4.0
+
 Work dispatch assigns eligible tasks to execution capacity. Change integration decides which candidate changes can enter the target branch together. This distinction is an editorial synthesis of [Symphony's dispatch specification](https://raw.githubusercontent.com/openai/symphony/be10a1b79df723d6d7612b5651c8522704dafb2e/SPEC.md) and [GitHub's merge queue behavior](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue). The sources describe separate systems, with no reported combined deployment. Use the distinction when work completion and merge completion have different conditions.
 
 ## Define each queue's decision

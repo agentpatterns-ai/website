@@ -21,6 +21,8 @@ status: current
 
 > Two memory policies at the same token cap can deliver different context and spend different management work, so report both alongside the outcome.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/working-memory-evaluation-levels/ · CC BY 4.0
+
 Check the precondition before building any of this. The four levels exist to keep two memory-management arms honest against each other. With one policy and no comparison arm, no shared cap is being violated and the instrumentation has nothing to report.
 
 ## The token cap is not a controlled variable

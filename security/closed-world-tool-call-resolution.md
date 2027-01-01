@@ -20,6 +20,8 @@ status: current
 
 > A permission gate cannot reject a tool it never exposed, so resolve each emitted call against the registry before the gate runs.
 
+Canonical web edition: https://agentpatterns.ai/security/closed-world-tool-call-resolution/ · CC BY 4.0
+
 Resolution is a membership test plus a signature check: reject any call whose tool name is absent from the registry, whose arguments carry an undeclared key or omit a required one, or whose values break a declared type, enum, or range. Run it ahead of the permission gate, on any surface that does not already guarantee it. A gate reads a risk label and an authorization predicate out of the tool's contract, so for a fabricated name there is nothing to read and "no risk-based or authorization-based rejection is expressible" ([Iyer, arXiv:2609.19425v1](https://arxiv.org/abs/2609.19425v1)).
 
 ## Two conditions decide whether you need it

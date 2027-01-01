@@ -18,6 +18,8 @@ maturity: emerging
 
 > Cross-domain memory transfer improves coding agent performance when memories are stored at high abstraction levels — but low-abstraction memories cause negative transfer that actively degrades output.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/memory-transfer-learning/ · CC BY 4.0
+
 ## The single-domain constraint
 
 Most agent memory systems retrieve only from the task domain where the memories were created. Yet coding tasks across domains share procedural meta-knowledge — iterative workflows, defensive validation, environment navigation — even when they share no algorithms.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > An LLM-generated regression test for a new change takes its expected values from the code, so a bug becomes the expectation.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/fault-enforcing-generated-regression-tests/ · CC BY 4.0
+
 ## The anti-pattern
 
 This page applies to tests generated for new or changed code whose correctness nobody has established, such as an open pull request. It does not apply to deliberate characterization of long-stable behavior, covered under [When this backfires](#when-this-backfires).

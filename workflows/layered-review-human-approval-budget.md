@@ -20,6 +20,8 @@ maturity: emerging
 
 > A layered review loop treats human approvals as the budget to minimize and the revert rate as the guardrail that says whether it worked.
 
+Canonical web edition: https://agentpatterns.ai/workflows/layered-review-human-approval-budget/ · CC BY 4.0
+
 Anthropic's Claude Code team first reached high review coverage. It then optimized for minimum human review time without increasing reverts or incidents. It aims for most pull requests to merge with at most one human in the loop, with no increase in reverts or incidents ([Osmani, Lunt and Wang, 15 October 2026](https://claude.dev/blog/solving-code-review-at-anthropic/)). The loop below is that team's published process, assembled as a workflow. Treat the process as documented and the outcomes as self-reported: the team that built the reviewer is the team reporting how well it works.
 
 ## Why coverage stops being the right metric

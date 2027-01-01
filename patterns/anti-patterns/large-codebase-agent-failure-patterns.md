@@ -19,6 +19,8 @@ maturity: established
 
 > Five repeatable failure shapes coding agents exhibit once a codebase passes roughly 400,000 lines — recognize each by its transcript signature before shipping the patch.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/large-codebase-agent-failure-patterns/ · CC BY 4.0
+
 The Sourcegraph CodeScaleBench study scored 1,281 agent runs across 40+ open-source repositories in 9 languages and isolated five recurring failure patterns ([Sourcegraph, 2026-05](https://sourcegraph.com/blog/why-coding-agents-fail-large-codebases)). Each is a transcript signature a reviewer can spot before merge.
 
 ## When this applies

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Judge the request against a prose rendering of the tool spec, then execute against the JSON schema the runtime needs.
 
+Canonical web edition: https://agentpatterns.ai/security/flattened-tool-specs-safety-judgment/ · CC BY 4.0
+
 Reach for this pattern when three conditions hold: your agent runs an open-weight or weakly aligned model, you can spend a second inference pass per request, and deterministic authorization already sits on the tool call. Under those conditions, judging the request in a separate context that renders tool specifications as plain prose, while the executing agent keeps its JSON schemas, raised the average refusal rate for harmful requests from 23.8% to 70.6% across four models ([Pan et al., 2026](https://arxiv.org/abs/2607.29254v1)).
 
 ## What the schema format costs

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Teams building SE agents run a seven-stage loop in which effort moves from writing code to specifying, evaluating, and reviewing it.
 
+Canonical web edition: https://agentpatterns.ai/workflows/se-agent-build-workflow/ · CC BY 4.0
+
 Building a software engineering agent reorganizes the process around it. A mixed-methods study of 20 practitioners across 12 organizations found a recurring seven-stage loop and five process shifts. A survey of 80 more practitioners validated both ([How Do Practitioners Build SE Agents?](https://arxiv.org/abs/2607.10856)). All of it follows from one fact: when writing code stops being the constraint, the next one becomes visible. Bottlenecks shift rather than disappear.
 
 ## Why conventional process does not carry over

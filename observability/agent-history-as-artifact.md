@@ -17,6 +17,8 @@ maturity: adopted
 
 > Persisted as a queryable database, chat history becomes a practitioner-facing artifact that answers standup, coaching, and audit questions without re-instrumenting the workflow.
 
+Canonical web edition: https://agentpatterns.ai/observability/agent-history-as-artifact/ · CC BY 4.0
+
 ## Three surfaces, three consumers
 
 | Surface | Consumer | Scope | Question it answers |

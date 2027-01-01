@@ -18,6 +18,8 @@ maturity: emerging
 
 > Complexity measured on generated code is caused by the failure it explains, so score the prompt before generation instead.
 
+Canonical web edition: https://agentpatterns.ai/verification/pre-generation-complexity-scoring/ · CC BY 4.0
+
 Pre-generation complexity scoring rates a coding task's structural demands from the prompt alone, on a fixed rubric, before any model writes code, and keeps that rating separate from whether the run passed. The point is the timing. A number computed on the model's output cannot be an independent measure of the task, because a failed run usually emits something short.
 
 ## Read the conditions before the number

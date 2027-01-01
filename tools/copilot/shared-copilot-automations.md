@@ -18,6 +18,8 @@ status: current
 
 > A shared Copilot automation belongs to the repository. Anyone with write access can edit it outside Git and pull request review.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/shared-copilot-automations/ · CC BY 4.0
+
 Reach for a shared automation when the procedure's correctness does not depend on repository internals. GitHub announced the shared type on 2026-10-28, beside the personal type that came before it. The type is fixed: "You can't change an automation's type after you create it" ([GitHub Changelog](https://github.blog/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations)). The type sets ownership and leaves storage alone: "Automations are stored separately from your repository's contents. They are not committed to Git, so they are not versioned alongside your code or managed through pull requests" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations)).
 
 ## What the shared type changes

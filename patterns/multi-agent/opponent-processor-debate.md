@@ -19,6 +19,8 @@ maturity: adopted
 
 > Deploy two agents with structurally opposed incentives to independently critique each other's reasoning, then synthesize the result.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/opponent-processor-debate/ · CC BY 4.0
+
 ## How it differs from related patterns
 
 Each solves a different problem:

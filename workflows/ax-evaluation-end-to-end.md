@@ -18,6 +18,8 @@ maturity: emerging
 
 > An agent experience (AX) evaluation runs in four steps: stack gates, triage trajectories, attribute each failure, and fix the source before writing a skill.
 
+Canonical web edition: https://agentpatterns.ai/workflows/ax-evaluation-end-to-end/ · CC BY 4.0
+
 An AX evaluation measures whether a coding agent succeeds with your library, extension, or docs. This page orders the steps the Microsoft AX Practitioner Playbook describes and covers four the corpus lacks: gate order, trajectory triage, failure attribution, and the rules for a stop-gap. Criteria, judge calibration, prompt purity, and environment contamination stay on [AX Evals](../verification/ax-evals-agent-facing-surface.md). Testing a single change before it ships stays on [Emulate AX Changes](../verification/emulate-ax-changes-before-shipping.md). The layers a failure can live in stay on [The AX Stack](../patterns/agent-design/ax-stack-layered-model.md).
 
 Every playbook outcome figure below comes from Microsoft DevRel, which evaluated Microsoft technologies with its own tool.

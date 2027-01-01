@@ -16,6 +16,8 @@ status: current
 
 > From Claude Code 2.1.347, `inferenceIdpOidc` lets developers sign in with company accounts to an LLM gateway that accepts your identity provider's tokens.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/company-sign-in-llm-gateway/ · CC BY 4.0
+
 Claude Code 2.1.347 (December 14, 2026) added the path. The changelog entry reads: "Added company sign-in through device management: set `inferenceIdpOidc` and `ANTHROPIC_BASE_URL` in managed settings, and people sign in through your identity provider with no `apiKeyHelper` script" ([changelog 2.1.347](https://code.claude.com/docs/en/changelog#2-1-347)).
 
 It fits an organization where all of these hold ([rollout guide](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)):

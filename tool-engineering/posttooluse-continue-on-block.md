@@ -18,6 +18,8 @@ maturity: adopted
 
 > A `PostToolUse` rejection reason can reach Claude while the turn continues. Prompt hooks need `continueOnBlock: true`; command hooks do not.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/posttooluse-continue-on-block/ · CC BY 4.0
+
 ## Which hooks need the setting
 
 Claude Code v2.1.139 (2026-05-11) added the `continueOnBlock` config option for `PostToolUse` hooks ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). It is a field on a `type: "prompt"` hook, not a key in a command hook's JSON output. A prompt hook that answers `ok: false` ends the turn by default. With `continueOnBlock: true`, Claude receives the reason and the turn continues ([hooks reference](https://code.claude.com/docs/en/hooks#response-schema)).

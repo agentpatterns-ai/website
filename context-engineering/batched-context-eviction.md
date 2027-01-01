@@ -17,6 +17,8 @@ maturity: emerging
 
 > Evicting an agent's history in large batches instead of at every step holds the prefix byte-identical between cuts, so the cache keeps serving it.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/batched-context-eviction/ · CC BY 4.0
+
 Batched context eviction cuts old observations out of an agent's conversation history in one large removal every N calls. The alternative it replaces is trimming a little on every call. The removal still breaks the prompt cache, once per batch instead of once per turn, and every call in between is a pure prefix extension that reads from cache.
 
 ## First check whether you must evict at all

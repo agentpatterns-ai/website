@@ -19,6 +19,8 @@ maturity: emerging
 
 > In 506 accounts of AI use in research code, how many checks someone ran was unrelated to their confidence in the evaluation (r=.05).
 
+Canonical web edition: https://agentpatterns.ai/verification/named-check-over-evaluation-confidence/ · CC BY 4.0
+
 A named check is the record of which verification ran before someone accepted AI-written code: the test suite that passed, the output compared against a known-answer dataset, the reference implementation that agreed. An acceptance gate reads that record rather than a confidence rating. O'Brien, Milewicz and Eisty coded 506 accounts of a single AI-use episode from researchers who write code. The number of evaluation strategies a respondent described had no relationship to their confidence in that evaluation (r(457)=.05, p=.29) ([O'Brien et al., 2026](https://arxiv.org/abs/2609.22049v1)).
 
 ## When this applies

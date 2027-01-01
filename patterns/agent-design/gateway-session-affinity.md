@@ -19,6 +19,8 @@ maturity: adopted
 
 > Gateways pin a session to the provider holding its prompt cache, and disagree on the defaults, so read the outcome each one records.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/gateway-session-affinity/ · CC BY 4.0
+
 Gateway session affinity routes each turn of one conversation to the provider instance that served the turn before it, so that provider still holds most of the prompt in cache. Vercel AI Gateway, OpenRouter, LiteLLM, and Portkey all ship it. They disagree on whether it runs by default, on what identifies a session, and on whether the pin overrides a provider order you declared. Read what the gateway recorded for the request rather than assuming the route held.
 
 ## Three conditions before the signal means anything

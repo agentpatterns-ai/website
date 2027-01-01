@@ -17,6 +17,8 @@ maturity: emerging
 
 > Bug-linked TODOs can send coding agents on unprompted detours; at Google, sessions with such a detour ran 70% more steps.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/stale-bug-reference-todos/ · CC BY 4.0
+
 A stale bug-reference TODO is an inline `TODO(bug/...)` or `FIXME(bug/...)` comment that outlives the ticket it points to. A developer skims past it. A coding agent reads it while researching the task, and sometimes acts on the ticket ID by looking up the bug or editing the code. Google measured unprompted detours on bug-linked TODOs of any ticket status across millions of sessions, including their cost ([Saccone and Garikapati, Google Developers Blog](https://developers.googleblog.com/agent-distraction/)).
 
 ## When the evidence applies

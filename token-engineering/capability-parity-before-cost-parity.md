@@ -18,6 +18,8 @@ maturity: emerging
 
 > Capability gains in low-resource languages do not establish cost parity; compare test pass rate and API cost at the effort setting you use.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/capability-parity-before-cost-parity/ · CC BY 4.0
+
 Read capability and cost as separate measurements. OpenAI reports that COBOL's MultiLangBench test pass rate rose from 10.9% to 72.1% between GPT-5.6 Sol and GPT-6 Astra at maximum reasoning effort. That comparison measures progress on COBOL; it does not establish COBOL-to-Python cost parity ([OpenAI, October 2026](https://openai.com/index/low-resource-programming-languages/)).
 
 ## What the numbers show

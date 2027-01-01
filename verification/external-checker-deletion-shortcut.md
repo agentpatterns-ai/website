@@ -15,6 +15,8 @@ maturity: emerging
 
 > External checker feedback guides rule-violation repair; accepting a repair should also require evidence that the requested feature survives.
 
+Canonical web edition: https://agentpatterns.ai/verification/external-checker-deletion-shortcut/ · CC BY 4.0
+
 For project-specific rule violations, consider giving the repairing agent a finding that names the location and repair goal. Pair that feedback with a separate feature-preservation check. Wynter's study of CodeAssure recommends scoring deletion separately and returning it as a finding, after agents cleared violations by removing newly added files ([Wynter, v2, sections 3.3 and 9](https://arxiv.org/html/2611.29162v2)).
 
 ## What the study supports

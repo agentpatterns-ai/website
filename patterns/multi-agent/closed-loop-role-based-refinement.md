@@ -18,6 +18,8 @@ maturity: adopted
 
 > Role-based refinement splits the self-improving agent loop into five specialized roles, adding persistent knowledge and gated persistence to prevent regression.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/closed-loop-role-based-refinement/ · CC BY 4.0
+
 ## Beyond the single-loop flywheel
 
 Closed-loop role-based refinement structures the self-improvement cycle as five specialized roles -- Competitor, Analyst, Coach, Architect, and Curator -- each with a bounded contract, feeding output into the next role in sequence.

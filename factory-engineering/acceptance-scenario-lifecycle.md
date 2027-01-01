@@ -13,6 +13,8 @@ maturity: emerging
 
 > Acceptance scenarios need maintained evidence when generated products require end-to-end checks beyond ordinary developer tests.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/acceptance-scenario-lifecycle/ · CC BY 4.0
+
 An acceptance scenario lifecycle connects stated requirements to product observations and later maintenance decisions. Use it when you can maintain separate acceptance cases and check dependency doubles. The workflow below is editorial synthesis from [StrongDM's factory account](https://factory.strongdm.ai/), [Anthropic's evaluation guidance](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), and [versioned evaluation practice](https://docs.langchain.com/langsmith/evaluation-concepts). Its complete factory-wide form lacks independent outcome validation in the evidence reviewed here. Anthropic evaluates agents; applying that guidance to generated products is an explicit extension.
 
 ## Keep requirements visible

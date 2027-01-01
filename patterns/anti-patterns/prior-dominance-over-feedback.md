@@ -20,6 +20,8 @@ maturity: established
 
 > LLMs in propose-evaluate-revise loops are greedy hill climbers anchored to their pretrained priors. Where the prior is weak, more feedback cannot rescue the loop.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/prior-dominance-over-feedback/ · CC BY 4.0
+
 ## The pattern
 
 In propose-evaluate-revise loops — kernel generation, hyperparameter search, code optimization — the model proposes a candidate, an evaluator (compiler, profiler, test, scorer) returns feedback, and the model revises. Practitioners treat more iterations as broader search. In practice the loop is a greedy hill climber that starts at, and stays near, the prior's mode.

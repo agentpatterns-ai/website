@@ -19,6 +19,8 @@ maturity: emerging
 
 > Context-graph memory stores cross-agent state as typed triples and beats vector RAG on multi-hop join queries — but only when entities are clean.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/context-graph-shared-memory/ · CC BY 4.0
+
 Context-graph shared memory layers cross-agent state as `(subject, predicate, object)` triples in a directed graph, replacing flat chat history or vector chunks with relational traversal. The architecture is qualified — independent benchmarks show it beats vector RAG on multi-hop join queries but falls well behind it on general long-conversation recall, where a cloud-edge evaluation puts graph backends roughly 25 accuracy points below vector and RAG memory at ten times the cost ([Wolff & Bennati 2026](https://arxiv.org/abs/2601.07978v4)). Before defaulting to vector RAG, benchmark all three (chat history, vector RAG, context graph) on the regime your queries actually live in.
 
 ## When This Pattern Applies

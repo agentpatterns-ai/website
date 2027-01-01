@@ -19,6 +19,8 @@ maturity: adopted
 
 > Spawn sub-agents to parallelize independent work in isolated context windows — the main thread receives only distilled results, not raw exploration.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/sub-agents-fan-out/ · CC BY 4.0
+
 Learn it hands-on with [Breaking the Stack](https://learn.agentpatterns.ai/context-engineering/breaking-the-stack/), a guided lesson with quizzes.
 
 !!! note "Also known as"

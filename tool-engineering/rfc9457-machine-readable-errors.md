@@ -19,6 +19,8 @@ maturity: established
 
 > Request structured errors from HTTP APIs using `Accept` headers — and emit them from your own agent-facing services — to replace brittle HTML parsing with deterministic control flow.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/rfc9457-machine-readable-errors/ · CC BY 4.0
+
 Learn it hands-on with the [Errors as a Teaching Signal guided lesson](https://learn.agentpatterns.ai/tool-engineering/errors-as-teaching-signal/), which includes quizzes.
 
 ## The problem: errors designed for humans

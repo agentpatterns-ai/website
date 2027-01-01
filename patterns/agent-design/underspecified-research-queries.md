@@ -19,6 +19,8 @@ maturity: emerging
 
 > Omit scope or terminology and a deep research agent fills the gap from training. Coverage tends to fall; citation precision shows no significant change.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/underspecified-research-queries/ · CC BY 4.0
+
 Prior substitution is what a deep research agent does with a gap in your query. It fills the missing scope or terminology from its training distribution and proceeds. Under fully underspecified queries, rubric coverage of the original question fell by 25.8% to 64.8% relative across three agents and three benchmarks. The authors detected no statistically significant change in citation precision in any of the eight settings where it was measured ([Wen et al., arXiv:2610.39413v1](https://arxiv.org/abs/2610.39413v1)). The cited documents still support the report's claims. The report loses alignment with the information need you started from.
 
 ## Which omissions cost most

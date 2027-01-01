@@ -16,6 +16,8 @@ maturity: emerging
 
 > Continuous agent improvement turns observed failures into proposed changes, with evidence and regression review before adoption.
 
+Canonical web edition: https://agentpatterns.ai/workflows/continuous-agent-improvement/ · CC BY 4.0
+
 Continuous agent improvement is an observe, classify, update, and verify cycle for shared agent configuration. Use it when reviewers can inspect the failure, check the scorer, and compare a candidate against the current configuration. Warp's [improvement guidance](https://docs.warp.dev/factories/measure-and-improve/) documents this reviewed cycle; it does not establish safe autonomous improvement.
 
 Related lesson: [Define "Done" First](https://learn.agentpatterns.ai/workflows/define-done-first/).

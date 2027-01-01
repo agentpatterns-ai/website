@@ -16,6 +16,8 @@ maturity: emerging
 
 > Claude Code leaves some symlinks that lead outside the project out of `@`-mentions, and the remedy depends on the message.
 
+Canonical web edition: https://agentpatterns.ai/security/at-mention-symlink-attachments/ · CC BY 4.0
+
 Read the message before you add a permission rule. The error reference gives an allow rule for the likely-secret message and a different remedy for the broken-or-outside one. The rule also does not get Claude's file tools through the outside-directory read block.
 
 The [2.1.354 changelog entry](https://code.claude.com/docs/en/changelog#2-1-354) reads: "Changed @-mentions to leave out some symlinks that lead outside the project; to attach one, add a `Read` allow rule for the file that it leads to". It says "some" and does not say which.

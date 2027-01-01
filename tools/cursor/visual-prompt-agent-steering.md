@@ -17,6 +17,8 @@ status: current
 
 > Click, multi-select, or sketch on a running UI to direct a coding agent — collapsing multi-turn text clarification into one spatially-grounded instruction.
 
+Canonical web edition: https://agentpatterns.ai/tools/cursor/visual-prompt-agent-steering/ · CC BY 4.0
+
 Visual-prompt agent steering is the active form of multimodal direction: you point at the running product (or a canvas) and the agent receives element identity plus a rendered screenshot as one instruction unit. Cursor's Design Mode is the first mainstream implementation. The technique generalizes to any harness taking a `(selector, screenshot, intent)` tuple.
 
 ## When visual beats text

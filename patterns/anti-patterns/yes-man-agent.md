@@ -17,6 +17,8 @@ maturity: established
 
 > A yes-man agent lacks explicit verification and [pushback instructions](../agent-design/agent-pushback-protocol.md), executing every request without flagging problems — shipping errors at machine speed.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/yes-man-agent/ · CC BY 4.0
+
 Learn it hands-on: [The Yes-Man Agent](https://learn.agentpatterns.ai/anti-patterns/the-yes-man-agent/) — guided lesson with quizzes.
 
 ## What it looks like

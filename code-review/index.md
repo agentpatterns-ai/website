@@ -12,6 +12,8 @@ last_reviewed: 2026-06-10
 
 > Patterns for integrating AI agents into code review workflows.
 
+Canonical web edition: https://agentpatterns.ai/code-review/ · CC BY 4.0
+
 As agents author more pull requests, review tooling is moving toward the surface where work is already tracked: Linear's Diffs feature brings code review inside the issue tracker, letting agents generate bulk diffs while keeping a human accountable for what merges ([Linear — Diffs](https://linear.app/changelog/2026-05-27-linear-diffs)). The patterns below cover the architectures and review loops that keep that accountability intact.
 
 ## Pages

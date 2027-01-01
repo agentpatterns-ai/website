@@ -17,6 +17,8 @@ maturity: emerging
 
 > Scouts read eligible production code in definition-bounded chunks, cite files and symbols, and pass leaf contracts to parents.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/source-grounded-directory-contracts/ · CC BY 4.0
+
 A source-grounded directory contract is a generated `README.md` that lists one directory's interface, invariants, and side effects, each entry citing its code. The worked example is `egm-bootstrap` from the [Elephant-Goldfish Model](elephant-goldfish-design-review.md) ([egm-bootstrap](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/skills/egm-bootstrap/SKILL.md#L15-L24)). Without such files, agents "lack context on local invariants, public interfaces, and side effects" ([bootstrap.md](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/docs/designs/bootstrap.md#L17-L20)).
 
 ## Read caps make omissions

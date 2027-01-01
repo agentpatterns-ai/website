@@ -20,6 +20,8 @@ maturity: emerging
 
 > Tokenize each node's prompt twice, with and without retrieved memory, and the difference is the injected cost your tracer reports as one number.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/injected-context-cost-attribution/ · CC BY 4.0
+
 Injected-context cost attribution measures how many of a node's billed input tokens came from memory rather than from the node's own prompt. Assemble the prompt twice, once from the base components alone and once with retrieved context included, tokenize both with the provider's own tokenizer, and subtract ([Singh et al., arXiv:2609.23790v1](https://arxiv.org/abs/2609.23790v1)). The measurement is cheap, and it reports something worth acting on under three conditions.
 
 ## Check these conditions first

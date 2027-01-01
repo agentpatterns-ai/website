@@ -21,6 +21,8 @@ maturity: emerging
 
 > Routing to cheaper models without per-tier quality signals turns the cost dashboard green while customer-visible quality silently decays for months.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cost-routing-without-quality-monitoring/ · CC BY 4.0
+
 The anti-pattern is not model routing — it is the *unmeasured cutover*. Pre-routing queries to a cheap model with a classifier, and watching only inference spend and latency, is a measurement-architecture failure that hides a long quality regression behind a successful infrastructure dashboard. The fix is not "stop routing"; it is per-tier observability, calibrated cascades over fixed classifiers, and shadow scoring before the cost wins are claimed.
 
 ## The Pattern

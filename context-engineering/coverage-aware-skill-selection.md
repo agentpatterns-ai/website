@@ -20,6 +20,8 @@ maturity: emerging
 
 > Score candidate skills against the capabilities your selected set still leaves uncovered, then keep the best prefix under the token budget.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/coverage-aware-skill-selection/ · CC BY 4.0
+
 Ranking skills independently by semantic relevance and packing the top few prefers a near-duplicate of a skill you already loaded over one that supplies a capability nothing else in the set covers. Chen and colleagues model task success as coverage of a latent capability demand and measure the gap. On a contamination-controlled BigCodeBench variant, BPS, the algorithm that maximizes their fitted objective, "outperforms all the baselines, reaching 0.73 measured task success" against 0.20 to 0.52 for released skill routers, text retrievers, and the executor's own selection, on 28% fewer tokens than the strongest released router ([arXiv:2608.19993v1](https://arxiv.org/abs/2608.19993v1)).
 
 That headline comes from one controlled testbed. Four conditions decide whether it reaches your library.

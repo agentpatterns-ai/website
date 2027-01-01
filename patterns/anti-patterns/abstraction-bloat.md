@@ -18,6 +18,8 @@ maturity: established
 
 > An agent can pass tests and still add more code than the task needs. Look for needless hierarchies, dead code, and unrequested features.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/abstraction-bloat/ · CC BY 4.0
+
 ## What it looks like
 
 In [Design-First Collaboration](https://martinfowler.com/articles/reduce-friction-ai/design-first-collaboration.html), Rahul Garg illustrates the problem with a hypothetical notification service that comes with unrequested rate limiting, analytics hooks, and webhooks.

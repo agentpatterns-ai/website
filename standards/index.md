@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > Open standards and conventions shaping the AI agent ecosystem.
 
+Canonical web edition: https://agentpatterns.ai/standards/ · CC BY 4.0
+
 ## Pages
 
 - [A2UI: Framework-Agnostic Generative UI Standard](a2ui.md) — An open standard for agents to emit declarative UI blueprints that a host application renders with its own native components

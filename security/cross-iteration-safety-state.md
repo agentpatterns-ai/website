@@ -20,6 +20,8 @@ maturity: emerging
 
 > A safety monitor that resets each loop iteration cannot see a fragmented attack; retained cross-iteration risk state is where the evidence lives.
 
+Canonical web edition: https://agentpatterns.ai/security/cross-iteration-safety-state/ · CC BY 4.0
+
 An unattended agent loop discovers work, plans, calls tools, verifies and persists what it learned, then decides on its own to continue. Its safety machinery does not carry over. Wu et al. call that reset a failure of composition rather than an implementation detail. Against an attack whose evidence is split across iterations, a monitor confined to one iteration performs exactly at chance, whatever its capacity ([arXiv:2608.27141v1](https://arxiv.org/abs/2608.27141v1)).
 
 ## When this applies

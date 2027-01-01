@@ -17,6 +17,8 @@ maturity: established
 
 > Prompts request behavior; hooks require it. Use prompts for judgment calls and context-dependent guidance; use hooks for rules that must not vary.
 
+Canonical web edition: https://agentpatterns.ai/instructions/hooks-vs-prompts/ · CC BY 4.0
+
 Learn it hands-on with the [Where Prompting Ends](https://learn.agentpatterns.ai/prompt-engineering/where-prompting-ends/) guided lesson and quizzes.
 
 !!! note "Also known as"

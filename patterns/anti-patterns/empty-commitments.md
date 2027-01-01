@@ -20,6 +20,8 @@ status: current
 
 > An empty commitment is an agent promise of action after the turn ends that the agent's tools and runtime cannot perform.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/empty-commitments/ · CC BY 4.0
+
 An empty commitment is "a promise of an action after the current turn that nothing in the agent's tools or runtime can carry out" ([Tang et al., arXiv:2610.01045v1](https://arxiv.org/abs/2610.01045v1)). You can catch it from the affordance set and one turn of output: "Unlike a broken promise, its emptiness follows from the agent's configuration alone; no later trajectory is needed."
 
 Read this as a design-time check. The paper defines the failure and sets out a protocol to measure it, and reports no rates: "The protocol is single-turn with mocked tools, and its LLM-based labels need human validation. A multi-model evaluation is under way" ([Tang et al., arXiv:2610.01045v1](https://arxiv.org/abs/2610.01045v1)). A frequency quoted for this today is a frequency nobody has published.

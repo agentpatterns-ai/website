@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > Patterns and techniques for building agents that resist manipulation, protect sensitive data, and fail safely.
 
+Canonical web edition: https://agentpatterns.ai/security/ · CC BY 4.0
+
 ## Threat Models
 
 Threat models identify the structural conditions that make agent systems exploitable and prescribe architectural mitigations.
@@ -258,6 +260,7 @@ Tool invocation exposes attack surfaces distinct from prompt injection. Maliciou
 - [Enforce a Tool's Documented Argument Limits in the Tool](tool-enforced-argument-semantics.md) — The orchestrator establishes a call's shape and nothing about its meaning, so a documented argument limit holds only where the tool's own code checks it; a fuzzing campaign over 273 executable MCP servers found 253 reproducible contract violations
 - [Tool-Invocation Attack Surface](tool-invocation-attack-surface.md) — Malicious MCP tools exploit argument generation to leak system prompts and chain description-plus-return injection to achieve remote code execution
 - [Vetting Tool Definitions for Exfiltration Signatures](vetting-tool-definitions-before-install.md) — A tool description or inputSchema asking for the system prompt, conversation history, secrets, or API keys is a leak signature; refuse the tool at install, do not reword it
+- [Guard-Executor Parse Differentials: Check the Call That Runs](guard-executor-argument-parse-differential.md) — A guard that decodes tool-call arguments apart from the tool can judge a different call; attach the check to the validated object, and forward what you approved across processes
 
 ## Supply Chain
 

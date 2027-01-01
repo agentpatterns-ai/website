@@ -20,6 +20,8 @@ maturity: emerging
 
 > Claude Code's plugins-only hooks policy withdraws main-conversation tool pre-approval from personal and project skills that declare hooks, with exceptions for forked skills.
 
+Canonical web edition: https://agentpatterns.ai/security/skill-tool-grant-travels-with-hooks/ · CC BY 4.0
+
 Grant-guard coupling means withdrawing a permission when its required check cannot run. Claude Code 2.1.304 introduced a narrower, declaration-based rule for skills in the main conversation. The release removes their `allowed-tools` grant when a plugins-only policy excludes their hooks ([changelog](https://code.claude.com/docs/en/changelog#2-1-304)).
 
 The managed setting `strictPluginOnlyCustomization: ["hooks"]` blocks hooks from user, project, and local settings, plus frontmatter hooks from restricted sources. Those include skills, commands, and agents from sources that a skills or agents lock would block. Skills still load if policy permits their source. A personal or project skill declaring hooks loses its pre-approval in the main conversation. Skills using `context: fork` and skills declaring no hooks keep it ([settings reference](https://code.claude.com/docs/en/settings-reference#strictpluginonlycustomization-hooks)).

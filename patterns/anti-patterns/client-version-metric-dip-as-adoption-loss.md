@@ -19,6 +19,8 @@ maturity: emerging
 
 > A Copilot agent metric dip can come from a client release that changed what the IDE reports, and GitHub cannot recover the data.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/client-version-metric-dip-as-adoption-loss/ · CC BY 4.0
+
 Read a falling Copilot agent curve as a measurement question first when three conditions hold: the drop is a step, it lines up with an IDE or extension release, and it shows in client-only fields while server-side active-user counts hold steady. Under those conditions, the cause may be telemetry attribution and not developer behavior. A gradual decline across every IDE version fits disengagement better, and the measurement explanation would delay the real response.
 
 ## The incident

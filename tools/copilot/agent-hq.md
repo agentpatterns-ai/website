@@ -17,6 +17,8 @@ status: current
 
 > GitHub's platform for running multiple coding agents — Copilot, Claude, and Codex — within a single interface, with centralized governance and parallel agent deployment.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/agent-hq/ · CC BY 4.0
+
 ## What Agent HQ provides
 
 Agent HQ shifts GitHub from a single-agent tool to a [multi-agent platform where teams pick the coding agent that fits the task](https://github.blog/news-insights/company-news/pick-your-agent-use-claude-and-codex-on-agent-hq/). Supported agents include GitHub Copilot, Anthropic Claude, and OpenAI Codex in public preview. GitHub has also announced [agents from Google, Cognition, and xAI as forthcoming](https://github.blog/news-insights/company-news/pick-your-agent-use-claude-and-codex-on-agent-hq/).

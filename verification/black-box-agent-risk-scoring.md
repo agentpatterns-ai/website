@@ -19,6 +19,8 @@ maturity: emerging
 
 > Domain scoring of a black-box agent ranks which risks to design against; the percentages are composites over a selected scenario pool.
 
+Canonical web edition: https://agentpatterns.ai/verification/black-box-agent-risk-scoring/ · CC BY 4.0
+
 Use black-box domain scoring when you cannot read the agent's source and you want a priority order, not a defect list. The method drives multi-turn adversarial scenarios at a running agent through its public interface, tags each one to a risk domain, and reports a score per domain. Kumar et al. define seven domains (governance, agent output quality, tool misuse, privacy, reliability and observability, agent behavior, access control) and run 120 generated scenarios against each, "requiring only basic system descriptions rather than internal access" ([Kumar et al., arXiv:2609.09647v1](https://arxiv.org/abs/2609.09647v1)).
 
 Three conditions have to hold before the run is worth it. You lack source access. You want prioritization rather than a fix you can regression-test. And you re-run per base model instead of reusing an earlier configuration's numbers.

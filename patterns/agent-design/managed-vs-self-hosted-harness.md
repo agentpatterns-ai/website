@@ -17,6 +17,8 @@ maturity: established
 
 > Choose between a managed agent service and a self-hosted harness across five signals: compliance, memory ownership, observability ownership, model routing, and ops capacity.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/managed-vs-self-hosted-harness/ · CC BY 4.0
+
 ## The decision
 
 Managed agent services such as [Claude Managed Agents](https://claude.com/blog/building-with-claude-managed-agents) ([platform docs](https://platform.claude.com/docs/en/managed-agents/overview)) provide a pre-built harness, [sandboxed execution](../../security/sandbox-runtime-comparison.md), and hosted infrastructure in exchange for vendor coupling. Self-hosted open-source harnesses such as [LangChain Deep Agents Deploy](https://blog.langchain.com/deep-agents-deploy-an-open-alternative-to-claude-managed-agents/) and Cursor's self-hosted cloud agents trade ops burden for control over data, model selection, and accumulated [agent memory](agent-memory-patterns.md). Obtaining that harness is a separate decision. [Compose vs Fork vs Build](open-framework-compose-or-fork.md) covers whether to compose on an open framework, fork it, or write your own.

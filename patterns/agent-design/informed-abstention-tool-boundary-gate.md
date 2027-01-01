@@ -19,6 +19,8 @@ maturity: emerging
 
 > A tool-boundary gate blocks the call when a required input, confirmable state, or explicit approval is missing, names the gap, and routes to recovery.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/informed-abstention-tool-boundary-gate/ · CC BY 4.0
+
 Informed abstention is a pre-execution gate at the tool-invocation boundary that classifies why the next call cannot safely proceed, blocks it, names the unmet precondition, and routes to a specific recovery action. The gate runs in the agent runtime rather than in the model, so a schema check fires on every invocation "regardless of what the model believes about the current context" ([Ojewale & Venkatasubramanian, arxiv:2606.02965v2](https://arxiv.org/abs/2606.02965v2)). It answers compliance bias, the tendency of task-completion scoring to reward proceeding without the inputs, evidence, or authorization the step requires.
 
 ## When this applies

@@ -19,6 +19,8 @@ maturity: emerging
 
 > When a joint requirement spans parallel subagents, per-branch checks can all pass while the merged plan breaks it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/per-branch-checks-on-joint-requirements/ · CC BY 4.0
+
 The failure needs two conditions. An orchestrator splits one request across parallel subagents, and the request holds a rule that relates choices made in different branches. Chen et al. give the shape: "For example, a user may allow either a one-week delivery delay or a packaging change, but not both" ([Chen et al., 2026, arXiv 2612.04274v1](https://arxiv.org/abs/2612.04274v1), §1). Then "Each subagent's proposal can be locally valid while the merged plan violates the request: the plan is accepted, but wrong" (§1). The anti-pattern is reading a pass from every branch as a pass for the plan.
 
 ## Why it works

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Claude Code 2.1.326 refuses file-tool writes to its sign-in files, and the changelog leaves the file list, permission modes and reads unstated.
 
+Canonical web edition: https://agentpatterns.ai/security/claude-code-sign-in-file-write-refusal/ · CC BY 4.0
+
 The refusal covers writes by Claude's file tools to sign-in files such as `.credentials.json`, and the changelog does not say under which conditions it holds. Your login must sit in a file at all. The write must come from a file tool, or from a Bash command the permission check recognizes. The permission mode must leave the refusal in place, which none of the cited docs states. Treat the change as one layer in front of the login file, and test it on your version before you rely on it.
 
 ## What the changelog states

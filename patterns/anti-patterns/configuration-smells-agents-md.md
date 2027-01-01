@@ -19,6 +19,8 @@ maturity: emerging
 
 > Six named defects appear in 91 of 100 popular AGENTS.md and CLAUDE.md files — a greppable checklist for auditing the always-loaded coding-agent context.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/configuration-smells-agents-md/ · CC BY 4.0
+
 Learn it hands-on with the [guided Configuration Smells in AGENTS.md lesson](https://learn.agentpatterns.ai/anti-patterns/configuration-smells/), which includes quizzes.
 
 !!! info "Also known as"
@@ -72,6 +74,7 @@ The Conflicting Instructions detector is also the weakest at 57% precision ([arx
 ## Related
 
 - [AGENTS.md as a Table of Contents, Not an Encyclopedia](../../instructions/agents-md-as-table-of-contents.md) — the positive prescription whose absence drives Context Bloat and Skill Leakage.
+- [Constraint-Evasive Fabrication](constraint-evasive-fabrication.md) — how conflicting instructions can lead an agent to invent a blocker
 - [Evaluating AGENTS.md: When Context Files Hurt More Than Help](../../instructions/evaluating-agents-md-context-files.md) — the benchmark evidence that bloated and auto-generated context files trade success for cost.
 - [Stale AI Configuration Artifacts (Context Rot)](stale-ai-configuration-artifacts.md) — Init Fossilization is the *cause*; this page is the resulting code-reference drift.
 - [The Mega-Prompt (Instruction Compliance Ceiling)](../../instructions/instruction-compliance-ceiling.md) — the upstream pattern that produces Context Bloat at the prompt level.

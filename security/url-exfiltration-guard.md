@@ -17,6 +17,8 @@ maturity: established
 
 > The URL itself is a data channel — agents that follow URLs built from untrusted content can leak sensitive context before any response is read.
 
+Canonical web edition: https://agentpatterns.ai/security/url-exfiltration-guard/ · CC BY 4.0
+
 Learn it hands-on: [The URL Is the Leak](https://learn.agentpatterns.ai/security/the-url-is-the-leak/) — guided lesson with quizzes.
 
 ## The attack

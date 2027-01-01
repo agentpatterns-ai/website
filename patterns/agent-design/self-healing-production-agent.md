@@ -19,6 +19,8 @@ maturity: adopted
 
 > A self-healing pipeline detects post-deploy regressions, triages whether the deploy caused them, and dispatches an agent to open a fix PR for human review.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/self-healing-production-agent/ · CC BY 4.0
+
 ## The loop
 
 The self-healing loop automates the first three steps of the incident cycle and keeps human judgment for the merge gate alone. The classic cycle — detect, ticket, triage, fix, review — needs a person at every hand-off.

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Effective Feedback Compute credits only feedback that is informative, valid, non-redundant, and retained — a trace-level coordinate for comparing two agent harnesses.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/effective-feedback-compute/ · CC BY 4.0
+
 ## The measurement problem
 
 Raw tokens, tool calls, and wall time conflate useful work with retries and noise. On the same agent traces, raw tokens and tool calls explained R² = 0.33 and R² = 0.42 of success variance, while oracle EFC reached R² = 0.94 and estimated EFC R² = 0.99 ([Zhang et al., 2026](https://arxiv.org/abs/2605.29682)) — most spend never moves the agent's posterior. EFC credits an event only if it meets the four conditions below, then normalizes by task feedback demand so unlike tasks compare.

@@ -17,6 +17,8 @@ maturity: emerging
 
 > When the runbook has drifted, an agent searches code, runbooks and scripts for the procedure; the engineer validates the evidence rather than the conclusion.
 
+Canonical web edition: https://agentpatterns.ai/workflows/incident-time-code-grounding/ · CC BY 4.0
+
 Incident-time code grounding is a read-time workflow. An agent searches the code, the runbooks and the remediation scripts while the incident is open, returns a procedure with resolvable references, and the engineer checks the references before running anything. It replaces guessing which runbook applies and trusting that its commands still exist.
 
 ## The stale-runbook problem

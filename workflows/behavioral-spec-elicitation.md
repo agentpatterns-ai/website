@@ -20,6 +20,8 @@ maturity: emerging
 
 > Behavioral probing gets its own agent and emits a bounded specification the synthesis agent then implements against — for from-scratch builds with an executable oracle.
 
+Canonical web edition: https://agentpatterns.ai/workflows/behavioral-spec-elicitation/ · CC BY 4.0
+
 Run this two-agent cycle only when three conditions hold: a runnable artifact exists for the agent to probe, its behavior is deterministic and observable from the outside, and you can absorb a 48% to 130% increase in total run cost ([Chen et al., 2026](https://arxiv.org/abs/2607.27167v1)). Outside those bounds the elicitation stage has nothing to elicit from, or costs more than the accuracy it buys. Inside them, splitting exploration from implementation raised test pass rates by 6.9% to 21.3% relative across four models on ProgramBench ([Chen et al., 2026](https://arxiv.org/abs/2607.27167v1)).
 
 ## Why single-pass synthesis under-probes

@@ -17,6 +17,8 @@ maturity: established
 
 > Start the agent container with `--network none` and mount a Unix socket to a host-side proxy so topology enforces the egress boundary.
 
+Canonical web edition: https://agentpatterns.ai/security/network-less-container-unix-socket-egress/ · CC BY 4.0
+
 A `--network none` container has only the loopback interface, with no `eth0` or bridge. The only mount crossing the container boundary is a Unix socket attached to a host-side proxy; the agent cannot construct an outbound route around it because no route exists. Anthropic's deployment guide ships this docker invocation: `--network none` with `-v /var/run/proxy.sock:/var/run/proxy.sock:ro` ([Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment#containers)). The same pattern backs Anthropic's [`sandbox-runtime`](https://github.com/anthropic-experimental/sandbox-runtime) and Firecracker variants that swap the Unix socket for `vsock` ([Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing)).
 
 ## Egress policy versus topology

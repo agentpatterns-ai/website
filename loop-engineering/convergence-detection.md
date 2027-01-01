@@ -19,6 +19,8 @@ maturity: adopted
 
 > Monitor three observable signals across refinement passes to replace intuition-based stopping with a mechanical criterion.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/convergence-detection/ · CC BY 4.0
+
 Related lesson: [Evaluator-Optimizer](https://learn.agentpatterns.ai/harness-engineering/evaluator-optimizer/) — this concept features in a hands-on lesson with quizzes.
 
 ## The problem

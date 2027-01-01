@@ -21,6 +21,8 @@ maturity: established
 
 > Pull context into the agent at the moment it is needed rather than preloading it at session start.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/retrieval-augmented-agent-workflows/ · CC BY 4.0
+
 Learn it hands-on with the [Just-in-Time Retrieval guided lesson](https://learn.agentpatterns.ai/context-engineering/just-in-time-retrieval/), which includes quizzes.
 
 !!! info "Also known as"

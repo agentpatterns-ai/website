@@ -17,6 +17,8 @@ maturity: adopted
 
 > Runbooks written for humans fail for agents through implicit context, ambiguous decision points, and assumed knowledge — and each failure mode needs a different fix.
 
+Canonical web edition: https://agentpatterns.ai/workflows/runbooks-as-agent-instructions/ · CC BY 4.0
+
 Runbooks-as-agent-instructions are operational procedures rewritten so an agent can run them end-to-end: every implicit action becomes an explicit tool call, every ambiguous condition becomes a measurable threshold, and the runbook declares every assumed context itself. A three-question audit drives the rewriting, not a template. A concrete adoption target — all operational runbooks followable by the agent within a fixed time window — surfaces the core problem. Most runbooks are written as memory aids for experienced operators, not as executable instructions.
 
 ## Why human runbooks fail for agents

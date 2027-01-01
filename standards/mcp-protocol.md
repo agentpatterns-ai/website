@@ -17,6 +17,8 @@ maturity: established
 
 > The Model Context Protocol is an open standard for connecting AI agents to external tools and data sources — agents speak MCP, tools implement MCP servers, and they interoperate regardless of which AI tool is running.
 
+Canonical web edition: https://agentpatterns.ai/standards/mcp-protocol/ · CC BY 4.0
+
 Learn it hands-on with the [Capstone — Ship a Server Agents Can Drive](https://learn.agentpatterns.ai/mcp-server-design/capstone/) guided lesson and quizzes.
 
 ## What MCP does

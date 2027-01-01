@@ -16,6 +16,8 @@ maturity: established
 
 > Store reusable, parameterized prompt templates as version-controlled files that team members invoke on demand, reducing prompt variation and embedding file-based context into repeatable workflows.
 
+Canonical web edition: https://agentpatterns.ai/instructions/prompt-file-libraries/ · CC BY 4.0
+
 ## The concept
 
 Prompt files are Markdown files (`.prompt.md`) stored in a repository. They encode repeatable agent tasks: generating tests, reviewing code, creating components, or migrating patterns. Unlike always-on repository instructions, you invoke them by hand. They sit in the task-specific, on-demand layer of the instruction hierarchy.

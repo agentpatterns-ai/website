@@ -14,6 +14,8 @@ maturity: emerging
 
 > A library built for coding agents makes wrong output testable, keeps inputs declared in visible code, and ships version-matched docs.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/library-design-for-coding-agents/ · CC BY 4.0
+
 Use these moves when your library can run without errors and still produce the wrong result. They come from Vercel's account of building [vgpu](https://github.com/vercel-labs/vgpu), its WebGPU library designed by and for agents ([Gonzalez Fernandez and Charles, 2026](https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents)). One vendor is describing its own library, and its eval suite says of itself, ["It is not a benchmark."](https://github.com/vercel-labs/vgpu/blob/7510e373990785fd3cd1ad2b87986c1688dcb6e3/apps/agent-evals/README.md)
 
 Each move holds under a condition:

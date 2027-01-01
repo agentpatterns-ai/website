@@ -16,6 +16,8 @@ maturity: emerging
 
 > A pass@k number misreads RL's effect on a tool-use agent. Vary sampling budget *k* and interaction depth *T* jointly to separate capability expansion from efficiency.
 
+Canonical web edition: https://agentpatterns.ai/verification/pass-at-k-t-agentic-rl-eval/ · CC BY 4.0
+
 ## Why one-dimensional pass@k misleads for agents
 
 For static reasoning — math, code, visual reasoning — base and RL pass@k curves converge at large *k*: RL raises pass@1 but does not expand what the model can ever solve [Source: [Yue et al., *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*](https://arxiv.org/abs/2504.13837v5)]. Many read that result as a general ceiling on RL post-training.

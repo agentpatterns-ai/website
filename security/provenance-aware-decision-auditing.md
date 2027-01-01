@@ -19,6 +19,8 @@ maturity: emerging
 
 > Provenance-aware decision auditing traces how untrusted context propagates into each tool call, releasing the action only when benign-labeled spans alone justify it.
 
+Canonical web edition: https://agentpatterns.ai/security/provenance-aware-decision-auditing/ · CC BY 4.0
+
 ## The gap this closes
 
 Most prompt injection benchmarks assume a static attack string against a fully specified user instruction. Real agents work over context-dependent tasks, where the correct action depends on tool returns, retrieved documents, and inter-agent messages. Defenses that filter only the user prompt or the immediate tool output miss attacks that ride on legitimate-looking context ([Weng et al., 2026](https://arxiv.org/abs/2605.03378)).

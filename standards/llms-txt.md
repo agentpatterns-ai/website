@@ -13,6 +13,8 @@ maturity: emerging
 
 > llms.txt is a plain-text file at `/.well-known/llms.txt` or `/llms.txt` that tells AI agents and language models what your project does and how to navigate its content efficiently.
 
+Canonical web edition: https://agentpatterns.ai/standards/llms-txt/ · CC BY 4.0
+
 The [llms.txt specification](https://llmstxt.org) (Jeremy Howard, answer.ai) defines a Markdown file published at `{site-root}/llms.txt`. LLM context windows are too small to read a full website, and HTML adds noise. So `llms.txt` gives agents a curated, structured index instead. One fetch replaces undirected crawling, and the agent spends its context budget on content rather than discovery.
 
 A companion convention is `/llms-full.txt`: every linked page concatenated, so an agent gets the whole site in one fetch.

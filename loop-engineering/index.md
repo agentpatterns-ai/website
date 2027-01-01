@@ -11,6 +11,8 @@ last_reviewed: 2026-06-29
 
 > Loop engineering designs, controls, and terminates the iterative loops agents run in, so they converge on the goal instead of spinning or burning budget.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/ · CC BY 4.0
+
 The loop is the defining structure of agentic coding — tool loops, plan/act loops, verification loops, improvement flywheels, long-running autonomous loops. But coverage of *how to engineer loops well* is scattered. Loop engineering is the name for that cluster: the deliberate design of loops that terminate correctly and earn their cost.
 
 It cuts across the site. The canonical treatment of each loop pattern still lives in its home discipline — [agent design](../patterns/agent-design/index.md), [workflows](../workflows/index.md), [verification](../verification/index.md), [observability](../observability/index.md). This section owns the pages whose primary subject *is* the loop, and crosswalks the rest under one frame, built on the three-loops spine, so you can navigate "how do I design a loop that terminates correctly and earns its cost?" as a single topic.

@@ -14,6 +14,8 @@ maturity: emerging
 
 > A two-key agent purchase needs a cart review and a wallet approval, and code checks the order before payment.
 
+Canonical web edition: https://agentpatterns.ai/security/agent-purchase-approval/ · CC BY 4.0
+
 Use this when an agent pays through a tool you control, the model has no other route to the wallet, and a person is there to approve. The design limits what gets paid. It does not make the choice of purchase trustworthy. "Two-key" here means two approval surfaces, and both can belong to one person.
 
 ## The purchase flow

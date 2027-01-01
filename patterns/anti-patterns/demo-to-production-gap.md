@@ -15,6 +15,8 @@ maturity: established
 
 > Agent demos curate inputs and ignore edge cases. Production requires scale, security constraints, partial context, and failing tools. The gap is systematically underestimated.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/demo-to-production-gap/ · CC BY 4.0
+
 ## Why demos mislead
 
 Demos use curated inputs, full context, and reliable tools. Production exposes what demos hide ([HumAI](https://www.humai.blog/why-your-ai-agent-works-in-the-demo-and-breaks-in-the-real-world/)):

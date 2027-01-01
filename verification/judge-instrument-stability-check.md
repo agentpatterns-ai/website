@@ -19,6 +19,8 @@ maturity: emerging
 
 > Replaying 100 byte-identical judge requests a day later reproduced the ranking 78 times. The threshold, fixed before the run, was 99.
 
+Canonical web edition: https://agentpatterns.ai/verification/judge-instrument-stability-check/ · CC BY 4.0
+
 A judge instrument check sends the same request to the same model name twice, separated by a delay, and asks whether the decision built on top of the answer survives. Zhu and Zhang ran that check as a preregistered gate on two evaluation campaigns and neither campaign got past it ([arXiv:2609.04198v1](https://arxiv.org/abs/2609.04198v1)). Run the check before you freeze a gate, not after the gate goes red.
 
 ## When this check earns its cost

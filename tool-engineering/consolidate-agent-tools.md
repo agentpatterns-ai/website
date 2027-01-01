@@ -15,6 +15,8 @@ maturity: adopted
 
 > Prefer fewer, higher-level tools that match how agents reason about tasks over many narrow tools that mirror API endpoint boundaries.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/consolidate-agent-tools/ · CC BY 4.0
+
 Learn it hands-on with the [Consolidation vs Sprawl guided lesson](https://learn.agentpatterns.ai/tool-engineering/consolidation-vs-sprawl/), which includes quizzes.
 
 ## The problem with API-shaped tool sets

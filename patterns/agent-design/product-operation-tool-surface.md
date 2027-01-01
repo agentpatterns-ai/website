@@ -18,6 +18,8 @@ maturity: emerging
 
 > A product-operation tool surface enumerates each product action as its own shallow tool, then scopes the live catalog per conversation thread.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/product-operation-tool-surface/ · CC BY 4.0
+
 A product-operation tool surface gives an agent one tool per product action instead of a few general primitives it composes. Linear built its in-product agent from "a large number of comparatively shallow tools, each tied to a specific product operation like creating an issue or modifying a document," where coding agents rely on "a small set of deep tools, like `read_file`, `write_file`, and `run_command`" ([Linear](https://linear.app/now/how-we-built-linear-agent)). The inversion pays off under three conditions and costs you elsewhere.
 
 ## When this applies

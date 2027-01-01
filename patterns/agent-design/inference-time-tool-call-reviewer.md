@@ -20,6 +20,8 @@ maturity: emerging
 
 > A reviewer agent inspects each provisional tool call before dispatch, gated by Helpfulness-Harmfulness metrics that quantify when feedback adds net value.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/inference-time-tool-call-reviewer/ · CC BY 4.0
+
 ## Where the review happens
 
 Existing review stations sit elsewhere in the loop. The [critic agent](critic-agent-plan-review.md) reviews the plan; [evaluator-optimizer](evaluator-optimizer.md) reviews output in a refinement loop; [trajectory-aware audit](../../verification/eval-blind-spots.md) reviews the transcript after the fact.

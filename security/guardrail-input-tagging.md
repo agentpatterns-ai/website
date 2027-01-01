@@ -19,6 +19,8 @@ maturity: emerging
 
 > Input tags select text for Bedrock guardrail inspection; the prompt-attack filter requires them on InvokeModel requests and does not evaluate tool results.
 
+Canonical web edition: https://agentpatterns.ai/security/guardrail-input-tagging/ · CC BY 4.0
+
 Input tagging tells a guardrail which prompt regions to inspect. Bedrock requires tags for prompt-attack filtering through `InvokeModel` and `InvokeModelWithResponseStream`. Without them, that filter skips those requests ([AWS prompt-attack documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html)).
 
 Legitimate instructions can resemble attacks. AWS recommends marking user input while leaving the developer's system prompt outside evaluation. The tag selects inspection scope; it does not establish that the content is safe ([AWS guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html)).

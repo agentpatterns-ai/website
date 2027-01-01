@@ -22,6 +22,8 @@ status: current
 
 > A mission agreement locks in success criteria, a dollar spending cap, and explicit permission gates before an autonomous agent swarm starts.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/mission-agreements-autonomous-swarms/ · CC BY 4.0
+
 A mission agreement is a pre-execution contract for an outcome-scoped agent swarm. It fixes clarified success criteria, a dollar spending cap, acceptable trade-offs, and actions requiring human permission before any agent runs ([Replit Blog, 2026-11-17](https://replit.com/blog/introducing-replit-missions)).
 
 Use this pattern only when three conditions hold. You must be able to define verifiable success criteria upfront, name concrete gated actions rather than coarse defaults, and justify setup and swarm cost against task size. Replit's launch post reports end-to-end results from a swarm working against Mission Contract goals ([Replit Blog, 2026-11-17](https://replit.com/blog/introducing-replit-missions)).

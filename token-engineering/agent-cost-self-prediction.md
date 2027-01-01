@@ -19,6 +19,8 @@ maturity: emerging
 
 > An agent's estimate of its token cost tops out at 0.39 correlation and runs low for every model tested, so it ranks rather than budgets.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/agent-cost-self-prediction/ · CC BY 4.0
+
 Agent cost self-prediction asks the agent that will run a task to estimate the task's token usage first, with its tools available so it can inspect the repository before answering. The study covers eight frontier models and 500 SWE-bench Verified instances. The strongest correlation between predicted and actual token counts was 0.39, for output tokens with Claude Sonnet 4.5. The authors call the correlations "too modest to support precise, instance-level cost estimates" ([Bai et al., arXiv:2604.22750v3](https://arxiv.org/abs/2604.22750v3)). The estimate tells you which tasks are expensive. It will not tell you how expensive.
 
 ## Use it to rank, never to price

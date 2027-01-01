@@ -20,6 +20,8 @@ maturity: emerging
 
 > A scored test that needs a name the task text never states grades name reproduction; dependency audits over your evals find it.
 
+Canonical web edition: https://agentpatterns.ai/verification/specification-oracle-gap-audit/ · CC BY 4.0
+
 Some test-graded evals pair a prose task with tests lifted from the upstream project. The two artifacts commit to different things. An unnamed dependency is a free choice when neither the starting code nor its conventions determine it. Grading that choice measures more than the specified behavior. A static audit over your task texts and your scored tests finds those dependencies without model calls and tells you which tests to restate or waive.
 
 ## When the gap is worth auditing

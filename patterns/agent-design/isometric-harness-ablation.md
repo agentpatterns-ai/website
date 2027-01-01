@@ -20,6 +20,8 @@ maturity: established
 
 > Pin the model, remove one harness subsystem at a time, rerun the benchmark, record the drop. The per-subsystem drop table ranks where to invest next.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/isometric-harness-ablation/ · CC BY 4.0
+
 Related lesson: [Eval-Driven Harness Improvement](https://learn.agentpatterns.ai/harness-engineering/eval-driven-harness-improvement/) — this concept features in a hands-on lesson with quizzes.
 
 ## The methodology

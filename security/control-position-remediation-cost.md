@@ -17,6 +17,8 @@ maturity: emerging
 
 > Security disclosure reports show which protections already apply and which fixes still require customer action.
 
+Canonical web edition: https://agentpatterns.ai/security/control-position-remediation-cost/ · CC BY 4.0
+
 Read a platform's isolation architecture against your required actions only where the vendor publishes a per-disclosure action list. The statement that a platform runs agents in microVMs says nothing about your work. A list pairing each flaw with your required action makes it checkable, and Replit published one for five October 2026 disclosures ([Replit, 2026-10-22](https://replit.com/blog/security-vulnerabilities-across-the-internet)).
 
 A control absorbs a flaw when the vulnerable code never receives reachable attacker input, and the customer does nothing. This page calls that outcome disclosure absorption. A control narrows a flaw when it covers one route in and leaves the rest. A third case sits between them: a fix beneath the application that must still be delivered, which can leave you a republish. Replit states the division itself: protections went in "at the firewall level to prevent malicious exploit attempts from reaching your apps, but some fixes require you to take further action to update and republish your apps".

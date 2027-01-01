@@ -20,6 +20,8 @@ maturity: emerging
 
 > Quality regressions in coding agents get blamed on the model by default, when scaffolding evolution is often the real, unchecked driver.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/blaming-the-model-for-scaffolding-regressions/ · CC BY 4.0
+
 When a coding agent gets worse after an update, the reflex is to blame the underlying model. The scaffolding — the middleware that orchestrates system prompts, tool execution, context management, and the reasoning loop — usually changed too, and it is a real, separate driver of quality that most teams never check.
 
 ## The pattern

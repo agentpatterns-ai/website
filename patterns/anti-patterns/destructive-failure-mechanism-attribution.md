@@ -20,6 +20,8 @@ maturity: emerging
 
 > Route each destructive coding-agent failure to its mitigation owner — spec author, model trainer, or harness builder — before defaulting to one guardrail.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/destructive-failure-mechanism-attribution/ · CC BY 4.0
+
 A destructive coding-agent failure leaves the repository, environment, or production system worse than it started — a wrong `rm -rf`, a force-push over uncommitted work, a credential leaked into a commit. The ClayBuddy paper proposes a three-mechanism cut over these incidents, chosen so each bucket routes to a different mitigation owner: underspecification (the safe default behavior was never specified), capability errors (the safe action is available but the model does not follow it because of bias or capability limits), and agent harness errors (the harness prevents the safe action from running) ([Ge & Assis, arxiv 2606.19380](https://arxiv.org/abs/2606.19380)).
 
 ## When this cut earns its keep

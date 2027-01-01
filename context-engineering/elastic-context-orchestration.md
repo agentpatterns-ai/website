@@ -19,6 +19,8 @@ maturity: emerging
 
 > Elastic context orchestration picks one of five retention operations per turn instead of accumulating raw trajectory or compacting on a fixed schedule.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/elastic-context-orchestration/ · CC BY 4.0
+
 ## Why uniform retention fails on long-horizon search
 
 Long-horizon search visits many irrelevant pages before it finds the answer. A ReAct agent that logs every observation builds up noisy raw history. Quality drops as context fills: attention spreads thin, and signal competes with resolved sub-tasks. AgentFold's authors call this "context saturation" and treat it as the main failure mode for ReAct on web-search tasks ([AgentFold, Ye et al., 2025](https://arxiv.org/abs/2510.24699)). Anthropic describes the same effect as a [context performance gradient](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) across all models: a steady decline as context grows, not a cliff.

@@ -14,6 +14,8 @@ maturity: adopted
 
 > Four Agent SDK knobs plus a per-tenant proxy-egress rule sever every default input that otherwise leaks one tenant's context into another.
 
+Canonical web edition: https://agentpatterns.ai/security/multi-tenant-isolation-knobs-agent-sdk/ · CC BY 4.0
+
 The Claude Agent SDK's defaults are correct for single-tenant developer use and wrong for shared-container multi-tenant hosting. The SDK reads filesystem settings, `CLAUDE.md` files, a global config at `~/.claude.json`, and an auto-memory directory. In a shared container, each is a cross-tenant leakage vector. The fix is a small, named set of options applied on every `query()` call ([Hosting the Agent SDK — Multi-tenant isolation](https://code.claude.com/docs/en/agent-sdk/hosting#multi-tenant-isolation)).
 
 ## The default inputs that leak

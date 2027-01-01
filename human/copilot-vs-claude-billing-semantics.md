@@ -16,6 +16,8 @@ maturity: adopted
 
 > Copilot and Claude both meter tokens now; a Copilot seat fee buys included credits, governance, and free completions, not cheaper tokens.
 
+Canonical web edition: https://agentpatterns.ai/human/copilot-vs-claude-billing-semantics/ · CC BY 4.0
+
 ## The metering models converged
 
 On 1 June 2026 GitHub replaced premium request units with GitHub AI Credits. The cost of an interaction now depends on the model and the number of input, output, and cached tokens it consumes, priced at the listed API rates for that model ([GitHub: Copilot is moving to usage-based billing](https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/)). One AI credit equals $0.01 ([GitHub Docs: Models and pricing](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)).

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Where a procedure needs human hands, have the agent generate a script that drives those hands rather than instructions that scroll away.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/generated-procedure-drivers/ · CC BY 4.0
+
 A generated procedure driver is a skill whose output is an executable program that walks a person through a manual procedure stage by stage and holds the state as it runs. It earns its place at one line only: where automation genuinely stops, and the next step is a key the agent cannot mint or a dashboard it cannot click ([AI Hero, 2026](https://www.aihero.dev/skills-wizard)). Above that line, write the automation. AI Hero's `/wizard` skill is the worked case. It "generates an interactive bash script that walks a human, step by step, through a manual procedure", and "the agent writes the script; it never runs it" ([AI Hero, 2026](https://www.aihero.dev/skills-wizard)).
 
 ## When to reach for it

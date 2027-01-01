@@ -17,6 +17,8 @@ status: current
 
 > A cloud session runs Claude Code on an Anthropic-managed VM, so the repository, credentials, and network policy all change hands.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/cloud-sessions/ · CC BY 4.0
+
 A Claude Code cloud session runs the agent on a machine of its own. "Each task gets a fresh virtual machine with your repository cloned onto a new branch and your environment's setup already done." ([field guide](https://claude.dev/blog/claude-code-in-the-cloud/))
 
 ## When to choose cloud

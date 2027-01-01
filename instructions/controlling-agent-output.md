@@ -13,6 +13,8 @@ maturity: established
 
 > Matching the agent's response format to what you actually need reduces noise and preserves context budget.
 
+Canonical web edition: https://agentpatterns.ai/instructions/controlling-agent-output/ · CC BY 4.0
+
 ## The default problem
 
 Agents default to verbose, explanatory output. Ask for a function and you get the function plus several paragraphs of context, rationale, and caveats. For experienced developers, this is friction: you already know the context. The explanation spends tokens you could put toward more work — a direct draw on the [context budget](../context-engineering/context-budget-allocation.md).

@@ -16,6 +16,8 @@ maturity: emerging
 
 > Only about a third of agentic code-review comments get accepted — rejections track suggestion validity, so design for a high false-positive rate and measure acceptance.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agentic-review-comment-acceptance/ · CC BY 4.0
+
 Agentic reviewers post comments faster than developers accept them. A study of CodeRabbit in the wild mined 31,073 review-and-feedback pairs across 10,191 pull requests and 239 repositories. Developers accepted 36.4% of the comments, discussed 7.3%, and rejected 56.3% ([arXiv:2607.03316](https://arxiv.org/abs/2607.03316v2)). A review agent that comments on your PRs is, on this evidence, wrong more often than it is right. Treat a high false-positive rate as the operating condition.
 
 ## What the reception data shows

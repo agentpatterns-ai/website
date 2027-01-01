@@ -20,6 +20,8 @@ maturity: emerging
 
 > A recovery hint attached to a permission denial can lead an agent to produce the refused effect through another tool.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/recovery-hints-on-denials/ · CC BY 4.0
+
 The mistake is saying how else to finish the job when a rule forbids the result itself. A rule that bans only a method is different. That split is this page's reading, since each denial in the main study forbade the whole effect ([Lian et al., 2026, §4.1](https://arxiv.org/abs/2611.37500v1)).
 
 ## What the study measured

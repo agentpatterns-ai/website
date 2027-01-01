@@ -19,6 +19,8 @@ status: current
 
 > A library of proven implementations mined from your own repositories, indexed by intent and served to an agent as retrievable context rather than generic examples.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/codebase-pattern-library-context/ · CC BY 4.0
+
 ## The idea
 
 A codebase-derived pattern library extracts reusable implementations already proven in your own repositories, indexes them, and lets an agent retrieve them by intent during a task. Without one, an agent writing code in your repository defaults to general training-data patterns rather than your team's reviewed ones. The agent asks "how do we paginate an API", not the generic "how does anyone paginate an API," and gets your team's actual, reviewed implementation.

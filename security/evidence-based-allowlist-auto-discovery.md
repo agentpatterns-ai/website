@@ -20,6 +20,8 @@ maturity: adopted
 
 > Claude Code's `PermissionRequest` hook can turn a command that has run successfully N times into a persistent allow rule, growing an allowlist from real usage instead of upfront configuration.
 
+Canonical web edition: https://agentpatterns.ai/security/evidence-based-allowlist-auto-discovery/ · CC BY 4.0
+
 Evidence-based allowlist auto-discovery builds the allow list incrementally from real agent usage. [Manual allowlisting](safe-command-allowlisting.md) pre-authorizes known-safe commands, but teams must predict the list before they have usage data. Auto-discovery removes that requirement: each successful run of a command increments a counter, and once a command crosses a threshold it is written to the allow list.
 
 ## How it works

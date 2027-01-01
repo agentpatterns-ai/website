@@ -17,6 +17,8 @@ maturity: established
 
 > Indirect injection exploits transformer attention's lack of privilege separation: the model cannot tell operator instructions from attacker-controlled retrieved content. Standard testing misses it.
 
+Canonical web edition: https://agentpatterns.ai/security/indirect-injection-discovery/ · CC BY 4.0
+
 Related lesson: [The Provenance-Blind Model](https://learn.agentpatterns.ai/security/the-provenance-blind-model/) covers this concept in a hands-on lesson with quizzes.
 
 ## Why developers underestimate the risk

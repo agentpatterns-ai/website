@@ -18,6 +18,8 @@ maturity: emerging
 
 > A two-marker isolation probe plants one marker in the parent turn and one in an auto-loaded instruction file; a fresh reviewer must see neither.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/two-marker-reviewer-isolation-probe/ · CC BY 4.0
+
 Test a fresh-context reviewer with one marker per channel. Put one unique marker only in the parent's turn, and another only in a host-loaded file such as `AGENTS.md`. The child must answer `UNKNOWN`, and its own transcript must contain neither marker. For its cloud surfaces, the [Elephant-Goldfish Model](elephant-goldfish-design-review.md) (EGM) test record says to "test host-added context separately from parent-turn isolation" ([TESTING.md](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/TESTING.md#L156-L161)). EGM's Claude probe plants both markers ([test_claude.py](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/tests/integration/test_claude.py#L107-L122)). The Codex probe plants only the parent marker ([test_codex.py](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/tests/integration/test_codex.py#L232-L257)).
 
 ## Why one marker is not enough

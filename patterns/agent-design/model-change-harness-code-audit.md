@@ -17,6 +17,8 @@ maturity: emerging
 
 > A model-change harness audit re-tests harness code one component at a time on the new model, and each finding deletes, narrows, or adds a part.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/model-change-harness-code-audit/ · CC BY 4.0
+
 Run the audit when a harness's model changes. Three conditions apply: a graded eval on the new model, one component removed per run, and one model per harness or a check per model. Anthropic gives the reason: "every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing, both because they may be incorrect, and because they can quickly go stale as models improve" ([Anthropic: Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)).
 
 ## What the audit reads

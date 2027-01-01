@@ -20,6 +20,8 @@ maturity: emerging
 
 > Decision-fork replay grades the choice an agent made at a branch point in a recorded run, and the best of 14 models scored 59.7%.
 
+Canonical web edition: https://agentpatterns.ai/verification/decision-fork-replay/ · CC BY 4.0
+
 Decision-fork replay turns recorded agent runs into a test of mid-run judgment. Find a step where the run could have gone two ways and the record shows which way worked. Keep the prefix up to that step, describe both directions, and ask a model to choose. The recorded outcomes are the answer key, so nobody grades anything by hand. Pan and colleagues built Taste-Bench this way, 502 questions in which "we freeze the trajectory at the fork, hide all later work, and ask a model to choose between the two directions" ([arXiv:2609.25804v2](https://arxiv.org/abs/2609.25804v2)).
 
 ## What you need before the method pays

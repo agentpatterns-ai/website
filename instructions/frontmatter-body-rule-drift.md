@@ -17,6 +17,8 @@ maturity: emerging
 
 > A rule stated in both a workflow file's configuration and its prose is two rules, and most edits touch only one of them.
 
+Canonical web edition: https://agentpatterns.ai/instructions/frontmatter-body-rule-drift/ · CC BY 4.0
+
 An agentic workflow file holds two regions that look like one document and behave like two artifacts. The YAML frontmatter sets triggers, permissions, tools, and output caps, and the runtime enforces it. The Markdown body instructs the agent, and only the agent's compliance enforces it. Put a firm limit in the frontmatter, use the body to say when the limit applies, and if you also state the number there, change both regions in one commit.
 
 ## When to duplicate and when not to

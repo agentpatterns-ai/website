@@ -16,6 +16,8 @@ maturity: emerging
 
 > A push-time block costs compute and scales with agent push volume. Cleanup after a leak costs a person's time and does not.
 
+Canonical web edition: https://agentpatterns.ai/security/push-boundary-secret-defense-agent-volume/ · CC BY 4.0
+
 Secret defense has two halves with different cost curves. Before a push, stopping a secret is a binary decision a machine makes in milliseconds. After the push, a person must find the alert, revoke or rotate the credential, and confirm the fix. GitHub's secret scanning product lead puts it this way: "Prevention scales with compute, but remediation still scales with people." ([GitHub blog](https://github.blog/ai-and-ml/github-copilot/secret-protection-must-scale-with-software/)) The practical rule: when agents raise push volume, move as much leak handling as you can out of the human queue.
 
 This page applies only under the conditions in the next section. It is a capacity argument, not a claim about how often agents leak.

@@ -17,6 +17,8 @@ maturity: emerging
 
 > AI reviewer suggestions are adopted at 16.6% versus 56.5% for humans. Structure human-AI review collaboration around that measured gap.
 
+Canonical web edition: https://agentpatterns.ai/code-review/human-ai-review-synergy/ · CC BY 4.0
+
 ## The evidence
 
 An empirical study of 278,790 code review conversations across 300 GitHub projects (2022-2025) quantifies how AI and human reviewers differ ([arxiv:2603.15911](https://arxiv.org/abs/2603.15911v1)).

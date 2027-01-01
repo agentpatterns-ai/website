@@ -19,6 +19,8 @@ maturity: adopted
 
 > Inline shell interpolation in skills runs as preprocessing, outside the tool permission model. A managed-settings gate routes shell side-effects through the audited Bash tool path.
 
+Canonical web edition: https://agentpatterns.ai/security/skill-shell-execution-gate/ · CC BY 4.0
+
 ## The side-channel execution path
 
 Claude Code skills can embed `` !`<command>` `` and ` ```! ` blocks that the runtime runs before the rendered skill body reaches the model. The Skills documentation is clear about the timing. Each command "executes immediately (before Claude sees anything)" and "the output replaces the placeholder in the skill content … This is preprocessing, not something Claude executes" ([Claude Code Skills docs](https://code.claude.com/docs/en/skills)).

@@ -19,6 +19,8 @@ maturity: emerging
 
 > An open code review benchmark answers "how does my reviewer compare on typical public pull requests", not "will it catch our defects".
 
+Canonical web edition: https://agentpatterns.ai/verification/open-code-review-benchmarks/ · CC BY 4.0
+
 An open code review benchmark scores any review agent on a shared set of public pull requests, using one versioned judge and one golden set of known findings. GitHub's ReviewBench is the worked case on this page. It is a different artifact from the LangChain ReviewBench in [Review-Comment-Derived Benchmarks](review-comment-derived-benchmarks.md), which is private and built from one team's review comments.
 
 ## Conditions that make it worth the spend

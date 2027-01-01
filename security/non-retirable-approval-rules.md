@@ -18,6 +18,8 @@ maturity: emerging
 
 > A managed ask rule accepts no bypass mode, auto-approval, hook, or saved grant, so the same operation prompts for approval every time.
 
+Canonical web edition: https://agentpatterns.ai/security/non-retirable-approval-rules/ · CC BY 4.0
+
 A non-retirable approval rule is an administrator-set permission that demands fresh human approval each time an operation is requested and that no accumulated local grant satisfies. GitHub shipped one for Copilot on 9 September 2026 as the `permissions.ask` key in enterprise managed settings. Managed permissions there "cover shell commands, file reads and edits, and network domains" ([GitHub Changelog](https://github.blog/changelog/2026-09-09-enterprise-managed-permissions-for-github-copilot-agent-operations)). A local permission system treats an approval as a fact it can store, the assumption an [allowlist mined from past sessions](transcript-driven-permission-allowlist.md) runs on. This state makes the store non-authoritative.
 
 ## When it is worth pinning an operation to ask

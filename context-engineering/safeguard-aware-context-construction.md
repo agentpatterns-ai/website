@@ -19,6 +19,8 @@ maturity: emerging
 
 > Functionality-oriented retrieval lifts correctness more than security, so put the project's own safeguards in context and check retrieved siblings for missing guards.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/safeguard-aware-context-construction/ · CC BY 4.0
+
 This applies when an agent writes security-sensitive code whose safety depends on a project API or a repository-specific rule, such as an authorization check. It matters most when the repository also holds unfixed code with the same weakness. CASE-Bench contains 145 tasks built from real CVEs in 51 projects. Eleven functionality-oriented context methods changed the functional pass rate by up to 8.2 percentage points (pp) but the secure pass rate by at most 3.7 pp. None differed significantly from showing the model the target file alone ([A.S.E 2.0, arXiv:2611.06294v1](https://arxiv.org/abs/2611.06294v1)). Absolute numbers stay low: the best deployable method raised the secure pass rate from 12.6% to 18.1%, and a hand-annotated safeguard context reached 24.8%.
 
 ## How to apply it

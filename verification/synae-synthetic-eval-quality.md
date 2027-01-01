@@ -18,6 +18,8 @@ maturity: emerging
 
 > Score synthetic tool-calling eval datasets on validity, fidelity, and diversity across four trace components before trusting them to gate deploys against production.
 
+Canonical web edition: https://agentpatterns.ai/verification/synae-synthetic-eval-quality/ · CC BY 4.0
+
 SynAE is a quality-measurement layer for synthetic eval datasets that test multi-turn tool-calling agents. It scores a synthetic set against a real production-trace reference along three pillars — validity, fidelity, and diversity — across four trace components. The result is a per-axis diagnostic, not a single pass or fail ([arxiv.org/abs/2605.22564](https://arxiv.org/abs/2605.22564)).
 
 ## When the framework applies

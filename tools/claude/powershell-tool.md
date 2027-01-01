@@ -1,6 +1,6 @@
 ---
-title: "PowerShell Tool: Native Windows Shell for Claude Code"
-description: "The PowerShell tool (opt-in preview) lets Claude Code run commands via PowerShell on Windows, eliminating Git Bash path translation and enabling native cmdlet access."
+title: "Claude Code PowerShell Tool: CLAUDE_CODE_USE_POWERSHELL_TOOL"
+description: "Set CLAUDE_CODE_USE_POWERSHELL_TOOL=1 before you start Claude Code to enable PowerShell. On Linux, macOS, and WSL, put PowerShell 7+ on PATH."
 tags:
   - claude
   - tool-engineering
@@ -16,15 +16,17 @@ status: current
 
 > Run PowerShell commands natively from Claude Code — no Git Bash translation, direct cmdlet access. Rolling out on Windows; opt-in on Linux, macOS, WSL.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/powershell-tool/ · CC BY 4.0
+
 The [PowerShell tool](https://code.claude.com/docs/en/tools-reference#powershell-tool), added in Claude Code v2.1.84 (2026-03-26) as an opt-in preview ([changelog](https://code.claude.com/docs/en/changelog)), replaces Git Bash command routing with a direct `pwsh.exe` or `powershell.exe` spawn. Claude Code's default Bash tool assumes a POSIX environment. On Windows this produces path translation errors (`C:\` vs `/c/`), POSIX flags that fail on cmdlets, and encoding mismatches. The PowerShell tool removes the shim layer.
 
 Enablement is conditional, not a gradual rollout. On Windows without Git Bash the tool "is enabled automatically". On Windows with Git Bash it is "on by default for claude.ai and Console accounts", and Bedrock, Google Cloud, and Foundry sessions need `CLAUDE_CODE_USE_POWERSHELL_TOOL=1`. On Linux, macOS, and WSL it is opt-in and needs PowerShell 7+ (`pwsh`) on `PATH`. [Source: [Claude Code Tools Reference](https://code.claude.com/docs/en/tools-reference#powershell-tool)]
 
 This is a preview feature with documented limitations. Read the [preview limitations](#preview-limitations) before you turn it on.
 
-## Enable the PowerShell tool
+## How do I set `CLAUDE_CODE_USE_POWERSHELL_TOOL`?
 
-Set the environment variable before launching Claude Code, or add it to `settings.json`:
+Set `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` before you launch Claude Code to enable the PowerShell tool. You can also set the variable in the `env` block of `settings.json`.
 
 ```json
 {

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Hit rate decides which tool definitions stay resident, except for a tool the model calls when absent and a tool a product flow depends on.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/static-context-tool-residence/ · CC BY 4.0
+
 Static-context tool residence is the choice of which tool definitions load into every request up front. The rest load only when the agent searches for them. Published guidance settles it on frequency alone: "Keep your 3–5 most frequently used tools non-deferred so Claude can call them without searching first" ([Anthropic, tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)). Cursor made the same decision against production traffic and kept tools that frequency would have deferred ([Cursor, 2026-09-23](https://cursor.com/blog/improved-token-efficiency)).
 
 ## Check these conditions first

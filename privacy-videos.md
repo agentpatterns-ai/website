@@ -8,6 +8,8 @@ last_reviewed: 2026-11-10
 
 # Agent Patterns Videos Privacy and Terms
 
+Canonical web edition: https://agentpatterns.ai/privacy-videos/ · CC BY 4.0
+
 Agent Patterns Videos is an application that Agent Patterns operates to publish videos to its own [YouTube channel](https://www.youtube.com/channel/UCqdQ3uJMg95YVRg8ij5-3lQ). It is not offered to other users. Contact: [agentpatterns@gmail.com](mailto:agentpatterns@gmail.com).
 
 ## Privacy notice

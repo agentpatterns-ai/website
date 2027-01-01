@@ -19,6 +19,8 @@ maturity: emerging
 
 > Constraining an agent's tool sequence without validating its plan schema can lower reproducibility, because the last unconstrained axis becomes the only one that varies.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/last-unconstrained-axis/ · CC BY 4.0
+
 Strict run-to-run reproducibility is a conjunction over every axis of the execution trace, so the least-constrained axis sets the score. Constraining axes that already agree cannot raise it, and the control machinery you add perturbs the axis you left alone. Dhage measured that outcome: a first-pass deterministic harness made reproducibility significantly worse in two of four model-by-task cells, and better in one ([Dhage, 2026](https://arxiv.org/abs/2608.26197v1)).
 
 ## When this applies

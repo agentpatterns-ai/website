@@ -17,6 +17,8 @@ maturity: emerging
 
 > An accept rule that keeps a change when one run beats the incumbent's mean accepted 45.8% of identical candidates in one measured pipeline.
 
+Canonical web edition: https://agentpatterns.ai/verification/accept-rules-for-autonomous-experiment-loops/ · CC BY 4.0
+
 An autonomous experiment loop proposes a change, runs it, and keeps the change if the number beats the incumbent. Jalaian and Dasari replayed that comparison over 480 re-executions of one LLM distillation-and-quantization pipeline ([arXiv:2612.15967v1](https://arxiv.org/abs/2612.15967v1)). Measure the spread between re-runs of the same code before you trust a keep-or-discard step, then gate on replicates with a test that matches how the loop stops. The paper's own measurements below come from that one pipeline and carry its conditions. A follow-up by the same authors ([arXiv:2612.36359v1](https://arxiv.org/abs/2612.36359v1)) adds a survey of loops and runs across GPUs. Below, "the paper" is the first and "the follow-up" the second.
 
 ## What the single-run rule does

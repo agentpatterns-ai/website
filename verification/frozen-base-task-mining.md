@@ -20,6 +20,8 @@ maturity: emerging
 
 > Reverting merged pull requests at one frozen base commit yields tasks that keep an optimized instruction file true to the repository it ships against.
 
+Canonical web edition: https://agentpatterns.ai/verification/frozen-base-task-mining/ · CC BY 4.0
+
 Frozen-base task mining builds an eval set by reverse-applying each merged pull request at a single shared commit, then grading the agent on the tests that switch from passing to failing. Kozyrev et al. used it to score candidate `SKILL.md` documents on three Kotlin repositories, and report that only after moving to a frozen base did the optimized documents "consistently describe the state of the repository the agent runs against" ([arXiv:2609.12742v1](https://arxiv.org/abs/2609.12742v1)).
 
 ## When this applies

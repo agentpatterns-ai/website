@@ -17,6 +17,8 @@ maturity: established
 
 > A one-or-two-sentence visible update emitted before tool calls in a multi-step task. It exists to break the silent gap between user request and first observable action so the run does not read as a stall.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/tool-preamble-status-update/ · CC BY 4.0
+
 ## What the pattern is
 
 A tool preamble is a short user-facing message the model writes before it starts calling tools. It acknowledges the request and names the first step. OpenAI defines it in the GPT-5.5 prompting guide under the section "Improve time to first visible token with a preamble" and gives the canonical instruction: "Before any tool calls for a multi-step task, send a short user-visible update that acknowledges the request and states the first step. Keep it to one or two sentences." ([OpenAI: Prompt guidance for GPT-5.5](https://developers.openai.com/api/docs/guides/prompt-guidance?model=gpt-5.5))

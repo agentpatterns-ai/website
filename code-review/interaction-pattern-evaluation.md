@@ -16,6 +16,8 @@ maturity: emerging
 
 > Merge and reject labels misclassify agentic PR quality: most rejections are not failures, some merges hide no review. Evaluate by interaction pattern, not outcome.
 
+Canonical web edition: https://agentpatterns.ai/code-review/interaction-pattern-evaluation/ · CC BY 4.0
+
 Outcome labels conflate three signals: whether the agent's output was viable, whether reviewers engaged, and whether the interaction was observable. An analysis of 11,048 closed agentic PRs (717 manually inspected) found 31.2% of rejections driven by workflow constraints (duplicates, abandonment, policy mismatches). Another 33.1% had no observable rationale. Among merges, 15.4% needed explicit reviewer involvement and 5.5% closed without visible interaction ([MSR 2026 mining challenge entry](https://2026.msrconf.org/details/msr-2026-mining-challenge/15/Why-Are-Agentic-Pull-Requests-Merged-or-Rejected-An-Empirical-Study)). Interaction-pattern evaluation replaces the binary outcome with a structured signal set from the review trace itself.
 
 ## What to measure

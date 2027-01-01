@@ -18,6 +18,8 @@ maturity: emerging
 
 > Executable design checks and a written design plan perform the same on ordinary tasks; the gap opens only past roughly 3,000-word instructions.
 
+Canonical web edition: https://agentpatterns.ai/verification/dual-executable-specifications/ · CC BY 4.0
+
 A dual executable specification splits a feature design into two machine-checkable halves that run against the repository after every edit: an architecture specification asserting the required components exist and stay connected, and a behavior specification asserting data flows through them correctly. The point is not a better description of the design. It is a design that fails loudly while the agent works, not at review.
 
 ## When this earns its cost

@@ -21,6 +21,8 @@ status: current
 
 > Under default settings, 60.7% of sampled destructive MCP tool and open-source app pairs run without human approval.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/destructive-mcp-calls-neither-side-confirms/ · CC BY 4.0
+
 The anti-pattern is assuming that the other end of an MCP connection asks a human before a destructive call. The specification says there "SHOULD always be a human in the loop with the ability to deny tool invocations" but leaves the mechanism to applications ([MCP specification, Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)). A server can annotate a tool or ask through elicitation, and the host decides whether to prompt. Measured from source code, "60.7% of pairs have no enforced human approval by default" across sampled destructive tools and 25 open-source applications ([arXiv:2611.02527v1](https://arxiv.org/abs/2611.02527v1)).
 
 ## When the gap applies

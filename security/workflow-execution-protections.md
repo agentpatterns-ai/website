@@ -20,6 +20,8 @@ status: current
 
 > A GitHub Actions policy decides which actors and events may trigger a workflow, outside the file an agent can rewrite.
 
+Canonical web edition: https://agentpatterns.ai/security/workflow-execution-protections/ · CC BY 4.0
+
 Workflow execution protections are an allowlist in GitHub Actions settings that names which actors and events may trigger workflows. GitHub evaluates both before a run begins, so a policy that forbids `pull_request_target` stops the run whatever `.github/workflows/ai-review.yml` says. The protections reached general availability on 17 September 2026 ([GitHub Changelog](https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available)).
 
 ## Availability, evaluate mode, and permissions

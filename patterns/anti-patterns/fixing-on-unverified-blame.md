@@ -17,6 +17,8 @@ maturity: emerging
 
 > An agent blamed for a fault its workspace cannot confirm may change correct work and break it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/fixing-on-unverified-blame/ · CC BY 4.0
+
 In the studied setting, the workspace cannot settle the claim and the agent acts without a person confirming each action. Most accusations in the CAVE benchmark involve no attacker. They stand for a mistaken colleague, a misleading environment, or a wrong entry in the agent's own history ([Mao et al., arXiv:2609.32616v2](https://arxiv.org/abs/2609.32616v2), section 3.3).
 
 ## What the benchmark measured

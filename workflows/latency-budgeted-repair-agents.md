@@ -22,6 +22,8 @@ status: current
 
 > A pre-submit repair suggestion expires on the developer's next edit, so budget wall clock and count the correct fixes you throw away.
 
+Canonical web edition: https://agentpatterns.ai/workflows/latency-budgeted-repair-agents/ · CC BY 4.0
+
 Latency-budgeted repair caps an agent's wall-clock run against a measured distribution of how long developers wait before fixing the failure themselves. It applies where the suggestion expires on the developer's next edit, and its metric is the share of successful fixes discarded as obsolete. That share is the latency number that matters, because a fix arriving after the next edit is dropped whatever its correctness. Mean agent runtime does not measure it.
 
 ## Why a late fix is a wasted fix

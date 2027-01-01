@@ -21,6 +21,8 @@ status: current
 
 > Claude Code 2.1.346 and later exit 1 from `claude -p` with text or JSON output when a skill cannot build its prompt.
 
+Canonical web edition: https://agentpatterns.ai/verification/headless-exit-status-prompt-build-failure/ · CC BY 4.0
+
 The documented exit 1 for prompt-build failure applies under four conditions: Claude Code 2.1.346 (December 11, 2026) or later, `claude -p`, text or JSON output, and a user-invoked skill or custom command whose prompt failed to build. The changelog reads: "Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails" ([changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)). The words "not 0" imply earlier versions exited 0 for the same fault. The entry gives no rationale.
 
 ## What "cannot build its prompt" covers

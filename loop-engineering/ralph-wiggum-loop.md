@@ -15,6 +15,8 @@ maturity: established
 
 > The Ralph Wiggum Loop runs each iteration in a fresh context window, persisting state to disk so context never accumulates to the point of degradation.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/ralph-wiggum-loop/ · CC BY 4.0
+
 Related lesson: [Steering Running Agents](https://learn.agentpatterns.ai/harness-engineering/steering-running-agents/) covers this concept in a hands-on lesson with quizzes.
 
 ## The pattern

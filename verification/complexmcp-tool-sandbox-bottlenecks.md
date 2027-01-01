@@ -20,6 +20,8 @@ maturity: emerging
 
 > ComplexMCP, a 300+ tool MCP benchmark, caps top models near 55% against a 94% human baseline through three deployment-conditional failure modes.
 
+Canonical web edition: https://agentpatterns.ai/verification/complexmcp-tool-sandbox-bottlenecks/ · CC BY 4.0
+
 ## The benchmark and the gap
 
 [ComplexMCP](https://arxiv.org/abs/2605.10787v2) tests LLM agents on 47 hand-curated tasks across seven stateful application sandboxes: operating system, social, e-commerce, weather, flight, stock trading, and news. The benchmark exposes 150+ interdependent tools and another 150+ stateless APIs through the Model Context Protocol. It then perturbs the environment with seed-driven state initialization and injected API failures.

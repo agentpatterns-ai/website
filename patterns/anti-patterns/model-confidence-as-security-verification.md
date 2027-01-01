@@ -20,6 +20,8 @@ status: current
 
 > A model's confidence in its own code does not track whether the code is secure, so using it as verification ships vulnerabilities.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/model-confidence-as-security-verification/ · CC BY 4.0
+
 Using a model's own security judgment — a verbalized "this is secure," a high token probability, or just polished output — as the gate that clears code for merge is the failure mode. Confidence and actual security diverge widely, and the gap widens in real multi-file codebases. Treat confidence as a signal to prioritize human review, never as the review itself.
 
 ## When this applies

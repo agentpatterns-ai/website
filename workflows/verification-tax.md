@@ -22,6 +22,8 @@ status: current
 
 > The Verification Tax divides CI, review, security, and rework cost by generation cost, and the ratio diagnoses rather than targets.
 
+Canonical web edition: https://agentpatterns.ai/workflows/verification-tax/ · CC BY 4.0
+
 Measure it per change class, only where per-stage cost is already collected, and never as a score for a person or a team. Outside those conditions the number is an accounting artifact. Inside them it answers what the model bill cannot: whether the money spent proving an agent's change is safe buys reliability, or covers for a weak generator.
 
 ## The measurement problem

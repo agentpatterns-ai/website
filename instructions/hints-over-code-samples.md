@@ -14,6 +14,8 @@ maturity: adopted
 
 > Point agents at existing code instead of pasting samples into instructions. Hints stay current as the codebase evolves; embedded samples go stale immediately.
 
+Canonical web edition: https://agentpatterns.ai/instructions/hints-over-code-samples/ · CC BY 4.0
+
 A hint is a path reference: "follow the repository pattern in `src/repos/UserRepo.ts`." The agent reads the current file, not a frozen copy. Coding agents operate inside a live codebase — few-shot examples that work well in isolated prompts become a liability when the source of truth is already on disk.
 
 ## The problem with embedded code samples

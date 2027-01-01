@@ -14,6 +14,8 @@ maturity: established
 
 > Convert inline code examples into standalone files that CI executes on every build — catching doc rot with the same signals that catch broken code, and cutting stale-context failures in agents that retrieve docs via RAG.
 
+Canonical web edition: https://agentpatterns.ai/verification/runnable-documentation/ · CC BY 4.0
+
 Related lesson: [Golden Journeys, a hands-on lesson with quizzes](https://learn.agentpatterns.ai/verification/golden-journeys/) covers this concept.
 
 ## The mechanism

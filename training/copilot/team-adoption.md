@@ -12,6 +12,8 @@ last_reviewed: 2026-07-28
 
 > Team-scale Copilot adoption requires progressive autonomy, tiered code review, cost governance, security boundaries, shared configuration, impact measurement, and awareness of the adoption anti-patterns that stall teams.
 
+Canonical web edition: https://agentpatterns.ai/training/copilot/team-adoption/ · CC BY 4.0
+
 Scaling Copilot from an individual developer tool to a team-wide capability introduces governance decisions that don't exist at the individual level — how much autonomy to grant, how to route review effort by risk, how to manage cost, and how to prevent comprehension debt from accumulating faster than the team ships. Getting these wrong turns a productivity tool into expensive noise; getting them right produces compounding gains across the entire team.
 
 ---

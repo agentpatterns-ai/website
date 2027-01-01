@@ -19,6 +19,8 @@ maturity: emerging
 
 > Measure an autonomous issue-to-merge pipeline from forge and billing records; in one single-repository deployment, instrumentation that relied on agents or operators failed.
 
+Canonical web edition: https://agentpatterns.ai/observability/forge-derived-pipeline-measurement/ · CC BY 4.0
+
 Forge-derived pipeline measurement computes cost and autonomy for an issue-to-merge agent pipeline from records the forge and API biller keep themselves: request authorship and state, label history, commit authorship, and billed cost per key per day. Evidence comes from one deployment: one repository, one team, largely one human author, one application domain, one model vendor, and one CI platform. It covers 151 daily aggregates, and two of the authors built the pipeline they measure ([Chumchal et al., arXiv:2612.01448v1](https://arxiv.org/abs/2612.01448v1)). The authors name measurement lessons and cost structure as the transferable part, "not the absolute figures or the exact ratios".
 
 ## Deployment setup and regimes

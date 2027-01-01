@@ -19,6 +19,8 @@ maturity: emerging
 
 > A resolved task shows the agent did what the ticket asked. Whether the change also broke something the ticket never named is a separate question.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/resolved-task-as-defect-free/ · CC BY 4.0
+
 The evidence for this comes from one benchmark, and its defects already got past review in real projects. Read the numbers with both limits in mind.
 
 Foresight-SWE pairs a merged pull request with the later pull request that fixed a defect the first one introduced: 212 instances from 35 open-source repositories in 4 languages ([arXiv:2611.01181v1](https://arxiv.org/abs/2611.01181v1)). The agent gets the repository and the first task, with nothing about the later fix. The paper reports three metrics. Resolve rate counts instances where the agent passes the first PR's tests. The anticipation score is the mean fraction of the later PR's fail-to-pass tests the agent passes. The foresight resolve rate (FRR), the primary metric, counts instances where the agent passes the first PR's tests and the later PR's fail-to-pass tests.

@@ -14,6 +14,8 @@ maturity: emerging
 
 > An agent that asks a blocking question in prose can look finished while it waits. Route it through a question tool or check the message.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/detect-turns-that-end-in-a-question/ · CC BY 4.0
+
 This matters when you pick sessions by status and run more than you read. If you read every reply, you already see the question. The VS Code 1.150 release notes say agents sometimes ask a question such as "Should I also update the tests?" in plain text instead of using a question prompt. "This can make a session look finished and go unnoticed even though it still needs your response" ([VS Code 1.150](https://code.visualstudio.com/updates/v1_150)).
 
 ## Why it works

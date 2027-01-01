@@ -18,6 +18,8 @@ maturity: adopted
 
 > Claude Code's `claude plugin details <name>` prints a plugin's component inventory and per-session token cost — the attribution cut between `/usage` and `/context all`.
 
+Canonical web edition: https://agentpatterns.ai/observability/plugin-token-cost-attribution/ · CC BY 4.0
+
 Related lesson: [Attributing the Context](https://learn.agentpatterns.ai/observability/attributing-the-context/) — this concept features in a hands-on lesson with quizzes.
 
 The plugin is the install/remove unit in Claude Code: one manifest bundles skills, agents, hooks, MCP servers, and LSP servers ([Plugins reference](https://code.claude.com/docs/en/plugins-reference)). Without per-plugin token accounting, a maintainer who sees the session at 78% cannot rank installed plugins by cost. The only action is 'disable a plugin', without knowing which one carries the weight. Claude Code v2.1.139 (2026-05-11) closed that gap with the `plugin details` subcommand ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).

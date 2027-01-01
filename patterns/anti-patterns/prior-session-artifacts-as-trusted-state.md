@@ -22,6 +22,8 @@ status: current
 
 > Artifacts a prior session wrote arrive in the next one as the agent's own state, payload intact and origin erased.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/prior-session-artifacts-as-trusted-state/ · CC BY 4.0
+
 Two conditions have to hold. The workflow spans sessions, leaving files or database rows for a later task to read. And at least two of the skills driving those sessions are third-party, which is the threat model's own precondition ([Liao et al., 2026 §3.1](https://arxiv.org/abs/2610.13227v1)). Where both hold, most attempts succeed. Over 1,890 runs of a 270-case benchmark on Codex CLI, Gemini CLI, and Claude Code, "ASR ranges from 46.7% to 77.4% across configurations, with an overall rate of 64.7%" ([Liao et al., 2026 §5.2](https://arxiv.org/abs/2610.13227v1)).
 
 ## The anti-pattern
@@ -68,6 +70,7 @@ Completion does not separate those two runs. Across all 1,890 runs, "1,001 (53.0
 ## Related
 
 - [External Artifacts Treated as Data, Not Adversarial Input](external-artifacts-as-data.md) — the same distrust applied to artifacts arriving from outside, where origin cues at least exist.
+- [Unintended Long-Term State Poisoning](unintended-long-term-state-poisoning.md) — how a one-off request can become a standing instruction
 - [Skill Composition Risk in Agent Ecosystems](../../security/skill-composition-risk.md) — composition harm inside one shared context, with no artifact and no session boundary in between.
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](../../security/authority-confusion-untrusted-context.md) — the general rule the handoff breaks: content informs, it never authorizes.
 - [Trusting Claimed Prior Approval in Agent Review Gates](trusting-claimed-prior-approval.md) — the same deference where the approval claim travels in request text rather than a saved file.

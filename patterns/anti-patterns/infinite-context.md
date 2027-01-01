@@ -15,6 +15,8 @@ maturity: established
 
 > A larger context window does not produce better output — unfocused context dilutes attention and degrades performance.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/infinite-context/ · CC BY 4.0
+
 Learn it hands-on: [The Infinite Context guided lesson](https://learn.agentpatterns.ai/anti-patterns/the-infinite-context/) with quizzes.
 
 ## The pattern

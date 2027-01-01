@@ -19,6 +19,8 @@ maturity: emerging
 
 > Organizing an agent's markdown memory tree roughly halves retrieval cost on large stores and changes nothing measurable about answer quality.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/filesystem-memory-organization/ · CC BY 4.0
+
 Asking an agent to keep its markdown memory tidy buys a cheaper read, not a better answer. The first systematic study of filesystem-based memory compared organized stores against a verbatim dump, splitting the system into three roles: a management agent that files incoming content, a search agent that answers queries against the store, and an execution agent that runs tasks from retrieved skills. Organization more than halved per-query search cost on the largest store, 1.6 cents against 3.9, but "correctness has no shape that wins everywhere" ([Zhou et al., 2026](https://arxiv.org/abs/2607.26637v1)). Budget the work as a cost optimization and judge it on cost.
 
 ## When organizing pays

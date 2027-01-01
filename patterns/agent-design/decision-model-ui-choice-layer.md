@@ -16,6 +16,8 @@ maturity: emerging
 
 > A decision model can make the choices behind a generated screen, if you describe the screens in advance.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/decision-model-ui-choice-layer/ · CC BY 4.0
+
 The layer pays off when your agent draws screens you can describe in advance, such as forms or receipts ([Spencer and Motwani, Google, December 2026](https://developers.googleblog.com/using-decision-models-with-a2ui/)). You also need a fallback and labeled traffic to check thresholds. Express is the format in which the LLM writes the screen. For open-ended requests that need a screen no template covers, the A2UI guide says to keep it, or keep its fallback on ([guide](https://github.com/a2ui-project/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/docs/site/src/content/docs/guides/decision-models.mdx)).
 
 ## Which choices move

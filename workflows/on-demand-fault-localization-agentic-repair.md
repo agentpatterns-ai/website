@@ -20,6 +20,8 @@ maturity: emerging
 
 > Run the localizer when the bug report is thin on location clues, and count its tokens on the same ledger as the repair.
 
+Canonical web edition: https://agentpatterns.ai/workflows/on-demand-fault-localization-agentic-repair/ · CC BY 4.0
+
 Putting a fault-localization stage in front of a repair agent that can already browse the repository does not reliably raise the fix rate. In a study of 16,248 repair trajectories covering six published FL methods, two benchmarks and three models, "the change in pass@1 across the 18 With-FL settings ranges from −4.45 to +0.40 percentage points and is negative in 17 settings" ([arXiv:2610.25826v1, §4.1.1](https://arxiv.org/abs/2610.25826v1)). The stage still earns a conditional place in the pipeline. It shortens the agent's path to the right code, and the conditions under which it pays are measurable before you invoke it.
 
 ## The mandatory preprocessing problem

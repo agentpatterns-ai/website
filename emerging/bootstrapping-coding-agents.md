@@ -19,6 +19,8 @@ maturity: emerging
 
 > A coding agent can re-implement itself from a natural language specification, reproducing the compiler bootstrap. The specification, not the implementation, is the stable artifact.
 
+Canonical web edition: https://agentpatterns.ai/emerging/bootstrapping-coding-agents/ · CC BY 4.0
+
 ## The bootstrap sequence
 
 Compiler self-hosting follows a known pattern: a compiler written in language X compiles itself. Monperrus (2026) shows the same property for coding agents ([bootstrap demonstration paper](https://arxiv.org/abs/2603.17399)):

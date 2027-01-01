@@ -17,6 +17,8 @@ maturity: established
 
 > An agent-trace data layer is purpose-built storage for agent runs: deep nesting, hours-long spans, and multi-modal payloads each break a different assumption in general backends.
 
+Canonical web edition: https://agentpatterns.ai/observability/agent-trace-data-layer/ · CC BY 4.0
+
 Related lesson: [Catching the Wasted Run](https://learn.agentpatterns.ai/observability/catching-the-wasted-run/) covers this concept in a hands-on lesson with quizzes.
 
 An agent-trace data layer is the storage and query tier that holds agent run records and serves them to debugging UIs, evaluator pipelines, and replay tools. The workload shape decides whether you reach for a purpose-built layer instead of OpenTelemetry on Postgres, Loki, or plain ClickHouse. Below the threshold, general-purpose stores work. Above it, four properties of agent traces compound to break them.

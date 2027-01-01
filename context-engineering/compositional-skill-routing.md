@@ -22,6 +22,8 @@ maturity: emerging
 
 > Decompose a query into atomic sub-tasks, retrieve one skill per sub-task, then compose the plan — earns its cost only above hundreds of skills.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/compositional-skill-routing/ · CC BY 4.0
+
 Compositional skill routing replaces single-shot tool selection with a three-stage pipeline: a task decomposer breaks the query into atomic sub-tasks, a bi-encoder retriever fetches the best-matching skill for each, and a DAG planner composes the executable plan ([Gao 2026](https://arxiv.org/abs/2606.18051)). It earns its engineering cost only at MCP-scale skill libraries; below the threshold, the simpler preload-or-rerank baselines dominate.
 
 ## When the conditions hold

@@ -19,6 +19,8 @@ maturity: adopted
 
 > CwdChanged and FileChanged hooks let the agent trigger shell-level side effects in response to directory changes and file modifications — the same trigger model that direnv and similar tools use — without requiring a prompt.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/reactive-environment-hooks/ · CC BY 4.0
+
 ## The problem
 
 You work across projects with different toolchains — Node versions, Python environments, Nix shells. With Claude Code you have two options: pre-configure the environment before the session, or prompt the agent to reload it after each directory change. Neither is reliable. Pre-configuration is fragile, and prompts are easy to forget.

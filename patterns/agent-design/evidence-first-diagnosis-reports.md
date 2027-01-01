@@ -20,6 +20,8 @@ maturity: emerging
 
 > Put retrieved log evidence above an RCA agent's root-cause verdict so engineers can check it; the cited study did not test this order.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/evidence-first-diagnosis-reports/ · CC BY 4.0
+
 An evidence-first diagnosis report puts retrieved artifacts first: log lines, time windows, and metadata the agent pulled. The root-cause claim stays below and cites its supporting evidence. Jansson and colleagues showed six practitioners reports on nightly test failures at Westermo Network Technologies. Those reports listed the root cause before the evidence. "The Evidence section was repeatedly identified as one of the most valuable parts because it directed attention to relevant logs before the proposed cause was accepted or rejected" ([Jansson et al., 2026](https://arxiv.org/abs/2609.21843v1)).
 
 ## When evidence-first reports apply

@@ -15,6 +15,8 @@ maturity: adopted
 
 > Repository bootstrapping wires agents into an existing codebase in dependency order — project instructions first, then skills, then agent definitions, commands, hooks, and CI gates.
 
+Canonical web edition: https://agentpatterns.ai/workflows/repository-bootstrap-checklist/ · CC BY 4.0
+
 Related lesson: [Snapshot and Roll Back](https://learn.agentpatterns.ai/workflows/snapshot-and-roll-back/) — this concept features in a hands-on lesson with quizzes.
 
 ## Why order matters

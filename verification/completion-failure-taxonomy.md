@@ -16,6 +16,8 @@ maturity: emerging
 
 > Not every rejected completion is a model failure. A quarter of real-world completion failures trace to integration problems — when the tool fires, what context it sends, and whether the suggestion was even needed.
 
+Canonical web edition: https://agentpatterns.ai/verification/completion-failure-taxonomy/ · CC BY 4.0
+
 ## The three failure categories
 
 Code4Me collected 600K+ real completions from 1,200+ developers across 12 languages. The researchers analyzed 8,312 failures and found three categories with stable proportions. [Source: [Izadi et al., ICSE 2024](https://arxiv.org/abs/2402.16197)]

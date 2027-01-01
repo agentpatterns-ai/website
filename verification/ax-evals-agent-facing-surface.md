@@ -18,6 +18,8 @@ maturity: emerging
 
 > An AX eval scores whether your tools, docs, and errors let an agent succeed, and attribution to that surface is the whole design problem.
 
+Canonical web edition: https://agentpatterns.ai/verification/ax-evals-agent-facing-surface/ · CC BY 4.0
+
 An AX eval puts your product's agent-facing surface under test with the model held fixed. You score the same scenarios with and without your library, extension, or docs in place, and the difference between those conditions is the result. That delta only means something if nothing else moved. Microsoft's team reports that evals built without the discipline to hold everything else still produce "confident, consistent, and unfortunately meaningless results." [Source: [Microsoft, Building AX evals that actually work](https://developer.microsoft.com/blog/building-ax-evals-that-actually-work/)]
 
 ## When an AX eval is worth building

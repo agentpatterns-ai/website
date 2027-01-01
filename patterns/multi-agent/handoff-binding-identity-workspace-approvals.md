@@ -19,6 +19,8 @@ status: current
 
 > Record who received a handoff, where it ran, and under which approval, because delivery and task status alone cannot show them.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/handoff-binding-identity-workspace-approvals/ · CC BY 4.0
+
 Handoff binding attaches four facts to every request and report passed between coding agents: which running agent took part, which request a report answers, which workspace and revision the action touched, and which approval conditions applied. Salomon and Israel traced 12 Claude Code handoffs and conclude that "a handoff cannot be judged by delivery or final task status alone" ([Who Said That?, arXiv 2612.13980v1](https://arxiv.org/abs/2612.13980v1)). The four bindings below follow their design requirements.
 
 ## The four bindings

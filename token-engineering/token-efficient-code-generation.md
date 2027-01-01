@@ -19,6 +19,8 @@ maturity: emerging
 
 > Idiomatic syntax patterns reduce generated code tokens by 18-38% while preserving correctness. Prompt-level "be concise" instructions can backfire.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/token-efficient-code-generation/ · CC BY 4.0
+
 Related lesson: [Measure Before You Optimize](https://learn.agentpatterns.ai/context-engineering/measure-before-you-optimize/) — a hands-on lesson with quizzes covers this concept.
 
 ## The problem

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A session-only allow rule keeps a "don't ask again" grant for one session, unsaved, when the rule looks secret-bearing or its file is git-tracked.
 
+Canonical web edition: https://agentpatterns.ai/security/session-only-allow-rules/ · CC BY 4.0
+
 Claude Code 2.1.323, released November 12, 2026, keeps two kinds of "don't ask again" approval off disk. The changelog entry reads: "Changed “don’t ask again” so an allow rule that looks like it holds a secret, or would be saved to a `settings.local.json` that git tracks, lasts for the session only and isn’t saved" ([changelog 2.1.323](https://code.claude.com/docs/en/changelog#2-1-323)).
 
 Two conditions trigger it, and they protect against different leaks. The secret test stops a credential reaching a plaintext file. The tracked-file test stops a personal grant reaching every clone. Neither condition reviews the rules a repository already holds.

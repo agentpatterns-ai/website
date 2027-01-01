@@ -20,6 +20,8 @@ maturity: emerging
 
 > Under knowledge-base poisoning, attack success rates span 24.4% to 81.9% across four RAG architectures with comparable clean accuracy. Architecture is a threat-model decision.
 
+Canonical web edition: https://agentpatterns.ai/security/rag-architecture-poisoning-robustness/ · CC BY 4.0
+
 Related lesson: [The Chunk That Wasn't Yours](https://learn.agentpatterns.ai/security/the-chunk-that-wasnt-yours/) covers this concept in a hands-on lesson with quizzes.
 
 ## The threat model

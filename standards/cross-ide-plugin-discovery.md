@@ -14,6 +14,8 @@ maturity: adopted
 
 > One CLI install writes plugins to a shared per-user path consuming IDEs read, which avoids repeated installs but widens supply-chain blast radius.
 
+Canonical web edition: https://agentpatterns.ai/standards/cross-ide-plugin-discovery/ · CC BY 4.0
+
 ## File-system contract
 
 Cross-IDE plugin discovery is a one-way file-system contract. The install surface (a CLI, a package manager, an MDM channel) writes [plugin manifests](plugin-packaging.md) to a well-known per-user path. Every consumer (IDE, headless agent, second IDE) reads that path on startup and on filesystem-change events. No coordination protocol runs between them — the path is the protocol.

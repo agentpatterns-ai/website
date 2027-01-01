@@ -20,6 +20,8 @@ maturity: emerging
 
 > Score-only acceptance never deletes anything, so a self-improving harness accumulates cost while its transfer stalls.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-deletion-and-cost-rules/ · CC BY 4.0
+
 Add a deletion rule and a cost rule to the acceptance step of any loop where a search, not a person, proposes harness edits. Score-only acceptance runs one way. A candidate is admitted on its measured score, and no rule ever re-examines a component the loop accepted four rounds ago.
 
 ## The three conditions

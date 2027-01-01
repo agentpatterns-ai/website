@@ -17,6 +17,8 @@ status: current
 
 > Issue artifacts are named, versioned Markdown, HTML, or link objects on a GitHub issue that a later agent session can read.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/issue-artifacts/ · CC BY 4.0
+
 Issue artifacts fit teams whose agent work runs through GitHub issues on Free, Team, or Enterprise Cloud on GitHub.com, and who accept a record on the issue rather than in the repository. The feature is generally available. The `gh issue artifact` command still calls itself a preview.
 
 ## Where it is available

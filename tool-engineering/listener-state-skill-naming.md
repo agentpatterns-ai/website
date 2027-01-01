@@ -18,6 +18,8 @@ maturity: emerging
 
 > Naming a user-invoked skill after the listener's failure state asks the agent to add the missing context, where naming the output only removes words.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/listener-state-skill-naming/ · CC BY 4.0
+
 Listener-state naming is a skill-design choice: the invocation name describes the state the reader is in, not the shape the reply should take. Matt Pocock's `/wait-what` is the worked example. You type it when an agent's message did not land, and the agent re-pitches what it just said, adding the context you were missing and using your project's vocabulary ([AI Hero, The /wait-what Skill](https://www.aihero.dev/skills-wait-what)).
 
 ## The whole skill is one sentence

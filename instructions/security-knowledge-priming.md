@@ -18,6 +18,8 @@ maturity: emerging
 
 > A brief task-relevant CWE cue in the prompt activates the model's latent security knowledge — useful as a supplement to mechanical scanners, not a replacement.
 
+Canonical web edition: https://agentpatterns.ai/instructions/security-knowledge-priming/ · CC BY 4.0
+
 !!! info "Also known as"
     SPARK Priming, Security Cue Prompting
 

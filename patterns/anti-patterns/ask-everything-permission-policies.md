@@ -22,6 +22,8 @@ status: current
 
 > Standing allow/ask/never rules blocked 20.1 points less agent overreach than per-action approval, because users chose ask for most rules.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/ask-everything-permission-policies/ · CC BY 4.0
+
 A permission policy written in advance protects only through the rules that settle something. Offer allow, ask, and never over broad consequence categories and people pick ask, which hands the decision back to the runtime prompt the policy replaced. Across 113 participants supervising a simulated 18-action day, policy blocked 39.6% of overreach against 59.6% under per-action approval, a 20.1-point gap, 95% CI [-32.1, -8.1] ([Yan, 2026](https://arxiv.org/abs/2608.27443v1)).
 
 ## Where the finding applies
@@ -61,5 +63,6 @@ Writing a standing rule asks two things at once: a preference, and a decision ab
 - [Classifier-Gated Auto-Permission for Cloud-IDE Coding Agents](../agent-design/classifier-gated-auto-permission.md) — moving the per-call decision to a classifier rather than a standing rule
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](../../security/enforced-versus-advisory-controls.md) — sorting safeguards by where they are evaluated, which is what an ask rule fails to do
 - [Human-in-the-Loop Confirmation Gates](../../security/human-in-the-loop-confirmation-gates.md) — the per-action baseline this policy shape was measured against
+- [Neither-Side-Confirms Gap](destructive-mcp-calls-neither-side-confirms.md) — what to check when a destructive MCP call runs without confirmation
 - [Managing Cognitive Load and AI Fatigue](../../human/cognitive-load-ai-fatigue.md) — the approval-fatigue mechanism in its wider form
 - [Action-Class Permission Gates Leave Task Fit and Reversibility to the Human](../agent-design/action-class-permission-gates.md) — which inputs a permission decision carries, whenever it is made

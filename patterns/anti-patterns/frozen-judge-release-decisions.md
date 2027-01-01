@@ -20,6 +20,8 @@ maturity: emerging
 
 > Three judges tracked the execution-based agent ordering at Kendall 0.71-0.79, and still drew eight judge-only upgrades that execution left inconclusive.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/frozen-judge-release-decisions/ · CC BY 4.0
+
 Holding the judge model fixed does not make a judged version comparison valid. Li tested whether a judge's verdict distribution holds across two versions once you condition on the task and on the actual outcome. The test used 20 prespecified version pairs of one coding-agent scaffold across 250 SWE-bench Verified issues. Every available judge rejected that invariance (p = 0.0001 per judge, within-dataset Holm p = 0.0003). The error does not land equally on the old and new arms, so it cannot be assumed to cancel in the difference ([arXiv:2609.34198v2](https://arxiv.org/abs/2609.34198v2)).
 
 ## When this applies

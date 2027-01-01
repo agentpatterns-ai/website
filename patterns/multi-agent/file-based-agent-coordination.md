@@ -18,6 +18,8 @@ maturity: adopted
 
 > Coordinate parallel agents using lightweight file locks in a shared repository — git's merge mechanics enforce task exclusivity without requiring a central orchestrator.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/file-based-agent-coordination/ · CC BY 4.0
+
 ## The problem with orchestrator-first design
 
 Most teams assume parallel agents need a scheduler or controller to assign tasks, detect conflicts, and prevent duplicate work. That process adds infrastructure, creates a bottleneck, and introduces another failure point. For many multi-agent setups, you already have the coordination mechanism: git.

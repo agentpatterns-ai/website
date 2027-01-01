@@ -18,6 +18,8 @@ maturity: emerging
 
 > Claude Code compacts an idle conversation just before its prompt cache expires, while the prefix is still cheap to read.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/compact-before-cache-expiry/ · CC BY 4.0
+
 Idle compaction compacts an idle conversation shortly before its prompt cache expires, so the next message reprocesses a summary instead of the full history. Claude Code 2.1.299 describes it this way: "a 200K+ token conversation left idle for about 54 minutes is compacted before its one-hour prompt cache expires, so your next message doesn't reprocess it all" ([changelog](https://code.claude.com/docs/en/changelog#2-1-299)). The saving depends on six conditions, and it trades detail for cost.
 
 ## When it fires

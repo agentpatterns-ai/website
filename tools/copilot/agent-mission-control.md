@@ -17,6 +17,8 @@ status: current
 
 > GitHub's centralized dashboard for assigning, steering, and tracking Copilot coding agent tasks across repositories.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/agent-mission-control/ · CC BY 4.0
+
 [Announced October 2025](https://github.blog/changelog/2025-10-28-a-mission-control-to-assign-steer-and-track-copilot-coding-agent-tasks/), Mission Control brings task creation, monitoring, steering, and review into one view. It shifts your workflow from managing one agent at a time in an IDE terminal to dispatching many agents across repositories and reviewing their outputs on a single page.
 
 ## Access points

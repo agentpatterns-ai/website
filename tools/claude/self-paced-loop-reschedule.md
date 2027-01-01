@@ -16,6 +16,8 @@ status: current
 
 > From Claude Code v2.1.319, a self-paced `/loop` ends on the first turn that skips a reschedule, unless `CLAUDE_CODE_LOOP_KEEPALIVE=1` restores the old fallback wakeup.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/self-paced-loop-reschedule/ · CC BY 4.0
+
 A self-paced `/loop` in Claude Code v2.1.319 or later ends as soon as a turn finishes without a `ScheduleWakeup` call. Earlier versions scheduled a fallback wakeup instead, and `CLAUDE_CODE_LOOP_KEEPALIVE=1` brings that back ([changelog 2.1.319](https://code.claude.com/docs/en/changelog#2-1-319)). The entry names self-paced loops only, which are the loops started without an interval. A loop with an interval, such as `/loop 5m`, runs as a cron job ([scheduled tasks docs](https://code.claude.com/docs/en/scheduled-tasks#run-on-a-fixed-interval)).
 
 ## The old and new end rules

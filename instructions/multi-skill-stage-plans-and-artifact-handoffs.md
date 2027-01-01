@@ -20,6 +20,8 @@ maturity: emerging
 
 > Give an agent with three or more skills stage objectives, and add named artifact handoffs at five or more skills.
 
+Canonical web edition: https://agentpatterns.ai/instructions/multi-skill-stage-plans-and-artifact-handoffs/ · CC BY 4.0
+
 A stage plan divides a multi-skill task into ordered stages, and each stage names the skills to use and the intermediate objective they must reach. An artifact handoff goes one step further: it names the file one skill saves and the next skill reads, and it tells the next skill to run only when that file exists. In one study of 41 tasks with the skill set held fixed, both beat a bare use order in all three model and harness configurations tested ([arXiv:2610.08875v2](https://arxiv.org/abs/2610.08875v2)).
 
 ## When the evidence applies

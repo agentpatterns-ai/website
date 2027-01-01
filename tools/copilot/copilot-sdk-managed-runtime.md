@@ -13,6 +13,8 @@ status: current
 
 > Embedding the Copilot SDK in a JVM service turns on one seam: the executor you hand the client.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-sdk-managed-runtime/ · CC BY 4.0
+
 The Copilot SDK's Java binding asks the host application for its threads. `CopilotClientOptions.setExecutor(...)` accepts an `Executor`, and inside a Jakarta EE container that executor has to be built from the container's `ManagedThreadFactory`, or the tool callbacks the model invokes run without CDI, JNDI, and transaction context ([Using the GitHub Copilot SDK for Java](https://github.blog/engineering/using-the-github-copilot-sdk-for-java/)). Everything else is ordinary library integration; that one choice is where a managed runtime differs from a script.
 
 ## When this applies

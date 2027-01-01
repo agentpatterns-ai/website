@@ -21,6 +21,8 @@ maturity: emerging
 
 > A subagent effort floor sets the level workers run at when nothing else names one, so fan-out stops inheriting the orchestrator's level.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/subagent-effort-floor/ · CC BY 4.0
+
 A subagent effort floor is an operator-set default for the effort level delegated agents run at. Claude Code shipped one as `CLAUDE_CODE_SUBAGENT_EFFORT` in v2.1.316 on 31 October 2026. The variable sets "the effort level subagents run at when nothing else names one, instead of inheriting the session's" ([changelog 2.1.316](https://code.claude.com/docs/en/changelog#2-1-316)). Before it, the level an operator chose for an orchestrator descended to every worker it dispatched.
 
 ## Two conditions before you set one
@@ -99,3 +101,4 @@ Check the result rather than trust it. `/tasks` lists each running subagent with
 - [Interactive Effort Sliders: Per-Turn Reasoning-Budget Controls](interactive-effort-sliders.md) — the operator's live per-turn control, where this page is a standing default
 - [Dispatch-Time Reasoning Level for Delegated Agents](dispatch-time-reasoning-level.md) — the one-shot choice at hand-off to a cloud agent
 - [Model-Directed Subagent Tiering: Lead Model Picks the Tier](model-directed-subagent-tiering.md) — the inverse surface, where the model chooses tier and effort per dispatch
+- [Claude Code Subagent Progress Summaries](../../tools/claude/subagent-progress-summary-cost.md) — which updates use tokens and how to turn them off

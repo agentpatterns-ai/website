@@ -18,6 +18,8 @@ maturity: emerging
 
 > A command permission check reads a string; the shell executes a different function of that string, and every gap between them is a bypass.
 
+Canonical web edition: https://agentpatterns.ai/security/parser-versus-shell-permission-evasion/ · CC BY 4.0
+
 Treat a command-text permission check as a heuristic pre-flight and place the control you actually rely on somewhere the shell cannot respell its input. The check matches a proposed command against rules. The shell then parses, expands, redirects, and resolves that same command through its own pipeline, and any spelling the two disagree about is a permitted execution of a denied effect. One harness shipped eight separately-numbered fixes to that disagreement across four releases between 2026-08-04 and 2026-08-14, and the record includes a revert, which is what makes this a design conclusion rather than a patching schedule.
 
 ## The conditions this conclusion depends on

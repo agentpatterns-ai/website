@@ -17,6 +17,8 @@ maturity: established
 
 > Capture team-specific patterns, style rules, and tooling requirements in AGENTS.md files throughout the codebase so every agent session inherits consistent guidance.
 
+Canonical web edition: https://agentpatterns.ai/instructions/agents-md-distributed-conventions/ · CC BY 4.0
+
 !!! info "Also known as"
     Distributed Conventions, AGENTS.md Distributed Conventions. For the complementary pattern on what to put in AGENTS.md (a pointer map, not an encyclopedia), see [AGENTS.md as Table of Contents, Not Encyclopedia](agents-md-as-table-of-contents.md).
 

@@ -20,6 +20,8 @@ status: current
 
 > A planning stage spends the execution budget, so it pays only with ceiling headroom and a planner that sees the task text.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/planning-stage-preconditions/ · CC BY 4.0
+
 Two conditions decide whether a plan-then-execute contract beats sending the agent straight at the code. The run needs token headroom above what execution alone consumes, and the planning stage needs the task's own issue text. Miss either one and the planner is a tax, because it spends from the ledger execution draws on and the run ends with a plan instead of a patch.
 
 Zhang, Xu and Chen measured both margins on 40 screened SWE-bench Verified tasks, grading every patch through the external Docker harness rather than the agent's own completion claim ([arXiv:2609.20449v1](https://arxiv.org/abs/2609.20449v1)). Planning and execution share one within-run token ledger there, so a stage that spends is a stage that displaces.

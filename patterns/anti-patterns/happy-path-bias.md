@@ -15,6 +15,8 @@ maturity: established
 
 > Happy path bias is the agent tendency to write code that handles the common case but skips error paths, edge cases, and type boundaries.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/happy-path-bias/ · CC BY 4.0
+
 Related lesson: [Trust Without Verify](https://learn.agentpatterns.ai/anti-patterns/trust-without-verify/) covers this concept in a hands-on lesson with quizzes.
 
 ## The pattern
@@ -82,26 +84,26 @@ The anti-pattern targets production-bound code. Enforce at the CI boundary, not 
 
 An agent asked to write a file parser:
 
-=== "Agent output (typical)"
+### Agent output (typical)
 
-    ```python
-    def parse_config(path: str) -> dict:
+```python
+def parse_config(path: str) -> dict:
+    with open(path) as f:
+        return json.load(f)
+```
+
+### With error paths
+
+```python
+def parse_config(path: str) -> dict:
+    try:
         with open(path) as f:
             return json.load(f)
-    ```
-
-=== "With error paths"
-
-    ```python
-    def parse_config(path: str) -> dict:
-        try:
-            with open(path) as f:
-                return json.load(f)
-        except FileNotFoundError:
-            raise ConfigError(f"Config file not found: {path}")
-        except json.JSONDecodeError as e:
-            raise ConfigError(f"Invalid JSON in {path}: {e}")
-    ```
+    except FileNotFoundError:
+        raise ConfigError(f"Config file not found: {path}")
+    except json.JSONDecodeError as e:
+        raise ConfigError(f"Invalid JSON in {path}: {e}")
+```
 
 The first version works when the file exists and contains valid JSON. The second works in production.
 

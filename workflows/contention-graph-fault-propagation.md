@@ -21,6 +21,8 @@ maturity: emerging
 
 > Track shared-file contention variance across concurrent agent pull requests to identify hub files and show reviewers which open changes overlap.
 
+Canonical web edition: https://agentpatterns.ai/workflows/contention-graph-fault-propagation/ · CC BY 4.0
+
 Use a live contention graph to spot clusters of open pull requests that touch the same files. The graph shows routes a fault could take, but the probability of a fault crossing a link remains unmeasured ([arXiv:2604.19827v2](https://arxiv.org/abs/2604.19827v2)).
 
 ## When this diagnostic applies

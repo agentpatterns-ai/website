@@ -19,6 +19,8 @@ maturity: emerging
 
 > Concentrate each harness-tuning round's evaluation budget on the validation tasks candidate harnesses disagree about, then reweight that subset score into a full-set estimate.
 
+Canonical web edition: https://agentpatterns.ai/verification/adaptive-validation-task-selection/ · CC BY 4.0
+
 Three conditions decide whether this technique saves anything. Your validation pool must be large enough that a 20% sample is still dozens of tasks. You must already have per-task outcome history, because the sampler weights each task by its historical success rate. Evaluation must also dominate the loop's cost rather than candidate generation. Miss any one of the three and you are adding an estimator to save a resource that was not scarce.
 
 Test the first two together. Pull your last few candidates' per-task results and count the tasks all of them passed or all of them failed. That count is what you pay for and get no ranking information from.

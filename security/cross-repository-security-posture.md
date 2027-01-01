@@ -17,6 +17,8 @@ maturity: adopted
 
 > One agent-introduced vulnerability is rarely confined to one repository, so a real security posture enumerates and fixes the whole class everywhere.
 
+Canonical web edition: https://agentpatterns.ai/security/cross-repository-security-posture/ · CC BY 4.0
+
 When AI coding agents write a growing share of your code, an insecure pattern a scanner flags in one repository is rarely confined to it. The agent that emitted it there tends to emit it wherever it is prompted, so point-in-time, single-repo detection understates the real blast radius — it tells you a fact, not a posture.
 
 ## A finding is not a posture

@@ -18,6 +18,8 @@ maturity: adopted
 
 > Statistical slop detectors estimate what share of a corpus is model-written; asked to judge one diff, they score formatting conventions rather than authorship.
 
+Canonical web edition: https://agentpatterns.ai/verification/slop-detection-as-review-gate/ · CC BY 4.0
+
 The published model-free signals for AI-generated content are population statistics, and their authors say so. Kobak et al. measured excess vocabulary across roughly 15 million PubMed abstracts, put a floor under 2024 LLM use at "13.5%" reaching "40% for some subcorpora", and then bounded the method directly: "Our analysis is performed on the corpus level and cannot identify individual abstracts that may have been processed by an LLM" ([arXiv:2406.07016v5](https://arxiv.org/abs/2406.07016v5)). A review gate is a per-item decision, so it asks the one question the method declines to answer.
 
 ## What the code-domain numbers show

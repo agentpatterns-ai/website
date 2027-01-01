@@ -19,6 +19,8 @@ maturity: emerging
 
 > Where a runtime version is pinned across many repositories and no attestation records it, the agent's deliverable is a sourced build-surface inventory.
 
+Canonical web edition: https://agentpatterns.ai/workflows/build-surface-inventory-runtime-cve/ · CC BY 4.0
+
 A build-surface inventory is a list of every place a runtime version gets decided in your repositories, with the file each row came from. The agent's job in a runtime CVE is to produce that list. Sourcegraph's write-up of the php2shell pair puts the asymmetry in its title, "patching PHP is easy, finding it is the hard part" ([Sourcegraph, 2026-10-21](https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part)), and the inventory is what you point the cheap half at.
 
 ## When this workflow applies

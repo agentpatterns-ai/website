@@ -18,6 +18,8 @@ maturity: emerging
 
 > The `Interrupt` hook fires when a Claude Code turn is interrupted and says whether a person, another session or the system stopped it.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/interrupt-hook-event/ · CC BY 4.0
+
 Claude Code 2.1.335 added the event, and one changelog line is its whole public contract: "Added an `Interrupt` hook event that fires when a turn is interrupted and says whether a person, another session or the system stopped it" ([Claude Code changelog, 2.1.335](https://code.claude.com/docs/en/changelog#2-1-335)). On 2026-12-03 the [hooks reference](https://code.claude.com/docs/en/hooks) had no `Interrupt` section. The input field names, the value for each source, the matcher, the timeout, and whether Claude Code reads the hook's output are all undocumented. Use the hook for fast cleanup on interrupted turns, and log its raw payload before you branch on a field.
 
 ## Where it sits among turn endings

@@ -17,6 +17,8 @@ maturity: established
 
 > Every production LLM incident is a candidate regression eval: extract the failure mode, define expected behavior, and add it to a suite that gates deploys.
 
+Canonical web edition: https://agentpatterns.ai/verification/incident-to-eval-synthesis/ · CC BY 4.0
+
 !!! note "Also known as"
     Failure-to-Eval Pipeline, Production Regression Evals. This technique feeds into [Eval-Driven Development](../workflows/eval-driven-development.md) and complements [Golden Query Pairs](golden-query-pairs-regression.md) by providing a systematic source of new eval cases.
 

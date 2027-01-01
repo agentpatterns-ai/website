@@ -17,6 +17,8 @@ maturity: adopted
 
 > Strip intermediate tool results from conversation history once they have served their purpose to keep active context lean without losing the work product.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/observation-masking/ · CC BY 4.0
+
 Learn it hands-on with [Masking the Tail](https://learn.agentpatterns.ai/context-engineering/observation-masking/), a guided lesson with quizzes.
 
 ## The problem

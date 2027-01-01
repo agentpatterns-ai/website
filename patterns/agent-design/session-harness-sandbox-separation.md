@@ -18,6 +18,8 @@ maturity: established
 
 > Split a long-running agent into three replaceable primitives — Session log, stateless Harness, provisioned Sandbox — so each scales and crash-recovers independently.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/session-harness-sandbox-separation/ · CC BY 4.0
+
 ## The three primitives
 
 A monolithic agent process couples model inference, session state, and execution environment. When any one of them churns — models shift, execution targets multiply, or a crash forces recovery — the others pay the cost. This pattern splits the process along layers whose churn rates differ by orders of magnitude ([Anthropic, 2026](https://www.anthropic.com/engineering/managed-agents)):

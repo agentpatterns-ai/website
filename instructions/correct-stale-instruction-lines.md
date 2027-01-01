@@ -20,6 +20,8 @@ status: current
 
 > Correct a stale instruction line on a step most tasks share, because deleting it leaves some agents guessing and task success hides the cost.
 
+Canonical web edition: https://agentpatterns.ai/instructions/correct-stale-instruction-lines/ · CC BY 4.0
+
 A stale line in `AGENTS.md` or `CLAUDE.md` is documentation debt: the repair is a one-line edit, and every later session that reaches the line pays again. In a controlled study of 732 Claude Code runs, a stale test command sent agents to a folder that no longer existed in 78 of 80 runs, and "with the corrected line, no run did" ([Mehtiyev et al., 2026, arXiv:2611.09802v1](https://arxiv.org/abs/2611.09802v1)). Agents still fixed the bug in nearly every run, so a success-only evaluation scores all three versions of the line the same.
 
 ## When the line matters

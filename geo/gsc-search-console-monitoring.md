@@ -18,6 +18,8 @@ maturity: established
 
 > Automate Google Search Console monitoring with GSC and Bing WMT: a scheduled API-driven report plus an on-demand pull replace manual dashboard checks.
 
+Canonical web edition: https://agentpatterns.ai/geo/gsc-search-console-monitoring/ · CC BY 4.0
+
 Learn it hands-on: [The Deterministic Baseline](https://learn.agentpatterns.ai/geo/deterministic-baseline/) — guided lesson with quizzes.
 
 ## Why automate Search Console
@@ -159,6 +161,7 @@ A GCP service account with the Search Console and Chrome UX Report APIs enabled,
 - [Continuous Triage](../workflows/continuous-triage.md) — label-based routing for automated issue handling
 - [Agent Observability in Practice](../observability/agent-observability-otel.md) — structured monitoring patterns applicable beyond GSC
 - [Measuring GEO Performance for AI Search Visibility](measuring-geo-performance.md) — the broader GEO measurement framework the GSC index-coverage and query signals feed into
+- [Exposure-Selection Split](exposure-vs-selection-geo-measurement.md) — how to distinguish page retrieval from citation in AI search
 
 ## Sources
 

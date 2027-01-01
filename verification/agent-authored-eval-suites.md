@@ -18,6 +18,8 @@ maturity: emerging
 
 > A coding agent can map your agent's surface and scaffold an eval task, but choosing what to measure and auditing the verifier stay human.
 
+Canonical web edition: https://agentpatterns.ai/verification/agent-authored-eval-suites/ · CC BY 4.0
+
 An agent-authored eval suite is an evaluation harness a coding agent builds by reading the target agent's repository and its production traces, then interviewing a human to pick which capabilities to measure. LangChain shipped this as its Eval Engineering Skill in July 2026 and reported that "interviewing the user, leads to much better eval acceptance than one-shot generation" ([Trivedy, LangChain](https://www.langchain.com/blog/towards-automating-eval-engineering)). Treat that finding as the boundary of the technique: the agent handles retrieval and scaffolding, the human decides what is worth scoring.
 
 It fits the case that [incident-to-eval synthesis](incident-to-eval-synthesis.md) does not: an agent with a repository and some traffic but no failure history to mine yet.

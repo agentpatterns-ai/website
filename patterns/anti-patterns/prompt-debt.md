@@ -18,6 +18,8 @@ maturity: emerging
 
 > Prompt debt is the compounding cost of hand-tuning natural-language prompts to patch each error, until iteration, legibility, and model portability all seize up.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/prompt-debt/ · CC BY 4.0
+
 Prompt debt is the maintenance liability that builds up when a team patches every new error by adding one more sentence to a natural-language prompt. Natural language makes a prototype effortless, but it is a lossy specification language for a durable system, and the bill arrives slowly, disguised as ordinary progress ([Drew Breunig — The Problem is Prompt Debt](https://www.dbreunig.com/2026/06/22/the-problem-is-prompt-debt.html)).
 
 ## The three symptoms

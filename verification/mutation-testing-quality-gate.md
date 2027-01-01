@@ -18,6 +18,8 @@ maturity: established
 
 > Coverage proves a line ran; mutation testing proves the suite would notice a regression. On LLM-generated tests, surviving mutants expose assertions that catch nothing.
 
+Canonical web edition: https://agentpatterns.ai/verification/mutation-testing-quality-gate/ · CC BY 4.0
+
 Coding agents now produce more tests per feature than humans, often with high coverage and zero failures on first generation. The [Test Homogenization Trap](../patterns/anti-patterns/test-homogenization-trap.md) shows why that signal is misleading: LLM-generated tests cluster around the same blind spots as the model's code, so green suites overstate correctness. VibeCheck adds a cross-tool measurement of the execution-adequacy gap in LLM-generated tests from Kiro, Antigravity, and Cursor ([VibeCheck (arXiv)](https://arxiv.org/abs/2609.05978v2)). Mutation testing forces each test to prove it would catch a regression — a behavioral claim coverage cannot make.
 
 ## Mutation testing primer

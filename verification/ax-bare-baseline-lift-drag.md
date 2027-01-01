@@ -19,6 +19,8 @@ maturity: emerging
 
 > Run the same tasks with no extensions loaded, then score every change against that baseline on quality and on task cost.
 
+Canonical web edition: https://agentpatterns.ai/verification/ax-bare-baseline-lift-drag/ · CC BY 4.0
+
 An Agent Experience figure is readable once you know three things about it: whether the run measured propensity or efficacy, what it cost beside what it scored, and the agent profile it ran on. Microsoft's Agent Experience guidance says to record all three and to compare every change against a bare baseline, "the same tasks run with no extensions, just the harness and the model" ([Mastykarz, *What is Agent Experience (AX)?*](https://developer.microsoft.com/blog/what-is-agent-experience-ax)).
 
 Read the published figures as screening results. Each comes from five runs per scenario, fewer trials than an agentic eval score needs for its measurement reliability to converge ([Mustahsan and others, arXiv:2512.06710v1](https://arxiv.org/abs/2512.06710v1)), and all of them are one vendor measuring its own technology in one harness family. The post concedes the limit: "Each result holds for the scenarios and agent profile we measured." ([Mastykarz](https://developer.microsoft.com/blog/what-is-agent-experience-ax)) So run your own tasks rather than import the numbers.

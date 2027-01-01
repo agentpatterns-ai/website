@@ -19,6 +19,8 @@ maturity: emerging
 
 > Agents declare base commit and write scope before coding; a deterministic control plane admits, constrains, or refuses each claim before any byte changes.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/pre-write-change-intent-admission/ · CC BY 4.0
+
 Pre-write change intent admission moves interference detection ahead of the write. Each parallel worker declares a versioned change intent — an exact base commit, typed resources, dependencies, and the operations it plans — and a control plane decides whether that claim can coexist with the intents already active ([Nikolaev, 2026](https://arxiv.org/abs/2607.21909)). The distinction it rests on is between an integration conflict, which you can only see after both agents have written code, and an authority conflict, which two active workers already have the moment they claim incompatible rights over the same surface.
 
 The first published evidence was a six-pair feasibility check. A 30-pair, three-seed study of 360 executions has since measured the payoff ([Claim Plane confirmatory study, 2026](https://arxiv.org/abs/2608.00947v1)): static Claim Plane raised the pair pass rate from 23.3% to 50.0% and integration success from 65.6% to 96.7%.

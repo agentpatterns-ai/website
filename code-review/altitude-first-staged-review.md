@@ -18,6 +18,8 @@ maturity: emerging
 
 > Altitude-first staged review checks a design for simplicity, YAGNI, and reuse before detail reviewers run, then repeats that check after their fixes land.
 
+Canonical web edition: https://agentpatterns.ai/code-review/altitude-first-staged-review/ · CC BY 4.0
+
 Altitude-first staged review orders the reviewer passes on a design document from high level to low. A simplicity reviewer runs first and asks whether the design needs to exist in this form. Comprehension and critic reviewers follow. The simplicity reviewer then runs again on what their fixes added, and the detailed plan review comes last. The worked example is the [Elephant-Goldfish design review](../patterns/multi-agent/elephant-goldfish-design-review.md) plugin at commit `36343a1`. Its `zoom_out` reviewer runs at stages 5 and 8 of five stages numbered 5 to 9 ([egm-review](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/skills/egm-review/SKILL.md#L263-L283)).
 
 | Stage | Reviewers | What it checks |

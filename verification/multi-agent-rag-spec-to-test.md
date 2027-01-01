@@ -18,6 +18,8 @@ maturity: emerging
 
 > A retrieval-augmented multi-agent pipeline converts test specifications to executable scripts by grounding generation in your team's existing test corpus.
 
+Canonical web edition: https://agentpatterns.ai/verification/multi-agent-rag-spec-to-test/ · CC BY 4.0
+
 ## The spec-to-test bottleneck
 
 Multi-Agent RAG for spec-to-test automation turns natural-language acceptance criteria into runnable test scripts. A retrieval-augmented pipeline — usually a planner, a generator, and a validator — does the work, grounded in your team's existing test corpus. It closes the gap where teams write specs faster than they implement them as tests.

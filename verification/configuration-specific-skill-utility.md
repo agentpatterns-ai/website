@@ -20,6 +20,8 @@ maturity: emerging
 
 > A skill's downstream utility is its pass-rate gain over no skill, and that gain belongs to one model and harness pair.
 
+Canonical web edition: https://agentpatterns.ai/verification/configuration-specific-skill-utility/ · CC BY 4.0
+
 Test a skill on your own model and harness when it targets a narrow or high-stakes task, when you run a weaker or non-default model, or when you change either half of the pair. A published gain is an average over many tasks and does not say whether the skill helps on yours.
 
 ## What the study found

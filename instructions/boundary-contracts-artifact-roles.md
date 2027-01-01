@@ -18,6 +18,8 @@ maturity: emerging
 
 > A boundary contract tells an agent, before it edits, which files it may change, read, must change, and must leave alone.
 
+Canonical web edition: https://agentpatterns.ai/instructions/boundary-contracts-artifact-roles/ · CC BY 4.0
+
 Context tells a coding agent which files matter. It does not tell the agent which of them it may change. A boundary contract closes that gap with four per-task lists, written before the first edit. In a pilot on one enterprise repository, strictly acceptable patches rose from 9 of 40 without the contract to 18 of 40 with it ([Eun et al., 2026](https://arxiv.org/abs/2611.01265v1)).
 
 Three conditions decide whether this pays off. The lists must be correct, because a wrong list steers the agent wrong. The agent needs a sanctioned way to say the list is wrong. And if a protected file must never change, a "do not edit" line in the prompt will not reliably hold it.

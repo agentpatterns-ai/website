@@ -17,6 +17,8 @@ status: current
 
 > When the user pastes an attacker-crafted prompt into the agent, model-layer injection classifiers see one coherent user turn — only environmental defenses catch it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/direct-prompt-injection-collaboration/ · CC BY 4.0
+
 ## The anti-pattern
 
 Most agent threat models assume the malicious instruction arrives through a tool result, a fetched page, or an MCP response — the [indirect injection](../../security/prompt-injection-threat-model.md) surface. Direct prompt injection bypasses that model. The attacker writes the prompt, the user pastes it, and the agent runs it as if the user authored it. The mitigations that work for indirect injection do not.

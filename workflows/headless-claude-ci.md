@@ -21,6 +21,8 @@ maturity: adopted
 
 > Run Claude non-interactively in CI/CD pipelines using print mode (`-p`) and cap agentic steps with `--max-turns` to keep pipelines predictable and cost-bounded.
 
+Canonical web edition: https://agentpatterns.ai/workflows/headless-claude-ci/ · CC BY 4.0
+
 Learn it hands-on: [Agents in the Pipeline](https://learn.agentpatterns.ai/workflows/agents-in-the-pipeline/) — guided lesson with quizzes.
 
 ## Print mode

@@ -20,6 +20,8 @@ status: current
 
 > Semantic-preserving prompt perturbations collapse the secure-and-functional rate of hardened code generators to 3–17%, so a "good" prompt never proves generated code is secure.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/prompt-as-security-knob/ · CC BY 4.0
+
 Treating prompt phrasing as a reliable security control is the failure mode. Across independent benchmarks, swapping a word or paraphrasing a sentence while keeping the same intent flips generated code from a passing security verdict to a vulnerable one. This happens even on systems hardened to generate secure code. So assume the prompt never carries security on its own, and verify the output independently on every path that ships.
 
 ## When this applies

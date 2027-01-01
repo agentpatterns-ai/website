@@ -19,6 +19,8 @@ maturity: emerging
 
 > Positional response parsing reads a model reply by index, such as `content[0].text`, and breaks when a reasoning model puts a thinking block first.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/positional-response-parsing/ · CC BY 4.0
+
 ## The pattern
 
 Positional response parsing is reading the model's text from a fixed index in the response, usually `response.content[0].text`. The Messages API returns `content` as an ordered list of typed blocks, and thinking blocks come before the text they lead to ([Anthropic, Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking)). The API documents block types. It does not document block positions.

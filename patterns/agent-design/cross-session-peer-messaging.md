@@ -19,6 +19,8 @@ status: current
 
 > Two independently steered agent sessions exchange plain-text messages through per-session inboxes, and the receiving inbox gates delivery on permission posture rather than peer identity.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cross-session-peer-messaging/ · CC BY 4.0
+
 Reach for a peer inbox when two sessions you steer yourself need a fact mid-run and no shared file, queue, or sub-agent gets it there in time. Claude Code v2.1.224 ships the channel: `SendMessage` writes plain text into another session's inbox, and `ListAgents` discovers which sessions are reachable ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The receiver decides what happens next, not the sender.
 
 ## What has to be true first

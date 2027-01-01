@@ -20,6 +20,8 @@ maturity: emerging
 
 > After a timeout, what you may safely do next follows from the provider's contract and the evidence of its effects, not the missing return value.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/evidence-guided-recovery-ambiguous-outcomes/ · CC BY 4.0
+
 A timeout tells you a response is missing. It does not tell you whether the write failed, committed, or is still in flight. Where no valid key already covers the operation, recovery starts by listing the states the public evidence still permits, then refusing every next action that is unsafe in any one of them. The grounding predates agents, in Birrell and Nelson's RPC failure semantics and the end-to-end argument: "These foundations explain why an HTTP error alone is not a negative effect certificate" ([Zhu et al., arXiv:2610.41453v1](https://arxiv.org/abs/2610.41453v1)).
 
 ## The conditions that make this worth building

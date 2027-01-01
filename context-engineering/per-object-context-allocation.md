@@ -21,6 +21,8 @@ maturity: emerging
 
 > Allocate context to canonical code objects, not to retrieved fragments, so repeated views of one function stop displacing the dependencies a task needs.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/per-object-context-allocation/ · CC BY 4.0
+
 Per-object context allocation assigns the token budget to canonical code objects rather than to retrieved fragments. A repository index can return a function's signature, body, call site, and test fragment as four separate results. Fragment-level allocation lets that one function claim four positions in the model input; object-level allocation gives it one, then caps how many tokens that position may spend.
 
 ## When this applies

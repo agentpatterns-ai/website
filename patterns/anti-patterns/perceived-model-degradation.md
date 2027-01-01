@@ -19,6 +19,8 @@ maturity: established
 
 > Perceived model degradation is the "the model got dumber" complaint after a release, when teams cannot tell whether quality actually dropped.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/perceived-model-degradation/ · CC BY 4.0
+
 Related lesson: [The Kitchen Sink Session](https://learn.agentpatterns.ai/anti-patterns/the-kitchen-sink-session/) walks through this concept in a hands-on lesson with quizzes.
 
 ## The pattern
@@ -118,6 +120,7 @@ When the team suspects degradation, they run the eval suite against the pinned v
 ## Related
 
 - [Golden Query Pairs as Continuous Regression Tests](../../verification/golden-query-pairs-regression.md)
+- [Positional Response Parsing](positional-response-parsing.md) — what to check when a model upgrade changes the first response block
 - [Eval-Driven Development](../../workflows/eval-driven-development.md)
 - [Trust Without Verify](trust-without-verify.md)
 - [Demo-to-Production Gap](demo-to-production-gap.md)

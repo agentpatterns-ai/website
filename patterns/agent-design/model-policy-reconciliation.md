@@ -18,6 +18,8 @@ maturity: emerging
 
 > Model policy reconciliation drives a model allow list from a checked-in file, and only the live delegation mode decides where a deny can sit.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/model-policy-reconciliation/ · CC BY 4.0
+
 GitHub's Copilot model policy API turns the model allow list into a file you can diff and approve. GET and PATCH endpoints reached general availability on October 19, 2026: "You can now use the REST API to retrieve and update Copilot model policies for enterprises, enterprise teams, agent apps, and organizations" ([GitHub Changelog 2026-10-19](https://github.blog/changelog/2026-10-19-copilot-model-policy-api-for-enterprise-orgs-and-teams)). The two delegation targets are modes rather than tiers: "Enterprise policies can delegate model control to organizations in organization mode, or to teams and apps in enterprise teams mode."
 
 ## When this applies

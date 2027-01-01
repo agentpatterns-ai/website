@@ -1,6 +1,6 @@
 ---
 title: "Claude Code --bare Flag"
-description: "The --bare flag strips Claude Code down to its core tools and skips all local configuration discovery, making scripted calls reproducible across every machine."
+description: "--bare speeds up scripted calls by skipping hooks and automatic context discovery. Claude Code still reads settings files and applies permission rules."
 aliases:
   - "claude bare mode"
   - "claude --bare flag"
@@ -11,44 +11,47 @@ tags:
   - github-actions
   - automation
 applies_to: "claude-code@2.x"
-last_reviewed: 2026-05-27
+last_reviewed: 2027-01-01
 status: current
 ---
+
 # Claude Code `--bare` Flag
 
-> Skip all local configuration discovery for deterministic, faster scripted calls.
+> Use `--bare` to skip hooks and automatic context discovery. [Settings and permission rules](https://code.claude.com/docs/en/headless) still apply.
 
-Added in [v2.1.81 (March 20, 2026)](https://code.claude.com/docs/en/changelog), `--bare` is the recommended mode for all scripted and SDK uses of Claude Code. Anthropic has stated it will become the default for `-p` in a future release ([headless docs](https://code.claude.com/docs/en/headless)).
+Canonical web edition: https://agentpatterns.ai/tools/claude/bare-mode/ · CC BY 4.0
+
+Anthropic added `--bare` in [v2.1.81 on March 20, 2026](https://code.claude.com/docs/en/changelog). It [recommends the flag](https://code.claude.com/docs/en/headless) for scripts and SDK calls that can run without hooks. Anthropic plans to make bare mode the default for `-p` in a future release.
 
 ## What `--bare` skips
 
-Without `--bare`, `claude -p` loads the same context as an interactive session: hooks from `~/.claude`, MCP servers from `.mcp.json`, CLAUDE.md files, skills, plugins, and auto-memory. On a developer's machine this is useful. In CI it is a liability: a teammate's local hook or an MCP server in the repo can change behavior between runs.
+By default, [`claude -p` discovers user and project context](https://code.claude.com/docs/en/headless) much like an interactive session. In CI, it can run project hooks and [connect to `.mcp.json` servers without asking for approval](https://code.claude.com/docs/en/permissions).
 
-`--bare` skips all of that ([CLI reference](https://code.claude.com/docs/en/cli-reference)):
+In bare mode, Claude Code still reads settings files and applies their [permission rules](https://code.claude.com/docs/en/headless). The project's [`env` block and helpers such as `awsAuthRefresh`](https://code.claude.com/docs/en/permissions) still apply.
 
 | Skipped | Why it matters |
 |---------|---------------|
-| Hooks (`~/.claude`, project) | Local hooks don't contaminate CI runs |
-| MCP servers | `.mcp.json` entries don't connect |
-| Skills and plugins | No skill-walk on startup |
-| Auto-memory | No `~/.claude/memory` reads |
+| Hooks (`~/.claude`, project) | [User and project hooks](https://code.claude.com/docs/en/headless) stay off |
+| Automatic MCP connections | Claude skips [servers in `.mcp.json`](https://code.claude.com/docs/en/headless) |
+| [Skill discovery](https://code.claude.com/docs/en/changelog) and [plugin sync](https://code.claude.com/docs/en/plugins/loading) | For each directory you pass with [`--add-dir`](https://code.claude.com/docs/en/cli-reference), Claude loads skills from `.claude/skills/`. It skips that directory's `.claude/commands/` and `.claude/agents/`. |
+| [Auto memory](https://code.claude.com/docs/en/memory) | Claude skips auto memory. Its [default directory](https://code.claude.com/docs/en/claude-directory) is `~/.claude/projects/<project>/memory/`. |
 | CLAUDE.md discovery | Project instructions don't load automatically |
 
-Claude keeps Bash, file read, and file edit tools. You must pass everything else explicitly.
+Claude keeps [Bash, file read, and file edit tools](https://code.claude.com/docs/en/headless). [Settings files](https://code.claude.com/docs/en/cli-reference) can supply values you omit on the command line.
 
 ## Authentication
 
-Bare mode skips OAuth and keychain reads. You must supply authentication from one of ([headless docs](https://code.claude.com/docs/en/headless)):
+Bare mode [disables OAuth and keychain authentication](https://code.claude.com/docs/en/changelog). Use one of these [authentication methods](https://code.claude.com/docs/en/headless).
 
 - `ANTHROPIC_API_KEY` environment variable
 - An `apiKeyHelper` in the JSON passed to `--settings`
 - Provider credentials for Bedrock, Vertex, or Foundry (standard provider auth applies)
 
-This prevents accidental OAuth token use in CI. That is a common failure mode when `--bare` is absent and Claude silently uses a developer's keychain auth.
+Bare mode [ignores your saved login and `CLAUDE_CODE_OAUTH_TOKEN`](https://code.claude.com/docs/en/headless).
 
 ## Adding context back selectively
 
-Because `--bare` skips everything, you load only what the task needs ([headless docs](https://code.claude.com/docs/en/headless)):
+Use [these flags](https://code.claude.com/docs/en/headless) to add context alongside your [existing settings](https://code.claude.com/docs/en/cli-reference).
 
 | To add | Flag |
 |--------|------|
@@ -60,17 +63,21 @@ Because `--bare` skips everything, you load only what the task needs ([headless 
 
 ## Performance
 
-`--bare -p` is about 14% faster to the first API request than standard `-p` ([changelog](https://code.claude.com/docs/en/changelog)). For CI pipelines that run Claude on every push or PR, this adds up across many invocations. `--bare` also sets the `CLAUDE_CODE_SIMPLE` environment variable ([CLI reference](https://code.claude.com/docs/en/cli-reference)), which downstream scripts can read to detect bare-mode context.
+The [v2.1.83 changelog](https://code.claude.com/docs/en/changelog) reports that `--bare -p` reached the API request about 14% faster. It gives no comparison with standard `-p`. Measure both commands in your pipeline.
+
+[`--bare` sets `CLAUDE_CODE_SIMPLE`](https://code.claude.com/docs/en/cli-reference). You can also set [`CLAUDE_CODE_SIMPLE=1`](https://code.claude.com/docs/en/env-vars) to enable bare mode.
 
 ## When this backfires
 
-`--bare` is deliberately blunt. It strips everything and asks you to add back what you need. That is the right default for reproducible scripts, but the wrong default in these cases:
+You can [add some context with flags](https://code.claude.com/docs/en/headless). Hooks stay off, even if you [pass them with `--settings`](https://code.claude.com/docs/en/best-practices).
 
-- CI is meant to mirror the repo's configured environment. If your team relies on a checked-in `.mcp.json`, project hooks in `.claude/`, or repo-scoped skills for the CI task itself, `--bare` will silently skip them. You must re-add each one with `--mcp-config`, `--settings`, and `--plugin-dir`, and keep those flags in sync with the project config.
-- The task depends on CLAUDE.md context. Project CLAUDE.md files often encode repo conventions such as naming, test commands, and style rules. A bare run has none of that and will happily violate them. If you need that context, re-inject it with `--append-system-prompt-file`.
-- You already use `ANTHROPIC_API_KEY` and a locked-down `settings.json`. If your non-bare `-p` runs are already deterministic — no local hooks, no auto-memory, explicit API key — `--bare` mostly adds flag noise for the 14% startup saving. Measure before adopting it.
+- If CI needs project hooks, omit `--bare`. [Plugin hooks and Agent SDK hook callbacks](https://code.claude.com/docs/en/headless) also stay off in bare mode. Claude skips `.mcp.json` and automatic skill discovery. Use [`--mcp-config` for servers and `--plugin-dir` for a plugin](https://code.claude.com/docs/en/headless). For skills, pass [`--add-dir`](https://code.claude.com/docs/en/cli-reference) to load another directory's `.claude/skills/`.
+- In bare mode, Claude [skips CLAUDE.md by default](https://code.claude.com/docs/en/glossary). If your task depends on naming rules or test commands in [CLAUDE.md](https://code.claude.com/docs/en/memory), pass the file with [`--append-system-prompt-file`](https://code.claude.com/docs/en/cli-reference).
+- If you already use `ANTHROPIC_API_KEY` and a locked-down `settings.json`, measure startup time with and without `--bare` before changing your script.
 
 ## Example
+
+This [GitHub Actions](https://code.claude.com/docs/en/github-actions) example assumes the runner has [`claude`](https://code.claude.com/docs/en/setup) and `jq` on its path. The checkout must include `origin/main`.
 
 ```yaml
 name: security-review
@@ -93,20 +100,22 @@ jobs:
         run: |
           git diff origin/main --name-only | \
             claude --bare -p "Review the listed files for security issues. Output findings as a markdown list." \
-              --allowedTools "Read" \
+              --tools "Read" --allowedTools "Read" \
               --max-turns 5 \
               --output-format json | jq -r '.result'
 ```
 
-`--bare` keeps the run isolated. `--allowedTools "Read"` restricts Claude to reading files only. `--max-turns 5` caps the agentic loop. The result is a reproducible review step that behaves identically on every machine.
+[`--bare` skips project hooks and automatic MCP connections](https://code.claude.com/docs/en/headless). [Project settings](https://code.claude.com/docs/en/permissions) can still affect the review.
+
+[`--tools "Read"`](https://code.claude.com/docs/en/cli-reference) limits the built-in tools to Read. It does not filter MCP tools. [`--allowedTools "Read"`](https://code.claude.com/docs/en/headless) pre-approves eligible reads. [`--max-turns 5`](https://code.claude.com/docs/en/cli-reference) caps the run at five turns.
 
 ## Key Takeaways
 
-- `--bare` skips hooks, MCP servers, skills, plugins, auto-memory, and CLAUDE.md — only flags you pass take effect
+- [Bare mode](https://code.claude.com/docs/en/glossary) skips hooks, custom commands, subagents, automatic MCP connections, auto memory, and CLAUDE.md discovery. [Settings and permission rules](https://code.claude.com/docs/en/headless) still apply. Skills from [`--add-dir`](https://code.claude.com/docs/en/cli-reference) can still load.
 - Authentication requires `ANTHROPIC_API_KEY` or equivalent; OAuth and keychain are disabled
-- `--bare -p` is ~14% faster to first API request than standard `-p`
-- Use `--settings`, `--mcp-config`, and other flags to selectively add back what the task needs
-- `--bare` is the recommended mode for scripted calls and will become the default for `-p`
+- Compare `--bare -p` with standard `-p` locally. The [v2.1.83 changelog](https://code.claude.com/docs/en/changelog) reports that `--bare -p` reached the API request about 14% faster but gives no comparison with standard `-p`.
+- Use [`--settings` for settings and `--mcp-config` for MCP servers](https://code.claude.com/docs/en/headless). Neither [settings](https://code.claude.com/docs/en/best-practices) nor a plugin can turn hooks back on in bare mode.
+- [Anthropic recommends `--bare`](https://code.claude.com/docs/en/headless) for scripted calls that need no hooks. It plans to make bare mode the default for `-p` in a future release.
 
 ## Related
 

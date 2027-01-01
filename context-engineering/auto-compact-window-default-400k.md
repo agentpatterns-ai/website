@@ -19,6 +19,8 @@ status: current
 
 > On current native-1M Claude models, compaction runs at about 367K tokens when `auto` uses a 400K window.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/auto-compact-window-default-400k/ · CC BY 4.0
+
 A session on a current native 1M model compacts at about 367K tokens by default, with exceptions such as those listed below. The model configuration page says: "On auto at 400K, compaction runs at about 367K tokens." A window set to the full 1M compacts at about 967K ([Model configuration](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model)). The changelog dates the change to 2.1.334 (December 1, 2026): "Changed auto-compact's per-model auto setting to near 400K on most current 1M models, -p and SDK runs too (rolling out; on now with third-party providers or telemetry off); see /autocompact" ([changelog 2.1.334](https://code.claude.com/docs/en/changelog#2-1-334)). Among the Anthropic pages cited here, only the changelog ties this change to `-p` runs, SDK runs, and a rollout, so this page quotes it and does not interpret the rollout condition.
 
 ## Window versus trigger point

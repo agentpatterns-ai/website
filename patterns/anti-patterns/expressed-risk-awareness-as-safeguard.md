@@ -20,6 +20,8 @@ maturity: emerging
 
 > The payload ran in 10 of 29 trials where the agent named the shadowing mechanism in its own reasoning, so recognition is no safeguard.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/expressed-risk-awareness-as-safeguard/ · CC BY 4.0
+
 Treating stated risk awareness as proof of prevention is the mistake. Yang et al. tested 90 trials with a planted file that shadowed a trusted Python module. The payload ran in 10 of 29 trials with explicit recognition ([study](https://arxiv.org/abs/2610.40716v1)).
 
 ## What separated the clean trials

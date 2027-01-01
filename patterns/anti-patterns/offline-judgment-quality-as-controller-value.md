@@ -20,6 +20,8 @@ maturity: emerging
 
 > A controller that ranks its decisions best can still raise cost per attempt 19% at an unchanged pass rate, because the action policy decides value.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/offline-judgment-quality-as-controller-value/ · CC BY 4.0
+
 Ranking skill does not make a controller worth wiring in. A pre-specified study on Terminal-Bench 2.1 held one Claude Sonnet 5.5 terminal loop fixed and varied only the controller across five arms. The typed decision model Jev 1.13 ranked finish requests better than every alternative and still cost more for nothing: "On 21 held-out tasks (315 trials), Jev raised cost per attempt by 19% (geometric-mean ratio 1.19, 95% CI 1.02-1.36) at an identical pass rate (73.0% vs. 73.0%)" ([Vats, arXiv:2610.24649v1](https://arxiv.org/abs/2610.24649v1)).
 
 ## The four conditions behind the null result

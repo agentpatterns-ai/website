@@ -18,6 +18,8 @@ maturity: adopted
 
 > A tool call is a single self-describing HTTP request, so any MCP server instance can answer it without shared session state.
 
+Canonical web edition: https://agentpatterns.ai/standards/stateless-mcp/ · CC BY 4.0
+
 The [2026-07-28 Model Context Protocol specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/) retired the `initialize`/`initialized` exchange and the `Mcp-Session-Id` header. Each request now carries its protocol version, client identity, and client capabilities in a `_meta` object, and names its operation in the `Mcp-Method` and `Mcp-Name` HTTP headers. The maintainers state the consequence directly: "any request can now land on any server instance behind a plain round-robin load balancer without needing shared storage."
 
 The payoff is conditional. It lands when you run more than one instance, when your tool surface is small enough that context cost is not the binding constraint, and when you do not depend on the features this revision deprecated. Outside those conditions the revision is a migration bill.

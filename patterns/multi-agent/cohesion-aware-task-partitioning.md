@@ -19,6 +19,8 @@ maturity: established
 
 > Partition coding work by dependency cohesion before fanning out — parallel speedup only pays off when cross-partition context-transfer cost stays below the parallelism gain.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/cohesion-aware-task-partitioning/ · CC BY 4.0
+
 !!! note "Also known as"
     Cohesion-aware partitioning, dependency-graph partitioning for agents. The decomposition decision upstream of [Orchestrator-Worker](orchestrator-worker.md) and [Sub-Agents Fan-Out](sub-agents-fan-out.md).
 

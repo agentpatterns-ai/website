@@ -16,6 +16,8 @@ maturity: adopted
 
 > Consistent-format customer capture freezes one heading schema across every call summary, turning prose into a dataset an agent grep-aggregates across hundreds of files in seconds.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/team-os/consistent-format-customer-capture/ · CC BY 4.0
+
 ## Why shape consistency beats content richness
 
 An agent asked "list every feature request from Q1 calls" does not read each summary end-to-end. It pattern-matches the heading hierarchy. When one summary records asks under `### Feature Requests` and the next buries them in a narrative paragraph, cross-call aggregation silently undercounts — the query returns the files that conform and skips the rest. A sparse but uniform template beats a rich but drifting one, because every query is a structural query first.

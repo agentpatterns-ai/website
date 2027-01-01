@@ -18,6 +18,8 @@ maturity: emerging
 
 > An agent flag is a hypothesis until an oracle independent of the code under test certifies it, so build the certification chain first.
 
+Canonical web edition: https://agentpatterns.ai/verification/certified-agent-test-suite-auditing/ · CC BY 4.0
+
 Auditing a test suite with a coding agent means asking the agent to generate inputs the suite accepts but should not, then proving each flagged failure genuine without consulting the suite you are auditing. The proving half is the transferable part. Without it you get a queue of unverified hypotheses, each costing a developer roughly 10 to 20 minutes of inspection ([Du et al., 2026](https://arxiv.org/abs/2601.18844v1)).
 
 ## Check the preconditions before you start

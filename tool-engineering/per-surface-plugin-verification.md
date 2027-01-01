@@ -17,6 +17,8 @@ maturity: emerging
 
 > Agent Plugins standardizes skills, MCP configuration, and hooks; verify each component and installation behavior in each client separately.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/per-surface-plugin-verification/ · CC BY 4.0
+
 Test a plugin in every client you claim to support, and read a vendor changelog as a claim rather than a result. GitHub shipped Agent Plugins 1.0 support in VS Code, Copilot CLI, and the Copilot app on 2026-08-12 ([GitHub Changelog](https://github.blog/changelog/2026-08-12-agent-plugins-1-0-in-vs-code-copilot-cli-and-the-copilot-app)). One vendor, one package format, and the documented behavior still differs on enablement, install-time trust, update timing, and which components load at all.
 
 ## Where the portable guarantee stops

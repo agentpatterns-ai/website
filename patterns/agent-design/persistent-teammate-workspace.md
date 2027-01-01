@@ -20,6 +20,8 @@ maturity: emerging
 
 > A per-teammate directory on disk carries an agent team's working state across compaction and process exit, which the transcript cannot.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/persistent-teammate-workspace/ · CC BY 4.0
+
 A persistent teammate workspace gives each member of a [Claude Code agent team](../../tools/claude/agent-teams.md) its own directory holding the skills, hooks, and scripts that define how it works, plus periodic snapshots of its working state. The [Agent Team Work Zone paper](https://arxiv.org/abs/2607.22917v2) calls these directories workstations and pairs them with a single-command team restore. The pattern is narrow: it pays only under conditions most team runs do not meet.
 
 ## What Claude Code already keeps

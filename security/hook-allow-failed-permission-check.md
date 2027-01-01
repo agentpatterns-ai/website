@@ -17,6 +17,8 @@ maturity: emerging
 
 > Since 2.1.323, Claude Code decides a tool call as if no hook had answered when its permission check errors after a PreToolUse hook allowed it.
 
+Canonical web edition: https://agentpatterns.ai/security/hook-allow-failed-permission-check/ · CC BY 4.0
+
 The change matters where a `PreToolUse` hook allows calls that your rules or permission mode would prompt for or refuse. When the tool's permission check fails with an error, Claude Code 2.1.323 (November 12, 2026) "now decides the call as if no hook had answered" ([changelog 2.1.323](https://code.claude.com/docs/en/changelog#2-1-323)).
 
 ## The two rules in 2.1.323

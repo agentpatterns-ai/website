@@ -19,6 +19,8 @@ maturity: emerging
 
 > Line-by-line debuggers were built for humans single-stepping at the keyboard. Wrapping `pdb` for an LLM agent loses the budget to step-overhead before the bug is found. A function-level interface — one frame per turn, the full lifetime trace inside it — matches debugger granularity to the agent consumer.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/function-level-debugger-interfaces/ · CC BY 4.0
+
 ## The mismatch
 
 A traditional interactive debugger exposes `step`, `next`, `print var`, `continue` — primitives sized for a human watching state evolve one statement at a time. An LLM agent driving the same interface pays a fixed per-turn cost (latency, context manipulation, output tokens) for every step. Stepping through a 200-line function is 200 turns of high-overhead, low-information interaction. The budget runs out before the agent localizes the fault, and agents fall into stepping loops that produce no patch.

@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > The discipline of designing development environments where agents succeed by default -- through legibility, mechanical enforcement, and constrained solution spaces.
 
+Canonical web edition: https://agentpatterns.ai/training/foundations/harness-engineering/ · CC BY 4.0
+
 Harness engineering is the practice of shaping the development environment -- type systems, test suites, linters, CI pipelines, repo structure, and session scaffolding -- so that agents self-correct rather than requiring manual inspection. Where [Prompt Engineering](prompt-engineering.md) covers how to instruct agents and [Context Engineering](context-engineering.md) covers how to feed them information, harness engineering covers the layer underneath both: the environment itself.
 
 The core thesis: environment design beats prompt tuning. LangChain improved Terminal Bench 2.0 scores from 52.8% to 66.5% through pure harness changes -- no model change ([LangChain](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/)). OpenAI shipped roughly one million lines of production code without manually written source in a five-month experiment; the enabler was environment design, not prompt sophistication ([InfoQ](https://www.infoq.com/news/2026/02/openai-harness-engineering-codex/)).

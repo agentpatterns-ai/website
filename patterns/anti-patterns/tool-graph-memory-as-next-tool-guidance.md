@@ -21,6 +21,8 @@ status: current
 
 > A tool transition graph can increase tool use without giving useful next-tool advice; test its suggestions separately from its keep-trying effect.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/tool-graph-memory-as-next-tool-guidance/ · CC BY 4.0
+
 ## The anti-pattern
 
 You record which tool your agent called after which, build a weighted transition graph from the successful runs, and show the agent the likely successors each turn. H-EPM's authors report that this "consistently delivers substantial inference-time gains over strong baselines across multi-turn tool-use benchmarks, reaching up to 50%+" ([Li et al., 2026](https://arxiv.org/abs/2512.07287v3)).

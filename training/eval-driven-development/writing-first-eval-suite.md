@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > Start with 20–50 tasks, clear success criteria, and a simple grader — then grow the suite as you learn what fails.
 
+Canonical web edition: https://agentpatterns.ai/training/eval-driven-development/writing-first-eval-suite/ · CC BY 4.0
+
 ---
 
 ## The Starting Point: 20 Tasks

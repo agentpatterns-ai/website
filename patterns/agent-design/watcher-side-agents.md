@@ -20,6 +20,8 @@ status: current
 
 > A watcher side agent is advisory, so it costs operator attention, and only a rule-fired trigger lets it stay silent on a clean run.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/watcher-side-agents/ · CC BY 4.0
+
 A watcher side agent runs beside the main session, reads what the main agent is doing, and writes notes to the operator. It does not do the task and it cannot change anything. Claude Code 2.1.287 shipped one on 1 October 2026 as "a built-in mod where a side agent watches your back and flags things you or Claude might miss", enabled with `/plugin enable cc-plugin-you-should-know@builtin` and limited to "first-party sessions with telemetry on" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).
 
 Three properties separate it from a review agent. It is concurrent rather than downstream. It reads the live session rather than a diff. Its output is advisory, delivered as "a note above the prompt" ([Mods overview](https://code.claude.com/docs/en/plugins/mods/overview)). That note is the watcher's entire output, so what decides whether it pays is the value of the operator's attention, not the cost of the side agent's tokens.

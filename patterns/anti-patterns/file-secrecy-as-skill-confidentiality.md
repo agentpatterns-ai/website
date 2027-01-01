@@ -20,6 +20,8 @@ maturity: emerging
 
 > Hiding a skill's files hides its text. The function stays observable in the answers the skill gives, where disclosure filters barely reach.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/file-secrecy-as-skill-confidentiality/ · CC BY 4.0
+
 This matters where three things hold at once. An outside party sends the skill task requests. The skill body carries logic the base model cannot reproduce from the public description. That logic is compact and deterministic: thresholds, table entries, composition rules, short procedures. Drop any one and file secrecy comes closer to sufficient. Internal skills, and skills whose value is a judgement no exact-match oracle scores, sit outside every result below.
 
 ## What the two standard defenses cover

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Two metrics quantify how much distilled models share non-mandatory tool-use behavior, so routing and ensemble voting stop treating correlated failure modes as independent.
 
+Canonical web edition: https://agentpatterns.ai/verification/distillation-induced-similarity-metrics/ · CC BY 4.0
+
 ## Why behavioral overlap matters
 
 Cross-vendor routing and ensembling assume vendor diversity buys behavioral diversity. Distillation breaks that assumption: a student trained on a teacher's trajectories inherits the teacher's non-mandatory preferences (when to verify after writing, which optional tools to invoke) alongside task capability. Benchmark scores measure success rate, not behavioral overlap, so the inheritance is invisible at the leaderboard layer.

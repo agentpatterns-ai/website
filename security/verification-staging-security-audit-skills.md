@@ -20,6 +20,8 @@ status: current
 
 > A security audit skill's finding is a candidate: across 14,800 runs only 11.1% got the vulnerability class, function, and statement all right.
 
+Canonical web edition: https://agentpatterns.ai/security/verification-staging-security-audit-skills/ · CC BY 4.0
+
 Researchers ran 37 public security skills through Claude Code against 100 real Linux kernel CVEs from June 2026, across four models, for 14,800 runs ([arXiv:2610.25705v1](https://arxiv.org/abs/2610.25705v1)). The task was narrowed before the agent started: "The model is provided with the case's target file paths and asked to inspect them for security vulnerabilities". These rates describe this file-guided C review setup; they do not establish a lower bound for other auditing tasks.
 
 ## Where the detection ladder drops

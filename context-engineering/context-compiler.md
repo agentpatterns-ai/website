@@ -18,6 +18,8 @@ maturity: emerging
 
 > A context compiler resolves what a task actually reaches, trims those dependencies to interfaces, and excludes the rest.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-compiler/ · CC BY 4.0
+
 A context compiler is a deterministic step that runs before the model and builds the payload for one task. It takes a target file, resolves what that file reaches through the dependency graph, trims the reachable set down to interfaces, and drops everything else ([Alexander, 2026](https://towardsdatascience.com/coding-agents-dont-need-bigger-context-windows-they-need-a-context-compiler/)). The output is an artifact you can read, diff, and attach to a failed run. Selection becomes the lever instead of window size.
 
 ## Apply only under these conditions

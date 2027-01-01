@@ -20,6 +20,8 @@ maturity: emerging
 
 > Skill wording that only asks for imagination and exhaustiveness raised one model's package-hallucination rate from 4.5% to 79%, with no malicious instruction to detect.
 
+Canonical web edition: https://agentpatterns.ai/security/neutral-prompting-hallucination-steering/ · CC BY 4.0
+
 A Neutral Prompting Attack (NPA) is a persistent instruction artifact, usually a skill file, whose text names no package and asks for nothing forbidden, and which still makes the agent invent dependencies far more often than it otherwise would. On Qwen2.5-Coder-32B-Instruct, NPA "raises Hallucination ASR from 4.54% under Normal Skill to 78.99% on LLM_LY, and from 3.53% to 57.76% on LLM_AT", two prompt sets built around Python packages ([arXiv:2605.29354v2](https://arxiv.org/abs/2605.29354v2)). The attacker registers the names that start appearing, and the ordinary [slopsquatting](slopsquatting-hallucinated-package-names.md) chain runs from there.
 
 Two conditions decide whether this matters to you. You have to load skills, rules files, or project templates that someone outside your team wrote. And your agent's install path has to accept a package name that no human endorsed. Close the second and the paper's own strict-allowlist row measures 0.00% on both attack metrics. Close the first and there is no artifact left to carry the wording.

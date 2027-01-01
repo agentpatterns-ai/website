@@ -15,6 +15,8 @@ maturity: adopted
 
 > When the reader is paired with an agent, human docs shift from exhaustive reference to mental models, design intent, and trust calibration.
 
+Canonical web edition: https://agentpatterns.ai/human/human-docs-mental-models-agent-era/ · CC BY 4.0
+
 Human-facing documentation has a distinct residual job once agents absorb the machine-readable load (AGENTS.md, `llms.txt`, structured API specs). The shift is not "write less" but "write for the resource that is now scarce" — practitioner attention spent on intent, trade-offs, and what the tool deliberately excludes. Drew Breunig sets this out in five rules drawn from rewriting the [DSPy docs](https://dspy.ai/getting-started/program-dont-prompt/) with a documentation skill ([Breunig, 2026-05-31](https://www.dbreunig.com/2026/05/31/what-do-humans-need-from-docs.html)).
 
 ## When this applies

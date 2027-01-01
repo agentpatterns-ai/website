@@ -22,6 +22,8 @@ status: current
 
 > Coordinate sleep holds, sandbox profiles, standalone Dev Containers, and worktree cleanup on remote Agent Hosts under host and harness limits.
 
+Canonical web edition: https://agentpatterns.ai/workflows/remote-agent-host-lifecycle/ · CC BY 4.0
+
 Remote agent host lifecycle management applies when you run long-lived VS Code Agent Host sessions on machines you operate, within explicit host, harness, and maturity boundaries. VS Code 1.148 (released November 25, 2026) adds four host-level controls: idle-sleep prevention (Preview), remote sandbox profiles (Experimental), standalone Dev Containers with agent handoff (Experimental), and remote worktree cleanup ([VS Code 1.148](https://code.visualstudio.com/updates/v1_148)). Three of the four are Preview or Experimental. Their boundaries differ: idle-sleep settings apply on the host rather than the client ([remote agent sessions](https://code.visualstudio.com/docs/agents/run/remote-agent-sessions)), and the Copilot terminal sandbox toggle does not configure Claude or Codex sessions ([agent sandboxing](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)).
 
 ## The remote host lifecycle problem

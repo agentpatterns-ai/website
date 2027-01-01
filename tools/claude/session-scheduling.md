@@ -16,6 +16,8 @@ status: current
 
 > Run prompts on a recurring interval or at a specific time using `/loop` and the cron tools — session-scoped, no external infrastructure required.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/session-scheduling/ · CC BY 4.0
+
 Session scheduling re-runs a prompt automatically within an active session. Use it to poll a deployment, babysit a PR, check a long build, or set a one-time reminder. Tasks live in the current conversation. `claude --resume` or `claude --continue` restores unexpired ones — recurring tasks that have not expired, and one-shots whose fire time has not passed. Exiting between turns with `Exit and stop tasks` skips that restore ([details](#inspect-and-stop-scheduled-work-in-tasks)). This needs Claude Code v2.1.72 or later. [Source: [Scheduled Tasks — Claude Code docs](https://code.claude.com/docs/en/scheduled-tasks)]
 
 ## /loop — interactive recurring prompts

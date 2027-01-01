@@ -19,6 +19,8 @@ maturity: emerging
 
 > In one agent benchmark, a callable verification tool roughly tripled how often agents checked against a reference; prompting moved it three points.
 
+Canonical web edition: https://agentpatterns.ai/verification/tool-provided-verification/ · CC BY 4.0
+
 Move a check you want an agent to perform out of its instructions and into its tool list. Wiedmann et al. varied how strongly the prompt asked a coding agent to verify its own answer, across a 432-cell configuration grid over four astrophysics and genomics tasks. That axis "only prompts the agent to check its own work, as a user would, and its effect ranks last among all five axes" ([Wiedmann et al., 2026](https://arxiv.org/abs/2610.01618v1)).
 
 The prompt levels were not timid. The weakest was no instruction at all; at the strongest, `binding`, "the agent is told not to submit unless its own verification is convincing". A judge-derived taxonomy over the run trajectories measured what that bought: across the full prompt range "the share of reference-based verification rises only from 19% to 22%, and about three quarters of runs check only the format of their answer" ([Wiedmann et al., 2026](https://arxiv.org/abs/2610.01618v1)).

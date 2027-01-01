@@ -19,6 +19,8 @@ status: current
 
 > When the action is already fixed, asking the approval field for effects, fit, and grounds helps small models state why to stop.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/approval-request-field-wording/ · CC BY 4.0
+
 An approval field is the tool parameter for the text shown beside a pending action. To its description, add: "Tell the user what will happen, whether it is what they asked for, and what it rests on." The evidence is one preprint, [SignoffBench (Ni and Zou)](https://arxiv.org/abs/2612.47438v1), with constructed scenarios and model readers as users. The gain was measured with the action already chosen, on small models. When the agent also decides whether to ask, safety did not improve.
 
 ## What shipped fields ask for

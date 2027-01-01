@@ -19,6 +19,8 @@ maturity: emerging
 
 > Derive a session's tool schemas, redirect notice, and dispatcher guard from one allowed-tool list, so no channel describes a session the others do not.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/one-allowed-tool-list-three-channels/ · CC BY 4.0
+
 TagOut is a restriction method from [Jaiswal (arXiv:2612.04470v1)](https://arxiv.org/abs/2612.04470v1). The evidence is narrow: one author, two Gemma 4 models (31B and 26B-A4B), single-turn requests, and restricted-request slices of 25 to 50 prompts. Read each rate below as a result on those conditions.
 
 ## Three channels, four failures

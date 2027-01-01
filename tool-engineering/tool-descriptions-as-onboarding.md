@@ -19,6 +19,8 @@ maturity: adopted
 
 > Write tool descriptions for an agent that has never seen the system — make implicit context, query formats, domain terminology, and resource relationships explicit.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/tool-descriptions-as-onboarding/ · CC BY 4.0
+
 Related lesson: [Schema & Description Altitude](https://learn.agentpatterns.ai/tool-engineering/schema-and-description-altitude/) — a hands-on lesson with quizzes on this concept.
 
 !!! info "Also known as"

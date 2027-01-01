@@ -18,6 +18,8 @@ maturity: emerging
 
 > An agent can reread files without finishing when they fit the context window but not below the compaction trigger.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/compaction-re-read-loop/ · CC BY 4.0
+
 In a compaction re-read loop, the agent reads the files a step needs, the harness compacts, and the summary drops one of them. Reading it again triggers another compaction that drops a different file. A preprint calls the loop a self-induced livelock when it traps even a script that stands in for the model, reads whatever is missing, and writes as soon as everything is present ([Xu et al., arXiv:2612.29384v1](https://arxiv.org/abs/2612.29384v1)).
 
 Window size alone does not show your exposure, because a harness can compact well below the window.

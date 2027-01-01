@@ -19,6 +19,8 @@ maturity: emerging
 
 > Agent merges draw a follow-up fix at 1.62 times the odds of human merges in the same repositories, and commit count predicts which.
 
+Canonical web edition: https://agentpatterns.ai/verification/post-merge-fix-signals-agent-merges/ · CC BY 4.0
+
 Keep watching an agent pull request for a week after it merges, and choose which ones by the commits it took to land. Across 891 repositories and five agents, 4.5% of merged agent pull requests drew a verified follow-up fix within 30 days ([arXiv:2609.26847v1](https://arxiv.org/abs/2609.26847v1)). The human comparison uses a narrower sample, the 2,012 agent merges that share an observation window with the human baseline, so its agent rate differs. There the rate was 3.68% against 2.34%, a Mantel-Haenszel odds ratio of 1.62 stratified over the 218 repositories where both cohorts appear (95% CI 1.10 to 2.39, p=0.015) ([arXiv:2609.26847v1](https://arxiv.org/abs/2609.26847v1)).
 
 ## Two conditions before you build anything

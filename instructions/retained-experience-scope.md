@@ -18,6 +18,8 @@ staleness_risk: true
 
 > Retained instructions reduced repeated work in two covered transfer cases; evaluate their contents, later-task scope, and extra work together.
 
+Canonical web edition: https://agentpatterns.ai/instructions/retained-experience-scope/ · CC BY 4.0
+
 A retrospective can retain a test command or a list of known failures. Both worked in covered cases in Treude and Baltes's study: a SymPy test-runner pointer reduced the targeted action from 5 of 5 sessions to 0 of 5, and an Astropy three-test list reduced it from 3 of 5 to 0 of 5. Five other informative transfer events encountered problems outside the adaptations' contents ([arXiv:2610.34938v1, section IV](https://arxiv.org/abs/2610.34938v1)).
 
 ## When this applies

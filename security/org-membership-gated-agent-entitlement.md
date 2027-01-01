@@ -18,6 +18,8 @@ maturity: established
 
 > Gate AI chat on directory-managed GitHub org membership, not seat licenses — a fail-closed device policy tying entitlement to identity, not installation.
 
+Canonical web edition: https://agentpatterns.ai/security/org-membership-gated-agent-entitlement/ · CC BY 4.0
+
 Seat licenses answer "who paid" but not "who is currently allowed to send code to a model." A user offboarded from the company keeps the installed VS Code on their device. They may also keep a personal GitHub account that still resolves a Copilot Pro seat. Org-membership-gated entitlement closes that gap by deciding chat activation on the device against directory-managed group membership.
 
 ## The `ChatApprovedAccountOrganizations` policy

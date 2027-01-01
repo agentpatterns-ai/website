@@ -17,6 +17,8 @@ maturity: adopted
 
 > CoALA splits agent actions into internal (reason, retrieve, learn) and external (ground) — the boundary surfaces cost, reversibility, and permission profiles tool lists hide.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/coala-structured-action-space/ · CC BY 4.0
+
 ## When the split pays off
 
 The boundary pays off when the agent has at least two of these: persistent long-term memory, a multi-tool harness with mixed side-effect profiles, or permission gating that separates read-only inference from consequential writes. On a one-tool ReAct loop with no long-term memory, it adds vocabulary without changing the architecture ([§5, Table 2](https://arxiv.org/html/2309.02427v3) lists no writable memory and digital grounding only for ReAct).

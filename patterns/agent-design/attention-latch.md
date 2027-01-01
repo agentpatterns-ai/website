@@ -19,6 +19,8 @@ maturity: emerging
 
 > Cumulative historical context in decoder-only Transformers can over-squash mid-task updates, leaving multi-turn agents anchored to obsolete constraints despite explicit contradictory instructions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/attention-latch/ · CC BY 4.0
+
 ## The failure mode
 
 An agent receives an instruction that contradicts an earlier one mid-session, then keeps acting on the earlier one. Shehata and Li (2026) name this the Attention Latch: the cumulative probabilistic weight of historical context overrides mid-task updates, anchoring the agent to obsolete constraints despite explicit contradictory instructions ([Shehata & Li, 2026](https://arxiv.org/abs/2604.24512)).

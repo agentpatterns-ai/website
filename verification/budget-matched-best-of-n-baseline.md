@@ -20,6 +20,8 @@ maturity: emerging
 
 > Run best-of-n sampling at the same call budget as the technique, then score both on a measure the technique does not optimize.
 
+Canonical web edition: https://agentpatterns.ai/verification/budget-matched-best-of-n-baseline/ · CC BY 4.0
+
 A technique that claims better code quality is compared with one call to the model, which has no retry and no choice among candidates. The technique spends more calls, so the comparison mixes technique with extra compute. A budget-matched baseline removes the confound. Draw n samples and keep the best one by a ranker. Set n to the technique's call-equivalent budget. A call-equivalent is one generated sample, or one feedback or reviewer turn.
 
 Kadam ran this control against the code-quality literature. A review of 628 primary studies found that "compute, variance and contamination are rarely reported". A re-evaluation then ran ten techniques on four models at equal call-equivalent budgets of four, eight or sixteen ([Kadam, arXiv:2610.38977v1](https://arxiv.org/abs/2610.38977v1)). The paper is a single-author preprint. This page rests on its abstract, its introduction, and the compute ledger in Supplementary Material S12.

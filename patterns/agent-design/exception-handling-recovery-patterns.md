@@ -14,6 +14,8 @@ maturity: established
 
 > Exception handling decides whether a failing agent recovers and continues or fails catastrophically — corrupting state, losing progress, and repeating work.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/exception-handling-recovery-patterns/ · CC BY 4.0
+
 Exception handling for coding agents is a progressive escalation — self-correct, fallback, degrade gracefully, escalate — that absorbs tool errors, model failures, and crashes without losing accumulated work.
 
 ## The progressive failure hierarchy

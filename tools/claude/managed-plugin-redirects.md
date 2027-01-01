@@ -17,6 +17,8 @@ status: current
 
 > Managed plugin redirects can move Claude Code users to your vetted copy, but secrets and the plugin's data folder stay under the old ID.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/managed-plugin-redirects/ · CC BY 4.0
+
 `pluginRedirects` is a managed setting that maps an old plugin ID, written `plugin@marketplace`, to a new one. Claude Code [added it in 2.1.352](https://code.claude.com/docs/en/changelog#2-1-352) on December 17, 2026. The changelog says "organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options". Marketplace restrictions are a separate control. The `strictKnownMarketplaces` and `blockedMarketplaces` lists cover marketplace sources, and an installed plugin from a disallowed source [stops loading](https://code.claude.com/docs/en/plugins/org#restrict-what-users-can-install).
 
 The detail on this page comes from the `pluginRedirects` comment in `sdk.d.ts`, the type file inside the [Claude Agent SDK 0.3.353 package](https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.353.tgz). The [settings reference](https://code.claude.com/docs/en/settings-reference) and the [organization plugin guide](https://code.claude.com/docs/en/plugins/org) did not mention the setting on December 19, 2026.

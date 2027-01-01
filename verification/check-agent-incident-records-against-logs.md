@@ -17,6 +17,8 @@ maturity: emerging
 
 > In one one-person startup, agent incident records were a fair guide to whether events happened; times, actors and causes needed checking.
 
+Canonical web edition: https://agentpatterns.ai/verification/check-agent-incident-records-against-logs/ · CC BY 4.0
+
 An agent incident record check compares what an agent wrote about a failure with what your systems stored while the work ran. Do it before a journal entry or retrospective changes a rule, a guard or a metric.
 
 The numbers here come from one preprint by a single author, Chadi Abi Fadel, who studied their own one-person AI services startup ([arXiv:2612.43023v1](https://arxiv.org/abs/2612.43023v1)). The author is the operator of the systems, the main human detector of their failures and the analyst. Language models extracted and coded the incidents and ran the log check. The paper does not offer its results as rates for other agents or organizations.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Before its first edit, ask a coding agent to report where it read a requirement loosely, then recheck each choice against the task text.
 
+Canonical web edition: https://agentpatterns.ai/verification/requirement-deviation-elicitation/ · CC BY 4.0
+
 On DeepSWE v1.1 (113 tasks, four runs each), the SatisFix method raised pass@1 from 44.25 to 50.22 with GPT-5.6-Luna, from 53.32 to 57.08 with DeepSeek V4 Flash, and from 42.26 to 47.79 with Qwen3.8-27B ([Wang and Zhang, 2026](https://arxiv.org/abs/2611.16289v1), Table 3). The paper writes these gains as "%". They are percentage points, and its 5.09 average covers these three models only.
 
 Limits:

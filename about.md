@@ -11,6 +11,8 @@ status: current
 
 > A practitioner's catalog of patterns and primitives for engineers building with AI coding assistants.
 
+Canonical web edition: https://agentpatterns.ai/about/ · CC BY 4.0
+
 Agent Patterns is a reference site for experienced developers who use AI coding assistants every day: Claude Code, GitHub Copilot, Cursor and the tools around them. The principles aim to work across assistants. We show the examples mainly on Claude Code and GitHub Copilot, with lighter coverage of Cursor and the OpenAI Agents SDK. Each page aims for a read of under 60 seconds and covers one concept.
 
 ## What this site is
@@ -80,4 +82,6 @@ Open an [issue](https://github.com/agentpatterns-ai/website/issues/new) on the p
 
 - [Tags](tags.md) — browse content by topic
 - [Concept Map](concepts.md) — all content grouped by theme
+- [Frameworks](frameworks/index.md) — see how Team OS and other frameworks combine individual patterns
+- [Tools](tools/index.md) — browse patterns by coding assistant
 - [Yes-Man Agent](patterns/anti-patterns/yes-man-agent.md) — example of a named anti-pattern to search for

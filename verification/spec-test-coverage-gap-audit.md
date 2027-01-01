@@ -20,6 +20,8 @@ maturity: emerging
 
 > Scoring a task specification against its test patch with two cross-provider judges flags overspecified evaluation tests for review before scores mislead.
 
+Canonical web edition: https://agentpatterns.ai/verification/spec-test-coverage-gap-audit/ · CC BY 4.0
+
 The Spec-Test Coverage Gap (STCG) measures how far a coding benchmark's evaluation tests go beyond what the task specification states ([Aggarwal and Hu, 2026, arXiv:2611.31839v1](https://arxiv.org/abs/2611.31839v1), §3.1). Use this audit on pull-request-mined benchmarks whose hidden evaluation tests (`FAIL_TO_PASS`) verify one original fix instead of every valid alternative. Treat the two-judge flags as a triage filter for human review or specification updates, and treat automated test relaxation as an upper-bound diagnostic.
 
 ## When this audit pays off

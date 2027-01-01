@@ -17,6 +17,8 @@ maturity: adopted
 
 > Agent output scales with compute and human review does not, so what your gates can truthfully check sets the quality ceiling.
 
+Canonical web edition: https://agentpatterns.ai/verification/verification-capacity-quality-ceiling/ · CC BY 4.0
+
 Once agents write most of the diff, quality becomes a capacity question rather than a taste question. Verification is the service rate over a queue whose arrivals are agent changes, the same [queueing identity that governs agent task flow](../patterns/agent-design/wip-1-littles-law-agent-throughput.md). Addy Osmani names the failure: when change volume exceeds what the tools can consume, "we end up building a queue and relying on a verification system that moves at human speed" ([Osmani, *Agentic Code Quality*](https://addyo.substack.com/p/agentic-code-quality)). Reading every diff is the service rate that responds least to added compute.
 
 ## Conditions for this framing

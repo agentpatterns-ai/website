@@ -22,6 +22,8 @@ status: current
 
 > Per-source hook registration budgets limit each source separately; Claude Code counts both skill hooks and their matcher characters within each session.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-source-hook-registration-budgets/ · CC BY 4.0
+
 A per-source budget assigns each extension source its own registration limit. Claude Code 2.1.304 introduced ceilings of 1,024 skill hooks and 16,384 matcher characters per source per session ([changelog](https://code.claude.com/docs/en/changelog#2-1-304)).
 
 The project, personal skills folder, and each plugin are separate sources. Skills within one source share its allowance. Each hook charges its matcher text separately, including hooks under the same matcher ([hook limits](https://code.claude.com/docs/en/hooks#limits-on-skill-hooks)).

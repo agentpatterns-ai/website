@@ -18,6 +18,8 @@ maturity: adopted
 
 > Internal hostnames or staging URLs leaked through CLAUDE.md or MCP configs name a target even when no credentials leak.
 
+Canonical web edition: https://agentpatterns.ai/security/internal-hostname-disclosure-agent-context/ · CC BY 4.0
+
 Internal hostname disclosure exposes a system's internal naming (hostnames, staging subdomains, or private-network identifiers such as `.local`, `.internal`, `.corp`, `staging-*`, `dev-*`, or a bastion/jump-host name) to unauthorized parties. CWE-200 groups "network status and configuration" among the categories this weakness covers ([CWE-200: Exposure of Sensitive Information to an Unauthorized Actor](https://cwe.mitre.org/data/definitions/200.html)). A hostname alone grants no access. It names where to look next, and naming the target is most of what reconnaissance is.
 
 ## How hostname leaks differ from credential leaks

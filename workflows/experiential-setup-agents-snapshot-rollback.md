@@ -19,6 +19,8 @@ maturity: established
 
 > Capture repo-setup fixes as dual-modality records, trial them under Docker snapshot rollback, verify with prosecutor-judge — only when prebuilt environments are off the table.
 
+Canonical web edition: https://agentpatterns.ai/workflows/experiential-setup-agents-snapshot-rollback/ · CC BY 4.0
+
 Learn it hands-on with the [Snapshot and Roll Back guided lesson](https://learn.agentpatterns.ai/workflows/snapshot-and-roll-back/), which includes quizzes.
 
 An experiential-learning setup pipeline is a repository-setup workflow in which the agent stores each successful repair as a portable experience record, replays candidate fixes against a snapshotted Docker state it can revert from, and verifies the outcome with two distinct reasoning roles. SetupX ([Zhou et al., 2026](https://arxiv.org/abs/2605.26186)) introduces this composition under the names XPU (experience-representation unit), experience-augmented speculative execution backed by a LIFO Docker-snapshot stack, and prosecutor-judge verification.

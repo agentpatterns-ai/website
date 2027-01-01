@@ -20,6 +20,8 @@ maturity: emerging
 
 > A coding agent's failure unfolds as a trajectory — onset, evolution, a narrow recovery window — so intervene before lock-in, not at the final error.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/failure-trajectory-recovery-window/ · CC BY 4.0
+
 A coding agent's failure is a process, not a single end-state error. It runs through three phases: an onset (the decisive wrong step), an evolution (later steps that build on that step), and a recovery window (the short span in which a correction is still possible before the run locks in). Final-outcome evaluation only sees the wreckage; the value is upstream, in the window before every action extends rather than corrects the error ([Zhao et al., 2026](https://arxiv.org/abs/2607.09510)).
 
 The condition that governs this technique: the recovery window is narrow and failure signals lag the decisive error, so the payoff comes from validating early — checking the agent's premises before it acts — and from giving any monitor the task specification, not from naive late-stage detection.

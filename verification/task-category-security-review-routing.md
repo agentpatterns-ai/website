@@ -18,6 +18,8 @@ maturity: emerging
 
 > Across one 54-sample study, generated-code security findings varied three to six times more by task category than by which tool wrote the code.
 
+Canonical web edition: https://agentpatterns.ai/verification/task-category-security-review-routing/ · CC BY 4.0
+
 Route security review of agent-generated code by what the code does, not by which assistant produced it. Two conditions decide whether that pays. Your agents work across several task categories, so there is variance to route on. And model selection stays a separate decision, graded by something other than a static analyzer — the instrument that makes the tool axis look small in the first place.
 
 ## What the measurement shows

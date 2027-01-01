@@ -12,6 +12,8 @@ maturity: emerging
 
 > A keyed, leased slot caps how many agent runs hold one shared resource at once. Overlapping writes still need their own protection.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/keyed-concurrency-slots-agent-fleets/ · CC BY 4.0
+
 Use a keyed slot when independently started runs share an account or upstream that limits work in progress. Each run asks for a slot under a key with a limit of N holders. While N hold one, the next run waits in a queue.
 
 The runtime example here is Vercel's Workflow SDK. Its `experimental_lock()` is experimental and available in `workflow` 5.11.0 and later on the Vercel, Local and Postgres Worlds ([lock API][lock]). On Vercel, a key is shared within one project and environment, and waiting runs suspend without using compute ([changelog][changelog]). Applying these workflow runs to agent fleets is this page's reading.

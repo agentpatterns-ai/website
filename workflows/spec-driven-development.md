@@ -17,6 +17,8 @@ maturity: established
 
 > Spec-driven development externalizes project intent into a Markdown specification that agents compile into code, making the spec the persistent source of truth.
 
+Canonical web edition: https://agentpatterns.ai/workflows/spec-driven-development/ · CC BY 4.0
+
 ## The problem
 
 Chat-based coding loses design decisions between sessions. Each new session starts without the prior architectural choices, naming conventions, or rejected approaches. Agents [re-derive context](../context-engineering/context-priming.md) from code that may not reflect the original intent, or they invent conventions that contradict earlier decisions.

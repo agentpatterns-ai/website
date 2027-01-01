@@ -20,6 +20,8 @@ maturity: established
 
 > Define evaluation tasks and success criteria before implementing an agent feature so that "done" has an objective definition before any code is written.
 
+Canonical web edition: https://agentpatterns.ai/workflows/eval-driven-development/ · CC BY 4.0
+
 Learn it hands-on with [Define "Done" First](https://learn.agentpatterns.ai/workflows/define-done-first/) — a guided lesson with quizzes.
 
 !!! note "Also known as"

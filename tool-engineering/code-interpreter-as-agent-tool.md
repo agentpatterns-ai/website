@@ -16,6 +16,8 @@ maturity: established
 
 > Expose a sandboxed code interpreter as a first-class tool for shape-of-data tasks — bounded through capability bridges, output caps, and explicit threat modeling.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/code-interpreter-as-agent-tool/ · CC BY 4.0
+
 A code interpreter is a small embedded runtime — typically Python or JavaScript — that the agent writes against to compose tool calls, transform structured data, and hold intermediate state outside the model context ([LangChain, 2026-05-20](https://blog.langchain.com/give-your-agents-an-interpreter/)). It is not a substitute for an OS-level sandbox, and it rules out several workload classes outright (see [when this backfires](#when-this-backfires)).
 
 ## When to add an interpreter

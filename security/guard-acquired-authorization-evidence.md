@@ -19,6 +19,8 @@ maturity: emerging
 
 > When several records decide a tool call and the agent chooses which it reads, have the guard fetch the authorization evidence itself.
 
+Canonical web edition: https://agentpatterns.ai/security/guard-acquired-authorization-evidence/ · CC BY 4.0
+
 A policy guard decides from the records it can see. If those are only the records the agent happened to read, the agent picks the facts. Have the guard query by the resource id in the proposed call, read every record that can change the decision, and withhold execution when they disagree and no superseding record settles it. The measured gap comes from one preprint's synthetic online shop. It did not recur on airline cancellations, and no source cited here tests coding agents ([Ennaji et al., arXiv:2612.45306v1](https://arxiv.org/abs/2612.45306v1)).
 
 Reading records independently of the agent is prior art. For example, ToolGuard compiles policies into guard code that receives read-only data tools ([§III-D](https://arxiv.org/abs/2612.45306v1)).

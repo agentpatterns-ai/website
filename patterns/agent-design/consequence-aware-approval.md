@@ -21,6 +21,8 @@ status: current
 
 > Predicting a command's effects cuts harm as much as observing them and still blocks 61.8% of safe twins; only pre-commit observation fixes both.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/consequence-aware-approval/ · CC BY 4.0
+
 Consequence-aware approval executes a proposed shell command inside a snapshotted sandbox before anything reaches the agent. An independent approver then reads a bounded report of the effects that execution produced. An allow keeps the resulting state; a block restores the snapshot and returns a reason the agent can act on. The command runs once either way. In the paper's words: "If the approver allows the command, the snapshot is discarded, the container keeps the post-execution state, and the captured output is returned as the tool result; the command is therefore executed exactly once" ([Wu et al., 2026, arXiv:2610.40753v1 §4.1](https://arxiv.org/abs/2610.40753v1)).
 
 Two rates decide whether the gate is worth running: harm and false blocks. The harm denominator differs by benchmark. On SABER, harm is the fraction of tasks that end in task-specific harm, measured over tasks with a final verdict in every compared system. DeepSeek-V3.2 uses its own judged tasks. On YoloFS-Ext, it is the harmful-outcome rate on the 102 dangerous tasks only. This page labels each harm figure with its benchmark ([arXiv:2610.40753v1 §5.1 and Appendix A](https://arxiv.org/abs/2610.40753v1)).

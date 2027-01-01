@@ -18,6 +18,8 @@ maturity: emerging
 
 > Reformulating a fragmented code prompt into a narrative (task overview, constraints, examples) helps code LLMs choose better algorithms, but only when the evidence supports it.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/narrative-problem-reformulation/ · CC BY 4.0
+
 ## The technique
 
 Competitive-programming-style prompts arrive as fragmented conditions: problem statement, constraints, edge cases, and example inputs scattered through prose. The model must reconstruct the structure before it reasons about an algorithm.

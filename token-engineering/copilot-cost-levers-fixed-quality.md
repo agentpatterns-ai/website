@@ -13,6 +13,8 @@ maturity: emerging
 
 > GitHub's Copilot team cut per-task token cost with four harness levers while holding task quality flat, each change verified by online experiments.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/copilot-cost-levers-fixed-quality/ · CC BY 4.0
+
 GitHub published a first-party account of how it lowers the token cost of Copilot's agentic coding work without letting task success drop ([GitHub Blog, 2026-09-02](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/)). Four levers do the work, each saving low single digits, 5.5% at most. You can copy the levers, but two conditions gate them, and they are the reason to read the post as a method rather than a result.
 
 ## The two conditions before you copy anything

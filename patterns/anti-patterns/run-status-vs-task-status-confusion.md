@@ -18,6 +18,8 @@ maturity: established
 
 > A green status on an autonomous agent run means the harness exited cleanly — not that the agent did what it was asked.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/run-status-vs-task-status-confusion/ · CC BY 4.0
+
 Run-status reports a property of the harness: the session started, the model returned, the process exited. Task-status reports a property of the work: the PR opened, the issue triaged, the migration landed. Deterministic CI collapses the two into one axis, because there the exit code is the work product. Autonomous agents break that link. A single-axis dashboard then hides every divergence as silent success.
 
 Claude Code's routines doc names the distinction: "A green status in the run list means the session started and exited without an infrastructure error. It does not mean the task in your prompt succeeded" ([Claude Code: routines](https://code.claude.com/docs/en/routines#view-and-interact-with-runs)). The suggested fix — open the run and read the transcript — does not scale across a fleet of routines.

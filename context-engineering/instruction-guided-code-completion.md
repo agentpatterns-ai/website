@@ -17,6 +17,8 @@ maturity: emerging
 
 > Functional correctness and instruction adherence are independent capabilities. A model that completes code correctly may still ignore your structural, algorithmic, and scope constraints.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/instruction-guided-code-completion/ · CC BY 4.0
+
 ## The problem
 
 Standard benchmarks measure whether generated code passes tests.

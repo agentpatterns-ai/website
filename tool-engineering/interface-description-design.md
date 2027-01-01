@@ -19,6 +19,8 @@ maturity: emerging
 
 > On multi-step chains in one study, what the agent was told about an interface moved cost more than CLI-versus-MCP did.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/interface-description-design/ · CC BY 4.0
+
 Interface description design treats what an agent reads before its first call as part of the interface. That reading can be `--help` output, a skill, a command sheet, or a Model Context Protocol (MCP) tool catalog.
 
 The evidence is one preprint on one personal-finance product. Its author built the product, has a commercial interest in it, and wrote all six tasks. The runs used Claude Haiku 5.5 and Sonnet 5.5 in Claude Code 2.1.293 with [MCP tool search](https://code.claude.com/docs/en/mcp) switched off ([Irugalbandara, arXiv:2612.25155v2](https://arxiv.org/abs/2612.25155v2)). The study measured cost under a warm shared prompt cache. Treat every ratio below as a hypothesis about your own product.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Self-managed compaction pays off only when the model compacts at all, keeps its hand-offs short, and the vendor charges dearly for cache reads.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/model-qualification-self-managed-compaction/ · CC BY 4.0
+
 Whether to replace a token threshold with model-decided compaction depends on which model you run. Across seven frontier models given the same two tools and the same paragraph of guidance, the two that managed their context well cut session cost by 16 to 58%, while another ran 20% more expensive than with no context management at all ([CTXAgent, arxiv 2610.34425v1](https://arxiv.org/abs/2610.34425v1)). Qualify the model against three measurements before you take the window out of your config.
 
 ## The three measurements

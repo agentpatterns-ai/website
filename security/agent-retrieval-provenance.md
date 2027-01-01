@@ -19,6 +19,8 @@ maturity: emerging
 
 > Recording which files an agent read before it changed code gives an auditor evidence about the process, not just the diff.
 
+Canonical web edition: https://agentpatterns.ai/security/agent-retrieval-provenance/ · CC BY 4.0
+
 Agent retrieval provenance is the captured trail of what an agent searched for, found, and read before it made a change — described by [Sourcegraph](https://sourcegraph.com/blog/compliance-first-ai-proving-agent-provenance) as "the evidence of which files an agent read, and why, before it changed anything." When the author is an agent, the diff and the approval survive, but the context that informed the change disappears when the session ends.
 
 ## When this is worth doing

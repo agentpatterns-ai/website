@@ -19,6 +19,8 @@ maturity: established
 
 > Introspective skill generation is a workflow where an analysis agent mines session transcripts and memory for recurring patterns, then generates skills or agents automatically.
 
+Canonical web edition: https://agentpatterns.ai/workflows/introspective-skill-generation/ · CC BY 4.0
+
 ## The manual bottleneck in agent improvement
 
 Most agent improvements start the same way. A human reads session transcripts, notices a recurring correction, and writes a new skill or instruction to prevent it. Rather than wait for someone to notice that every session runs lint after an edit, the agent itself can surface that pattern and scaffold the automation directly.

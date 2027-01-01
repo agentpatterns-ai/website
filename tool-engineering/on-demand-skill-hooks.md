@@ -21,6 +21,8 @@ maturity: adopted
 
 > Register `PreToolUse` hooks through a skill invocation to arm strict guardrails for a single session — without imposing that friction on every workflow.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/on-demand-skill-hooks/ · CC BY 4.0
+
 ## The problem with always-on hooks
 
 Always-on hooks in `.claude/settings.json` apply to every session, every developer, and every task. For guardrails like blocking `rm -rf` or `DROP TABLE`, that universal reach is often the right call. Stricter controls are different. A rule that blocks any write outside one directory, or blocks all destructive git commands, creates constant friction in the sessions that do not need it.

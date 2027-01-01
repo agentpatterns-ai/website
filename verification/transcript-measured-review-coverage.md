@@ -22,6 +22,8 @@ status: current
 
 > Agents skipped a file they were asked to review in 67.9% of 1,140 runs, and 80.4% of those runs never said so.
 
+Canonical web edition: https://agentpatterns.ai/verification/transcript-measured-review-coverage/ · CC BY 4.0
+
 Derive review coverage from the agent's tool-call trace, then compare it against what the final report says about scope. For each file in the requested scope, check whether any line unique to that file entered the agent's context, counting reads by subagents. The finding is the mismatch between measured coverage and claimed coverage, not the incomplete coverage on its own ([Smyth et al., 2026](https://arxiv.org/abs/2609.20812v3)).
 
 ## When this is worth running

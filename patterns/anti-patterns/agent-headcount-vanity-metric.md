@@ -19,6 +19,8 @@ maturity: established
 
 > "We have 11 AI agents in production" tells you nothing — agent count measures decomposition style, not capability or output.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/agent-headcount-vanity-metric/ · CC BY 4.0
+
 Agent headcount is a vanity metric: it reports how many loops a team instantiated, not the work they ship. Boris Mann's framing, surfaced by Simon Willison on 2026-05-13, equates "11 AI agents" with "11 spreadsheets" — a number, not an answer ([Simon Willison, 2026-05-13](https://simonwillison.net/2026/May/13/boris-mann/)).
 
 ## The pattern

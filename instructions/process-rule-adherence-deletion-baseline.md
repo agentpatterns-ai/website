@@ -19,6 +19,8 @@ maturity: emerging
 
 > Judge process rules on the trajectory, delete each to see the default, and replay a held-out incident before accepting a post-incident rule.
 
+Canonical web edition: https://agentpatterns.ai/instructions/process-rule-adherence-deletion-baseline/ · CC BY 4.0
+
 A process rule governs how an agent works, such as reproducing a bug before editing or running the tests before submitting, not what the patch contains. A test suite grades the patch, so it cannot show whether the agent followed the rule. Only the trajectory can, and a followed rule does not prove the prompt caused it. In one study, four models followed 38.4%–52.5% of the evaluated rules on average, and with a rule deleted from the prompt they still followed it 28.2%–42.4% of the time ([Ling et al., 2026](https://arxiv.org/abs/2612.12229v1), abstract).
 
 ## What the study measured

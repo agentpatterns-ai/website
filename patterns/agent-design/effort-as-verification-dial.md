@@ -20,6 +20,8 @@ status: current
 
 > Effort buys the model's own verification and edge-case testing, so a higher level pays where hidden cases decide the result.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/effort-as-verification-dial/ · CC BY 4.0
+
 An effort level is an allowance of compute the model spends checking its own work and deciding things you left unspecified. Thariq Shihipar ran the same build tasks at several levels on Opus 5.5 and read the Terminal-Bench 3.0 results for Opus 5.5 and Fable 5.1. His finding: "effort was a great way of modulating how much verification and edgecase testing Claude did and how much of its own judgement it used" ([Shihipar, claude.dev, 2026](https://claude.dev/blog/spending-your-effort/)). So the selection question is what your remaining risk is made of.
 
 ## The condition that decides it

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A source-grounded study of 70 agent-system projects reduces harness infrastructure to five design dimensions and five archetypes — a population-level lens for comparing harnesses.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-design-dimensions/ · CC BY 4.0
+
 Related lesson: [What a Harness Is](https://learn.agentpatterns.ai/harness-engineering/what-a-harness-is/) — this concept features in a hands-on lesson with quizzes.
 
 ## Why dimensions beat ad-hoc comparison

@@ -19,6 +19,8 @@ maturity: established
 
 > A prompt chain breaks a task into sequential LLM calls, each processing the last step's output, with a gate check between stages.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/prompt-chaining/ · CC BY 4.0
+
 Related lesson: [Assembling the Prompt](https://learn.agentpatterns.ai/context-engineering/assembling-the-prompt/) covers this concept in a hands-on lesson with quizzes.
 
 ## Structure

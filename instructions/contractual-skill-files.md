@@ -19,6 +19,8 @@ maturity: emerging
 
 > Structure `SKILL.md` as a fixed schema of governance fields when enterprise audit and multi-author review are the bottleneck — never as a runtime safety mechanism.
 
+Canonical web edition: https://agentpatterns.ai/instructions/contractual-skill-files/ · CC BY 4.0
+
 Contractual skill files are `SKILL.md` documents organized as a fixed schema of governance fields rather than free-form prose. The schema lets reviewers and downstream tools find intent, boundaries, and acceptance criteria without reading the whole file. In the framework's own evaluation, contractual structure beat no-skill and minimal-skill baselines on every model tested. But gains over information-rich plain skills were "small and mixed" — the framework improves checkability and maintainability rather than raw generation quality ([Liu, 2026](https://arxiv.org/abs/2605.22634)).
 
 ## When this pattern applies

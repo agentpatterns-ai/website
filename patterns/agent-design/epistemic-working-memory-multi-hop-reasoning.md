@@ -19,6 +19,8 @@ maturity: emerging
 
 > An explicit ledger of confirmed facts, ranked hypotheses, and open questions that drives the next action, so multi-hop reasoning stops degrading as context fills.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/epistemic-working-memory-multi-hop-reasoning/ · CC BY 4.0
+
 Epistemic working memory is a typed record of an agent's investigative state, updated after every tool call, that replaces the implicit state buried in a growing transcript. The SLEUTH method maintains three components and lets the highest-priority open question select the next tool call, coupling what the agent knows to what it does next ([Track, Rank, Crack — arXiv:2607.12267](https://arxiv.org/abs/2607.12267)).
 
 ## The three components

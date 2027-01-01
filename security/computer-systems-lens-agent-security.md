@@ -19,6 +19,8 @@ maturity: emerging
 
 > Model an always-on agent as a computer system so classical OS protections cover the cross-component failures that model-response benchmarks miss.
 
+Canonical web edition: https://agentpatterns.ai/security/computer-systems-lens-agent-security/ · CC BY 4.0
+
 An always-on coding agent is an agentic computer system, and its security should be reasoned about the way operating-system security is. The gateway runtime mediates resources, loads extensions, and holds persistent state, so it plays the role of an OS. Skills behave like user-installed applications, and Plugins behave like loadable extensions that run in-process with full runtime privilege. Framing the agent this way relocates the security question from "did the model refuse?" to "what protects each component boundary?" — which is where the consequential failures actually live ([Niu et al., 2026](https://arxiv.org/abs/2606.30755)).
 
 ## Map the agent onto OS components

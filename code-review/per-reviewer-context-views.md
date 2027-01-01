@@ -19,6 +19,8 @@ maturity: emerging
 
 > A context builder gives each specialized review agent a view scoped to its own dimension, built from repository structure rather than the diff alone.
 
+Canonical web edition: https://agentpatterns.ai/code-review/per-reviewer-context-views/ · CC BY 4.0
+
 Most multi-agent review designs split the reviewers but share one context, so every agent gets the same diff. The per-reviewer arrangement puts a context builder in front of the agents. It collects the diff, the changed files, repository metadata, and structural relationships from a dependency index. Each reviewer then gets its own context prompt carrying only the slice it needs. A deployment at Ericsson built its reviewers this way. The developers who wrote the code confirmed 197 of 206 findings correct, an accuracy the authors report as approximately 96% ([arXiv:2609.15877v1](https://arxiv.org/abs/2609.15877v1)).
 
 ## When it applies

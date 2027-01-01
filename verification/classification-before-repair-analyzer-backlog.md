@@ -18,6 +18,8 @@ maturity: emerging
 
 > On an analyzer backlog an agent's costly mistake is deciding a finding is real, not writing the patch.
 
+Canonical web edition: https://agentpatterns.ai/verification/classification-before-repair-analyzer-backlog/ · CC BY 4.0
+
 Split the queue before you assign it. A backlog finding has three correct outcomes — a code change, a suppression, or a rule change — and an agent picks between the first two on its own, with no oracle to check it. The patch itself is the cheap half, because the analyzer that raised the finding can be re-run against any tree state.
 
 ## When this applies

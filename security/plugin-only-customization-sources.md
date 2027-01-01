@@ -17,6 +17,8 @@ maturity: emerging
 
 > Copilot's plugin-only setting blocks standalone customizations in the categories an administrator selects, so those come only from plugins or managed settings.
 
+Canonical web edition: https://agentpatterns.ai/security/plugin-only-customization-sources/ · CC BY 4.0
+
 Plugin-only customization is an enterprise-managed Copilot setting that controls where a customization may come from. GitHub added it on 16 November 2026: administrators "can now require selected GitHub Copilot customizations to come from plugins or managed settings, rather than standalone user or project configuration" ([GitHub Changelog](https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from)). Three conditions decide whether it limits customizations to sources the administrator controls:
 
 - A marketplace allowlist sits beside it. "Plugin-only does not mean enterprise-managed plugins only, and it isn't a marketplace allowlist. Pair it with `strictKnownMarketplaces` to restrict eligible marketplace sources" ([Changelog](https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from)).

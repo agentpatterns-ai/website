@@ -20,6 +20,8 @@ status: current
 
 > A hook that rewrites tool input to cover a harness bug starts changing correct commands when the harness changes the path it covered.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/stale-input-rewriting-workaround-hooks/ · CC BY 4.0
+
 This applies to a `PreToolUse` hook that returns `updatedInput` to compensate for a fault in the harness. The documented case is Claude Code on Windows with Git Bash, where the tracker reports that "`n` backslashes arrive as `ceil(n/2)`" ([anthropics/claude-code#85856](https://github.com/anthropics/claude-code/issues/85856)). One commenter posted a hook that doubles each backslash run that is followed by a character other than a double quote, in commands that contain a space, a tab, or a double quote, and warned: "It has to be removed once this is fixed, or backslashes will double." ([comment, 2026-11-29](https://github.com/anthropics/claude-code/issues/85856#issuecomment-7262970945)). The risk applies to installs past the change and to hooks that rewrite.
 
 ## What the changelog says

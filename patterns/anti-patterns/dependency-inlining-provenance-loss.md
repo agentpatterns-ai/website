@@ -19,6 +19,8 @@ maturity: adopted
 
 > Reimplementing a library inline drops the manifest entry that SBOM, license, and CVE tooling key on, so the code's provenance and obligations vanish.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/dependency-inlining-provenance-loss/ · CC BY 4.0
+
 Supply-chain tooling reads the package manifest. When an AI agent reimplements a library function inline instead of adding the dependency, the manifest entry disappears — and with it the license record, the CVE feed, and the Dependabot updates that entry carried. The functionality stays; its provenance does not.
 
 ## What it looks like

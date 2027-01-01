@@ -20,6 +20,8 @@ maturity: emerging
 
 > Generate candidates cheaply, rank with a cheap signal, then spend the expensive verifier only on top-ranked candidates — used when verification dominates per-sample cost.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/adaptive-generate-rank-verify/ · CC BY 4.0
+
 Adaptive Generate-Rank-Verify is a cost-sensitive search policy that runs at inference time. A generator emits N candidates. A cheap reward model scores each one. An expensive verifier then runs only on the top-ranked tail, following a progressive schedule. The verifier might be hidden-test execution, an LLM judge, or an external API check. The pattern applies when a single verifier call costs an order of magnitude more than a single generation, and when the cheap score is monotonically related to verifier-pass probability ([Dughmi et al., 2026](https://arxiv.org/abs/2605.17609)).
 
 ## When it applies

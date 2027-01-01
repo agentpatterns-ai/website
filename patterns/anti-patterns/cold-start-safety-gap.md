@@ -19,6 +19,8 @@ maturity: established
 
 > Tool-calling LLM agents refuse unsafe requests 9–52% less often at session start than after a warm-up of benign tasks; uniform-safety assumptions miss the gap.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cold-start-safety-gap/ · CC BY 4.0
+
 ## The anti-pattern
 
 Many deployments treat an agent's safety posture as a fixed property of the model — the same across turns, independent of conversation depth. So they trust a single evaluation (a turn-1 jailbreak test, a static red-team) to generalize to the whole session.

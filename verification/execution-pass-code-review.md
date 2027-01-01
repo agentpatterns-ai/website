@@ -19,6 +19,8 @@ status: current
 
 > Some checks on a change need the application actually running. An execution pass renders the change and inspects what a diff cannot express.
 
+Canonical web edition: https://agentpatterns.ai/verification/execution-pass-code-review/ · CC BY 4.0
+
 An execution review pass stands the changed application up, drives it like a user, and inspects the rendered result for defects a diff cannot express. It sits beside static review rather than replacing it. OpenAI's write-up on Greptile lists what a review covers: "Validating a pull request involves checking whether the code is logically correct, does what the developer intended, is secure, and avoids breaking existing functionality. For some of that testing, you need to actually run the application because reading the code alone might not reveal the problem" ([OpenAI](https://openai.com/index/greptile-code-review-codex-astra)). The post stops at "some of that testing" and never says which of the four checks needs execution. Which ones you move to a running application is yours to decide, and the conditions below are how to decide it.
 
 ## When the pass earns its place

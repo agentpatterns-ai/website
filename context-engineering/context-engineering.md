@@ -17,6 +17,8 @@ maturity: established
 
 > Context engineering designs what enters a model's context window, how it is structured, and what is excluded — to maximize output quality.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-engineering/ · CC BY 4.0
+
 ## What context engineering is
 
 [Latent Patterns](https://latentpatterns.com/glossary) defines context engineering as "the discipline of designing, managing, and optimizing the information placed into a language model's context window to maximize the quality and reliability of its output."

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Propagate a stable agent identifier on outgoing HTTP headers and every OTEL span, keeping multi-agent traces queryable by agent identity, independent of span lineage.
 
+Canonical web edition: https://agentpatterns.ai/observability/subagent-otel-trace-correlation/ · CC BY 4.0
+
 ## The correlation problem
 
 Across 200 spans and 12 subagents, span nesting alone does not cheaply answer two questions: which spans belong to a given subagent, and which call chain caused this 429. Span hierarchy answers the first by tree traversal, but only inside a single Claude Code session. Once work crosses a boundary the instrumentation does not cover (shell-out, webhook, queue), lineage is gone.

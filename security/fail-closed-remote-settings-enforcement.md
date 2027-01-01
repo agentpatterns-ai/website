@@ -18,6 +18,8 @@ maturity: adopted
 
 > Block agent startup until remote managed settings are freshly fetched; exit rather than run with stale or missing policy.
 
+Canonical web edition: https://agentpatterns.ai/security/fail-closed-remote-settings-enforcement/ · CC BY 4.0
+
 ## The startup gap
 
 Claude Code's managed settings system delivers organizational policy — permission deny lists, hook configurations, bypass-mode restrictions — from a central authority. By default, if the remote fetch fails at startup, the CLI continues with cached settings, or without any managed settings if no cache exists.

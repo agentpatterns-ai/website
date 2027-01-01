@@ -20,6 +20,8 @@ maturity: emerging
 
 > No skill loading method wins everywhere; a skill's size and how much of it each turn needs decide the choice.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/skill-loading-method-selection/ · CC BY 4.0
+
 Choose a loading method from two properties of the skill: how large it is, and how much of it a typical turn needs. A controlled comparison of four content-preserving methods across five benchmarks found no universal winner. One method cut multi-turn effective input by 73.0% on the largest skill, while an aggressively nudged, ungated arm of that same method raised single-turn raw input by 48.4% on the smallest — an arm the authors call "an overhead diagnostic, not a recommended configuration" ([Nakasuji, arXiv:2608.14943v1](https://arxiv.org/abs/2608.14943v1)).
 
 ## The four methods
@@ -86,6 +88,7 @@ Run that over a representative multi-turn session per method and compare medians
 ## Related
 
 - [Progressive Disclosure for Layered Agent Definitions](../patterns/agent-design/progressive-disclosure-agents.md) — the underlying principle these four methods implement in different ways
+- [Google ADK Skills](../tool-engineering/adk-skills.md) — how ADK loads a skill as the agent needs it
 - [Dynamic Tool Fetching Breaks KV Cache](../patterns/anti-patterns/dynamic-tool-fetching-cache-break.md) — what happens when conditional loading mutates the cached prefix
 - [MCP alwaysLoad: Classifying Servers as Eager or Just-in-Time](../tool-engineering/mcp-eager-vs-jit-loading.md) — the same eager-or-deferred decision at MCP server granularity
 - [Prompt Caching: Architectural Discipline for Agents](prompt-caching-architectural-discipline.md) — why the prefix hierarchy constrains any loading design

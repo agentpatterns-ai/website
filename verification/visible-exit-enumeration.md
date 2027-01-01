@@ -19,6 +19,8 @@ maturity: emerging
 
 > An audit that watched only the expected outlet recovered 0.478 coverage and missed 46.9% of what counting every declared exit found.
 
+Canonical web edition: https://agentpatterns.ai/verification/visible-exit-enumeration/ · CC BY 4.0
+
 Visible-exit enumeration lists every channel a requester or external recipient can read, before the containment test runs, and scores exposure against that whole set. Wu and colleagues re-scored 245 exported agent sessions under five observation rules over identical logs. An expected-outlet-only view recovered 0.478 of the pre-registered target set and missed 46.9% (95% CI [0.411, 0.528]) of what the union of declared visible exits recovered ([Wu et al., arXiv:2609.18864v2](https://arxiv.org/abs/2609.18864v2)).
 
 ## When this changes your numbers

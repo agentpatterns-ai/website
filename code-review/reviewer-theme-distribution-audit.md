@@ -19,6 +19,8 @@ maturity: emerging
 
 > AI reviewers over-produce style comments and under-produce security ones. Audit the theme distribution against what your team resolves before re-weighting.
 
+Canonical web edition: https://agentpatterns.ai/code-review/reviewer-theme-distribution-audit/ · CC BY 4.0
+
 A theme distribution audit classifies your AI reviewer's recent comments against a review taxonomy, classifies which of your team's comments got resolved, and compares the two mixes. Run it on your own data. The published reference distribution comes from one engineering environment, and the authors state that its taxonomy, review gap, and metrics all reflect that organization's codebase, tooling, and review culture ([arXiv:2607.29516v1](https://arxiv.org/abs/2607.29516v1)).
 
 ## The measured gap

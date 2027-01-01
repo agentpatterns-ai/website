@@ -15,6 +15,8 @@ maturity: established
 
 > A three-surface workflow that matches the right AI environment to each development phase — CLI for exploration, IDE for refinement, GitHub for durable collaboration — with context preservation across transitions.
 
+Canonical web edition: https://agentpatterns.ai/workflows/cli-ide-github-context-ladder/ · CC BY 4.0
+
 ## The three-surface model
 
 Development with AI assistants spans three surfaces. Each suits a different phase of work. GitHub's Copilot CLI guide states it plainly: "CLI proves value quickly, IDE refines precision, GitHub ships durably" ([GitHub Blog](https://github.blog/ai-and-ml/github-copilot/from-idea-to-pull-request-a-practical-guide-to-building-with-github-copilot-cli/)).

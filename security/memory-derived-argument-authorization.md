@@ -21,6 +21,8 @@ status: current
 
 > With authenticated delegations and named tool arguments, long-term memory can suggest a value, but only a protected authorization record permits it.
 
+Canonical web edition: https://agentpatterns.ai/security/memory-derived-argument-authorization/ · CC BY 4.0
+
 A recalled memory may propose a recipient, path or amount for a tool call, and it never authorizes one. Code checks a separate record, which the model cannot write, before the tool runs. [Liu et al., 2026](https://arxiv.org/abs/2612.40629v1) call their design ATLAS-Scope and state the split this way: "Memory may inform the agent’s reasoning, but only independently issued authority may permit a sensitive action."
 
 The failure it targets is authorization amplification: a summary, merge, copy or update leaves a memory with more authority than its sources jointly had ([Liu et al., 2026, §1](https://arxiv.org/abs/2612.40629v1)).

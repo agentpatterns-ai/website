@@ -1,6 +1,6 @@
 ---
 title: "A2UI: Framework-Agnostic Generative UI Standard for Agents"
-description: "A2UI is an open standard for agents to emit declarative UI blueprints that a host application renders with its own native components and design system."
+description: "A2UI is Google's open standard for describing an interface in JSON. An agent names components from the host's catalog, and the host renders native widgets."
 tags:
   - agent-design
   - tool-agnostic
@@ -16,9 +16,11 @@ maturity: adopted
 
 > A2UI is an open standard for agents to emit declarative UI blueprints that a host renders with its own native components.
 
-## What A2UI is
+Canonical web edition: https://agentpatterns.ai/standards/a2ui/ · CC BY 4.0
 
-[A2UI](https://a2ui.org/) is an Apache 2.0 spec from Google for describing UI as structured data. An agent emits JSON that references components from a catalog the host advertises, and the host renders them with its native widgets. [Google released v0.8 in December 2025](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/) and [shipped v0.9 on April 17, 2026](https://developers.googleblog.com/a2ui-v0-9-generative-ui/) with renderers for Flutter, Lit, Angular, and React plus a Python Agent SDK.
+## What is A2UI?
+
+Google's [A2UI](https://a2ui.org/) standard defines how an agent describes a user interface in JSON. Google publishes the specification under the Apache 2.0 license. The agent names components from the host's catalog, and the host renders them with native widgets. [Google released v0.8 in December 2025](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/) and [v0.9 on April 17, 2026](https://developers.googleblog.com/a2ui-v0-9-generative-ui/). Version 0.9 includes a Python Agent SDK and renderers for Flutter, Lit, Angular, and React.
 
 A2UI sits alongside the other agent-facing open standards: [llms.txt](llms-txt.md), [AGENTS.md](agents-md.md), [Agent Skills](agent-skills-standard.md), [MCP](mcp-protocol.md), and [A2A](a2a-protocol.md). It covers the agent-to-UI handoff.
 

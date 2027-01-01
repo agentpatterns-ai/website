@@ -21,6 +21,8 @@ maturity: emerging
 
 > Canary tools are decoy tools planted in a staging tool set, each probing one tool-selection weakness so a wrong-tool result names its cause.
 
+Canonical web edition: https://agentpatterns.ai/verification/canary-tools-tool-selection-diagnosis/ · CC BY 4.0
+
 A canary tool copies one of your real tools and spoils exactly one property of its advertisement: wording, parameter feasibility, advertised power, an implicit prerequisite, a recency marker, or scope. Because only that property changed, how often an agent picks the canary over the real tool tells you which property it over-weights. Six such perturbations over 120 tasks and 8,640 runs on eight models turn a bare wrong-tool outcome into a per-property profile ([Anand and Chattaraj, 2026](https://arxiv.org/abs/2608.04719v1)).
 
 ## The six probe types

@@ -20,6 +20,8 @@ status: current
 
 > Naming which tool output is authoritative recovered 6.3 to 7.9 points over plain retrieval for three GPT models that answered from their own files.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/authoritative-tool-output-declaration/ · CC BY 4.0
+
 Move a long tool result out of the context window and the agent gains a new decision about which file to read. Where the workspace also holds files the agent wrote itself, some models read those instead of the tool's own report. On 158 execution-verified simulator items, GPT-5.1 lost 11.3 accuracy points and GPT-5.2 lost 7.9 points. The other three models in the main analysis had no measurable net change ([arXiv:2610.26836v1](https://arxiv.org/abs/2610.26836v1)).
 
 ## When the cost appears

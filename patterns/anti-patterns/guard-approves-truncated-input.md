@@ -20,6 +20,8 @@ maturity: emerging
 
 > A policy gate that receives a cut-short input rules on the fragment, and the harness applies the verdict to the whole call.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/guard-approves-truncated-input/ · CC BY 4.0
+
 A guard approves when its rules find no match in the input it received. When that input was silently cut, "no match" covers two cases: clean content, and content the guard never saw. The approve path cannot tell them apart unless something outside the inspected content says the input is partial.
 
 Claude Code 2.1.295 (2026-10-08) fixed one instance. Its changelog reads: "Fixed a mod's hook being handed a deeply nested tool input cut short with no error, so a guard could pass content it never saw" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). Mods are plugins that arrived in 2.1.287 ("Added Claude Mods: plugins may now modify deeper behavior"), and the entry does not mention settings `PreToolUse` command hooks. The fix is dated and narrow. The defect class is not.

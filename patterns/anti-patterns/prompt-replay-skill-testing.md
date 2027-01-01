@@ -22,6 +22,8 @@ status: current
 
 > Across 11 agents, prompt replay reproduced under a third of an installed skill's verified harm, so a clean replay screens only your agent's message path.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/prompt-replay-skill-testing/ · CC BY 4.0
+
 Screening a third-party skill by pasting its body into the chat measures the ordinary message path, which is not the path the skill travels once installed. TrustProbe verified 104 taint-style vulnerabilities across 11 open-source agents, then replayed each one by stripping the frontmatter and placing the body "verbatim in a neutral user message, with no SKILL.md installed". Thirty-three survived. "Direct-prompt delivery fails to reproduce 68.3% of the verified vulnerabilities" ([Wang et al., 2026](https://arxiv.org/abs/2609.39065v1)).
 
 ## The conditions that decide whether the gap matters

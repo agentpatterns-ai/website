@@ -21,6 +21,8 @@ maturity: established
 
 > A runtime action-audit divergence takes four forms — gate-bypass, audit-forgery, silent host failure, wrong-target — each a coverage question for existing controls.
 
+Canonical web edition: https://agentpatterns.ai/security/action-audit-divergence-taxonomy/ · CC BY 4.0
+
 ## What the runtime must guarantee
 
 An agentic runtime issues tool calls and actuates devices for an LLM. Its load-bearing safety property is that the audit record matches what actually happened. [Metere (arXiv:2605.01740)](https://arxiv.org/abs/2605.01740) formalizes this as four divergence modes:

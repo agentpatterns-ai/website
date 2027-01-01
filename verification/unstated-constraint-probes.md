@@ -18,6 +18,8 @@ maturity: emerging
 
 > Code that passes every stated test still breaks unstated constraints in over half of problems, so probe the constraints you never wrote down.
 
+Canonical web edition: https://agentpatterns.ai/verification/unstated-constraint-probes/ · CC BY 4.0
+
 A green test run tells you the code satisfies the specification you wrote, and nothing about the one you did not, because the suite came from the same prompt that omitted it. The DevIntent pilot benchmark puts a number on that residual: Claude Sonnet 4.6 passed 94.3% of stated tests while violating a hidden constraint in 54.5% of qualifying problems, and GPT-4.1 passed 92.7% with a 63.5% violation rate ([arXiv:2608.07614v1](https://arxiv.org/abs/2608.07614v1)).
 
 ## Conditions this holds under

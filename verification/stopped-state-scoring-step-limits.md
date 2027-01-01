@@ -19,6 +19,8 @@ maturity: emerging
 
 > Stopped-state scoring grades the code a step-limited run leaves behind. Use it when your pipeline keeps that code and can check it.
 
+Canonical web edition: https://agentpatterns.ai/verification/stopped-state-scoring-step-limits/ · CC BY 4.0
+
 Stopped-state scoring grades the repository at the moment the step limit stops a run. Completion-only scoring counts a run only if it submitted within the limit and passed ([Bhatti and Vaddina, 2026](https://arxiv.org/abs/2612.06816v1), §5). The SWE-bench leaderboard's [resolved-versus-limit chart](https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/193160a463a435d05cf44a1fa9dc5eac832113c3/js/charts/resolvedVsLimitChart.js) takes the completion-only view. A task counts at a limit only if it was resolved using no more calls or cost than that. When you compare models or harnesses under a cap, report both scores and decide on the one that matches your pipeline.
 
 ## The two scores can name different winners

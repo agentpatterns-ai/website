@@ -18,6 +18,8 @@ maturity: adopted
 
 > A single `run(command)` tool backed by Unix CLI can replace large typed-function catalogs, exploiting the model's shell pretraining and Unix's discovery and composition primitives.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/unix-cli-native-tool-interface/ · CC BY 4.0
+
 Learn it hands-on with the [guided lesson on the Unix CLI as a tool interface](https://learn.agentpatterns.ai/tool-engineering/unix-cli-as-tool-interface/), which includes quizzes.
 
 ## Core concept

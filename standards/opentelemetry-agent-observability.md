@@ -17,6 +17,8 @@ maturity: established
 
 > OpenTelemetry provides a vendor-neutral standard for tracing LLM calls, tool invocations, and sub-agent handoffs — making agent execution trees visible in any observability backend.
 
+Canonical web edition: https://agentpatterns.ai/standards/opentelemetry-agent-observability/ · CC BY 4.0
+
 ## Why OTel for agents
 
 OpenTelemetry instruments agent systems by attaching spans to LLM calls, tool invocations, and sub-agent handoffs. This produces a trace tree that any compatible backend, such as Datadog, Grafana, or Jaeger, can ingest and visualize. Ad-hoc logging is fragile, hard to compose, and locked to a single backend.

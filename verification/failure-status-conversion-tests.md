@@ -18,6 +18,8 @@ maturity: emerging
 
 > A converter can keep a failed tool call's error text while the host framework treats the call as successful.
 
+Canonical web edition: https://agentpatterns.ai/verification/failure-status-conversion-tests/ · CC BY 4.0
+
 Test a result converter at the code that reads the error status, not at the object it builds. Feed that consumer a failure through your converter, the same failure through the host's error channel, and a successful control. If your converter's failure takes the success branch and the error-channel failure does not, the converter changes how the call is routed. The risk is that "the converted object can keep its error text while the host framework treats the call as successful" ([Dan, arXiv:2612.10809v1](https://arxiv.org/abs/2612.10809v1)). Success here means the framework's machine-readable status, not the model finishing the task.
 
 ## Run three matched cases

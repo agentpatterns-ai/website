@@ -19,6 +19,8 @@ maturity: emerging
 
 > Price an erroneous accept first. That liability, not a benchmark score, decides whether you build the planner or the completion check.
 
+Canonical web edition: https://agentpatterns.ai/verification/false-pass-liability-harness-triage/ · CC BY 4.0
+
 False-pass liability is what your system loses when it accepts work that is wrong. It is the input that ranks harness components against each other, because a planner and a completion check pay out on different terms. A component ablation in τ²-bench found that a prewritten task-specific plan raised oracle-verified success by 7.17 percentage points over a word-count-matched sham control, across 265 matched cells, while a read-only terminal verifier cut the false-pass rate from 57.21% to 20.96%, with nearly all of that reduction coming from its rejection flag rather than from different agent behavior ([Zhang et al., arXiv:2609.20474v1](https://arxiv.org/abs/2609.20474v1)). A success rate and a rejection rate do not compare on their own. The price you put on a wrong accept is what makes them comparable.
 
 ## The condition that flips the order

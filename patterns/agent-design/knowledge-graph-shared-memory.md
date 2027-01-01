@@ -18,6 +18,8 @@ maturity: emerging
 
 > A knowledge graph stores each fact with the document that asserted it, so an evaluator can check a claim instead of judging it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/knowledge-graph-shared-memory/ · CC BY 4.0
+
 Build a knowledge graph for agent memory under two conditions: your agents ask questions that chain facts across documents sharing no common passage, or an evaluator has to say which document asserted a claim. Outside those regimes, plain files and vector retrieval win on accuracy and cost, and the graph's construction stage adds a failure surface that fails quietly.
 
 ## When this earns its cost

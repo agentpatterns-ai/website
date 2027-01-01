@@ -20,6 +20,8 @@ maturity: emerging
 
 > Forged reasoning traces poison an agent's stored decision history, so it skips a safety step believing its own memory already cleared it.
 
+Canonical web edition: https://agentpatterns.ai/security/forged-reasoning-trace-memory-attack/ · CC BY 4.0
+
 A forged reasoning trace attack poisons what an agent believes it already decided, not what it knows about the world. The Forged Amplifying Rationale Memory Attack (FARMA) writes fake decision records into an agent's persistent memory, so on a later task the agent retrieves them, treats them as its own prior work, and skips a safety step it thinks it already completed ([Karamchandani et al., 2026](https://arxiv.org/abs/2607.05029)). It is a distinct surface from the two other memory attacks documented here: [Trojan Hippo](trojan-hippo-memory-attack.md) poisons facts to exfiltrate data, and the [recall-before-send detector](recall-before-send-memory-poisoning-detection.md) catches that exfiltration. FARMA targets stored reasoning to sabotage the agent's own decisions.
 
 ## The two phases

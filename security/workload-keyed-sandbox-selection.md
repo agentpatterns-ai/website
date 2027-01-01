@@ -17,6 +17,8 @@ maturity: adopted
 
 > Match sandbox features to workload shape — ephemeral, stateful, or untrusted-code — because workload type pins isolation strength and persistence.
 
+Canonical web edition: https://agentpatterns.ai/security/workload-keyed-sandbox-selection/ · CC BY 4.0
+
 The framework applies only when two conditions hold: the agent will run code from sources you do not fully trust, and the platform choice is still open. If the workload is trusted single-host dev code, or procurement has already chosen the vendor, skip to [when this backfires](#when-this-backfires) — workload typing over-engineers both cases.
 
 ## The two pinned axes
@@ -105,6 +107,7 @@ Workload typing narrowed six platforms to four. The team's operational constrain
 ## Related
 
 - [Sandboxed Coding Environments: Containers vs MicroVMs vs OS-Level Isolators](sandbox-runtime-comparison.md) — the runtime-family selection that follows once workload shape narrows the feature set
+- [smolvm](smolvm-library-microvm-cross-os-sandbox.md) — a library microVM for running agent code across operating systems
 - [Dual-Boundary Sandboxing](dual-boundary-sandboxing.md) — the filesystem + network threat model every workload-keyed feature set composes with
 - [In-Process WebAssembly Sandboxes for Agent-Generated Code](wasm-sandbox-agent-code-execution.md) — the in-process slot in the trade-space for trusted-host, untrusted-code workloads
 - [Capability-Additive Code Interpreters for Untrusted Agent Code](capability-additive-interpreter.md) — the lighter in-process interpreter to reach for when the workload is orchestration code rather than general code execution

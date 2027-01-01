@@ -21,6 +21,8 @@ maturity: emerging
 
 > Canonicalize the command first, score it statically, and let an LLM judge see only the narrow band the static evidence leaves undetermined.
 
+Canonical web edition: https://agentpatterns.ai/security/static-first-shell-command-gating/ · CC BY 4.0
+
 Static-first shell command gating mediates every command an agent proposes in three stages: canonicalization rewrites the raw string into a stable verification target without executing it, attribution scores that target against structural, semantic, path, and pattern evidence, and resolution escalates only the underdetermined middle to an LLM judge. In the CARE reference implementation, 23 of 549 evaluated commands reach the judge, so 95.8% of decisions cost no model call ([Liu et al., 2026](https://arxiv.org/abs/2607.21642v2)).
 
 ## When this pattern applies

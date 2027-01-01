@@ -13,6 +13,8 @@ maturity: established
 
 > A precise, actionable standards file serves humans and works verbatim as agent instructions.
 
+Canonical web edition: https://agentpatterns.ai/instructions/standards-as-agent-instructions/ · CC BY 4.0
+
 ## Standards for humans and agents
 
 Two readers use a standards file: humans checking their own work, and agents producing output. The files are the same — `STANDARDS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`. A precise standard needs no translation layer. A vague one fails both readers.

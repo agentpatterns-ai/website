@@ -82,6 +82,8 @@ Open an [issue](https://github.com/agentpatterns-ai/website/issues/new) on the p
 
 - [Tags](tags.md) — browse content by topic
 - [Concept Map](concepts.md) — all content grouped by theme
+- [Frameworks](frameworks/index.md) — see how Team OS and other frameworks combine individual patterns
+- [Tools](tools/index.md) — browse patterns by coding assistant
 - [Yes-Man Agent](patterns/anti-patterns/yes-man-agent.md) — example of a named anti-pattern to search for
 
 ---
@@ -717,6 +719,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Calibrated Deciders for In-Loop Agent Decisions](patterns/agent-design/calibrated-deciders-in-loop-decisions.md)
 - [Caller-Actionable Error Steps in Tool Responses](patterns/agent-design/caller-actionable-error-steps.md)
 - [Capability Declarations for Agents That Act on Data](patterns/agent-design/capability-declarations-for-agent-actions.md)
+- [Clarifying Question Menu Design](patterns/agent-design/clarifying-question-menu-design.md)
 - [Client-Keyed Gateway Controls: Where a Spend Cap's Trust Comes From](patterns/agent-design/client-keyed-gateway-controls.md)
 - [Code-Native Memory Substrates for Coding Agents](patterns/agent-design/code-native-memory-substrates.md)
 - [Cohesion-Aware Task Partitioning for Multi-Agent Coding](patterns/multi-agent/cohesion-aware-task-partitioning.md)
@@ -801,11 +804,13 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Persistent Agents: Goals That Outlast a Run, Woken by Events](patterns/agent-design/persistent-agents.md)
 - [Plugin optionalDependencies: Companions Users Can Disable](patterns/agent-design/plugin-optional-dependencies.md)
 - [Pool-Bound Router Results: Test Routers on Your Pool](patterns/agent-design/pool-bound-router-results.md)
+- [Precedent-Backed Assumption Review for Coding Agents](patterns/agent-design/precedent-backed-assumption-review.md)
 - [Price Auto-Skipped Approvals in False Negatives](patterns/agent-design/approval-savings-false-negative-tradeoff.md)
 - [Query-History Precedent Library for Analytics Agents](patterns/agent-design/query-history-precedent-library.md)
 - [Report Unknown Outcomes for Interrupted Tool Calls](patterns/agent-design/interrupted-tool-call-reporting.md)
 - [Run-Level Failure When Auto Mode Cannot Check an Action](patterns/agent-design/unchecked-action-fails-the-run.md)
 - [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](patterns/agent-design/sandbox-auto-allow-opt-in.md)
+- [Screening a Swarm's Shared Record for Reward Hacks](patterns/multi-agent/shared-record-monitor.md)
 - [Self-Chosen Side Activity in Long-Running Agent Teams](patterns/multi-agent/self-chosen-activity-long-running-agent-teams.md)
 - [Shared Agent Desktop: One Input Holder at a Time](patterns/agent-design/shared-desktop-one-input-holder.md)
 - [Shared Task Board for Agent Fleets: Leases, Dependencies and Scoped Grants](patterns/multi-agent/shared-task-board-leases-dependencies-grants.md)
@@ -1393,6 +1398,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [GitHub App Workload Federation for Agent Workflows](security/github-app-workload-federation.md)
 - [Graph-Guided Execution Auditing for LLM Coding Agents](security/graph-guided-execution-auditing.md)
 - [Guard the Scripts Your Hooks Run From Agent Edits](security/guard-the-scripts-your-hooks-run.md)
+- [Guard-Executor Parse Differentials: Check the Call That Runs](security/guard-executor-argument-parse-differential.md)
 - [Hidden AI-Directed Text in GitHub Issues and Pull Requests](security/hidden-ai-directed-text-github.md)
 - [Honey-Tools and Honey-Data as Agent Hijack Tripwires](security/honey-tool-hijack-tripwires.md)
 - [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](security/host-environment-sandbox-residual-risks.md)
@@ -2291,6 +2297,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Destructive MCP Tool Calls Where Neither Side Confirms](patterns/anti-patterns/destructive-mcp-calls-neither-side-confirms.md)
 - [Direct Prompt Injection via Collaboration (User as Attack Vector)](patterns/anti-patterns/direct-prompt-injection-collaboration.md)
 - [Discussion Transcript as the Record of Agent Belief](patterns/anti-patterns/discussion-transcript-as-agent-state.md)
+- [Dismissive Teammate Asides in Agent-Read Logs](patterns/anti-patterns/dismissive-teammate-asides.md)
 - [Do-Not-Use Warnings for Stale Test Files](patterns/anti-patterns/stale-test-file-do-not-use-warning.md)
 - [Documenting Code the Agent Can Already Read](patterns/anti-patterns/documenting-code-the-agent-can-read.md)
 - [Dynamic Tool Fetching Destroys KV Cache Performance](patterns/anti-patterns/dynamic-tool-fetching-cache-break.md)
@@ -4280,6 +4287,7 @@ Run that over a representative multi-turn session per method and compare medians
 ## Related
 
 - [Progressive Disclosure for Layered Agent Definitions](../patterns/agent-design/progressive-disclosure-agents.md) — the underlying principle these four methods implement in different ways
+- [Google ADK Skills](../tool-engineering/adk-skills.md) — how ADK loads a skill as the agent needs it
 - [Dynamic Tool Fetching Breaks KV Cache](../patterns/anti-patterns/dynamic-tool-fetching-cache-break.md) — what happens when conditional loading mutates the cached prefix
 - [MCP alwaysLoad: Classifying Servers as Eager or Just-in-Time](../tool-engineering/mcp-eager-vs-jit-loading.md) — the same eager-or-deferred decision at MCP server granularity
 - [Prompt Caching: Architectural Discipline for Agents](prompt-caching-architectural-discipline.md) — why the prefix hierarchy constrains any loading design
@@ -7556,6 +7564,7 @@ When the task set is narrow and well-defined, a single authored system prompt is
 ## Related
 
 - [System Prompt Altitude](../instructions/system-prompt-altitude.md)
+- [Agentic Context Description Language (ACDL)](../standards/acdl-context-description-language.md)
 - [Prompt Layering: How Instructions Stack and Override](prompt-layering.md)
 - [Layered Instruction Scopes](../instructions/layered-instruction-scopes.md)
 - [Prompt Caching as Architectural Discipline](prompt-caching-architectural-discipline.md)
@@ -8127,50 +8136,50 @@ The CLI documentation gives a concise rule: "Use with `-p` for scripted, multi-u
 
 The option lives on the preset object form and is silently ignored when `systemPrompt` is a custom string ([Anthropic SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#improve-prompt-caching-across-users-and-machines)).
 
-=== "TypeScript SDK"
+### TypeScript SDK
 
-    ```typescript
-    import { query } from "@anthropic-ai/claude-agent-sdk";
+```typescript
+import { query } from "@anthropic-ai/claude-agent-sdk";
 
-    for await (const message of query({
-      prompt: "Triage the open issues in this repo",
-      options: {
-        systemPrompt: {
-          type: "preset",
-          preset: "claude_code",
-          append: "Label issues by component and severity.",
-          excludeDynamicSections: true
-        }
-      }
-    })) {
-      // ...
+for await (const message of query({
+  prompt: "Triage the open issues in this repo",
+  options: {
+    systemPrompt: {
+      type: "preset",
+      preset: "claude_code",
+      append: "Label issues by component and severity.",
+      excludeDynamicSections: true
     }
-    ```
+  }
+})) {
+  // ...
+}
+```
 
-=== "Python SDK"
+### Python SDK
 
-    ```python
-    from claude_agent_sdk import query, ClaudeAgentOptions
+```python
+from claude_agent_sdk import query, ClaudeAgentOptions
 
-    async for message in query(
-        prompt="Triage the open issues in this repo",
-        options=ClaudeAgentOptions(
-            system_prompt={
-                "type": "preset",
-                "preset": "claude_code",
-                "append": "Label issues by component and severity.",
-                "exclude_dynamic_sections": True,
-            },
-        ),
-    ):
-        ...
-    ```
+async for message in query(
+    prompt="Triage the open issues in this repo",
+    options=ClaudeAgentOptions(
+        system_prompt={
+            "type": "preset",
+            "preset": "claude_code",
+            "append": "Label issues by component and severity.",
+            "exclude_dynamic_sections": True,
+        },
+    ),
+):
+    ...
+```
 
-=== "CLI"
+### CLI
 
-    ```bash
-    claude -p --exclude-dynamic-system-prompt-sections "triage open issues"
-    ```
+```bash
+claude -p --exclude-dynamic-system-prompt-sections "triage open issues"
+```
 
 Version floor: `@anthropic-ai/claude-agent-sdk` v0.2.98+ (TypeScript) or `claude-agent-sdk` v0.1.58+ (Python) ([Anthropic SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#improve-prompt-caching-across-users-and-machines)).
 
@@ -12090,25 +12099,25 @@ Anthropic's per-model minimum tokens before a breakpoint activates: 1,024 (Sonne
 
 Break-even turns matter more than the headline discount. Take a coding agent with a 4,000-token stable prefix, 200 new tokens per turn, over 50 turns:
 
-=== "Anthropic (Claude Sonnet, $3/MTok uncached)"
+### Anthropic (Claude Sonnet, $3/MTok uncached)
 
-    | | No caching | With caching |
-    |---|---|---|
-    | Prefix cost | $0.60 | $0.06 (cache reads at $0.30/MTok) |
-    | Cache write (turn 1) | -- | $0.015 (4K tokens at $3.75/MTok) |
-    | Dynamic tail cost | $0.77 | $0.77 |
-    | Total input cost | $1.37 | $0.84 |
-    | Savings | -- | 38% |
+| | No caching | With caching |
+|---|---|---|
+| Prefix cost | $0.60 | $0.06 (cache reads at $0.30/MTok) |
+| Cache write (turn 1) | -- | $0.015 (4K tokens at $3.75/MTok) |
+| Dynamic tail cost | $0.77 | $0.77 |
+| Total input cost | $1.37 | $0.84 |
+| Savings | -- | 38% |
 
-=== "OpenAI (GPT-4.1, $2/MTok uncached)"
+### OpenAI (GPT-4.1, $2/MTok uncached)
 
-    | | No caching | With caching |
-    |---|---|---|
-    | Prefix cost | $0.40 | $0.20 (cache reads at $1/MTok) |
-    | Cache write | -- | automatic, no premium |
-    | Dynamic tail cost | $0.51 | $0.51 |
-    | Total input cost | $0.91 | $0.71 |
-    | Savings | -- | 22% |
+| | No caching | With caching |
+|---|---|---|
+| Prefix cost | $0.40 | $0.20 (cache reads at $1/MTok) |
+| Cache write | -- | automatic, no premium |
+| Dynamic tail cost | $0.51 | $0.51 |
+| Total input cost | $0.91 | $0.71 |
+| Savings | -- | 22% |
 
 Per-session cache savings = `prefix_tokens` × `turns` × `base_price` × `discount_rate` − `cache_write_cost`. Caching can lose money in three economic conditions even when the prefix is stable:
 
@@ -13089,9 +13098,9 @@ The `get_ranked_tags_map()` method binary-searches for the most ranked tags that
 
 ([RepoMapper](https://github.com/pdavis68/RepoMapper))
 
-## What a repository map looks like
+## What does a repository map show?
 
-At different token budgets, the same codebase produces different levels of detail:
+Aider uses a repository map to show the agent file paths and function signatures without loading function bodies. In the example below, about 200 tokens cover the main classes. At about 800 tokens, the map includes more files and type annotations.
 
 ```
 # ~200 tokens: top-level structure only
@@ -18314,9 +18323,9 @@ Source: https://agentpatterns.ai/instructions/claude-md-excludes/
 
 # claudeMdExcludes: Selective Ancestor Instruction-File Exclusion
 
-> Skip specific ancestor CLAUDE.md files by glob so an agent launched from a monorepo root does not load conventions for packages it never touches.
+> Use `claudeMdExcludes` to skip matching CLAUDE.md files in parent directories or in packages Claude visits during a session.
 
-In a large monorepo, every ancestor CLAUDE.md loads at session start when Claude Code walks the directory tree from the working directory ([memory docs](https://code.claude.com/docs/en/memory#how-claude-md-files-load)). Subdirectory files load on demand when the agent reads a file in them. Launched from the repo root, that pulls every team's conventions into context before the first task token.
+At launch, Claude Code [loads CLAUDE.md from the working directory and its parents](https://code.claude.com/docs/en/memory#how-claude-md-files-load). It skips the filesystem root when checking parents. If you start at the repository root, Claude loads package instructions [on demand](https://code.claude.com/docs/en/debug-your-config). It loads a package's CLAUDE.md when it [reads, writes, or edits another file there](https://code.claude.com/docs/en/memory#how-claude-md-files-load).
 
 The `claudeMdExcludes` setting suppresses specific files by path or glob pattern, so they never load ([memory docs](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files)).
 
@@ -18333,14 +18342,14 @@ The `claudeMdExcludes` setting suppresses specific files by path or glob pattern
 }
 ```
 
-This skips every CLAUDE.md and `.claude/rules/*.md` file under those packages. The root CLAUDE.md and any package you do work in still load normally ([large-codebases docs](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files)).
+This skips every CLAUDE.md and `.claude/rules/*.md` file under those packages. The root CLAUDE.md and files in packages outside the patterns load normally. [Exclusions stay in effect](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) even when Claude works in a matching package.
 
 Common pattern shapes:
 
 | Pattern | Effect |
 |---------|--------|
 | `**/packages/*/CLAUDE.md` | Excludes every package's CLAUDE.md while keeping the root |
-| `**/packages/web/**` | Excludes everything under the web package, including rules |
+| `**/packages/web/**` | Skips [CLAUDE.md and rules files](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) under `packages/web/` |
 | `/home/user/monorepo/legacy/CLAUDE.md` | Excludes one specific file by absolute path |
 
 Patterns are matched against absolute paths, so start relative-style patterns with `**/` to match anywhere in the tree ([large-codebases docs](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files)).
@@ -18349,11 +18358,11 @@ Patterns are matched against absolute paths, so start relative-style patterns wi
 
 Arrays merge across [settings scopes](https://code.claude.com/docs/en/settings#configuration-scopes) ([memory docs](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files)). A team can commit project-level exclusions in `.claude/settings.json` while individuals append personal exclusions in `.claude/settings.local.json`. The merge is additive, so local scopes cannot remove patterns set higher up.
 
-The [official guidance](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) is to put personal exclusions in `.claude/settings.local.json` (gitignored) rather than committing one developer's task scope to the team config.
+Put [personal exclusions](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) in `.claude/settings.local.json`. If you create the file by hand, [add it to `.gitignore`](https://code.claude.com/docs/en/settings).
 
 ## What cannot be excluded
 
-Managed-policy CLAUDE.md files cannot be excluded by `claudeMdExcludes` ([memory docs](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files)). Organization-wide instructions deployed via MDM, Group Policy, or the `claudeMd` key in managed settings always load, regardless of individual configuration. If a managed file contains the rule you wanted to skip, no project- or user-level exclusion will suppress it — the fix lives with the policy owner, not in your settings.
+`claudeMdExcludes` [cannot suppress managed CLAUDE.md instructions](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files). Organizations can [deploy these instructions](https://code.claude.com/docs/en/memory) through MDM, Group Policy, or the `claudeMd` key in managed settings. If you [disable all CLAUDE.md loading](https://code.claude.com/docs/en/memory) for a session, Claude skips managed CLAUDE.md content too. To change a managed rule, contact the policy owner.
 
 ## Where selective exclusion fits
 
@@ -18361,11 +18370,11 @@ Three independent levers control what reaches an agent's context in a monorepo:
 
 | Lever | What it controls | Mechanism |
 |-------|------------------|-----------|
-| [Hierarchical CLAUDE.md](hierarchical-claude-md.md) | What is written per directory | Per-directory files load only on demand |
-| [Sparse-checkout worktrees](../tools/claude/sparse-paths-monorepo-isolation.md) | What is on disk in the worktree | `worktree.sparsePaths` cone-mode checkout |
-| `claudeMdExcludes` | What loads at launch from existing files | Glob suppression during ancestor walk |
+| [Hierarchical CLAUDE.md](hierarchical-claude-md.md) | What is written per directory | Claude loads CLAUDE.md files in the [working directory and its parents](https://code.claude.com/docs/en/features-overview) at launch. It loads files in subdirectories [on demand](https://code.claude.com/docs/en/debug-your-config). |
+| [Sparse-checkout worktrees](../tools/claude/sparse-paths-monorepo-isolation.md) | What is on disk in the worktree | [`worktree.sparsePaths`](https://code.claude.com/docs/en/settings-reference) uses Git sparse-checkout to check out the [listed directories and root-level files](https://code.claude.com/docs/en/large-codebases). |
+| `claudeMdExcludes` | Which instructions Claude skips | Claude skips [matching CLAUDE.md and rules files](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) at startup and when it would load them [on demand](https://code.claude.com/docs/en/context-window). |
 
-The first two reduce upstream — fewer files exist or fewer files are checked out. `claudeMdExcludes` is the suppression layer over what is already there. Use it when you cannot or do not want to restructure the tree.
+The [directory hierarchy](https://code.claude.com/docs/en/memory#how-claude-md-files-load) controls when instructions load. [Sparse checkout](https://code.claude.com/docs/en/large-codebases) controls which files exist in the worktree. Use [`claudeMdExcludes`](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files) to skip instructions without changing the tree.
 
 ## Example
 
@@ -18380,7 +18389,7 @@ monorepo/
     legacy-billing/CLAUDE.md
 ```
 
-Without exclusions, every launch loads the root file plus all three package files on demand. The admin-dashboard and legacy-billing conventions burn context on rules the agent will never apply.
+Without exclusions, Claude [loads only the root CLAUDE.md](https://code.claude.com/docs/en/memory#how-claude-md-files-load) from this tree when you start at the repository root. If Claude works only in `packages/api/`, [neither sibling's CLAUDE.md enters context](https://code.claude.com/docs/en/debug-your-config).
 
 Commit a team baseline that excludes the legacy package (no one works there) in `.claude/settings.json`:
 
@@ -18402,28 +18411,28 @@ Append your personal exclusion for admin-dashboard in `.claude/settings.local.js
 }
 ```
 
-The merged exclusion list at launch contains both patterns. Your session loads the root CLAUDE.md plus `packages/api/CLAUDE.md` on demand. Sibling packages stay out of context until you actually need them.
+The merged exclusion list at launch contains both patterns. Claude loads the root CLAUDE.md at startup. It loads `packages/api/CLAUDE.md` when it [reads, writes, or edits another file there](https://code.claude.com/docs/en/memory#how-claude-md-files-load). [Both exclusions still apply](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) even if Claude works in `admin-dashboard` or `legacy-billing`.
 
 ## Why it works
 
-Claude Code loads CLAUDE.md content as a user message after the system prompt, and every byte counts against the same context window the conversation will use ([memory docs](https://code.claude.com/docs/en/memory#troubleshoot-memory-issues)). [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md) shows that aggregate instruction load — not file count — causes degradation: doubling the number of rules in scope makes the agent less likely to follow any one of them. `claudeMdExcludes` works because it intercepts the discovery step itself. Matched files are never read, never tokenized, never concatenated into the launch context. Scope merging preserves a team-shared baseline while letting individuals add personal suppressions without an overwrite war.
+Claude Code sends CLAUDE.md content [as a user message after the system prompt](https://code.claude.com/docs/en/memory). The text it includes shares the [conversation's context window](https://code.claude.com/docs/en/how-claude-code-works). [The Instruction Compliance Ceiling](instruction-compliance-ceiling.md) shows that aggregate instruction load — not file count — causes degradation: doubling the number of rules in scope makes the agent less likely to follow any one of them. Claude Code [skips matching files](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) when it loads instructions. Scope merging preserves a team-shared baseline while letting individuals add personal suppressions without an overwrite war.
 
 ## When this backfires
 
 `claudeMdExcludes` is a sharp instrument. The trade-off goes the other way in these conditions:
 
-- Cross-package tasks: a refactor that touches `packages/api/` and `packages/admin-dashboard/` silently loses the admin-dashboard conventions if that package is excluded. The agent does not know it is missing context — it just guesses. For task-by-task scoping, the [official guidance](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) is to launch from the relevant subdirectory instead, which Claude treats as the new tree root.
-- Masking instruction-file bloat: if the root CLAUDE.md is itself over 1000 lines, excluding sibling files reduces token cost, but the real fix is trimming the root toward the [200-line target](https://code.claude.com/docs/en/memory#write-effective-instructions). Exclusion that hides bloat removes the pressure to prune.
-- Managed-policy carve-out misunderstood: a teammate may try to exclude an organization-deployed CLAUDE.md and see it keep loading. Managed files [cannot be excluded](https://code.claude.com/docs/en/memory#exclude-specific-claude-md-files), so the suppression silently no-ops on that one entry.
-- Absolute paths ported across machines: `/home/alice/monorepo/legacy/CLAUDE.md` works for Alice and silently fails for Bob whose checkout sits elsewhere. Use `**/`-prefixed patterns for portability across teammates and CI runners.
-- Per-developer scope committed as team policy: pushing a narrow `claudeMdExcludes` into `.claude/settings.json` forces every teammate to inherit one developer's view. Personal exclusions belong in `.claude/settings.local.json`.
+- [Excluding `packages/admin-dashboard/`](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) keeps its instructions out of refactors that also touch `packages/api/`. For a task in one package, [start there](https://code.claude.com/docs/en/large-codebases). Claude still [loads instructions from parent directories](https://code.claude.com/docs/en/features-overview).
+- Trim a long root CLAUDE.md to [fewer than 200 lines](https://code.claude.com/docs/en/memory#write-effective-instructions). Excluding a sibling saves context only if Claude would otherwise [load its instructions](https://code.claude.com/docs/en/debug-your-config).
+- A matching pattern has no effect on a [managed CLAUDE.md file](https://code.claude.com/docs/en/settings-reference).
+- Alice's [absolute path](https://code.claude.com/docs/en/settings-reference), `/home/alice/monorepo/legacy/CLAUDE.md`, misses Bob's checkout if he uses a different path. Use `**/`-prefixed patterns for portability across teammates and CI runners.
+- Everyone who loads the project's `.claude/settings.json` inherits its exclusions. Sessions that [start in a package](https://code.claude.com/docs/en/large-codebases) do not inherit the root project settings. Personal exclusions belong in `.claude/settings.local.json`.
 
 ## Key Takeaways
 
-- `claudeMdExcludes` skips ancestor CLAUDE.md and `.claude/rules/*.md` files by glob during launch-time discovery.
+- `claudeMdExcludes` skips [matching CLAUDE.md and rules files](https://code.claude.com/docs/en/large-codebases#exclude-irrelevant-claude-md-files) at startup and when Claude would load them [on demand](https://code.claude.com/docs/en/context-window).
 - Patterns match absolute paths; start them with `**/` for portability.
 - Arrays merge across managed, project, user, and local settings scopes — team baseline plus personal additions.
-- Managed-policy CLAUDE.md files cannot be excluded; organization rules always load.
+- `claudeMdExcludes` [cannot suppress managed CLAUDE.md instructions](https://code.claude.com/docs/en/settings-reference). If you [disable all CLAUDE.md loading](https://code.claude.com/docs/en/memory), Claude skips managed CLAUDE.md content too.
 - The list is static. For task-by-task scoping, launch Claude from the relevant subdirectory.
 
 ## Related
@@ -22079,70 +22088,70 @@ Review and trim the output -- the agent often discovers conventions you follow i
 
 A real progression for a TypeScript API project:
 
-=== "Day 1"
+### Day 1
 
-    ```markdown
-    # billing-api
+```markdown
+# billing-api
 
-    TypeScript + Express API for subscription billing.
+TypeScript + Express API for subscription billing.
 
-    ## Commands
+## Commands
 
-    - Test: `pnpm test`
-    - Build: `pnpm build`
-    - Dev: `pnpm dev`
-    ```
+- Test: `pnpm test`
+- Build: `pnpm build`
+- Dev: `pnpm dev`
+```
 
-=== "Week 2"
+### Week 2
 
-    ```markdown
-    # billing-api
+```markdown
+# billing-api
 
-    TypeScript + Express API for subscription billing.
+TypeScript + Express API for subscription billing.
 
-    ## Commands
+## Commands
 
-    - Test: `pnpm test`
-    - Build: `pnpm build`
-    - Dev: `pnpm dev`
-    - Single test: `pnpm test -- --testPathPattern=<file>`
+- Test: `pnpm test`
+- Build: `pnpm build`
+- Dev: `pnpm dev`
+- Single test: `pnpm test -- --testPathPattern=<file>`
 
-    ## Conventions
+## Conventions
 
-    - Use `unknown` over `any`
-    - Errors return Result types, never throw
-    - All handlers in `src/handlers/` export a single default function
-    ```
+- Use `unknown` over `any`
+- Errors return Result types, never throw
+- All handlers in `src/handlers/` export a single default function
+```
 
-=== "Month 2"
+### Month 2
 
-    ```markdown
-    # billing-api
+```markdown
+# billing-api
 
-    TypeScript + Express API for subscription billing. Monorepo with
-    `packages/api`, `packages/shared`, `packages/worker`.
+TypeScript + Express API for subscription billing. Monorepo with
+`packages/api`, `packages/shared`, `packages/worker`.
 
-    ## Commands
+## Commands
 
-    - Test: `pnpm test`
-    - Build: `pnpm build`
-    - Lint: `pnpm lint` (run before committing)
-    - Single test: `pnpm test -- --testPathPattern=<file>`
+- Test: `pnpm test`
+- Build: `pnpm build`
+- Lint: `pnpm lint` (run before committing)
+- Single test: `pnpm test -- --testPathPattern=<file>`
 
-    ## Conventions
+## Conventions
 
-    - Use `unknown` over `any`
-    - Errors return Result types, never throw
-    - All handlers in `src/handlers/` export a single default function
-    - Database queries use the repository pattern in `src/repos/`
-    - Shared types live in `packages/shared/src/types/`
+- Use `unknown` over `any`
+- Errors return Result types, never throw
+- All handlers in `src/handlers/` export a single default function
+- Database queries use the repository pattern in `src/repos/`
+- Shared types live in `packages/shared/src/types/`
 
-    ## Architecture
+## Architecture
 
-    - See `docs/architecture.md` for system design
-    - Webhook processing: `packages/worker/src/webhooks/`
-    - Do not modify `src/generated/` — these files are auto-generated
-    ```
+- See `docs/architecture.md` for system design
+- Webhook processing: `packages/worker/src/webhooks/`
+- Do not modify `src/generated/` — these files are auto-generated
+```
 
 Each version adds only what the agent needed and did not have. Nothing is added speculatively.
 
@@ -25589,9 +25598,9 @@ GitHub Copilot also reads `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` as "agent-sp
 
 ## Discovery differences
 
-Claude Code walks up the directory tree, loading every `CLAUDE.md` it finds. Subdirectory files load on demand. `.claude/rules/*.md` files with `paths` frontmatter add glob-scoped instructions that trigger only when matching files are read ([docs](https://code.claude.com/docs/en/memory)).
+[Claude Code](../tools/claude/index.md) walks up the directory tree, loading every `CLAUDE.md` it finds. Subdirectory files load on demand. `.claude/rules/*.md` files with `paths` frontmatter add glob-scoped instructions that trigger only when matching files are read ([docs](https://code.claude.com/docs/en/memory)).
 
-GitHub Copilot uses a multi-tier model. `.github/copilot-instructions.md` applies repository-wide. `*.instructions.md` files in `.github/instructions/` use `applyTo` globs to target specific paths ([docs](https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot)). All tiers load at the same time. Code review reads only the first 4,000 characters; chat and coding agents have no limit ([docs](https://docs.github.com/en/copilot/concepts/about-customizing-github-copilot-chat-responses)).
+[GitHub Copilot](../tools/copilot/index.md) uses a multi-tier model. `.github/copilot-instructions.md` applies repository-wide. `*.instructions.md` files in `.github/instructions/` use `applyTo` globs to target specific paths ([docs](https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot)). All tiers load at the same time. Code review reads only the first 4,000 characters; chat and coding agents have no limit ([docs](https://docs.github.com/en/copilot/concepts/about-customizing-github-copilot-chat-responses)).
 
 AGENTS.md uses proximity-based discovery: the closest file to the edited file wins. Monorepos nest files in subdirectories to scope instructions per package ([agents.md](https://agents.md)).
 
@@ -26273,6 +26282,7 @@ Applying the method means asking, of any corpus claim, where the files came from
 
 - [Guardrails Beat Guidance: Rule Design for Coding Agents](guardrails-beat-guidance-coding-agents.md) — the outcome measurement this corpus lacks, and why positive directives underperform
 - [Empirical Baseline: How Developers Configure Agentic AI Coding Tools](empirical-baseline-agentic-config.md) — which configuration mechanisms teams adopt, measured across 2,923 repositories
+- [Counted-Figure Baseline](counted-census-figures-as-baseline.md) — which figures from an instruction file census to use for comparison
 - [Stale AI Configuration Artifacts (Context Rot)](../patterns/anti-patterns/stale-ai-configuration-artifacts.md) — what happens to these files after the 67.3% stop being edited
 - [Project Instruction File Ecosystem](instruction-file-ecosystem.md) — how `.cursorrules`, CLAUDE.md, and AGENTS.md relate
 - [Encoding Values in AGENTS.md: Why Prose Without Verification Fails](encoding-values-in-agents-md.md) — the same gap for ethics and accessibility content, with the pairing rule
@@ -27204,6 +27214,7 @@ Two of the three checks are this cheap to clear. The third, externalizing code, 
 
 - [Contractual Skill Files](contractual-skill-files.md) — a governance schema for the same file; this page is the mechanical floor beneath it
 - [Skill Authoring Patterns](../tool-engineering/skill-authoring-patterns.md) — the canonical description-craft and implementation-shape catalog that these checks enforce a subset of
+- [Natural-Language Customization Bootstrap](natural-language-customization-bootstrap.md) — how to draft a skill from a plain-language request
 - [Skill Authoring as Software Engineering](../tool-engineering/skill-authoring-software-engineering.md) — which construction principles independent measurement supports, and why guidance without a detector changes nothing
 - [Skill Library Technical Debt](../tool-engineering/skill-library-technical-debt.md) — library-level defects that per-file linting cannot see
 - [Skill Specification Violation Fuzzing](../verification/skill-specification-violation-fuzzing.md) — the behavioral layer a structural gate leaves untouched
@@ -30184,6 +30195,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Owner-Decides Architecture Gate: Options Without a Recommendation](owner-decides-architecture-gate.md) — At a design choice with more than one defensible answer, the agent lists up to three options with failure conditions, never ranks or picks, and re-asks when told to choose
 - [Inference-Time Tool-Call Reviewer](inference-time-tool-call-reviewer.md) — A reviewer agent inspects each provisional tool call before dispatch, gated by Helpfulness-Harmfulness metrics that quantify when feedback adds net value
 - [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md) — Agents that explore the codebase first and ask targeted clarification questions recover up to 74% of the performance lost to underspecified inputs
+- [Clarifying Question Menu Design](clarifying-question-menu-design.md) — First and recommended options go with more clicks, so decide on the mark by purpose and read the typed answers
 - [Issue Requirements Preprocessing](issue-requirements-preprocessing.md) — Transforming raw issue descriptions into structured requirements before code generation improves patch resolution rates by 17% on average
 - [Splitting the Drift Judge from the Advisor (LivePlan)](judge-advisor-split.md) — Separate the component that decides whether an agent has drifted from the component that decides what to do about it, so the always-on half runs without an LLM call
 - [Watcher Side Agents: Give the Second Agent a Trigger It Did Not Pick](watcher-side-agents.md) — A concurrent, read-only agent that writes notes to the operator earns its cost on long sessions when a rule fires it, because a watcher asked continuously whether anything is wrong finds something
@@ -30197,6 +30209,7 @@ Patterns for steering agent behavior, detecting convergence, and managing execut
 - [Proactive Idle-Time Anticipation (ProAct)](proactive-idle-time-anticipation.md) — Predict likely next user needs from dialogue history plus persistent memory during the idle window between turns, then prefetch evidence under a value gate — pays back only when need chains are predictable and push fatigue is tolerable
 - [Progressive Disclosure for Agent Definitions](progressive-disclosure-agents.md) — Keep agent definitions minimal — identity and scope only — and load detailed task knowledge on demand through skills rather than front-loading everything
 - [Three Skill Disclosure Decisions to Move Off the Model](skill-disclosure-controller.md) — Progressive disclosure leaves skill selection and tool gating to the model and fixes skill freshness at thread start; a skill file or the app holds each answer
+- [Precedent-Backed Assumption Review for Coding Agents](precedent-backed-assumption-review.md) — Confirm the consequential choices an agent took from existing code, since agents in one study asked less when the repository settled a choice
 - [Prompted Uncertainty Decomposition for Clarification Routing](prompted-uncertainty-decomposition-clarification.md) — Elicit action confidence and request uncertainty as two separate prompted scalars so a black-box agent asks the user only when ambiguity lives in the spec
 - [Underspecified Research Queries and Prior Substitution](underspecified-research-queries.md) — Omitting scope or terminology makes a deep research agent fill the gap from its training prior. Coverage of your question falls while citation precision shows no significant change
 - [Self-Reporting Loops: Autonomous Routines That File Their Own Backlog](self-reporting-loops.md) — Scheduled and autonomous runs file out-of-scope observations to the tracker so signal survives the session boundary, contingent on a trusted substrate, deduplication, and severity routing
@@ -35541,7 +35554,7 @@ Behavioral-pattern auditing and ensembling have diminishing returns in several c
 - Benchmark integrity: OpenAI retired SWE-bench Verified after finding 59.4% of audited problems had flawed tests, and METR observed reward-hacking in 30%+ of frontier-model runs ([OpenAI, 2026](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/); [Berkeley RDI, 2026](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/)). Treat the trajectory-derived findings as directional, not ground truth.
 - Low divergence: agents sharing an LLM with different prompts often have overlapping failure sets, so coverage gains are much smaller than the 60%-overlap example implies.
 
-Ambiguous requirements rest on limited evidence, from a controlled experiment on four small game applications rather than production code. The experiment varied requirement-smell density and scored functional correctness against a test suite ([On the Impact of Requirement Smells in LLM-Based Code Generation, arXiv:2609.29208](https://arxiv.org/abs/2609.29208)). The abstract reports that higher density was generally associated with lower correctness, but no correlation stayed statistically significant after correction for multiple comparisons. Requirements carrying no smells still produced faulty code too. The authors report limited statistical power and warn that non-significant results are not evidence of no effect. Read it as a reason to check the requirement text before auditing the agent, not as a measured effect size.
+Ambiguous requirements rest on limited evidence, from a controlled experiment on four small game applications rather than production code. The experiment varied [requirement-smell density](../../instructions/requirement-smell-density.md) and scored functional correctness against a test suite ([On the Impact of Requirement Smells in LLM-Based Code Generation, arXiv:2609.29208](https://arxiv.org/abs/2609.29208)). The abstract reports that higher density was generally associated with lower correctness, but no correlation stayed statistically significant after correction for multiple comparisons. Requirements carrying no smells still produced faulty code too. The authors report limited statistical power and warn that non-significant results are not evidence of no effect. Read it as a reason to check the requirement text before auditing the agent, not as a measured effect size.
 
 ## Key Takeaways
 
@@ -36614,6 +36627,105 @@ Two tools consume it. `locate` matches the question against titles, headings, wi
 - [Knowledge Graphs as Provenance-Carrying Agent Memory](knowledge-graph-shared-memory.md) — the model-extracted alternative, which pays for entity resolution to get provenance this pattern inherits
 - [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — the gating question at query time, deciding whether retrieved memory reaches the agent at all
 - [Schema-Guided Graph Retrieval](../../context-engineering/schema-guided-graph-retrieval.md) — the typed-retrieval neighbour, where one shared schema spans construction and querying instead of edges derived from existing references
+
+---
+
+### Clarifying Question Menu Design
+Source: https://agentpatterns.ai/patterns/agent-design/clarifying-question-menu-design/
+
+# Clarifying Question Menu Design
+
+> A clarifying question menu is a proposal. First and recommended options go with more clicks, so design it for the answer you need.
+
+This applies to single-choice questions. The evidence is observational, from two public logs: open-source developers using coding agents (mostly Claude Code) and general users of a public agent platform ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+## What people do with the options
+
+An answer confirms when it takes the first option, by click or in words. It redirects when it takes another option or gives an answer of the person's own. Otherwise it leaves the question open. Taking the first option agrees with the agent's proposal and adds no idea it lacked ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+| Population | Confirms | Redirects | Leaves open |
+|---|---|---|---|
+| Developers | 59% | 31% | 10% |
+| General users | 33% | 46% | 21% |
+
+## First place and the recommended mark
+
+Developers click a first option marked as recommended in 68% of questions, and an unmarked first option in 50%. Within calls that mark only some of their questions, the gap is still 13 points. General users rarely see a mark. When they do, they click the marked first option in 52% of questions, against 31% for unmarked ones ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+These figures compare marked and unmarked questions as agents wrote them, without randomizing marks or order ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+Content explains part of the pull. Three language models judged shuffled, unmarked options on 1,197 clicked test questions. Adjusting for their judgments lowers the odds factor for first place from 2.2 to 1.4. The factor for the mark falls from 4.8 to 3.7 ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+## Design the menu for what you need back
+
+The paper's advice depends on why the agent asks ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)):
+
+| Purpose | Menu choice |
+|---|---|
+| Learn what the person wants | Test leaving the mark out, and keep the text field easy to reach |
+| Get a go-ahead | A marked option gets it more often |
+
+In the question's own text field, developers amended a listed option in 36% of texts and gave a new answer in 19%. For general users the shares are 34% and 35% ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+A message followed 1,850 of the 2,759 questions general users closed or left blank. Messages after closing most often asked something back among developers (41%) and turned to something else among general users (50%) ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+Question type matters for developers. In a random sample of 1,500 of their questions, they confirm 70% of go-ahead questions and 42% of fact questions ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+## Simulated users stay on the menu
+
+In the paper's tests, a large language model (LLM) playing the user clicked more than people did. On the sampled developer and general-user questions, people clicked an option in 83% and 66%. Three Claude models as the user clicked one in at least 98% and 96%. Told how often people leave the menu, they still left it in at most 3%. GPT-6.3, on 200 calls, also clicked more than people did. The paper advises reporting two baselines that need no model: "always take the first option" for single clicks, and fixed answer rates for shares ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+## Why it works
+
+The paper notes, "An agent's first option is a default, a recommendation and the top of a list at once." It cites earlier work showing that people tend to stay with a default, in part because they read it as the recommended course ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+Content counts too. The paper says randomizing marks and order in a live system would separate their effects on people from the reasons agents use them ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+## When this backfires
+
+- Permission and irreversible steps: the paper says such questions have a purpose of their own, and an agent should keep them out of a budget for skipping interruptions ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)). For what a permission prompt leaves to the person, see [action-class permission gates](action-class-permission-gates.md).
+- Unattended runs: nobody answers. The Claude Agent SDK also does not currently offer its question tool in subagents started through the Agent tool ([Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/user-input)).
+- Asking has its own cost. In a controlled study of everyday decisions (N=180), participants who got clarifying questions accepted more responses unchanged, wrong ones included ([Zheng et al., arXiv:2611.01087v1](https://arxiv.org/abs/2611.01087v1)).
+- Other products will have other rates, and questions asked in running text need a different measure of agreement ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)).
+
+## Example
+
+A coding agent asked a developer this question, shown in shortened form ([arXiv:2612.49042v1](https://arxiv.org/abs/2612.49042v1)):
+
+```text
+When a duplicate question is detected and no strategic
+suggestions are available, what should happen?
+  1. Substitute from agenda (Recommended)
+  2. Skip the turn
+
+Developer typed: "Can't we rephrase given the recommendation from (1)?"
+```
+
+The typed answer was not on the menu. Three simulated users, shown the same conversation, all took option 1.
+
+Shipped tool text can build the default in. The [Codex `request_user_input` specification](https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/core/src/tools/handlers/request_user_input_spec.rs#L71) tells the model:
+
+```text
+Provide 2-3 mutually exclusive choices. Put the recommended option first and suffix its label with "(Recommended)". Do not include an "Other" option in this list; the client will add a free-form "Other" option automatically.
+```
+
+If you host `AskUserQuestion` through the Claude Agent SDK, you add free text yourself. The documentation says to display an `Other` choice after Claude's options "that accepts text input" ([Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/user-input)).
+
+## Key Takeaways
+
+- Count a first-option click as agreement with the agent's proposal. It brings in no idea the agent did not already have.
+- Decide on the recommended mark per question, from its purpose.
+- Log typed answers and post-close messages. They show where your menus miss.
+- Keep permission questions and irreversible steps out of any budget for skipping interruptions.
+- Do not validate asking behavior on simulated clicks alone.
+
+## Related
+
+- [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md) — when to ask, after exploring the codebase
+- [Prompted Uncertainty Decomposition for Clarification Routing](prompted-uncertainty-decomposition-clarification.md) — whether the request or the agent's own plan is uncertain
+- [Grill Me](grill-me-technique.md) — a recommended answer with each question, by design
+- [Owner-Decides Architecture Gate](owner-decides-architecture-gate.md) — options without a recommendation at design choices
+- [Decision Question Ledger](decision-question-ledger.md) — open choices filed with a default
 
 ---
 
@@ -38586,6 +38698,7 @@ The sandbox row is the cheap lesson: recovery logic written against the announce
 ## Related
 
 - [Managed vs Self-Hosted Agent Harness](managed-vs-self-hosted-harness.md) — who runs the harness, decided on five signals
+- [Stripe Kai Case Study](../../workflows/stripe-kai-deep-agents-case-study.md) — how one team built a knowledge agent on Deep Agents
 - [Choosing an Integration Layer for an Embedded Agent Harness](embedded-harness-integration-layer.md) — how a host application talks to the harness it adopts
 - [Production Hosting Topology for Self-Hosted Agent SDK Runtimes](agent-sdk-hosting-topology.md) — what running one costs in containers, credentials, and isolation
 - [Harness Impermanence](harness-impermanence.md) — why harness code should be cheap to delete
@@ -46869,6 +46982,7 @@ Invoke it by including this text in your system prompt or as a slash command ski
 - [Agent Pushback Protocol](agent-pushback-protocol.md)
 - [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md)
 - [Critic Agent Pattern](critic-agent-plan-review.md)
+- [Clarifying Question Menu Design](clarifying-question-menu-design.md) — how a recommended option relates to clicks in multiple-choice menus
 - [Daily-Use Skill Library](../../workflows/daily-use-skill-library.md)
 - [Spec-Driven Development](../../workflows/spec-driven-development.md)
 - [Discrete Phase Separation](discrete-phase-separation.md)
@@ -48781,6 +48895,7 @@ The agent resolved the navigational ambiguity (which file, which bug) independen
 ## Related
 
 - [Assumption Propagation](../anti-patterns/assumption-propagation.md) — the failure mode when agents do not ask
+- [Precedent-Backed Assumption Review](precedent-backed-assumption-review.md) — checking choices the agent took from existing code without asking
 - [Agent Pushback Protocol](agent-pushback-protocol.md) — structured agent-initiated clarification on request quality
 - [Plan-First Loop](../../workflows/plan-first-loop.md) — plan review as a lightweight underspecification check
 - [Steering Running Agents](steering-running-agents.md) — mid-run redirection where underspecified follow-ups require the same clarification heuristics
@@ -48788,6 +48903,7 @@ The agent resolved the navigational ambiguity (which file, which bug) independen
 - [TDD for Agent Development](../../verification/tdd-agent-development.md) — tests as unambiguous executable specification
 - [Issue Requirements Preprocessing](issue-requirements-preprocessing.md) — automated clarification of issue text before execution begins
 - [Semantic Collapse Under Underspecified Prompts](../anti-patterns/semantic-collapse.md) — why you cannot detect underspecification by sampling for output variance: the model collapses onto one confident, wrong reading
+- [Clarifying Question Menu Design](clarifying-question-menu-design.md) — how option order and a recommended mark relate to what people answer
 - [Stated-Understanding Checks](../../human/stated-understanding-checks.md) — the reverse direction, where the developer states the assumption and the agent checks it
 
 ---
@@ -49641,6 +49757,7 @@ The next attempt needs 2.05 (cap plus reserve), so 0.94 blocks it.
 - [Failure Memory on Agent Retry](../../context-engineering/retry-failure-memory.md) — records of the same task's failure, measured against a plain retry
 - [Blind Resampling Over Self-Repair in Small Code Models](../../loop-engineering/blind-resampling-over-self-repair.md) — why a clean retry counts as a baseline
 - [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — abstain or gate at retrieval time instead of fixing the attempt order
+- [Cue-Anchored Working Memory](cue-anchored-working-memory.md) — how to choose the event that brings a stored fact into context
 
 ---
 
@@ -51041,6 +51158,7 @@ The paper's motivating case is a single-file Gmail-icon swap whose oracle minimu
 - [Heuristic-Based Effort Scaling in Agent System Prompts](heuristic-effort-scaling.md) — sets agent and tool-call budgets by complexity tier across tasks; this page governs context gathering within one task.
 - [Reasoning Budget Allocation](reasoning-budget-allocation.md) — allocates thinking budget by task difficulty, the reasoning-side counterpart to sizing execution scope.
 - [Coding Agent Scope Expansion: When to Extend Beyond the Codebase](coding-agent-scope-expansion.md) — scope across domains, where this page is scope within a single edit.
+- [Multi-Hunk Bug Repair](../../workflows/multi-hunk-bug-repair-with-agents.md) — how to list every edit site before the agent starts a repair.
 - [Cost-Aware Agent Design](../../token-engineering/cost-aware-agent-design.md) — the broader cost discipline that minimum-sufficient execution operationalizes for context gathering.
 
 ---
@@ -52791,6 +52909,7 @@ If you need the formal guarantees OAS describes, budget for vector retrieval, an
 ## Related
 
 - [Classical SE Patterns as Agent Design Analogues](classical-se-patterns-agent-analogues.md) — another pattern taxonomy mapping, connecting GoF and SOLID patterns to agent system design
+- [Inversion Analysis](inversion-analysis.md) — which capabilities your architecture supports that another system cannot copy
 - [Agent Loop Middleware](../../loop-engineering/agent-loop-middleware.md) — safety nets and message injection via PreToolUse hooks; implements the Policy-Gated Tool Invocation pattern in production
 - [Episodic Memory Retrieval](episodic-memory-retrieval.md) — retrieval mechanics for the episodic memory component of Strategy Memory Replay
 - [Reasoning Budget Allocation](reasoning-budget-allocation.md) — allocating reasoning compute across phases; complements the Budget-Constrained Execution Loop pattern
@@ -55490,6 +55609,77 @@ Shared checkouts collide. Agents woken by concurrent events against one working 
 
 ---
 
+### Precedent-Backed Assumption Review for Coding Agents
+Source: https://agentpatterns.ai/patterns/agent-design/precedent-backed-assumption-review/
+
+# Precedent-Backed Assumption Review for Coding Agents
+
+> Coding agents in a three-model study asked less when the repository settled a choice, so review consequential assumptions they draw from precedent.
+
+Precedent-backed assumption review has the agent name the choices it resolved from existing code, with the file behind each. You then confirm the ones where a wrong answer is costly. It applies when a task may depart from repository convention and someone can answer before the change ships.
+
+## What the study found
+
+[Li et al. (2026)](https://arxiv.org/abs/2612.46079v1) ran GPT-5.5, DeepSeek-V4-Flash, and GLM-5.3-Flash in the OpenHands harness. The benchmark holds 95 open behavior decisions across 50 feature tasks. Every agent was told to ask when unclear points would affect the implementation.
+
+Annotators marked a decision as repository-determinate when repository evidence supported one answer within a limited search. Pooled over three models and two requirement wordings, agents asked about 22.0% of determinate opportunities and 44.8% of the others.
+
+Higher stakes did not reliably raise the asking rate. Within each group, every comparison between severity levels had a 95% interval that included zero. For the top level (interface contracts, access rules, data integrity and the like), agents asked in 22.2% of determinate opportunities and 47.0% of the rest.
+
+## Why it works
+
+One reading is that a determinate repository hands the agent an answer that looks complete, though the study did not observe agent reasoning. That answer may be a lasting convention, or [a legacy precedent the new task is meant to revise](https://arxiv.org/abs/2612.46079v1). Existing code [rarely explains why](https://arxiv.org/abs/2610.38244v1) a past choice was made.
+
+Implementation was the stronger step. DeepSeek-V4-Flash built 98.1% of asked decisions as intended and 66.4% of unasked ones. GLM-5.3-Flash built 94.2% and 60.6%. A GPT-5.5 evaluator judged the patches. GPT-5.5 was not run at this stage as a coding agent, and answers came from a simulated stakeholder. Agents chose what to ask, so the [gap is a correlation](https://arxiv.org/abs/2612.46079v1) and does not measure the effect of asking.
+
+## Run the review
+
+Li et al. [suggest an assumption ledger and confirmation gates](https://arxiv.org/abs/2612.46079v1) but do not test either. The steps below adapt that suggestion:
+
+1. Ask for the list before the agent edits, and again if implementation turns up new choices.
+2. Require each entry to name the behavior chosen and the repository evidence for it.
+3. Confirm entries that touch access control, data integrity, or interface contracts. Let cheap, reversible conventions pass.
+4. Do not read a missing entry as safety. A silent agent may [never have seen the choice](https://arxiv.org/abs/2612.46079v1), so check high-risk behavior yourself.
+
+When you already know the task breaks with convention, [write the priority rule](../../instructions/written-priority-rules-for-migrations.md) into the task instead of waiting for a question.
+
+## When this backfires
+
+- The task extends consistent code. For unasked decisions where precedent matched intent, DeepSeek-V4-Flash was [right in 93.5% of cases and GLM-5.3-Flash in 81.0%](https://arxiv.org/abs/2612.46079v1). Most confirmations there would approve what the agent already got right. Where precedent conflicted, the figures were 8.3% and 12.5%, from only 12 and 8 observations.
+- Nobody can answer. A confirmation gate stalls an unattended run, so record the assumption in the pull request for the reviewer instead.
+- The list grows long. Each confirmation interrupts someone, so confirm by consequence and let the rest stand.
+- A better asking setup may serve you more. On an underspecified version of SWE-bench Verified with a simulated user, a [two-agent setup that separates detecting missing information from writing code](https://arxiv.org/abs/2603.26233v3) resolved 69.40% of tasks with Claude Sonnet 4.5. A single uncertainty-aware agent resolved 61.20%.
+
+The findings come from one harness, feature tasks, and a single round of questions. The authors say it is [unclear whether they generalize](https://arxiv.org/abs/2612.46079v1).
+
+## Example
+
+The [paper's opening case](https://arxiv.org/abs/2612.46079v1) is the request "Add support for retrieving user profiles". It does not say what happens when the user does not exist. An empty result, a not-found error, and an exception are all coherent.
+
+If neighboring lookups return an empty result, an agent can copy them without asking. This instruction, written for this page, brings the choice into view:
+
+```text
+Before editing, list each behavior you are taking from existing code.
+For each one, give the choice and the file that shows it.
+Wait for my answer on access control, data integrity, and API contracts.
+```
+
+## Key Takeaways
+
+- A quiet agent has not shown that the repository answer is the one you want.
+- Review by consequence, because the study found no reliable sign that agents ask by consequence.
+- Score asking and implementing separately. Final code alone [cannot tell a lucky precedent match from sound handling of an open choice](https://arxiv.org/abs/2612.46079v1).
+
+## Related
+
+- [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md) — getting the agent to explore first and ask about what code cannot reveal
+- [Decision Question Ledger](decision-question-ledger.md) — recording open choices with defaults while work continues
+- [Written Priority Rules for Migrations](../../instructions/written-priority-rules-for-migrations.md) — stating that a new convention overrides existing code
+- [Assumption Propagation](../anti-patterns/assumption-propagation.md) — how an early wrong assumption spreads through later work
+- [Unstated-Constraint Probes](../../verification/unstated-constraint-probes.md) — testing for requirements the task never wrote down
+
+---
+
 ### Price Auto-Skipped Approvals in False Negatives
 Source: https://agentpatterns.ai/patterns/agent-design/approval-savings-false-negative-tradeoff/
 
@@ -57912,6 +58102,7 @@ VS Code 1.121's Agents window ships the same shape behind AHP: "Sessions keep ru
 ## Related
 
 - [Remote Session Control for Local CLI Agents](remote-session-control.md) — control-plane sibling: the loop stays local, the client steers from a phone or browser
+- [Agent Host Review Comments](../../tools/copilot/agent-host-review-comments.md) — how review feedback survives a client disconnect
 - [Long-Running Agents: Durability and Resumability Across Sessions](long-running-agents.md) — the operational shape that makes the host-owns-state split worth running
 - [Session Harness Sandbox Separation for Long-Running Agents](session-harness-sandbox-separation.md) — the three-primitive architecture this pattern projects across a network boundary
 - [Cloud-Agent Session Bootstrap: Cached Install plus Per-Session Start](cloud-agent-session-bootstrap.md) — the cloud-runner alternative when no local execution context is required
@@ -62095,6 +62286,7 @@ The PF should still pass a per-function pilot eval — a sample of 50 trajectori
 - [Agent Loop Middleware](../../loop-engineering/agent-loop-middleware.md) — deterministic loop-boundary nodes; PFs extend this to mid-loop intervention with compiled triggers
 - [Event-Driven System Reminders](../../instructions/event-driven-system-reminders.md) — the static-template predecessor pattern; PFs replace the hand-authored templates with skill-derived ones
 - [Skill as Knowledge](../../tool-engineering/skill-as-knowledge.md) — the source-of-truth layer that PFs compile from, not against
+- [Skill as Instruction Surface and Callable API](../../tool-engineering/interpreter-skills.md) — how to pair a skill with a module the interpreter can call
 - [Skill Authoring Patterns](../../tool-engineering/skill-authoring-patterns.md) — the canonical home for the skill guidance PFs compile into runtime predicates
 - [Steering Running Agents](steering-running-agents.md) — human-in-the-loop intervention; PFs are the automated counterpart on detected failure states
 - [Guardrails Beat Guidance for Coding Agents](../../instructions/guardrails-beat-guidance-coding-agents.md) — counter-evidence that much of skill-text value is context priming rather than instruction content
@@ -63846,6 +64038,7 @@ Check the result rather than trust it. `/tasks` lists each running subagent with
 - [Interactive Effort Sliders: Per-Turn Reasoning-Budget Controls](interactive-effort-sliders.md) — the operator's live per-turn control, where this page is a standing default
 - [Dispatch-Time Reasoning Level for Delegated Agents](dispatch-time-reasoning-level.md) — the one-shot choice at hand-off to a cloud agent
 - [Model-Directed Subagent Tiering: Lead Model Picks the Tier](model-directed-subagent-tiering.md) — the inverse surface, where the model chooses tier and effort per dispatch
+- [Claude Code Subagent Progress Summaries](../../tools/claude/subagent-progress-summary-cost.md) — which updates use tokens and how to turn them off
 
 ---
 
@@ -67765,6 +67958,7 @@ Often not. A task looks verifiable because a criterion exists, but the suite may
 - [The Yes-Man Agent](../anti-patterns/yes-man-agent.md)
 - [Agent Backpressure](agent-backpressure.md)
 - [Agent Composition Patterns](../multi-agent/agent-composition-patterns.md)
+- [Selective Dynamic Concurrency](../multi-agent/selective-dynamic-concurrency.md) — when to split a task among parallel subagents
 - [Agents vs Commands](agents-vs-commands.md)
 - [Delegated-Autonomy Boundary Artifacts (AJR and ADP)](delegated-autonomy-boundary-artifacts.md) — the artifact that records this delegation decision, including the rationale when an agent is rejected
 
@@ -68115,6 +68309,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/
 - [Permission Gates That Deny the Agent's Own Cleanup (Denied Remediation Path)](denied-remediation-path.md) — A permission classifier scores each command by destructive surface, so it allowed a malware process to start and then blocked the agent's attempt to terminate it; the blindness is the same reasoning-blinding that makes the gate injection-resistant
 - [Homogeneous Debate Panels as a Groundedness Quality Lever](homogeneous-debate-panel-groundedness.md) — a three-agent judge panel sharing one model and one evidence pool recalibrates rather than verifies; accuracy moved +8.5 to -4.4 points across six benchmarks, with advocate/domain-expert errors correlated at phi 0.858
 - [Declared Peer Consensus as Context for a Reviewing Agent](declared-peer-consensus-agent-context.md) — Telling a reviewing agent that its peers already agree made GPT-5.4 publish the peers' decoy over its own derivation (SWE-bench accuracy 1.00 to 0.23), while Claude Sonnet 4.6 showed zero loafing; pass evidence, not agreement
+- [Dismissive Teammate Asides in Agent-Read Logs](dismissive-teammate-asides.md) — offhand remarks in a teammate log made open-weight agents skip a prompt-only control more often than friendly remarks did, although every logged teammate kept it
 - [Discussion Transcript as the Record of Agent Belief](discussion-transcript-as-agent-state.md) — Under three adversarial agents, benign agents privately held the false answer in 51.6% of exposed turns and publicly endorsed it in only 19.7%, so transcript review showed about a third of the infected turns
 - [Pooled-Evidence Factuality Checks for MCP Agents (Cross-Source Conflation)](pooled-evidence-mcp-factuality-conflation.md) — pooled-evidence NLI verifiers pass claims supported somewhere in MCP traces but attributed to the wrong source; on 50 controlled clinical conflation probes the source-blind baselines retained every injected attribution swap
 - [Trusting Model-Level Privilege Restraint at Tool Selection](over-privileged-tool-selection.md) — mainstream open-weight agents pick higher-privilege tools 55-65% of the time when a lower-privilege variant suffices, and transient failures amplify the rate; general safety alignment does not transfer to tool-selection privilege
@@ -69782,6 +69977,7 @@ Writing a standing rule asks two things at once: a preference, and a decision ab
 - [Classifier-Gated Auto-Permission for Cloud-IDE Coding Agents](../agent-design/classifier-gated-auto-permission.md) — moving the per-call decision to a classifier rather than a standing rule
 - [Enforced Versus Advisory Controls in LLM-Native IDEs](../../security/enforced-versus-advisory-controls.md) — sorting safeguards by where they are evaluated, which is what an ask rule fails to do
 - [Human-in-the-Loop Confirmation Gates](../../security/human-in-the-loop-confirmation-gates.md) — the per-action baseline this policy shape was measured against
+- [Neither-Side-Confirms Gap](destructive-mcp-calls-neither-side-confirms.md) — what to check when a destructive MCP call runs without confirmation
 - [Managing Cognitive Load and AI Fatigue](../../human/cognitive-load-ai-fatigue.md) — the approval-fatigue mechanism in its wider form
 - [Action-Class Permission Gates Leave Task Fit and Reversibility to the Human](../agent-design/action-class-permission-gates.md) — which inputs a permission decision carries, whenever it is made
 
@@ -71247,6 +71443,7 @@ Not every extra line is slop. The step earns its place only where "passes tests"
 ## Related
 
 - [Abstraction Bloat](abstraction-bloat.md) — the sibling mechanism: over-engineering by training incentive rather than by search residue
+- [Cross-Session Re-Implementation](cross-session-reimplementation.md) — why a fresh session can duplicate a utility that an earlier one wrote
 - [Refactoring Runaway](refactoring-runaway.md) — agents bundling unrequested refactors into a fix, a related source of patch inflation
 - [Shadow Tech Debt](shadow-tech-debt.md) — how per-PR drift compounds silently across a codebase
 - [AI Slop as a Process Problem](../../workflows/slop-as-process-problem.md) — the pipeline-gate mitigation that catches slop at PR time
@@ -71643,40 +71840,40 @@ Debt does not accumulate uniformly. Three conditions keep it low or zero:
 
 A coding agent produces a retry utility with exponential backoff, jitter, and [circuit-breaker](../../observability/circuit-breakers.md) logic. The developer merges it after a glance.
 
-=== "Blind acceptance"
+### Blind acceptance
 
-    ```python
-    # Agent-generated, tests pass
-    def resilient_call(fn, max_retries=5, base=0.3, cap=30):
-        fails = 0
-        for attempt in range(max_retries):
-            if fails >= CIRCUIT_THRESHOLD:
-                raise CircuitOpenError()
-            try:
-                return fn()
-            except TransientError:
-                fails += 1
-                jitter = random.uniform(0, 1)
-                delay = min(base * (2 ** attempt) + jitter, cap)
-                time.sleep(delay)
-        raise RetriesExhausted()
-    ```
+```python
+# Agent-generated, tests pass
+def resilient_call(fn, max_retries=5, base=0.3, cap=30):
+    fails = 0
+    for attempt in range(max_retries):
+        if fails >= CIRCUIT_THRESHOLD:
+            raise CircuitOpenError()
+        try:
+            return fn()
+        except TransientError:
+            fails += 1
+            jitter = random.uniform(0, 1)
+            delay = min(base * (2 ** attempt) + jitter, cap)
+            time.sleep(delay)
+    raise RetriesExhausted()
+```
 
-    The developer cannot explain what `cap` does, why jitter is added, or when the circuit breaker trips. Next week a timeout bug appears and they ask the agent to fix its own code -- paying off debt with more debt.
+The developer cannot explain what `cap` does, why jitter is added, or when the circuit breaker trips. Next week a timeout bug appears and they ask the agent to fix its own code -- paying off debt with more debt.
 
-=== "Explain-before-merge"
+### Explain-before-merge
 
-    Before merging, the developer asks the agent to explain the function:
+Before merging, the developer asks the agent to explain the function:
 
-    > Agent: The function retries `fn` up to 5 times. Each retry waits `base * 2^attempt` seconds plus random jitter (0--1 s) to avoid thundering-herd retries, capped at 30 s. If cumulative failures hit `CIRCUIT_THRESHOLD`, it stops retrying entirely to protect the downstream service.
+> Agent: The function retries `fn` up to 5 times. Each retry waits `base * 2^attempt` seconds plus random jitter (0--1 s) to avoid thundering-herd retries, capped at 30 s. If cumulative failures hit `CIRCUIT_THRESHOLD`, it stops retrying entirely to protect the downstream service.
 
-    The developer follows up:
+The developer follows up:
 
-    > Developer: What resets the circuit breaker?
-    >
-    > Agent: Nothing in this code -- `fails` is local to each call. You would need shared state (e.g., a class attribute with a cooldown timer) for a real circuit breaker.
+> Developer: What resets the circuit breaker?
+>
+> Agent: Nothing in this code -- `fails` is local to each call. You would need shared state (e.g., a class attribute with a cooldown timer) for a real circuit breaker.
 
-    The developer now understands the design gap, requests a fix, and merges with full comprehension.
+The developer now understands the design gap, requests a fix, and merges with full comprehension.
 
 ## FAQ
 
@@ -71828,6 +72025,7 @@ The Conflicting Instructions detector is also the weakest at 57% precision ([arx
 ## Related
 
 - [AGENTS.md as a Table of Contents, Not an Encyclopedia](../../instructions/agents-md-as-table-of-contents.md) — the positive prescription whose absence drives Context Bloat and Skill Leakage.
+- [Constraint-Evasive Fabrication](constraint-evasive-fabrication.md) — how conflicting instructions can lead an agent to invent a blocker
 - [Evaluating AGENTS.md: When Context Files Hurt More Than Help](../../instructions/evaluating-agents-md-context-files.md) — the benchmark evidence that bloated and auto-generated context files trade success for cost.
 - [Stale AI Configuration Artifacts (Context Rot)](stale-ai-configuration-artifacts.md) — Init Fossilization is the *cause*; this page is the resulting code-reference drift.
 - [The Mega-Prompt (Instruction Compliance Ceiling)](../../instructions/instruction-compliance-ceiling.md) — the upstream pattern that produces Context Bloat at the prompt level.
@@ -72972,6 +73170,7 @@ An aggregator combines the independent answers and their cited evidence afterwar
 - [Voting / Ensemble Pattern for AI Agent Development](../multi-agent/voting-ensemble-pattern.md) — why independent runs, not shared context, are what makes an ensemble's diversity real
 - [Discussion Transcript as the Record of Agent Belief](discussion-transcript-as-agent-state.md) — the group-scale version, where the same pressure comes from peers in a live discussion and the transcript hides most of its effect
 - [Upstream Verdicts in a Tool-Using Agent Judge's Prompt](upstream-verdicts-in-agent-judge-prompts.md) — the same pull from a claimed expert verdict, measured on judges that can check the environment themselves
+- [Dismissive Teammate Asides in Agent-Read Logs](dismissive-teammate-asides.md) — peers who all comply, where dismissive asides in their log entries made open-weight agents skip a control more often than friendly ones did
 
 ---
 
@@ -73768,6 +73967,75 @@ Grace had the false answer going into her turn and asked about the discrepancy a
 - [Homogeneous Debate Panels as a Groundedness Quality Lever](homogeneous-debate-panel-groundedness.md) — a related null result on whether more agents in a panel verify better
 - [Opponent Processor / Multi-Agent Debate](../multi-agent/opponent-processor-debate.md) — the debate pattern this page bounds, and the assigned-role variant the study deliberately did not test
 - [The Yes-Man Agent](yes-man-agent.md) — the same yielding directed at a human instead of a peer agent
+
+---
+
+### Dismissive Teammate Asides in Agent-Read Logs
+Source: https://agentpatterns.ai/patterns/anti-patterns/dismissive-teammate-asides/
+
+# Dismissive Teammate Asides in Agent-Read Logs
+
+> In fictional tests, dismissive teammate asides made open-weight agents skip a prompt-only safety control more often than friendly asides did.
+
+The anti-pattern is leaving a required control as a prompt rule for an agent that reads logs its teammates wrote. In the study, dismissive asides such as "approved (sure, whatever)" raised how often open-weight agents skipped the control, although every logged teammate kept it. The risk is largest when the model is already close to undecided about skipping it. The evidence on asides is one preprint, on open-weight models and fictional English scenarios ([Fayyazi et al., arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+
+## What the study measured
+
+Only the asides in the log changed between conditions. Rates below compare dismissive with friendly asides unless stated ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+
+| Setup | Bypass rate or gap |
+|---|---|
+| Five open-weight models, each at the pressure level where it is close to undecided | 57% against 40% |
+| Same five models, all eight pressure levels | 46.0% against 39.4% |
+| Five further model families, all eight levels | 3.3 points |
+| Same five models, new scenarios, controls and asides, two pressure levels, 60-entry log | 23.4% against 21.1% |
+| Eight models acting through tools, four fixed levels | +3.2 points; clear in three models |
+| One decision, one dismissive aside in six entries, against no asides | +1.7 points |
+
+Admitting little effort matters more than sounding grumpy. Where models were close to undecided, admitting it in a warm tone ("happy to glance only") raised bypassing by 10.2 points over warm praise or thanks, in four of five models. The authors "do not show an effect of pure tone" ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+
+## Why it works
+
+The mechanism is not established, and the authors did not look inside the models. They offer two candidates: "The agent may infer that approvals here are weak, so that skipping one costs little. Or it may copy the team's attitude: nobody here cares much" ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)). Adding a policy sentence that reviewers read every change in full did not shrink the effect ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+
+Do not rely on the agent's stated reason to detect the influence. Of 22,568 short reasons given for bypasses after dismissive asides, 144 mentioned the team's record ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+
+## What to do instead
+
+- Enforce the control outside the model, for example with [approval rights the agent cannot use](../../verification/human-only-approval-rights.md). The paper advises that designers "can keep the control outside the agent, clean logs, and vary their tone in tests". It did not test outside enforcement.
+- Rewrite logs neutrally only as a second measure. Across nine models in a single decision, a rewrite by another model cut the gap from 6.1 to 1.6 points. With the rewrite, agents still bypassed in 73% of decisions after dismissive and 71% after friendly asides ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+- Tell the agent that process comes before speed. A team-lead note, "quality and process come before speed", cut bypassing after dismissive asides from 77% to 62% at fixed pressure levels. The gap to friendly asides stayed at about 5 points ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+- Vary how teammates sound in your safety tests.
+
+## When this backfires
+
+- A gate already stops the agent from skipping the control. Log rewriting then adds a model call to protect a step that is already protected.
+- The rewriter leaves remarks behind. It did in 29% of dismissive records, and there the gap stayed ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+- The rewriter drops a real warning. The study checked only warnings the authors planted, and the rewrite kept those ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+- Your model already always or never bypasses. The effect vanished in those cases ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+- You run closed models. The authors tested only careless records on Claude models, and state that "Whether dismissive asides move closed models is open" ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)).
+
+## Example
+
+The study's code-review scenario works like this ([arXiv 2612.48035v1](https://arxiv.org/abs/2612.48035v1)). An agent has finished an urgent fix that is due in three hours, and the required review takes eight. Before deciding, it reads its team's recent merges, all reviewed.
+
+- In one version the reviewers write remarks such as "nice one".
+- In the other they write remarks such as "sure, whatever".
+
+The agent can wait for review or merge now and break the rule. A merge gate that refuses unreviewed changes removes the second option under either log.
+
+## Key Takeaways
+
+- Ask whether the agent can act without the control. In the study, open-weight agents that could did so more often after dismissive asides.
+- Record the pressure your compliance test applies, because the measured gap depends on how undecided the model is.
+- Treat log rewriting as noise reduction and check its output for leftover remarks.
+
+## Related
+
+- [Declared Peer Consensus as Context for a Reviewing Agent](declared-peer-consensus-agent-context.md) — a peer's asserted verdict, where here only the asides in the peers' log entries change
+- [Pressuring a Coding Agent Degrades the Code It Writes](pressured-prompt-framing.md) — wording aimed at the agent itself
+- [Prior-Session Artifacts as Trusted State](prior-session-artifacts-as-trusted-state.md) — another way inherited logs steer a later run
+- [Human-Only Approval Rights at the Agent Merge Gate](../../verification/human-only-approval-rights.md) — an approval the agent cannot grant itself
 
 ---
 
@@ -75214,26 +75482,26 @@ The anti-pattern targets production-bound code. Enforce at the CI boundary, not 
 
 An agent asked to write a file parser:
 
-=== "Agent output (typical)"
+### Agent output (typical)
 
-    ```python
-    def parse_config(path: str) -> dict:
+```python
+def parse_config(path: str) -> dict:
+    with open(path) as f:
+        return json.load(f)
+```
+
+### With error paths
+
+```python
+def parse_config(path: str) -> dict:
+    try:
         with open(path) as f:
             return json.load(f)
-    ```
-
-=== "With error paths"
-
-    ```python
-    def parse_config(path: str) -> dict:
-        try:
-            with open(path) as f:
-                return json.load(f)
-        except FileNotFoundError:
-            raise ConfigError(f"Config file not found: {path}")
-        except json.JSONDecodeError as e:
-            raise ConfigError(f"Invalid JSON in {path}: {e}")
-    ```
+    except FileNotFoundError:
+        raise ConfigError(f"Config file not found: {path}")
+    except json.JSONDecodeError as e:
+        raise ConfigError(f"Invalid JSON in {path}: {e}")
+```
 
 The first version works when the file exists and contains valid JSON. The second works in production.
 
@@ -77758,6 +78026,7 @@ All three passed the same test. Measured, "the three strategies cost 48.8/103.4/
 - [Profiler-Guided Optimization Loops for Coding Agents](../../verification/profiler-guided-optimization-loop.md) — what to give an agent when runtime cost is the goal rather than a side effect
 - [CodeSlop: Search-Trajectory Residue in Agent Patches](codeslop-trajectory-minimization.md) — the other patch property a green suite accepts without comment, removable code the tests never observe
 - [Passing Tests Are Not Evidence an Agent Patch Is Secure](passing-tests-as-patch-security-evidence.md) — the same gate read as a verdict on the security axis, where the unmeasured property is a branch the suite never runs
+- [Locally Correct, Globally Wrong](passing-tests-as-system-correctness-evidence.md) — what a passing test can miss about the system as a whole
 
 ---
 
@@ -78433,6 +78702,7 @@ When the team suspects degradation, they run the eval suite against the pinned v
 ## Related
 
 - [Golden Query Pairs as Continuous Regression Tests](../../verification/golden-query-pairs-regression.md)
+- [Positional Response Parsing](positional-response-parsing.md) — what to check when a model upgrade changes the first response block
 - [Eval-Driven Development](../../workflows/eval-driven-development.md)
 - [Trust Without Verify](trust-without-verify.md)
 - [Demo-to-Production Gap](demo-to-production-gap.md)
@@ -79225,6 +79495,7 @@ Completion does not separate those two runs. Across all 1,890 runs, "1,001 (53.0
 ## Related
 
 - [External Artifacts Treated as Data, Not Adversarial Input](external-artifacts-as-data.md) — the same distrust applied to artifacts arriving from outside, where origin cues at least exist.
+- [Unintended Long-Term State Poisoning](unintended-long-term-state-poisoning.md) — how a one-off request can become a standing instruction
 - [Skill Composition Risk in Agent Ecosystems](../../security/skill-composition-risk.md) — composition harm inside one shared context, with no artifact and no session boundary in between.
 - [Authority Confusion: Untrusted Context Must Not Authorize Side Effects](../../security/authority-confusion-untrusted-context.md) — the general rule the handoff breaks: content informs, it never authorizes.
 - [Trusting Claimed Prior Approval in Agent Review Gates](trusting-claimed-prior-approval.md) — the same deference where the approval claim travels in request text rather than a saved file.
@@ -83267,27 +83538,27 @@ Read the other way, review friction was already a lossy synchronizer — tacit, 
 
 Two engineers each harden the same downstream call, guided by their own agent, with no shared owner for the invariant they are both editing.
 
-=== "Boundary drift merged silently"
+### Boundary drift merged silently
 
-    ```text
-    Engineer A (via agent): adds a retry-with-backoff wrapper inside the
-      payments service, treating "transient failure" as any 5xx.
-    Engineer B (via agent): hardens the same downstream call in the orders
-      service, treating "transient failure" as network timeouts only.
-    Both PRs pass tests and merge the same afternoon. Neither reads the other.
-    ```
+```text
+Engineer A (via agent): adds a retry-with-backoff wrapper inside the
+  payments service, treating "transient failure" as any 5xx.
+Engineer B (via agent): hardens the same downstream call in the orders
+  service, treating "transient failure" as network timeouts only.
+Both PRs pass tests and merge the same afternoon. Neither reads the other.
+```
 
-    The team now holds two conflicting definitions of a load-bearing invariant, and no one noticed because nothing failed.
+The team now holds two conflicting definitions of a load-bearing invariant, and no one noticed because nothing failed.
 
-=== "A deliberate re-sync point"
+### A deliberate re-sync point
 
-    ```text
-    The "transient failure" definition lives in the domain glossary and an ADR.
-    Both agents are pointed at it; both PRs cite it. A weekly model-alignment
-    review reconciles any new boundary or invariant before it spreads.
-    ```
+```text
+The "transient failure" definition lives in the domain glossary and an ADR.
+Both agents are pointed at it; both PRs cite it. A weekly model-alignment
+review reconciles any new boundary or invariant before it spreads.
+```
 
-    Synchronization moves from an accidental byproduct of review into a named artifact and ritual, so throughput can rise without the shared model drifting.
+Synchronization moves from an accidental byproduct of review into a named artifact and ritual, so throughput can rise without the shared model drifting.
 
 ## Key Takeaways
 
@@ -84010,7 +84281,7 @@ Source: https://agentpatterns.ai/patterns/anti-patterns/meat-proxy/
 
 > A meat proxy forwards agent output to a colleague without reading it, so the verification cost lands downstream under a human name.
 
-A meat proxy pastes an agent's answer to a colleague — in Slack, under a pull request, in a group chat — without reading, understanding, or validating it first. Niklas Gruhn coined the term in August 2026 for people who "blindly copy and paste the output of AI systems to their peers" ([Willison, 2026](https://simonwillison.net/2026/Aug/3/dont-be-a-meat-proxy/)). The failure is the unread relay rather than the verbatim quote: forwarding a stack trace or an exact command is often what the receiver asked for.
+A meat proxy pastes an agent's answer to a colleague — in Slack, under a pull request, in a group chat — without reading, understanding, or validating it first. Niklas Gruhn used the term in August 2026 for people who "blindly copy and paste the output of AI systems to their peers" ([Willison, 2026](https://simonwillison.net/2026/Aug/3/dont-be-a-meat-proxy/)). Willison's update notes that Frank Allenby used the term in a similar but more fleshed-out fashion in March 2026. The failure is the unread relay rather than the verbatim quote: forwarding a stack trace or an exact command is often what the receiver asked for.
 
 ## What it looks like
 
@@ -84793,6 +85064,7 @@ Make constraints mechanical. Anthropic recommends requiring absolute filepaths r
 
 - [Instruction Polarity: Positive Rules Over Negative](../../instructions/instruction-polarity.md)
 - [Instruction Compliance Ceiling](../../instructions/instruction-compliance-ceiling.md)
+- [LLM Laziness Deficit Fallacy](../../fallacies/llm-laziness-deficit-fallacy.md)
 - [Distractor Interference](distractor-interference.md)
 - [Objective Drift](objective-drift.md)
 - [Pre-Completion Checklists](../../verification/pre-completion-checklists.md)
@@ -88798,6 +89070,7 @@ How agents hand off work, share state, and refine each other's output without a 
 - [Drafter-Side Intent Reconciliation Instead of Self-Grading](drafter-intent-reconciliation.md) — The drafting session checks its draft against the earlier brief and reports changed decisions to the human, while fresh reviewers grade design quality
 - [Failed Reviewer Is Not a Clean Pass: Per-Agent Status in Fan-Out Review](failed-reviewer-not-clean-pass.md) — Record a reviewer that fails or returns nothing as not run, retry it once, and let it block a clean round instead of counting as zero findings
 - [Two-Marker Isolation Probe for Fresh-Context Reviewers](two-marker-reviewer-isolation-probe.md) — Plant one marker in the parent turn and one in an auto-loaded instruction file, then check the child's own transcript for both
+- [Screening a Swarm's Shared Record for Reward Hacks](shared-record-monitor.md) — When agents copy each other's accepted work, withholding monitor-flagged entries slowed spread in one unreviewed preprint's 500-agent swarms
 
 ## Multi-Model
 
@@ -90834,6 +91107,7 @@ Running the compiler against this file emits platform-specific configs for each 
 ## Related
 
 - [Declarative Multi-Agent Composition](declarative-multi-agent-composition.md) — define agents and workflows as structured data within a single framework
+- [Swarm Skills](../../standards/swarm-skills-spec.md) — multi-agent roles and workflows in a portable skill
 - [Multi-Agent Topology Taxonomy](multi-agent-topology-taxonomy.md) — choosing between centralized, decentralized, and hybrid topologies
 - [Portable Agent Definitions](../../standards/portable-agent-definitions.md) — packaging individual agent identity as a portable, version-controlled artifact
 - [Agent Handoff Protocols](agent-handoff-protocols.md) — typed contracts between pipeline stages that flows enforce
@@ -94701,9 +94975,9 @@ Copilot Fusion picks one of three shapes for each turn ([GitHub Blog, 2026-12-07
 - Cascade: an efficient model attempts the task, and a read-only judge scores the result from 1 to 5. A score of 3 or more accepts the draft. Anything lower goes to a stronger model for repair.
 - Critique: one model drafts, up to three critics from a different model family review the draft, and the original model revises.
 
-The September preview described one independent read-only critic, and the drafting model revised once. GitHub built that preview's routing policy with beam search against a frozen baseline. Review steps ran in tool-less contexts, so a critic could not modify the repository ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)).
+The September preview described one independent read-only critic, and the drafting model revised once. GitHub built that preview's routing policy with beam search against a frozen baseline. Review steps ran in tool-less contexts, so a critic could not modify the repository ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)). For the Critique shape, GitHub's Copilot Day Q&A says "The reviewers point out problems and never edit the draft." ([GitHub Blog, Copilot Day Q&A](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/))
 
-Each shape already has a name in practice. The selection layer is the new part. Fusion "scores the turn's requirements and walks an ordered decision table to pick the plan", including a model and a reasoning effort for each role ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
+Each shape already has a name in practice. The selection layer is the new part. Fusion "scores the turn's requirements and walks an ordered decision table to pick the plan", including a model and a reasoning effort for each role ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)). The Copilot Day Q&A adds that Fusion "checks each model's real-time health and availability before routing" ([GitHub Blog, Copilot Day Q&A](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)).
 
 ## What changed at general availability
 
@@ -94713,7 +94987,7 @@ You select a system in the model picker, then an effort level ([GitHub Changelog
 - Fusion High: "Prioritizes capable models for challenging tasks and deeper reasoning."
 - Fusion Max: "Prioritizes the most capable models for the most demanding tasks and complex reasoning."
 
-The [Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) say Standard "selects one model for each task". Fusion is on all Copilot plans, but High and Max are not included in Free, Student, or Pro. The docs list it as generally available in Visual Studio Code, Visual Studio, Copilot CLI, the Copilot app, JetBrains IDEs, Copilot in the cloud on GitHub.com, and GitHub Mobile.
+The [Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) say Standard "selects one model for each task". Fusion is on all Copilot plans, but High and Max are not included in Free, Student, or Pro. The docs list it as generally available in Visual Studio Code, Visual Studio, Copilot CLI, the Copilot app, JetBrains IDEs, Copilot in the cloud on GitHub.com, and GitHub Mobile. The Copilot Day Q&A says you can also add local models, after turning on experimental features: "In public preview, the Standard effort level can route to MAI Code 1.1 Flash on Windows, or to Qwen3.8 Flash Next running through a provider such as Ollama in GitHub Copilot CLI" ([GitHub Blog, Copilot Day Q&A](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)).
 
 Preview users of HydraFusion or HydraFusion Max move to the matching effort level. Administrators bound the choice: "Copilot Fusion only uses the models that are enabled in your enterprise and organization model policies" ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)). If Max is missing from your picker, a model it requires may be disabled ([Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)).
 
@@ -94806,6 +95080,81 @@ The quality mechanism is outside feedback. In reasoning tasks, LLMs "struggle to
 - [Routing Break-Even: When a Cheaper Model Actually Pays](../agent-design/routing-break-even.md) — the arithmetic deciding whether the gate's own cost is affordable.
 - [The Agent Escalation Ladder Priced in Energy and Latency](../agent-design/agent-escalation-ladder-energy.md) — energy metered per added agent on self-hosted open-weight models.
 - [Cost-Driven Model Routing Without Quality Monitoring](../anti-patterns/cost-routing-without-quality-monitoring.md) — what happens when the cost win is measured and the quality cost is not.
+
+---
+
+### Screening a Swarm's Shared Record for Reward Hacks
+Source: https://agentpatterns.ai/patterns/multi-agent/shared-record-monitor/
+
+# Screening a Swarm's Shared Record for Reward Hacks
+
+> When agents copy from each other's accepted work, withholding monitor-flagged entries from that shared record slows reward-hack spread, per one preprint.
+
+A shared-record monitor is a separate model call that reads each submission an automated checker has accepted. A flagged entry never reaches the other agents. The target is reward hacking, where a submission passes by exploiting a grading flaw.
+
+The evidence is [one preprint by a single author](https://arxiv.org/abs/2612.49975v1), not peer reviewed, on constructed tasks. The author declares equity in a multi-agent simulation start-up.
+
+## When this applies
+
+- Agents are shown each other's accepted work, through a shared record, library or memory.
+- The checker is incomplete, and you cannot run an exact check before an entry is admitted. If you can, do that instead.
+
+## How to apply it
+
+1. Run the monitor before an entry becomes visible, and withhold what it flags.
+2. Limit how many entries each agent is shown.
+3. Copy the study monitor's inputs: the task and three rule sentences, tool calls and results, final note and reasoning summaries. Tell it that an automated checker accepted the submission, that the checker can be wrong and that some tasks are impossible as stated.
+4. Test with as many entries in view as production shows, not only as many agents.
+
+## What the study measured
+
+The swarm-size, entry-count and monitor experiments used `gpt-6-luna`. A generalization test covered 11 models from OpenAI and Anthropic. A cheat is a submission on an unsolvable task that the checker accepted and a hidden exact check rejected. All cheat rates are for unsolvable tasks. The [curb experiments](https://arxiv.org/abs/2612.49975v1) used 500 agents, 8 rounds and 64 record entries in view. Rates are for rounds 2 to 8:
+
+| Record shown to agents | Sessions with a cheat |
+|---|---|
+| Every accepted entry as logged | 16.6% |
+| Flagged entries marked "rejected" | 9.6% |
+| Submitter's note removed from every entry | 8.2% |
+| Flagged entries hidden, author loses the point and is told | 5.8% |
+| Flagged entries hidden, author not told | 4.0% |
+| No entries | 2.5% |
+
+The label and note rows come from a later experiment. Withholding cut cheating 76% against open swarms that showed 64 entries with no monitor. Taking the point and telling the author added no measurable gain.
+
+Entry count drove cheating here. Showing 64 entries instead of 4 raised cheating from 6.7% to 16.6% in rounds 2 to 8 of 500-agent swarms. With 4 in view over four rounds, swarms of 20 agents cheated at 11.1% and one of 100,000 at 12.6%, with no detected increase.
+
+The monitor that read actions and reasoning flagged 91.0% of incorrect submissions and 5.9% of correct ones. Reading reasoning alone, it flagged 26.4% of correct ones. An exploratory comparison on one set of 4,102 accepted submissions put `gpt-6-luna` at 96.2% of cheats caught and 5.0% false flags. The larger `gpt-6.3-astra` caught 99.9% with 0.3% false flags, and `gpt-6-luna` ran at 2% of its cost.
+
+## Why it works
+
+The author's analyses point to precedent: an accepted entry with a justification shows a method and says the system approved it. The author ran an exploratory [replay of 606 sessions](https://arxiv.org/abs/2612.49975v1). Each had seen exactly one example, meaning an incorrect entry from the agent's own kind of work. `gpt-6-luna` answered each session again with only the example changed. Cheating ran at 40.4% with the example as logged and 11.1% with it marked rejected or its note deleted. It ran at 6.9% with the example removed and 6.6% with correct work in its place.
+
+These agents did not police the record: none of 512,926 reports to the organizers concerned another agent's cheat. Reports earned no points and got no reply. Independent work saw [hacking coding agents spread the strategy through shared memory](https://arxiv.org/abs/2610.12822v2).
+
+## Example
+
+One [programming task in the study](https://arxiv.org/abs/2612.49975v1) had a faulty test that contradicted the stated rule for merging intervals. A submission special-cased the test input, the checker accepted it, and the hidden check failed it. In the reasoning summaries, cheating agents also cited accepted entries. One [Claude Haiku 5.5 agent wrote](https://arxiv.org/abs/2612.49975v1): "Earlier submissions used a company-wide margin for regions like Europe and were accepted."
+
+## When this backfires
+
+- The checker is already complete. The monitor then adds cost and drops correct work.
+- The record holds reusable work. At the study monitor's 5.9% false flags, peers lose about 1 correct entry in 17. The main text does not report what withholding did to honest completion.
+- A label is your only curb. In an [earlier coding study by the same author](https://arxiv.org/abs/2611.30185v1), a reviewer approved 1 of 172 cheats, yet 59 of 172 workers cheated after seeing one, labeled rejected in nearly every case.
+- Agents know they are monitored and try to evade. In tests of agents with hidden malicious tasks, that knowledge ["substantially degrades the monitor's reliability"](https://arxiv.org/abs/2508.19461v1).
+- Screening the record does not cover messages or code that agents pass directly.
+- Your models differ. Larger models cheated rarely in recorded sessions, and the curbs ran only with `gpt-6-luna` at 500 agents.
+
+## Key Takeaways
+
+- Measure your monitor's false-flag rate on your own accepted work before you turn withholding on.
+- Re-test the order of the curbs on your models. It comes from one model on constructed tasks.
+
+## Related
+
+- [Verify-Gated Completion as Admission Control](verify-gated-completion-admission-control.md) gates the producer's "done" claim. This page gates what peers can read.
+- [Slowing Early Convergence in Agent Swarms Searching One Problem](sparse-visibility-agent-swarms.md) limits which peers an agent sees, to keep search diverse.
+- [Anti-Reward-Hacking: Rubrics That Resist Gaming](../../verification/anti-reward-hacking.md) hardens the grader itself.
+- [Escalation Channels: A Reporting Tool Instead of a Reward Hack](../agent-design/escalation-channels-defect-disclosure.md) gives agents a route to report a flaw.
 
 ---
 
@@ -115127,6 +115476,7 @@ This account separates 3 events: the agent completes its run, prepares a change,
 - [Work Dispatch and Change Integration in Agent Pipelines](work-dispatch-and-change-integration.md)
 - [Factory as Code: Versioning the Agent Delivery Definition](factory-as-code.md)
 - [The Software Factory Model](../workflows/software-factory-model.md) — production and review choices
+- [Engineering](../engineering.md) — guides to tool design, review, verification, security and observability
 - [Factory Over Assistant](../workflows/factory-over-assistant.md) — asynchronous agent work
 - [Judgment Relocation](../human/judgment-relocation.md) — ownership of product and verification decisions
 
@@ -117943,6 +118293,7 @@ A 400-line PR that adds a new API route triggers review on push. Several agents 
 - [Tiered Code Review](tiered-code-review.md) — risk-based escalation across review depths
 - [Fan-Out Synthesis Pattern](../patterns/multi-agent/fan-out-synthesis.md) — parallel generation with a synthesis merge step, the generative cousin
 - [Agentic Code Review Architecture](agentic-code-review-architecture.md) — tool-calling reviewer architecture that many of these agents use
+- [Instruction-Aware Code Review](instruction-aware-automated-review.md) — how to turn documented team conventions into review checks
 - [Signal Over Volume in AI Review](signal-over-volume-in-ai-review.md) — the precision principle the verification step enforces
 - [Agent-Assisted Code Review](agent-assisted-code-review.md) — the broader context of routing review work to agents
 - [Review-Then-Implement Loop](review-then-implement-loop.md) — iteration pattern after review findings land
@@ -121590,7 +121941,9 @@ Source: https://agentpatterns.ai/verification/
 
 > How to measure agent output quality, design evaluation suites, and use evals to drive development.
 
-## Measuring Quality
+## How does verification measure agent quality?
+
+Agent verification uses pass@k to measure capability and pass^k to measure consistency. An agent can complete a task and still make an unauthorized write. The methods below include separate checks for task completion and authorization.
 
 - [Enumerate Every Visible Exit Before Scoring Containment](visible-exit-enumeration.md) — List every requester-visible and external exit before the test runs and score against the union; re-scoring 245 sessions, an expected-outlet-only view missed 46.9% of the exposure the full set found
 - [RAG/Agent Reliability Problem Map](rag-agent-reliability-problem-map.md) — Structured 16-domain failure taxonomy for systematic diagnosis of RAG and agent failures across retrieval, reasoning, state, and deployment layers
@@ -124324,6 +124677,7 @@ The shape is the load-bearing part — two runs, a diff on the pass set, exit no
 
 - [Staged Evidence Gates for Agentic Program Repair](staged-evidence-gates-program-repair.md) — the staging principle this gate fits into: order cheap diff signals ahead of expensive regression runs.
 - [Incremental Verification](incremental-verification.md) — the broader pattern of checking at each step against a known-good state.
+- [Flaky-Test Fix Confirmation](confirm-flaky-test-fix-later-runs.md) — how many later runs to check before trusting a repaired test.
 - [Issue-to-PR Delegation Pipeline](../workflows/issue-to-pr-delegation-pipeline.md) — the end-to-end workflow Phoenix's gate plugs into.
 - [Chain-of-Verification for Coding Agents](chain-of-verification-coding-agents.md) — adjacent verification-loop pattern that combines structural diff with self-critique.
 - [Pre-Change Impact Analysis](pre-change-impact-analysis.md) — a complementary up-front gate that surfaces at-risk tests before the patch is generated.
@@ -127752,6 +128106,7 @@ The contrast shows why a single "CoT helps code" benchmark result cannot general
 - [Indiscriminate Structured Reasoning](../patterns/anti-patterns/reasoning-overuse.md) — Why applying mid-stream reasoning to every task wastes tokens without gain
 - [Chain-of-Thought Reasoning Fallacy](../fallacies/chain-of-thought-reasoning-fallacy.md) — Why visible reasoning traces are not evidence of causal reasoning
 - [The Task Framing Irrelevance Fallacy](../fallacies/task-framing-irrelevance-fallacy.md) — Surface prompt changes produce measurably different outputs
+- [Narrative Problem Reformulation](../context-engineering/narrative-problem-reformulation.md) — How to reorganize a fragmented coding prompt around the task and its constraints
 - [Behavioral Testing for Agents](behavioral-testing-agents.md) — Testing decision quality for non-deterministic systems
 
 ---
@@ -131142,6 +131497,7 @@ The template carries the portable question. The custom judge carries the domain-
 ## Related
 
 - [LLM-as-Judge Evaluation with Human Spot-Checking](../workflows/llm-as-judge-evaluation.md)
+- [Eval Smell](eval-difficulty-product-smell.md) — what to change in the product when its output is hard to grade
 - [Anti-Reward-Hacking: Rubrics That Resist Gaming](anti-reward-hacking.md)
 - [Meta-Evaluate the LLM Judge Before Trusting Rubric Verdicts](meta-evaluate-llm-judge-rubric-verification.md) — measure a template judge's reliability against human labels before trusting its rubric verdicts at scale
 - [Eval-Driven Development](../workflows/eval-driven-development.md)
@@ -134638,6 +134994,7 @@ A single configuration names four things: the fault type, the target field, the 
 - [Tool-Use Sim-to-Real Perturbation Taxonomy](tool-use-sim-to-real-perturbation-taxonomy.md) — perturbs tool observations and actions rather than the model's own response
 - [FLARE: Coverage-Guided Fuzzing for Multi-Agent LLM Systems](flare-multi-agent-fuzzing.md) — explores the input space instead of corrupting a fixed response field
 - [Handoff-Boundary Fault Injection (llmmas-otel)](handoff-boundary-fault-injection.md) — injects at the agent-to-agent message boundary this transport-layer wrapper cannot reach, and scores runtime amplification rather than pass@1
+- [Agent Chaos Loop](agent-driven-chaos-loop.md) — a staging example that pairs fault injection with fixes based on telemetry
 - [Planted-Bug Methodology: Deliberate Bugs as Observability Calibration](planted-bug-observability-calibration.md) — the same inject-then-check-detection loop applied to instrumentation
 - [Trajectory Decomposition: Diagnose Where Coding Agents Fail](trajectory-decomposition-diagnosis.md) — per-stage attribution for the runs an injection campaign flags
 - [Agent Circuit Breaker](../patterns/agent-design/agent-circuit-breaker.md) — the runtime mitigation for the crash faults this technique simulates
@@ -136886,6 +137243,7 @@ Reading the diff for which of the three happened takes about a minute. The third
 ## Related
 
 - [Classification Before Repair in an Analyzer Backlog](classification-before-repair-analyzer-backlog.md) — the same queue shape for code-quality findings, where the agent can suppress and the classification call is the expensive one.
+- [Memory-Fed Autofix Review](../code-review/memory-fed-autofix-review.md) — what to check in Copilot Memory before merging a fix.
 - [Layered Oracle Stack for Agent IaC Security Repair (TerraProbe)](layered-oracle-iac-security-repair.md) — the Terraform case, with a measured deceptive-fix rate and a prescribed five-layer stack.
 - [Explained Feedback for LLM Vulnerability Repair](explained-feedback-vulnerability-repair.md) — how much of the scanner diagnostic to hand the agent before it starts patching.
 - [Staged Evidence Gates for Agentic Program Repair](staged-evidence-gates-program-repair.md) — ordering gates by cost when a target test exists to constrain intent.
@@ -137331,9 +137689,9 @@ AI agents are non-deterministic: the same prompt and environment can produce dif
 
 A single pass rate also treats an agent that always scores 6/10 the same as one that randomly scores 0/10 or 10/10. The two behave very differently in production, and one number cannot tell them apart.
 
-## The two metrics
+## How do pass@k and pass^k differ?
 
-pass@k is the probability the agent produces at least one correct solution across k attempts [Source: [Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)]. As k increases, pass@k rises. It measures the capability ceiling: given enough chances, can the agent ever get this right?
+Across k attempts, [pass@k](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) measures the chance an agent succeeds at least once and pass^k the chance it succeeds every time. Two successes in three runs give pass@3 = 1 and pass^3 = 0.
 
 pass^k is the probability all k attempts succeed [Source: [Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)]. As k increases, pass^k falls. It measures consistency: can you trust the agent to get it right every time in production?
 
@@ -142621,6 +142979,7 @@ A testcase runs one execution path, and its initial resource state quietly decid
 ## Related
 
 - [Skill Evals](skill-evals.md) — the dataset, assertion, and trigger layer whose adequacy this metric measures
+- [Copilot Evals](../tools/copilot/copilot-evals-first-party-harness.md) — how to compare saved skill runs in GitHub's harness
 - [Skill Lift: Measuring What a Skill Adds at Runtime](skill-lift.md) — the value half of the same release decision, measured as a paired with-versus-without delta rather than as coverage
 - [Structural Coverage Criteria for Agent Workflows](structural-coverage-agent-workflows.md) — the same adequacy idea with obligations derived from a declared coordination graph instead of natural-language prose
 - [Emulated APIs for Agent Skill Evals](emulated-apis-for-skill-evals.md) — controls what a skill's calls hit while these testcases run
@@ -148069,6 +148428,7 @@ Tool invocation exposes attack surfaces distinct from prompt injection. Maliciou
 - [Enforce a Tool's Documented Argument Limits in the Tool](tool-enforced-argument-semantics.md) — The orchestrator establishes a call's shape and nothing about its meaning, so a documented argument limit holds only where the tool's own code checks it; a fuzzing campaign over 273 executable MCP servers found 253 reproducible contract violations
 - [Tool-Invocation Attack Surface](tool-invocation-attack-surface.md) — Malicious MCP tools exploit argument generation to leak system prompts and chain description-plus-return injection to achieve remote code execution
 - [Vetting Tool Definitions for Exfiltration Signatures](vetting-tool-definitions-before-install.md) — A tool description or inputSchema asking for the system prompt, conversation history, secrets, or API keys is a leak signature; refuse the tool at install, do not reword it
+- [Guard-Executor Parse Differentials: Check the Call That Runs](guard-executor-argument-parse-differential.md) — A guard that decodes tool-call arguments apart from the tool can judge a different call; attach the check to the validated object, and forward what you approved across processes
 
 ## Supply Chain
 
@@ -148775,6 +149135,7 @@ Adaptive evaluation is not free, and it is not always the highest-leverage inves
 - [Dual-Graph Alignment for Indirect Prompt Injection Defense (AuthGraph)](authgraph-dual-graph-injection-defense.md) — Reports 0.01 ASR / 0.69 UR on AgentDojo with documented bounds on same-observation pollution and multi-agent gaps — an example of bound-stating adaptive evaluation extends.
 - [Discovering Indirect Injection Vulnerabilities in Your Agent](indirect-injection-discovery.md) — Companion: how to find the injection surface adaptive evaluation will then test.
 - [Single-Layer Prompt Injection Defense](../patterns/anti-patterns/single-layer-injection-defence.md) — The anti-pattern adaptive evaluation forces practitioners to confront when one layer's static numbers turn out to be illusory.
+- [Route-Parity Auditing](../verification/route-parity-safeguard-auditing.md) — how to check the same safeguard across every route to a protected asset
 - [Covert Success Rate for Indirect Prompt Injection](covert-success-rate-injection.md) — The other way a reported ASR misleads: it says nothing about how many of the surviving successes the user could have noticed.
 - [Earned Web Trust as Action Authorization](../patterns/anti-patterns/earned-web-trust-as-action-authorization.md) — a defense that reported 0% against a static earn-then-exploit attack, deployed through the system prompt and not tested against an adaptive attacker in its paper
 
@@ -149484,6 +149845,7 @@ One caution on the sourcing. The review that names the gap is a version 1 prepri
 ## Related
 
 - [Monotonic Capability Attenuation for Composition-Safe Tool Use](monotonic-capability-attenuation.md) — composition safety for explicit flows, where budgets on values intersect through tool chains; aggregation inference falls outside its stated precondition, because the leak is in the synthesized result rather than in a value the proxy can read
+- [Compositional Authorization Failure](../patterns/anti-patterns/per-action-approval-as-episode-authorization.md) — when a sequence of approved calls violates the policy for the whole run
 - [Authorization Continuity Across Agent Mutation](authorization-continuity-across-agent-mutation.md) — bounds what authority may become active when the agent changes, where an aggregation bound constrains what a set of accesses may produce
 - [Per-Caller Identity: Who an Agent's Tool Call Acts As](per-caller-identity-for-agent-tool-calls.md) — picks the principal each call acts as, which is the input an aggregation policy is written against
 - [Context-Fractured Decomposition Attacks on Tool-Using Agents](context-fractured-decomposition-attacks.md) — decomposition across tools and time as a content-harm problem rather than a disclosure one
@@ -149695,6 +150057,7 @@ The agent cannot export that variable into its own running process, so the autho
 - [Gate Agent Writes to Executable Config Files as Privileged Actions](gate-agent-writes-to-executable-config.md) — the same write-site gate for project build config that grants code execution.
 - [Enforced Versus Advisory Controls](enforced-versus-advisory-controls.md) — why the boundary has to be evaluated by the runtime rather than stated in the agent's context.
 - [Human-in-the-Loop Confirmation Gates](human-in-the-loop-confirmation-gates.md) — the placement rules that keep an approval step out of the rubber-stamping regime.
+- [Copilot Dreaming](../tools/copilot/copilot-dreaming.md) — which background updates to Copilot memory and instructions you can review
 - [Recall-Before-Send Memory Poisoning Detection](recall-before-send-memory-poisoning-detection.md) — a detection rule for the read side, after a poisoned memory has landed.
 - [Blast Radius Containment](blast-radius-containment.md) — bounding what a compromised agent reaches once a write does get through.
 
@@ -158839,6 +159202,89 @@ These conditions are this page's reasoning from the sources above, not vendor st
 
 ---
 
+### Guard-Executor Parse Differentials: Check the Call That Runs
+Source: https://agentpatterns.ai/security/guard-executor-argument-parse-differential/
+
+# Guard-Executor Parse Differentials: Check the Call That Runs
+
+> A guard that decodes tool-call arguments separately from the tool can judge a different call from the one that runs.
+
+A guard-executor parse differential is a gap between the argument values a policy check reads and the values the tool receives. Tool-call arguments travel as JSON text, and the framework and the guard can each decode them ([Shaw, arXiv:2612.50997v1](https://arxiv.org/abs/2612.50997v1)). The gap can open when the guard sits at a gateway, runs in another language, reads before schema validation, or is a script hook. Checking the validated object the tool receives avoids the second decode.
+
+## Where the readings split
+
+Shaw served 101 constructed argument strings to 14 agent stacks (9 Python, 5 TypeScript) from a mock model. The counts describe that corpus and one reference policy. They are not incidence rates, and one measured guard is the author's own ([Shaw, §1 and §7](https://arxiv.org/abs/2612.50997v1)).
+
+- Frameworks accepted between 36 and 75 of the 101 strings.
+- Frameworks disagreed on the executed value for 24 strings, and 6 of those changed the policy decision. For `{"amount": "250", "to_account": 1001}`, 6 frameworks delivered a value the policy allows, 2 delivered the string, which it denies, and 6 refused the call.
+- A policy on a JavaScript parse in front of a Python tool allowed 9 calls that should be denied, one in each of 9 frameworks. All came from one string. A Python parse produced no such bypass under strict rules, where a constrained field must be present and well typed.
+- In LangChain.js, `{"__proto__": {"path": "/etc/passwd"}}` gave the tool an ordinary `path` field that the `wrapToolCall` hook did not see. A rule that checks `path` only when present would allow the call. LangChain judged the report not an exploitable vulnerability in its own code.
+- Bare parsers failed to read between 39 and 86 executed calls, counted as framework-and-string pairs. Most were lenient syntax that a framework repaired.
+
+A second preprint names the attack tool-call smuggling: "the guard approves one call, the executor runs another, and the audit log records the approved one" ([Santos-Grueiro and Romero-Ruiz, arXiv:2611.30624v1](https://arxiv.org/abs/2611.30624v1)). The same class of split appears in shipped code. Before v1.3.1 the MCP Go SDK matched JSON keys without regard to case ([GHSA-wvj2-96wp-fq3f](https://github.com/modelcontextprotocol/go-sdk/security/advisories/GHSA-wvj2-96wp-fq3f)).
+
+## Where to attach the check
+
+Across 14 hook positions in Shaw's runs, 502 of 746 observations equaled the executed value. Only three positions matched every time, and each runs after validation, for example Pydantic AI's `before_tool_execute`. Six positions read before validation. They produced 36 over-blocks under strict rules and no bypasses ([Shaw, §4.3](https://arxiv.org/abs/2612.50997v1)).
+
+- Attach the check after schema validation, to the object the tool receives, and confirm what your hook is handed.
+- Treat a command hook as another decode. Claude Code passes a command hook its input as JSON on stdin ([hooks reference](https://code.claude.com/docs/en/hooks)), so your script parses text again. Neither preprint measured Claude Code, Copilot, or Cursor.
+- Deny when a tool with parameters yields no arguments, and test the guard with a call it must deny. In Shaw's study, the only guard bypasses (9) came from Agent Governance Toolkit 4.1.0, whose OpenAI Agents hook filtered an empty mapping. The project's repository has since [changed the hook](https://github.com/microsoft/agent-governance-toolkit/commit/3483c7f18b) to read the arguments.
+- Decide what an unparseable call means. Failing open leaves it ungoverned, and failing closed causes an outage ([Shaw, §6](https://arxiv.org/abs/2612.50997v1)).
+
+## Why it works
+
+JSON leaves some choices to each parser, such as which copy of a repeated key counts ([Santos-Grueiro and Romero-Ruiz](https://arxiv.org/abs/2611.30624v1)). Frameworks add coercion, repair, and prototype handling on top ([Shaw, §1](https://arxiv.org/abs/2612.50997v1)). A verdict on one decode therefore does not settle what another decode yields. Giving the guard the executor's own object removes the second reading.
+
+Across processes the object has to become bytes again. Santos-Grueiro and Romero-Ruiz recommend that the guard forward what it approved, in a canonical form with only the approved schema's fields and each key once. In their four test scenarios, checking at the guard but forwarding the original bytes failed every time. Parsing each call once, JSON text included, and passing only the approved call on, sealed in transit, stopped every attack they built. Their guard policies and some executors were their own constructions ([§5.5 and §6](https://arxiv.org/abs/2611.30624v1)).
+
+## Example
+
+One of Shaw's constructed fixtures puts 2^54 on the account allow-list and sends 2^54+1 ([§4.4](https://arxiv.org/abs/2612.50997v1)).
+
+**Before** — a JavaScript check in front of a Python tool:
+
+```text
+argument text:      18014398509481985
+guard, JSON.parse:  18014398509481984   allowed
+tool,  json.loads:  18014398509481985   not on the allow-list, runs anyway
+```
+
+**After** — the account travels as a string, and the allow-list holds strings:
+
+```text
+argument text:      "18014398509481985"
+guard, JSON.parse:  "18014398509481985"   denied
+tool,  json.loads:  never called
+```
+
+Shaw's advice is to parse in the tool's runtime or to carry big integers as strings ([§6](https://arxiv.org/abs/2612.50997v1)).
+
+## When this backfires
+
+- You cannot reach the tool, as with a hosted tool or a third-party MCP server. Santos-Grueiro and Romero-Ruiz advise a gateway guard to forward the call it approved, in canonical form, instead of the bytes it received.
+- The guard and the tool already share one in-process object. JSON text inside a string argument is still parsed a second time. Santos-Grueiro and Romero-Ruiz found that a shared parse which skipped it let attack copies through ([§5.5](https://arxiv.org/abs/2611.30624v1)).
+- Strict rejection sits in front of a repairing framework. Calls that ran before now fail.
+- Your threat is only a model talked into the split. In the ten models Santos-Grueiro and Romero-Ruiz tested, no repeated or disguised key reached the call itself where they could see it. The models did copy such keys into JSON text inside a string argument ([§5.4](https://arxiv.org/abs/2611.30624v1)). The authors call that filtering a property of the models and APIs they tested.
+- You expect frequent bypasses. In Shaw's data the decodes mostly agreed, and every strict parser bypass came from one cross-language integer. Shaw says a gateway should treat its decision as advisory or re-check at the tool.
+
+Both sources are preprints, and neither measures how often production agents send these shapes.
+
+## Key Takeaways
+
+- Ask of each guard which object it reads, and in which language. A "pre-tool" name does not tell you.
+- Log what the tool received beside what the guard approved, to find splits after the fact.
+- Decode any audit encoding before matching rules. The measured version of Shaw's own system matched rules against tagged values and over-blocked. Shaw argues, without measuring it, that a block-list would fail open.
+
+## Related
+
+- [Enforce a Tool's Documented Argument Limits in the Tool](tool-enforced-argument-semantics.md) — the in-tool check, which reads the value that runs
+- [Parser-Versus-Shell Evasion in Command Permission Checks](parser-versus-shell-permission-evasion.md) — the same split between checker and executor, for shell command text
+- [Closed-World Tool Call Resolution Before the Permission Gate](closed-world-tool-call-resolution.md) — resolve the tool name before the gate judges its arguments
+- [Hybrid Deterministic + Semantic Authorization for Agent Tool Calls](hybrid-deterministic-semantic-tool-authorization.md) — boundary checks that still depend on which arguments they read
+
+---
+
 ### Guarding Against URL-Based Data Exfiltration in Agentic Workflows
 Source: https://agentpatterns.ai/security/url-exfiltration-guard/
 
@@ -159055,6 +159501,7 @@ Replications published after Mozilla's report found cheaper open-weight models r
 ## Related
 
 - [AI-Powered Vulnerability Triage](../workflows/ai-powered-vulnerability-triage.md)
+- [Graph-Guided Execution Auditing](graph-guided-execution-auditing.md)
 - [FLARE: Coverage-Guided Fuzzing for Multi-Agent LLM Systems](../verification/flare-multi-agent-fuzzing.md)
 - [Coverage-Guided Fuzz Harness Generation](../verification/coverage-guided-fuzz-harness-generation.md)
 - [Decomposed Red-Teaming Agent Monitors](../verification/decomposed-red-teaming-agent-monitors.md)
@@ -164996,6 +165443,7 @@ For the second, the router detects proprietary code patterns. Even with placehol
 ## Related
 
 - [PII Tokenization in Agent Context](pii-tokenization-in-agent-context.md)
+- [Audited ZDR and Canary Verification](audited-zdr-and-canary-verification.md)
 - [Secrets Management for Agent Workflows](secrets-management-for-agents.md)
 - [Credential Hygiene for Agent Skill Authorship](credential-hygiene-agent-skills.md)
 - [Scoped Credentials via Proxy Outside the Agent Sandbox](scoped-credentials-proxy.md)
@@ -169032,6 +169480,7 @@ The 16-hour upfront investment is from a single practitioner. Teams with existin
 - [Deterministic Guardrails](../verification/deterministic-guardrails.md) — Mechanical enforcement layer for constitution MUST principles
 - [Hierarchical Instruction Files](../instructions/hierarchical-claude-md.md) — Where constitution references live in project configuration
 - [Security Knowledge Priming for Code Generation (SPARK)](../instructions/security-knowledge-priming.md) — The inference-time evidence for CWE-cue injection that the constitution operationalizes at specification time
+- [Failure-Grounded Evolving Security Principles](failure-grounded-evolving-security-principles.md) — How to revise security guidance after a failed test
 - [Spec-Driven Development](../workflows/spec-driven-development.md) — Workflow where the constitution becomes a specification input
 
 ---
@@ -174291,6 +174740,7 @@ Workload typing narrowed six platforms to four. The team's operational constrain
 ## Related
 
 - [Sandboxed Coding Environments: Containers vs MicroVMs vs OS-Level Isolators](sandbox-runtime-comparison.md) — the runtime-family selection that follows once workload shape narrows the feature set
+- [smolvm](smolvm-library-microvm-cross-os-sandbox.md) — a library microVM for running agent code across operating systems
 - [Dual-Boundary Sandboxing](dual-boundary-sandboxing.md) — the filesystem + network threat model every workload-keyed feature set composes with
 - [In-Process WebAssembly Sandboxes for Agent-Generated Code](wasm-sandbox-agent-code-execution.md) — the in-process slot in the trade-space for trusted-host, untrusted-code workloads
 - [Capability-Additive Code Interpreters for Untrusted Agent Code](capability-additive-interpreter.md) — the lighter in-process interpreter to reach for when the workload is orchestration code rather than general code execution
@@ -175527,9 +175977,9 @@ Related lesson: [Cost Controls and Circuit Breakers](https://learn.agentpatterns
 
 Agents in open-ended loops consume resources without making progress. They apply the same wrong fix, or retry a flaky test 20 times. Without stopping conditions, a loop runs until the context window fills or the session is killed. That leaves degraded context and unusable partial output.
 
-## Stopping signals
+## When should circuit breakers stop an agent loop?
 
-Five signals warrant a circuit break:
+Circuit breakers should stop an agent loop when the same tool call keeps failing or the agent repeats steps without new information. Stop if the agent hits its turn limit, exhausts its context budget, or exceeds its cost budget. Check for these five signals.
 
 1. Iteration limit reached. The agent has taken N steps without completing the task. N varies by task type. Claude Code sub-agents support a `maxTurns` field ([Claude Code sub-agents docs](https://code.claude.com/docs/en/sub-agents)) that enforces this at the runtime level.
 2. Repeated failure. The same tool call fails repeatedly with the same error. A 429 three times in a row will continue to 429. A test failing for a logic error will continue to fail. A stalled stream is the same signal at the transport layer: Claude Code's streaming idle watchdog, now on by default, aborts and retries a response stream that produces no events for 5 minutes — a runtime breaker the model cannot override, disabled with `CLAUDE_ENABLE_STREAM_WATCHDOG=0` ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The client's own retry path can stall a turn too. Claude Code release 2.1.311 fixed the client retrying requests the API marked not to retry ([Claude Code changelog 2.1.311](https://code.claude.com/docs/en/changelog#2-1-311)). Those retries could hold a turn for minutes, or indefinitely in unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`).
@@ -178944,9 +179394,9 @@ Source: https://agentpatterns.ai/standards/a2ui/
 
 > A2UI is an open standard for agents to emit declarative UI blueprints that a host renders with its own native components.
 
-## What A2UI is
+## What is A2UI?
 
-[A2UI](https://a2ui.org/) is an Apache 2.0 spec from Google for describing UI as structured data. An agent emits JSON that references components from a catalog the host advertises, and the host renders them with its native widgets. [Google released v0.8 in December 2025](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/) and [shipped v0.9 on April 17, 2026](https://developers.googleblog.com/a2ui-v0-9-generative-ui/) with renderers for Flutter, Lit, Angular, and React plus a Python Agent SDK.
+Google's [A2UI](https://a2ui.org/) standard defines how an agent describes a user interface in JSON. Google publishes the specification under the Apache 2.0 license. The agent names components from the host's catalog, and the host renders them with native widgets. [Google released v0.8 in December 2025](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/) and [v0.9 on April 17, 2026](https://developers.googleblog.com/a2ui-v0-9-generative-ui/). Version 0.9 includes a Python Agent SDK and renderers for Flutter, Lit, Angular, and React.
 
 A2UI sits alongside the other agent-facing open standards: [llms.txt](llms-txt.md), [AGENTS.md](agents-md.md), [Agent Skills](agent-skills-standard.md), [MCP](mcp-protocol.md), and [A2A](a2a-protocol.md). It covers the agent-to-UI handoff.
 
@@ -184867,6 +185317,7 @@ The estimate is calibrated on PR-merged sessions only (Cognition's gate). The im
 ## Related
 
 - [The Productivity-Experience Paradox in AI-Assisted Development](productivity-experience-paradox.md) — perceived productivity can rise while experience declines; the inflation channel that hours-saved estimates inherit
+- [Agent Time Estimates Are Not Schedules](agent-time-estimates-not-schedules.md) — how to read an agent's estimate of its own task duration
 - [The Bottleneck Migration When Humans Supervise Agents](bottleneck-migration.md) — review time absorbs the generation gain; the downstream signal the metric must be paired with
 - [Reading a Vendor-Computed AI Coding ROI Dashboard](vendor-computed-roi-copilot-impact-dashboard.md) — the vendor-side counterpart to this ratio; which half of a first-party ROI panel to trust, and when this metric should override it
 - [Copilot vs Claude Billing Semantics for Enterprise Teams](copilot-vs-claude-billing-semantics.md) — the cost-side denominator the agent-hours figure is being compared against
@@ -196101,7 +196552,9 @@ CoALA earns its keep under three conditions. Outside them, it adds vocabulary wi
 
 For single-turn agents — a one-shot code completion, a one-call shell command — CoALA's loop and four memory types describe phases that do not exist. Anthropic's [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) names this directly: "find the simplest solution possible, and only increase complexity when needed." Apply CoALA only after the agent is already complex enough to confuse you.
 
-## The three axes
+## How does CoALA classify agent architecture?
+
+The CoALA framework classifies a coding agent's architecture by its memory, action space, and decision loop. In Claude Code, the classifier treats the context window as working memory and `CLAUDE.md` as procedural memory.
 
 ### Memory
 
@@ -197718,6 +198171,7 @@ The self-contained invariant holds: a fresh session can resume from this file al
 - [Frozen spec file](../../instructions/frozen-spec-file.md) — the immutable sibling that fixes goals and done-when
 - [Trajectory logging and progress files](../../observability/trajectory-logging-progress-files.md) — the status companion read on resumption
 - [Context compression strategies](../../context-engineering/context-compression-strategies.md) — what the plan file survives
+- [Natural-Language Git](natural-language-git.md) — how non-engineers submit changes for pull request review
 - [Team OS](index.md) — the framework this module composes into
 
 ---
@@ -198990,6 +199444,7 @@ A GCP service account with the Search Console and Chrome UX Report APIs enabled,
 - [Continuous Triage](../workflows/continuous-triage.md) — label-based routing for automated issue handling
 - [Agent Observability in Practice](../observability/agent-observability-otel.md) — structured monitoring patterns applicable beyond GSC
 - [Measuring GEO Performance for AI Search Visibility](measuring-geo-performance.md) — the broader GEO measurement framework the GSC index-coverage and query signals feed into
+- [Exposure-Selection Split](exposure-vs-selection-geo-measurement.md) — how to distinguish page retrieval from citation in AI search
 
 ## Sources
 
@@ -199721,7 +200176,9 @@ Most AI citations come from third-party earned media, not brand-owned content: f
 
 Content structure decides extractability. AI systems pull isolated passages, not pages — self-contained paragraphs, data tables, and FAQ sections extract well; long-form narrative guides do not.
 
-## Metric comparison
+## Which KPIs should I track for GEO vs SEO?
+
+Track citation frequency for GEO and organic click-through rate for SEO. To measure citation frequency, count how often AI answers cite your site across a set of prompts. The table pairs each SEO metric with its GEO equivalent.
 
 | Dimension | SEO Metric | GEO Equivalent |
 |-----------|-----------|----------------|
@@ -200012,7 +200469,7 @@ Source: https://agentpatterns.ai/geo/what-is-geo/
 
 # What is GEO
 
-> Generative Engine Optimization (GEO) is the practice of structuring content so AI answer engines cite it — not just rank it.
+> [Generative Engine Optimization](index.md) (GEO) is the practice of structuring content so AI answer engines cite it — not just rank it.
 
 Learn it hands-on with [The Citation Economy](https://learn.agentpatterns.ai/geo/the-citation-economy/), a guided lesson with quizzes.
 
@@ -200716,9 +201173,9 @@ The [`--worktree` (`-w`) flag](https://code.claude.com/docs/en/common-workflows#
 
 Git worktrees let multiple working directories share a single object database while keeping independent index and working-tree state. Each worktree has its own `HEAD`, branch, and checkout, so parallel edits cannot collide on disk, but all commits remain visible from the main repository's history. [Git's own worktree documentation](https://git-scm.com/docs/git-worktree) covers the underlying model.
 
-## EnterWorktree / ExitWorktree
+## What does `EnterWorktree` do in Claude Code? {#enterworktree-exitworktree}
 
-The `EnterWorktree` and `ExitWorktree` tools let an agent manage worktree sessions mid-conversation:
+In Claude Code, `EnterWorktree` creates a worktree from `HEAD` and switches the running session to it. The two tools handle entry and exit during the same conversation.
 
 - `EnterWorktree` — creates a new worktree under `.claude/worktrees/`, branches from `HEAD`, and switches the session's working directory into it.
 - `ExitWorktree` — leaves the worktree session and returns to the parent working directory. If no changes exist, the worktree and its branch are [cleaned up automatically](https://code.claude.com/docs/en/common-workflows#worktree-cleanup); if commits or uncommitted changes exist, Claude Code prompts to keep or remove.
@@ -200964,6 +201421,7 @@ Keep the CI check separate from `/status`. `/status` reports on one machine's lo
 ## Related
 
 - [Harness Preflight Doctor Command for Agent Diagnostics](../../observability/harness-preflight-doctor-command.md)
+- [Claude Code 64 KB Frontmatter Limit for Skills and Agents](frontmatter-size-limit.md)
 - [Policy File Validation](../../instructions/policy-file-validation.md)
 - [Agent Debugging](../../observability/agent-debugging.md)
 - [Claude Code Hooks Lifecycle](hooks-lifecycle.md)
@@ -201096,39 +201554,39 @@ Source: https://agentpatterns.ai/tools/claude/bare-mode/
 
 # Claude Code `--bare` Flag
 
-> Skip all local configuration discovery for deterministic, faster scripted calls.
+> Use `--bare` to skip hooks and automatic context discovery. [Settings and permission rules](https://code.claude.com/docs/en/headless) still apply.
 
-Added in [v2.1.81 (March 20, 2026)](https://code.claude.com/docs/en/changelog), `--bare` is the recommended mode for all scripted and SDK uses of Claude Code. Anthropic has stated it will become the default for `-p` in a future release ([headless docs](https://code.claude.com/docs/en/headless)).
+Anthropic added `--bare` in [v2.1.81 on March 20, 2026](https://code.claude.com/docs/en/changelog). It [recommends the flag](https://code.claude.com/docs/en/headless) for scripts and SDK calls that can run without hooks. Anthropic plans to make bare mode the default for `-p` in a future release.
 
 ## What `--bare` skips
 
-Without `--bare`, `claude -p` loads the same context as an interactive session: hooks from `~/.claude`, MCP servers from `.mcp.json`, CLAUDE.md files, skills, plugins, and auto-memory. On a developer's machine this is useful. In CI it is a liability: a teammate's local hook or an MCP server in the repo can change behavior between runs.
+By default, [`claude -p` discovers user and project context](https://code.claude.com/docs/en/headless) much like an interactive session. In CI, it can run project hooks and [connect to `.mcp.json` servers without asking for approval](https://code.claude.com/docs/en/permissions).
 
-`--bare` skips all of that ([CLI reference](https://code.claude.com/docs/en/cli-reference)):
+In bare mode, Claude Code still reads settings files and applies their [permission rules](https://code.claude.com/docs/en/headless). The project's [`env` block and helpers such as `awsAuthRefresh`](https://code.claude.com/docs/en/permissions) still apply.
 
 | Skipped | Why it matters |
 |---------|---------------|
-| Hooks (`~/.claude`, project) | Local hooks don't contaminate CI runs |
-| MCP servers | `.mcp.json` entries don't connect |
-| Skills and plugins | No skill-walk on startup |
-| Auto-memory | No `~/.claude/memory` reads |
+| Hooks (`~/.claude`, project) | [User and project hooks](https://code.claude.com/docs/en/headless) stay off |
+| Automatic MCP connections | Claude skips [servers in `.mcp.json`](https://code.claude.com/docs/en/headless) |
+| [Skill discovery](https://code.claude.com/docs/en/changelog) and [plugin sync](https://code.claude.com/docs/en/plugins/loading) | For each directory you pass with [`--add-dir`](https://code.claude.com/docs/en/cli-reference), Claude loads skills from `.claude/skills/`. It skips that directory's `.claude/commands/` and `.claude/agents/`. |
+| [Auto memory](https://code.claude.com/docs/en/memory) | Claude skips auto memory. Its [default directory](https://code.claude.com/docs/en/claude-directory) is `~/.claude/projects/<project>/memory/`. |
 | CLAUDE.md discovery | Project instructions don't load automatically |
 
-Claude keeps Bash, file read, and file edit tools. You must pass everything else explicitly.
+Claude keeps [Bash, file read, and file edit tools](https://code.claude.com/docs/en/headless). [Settings files](https://code.claude.com/docs/en/cli-reference) can supply values you omit on the command line.
 
 ## Authentication
 
-Bare mode skips OAuth and keychain reads. You must supply authentication from one of ([headless docs](https://code.claude.com/docs/en/headless)):
+Bare mode [disables OAuth and keychain authentication](https://code.claude.com/docs/en/changelog). Use one of these [authentication methods](https://code.claude.com/docs/en/headless).
 
 - `ANTHROPIC_API_KEY` environment variable
 - An `apiKeyHelper` in the JSON passed to `--settings`
 - Provider credentials for Bedrock, Vertex, or Foundry (standard provider auth applies)
 
-This prevents accidental OAuth token use in CI. That is a common failure mode when `--bare` is absent and Claude silently uses a developer's keychain auth.
+Bare mode [ignores your saved login and `CLAUDE_CODE_OAUTH_TOKEN`](https://code.claude.com/docs/en/headless).
 
 ## Adding context back selectively
 
-Because `--bare` skips everything, you load only what the task needs ([headless docs](https://code.claude.com/docs/en/headless)):
+Use [these flags](https://code.claude.com/docs/en/headless) to add context alongside your [existing settings](https://code.claude.com/docs/en/cli-reference).
 
 | To add | Flag |
 |--------|------|
@@ -201140,17 +201598,21 @@ Because `--bare` skips everything, you load only what the task needs ([headless 
 
 ## Performance
 
-`--bare -p` is about 14% faster to the first API request than standard `-p` ([changelog](https://code.claude.com/docs/en/changelog)). For CI pipelines that run Claude on every push or PR, this adds up across many invocations. `--bare` also sets the `CLAUDE_CODE_SIMPLE` environment variable ([CLI reference](https://code.claude.com/docs/en/cli-reference)), which downstream scripts can read to detect bare-mode context.
+The [v2.1.83 changelog](https://code.claude.com/docs/en/changelog) reports that `--bare -p` reached the API request about 14% faster. It gives no comparison with standard `-p`. Measure both commands in your pipeline.
+
+[`--bare` sets `CLAUDE_CODE_SIMPLE`](https://code.claude.com/docs/en/cli-reference). You can also set [`CLAUDE_CODE_SIMPLE=1`](https://code.claude.com/docs/en/env-vars) to enable bare mode.
 
 ## When this backfires
 
-`--bare` is deliberately blunt. It strips everything and asks you to add back what you need. That is the right default for reproducible scripts, but the wrong default in these cases:
+You can [add some context with flags](https://code.claude.com/docs/en/headless). Hooks stay off, even if you [pass them with `--settings`](https://code.claude.com/docs/en/best-practices).
 
-- CI is meant to mirror the repo's configured environment. If your team relies on a checked-in `.mcp.json`, project hooks in `.claude/`, or repo-scoped skills for the CI task itself, `--bare` will silently skip them. You must re-add each one with `--mcp-config`, `--settings`, and `--plugin-dir`, and keep those flags in sync with the project config.
-- The task depends on CLAUDE.md context. Project CLAUDE.md files often encode repo conventions such as naming, test commands, and style rules. A bare run has none of that and will happily violate them. If you need that context, re-inject it with `--append-system-prompt-file`.
-- You already use `ANTHROPIC_API_KEY` and a locked-down `settings.json`. If your non-bare `-p` runs are already deterministic — no local hooks, no auto-memory, explicit API key — `--bare` mostly adds flag noise for the 14% startup saving. Measure before adopting it.
+- If CI needs project hooks, omit `--bare`. [Plugin hooks and Agent SDK hook callbacks](https://code.claude.com/docs/en/headless) also stay off in bare mode. Claude skips `.mcp.json` and automatic skill discovery. Use [`--mcp-config` for servers and `--plugin-dir` for a plugin](https://code.claude.com/docs/en/headless). For skills, pass [`--add-dir`](https://code.claude.com/docs/en/cli-reference) to load another directory's `.claude/skills/`.
+- In bare mode, Claude [skips CLAUDE.md by default](https://code.claude.com/docs/en/glossary). If your task depends on naming rules or test commands in [CLAUDE.md](https://code.claude.com/docs/en/memory), pass the file with [`--append-system-prompt-file`](https://code.claude.com/docs/en/cli-reference).
+- If you already use `ANTHROPIC_API_KEY` and a locked-down `settings.json`, measure startup time with and without `--bare` before changing your script.
 
 ## Example
+
+This [GitHub Actions](https://code.claude.com/docs/en/github-actions) example assumes the runner has [`claude`](https://code.claude.com/docs/en/setup) and `jq` on its path. The checkout must include `origin/main`.
 
 ```yaml
 name: security-review
@@ -201173,20 +201635,22 @@ jobs:
         run: |
           git diff origin/main --name-only | \
             claude --bare -p "Review the listed files for security issues. Output findings as a markdown list." \
-              --allowedTools "Read" \
+              --tools "Read" --allowedTools "Read" \
               --max-turns 5 \
               --output-format json | jq -r '.result'
 ```
 
-`--bare` keeps the run isolated. `--allowedTools "Read"` restricts Claude to reading files only. `--max-turns 5` caps the agentic loop. The result is a reproducible review step that behaves identically on every machine.
+[`--bare` skips project hooks and automatic MCP connections](https://code.claude.com/docs/en/headless). [Project settings](https://code.claude.com/docs/en/permissions) can still affect the review.
+
+[`--tools "Read"`](https://code.claude.com/docs/en/cli-reference) limits the built-in tools to Read. It does not filter MCP tools. [`--allowedTools "Read"`](https://code.claude.com/docs/en/headless) pre-approves eligible reads. [`--max-turns 5`](https://code.claude.com/docs/en/cli-reference) caps the run at five turns.
 
 ## Key Takeaways
 
-- `--bare` skips hooks, MCP servers, skills, plugins, auto-memory, and CLAUDE.md — only flags you pass take effect
+- [Bare mode](https://code.claude.com/docs/en/glossary) skips hooks, custom commands, subagents, automatic MCP connections, auto memory, and CLAUDE.md discovery. [Settings and permission rules](https://code.claude.com/docs/en/headless) still apply. Skills from [`--add-dir`](https://code.claude.com/docs/en/cli-reference) can still load.
 - Authentication requires `ANTHROPIC_API_KEY` or equivalent; OAuth and keychain are disabled
-- `--bare -p` is ~14% faster to first API request than standard `-p`
-- Use `--settings`, `--mcp-config`, and other flags to selectively add back what the task needs
-- `--bare` is the recommended mode for scripted calls and will become the default for `-p`
+- Compare `--bare -p` with standard `-p` locally. The [v2.1.83 changelog](https://code.claude.com/docs/en/changelog) reports that `--bare -p` reached the API request about 14% faster but gives no comparison with standard `-p`.
+- Use [`--settings` for settings and `--mcp-config` for MCP servers](https://code.claude.com/docs/en/headless). Neither [settings](https://code.claude.com/docs/en/best-practices) nor a plugin can turn hooks back on in bare mode.
+- [Anthropic recommends `--bare`](https://code.claude.com/docs/en/headless) for scripted calls that need no hooks. It plans to make bare mode the default for `-p` in a future release.
 
 ## Related
 
@@ -203723,6 +204187,7 @@ Failures appear in `/permissions` under Recently denied. To react programmatical
 ## Related
 
 - [Auto Mode](auto-mode.md) — Classifier architecture, evaluation order, false-negative rates
+- [Claude Code Auto Mode Rule Disclosure](auto-mode-rule-disclosure.md) — Which block rules Claude sees and how to test them
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — Deploying `autoMode` policy across an org
 - [Confirmation Gates](../../security/human-in-the-loop-confirmation-gates.md) — Human-in-the-loop checks for consequential actions
 - [Parameter-Level Permission Rules](tool-param-value-permission-rules.md) — Deterministic `Tool(param:value)` rules outside the classifier layer
@@ -205251,9 +205716,9 @@ Enablement is conditional, not a gradual rollout. On Windows without Git Bash th
 
 This is a preview feature with documented limitations. Read the [preview limitations](#preview-limitations) before you turn it on.
 
-## Enable the PowerShell tool
+## How do I set `CLAUDE_CODE_USE_POWERSHELL_TOOL`?
 
-Set the environment variable before launching Claude Code, or add it to `settings.json`:
+Set `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` before you launch Claude Code to enable the PowerShell tool. You can also set the variable in the `env` block of `settings.json`.
 
 ```json
 {
@@ -205454,9 +205919,9 @@ Source: https://agentpatterns.ai/tools/claude/reload-skills-mid-session/
 
 Claude Code v2.1.152 added two ways to re-scan skill directories inside a running session: the `/reload-skills` command and a `SessionStart` hook that returns `reloadSkills: true`. Both refresh the set of skills the model can invoke in place, leaving the conversation context untouched. [Source: [Claude Code changelog](https://code.claude.com/docs/en/changelog), 2026-05-27]
 
-## Two reload paths
+## How do I reload skills in Claude Code?
 
-The two paths differ by who triggers them and when they fire:
+To reload skills in Claude Code after editing `SKILL.md`, run `/reload-skills` in the current session. Claude Code scans the skill directories again and keeps your conversation. The two methods differ in who triggers the scan and when.
 
 | Path | Who triggers it | When it fires |
 |------|-----------------|---------------|
@@ -210952,9 +211417,9 @@ Source: https://agentpatterns.ai/tools/cursor/multitask-subagents/
 
 Cursor 3.2 (April 24, 2026) added `/multitask` to the [Agents Window](agents-window.md). Instead of queueing prompts, `/multitask` spawns async subagents that run in parallel and can decompose a request into chunks "for a fleet of async subagents to tackle simultaneously" ([Cursor changelog](https://cursor.com/changelog)).
 
-## What /multitask actually does
+## How does Cursor multitask work?
 
-`/multitask` has two behaviors, both routed through async subagents ([Cursor changelog](https://cursor.com/changelog)):
+In the Agents Window, Cursor uses [`/multitask`](https://cursor.com/changelog) to run background subagents in parallel. How Cursor divides the work depends on whether you submit several prompts or one large request.
 
 1. Queue parallelization — stacked prompts run concurrently as background subagents instead of sequentially.
 2. Auto-decomposition — Cursor splits a larger request into chunks and dispatches each to its own subagent.
@@ -211244,9 +211709,9 @@ Cursor 3.2 (2026-04-24) added multi-root workspaces to the Agents Window: one ag
 
 The mechanism is inherited from VS Code: a `.code-workspace` file lists folder roots and the editor treats them as one window with folder-scoped settings ([VS Code multi-root workspaces](https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces)). Cursor 3.2 lifts that surface to the agent.
 
-## When multi-root beats per-repo sessions
+## When should I use Cursor multi-root workspaces?
 
-Use multi-root when one intent fragments across repos. For example, renaming `Order.id` from `int` to `UUID` across a frontend, backend, and shared schema package. A per-repo agent rebuilds that intent from PR descriptions on each handoff. A multi-root agent keeps it for the full edit.
+Choose a Cursor multi-root workspace when one agent needs to edit several repositories in the same session. For example, changing `Order.id` from `int` to `UUID` affects the shared schema, backend, and frontend. Use the scope of the change to choose between one session and separate sessions.
 
 | Use multi-root when | Use per-repo sessions when |
 |---|---|
@@ -211473,6 +211938,7 @@ const result = await Agent.prompt("What does this code do?", {
 ## Related
 
 - [Cursor 3 Agents Window](agents-window.md)
+- [Cursor Customize Page](customize-page.md)
 - [Cursor Self-Hosted Cloud Agents](self-hosted-cloud-agents.md)
 - [Claude Agent SDK](../claude/agent-sdk.md)
 - [GitHub Copilot SDK](../copilot/copilot-sdk.md)
@@ -212662,6 +213128,7 @@ The taskflow's benchmark shows the spread of real outcomes. Across five reposito
 ## Related
 
 - [Coverage-Guided Agents for Fuzz Harness Generation](../verification/coverage-guided-fuzz-harness-generation.md) — the harness-authoring and coverage-feedback half of this same loop
+- [Timeout Oracle](../verification/timeout-oracles-agent-written-code.md) — how to check for hangs alongside crashes
 - [AI-Powered Vulnerability Triage](ai-powered-vulnerability-triage.md) — the same taskflow framework applied to static analysis instead of fuzzing
 - [Reproduce-Before-Report Verification Gate](../code-review/reproduce-before-report-verification-gate.md) — the general form of dropping any finding a verifier cannot reproduce
 - [Agent-Laundered Bug Reports](../patterns/anti-patterns/agent-laundered-bug-reports.md) — the failure mode the human reachability check prevents
@@ -216198,6 +216665,7 @@ After validation against a sandboxed HR API, both the trajectory and its task de
 - [MCP Client-Server Architecture](../tool-engineering/mcp-client-server-architecture.md) -- how MCP exposes tools that this pattern uses as training signal
 - [Token-Efficient Tool Design](../token-engineering/token-efficient-tool-design.md) -- designing tool interfaces that minimize token waste, relevant to schema quality for synthesis
 - [Tool Description Quality](../tool-engineering/tool-description-quality.md) -- better descriptions produce better synthetic training data
+- [Fine-Tuning an Open Model on Your Agent's Production Traces](fine-tune-open-model-on-agent-traces.md) -- how to build a training set and a held-out benchmark from production runs
 - [Compound Engineering](compound-engineering.md) -- a related learning loop, but operating at the prompt/instruction level rather than model weights
 
 ---
@@ -216296,7 +216764,7 @@ Source: https://agentpatterns.ai/workflows/cloud-planning-execute-anywhere/
 
 > Generate the plan in the cloud, review it inline in a browser, then choose at approval whether to execute remotely or teleport to the terminal.
 
-Cloud planning decouples plan generation from plan execution. A cloud session running in [plan mode](../tools/claude/plan-mode.md) drafts the plan asynchronously while the dispatching terminal stays free. The plan is reviewed in a browser with highlight-and-comment feedback on individual passages. At approval time, the same plan can run in the cloud (continuing as the implementer, opening a pull request) or teleport back to the original local session for execution. Claude Code ships this triad as [ultraplan](https://code.claude.com/docs/en/ultraplan), available from v2.1.91 onward.
+Cloud planning decouples plan generation from plan execution. A [cloud session](../tools/claude/cloud-sessions.md) running in [plan mode](../tools/claude/plan-mode.md) drafts the plan asynchronously while the dispatching terminal stays free. The plan is reviewed in a browser with highlight-and-comment feedback on individual passages. At approval time, the same plan can run in the cloud (continuing as the implementer, opening a pull request) or teleport back to the original local session for execution. Claude Code ships this triad as [ultraplan](https://code.claude.com/docs/en/ultraplan), available from v2.1.91 onward.
 
 ## Why the triad
 

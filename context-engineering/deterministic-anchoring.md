@@ -18,6 +18,8 @@ maturity: emerging
 
 > Inject call-graph, inheritance, and config-dependency facts as plain-text comments so a code agent's navigation converges across runs.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/deterministic-anchoring/ · CC BY 4.0
+
 Deterministic anchoring is a context-engineering technique for stabilizing code-agent behavior. You render lightweight static analysis — call graphs, inheritance hierarchies, configuration dependencies — as plain-text annotations inline with the source the agent reads. Every run then gets the same structural reference frame. The pattern roughly halves run-to-run variance on the medium-scale repositories the originating study measured, at the cost of about 10% more input tokens per turn ([Lin et al., 2026](https://arxiv.org/abs/2606.26979v2)).
 
 ## When to reach for it

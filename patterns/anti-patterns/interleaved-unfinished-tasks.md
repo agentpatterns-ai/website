@@ -19,6 +19,8 @@ maturity: emerging
 
 > An agent that advances other unfinished tasks in the same session resolves the task it set aside less often, even with that task's code preserved.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/interleaved-unfinished-tasks/ · CC BY 4.0
+
 Interleaving unfinished tasks means you start a multi-stage task with an agent, switch it to other unfinished work in the same conversation, and come back later to finish the first one. A separate branch or checkout keeps the code safe. It does not keep the requirements, decisions, and pending work, which sit in a conversation now mixed with other tasks.
 
 ## Conditions

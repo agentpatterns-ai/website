@@ -22,6 +22,8 @@ status: current
 
 > Claude Code retry-watchdog settings bound usage-limit waits and optionally recheck subscription limits before their reported reset.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/usage-limit-wait-ceiling/ · CC BY 4.0
+
 Consider a wait ceiling when a stalled run blocks other work or outlives the next useful scheduled run. Weigh that delay against restart costs. The watchdog uses the reported reset time when available ([environment variables](https://code.claude.com/docs/en/env-vars)); choose a bound for your scheduler's needs.
 
 ## How the watchdog waits on a usage limit

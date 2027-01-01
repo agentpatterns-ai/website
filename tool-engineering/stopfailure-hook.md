@@ -19,6 +19,8 @@ maturity: adopted
 
 > `StopFailure` fires when a Claude Code turn ends due to an API error, providing a deterministic signal for logging, alerting, and recovery coordination.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/stopfailure-hook/ · CC BY 4.0
+
 ## What it is and what it is not
 
 `StopFailure` is an observational hook, not a control hook. The runtime ignores its exit code and output. `StopFailure` cannot block, retry, or resume the session. It fires after the turn has already failed.

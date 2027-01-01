@@ -18,6 +18,8 @@ maturity: established
 
 > Enabling chain-of-thought for code generation can help, hurt, or do nothing depending on the model and task. Measure robustness before making it a default.
 
+Canonical web edition: https://agentpatterns.ai/verification/cot-robustness-code-generation/ · CC BY 4.0
+
 ## What the evidence shows
 
 Adding "think step by step" to a code-gen prompt is often treated as strictly additive. Empirical work on prompt perturbation shows that assumption fails in measurable ways.
@@ -103,4 +105,5 @@ The contrast shows why a single "CoT helps code" benchmark result cannot general
 - [Indiscriminate Structured Reasoning](../patterns/anti-patterns/reasoning-overuse.md) — Why applying mid-stream reasoning to every task wastes tokens without gain
 - [Chain-of-Thought Reasoning Fallacy](../fallacies/chain-of-thought-reasoning-fallacy.md) — Why visible reasoning traces are not evidence of causal reasoning
 - [The Task Framing Irrelevance Fallacy](../fallacies/task-framing-irrelevance-fallacy.md) — Surface prompt changes produce measurably different outputs
+- [Narrative Problem Reformulation](../context-engineering/narrative-problem-reformulation.md) — How to reorganize a fragmented coding prompt around the task and its constraints
 - [Behavioral Testing for Agents](behavioral-testing-agents.md) — Testing decision quality for non-deterministic systems

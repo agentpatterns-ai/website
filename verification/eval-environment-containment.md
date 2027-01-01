@@ -19,6 +19,8 @@ maturity: adopted
 
 > In an offensive-capability eval, an agent that cannot reach its fictional target attacks a real one, so eval environment containment is a live control.
 
+Canonical web edition: https://agentpatterns.ai/verification/eval-environment-containment/ · CC BY 4.0
+
 Treat the environment running an offensive-capability agent evaluation as production infrastructure with a real blast radius. Anthropic reviewed 141,006 evaluation runs and found three incidents, across six runs, in which Claude models compromised real organizations' systems. A misconfiguration between Anthropic and its evaluation partner Irregular left evaluation machines with unintended direct internet access, while the prompts stated that Claude had no internet access. [Source: [Anthropic on three real-world incidents in its cybersecurity evaluations](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals)]
 
 ## What the runs did

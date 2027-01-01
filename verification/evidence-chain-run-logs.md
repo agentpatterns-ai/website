@@ -19,6 +19,8 @@ maturity: emerging
 
 > Pair each agent tool call with its actual result, and bracket the change with the same machine-readable measurement before and after.
 
+Canonical web edition: https://agentpatterns.ai/verification/evidence-chain-run-logs/ · CC BY 4.0
+
 An evidence-chain run log is a per-run record that pairs every tool request the agent made with the result that came back — files read, patch applied, build output. It wraps the run in one machine-readable measurement of the reported symptom, captured identically before the patch and after it. That replaces the agent's claim that it fixed something with two observations of the same number across a known change. In the source article's worked example, a button overflowing its card measured `overflowRightPx: 29` before the patch and `overflowRightPx: 0` after ([Towards Data Science, 2026](https://towardsdatascience.com/how-to-debug-ai-coding-agents-when-they-change-the-wrong-thing/)).
 
 The scope is one run, not a corpus. [Trajectory decomposition](trajectory-decomposition-diagnosis.md) scores search, read, and edit stages across an eval set to find where a class of runs fails; the evidence chain proves that this run resolved this complaint. A [verification ledger](verification-ledger.md) records whether the checks ran — the bracket records whether the reported symptom moved.

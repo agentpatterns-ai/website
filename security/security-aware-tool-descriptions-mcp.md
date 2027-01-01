@@ -19,6 +19,8 @@ maturity: emerging
 
 > Security-aware tool descriptions name a risky MCP tool's tainted parameters and sensitive capability, curbing LLM-mediated misuse as a same-day layer over code-level input validation.
 
+Canonical web edition: https://agentpatterns.ai/security/security-aware-tool-descriptions-mcp/ · CC BY 4.0
+
 Reach for this technique when three conditions hold: you author a trusted [Model Context Protocol](mcp-execution-security-invariants.md) server, one of its tools reaches a dangerous sink (a shell, a database, the filesystem, an outbound request), and a code-level fix will take days you do not have. Under those conditions, rewriting the tool's `description` field to disclose its risk is a low-effort mitigation you ship the same day. It does not replace input validation in code; it buys time and adds a layer while you do the real fix.
 
 ## The taint problem in MCP servers

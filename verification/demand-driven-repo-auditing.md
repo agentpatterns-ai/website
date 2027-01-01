@@ -17,6 +17,8 @@ maturity: established
 
 > Trace specific data flows across function boundaries on-demand instead of analyzing entire codebases. An Initiator-Explorer-Validator architecture finds real bugs at repository scale — $2.54 and 0.44 hours per project on average.
 
+Canonical web edition: https://agentpatterns.ai/verification/demand-driven-repo-auditing/ · CC BY 4.0
+
 ## The whole-codebase ingestion problem
 
 Feeding an entire repository into an LLM context window does not scale. A 250K-line C project exceeds any current context limit. Whole-codebase approaches also produce noisy results, because the model has no directed question to answer.

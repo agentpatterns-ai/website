@@ -22,6 +22,8 @@ maturity: established
 
 > Persist knowledge across conversations using scoped memory systems so agents accumulate institutional knowledge rather than starting fresh every session.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-memory-patterns/ · CC BY 4.0
+
 !!! info "Also known as"
     Layered Context Architecture, Multi-Layer Context Grounding, Agent Memory Persistence, Persistent Scoped Corrections, Non-Obvious Corrections Memory
 

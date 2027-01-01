@@ -14,6 +14,8 @@ status: current
 
 > From Claude Code 2.1.327, `/status` lists broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings and hook matchers that never match.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/status-config-diagnostics/ · CC BY 4.0
+
 Claude Code 2.1.327 (November 17, 2026) "added a list in `/status` of broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings and hook matchers that never match" ([changelog](https://code.claude.com/docs/en/changelog)). The docs describe two of these faults as silent and two as a warning in the debug log. The commands page, as fetched on November 23, 2026, describes `/status` as showing "version, model, account, and connectivity" and does not mention the list ([commands](https://code.claude.com/docs/en/commands.md)). The changelog line is the only source for the list itself.
 
 ## What the list covers
@@ -90,6 +92,7 @@ Keep the CI check separate from `/status`. `/status` reports on one machine's lo
 ## Related
 
 - [Harness Preflight Doctor Command for Agent Diagnostics](../../observability/harness-preflight-doctor-command.md)
+- [Claude Code 64 KB Frontmatter Limit for Skills and Agents](frontmatter-size-limit.md)
 - [Policy File Validation](../../instructions/policy-file-validation.md)
 - [Agent Debugging](../../observability/agent-debugging.md)
 - [Claude Code Hooks Lifecycle](hooks-lifecycle.md)

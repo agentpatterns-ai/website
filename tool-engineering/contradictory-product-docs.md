@@ -16,6 +16,8 @@ maturity: emerging
 
 > A coding agent handed an outdated docs page can notice that another page disagrees and still write the wrong value first.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/contradictory-product-docs/ · CC BY 4.0
+
 When two pages of your product's docs disagree, an agent that reads the outdated one can build on it. In a Microsoft test of three such contradictions, only the outdated API endpoints produced a difference too large to be chance. Claude Sonnet 5.5 still ended with working scripts, at 38% more tokens at the median ([Mastykarz, Microsoft](https://developer.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/)).
 
 ## What the test did

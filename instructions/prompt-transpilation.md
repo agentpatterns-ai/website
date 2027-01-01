@@ -18,6 +18,8 @@ maturity: emerging
 
 > Prompt transpilation compiles modular skill files into one validated prompt at build time, so a broken instruction set fails the build, not an agent run.
 
+Canonical web edition: https://agentpatterns.ai/instructions/prompt-transpilation/ · CC BY 4.0
+
 Prompt transpilation treats agent instructions as build artifacts rather than hand-edited text. You author instructions as small, reusable skill files, run them through a transpiler that resolves imports and variables and statically validates them, and wire that generation into CI so an invalid instruction set fails the build ([Google Developers, 2026](https://developers.googleblog.com/en/building-scalable-ai-agents-with-modular-prompt-transpilation/)). The model never sees the source files. It sees one deterministic, fully rendered artifact you can test, audit, and diff first.
 
 ## When it pays off

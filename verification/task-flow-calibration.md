@@ -20,6 +20,8 @@ maturity: emerging
 
 > Task Flow calibration measures your users' session lengths, intents, and message-to-message transitions, then reshapes a benchmark's prompts to match them.
 
+Canonical web edition: https://agentpatterns.ai/verification/task-flow-calibration/ · CC BY 4.0
+
 Task Flow calibration treats a benchmark's interaction layer as a parameter you measure on your own population rather than inherit from the suite. The interaction layer is how many user messages a task delivers, what each one asks for, and the order they arrive in. Run it to learn what a task costs under a realistic interaction pattern, not to find a different winner. On the 700 splittable SWE-Bench Pro tasks under one scaffold, splitting each issue into three turns "approximately doubled agent cost" ([Slinko et al., 2026, §4](https://arxiv.org/abs/2610.09633v2)). Resolve-rate shifts "were mixed across models and largely comparable to run-to-run variation, so these runs establish no success ordering" ([Slinko et al., 2026, §4](https://arxiv.org/abs/2610.09633v2)). Every condition ran three times, reported as min-max ranges with no significance test, so those resolve-rate readings are directional ([§5](https://arxiv.org/abs/2610.09633v2)).
 
 ## The gap you are closing

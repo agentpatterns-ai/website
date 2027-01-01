@@ -20,6 +20,8 @@ status: current
 
 > Moving an agent's system prompt out of argv closes the process-table channel only when the reader runs under a different user.
 
+Canonical web edition: https://agentpatterns.ai/security/system-prompt-delivery-channel/ · CC BY 4.0
+
 Check for a user boundary before you change how the prompt reaches the process. The channel matters when the neighbor that could read it runs as a different UID or inside its own namespace. Where the neighbor shares your UID, argv, the environment block, and a mode-0600 file all read alike.
 
 GitHub states the exposure in its own security reference: "Some jobs will use secrets as command-line arguments which can be seen by another job running on the same runner, such as `ps x -w`. This can lead to secret leaks" ([Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)). Look at the example command. "By default, ps selects all processes with the same effective user ID (euid=EUID) as the current user", and `x` only lifts the BSD-style "must have a tty" restriction ([ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html)). The reader GitHub describes is a same-user neighbor.

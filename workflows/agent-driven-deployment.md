@@ -19,6 +19,8 @@ maturity: emerging
 
 > Delegate the whole deploy pipeline up to the privileged action, then gate that action with a capability boundary the agent cannot reach.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-driven-deployment/ · CC BY 4.0
+
 The delegation boundary sits at the credential, not at the command. A coding agent can write the change, run the checks, build the artifact, and open the pull request without ever holding the credential that reaches production. Everything in this workflow follows from putting that credential outside the agent's environment and letting a machine decide when it gets minted.
 
 ## Why the deploy step absorbs the cost of agent velocity

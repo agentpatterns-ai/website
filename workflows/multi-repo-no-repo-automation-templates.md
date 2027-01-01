@@ -20,6 +20,8 @@ maturity: adopted
 
 > Adopt trigger/scope-decoupled automation templates only when your vendor exposes the primitive natively and you have rebuilt the four safeguards single-repo dispatch supplied implicitly.
 
+Canonical web edition: https://agentpatterns.ai/workflows/multi-repo-no-repo-automation-templates/ · CC BY 4.0
+
 A multi-repo or no-repo automation template is a coding-agent automation whose trigger is a signal (cron, chat event, data-warehouse threshold) and whose scope is declared separately as zero or more attached repositories. Cursor Automations v3.5 (2026-05-20) was the first vendor surface to expose it as a first-class primitive: "You can now attach multiple repos to an automation so agents reason across all required context and work across repos to deliver, test, and verify tasks" and "Many useful automations exist apart from code, where agents monitor your tools and act on key signals. You can now create automations without an attached repository." ([Cursor changelog 05-20-26](https://cursor.com/changelog/05-20-26))
 
 ## When the pattern applies

@@ -16,6 +16,8 @@ maturity: established
 
 > Relying on one safeguard — URL allow-listing, output filtering, or instruction hardening — leaves agents vulnerable to injection attacks that single layer does not address.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/single-layer-injection-defence/ · CC BY 4.0
+
 Learn it hands-on: [Single-Layer Injection Defense](https://learn.agentpatterns.ai/anti-patterns/single-layer-injection-defence/) — guided lesson with quizzes.
 
 ## The anti-pattern

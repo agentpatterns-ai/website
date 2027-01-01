@@ -18,6 +18,8 @@ maturity: emerging
 
 > Swarm Skills is a [2026 proposal](https://arxiv.org/abs/2605.10052) extending [Agent Skills](agent-skills-standard.md) with multi-agent roles, a workflow layout, and a self-evolution lifecycle for portable coordination protocols.
 
+Canonical web edition: https://agentpatterns.ai/standards/swarm-skills-spec/ · CC BY 4.0
+
 ## What the spec adds to Agent Skills
 
 The base [Agent Skills standard](https://agentskills.io) packages single-agent task knowledge in a `SKILL.md`. Swarm Skills adds multi-agent semantics without replacing that contract ([Swarm Skills paper](https://arxiv.org/html/2605.10052v1)):

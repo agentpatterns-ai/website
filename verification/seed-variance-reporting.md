@@ -18,6 +18,8 @@ maturity: adopted
 
 > An eval result that moves with nothing but the random seed carries a seed range, and that range is the reportable finding.
 
+Canonical web edition: https://agentpatterns.ai/verification/seed-variance-reporting/ · CC BY 4.0
+
 Seed-variance reporting means publishing the spread of a result across seeds rather than the run that looked like an effect. It comes with a design precondition: every accuracy cell in the comparison has to sit inside the band where the contrast is attributable, away from both the floor and the ceiling. A number from outside that band describes the instrument, not the system under test.
 
 ## When the discipline applies

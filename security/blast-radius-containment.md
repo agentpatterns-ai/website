@@ -17,6 +17,8 @@ maturity: adopted
 
 > Grant agents only the permissions their task requires — read-only for research, branch-scoped for code changes, no external write access by default.
 
+Canonical web edition: https://agentpatterns.ai/security/blast-radius-containment/ · CC BY 4.0
+
 Learn it hands-on: [Sandboxing and blast-radius containment](https://learn.agentpatterns.ai/harness-engineering/sandboxing-and-blast-radius/) — guided lesson with quizzes.
 
 !!! note "Also known as"

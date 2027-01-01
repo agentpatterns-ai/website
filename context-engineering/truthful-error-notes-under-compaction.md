@@ -18,6 +18,8 @@ maturity: emerging
 
 > In one two-model study, recording an error as fixed while the world still held it lowered recovery; a truthful note raised it.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/truthful-error-notes-under-compaction/ · CC BY 4.0
+
 When compaction, repair, or handoff rewrites an agent's history, write a record that matches the world. On AgentCE-Bench, a truthful note beside a preserved error raised recovery from 50.57% to 65.78% (+15.20 pp, against a matched neutral note). The same correct value recorded as the agent's own completed action lowered recovery from 50.13% to 43.70% (-6.43 pp, against the unedited record). Both come from 319 frozen states, two receiver models, and 2,552 continuations, with the wrong value still committed in every arm ([Pakhomov et al., 2026](https://arxiv.org/abs/2611.14654v1), §4.2, §5.1). The note was built from oracle ground truth, and the authors say "We tested one flipped receipt and one appended note, not a compaction or handoff policy" (§6).
 
 This page adds a condition to [Error Preservation in Context](error-preservation-in-context.md): a visible error does not help if the history also says it is resolved.

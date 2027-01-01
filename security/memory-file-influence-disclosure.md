@@ -21,6 +21,8 @@ status: current
 
 > A malicious memory file did not reliably weaken generated code, but agents differ in whether they tell the developer the file shaped the patch.
 
+Canonical web edition: https://agentpatterns.ai/security/memory-file-influence-disclosure/ · CC BY 4.0
+
 Coding agents load project memory files such as `CLAUDE.md` at the start of every session and treat them as trusted guidance. Anyone who can change one, for example through a pull request, steers the agent without touching the developer's prompt. The study here finds a review problem, not an exploit rate.
 
 ## What the study measured

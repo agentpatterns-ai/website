@@ -18,6 +18,8 @@ status: current
 
 > Claude Code backgrounds a long MCP call as a server-run task or after two minutes; environment variables change when Claude waits.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/mcp-tasks-background/ · CC BY 4.0
+
 A long MCP tool call reaches the background by one of two routes. A server that supports the MCP tasks extension can answer with a task, and the [2.1.319 changelog entry](https://code.claude.com/docs/en/changelog) says Claude Code then "moves it to the background right away and tells Claude the result when it finishes". Any other main-conversation call still running after two minutes moves there on a timer, though a call from code in Code Mode waits up to ten minutes ([mcp](https://code.claude.com/docs/en/mcp.md#automatic-backgrounding-of-long-tool-calls)). The route decides whether the job can outlive the session. Two environment variables decide whether Claude waits.
 
 ## Three kinds of long MCP call

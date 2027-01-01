@@ -17,6 +17,8 @@ maturity: emerging
 
 > The drafter checks the draft against the brief's intent and reports every contradiction and each qualifying addition; fresh reviewers, who get no brief by default, grade quality.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/drafter-intent-reconciliation/ · CC BY 4.0
+
 The session that wrote a draft compares it with the brief it started from and lists every contradiction. It also lists each addition that changes the architecture, an external interface, or a dependency. The human picks which version wins, and fresh reviewers grade quality. The [Elephant-Goldfish Model](elephant-goldfish-design-review.md) (EGM) does this when `egm-draft` finalizes a document ([egm-draft](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/skills/egm-draft/SKILL.md#L251-L269)).
 
 ## Why the drafter does not grade its own draft

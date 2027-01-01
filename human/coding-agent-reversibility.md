@@ -18,6 +18,8 @@ maturity: established
 
 > Coding agents make a platform choice reversible only in proportion to how well executable tests capture behavior — not by any property of the agent.
 
+Canonical web edition: https://agentpatterns.ai/human/coding-agent-reversibility/ · CC BY 4.0
+
 Coding-agent reversibility is the decision-economics shift in which a platform or language choice — once a multi-year, one-way commitment — becomes a multi-day agent run. This holds only if the codebase meets specific conditions. Mitchell Hashimoto framed it as: "Programming languages used to be LOCK IN, and they're increasingly not so" ([Simon Willison, 2026-05-14](https://simonwillison.net/2026/May/14/mitchell-hashimoto/)). The conditions decide whether that holds or is a trap that ships the wrong stack.
 
 ## When reversibility holds

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Existing code often breaks context-file dependency rules on the day they are written, so check each rule then and mark target rules.
 
+Canonical web edition: https://agentpatterns.ai/instructions/check-context-file-dependency-rules/ · CC BY 4.0
+
 An aspirational dependency rule is a context-file rule about what may import what that the code already breaks when the rule is written. In a study of 184 checkable rules from 3,346 open-source projects, "33 of 184 (18%) were confirmed broken on the day they were written, usually by older code, and nearly all stayed broken" ([Ghimire and Damian, 2026](https://arxiv.org/abs/2611.29916v1)). Run each rule against the code when you write it. If it fails, fix the code or rewrite the rule as a target with its exceptions.
 
 ## When this applies

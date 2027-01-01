@@ -19,6 +19,8 @@ maturity: emerging
 
 > Multi-agent coding pipelines are vulnerable to code injection. A coder-reviewer-tester architecture with a dedicated security agent achieves the highest resilience while recovering efficiency losses.
 
+Canonical web edition: https://agentpatterns.ai/security/code-injection-multi-agent-defence/ · CC BY 4.0
+
 ## The attack vector
 
 Code injection in multi-agent systems differs from prompt injection against a single agent. The attacker hides malicious code — with hidden instructions, backdoors, or exfiltration payloads — in a codebase, PR, dependency, or test fixture that the pipeline processes. The attack exploits the agent's trust in code it reads as input.

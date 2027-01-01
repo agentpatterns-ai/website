@@ -17,6 +17,8 @@ maturity: established
 
 > The Agent Skills open standard packages task-specific knowledge into portable SKILL.md folders that AI coding tools can discover and load on demand.
 
+Canonical web edition: https://agentpatterns.ai/standards/agent-skills-standard/ · CC BY 4.0
+
 Related lesson: [Skills and Progressive Disclosure](https://learn.agentpatterns.ai/harness-engineering/skills-and-progressive-disclosure/) — this concept features in a hands-on lesson with quizzes.
 
 ## What the standard defines

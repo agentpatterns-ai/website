@@ -17,6 +17,8 @@ maturity: established
 
 > Treat agent harness scaffolding as code with a finite shelf life. Architect for low cost of removal so native model capability can replace it cleanly.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-impermanence/ · CC BY 4.0
+
 Harness impermanence is the discipline of authoring agent scaffolding — multi-step orchestration, tool wrappers, parsing and validation layers, retry middleware — assuming a future model release will subsume the capability. The design constraint is not "is this elegant?" but "when the next model does this natively, how hard is it to delete?" ([Google](https://developers.googleblog.com/en/build-better-ai-agents-5-developer-tips-from-the-agent-bake-off/), [philschmid.de](https://www.philschmid.de/agent-harness-2026)).
 
 ## Why the shelf life is short

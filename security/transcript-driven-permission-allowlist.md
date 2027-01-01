@@ -18,6 +18,8 @@ maturity: established
 
 > Mine session transcripts for repeated read-only tool calls and propose a prioritized allowlist for the permission layer — narrower than bypass, tighter than manual curation.
 
+Canonical web edition: https://agentpatterns.ai/security/transcript-driven-permission-allowlist/ · CC BY 4.0
+
 ## Permission fatigue as a permission failure mode
 
 Interactive agents prompt on every new tool call. Day two, a fresh session re-prompts for the same commands. Operators respond in one of three ways:

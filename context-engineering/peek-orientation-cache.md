@@ -20,6 +20,8 @@ maturity: emerging
 
 > A constant-sized prompt artifact caching orientation knowledge — what a recurring context holds and how it is organized. Pays off only on stable, re-entered contexts.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/peek-orientation-cache/ · CC BY 4.0
+
 ## When this pattern applies
 
 PEEK is conditional. The cache wins over per-session orientation (grep, file tree, [token-fitted repo maps](repository-map-pattern.md)) only when three conditions hold:

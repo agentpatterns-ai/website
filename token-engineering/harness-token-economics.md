@@ -19,6 +19,8 @@ maturity: emerging
 
 > The orchestration layer, not the model, sets an agent's token bill — it controls both token volume and the effective price paid per token.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/harness-token-economics/ · CC BY 4.0
+
 The harness effect is the finding that swapping only the orchestration layer around a fixed model changes an agent's cost per task by tens of percent, at roughly unchanged quality. In a controlled study that held the tasks, judges, price tables, and model IDs constant and varied only the loop, a redesigned harness cut blended cost per task 41% ($0.21 to $0.12) and tokens per task 38% (14.2k to 8.8k) across six foundation models from five vendors, while quality-per-dollar rose 82% ([Sayed Ali et al., 2026, "The Harness Effect"](https://arxiv.org/abs/2607.06906v1)). Every model improved, by 33% to 61%. The lever against runaway spend is the harness you can change, not the model you buy.
 
 ## When the harness effect applies

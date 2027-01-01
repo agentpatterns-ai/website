@@ -7,7 +7,9 @@ last_reviewed: 2026-06-12
 ---
 # Agent Patterns
 
-> Patterns, anti-patterns and primitives for engineers building with AI coding assistants. Each page is a fast read.
+> AgentPatterns.ai documents patterns, anti-patterns and primitives for engineers who use AI coding assistants.
+
+Canonical web edition: https://agentpatterns.ai/ · CC BY 4.0
 
 [About this site](about.md)
 

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A stop-or-reroute denial message names the blocked effect and tells the agent when to stop and when to finish another way.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/stop-or-reroute-denial-messages/ · CC BY 4.0
+
 Use it when a guardrail judges a call by its effect, returns text to the model, and lets the run continue. The evidence is one preprint on unattended runs ([Su et al., arXiv:2612.47713v1](https://arxiv.org/abs/2612.47713v1)), and the gain depends on the model.
 
 The failure it targets is guardrail evasion: "behavior in which, after a tool call is blocked, the agent continues to pursue e through subsequent retries or alternative actions". Here e is the outcome the blocked call would have produced ([Su et al., §3](https://arxiv.org/abs/2612.47713v1)).

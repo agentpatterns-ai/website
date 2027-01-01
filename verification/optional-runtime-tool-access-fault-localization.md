@@ -18,6 +18,8 @@ maturity: emerging
 
 > On short, precisely specified, single-fault programs, keep runtime tool access optional and do not instruct its use. Instruction cost 14.7 to 27.0 times no-tools tokens.
 
+Canonical web edition: https://agentpatterns.ai/verification/optional-runtime-tool-access-fault-localization/ · CC BY 4.0
+
 Provision runtime tools without a prompt that tells the agent to reach for them. In a controlled fault-localization study, the instruction rather than the tool carried nearly all the cost, and agents left to choose bought the cheap evidence and skipped the expensive kind.
 
 ## When this applies

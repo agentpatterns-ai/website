@@ -19,6 +19,8 @@ maturity: emerging
 
 > Showing security tests upfront lifts joint success by 19.3 points and triples the rate at which a green visible suite hides a failure.
 
+Canonical web edition: https://agentpatterns.ai/verification/behavior-partitioned-security-tests/ · CC BY 4.0
+
 Behavior-partitioned security tests split a task's security cases by attack mechanism rather than by individual case, then show one set of families to the model as its specification and hold the rest back for evaluation. Hidden cases vary encoding, boundary values, and nesting while testing the same security property the visible cases state ([Liang et al., 2026](https://arxiv.org/abs/2608.09740v1)). Splitting cases at random would let input memorization pass for security reasoning.
 
 ## Where the lift holds

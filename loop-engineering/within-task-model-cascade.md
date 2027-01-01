@@ -19,6 +19,8 @@ maturity: adopted
 
 > A within-task model cascade runs the step on a cheap model first and escalates to the flagship only when a gate rejects the output.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/within-task-model-cascade/ · CC BY 4.0
+
 Build the gate before you build the ladder. The ladder is a retry loop over two or three models and takes an afternoon. The gate decides which cheap answers ship as final, so it sets both the saving and the quality floor — and a gate that only checks output shape will pass wrong answers straight through.
 
 ## The three conditions

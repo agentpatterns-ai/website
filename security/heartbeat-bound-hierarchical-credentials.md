@@ -20,6 +20,8 @@ maturity: emerging
 
 > Heartbeat-bound hierarchical credentials tie each agent swarm member to a parent liveness proof, so descendants expire deterministically once the parent stops — no revocation round-trip.
 
+Canonical web edition: https://agentpatterns.ai/security/heartbeat-bound-hierarchical-credentials/ · CC BY 4.0
+
 Heartbeat-Bound Hierarchical Credentials (HBHC) bind every sub-agent credential to a heartbeat signed by its parent. Verifiers check freshness locally with a cached public key and a local clock; when the parent stops heartbeating, every descendant becomes unusable within a bounded window `W_z ≤ W_max + Δ_h + ε`. [Source: Deochake, *Heartbeat-Bound Hierarchical Credentials*, arXiv 2605.20704](https://arxiv.org/abs/2605.20704)
 
 For short-task agents already on SPIFFE-style short-TTL rotation, TTL expiry bounds zombie risk on its own and HBHC adds complexity without changing realized blast radius. [Source: SPIFFE Concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)

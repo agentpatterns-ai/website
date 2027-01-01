@@ -15,6 +15,8 @@ maturity: established
 
 > A doctor command runs one deterministic preflight pass over a harness's auth, MCP, config, tools, and version drift, reporting broken preconditions before work starts.
 
+Canonical web edition: https://agentpatterns.ai/observability/harness-preflight-doctor-command/ · CC BY 4.0
+
 Related lesson: [The Four Failure Modes](https://learn.agentpatterns.ai/observability/the-four-failure-modes/) covers this concept in a hands-on lesson with quizzes.
 
 A harness preflight doctor command is a diagnostics subcommand. It validates an agent harness's runtime environment in one deterministic pass. It reports each misconfigured precondition with a clear message before work begins. It mirrors the `brew doctor` and `flutter doctor` pattern: scan the environment, name what is broken, and leave the fix to the operator ([Flutter troubleshoot install](https://docs.flutter.dev/install/troubleshoot)).

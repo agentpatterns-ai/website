@@ -19,6 +19,8 @@ maturity: emerging
 
 > Operational context validity labels each retrieved artifact valid, invalid, or unknown for one deployment at one point in time.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/operational-context-validity/ · CC BY 4.0
+
 A retrieval score says an artifact matches the task. It does not say the artifact describes code that runs in your deployment. [Assunção and Periyathambi (2026)](https://arxiv.org/abs/2610.38800v1) name the missing check "operational context validity". It asks "whether a retrieved software artifact can legitimately guide an implementation decision" for a particular deployment and point in time. Their pilot is small and synthetic. The principle is the contribution.
 
 ## Three ways relevant code is wrong

@@ -17,6 +17,8 @@ maturity: adopted
 
 > Co-build a domain-specific language with the LLM, then constrain generation by it — the DSL narrows the solution space and becomes the source of truth.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/dsl-constraining-harness/ · CC BY 4.0
+
 Encode the domain as a small domain-specific language or a clean set of named abstractions, then make the model generate against it instead of raw general-purpose code. A DSL deliberately strips away the many valid-but-wrong ways to express one intent, so a few in-context examples reliably produce correct output ([Joshi/Fowler, 2026](https://martinfowler.com/articles/llm-and-dsls.html)). The same DSL then doubles as a natural-language interface: an English request maps almost directly onto its vocabulary.
 
 ## Two phases: co-design, then drive

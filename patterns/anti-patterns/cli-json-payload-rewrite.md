@@ -19,6 +19,8 @@ maturity: emerging
 
 > Replacing a conventional CLI's flags with a single JSON payload does not make agents more reliable — it measures as cost with no correctness gain.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cli-json-payload-rewrite/ · CC BY 4.0
+
 The anti-pattern is not offering JSON at all. It is replacing a working flag-and-argument interface with a JSON-input payload on the theory that agents call structured interfaces more reliably, then shipping the rewrite without running the one experiment that settles it: does a JSON-input CLI actually beat the conventional one on your own agent workload?
 
 ## The trap

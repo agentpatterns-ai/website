@@ -19,6 +19,8 @@ maturity: established
 
 > Running multiple agent sessions in parallel shifts the bottleneck from writing code to architectural decisions, feedback, and integration — the engineer becomes a tech lead.
 
+Canonical web edition: https://agentpatterns.ai/workflows/parallel-agent-sessions/ · CC BY 4.0
+
 Learn it hands-on with the [Becoming a Tech Lead](https://learn.agentpatterns.ai/workflows/becoming-a-tech-lead/) guided lesson, which includes quizzes.
 
 !!! note "Also known as"

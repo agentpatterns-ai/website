@@ -15,6 +15,8 @@ maturity: emerging
 
 > Version an agent's Docker-verified repo-setup heuristics as a `.bootstrap` contract, converting per-session discovery cost into amortized lookup cost for every future agent.
 
+Canonical web edition: https://agentpatterns.ai/workflows/distilled-bootstrap-contract/ · CC BY 4.0
+
 A distilled bootstrap contract is an agent-authored, version-controlled artifact that records the dependencies, repair steps, and verification commands a coding agent discovered while bootstrapping a repository from a bare environment. Subsequent agent sessions consume the contract directly, skipping the trial-and-error phase. The pattern was introduced as BootstrapAgent, a multi-agent framework that combines evidence extraction, structured planning, Docker-based verification, and trace-driven repair to produce a `.bootstrap` contract, and reports a 92.9% bootstrap success rate alongside a 25.9% reduction in downstream agent token usage and a 22.3% reduction in build time ([arXiv 2605.15815](https://arxiv.org/abs/2605.15815v1)).
 
 ## When this applies

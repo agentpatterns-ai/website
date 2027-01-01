@@ -17,6 +17,8 @@ maturity: adopted
 
 > Use AI to think better, not think less — working in small steps with instant feedback so comprehension stays ahead of the code you commit.
 
+Canonical web edition: https://agentpatterns.ai/human/polya-small-steps/ · CC BY 4.0
+
 ## The problem this solves
 
 Most AI-assisted coding advice optimizes for throughput: generate more code faster. That optimization has a cost. A [randomized controlled trial by Anthropic (2026)](https://www.anthropic.com/research/AI-assistance-coding-skills) with 52 software engineers found that AI-assisted developers scored 17 percentage points lower on comprehension tests than those who coded by hand (50% vs 67%). The largest gap was in debugging — precisely the skill needed to supervise AI output.

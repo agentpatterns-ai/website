@@ -18,6 +18,8 @@ maturity: emerging
 
 > Claude Code reads an MCP server's JSON from stdin, so a token can stay off the command line.
 
+Canonical web edition: https://agentpatterns.ai/security/mcp-add-json-stdin-token-handling/ · CC BY 4.0
+
 `claude mcp add-json <name> -` reads the MCP server's JSON from standard input instead of from the command line. Claude Code 2.1.327 added it "so tokens can stay off the command line", and the command is "not available inside a Claude Code session" ([changelog 2.1.327](https://code.claude.com/docs/en/changelog#2-1-327)).
 
 ## What the argument form exposes

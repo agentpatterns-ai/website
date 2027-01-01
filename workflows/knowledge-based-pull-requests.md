@@ -19,6 +19,8 @@ maturity: emerging
 
 > A knowledge-based pull request treats an external contribution as a confirmable package, then has a project-owned agent regenerate the code in-house.
 
+Canonical web edition: https://agentpatterns.ai/workflows/knowledge-based-pull-requests/ · CC BY 4.0
+
 ## When to reach for this workflow
 
 Knowledge-Based Pull Requests (KPR) pay off in a narrow window. Use them only when reconstructing intent from the diff costs more than rewriting the change: cross-module features, behavior changes a maintainer cannot validate from the patch alone, high-context bug fixes, security-sensitive contributions, and changes that span policy or architecture boundaries ([arXiv:2606.26721](https://arxiv.org/abs/2606.26721) §4.2). The paper that introduced the workflow is explicit that small bug fixes, dependency bumps, doc edits, and other low-risk mechanical changes are handled more efficiently as ordinary code PRs. KPR's extra stages are dead weight on contributions whose diff already conveys intent.

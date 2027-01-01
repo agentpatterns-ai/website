@@ -20,6 +20,8 @@ status: current
 
 > An oracle whose expected value comes from the code it judges cannot fail, because a fault moves both sides of the comparison.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/state-anchored-test-oracles/ · CC BY 4.0
+
 A state-anchored oracle obtains its expected value, directly or transitively, from the code it is judging. A specification-anchored one composes that value from constants, published procedures, or other values fixed outside that code ([Canedo, 2026](https://arxiv.org/abs/2608.17214v1)). The first cannot fail. A fault that shifts the system state shifts the measurement and the expectation together, the comparison cancels exactly, and no generated input reveals it. The defect lives in the oracle, not in the input space.
 
 ## The anti-pattern

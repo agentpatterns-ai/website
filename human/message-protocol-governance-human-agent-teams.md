@@ -20,6 +20,8 @@ status: current
 
 > Message protocol governance puts team rules in the relay that decides which messages wake an agent, because instructed roles and votes did not reliably act.
 
+Canonical web edition: https://agentpatterns.ai/human/message-protocol-governance-human-agent-teams/ · CC BY 4.0
+
 Message protocol governance means the relay between people and agents decides which message starts work, which is only recorded, and who sent what. One study ran 926 controlled runs of small coding-agent teams. In its before-and-after comparison, revising which messages start work, bundled with duplicate limits, "was followed by a drop in total coordination failure from 42% to 13%" ([Getting a Grip, arXiv:2611.00689v1](https://arxiv.org/abs/2611.00689v1)). Roles, votes, and reviewer agents set up inside the conversation did not reliably change what the team did.
 
 ## When the evidence applies

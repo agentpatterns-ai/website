@@ -19,6 +19,8 @@ maturity: emerging
 
 > A prebuilt metadata index replaces an agent's chain of file searches with one query, and pays mainly on deep, opaquely named document corpora.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/metadata-index-for-agent-file-search/ · CC BY 4.0
+
 Metadata-assisted search is a harness-side technique for cutting search turns. An offline extractor builds SQLite tables that describe a corpus's files and their line ranges. The agent queries those tables with SQL before it opens anything. In the paper that proposed it, "one SQL lookup query replace[s] a chain of search tool calls" ([arXiv:2611.12122v1](https://arxiv.org/abs/2611.12122v1), Sec. 4.2.2). Run alone on a document-retrieval benchmark, with GPT-6-Luna on a basic ReAct harness, it cut cost by 32%. On coding tasks, agents queried it 0.2 times per run ([arXiv:2611.12122v1](https://arxiv.org/abs/2611.12122v1), Sec. 5.2, Sec. 5.3).
 
 ## When the index pays

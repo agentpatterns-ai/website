@@ -20,6 +20,8 @@ maturity: established
 
 > A four-phase loop — build, test, deploy, monitor — for teams whose unit of work is the agent, with verdict-labeled traces feeding the next cycle.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-development-lifecycle/ · CC BY 4.0
+
 ## A lifecycle for the agent, not the feature
 
 The Agent Development Lifecycle (ADLC) is a four-phase loop — build, test, deploy, monitor — for teams whose product is the agent, with verdict-labeled production traces feeding the next build cycle ([LangChain blog](https://www.langchain.com/blog/the-agent-development-lifecycle)).

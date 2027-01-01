@@ -19,6 +19,8 @@ maturity: emerging
 
 > Masking which tools an agent may call leaves the declared tool definitions untouched, so the cached prefix survives a change in the action space.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/mask-tools-instead-of-removing/ · CC BY 4.0
+
 Two separate levers control what an agent can do. The `tools` array declares which tools exist, and a per-request control decides which of them the model may call on this turn. Only the first one is part of the cached prefix. Move the variation onto the second lever and an agent whose available tools change every turn pays no cache write for the change.
 
 Varying the first lever is the reflex, and it is the expensive one. Manus calls a dynamic action space "a natural reaction", tried it, and settled on the opposite rule: "unless absolutely necessary, avoid dynamically adding or removing tools mid-iteration" ([Context Engineering for AI Agents](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)).

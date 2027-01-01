@@ -19,6 +19,8 @@ status: current
 
 > Define test cases, benchmark pass rates, A/B-compare skill versions, and optimize trigger descriptions — bringing [eval-driven development](../../workflows/eval-driven-development.md) to skill authoring without writing code.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/skill-eval-loop/ · CC BY 4.0
+
 Skills fail on two independent axes: output quality (does it produce good results?) and trigger precision (does it activate at the right time?). The skill-creator framework addresses both through a structured loop. [Source: [Improving skill-creator](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills)]
 
 ---

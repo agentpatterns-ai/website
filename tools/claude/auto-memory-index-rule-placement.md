@@ -14,6 +14,8 @@ status: current
 
 > From 2.1.348, Claude Code stops presenting `MEMORY.md` as instructions to follow exactly; put strict rules in instruction files.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/auto-memory-index-rule-placement/ · CC BY 4.0
+
 The [2.1.348 changelog](https://code.claude.com/docs/en/changelog#2-1-348) reads: "Changed auto memory so that `MEMORY.md` is no longer presented to Claude as instructions it must follow exactly; put strict rules in `CLAUDE.md`". Moving rules there does not enforce them: Claude Code [treats both as context](https://code.claude.com/docs/en/memory), and `AGENTS.md` repositories need another target.
 
 ## Where each rule goes

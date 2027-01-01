@@ -19,6 +19,8 @@ status: current
 
 > Claude Code hooks are deterministic automation at lifecycle points — shell commands, HTTP calls, or LLM prompts that fire on specific events.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/hooks-lifecycle/ · CC BY 4.0
+
 Learn it hands-on: [Hooks — Deterministic Guardrails](https://learn.agentpatterns.ai/harness-engineering/hooks-deterministic-guardrails/) — guided lesson with quizzes.
 
 ## How they work

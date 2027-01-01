@@ -19,6 +19,8 @@ maturity: emerging
 
 > A structurally valid OpenAPI spec is not an agent-ready API. Enriching the spec text alone moved agent task success from roughly 70% to 90%.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/openapi-documentation-smells/ · CC BY 4.0
+
 ## The semantic-readiness gap
 
 An OpenAPI document that passes `openapi-validator` can still fail an agent. Lima, Pinheiro, and Menezes audited 16 production APIs (~600 endpoints) being prepared for [Model Context Protocol](../standards/mcp-protocol.md) exposure and found that "[structural validity within microservice environments does not guarantee semantic readiness for agent-based consumption](https://arxiv.org/abs/2605.14312v1)"; enriching descriptions alone moved [task success from ~70% to ~90%](https://arxiv.org/abs/2605.14312v1).

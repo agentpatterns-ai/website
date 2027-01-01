@@ -17,6 +17,8 @@ maturity: established
 
 > Automatically approving low-risk operations reduces permission prompts so developers stay alert to the ones that matter.
 
+Canonical web edition: https://agentpatterns.ai/security/safe-command-allowlisting/ · CC BY 4.0
+
 ## The problem with constant approval requests
 
 When an agent requests permission for every action — file reads, variable echoes, `git status` — developers face a losing tradeoff: review each prompt carefully and accept the slowdown, or approve reflexively and lose oversight.

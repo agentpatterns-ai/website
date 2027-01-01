@@ -18,6 +18,8 @@ maturity: emerging
 
 > Let a strong model judge which memories to save, keep the transcripts, and correct its notes offline against them with dreaming.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/salience-steered-memory-with-dreaming/ · CC BY 4.0
+
 This pattern holds under two conditions: the model is a recent frontier model, and the harness keeps raw session transcripts. Give the agent a memory store and say what memory is for, with no rule about what to write. Then run a background pass, called dreaming, that checks notes against the transcripts and rewrites the wrong ones. The same pass keeps the always-loaded layer small ([Anthropic, 2026](https://www.anthropic.com/research/components-of-agent-memory)).
 
 ## Match the steering to the model

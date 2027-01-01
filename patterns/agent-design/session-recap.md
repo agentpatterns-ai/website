@@ -18,6 +18,8 @@ maturity: adopted
 
 > A session recap is an agent-authored, fixed-schema artifact written at a context boundary that preserves goal-state, not text-density, for the next turn to resume from.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/session-recap/ · CC BY 4.0
+
 ## What a recap is, and is not
 
 A recap is the goal-shaped counterpart to compaction's text-density compression. [Compaction](../../context-engineering/context-compression-strategies.md) summarizes turns into prose to free context. A recap fires at a known boundary to produce a fixed-schema artifact, which the next turn reads as its starting context.

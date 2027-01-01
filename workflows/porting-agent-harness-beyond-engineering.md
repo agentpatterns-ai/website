@@ -19,6 +19,8 @@ status: current
 
 > A CLI agent harness ports to non-engineering work as instructions and context; its build-test-diff oracle does not and must be rebuilt.
 
+Canonical web edition: https://agentpatterns.ai/workflows/porting-agent-harness-beyond-engineering/ · CC BY 4.0
+
 A coding-agent harness splits into two halves that travel differently. The instruction layer moves to an adjacent function unchanged: version-controlled plain-text methodology, a reference corpus of prior work, and a step that shows you the change before it lands. The verification layer does not move, because build, test, and diff have no document analogue. Port the first half, then spend what you saved rebuilding the second.
 
 ## Why the second half does not travel

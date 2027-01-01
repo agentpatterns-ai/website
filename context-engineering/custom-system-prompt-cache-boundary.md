@@ -13,6 +13,8 @@ maturity: emerging
 
 > A marker line in a custom Claude Code system prompt gives the static text above it its own cache breakpoint.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/custom-system-prompt-cache-boundary/ · CC BY 4.0
+
 From v2.1.275 (v2.1.334 outside the Claude API and Claude Platform on AWS), Claude Code splits a custom system prompt into two blocks at a line that contains only `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__`. Put the instructions that never change above the line and the values that change per run below it. Without the split, "a change to the per-request part changes the whole system prompt, so the static instructions miss the cache too" ([Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#cache-the-static-part-of-a-custom-prompt)).
 
 ## Which Claude Code version you need

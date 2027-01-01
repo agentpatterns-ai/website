@@ -19,6 +19,8 @@ maturity: emerging
 
 > Triage agent artifacts by whether a better model could ever supply the content. What no corpus holds is what keeps paying.
 
+Canonical web edition: https://agentpatterns.ai/instructions/irreducibility-triage/ · CC BY 4.0
+
 ## When this triage applies
 
 Use it when you hold more agent-facing artifacts than you can keep current and must pick which get the maintenance budget. It ranks durability across model upgrades. It does not tell you whether an artifact changes the agent's behavior on today's task, and the two answers often disagree.

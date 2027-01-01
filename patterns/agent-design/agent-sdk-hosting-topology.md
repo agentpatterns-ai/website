@@ -18,6 +18,8 @@ maturity: established
 
 > Pod boundary, autoscale signal, credential plane, and tenant isolation — the four decisions that turn a self-hosted Agent SDK demo into a production runtime.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-sdk-hosting-topology/ · CC BY 4.0
+
 A self-hosted Agent SDK runtime is not a stateless API wrapper. Every running agent is a long-lived `claude` CLI subprocess that "owns the shell, the working directory, and the JSONL session transcripts on local disk" ([Anthropic: Hosting the Agent SDK](https://code.claude.com/docs/en/agent-sdk/hosting)). That fact forces four orthogonal topology decisions — container-lifecycle pattern, sizing and autoscale signal, credential mediation, and per-tenant isolation — that compound rather than cleanly stack. This is the deployment-shape sibling to [Cloud-Agent Three-Layer State Decoupling](cloud-agent-state-layer-decoupling.md) (state) and [Remote Agent Host Sessions](remote-agent-host-sessions.md) (transport).
 
 ## When to defer

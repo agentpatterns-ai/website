@@ -15,6 +15,8 @@ maturity: emerging
 
 > Journal tool intent as a claim, then store independently observed effects beside it for review.
 
+Canonical web edition: https://agentpatterns.ai/security/tool-intent-effect-journals/ · CC BY 4.0
+
 EPISTEME requires a shell-call type and reason before execution. Its harness records workspace changes, output, and findings outside the agent's writable workspace. File tools require a reason but receive fixed types. The prototype confines effects with a workspace sandbox and disables networking ([paper, v1](https://arxiv.org/html/2611.06563v1)).
 
 ## Interpret exposure separately from detection

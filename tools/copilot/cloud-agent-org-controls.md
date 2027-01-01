@@ -14,6 +14,8 @@ status: current
 
 > Three-tier governance model for managing Copilot cloud agent at enterprise, organization, and repository scope.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/cloud-agent-org-controls/ · CC BY 4.0
+
 ## Policy hierarchy
 
 Copilot cloud agent governance follows a strict top-down hierarchy: enterprise settings override org settings, which override repository defaults.

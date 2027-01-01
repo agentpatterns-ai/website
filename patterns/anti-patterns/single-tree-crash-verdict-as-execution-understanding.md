@@ -19,6 +19,8 @@ maturity: emerging
 
 > A crash verdict on the failing tree alone cannot separate execution reasoning from noticing suspicious code.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/single-tree-crash-verdict-as-execution-understanding/ · CC BY 4.0
+
 Ask an agent whether a reproducer crashes the broken tree, get a correct yes, and you have learned less than it looks. Huang et al. put it plainly: "A correct prediction alone, however, does not establish this ability, since it may come from merely spotting suspicious code" ([arXiv:2610.29332v1](https://arxiv.org/abs/2610.29332v1), abstract). Their answer is a control arm. Pair two source trees that differ by one commit, hold the reproducer fixed, verify both outcomes by execution, then require the agent to predict a crash more often on the crashing tree.
 
 ## What the paired test shows

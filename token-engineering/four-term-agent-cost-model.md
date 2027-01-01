@@ -20,6 +20,8 @@ maturity: emerging
 
 > An agent task's input bill is turns times average context times effective input price, so turns and cache hit rate compound.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/four-term-agent-cost-model/ · CC BY 4.0
+
 The four-term agent cost model prices one task as turns, cache-read share, output tokens, and model price. Turns, cache-read share and model price multiply each other on the input side of the bill, so they are not four independent dials. Output tokens are the one term that adds rather than multiplies. Claude Code's cost guidance names the same four: "Four things set what the loop costs" ([claude.dev, "What a task costs on Opus 5.5", 2026-09-25](https://claude.dev/blog/what-a-task-costs-on-opus-5-5/)). Use it to diagnose a finished session, not to forecast the next one.
 
 ## The conditions that bound it

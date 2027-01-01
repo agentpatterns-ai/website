@@ -16,6 +16,8 @@ maturity: emerging
 
 > A plan fails if its implementer must make any design choice. A feature spec fails if it shows one path and no rejected alternatives.
 
+Canonical web edition: https://agentpatterns.ai/instructions/zero-decision-plans-alternatives-rule/ · CC BY 4.0
+
 The Zero-Decision Rule and the Alternatives Rule are two pass/fail tests for documents that an agent reads without the conversation that produced them. The [Elephant-Goldfish Model](../patterns/multi-agent/elephant-goldfish-design-review.md) (EGM) ships both as rubric files. Both rubrics define a pass by the same reader, "a competent engineer (or fresh AI session) who is unfamiliar with the codebase" ([feature-spec standard](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/resources/document_standards/feature-spec-standard.md#L8-L11), [implementation-readiness standard](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/resources/document_standards/implementation-readiness-standard.md#L7-L10)).
 
 ## The Zero-Decision Rule for implementation plans

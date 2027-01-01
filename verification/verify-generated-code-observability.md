@@ -14,6 +14,8 @@ last_reviewed: 2026-07-10
 
 > Agent-generated code passes functional tests but under-instruments — verify runtime fault-signal coverage, not the presence of logging.
 
+Canonical web edition: https://agentpatterns.ai/verification/verify-generated-code-observability/ · CC BY 4.0
+
 Coding agents optimize for functional correctness. A generated service can pass every test and still be undiagnosable in production, because the model instruments code the way it saw code written, not the way failures need to be exposed. Across 200 agent-generated microservice systems deployed on Kubernetes and hit with 13 injected fault types, generated systems surfaced an explicit fault signal for at most 13.99% of failures despite having logging present ([arxiv 2607.05785](https://arxiv.org/abs/2607.05785v1)). Treat observability as an explicit requirement and verify it separately from behavior.
 
 ## The gap is semantic, not volumetric

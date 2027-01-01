@@ -17,6 +17,8 @@ status: current
 
 > Estimate the human engineering hours an autonomous agent's output would have taken — credible only on PR-gated sessions with a paired downstream signal.
 
+Canonical web edition: https://agentpatterns.ai/human/human-equivalent-hours-agent-productivity/ · CC BY 4.0
+
 ## When the metric is credible
 
 Human-equivalent hours estimates counterfactual human time, not measured output. It is credible under specific conditions and misleading outside them. Apply it only when:
@@ -106,6 +108,7 @@ The estimate is calibrated on PR-merged sessions only (Cognition's gate). The im
 ## Related
 
 - [The Productivity-Experience Paradox in AI-Assisted Development](productivity-experience-paradox.md) — perceived productivity can rise while experience declines; the inflation channel that hours-saved estimates inherit
+- [Agent Time Estimates Are Not Schedules](agent-time-estimates-not-schedules.md) — how to read an agent's estimate of its own task duration
 - [The Bottleneck Migration When Humans Supervise Agents](bottleneck-migration.md) — review time absorbs the generation gain; the downstream signal the metric must be paired with
 - [Reading a Vendor-Computed AI Coding ROI Dashboard](vendor-computed-roi-copilot-impact-dashboard.md) — the vendor-side counterpart to this ratio; which half of a first-party ROI panel to trust, and when this metric should override it
 - [Copilot vs Claude Billing Semantics for Enterprise Teams](copilot-vs-claude-billing-semantics.md) — the cost-side denominator the agent-hours figure is being compared against

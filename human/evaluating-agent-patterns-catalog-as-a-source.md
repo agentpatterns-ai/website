@@ -15,6 +15,8 @@ maturity: adopted
 
 > A CC BY 4.0 catalog of 421 agentic patterns — useful as a citation index when co-cited with primary sources, not as an MCP server.
 
+Canonical web edition: https://agentpatterns.ai/human/evaluating-agent-patterns-catalog-as-a-source/ · CC BY 4.0
+
 [Agent Patterns Catalog](https://www.agentpatternscatalog.org/) (`agentpatternscatalog.org`) is a CC BY 4.0 reference catalog for agentic-systems design patterns, maintained by independent operator Marco Nissen and grounded in the open [`agentpatternscatalog/patterns`](https://github.com/agentpatternscatalog/patterns) GitHub repository. It earns inclusion in our research source list with explicit guard-rails. Cite by URL with attribution, co-cite the linked primary source on the same claim, do not wire its hosted MCP server, and distinguish it from Liu et al.'s academic catalog of the same name ([arxiv 2405.10467](https://arxiv.org/abs/2405.10467)).
 
 ## What the catalog is

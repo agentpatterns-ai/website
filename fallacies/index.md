@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > Incorrect beliefs about AI tools that reliably produce poor outcomes.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/ · CC BY 4.0
+
 Fallacies differ from anti-patterns: an anti-pattern is a wrong *practice*, a fallacy is a wrong *mental model*. The same wrong belief tends to generate many wrong practices.
 
 ## Pages

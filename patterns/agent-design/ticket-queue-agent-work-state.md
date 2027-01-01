@@ -18,6 +18,8 @@ maturity: emerging
 
 > Use a ticket queue when work outlives a session and several actors share it; exclusive claims and true status need separate controls.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/ticket-queue-agent-work-state/ · CC BY 4.0
+
 A ticket queue keeps one record per work item, so agents and people can see what is open, held, blocked, or done. Use it when work outlives a session and more than one agent or person reads or writes it. No source cited here compares task outcomes for a ticket queue and a plain task file with real coding agents.
 
 ## Choose by who reads the state

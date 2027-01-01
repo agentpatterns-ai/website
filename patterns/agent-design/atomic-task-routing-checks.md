@@ -15,6 +15,8 @@ maturity: emerging
 
 > Atomic task checks route work using a specific reasoning requirement, then evaluate savings against verified task outcomes and a fixed-model baseline.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/atomic-task-routing-checks/ · CC BY 4.0
+
 An atomic routing check asks about one task property instead of requesting a broad difficulty judgment. Google's experiment replaced a simple-versus-complex classification with a check for sequential calculations, simulations, or deductions ([Google report](https://developers.googleblog.com/cost-per-task-using-cheap-classifiers-to-route-across-gemini-models-and-thinking-levels/)).
 
 ## Use a competitive baseline

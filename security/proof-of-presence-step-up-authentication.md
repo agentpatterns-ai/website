@@ -19,6 +19,8 @@ maturity: emerging
 
 > A session or token proves issuance, not presence. Proof of presence re-checks the person at the IdP, then opens a sliding two-hour window.
 
+Canonical web edition: https://agentpatterns.ai/security/proof-of-presence-step-up-authentication/ · CC BY 4.0
+
 Proof of presence stops an agent under three conditions only: the action runs through the channel the identity provider (IdP) actually checks, no live re-authentication window already covers it, and the IdP demands a factor the agent cannot reach. GitHub shipped a feature by this name as a public preview on 24 September 2026. It extends sudo mode so a member is redirected to their IdP and the action waits until they return having satisfied a named policy. GitHub names the agent threat directly: the redirect blocks "the use of compromised or hijacked credentials or agents going an extra step without your knowledge" ([GitHub Changelog](https://github.blog/changelog/2026-09-24-require-proof-of-presence-for-high-impact-actions)). Treat GitHub's feature as one dated implementation of a broader pattern: bind a high-impact action to a factor the requester does not already hold, and check the mechanism against those three conditions before trusting it against an agent.
 
 ## How the challenge works

@@ -14,6 +14,8 @@ maturity: emerging
 
 > Instead of integrating third-party SaaS products and stitching them together with webhooks, instruct coding agents to build each capability as a native, first-party feature within your application.
 
+Canonical web edition: https://agentpatterns.ai/emerging/first-party-agent-composition/ · CC BY 4.0
+
 With first-party agent composition, coding agents build the CRM, analytics, and support tooling your product needs directly in your own codebase. All data lives in a single database. This removes the integration layer. There are no webhooks, no API rate limits, and no cross-vendor data sync. Business-automation agents can then work across the full dataset without translation overhead.
 
 ## The pattern

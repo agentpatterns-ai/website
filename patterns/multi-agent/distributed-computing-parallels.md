@@ -18,6 +18,8 @@ maturity: established
 
 > Agent architectures reuse structural patterns from distributed systems — recognizing the mapping lets you apply decades of operational wisdom instead of relearning it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/distributed-computing-parallels/ · CC BY 4.0
+
 ## The mapping
 
 Coding agent systems solve the same coordination problems that distributed systems solved: task decomposition, failure handling, state management, and isolation.

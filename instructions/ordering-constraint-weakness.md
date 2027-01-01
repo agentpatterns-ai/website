@@ -17,6 +17,8 @@ maturity: emerging
 
 > Ordering constraints held 46.7% of the time against 58.1% for conjunctions and 64.0% for priority. Agents often do the steps out of order.
 
+Canonical web edition: https://agentpatterns.ai/instructions/ordering-constraint-weakness/ · CC BY 4.0
+
 An ordering constraint says one action must precede another. Reproduce the failure before patching it; run the test suite before you commit. The ANCHOR benchmark scores repository-grounded coding agents on the process constraints a developer attaches to a task. It reports ordering as the hardest of the three ways those constraints compose: "THEN is clearly the hardest relation type, with mean CCR only 46.7%, compared with 58.1% for AND and 64.0% for PRIORITY" ([arXiv:2610.16859v1](https://arxiv.org/abs/2610.16859v1), §6.5). That figure covers three models under two open-source scaffolds. The component actions usually happen. Their sequence does not survive.
 
 ## Where enforcement earns its cost

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Persist an agent's workspace or cached dependencies when reuse justifies storage costs and the volume's concurrency and file-count limits fit the workload.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-workspace-persistence-boundary/ · CC BY 4.0
+
 A workspace persistence boundary is the single filesystem path that separates what survives an agent's sandbox from what dies with it. In Vercel's example the rule is positional. With a drive mounted at `/workspace`, "everything under `/workspace` persists on the drive. Everything else belongs to the sandbox" ([Vercel, 2026-10-15](https://vercel.com/blog/introducing-vercel-drives-persistent-storage-for-agents)). Agents resume in a differently configured environment: "Agents can mount the same drive in a new environment configured for the next task and continue where they left off" ([Vercel, 2026-10-15](https://vercel.com/blog/introducing-vercel-drives-persistent-storage-for-agents)). On Vercel the price is one writer, one region, and a slower cold read.
 
 ## Choosing the boundary

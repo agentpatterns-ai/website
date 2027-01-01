@@ -18,6 +18,8 @@ maturity: emerging
 
 > A prompt-injection defense stack accepted on attack success alone can look secure while the agent fails most legitimate tasks.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/untested-injection-defense-stacking/ · CC BY 4.0
+
 The mistake is to add runtime defenses and accept the stack because attacks stop succeeding. An upstream defense can lower attack success rate (ASR) by stripping context the task needs or by rejecting legitimate tool calls. One preprint tested stacks on AgentDojo with Gemini-2.5-Flash. A stack of Spotlighting, PromptArmor, TaskShield, and CommandSans reached 0.0% ASR and completed 5.0% of benign (attack-free) tasks. A two-defense stack of delimiters and a tool filter reached 0.4% ASR and completed 77.5%. The undefended agent scored 13.3% ASR and completed 80.0% ([Chen et al., arXiv:2611.37071v1](https://arxiv.org/abs/2611.37071v1)).
 
 The collapse differed by model. The same four-defense stack completed 47.5% of benign tasks on Qwen-Max and 50.0% on DeepSeek-V4-Pro, where the undefended agent completed 77.5% and 82.5% ([Chen et al.](https://arxiv.org/abs/2611.37071v1)).

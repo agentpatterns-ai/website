@@ -16,6 +16,8 @@ maturity: established
 
 > Continuous AI runs agents alongside CI/CD pipelines to handle judgment-heavy tasks deterministic rules cannot express, producing reviewable artifacts instead of autonomous commits.
 
+Canonical web edition: https://agentpatterns.ai/workflows/continuous-ai-agentic-cicd/ · CC BY 4.0
+
 ## The gap between CI and judgment
 
 Traditional CI/CD handles binary outcomes: tests pass or fail, builds succeed or break, linters flag or approve. These deterministic checks work when you can reduce correctness to rules. But many repository tasks need interpretation and intent. Examples include detecting mismatches between documentation and implementation, spotting semantic regressions, or judging whether a refactor actually simplifies code. Continuous AI fills this gap by applying [natural-language rules and agentic reasoning continuously inside a repository](https://github.blog/ai-and-ml/generative-ai/continuous-ai-in-practice-what-developers-can-automate-today-with-agentic-ci/).

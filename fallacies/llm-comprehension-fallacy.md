@@ -17,6 +17,8 @@ maturity: established
 
 > The comprehension fallacy treats correct output as evidence of understanding — when it is only evidence of a favorable pattern match.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/llm-comprehension-fallacy/ · CC BY 4.0
+
 ## The fallacy
 
 Practitioners assume that when a model produces correct output, it understood the input. This leads to over-trust, skipped verification, and prompts that rely on implied meaning the model cannot access.

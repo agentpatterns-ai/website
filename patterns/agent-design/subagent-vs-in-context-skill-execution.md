@@ -20,6 +20,8 @@ maturity: emerging
 
 > Invoke a skill package as a subagent when it declares an input-output contract; load it in-context when it does not.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/subagent-vs-in-context-skill-execution/ · CC BY 4.0
+
 A skill package can run two ways. The harness pastes its instructions into the main context and the agent follows them, or the harness spawns a subagent with a fresh context window that runs the package and hands back only its result. The strongest predictor of which mode wins is a property of the package rather than of the harness. Subagent execution beats in-context execution "when skill packages expose clear input-output contracts and their instructions encode the procedural knowledge needed to fulfill those contracts" ([Piriyakulkij et al., 2026](https://arxiv.org/abs/2609.09233v1)). On packages that state no contract the ordering flips, so you make this call per package rather than once for the harness. The contract is the first of four conditions below and the one that reverses the result.
 
 ## When the conditions hold

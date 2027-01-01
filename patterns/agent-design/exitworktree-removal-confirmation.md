@@ -21,6 +21,8 @@ status: current
 
 > Since Claude Code 2.1.327, `ExitWorktree` asks before it removes a worktree that may hold unsaved work. In don't-ask mode or with nobody to answer, the removal is refused unless an allow rule, auto mode or bypass permissions mode allows it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/exitworktree-removal-confirmation/ · CC BY 4.0
+
 Claude Code 2.1.327 (November 17, 2026) "Changed `ExitWorktree` to ask before removing a worktree that may hold unsaved work; refused in don't-ask mode or with nobody to answer, unless an allow rule, auto or bypass permissions mode allows it" ([changelog 2.1.327](https://code.claude.com/docs/en/changelog#2-1-327)). The stakes are in the worktrees page: removing a worktree "deletes the worktree directory and its branch, along with all the work in them" ([worktrees](https://code.claude.com/docs/en/worktrees#clean-up-worktrees)).
 
 ## The three outcomes

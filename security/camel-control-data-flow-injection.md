@@ -19,6 +19,8 @@ maturity: emerging
 
 > Most prompt injection defenses are probabilistic. CaMeL eliminates whole classes of injection by construction: untrusted data can never alter which tools an agent calls.
 
+Canonical web edition: https://agentpatterns.ai/security/camel-control-data-flow-injection/ · CC BY 4.0
+
 Related lesson: [Decide Before You Look](https://learn.agentpatterns.ai/security/decide-before-you-look/) — this concept features in a hands-on lesson with quizzes.
 
 ## The architectural insight

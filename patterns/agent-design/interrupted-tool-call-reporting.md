@@ -18,6 +18,8 @@ maturity: emerging
 
 > For interrupted tool calls with side effects, keep each started call in history and report an unknown outcome as unknown.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/interrupted-tool-call-reporting/ · CC BY 4.0
+
 This applies when a tool can change something and the session resumes after a stop or crash. The resumed model "initially sees only what the execution harness recorded" ([Xie et al., arXiv:2612.46686v1](https://arxiv.org/abs/2612.46686v1)). The evidence is one preprint without a public replication package yet, plus an [open Claude Code bug report](https://github.com/anthropics/claude-code/issues/86001). Wording alone is not enough while a command still runs or its effect cannot be observed.
 
 ## What to report

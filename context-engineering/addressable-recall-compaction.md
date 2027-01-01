@@ -19,6 +19,8 @@ maturity: emerging
 
 > Compaction replaces older tool observations with short citations the agent can dereference by ID, so the exact bytes stay recoverable without re-running the tool.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/addressable-recall-compaction/ · CC BY 4.0
+
 Reach for addressable recall when your agent loses specific details it already saw. Keep every tool observation verbatim in an append-only store keyed by a stable identifier. When the window fills, swap the observation in the transcript for a compact citation and let the agent ask for the record back by ID. [Summarization and masking](context-compression-strategies.md) make the loss permanent; addressing makes it reversible.
 
 LLM summarization drops most of the recurring detail it compacts. Across 146 agentic coding sessions holding 9,330 recurring details, the best LLM summarizer retained 16.0%, against 79.1% for a mechanical `anchor_index` reference ([arxiv 2610.31710v2](https://arxiv.org/abs/2610.31710v2)). That best score belongs to DeepSeek-Flash under the Claude Code prompt. Production summaries retained 15.7% at the first boundary, over a separate population of 106 compaction chains and 224 boundaries ([arxiv 2610.31710v2](https://arxiv.org/abs/2610.31710v2)).

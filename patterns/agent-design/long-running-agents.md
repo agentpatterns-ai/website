@@ -20,6 +20,8 @@ maturity: adopted
 
 > A long-running agent makes progress across many sessions and sandboxes by moving state out of the context window into durable artifacts that resume it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/long-running-agents/ · CC BY 4.0
+
 Learn it hands-on: [Long-Running Agents](https://learn.agentpatterns.ai/harness-engineering/long-running-agents/) — guided lesson with quizzes.
 
 ## What "long-running" means

@@ -16,6 +16,8 @@ maturity: adopted
 
 > A maintainer-directed triage skill checks requests, records unresolved questions, and prepares agent briefs before implementation.
 
+Canonical web edition: https://agentpatterns.ai/workflows/backlog-triage-skill/ · CC BY 4.0
+
 A named triage skill routes issues when a maintainer can resolve product questions and review readiness decisions. Matt Pocock's [`/triage` skill](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/triage/SKILL.md) checks existing behavior and prior rejection before refining work for an agent or human. Requests that lack enough detail retain a `needs-info` route. This tool-agnostic intake procedure connects to the broader [factory engineering process](../factory-engineering/index.md).
 
 ## Why classification is insufficient

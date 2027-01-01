@@ -20,6 +20,8 @@ maturity: emerging
 
 > Divide the model spend of every attempt, wrong ones included, by the correct answers to compare observability MCPs on what an investigation costs.
 
+Canonical web edition: https://agentpatterns.ai/verification/cost-per-correct-answer-mcp-benchmark/ · CC BY 4.0
+
 Braintrust ran this comparison, and it makes one of the four MCPs tested. In its benchmark the figure varied by nearly 9x for Claude Code with direct MCP tools and by about 1.75x ($0.12 to $0.21) for Codex with Code Mode. The two agents used different models. Read the numbers as one vendor's measurement, and reuse the metric and the method.
 
 ## What the benchmark measured

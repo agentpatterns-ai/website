@@ -1,7 +1,7 @@
 ---
 title: "pass@k and pass^k: Capability and Consistency Metrics"
 term: "pass@k and pass^k"
-description: "Use pass@k and pass^k together: pass@k shows if an agent can solve a problem at all; pass^k shows if it reliably does. A single pass rate conflates the two."
+description: "Compare pass@k vs pass^k to separate agent capability from consistency. One success in k attempts counts for pass@k, but pass^k requires all k."
 tags:
   - testing-verification
   - evals
@@ -19,15 +19,17 @@ maturity: established
 
 > A single pass rate conflates two agent properties: whether it *can* solve a problem and whether it *reliably* does. pass@k and pass^k separate them.
 
+Canonical web edition: https://agentpatterns.ai/verification/pass-at-k-metrics/ · CC BY 4.0
+
 ## The problem with a single pass rate
 
 AI agents are non-deterministic: the same prompt and environment can produce different results across runs. A single pass or fail tells you what happened once, not what to expect across your workflow.
 
 A single pass rate also treats an agent that always scores 6/10 the same as one that randomly scores 0/10 or 10/10. The two behave very differently in production, and one number cannot tell them apart.
 
-## The two metrics
+## How do pass@k and pass^k differ?
 
-pass@k is the probability the agent produces at least one correct solution across k attempts [Source: [Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)]. As k increases, pass@k rises. It measures the capability ceiling: given enough chances, can the agent ever get this right?
+Across k attempts, [pass@k](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) measures the chance an agent succeeds at least once and pass^k the chance it succeeds every time. Two successes in three runs give pass@3 = 1 and pass^3 = 0.
 
 pass^k is the probability all k attempts succeed [Source: [Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)]. As k increases, pass^k falls. It measures consistency: can you trust the agent to get it right every time in production?
 

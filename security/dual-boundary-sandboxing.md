@@ -14,6 +14,8 @@ maturity: adopted
 
 > Enforce both filesystem and network isolation simultaneously; neither boundary alone is sufficient to prevent security breaches or data exfiltration by an autonomous agent.
 
+Canonical web edition: https://agentpatterns.ai/security/dual-boundary-sandboxing/ · CC BY 4.0
+
 Learn it hands-on: [Two Walls, Not One](https://learn.agentpatterns.ai/security/two-walls-not-one/) — guided lesson with quizzes.
 
 ## Why one boundary is not enough

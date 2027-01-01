@@ -19,6 +19,8 @@ maturity: emerging
 
 > LLM-dependent harness code concentrates an agent's decision logic, and averaged under half line and branch coverage across ten studied agent codebases.
 
+Canonical web edition: https://agentpatterns.ai/verification/llm-dependent-harness-test-adequacy/ · CC BY 4.0
+
 Measure coverage separately over the harness code that depends on model output, when that slice is more than a thin wrapper over a provider SDK. A study of 10 open-source agentic systems found that slice averaged 44.27% line and 41.18% branch coverage under the projects' own test suites, with an average mutation score of 33.60% ([Xiong et al., arXiv:2610.04921v1](https://arxiv.org/abs/2610.04921v1)). The authors name the slice LLM-dependent harness code: harness statements carrying a data or control dependency on the output of an LLM invocation.
 
 ## Where a separate coverage target pays

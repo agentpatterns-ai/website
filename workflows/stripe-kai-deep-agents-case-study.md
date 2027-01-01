@@ -18,6 +18,8 @@ maturity: emerging
 
 > LangChain reports one engineer built the first version of Stripe's Kai agent in a week, on Deep Agents and existing Python platform support.
 
+Canonical web edition: https://agentpatterns.ai/workflows/stripe-kai-deep-agents-case-study/ · CC BY 4.0
+
 Kai is Stripe's company-wide agent for knowledge work, and 83% of Stripe uses it weekly ([Stripe, 30 July 2026](https://stripe.dev/blog/meet-stripes-knowledge-ai-platform)). LangChain's case study says "Anupam built Kai’s initial version in one week" on its open-source Deep Agents harness ([LangChain, 3 August 2026](https://www.langchain.com/blog/how-stripe-built-their-knowledge-ai-platform-on-deep-agents)). The week covers an initial version. It sits on top of Python platform support Stripe had already built, and Stripe's own engineering post does not mention it.
 
 ## Two accounts of one build

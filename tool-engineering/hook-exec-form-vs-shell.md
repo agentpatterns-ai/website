@@ -19,6 +19,8 @@ maturity: established
 
 > A hook's `args` spawns the command with `execve`, not a shell, so substituted input cannot inject shell syntax. Reserve shell form for pipes and expansion.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/hook-exec-form-vs-shell/ · CC BY 4.0
+
 ## The two forms
 
 A Claude Code [`command`-type hook handler](https://code.claude.com/docs/en/hooks) executes in one of two forms, selected by the presence or absence of `args`:

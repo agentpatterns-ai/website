@@ -17,6 +17,8 @@ maturity: adopted
 
 > A second model reviews the primary agent's plan before execution begins, catching structural errors early when recovery is cheap.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/critic-agent-plan-review/ · CC BY 4.0
+
 ## Structure
 
 The critic agent pattern inserts a dedicated review agent between the planning phase and execution:

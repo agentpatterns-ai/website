@@ -20,6 +20,8 @@ maturity: emerging
 
 > A mid-task model switch charges a handoff tax, and what the receiving model should inherit reverses with the direction of the switch.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/handoff-tax-model-switch-context/ · CC BY 4.0
+
 Two conditions decide this, in order. A mid-task escalation only pays on hard tasks: "For Claude, all escalation interfaces are unfavorable on easy and medium tasks", and in aggregate "every Claude escalation interface costs more than HC-only". Downshifting is a different story — the authors report it "offers a favorable intermediate cost-quality point" ([Ganz et al., arXiv:2608.24358v1](https://arxiv.org/abs/2608.24358v1)). Once you are switching, the interface that helps depends on direction. Escalating to a stronger model goes better when you drop the cheap model's trajectory. Downshifting goes better when you keep the strong model's.
 
 ## What crosses the boundary

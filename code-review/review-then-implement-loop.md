@@ -19,6 +19,8 @@ maturity: established
 
 > AI code review identifies issues, a coding agent implements mechanical fixes, and a human reviews the result.
 
+Canonical web edition: https://agentpatterns.ai/code-review/review-then-implement-loop/ · CC BY 4.0
+
 !!! info "Also known as"
     Agent Self-Review Loop, Agent Review Loops
 

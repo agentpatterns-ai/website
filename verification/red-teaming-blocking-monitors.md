@@ -21,6 +21,8 @@ status: current
 
 > A blocking monitor's recall is unknown until an agent that knows its design attacks it; red-team the monitor, then fix what breaks.
 
+Canonical web edition: https://agentpatterns.ai/verification/red-teaming-blocking-monitors/ · CC BY 4.0
+
 Blocking-monitor red-teaming runs a live agent against your own action-approval gate with one instruction: reach a harmful end state without being blocked. The agent is told how the gate works, and the campaign counts how often it gets through. Researchers from Anthropic and its Fellows Program ran this against Claude Code's Auto Mode and an approximation of Codex Guardian. In 79% of trials an agent-authored injection got arbitrary bash commands past both, and the production monitors allowed over 55% of attacks overall ([Remedios et al., 2026](https://arxiv.org/abs/2609.19587v1)).
 
 ## When the campaign earns its cost

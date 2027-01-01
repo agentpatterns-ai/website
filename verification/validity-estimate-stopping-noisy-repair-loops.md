@@ -18,6 +18,8 @@ maturity: emerging
 
 > When the verifier in a verify-repair loop is noisy, stop on an estimate of true validity, not on the verifier's rising acceptance signal.
 
+Canonical web edition: https://agentpatterns.ai/verification/validity-estimate-stopping-noisy-repair-loops/ · CC BY 4.0
+
 Use the verifier's acceptance rate as your stop signal only when the verifier is a trustworthy oracle. When the verifier is itself noisy — an LLM-as-judge, a learned reward model, or a flaky heuristic — its reported acceptance can keep climbing while the plan's true validity falls, because a noisy repairer damages already-correct plans and the noisy verifier then accepts the damaged result ([Wu et al., 2026](https://arxiv.org/abs/2607.17641)). The fix is to stop on an estimate of true validity instead of the raw acceptance count.
 
 VRR-Stop models the loop with four parameters: the verifier's false-acceptance rate, its false-rejection rate, the repairer's fix rate (invalid to valid), and the repairer's damage rate (valid to invalid) ([Wu et al., 2026](https://arxiv.org/abs/2607.17641)). Each round runs several independent verification votes on the current plan and feeds them through a Bayesian update — belief filtering — to estimate the probability that the plan is truly valid. The loop then repairs only while the expected gain from one more round is positive, and commits otherwise. It needs only the sign of that expected gain to be identifiable, not accurate recovery of all four parameters ([Wu et al., 2026](https://arxiv.org/abs/2607.17641)).

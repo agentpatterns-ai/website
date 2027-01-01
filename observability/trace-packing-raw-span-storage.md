@@ -17,6 +17,8 @@ maturity: emerging
 
 > Trace packing stores each agent span intact and compresses what spans share; the evidence is one vendor's own benchmarks and production data.
 
+Canonical web edition: https://agentpatterns.ai/observability/trace-packing-raw-span-storage/ · CC BY 4.0
+
 Trace packing is Braintrust's name for a storage layout that keeps every span as the agent produced it and lets the database find the bytes spans share, instead of building a message dictionary. Braintrust reports that traditional application traces with no duplicated LLM messages also compress roughly twice as well with it; that you need control of the storage layout to adopt it is this page's inference. Every packing figure comes from Braintrust's own post, the packing algorithm is withheld, and the replay argument holds for designs that flatten branches into one message list ([Braintrust, 14 December 2026](https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage)).
 
 ## Why each call repeats history

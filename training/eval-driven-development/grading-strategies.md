@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > The grader determines what "correct" means — choose the wrong grading strategy and your eval suite measures the wrong thing.
 
+Canonical web edition: https://agentpatterns.ai/training/eval-driven-development/grading-strategies/ · CC BY 4.0
+
 ---
 
 ## Three Grading Methods

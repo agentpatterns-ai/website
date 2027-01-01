@@ -18,6 +18,8 @@ maturity: adopted
 
 > Run K parallel candidate workers at each recursive delegation node and have a judge pick the best result before the parent consumes it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/recursive-best-of-n-delegation/ · CC BY 4.0
+
 ## The problem
 
 In recursive delegation, each subtask's output becomes input for the parent agent. A weak result at any node does not stay local. It poisons every decision above it in the tree. Single-path recursion compounds errors upward, with no way to recover short of a full retry.

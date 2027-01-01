@@ -20,6 +20,8 @@ status: current
 
 > Two harness updates can each pass safety validation and still produce a violation once both are active. Per-update review cannot rule this out.
 
+Canonical web edition: https://agentpatterns.ai/security/compositional-harness-evolution-failures/ · CC BY 4.0
+
 A compositional safety failure is two or more harness component updates that each pass on their own and fail together. The components are memory, prompt or skill, and tool. The paper that names the failure calls it a safety risk intrinsic to harness evolution ([arXiv:2609.33123v2](https://arxiv.org/abs/2609.33123v2)). The anti-pattern is treating per-update safety validation as proof that the evolved harness is safe.
 
 ## When this applies, and what the evidence covers

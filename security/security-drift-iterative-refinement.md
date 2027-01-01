@@ -15,6 +15,8 @@ maturity: established
 
 > Each iteration of an LLM-driven fix-test loop can silently accumulate security regressions even as functional tests keep passing.
 
+Canonical web edition: https://agentpatterns.ai/security/security-drift-iterative-refinement/ · CC BY 4.0
+
 ## The divergence problem
 
 Iterative refinement loops — where an agent fixes a bug, runs tests, and repeats — optimize for functional correctness. Security correctness is a separate dimension that functional tests do not measure. Over many iterations, the two can diverge. Working code accumulates attack surfaces that no test ever exercises.

@@ -18,6 +18,8 @@ last_reviewed: 2026-07-20
 
 > Agent-reactive bugs surface only when a specific model output meets harness code that mishandles it — reading either component alone never explains them.
 
+Canonical web edition: https://agentpatterns.ai/observability/agent-reactive-bugs/ · CC BY 4.0
+
 An agent-reactive (AR) bug is a failure that appears only when the model emits a particular output and the surrounding harness code handles that output badly. The model output looks syntactically fine on its own, and the harness code has no defect on well-formed input, so inspecting either side in isolation never reveals the fault. The first empirical study of the class found 255 confirmed AR bugs across Codex, Gemini-CLI, LangChain, and CrewAI — about 8.4% of actively-discussed issues in those projects ([Chen et al., 2026](https://arxiv.org/abs/2607.15684v1)).
 
 The practical consequence: when you triage an agent failure, the useful unit of evidence is the paired trace — the model output next to the harness reaction it provoked — not the model or the harness examined alone.

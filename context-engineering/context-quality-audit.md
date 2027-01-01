@@ -19,6 +19,8 @@ maturity: emerging
 
 > Context quality is a measurable leading indicator of agent reliability: audit seven dimensions before blaming the model for drift or hallucination.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-quality-audit/ · CC BY 4.0
+
 A context quality audit scores the setup an agent reasons over (instructions, tool schemas, grounding, guardrails, and untrusted inputs) before a run to predict where the agent will fail. In a controlled study that held the model constant and varied only the context, per-dimension scores tracked matching agent behavior, and improving context alone raised the final task score from 3.15 to 5.49 and cut critical failures from 4.11 to 1.33 per evaluation ([Context Fails First, arxiv 2607.14275](https://arxiv.org/abs/2607.14275)).
 
 A high score is a leading indicator that predicts fewer failures, not a guarantee the agent is safe to ship. The value is the reusable checklist below, which you can run against your own Claude Code, Copilot, or Cursor setup independent of any harness.

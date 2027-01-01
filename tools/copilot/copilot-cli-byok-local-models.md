@@ -19,6 +19,8 @@ status: current
 
 > Connect Copilot CLI to your own model provider — Ollama, Azure OpenAI, Anthropic, or any OpenAI-compatible endpoint — for cost control and air-gapped workflows.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-cli-byok-local-models/ · CC BY 4.0
+
 Released April 7, 2026, Copilot CLI BYOK lets you replace GitHub-hosted model routing with your own provider ([GitHub Changelog](https://github.blog/changelog/2026-04-07-copilot-cli-now-supports-byok-and-local-models)). Four environment variables configure it.
 
 ## Configuration

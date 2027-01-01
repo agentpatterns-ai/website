@@ -19,6 +19,8 @@ maturity: emerging
 
 > Turn a memory layer's existing citations into typed graph edges, so an agent traverses to evidence instead of re-searching for it each time.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/citation-derived-evidence-graphs/ · CC BY 4.0
+
 A memory layer's accuracy and its citation stability measure different properties, and a gain in the first does not guarantee the second. Over an OpenWiki-compiled wiki of a 111-document library, a retrieval agent's accuracy on cross-document questions rose from 0.10 (plain search) to 0.52. The same wiki agent's citation overlap was lower on those questions: "Citation overlap dropped from 0.74 on simple lookups to 0.25 on connected questions" ([LangChain, 2026](https://www.langchain.com/blog/building-agent-memory-openwiki-graphs)). Accuracy rose while the cited sources still changed from run to run. This pattern narrows that gap, without closing it, by converting the citations the wiki already recorded into edges the agent can follow.
 
 ## When this earns its cost

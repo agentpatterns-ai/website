@@ -20,6 +20,8 @@ maturity: emerging
 
 > A search-set harness gain has three possible sources, so split it before calling any of it capability.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/search-set-gain-as-capability-evidence/ · CC BY 4.0
+
 An unattributed harness gain is a tuned harness's improvement read as capability before separating its causes. Harness-Delta Attribution separates overfitting, gains a compute-matched baseline reproduces without tuning, and a residual ([Ding et al., 2026](https://arxiv.org/abs/2610.22466v1)). Across 21 significant search-set gains, overfitting averaged 54% and test-time scaling 14%. Their combined share exceeded half in 14 settings.
 
 ## Test the gain before attributing it

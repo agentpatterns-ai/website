@@ -17,6 +17,8 @@ maturity: emerging
 
 > An agent subscribed to the pull request it opened wakes on CI and review events and patches until green, inside a retry budget.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/pr-subscribed-agent-ownership/ · CC BY 4.0
+
 ## Four conditions before you remove the trigger
 
 This pattern is the autonomous half of [one-click CI auto-fix](../../workflows/one-click-ci-auto-fix.md), which keeps three human gates: the click, the workflow approval, and the PR review. Subscription removes the click. Adopt it only where all four conditions hold.

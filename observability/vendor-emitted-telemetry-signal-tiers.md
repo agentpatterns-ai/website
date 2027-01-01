@@ -18,6 +18,8 @@ maturity: emerging
 
 > Classify each agent surface by the signal tier its vendor emits, because the tier decides which diagnostic question the telemetry can answer.
 
+Canonical web edition: https://agentpatterns.ai/observability/vendor-emitted-telemetry-signal-tiers/ · CC BY 4.0
+
 A telemetry signal tier is the strongest shape a vendor emits for one agent surface: a joined trace, a detached trace, or counters alone. The tier is the vendor's to set. The attributes riding inside it are partly yours: six capture classes default to off until an administrator enables them. Sizing by tier means reading the vendor's signal tables surface by surface and writing down which question each tier supports, before any of it becomes a dashboard panel. Do this before you build something durable: an alert, a shared dashboard, a triage runbook. If you are switching telemetry on to look around, skip the exercise and read the traces.
 
 The GitHub Copilot app added OpenTelemetry export through enterprise-managed settings on 22 September 2026. Administrators "Configure the `telemetry` property in your enterprise's `managed-settings.json` file to enable export and specify the endpoint that will receive the data" ([GitHub Changelog](https://github.blog/changelog/2026-09-22-opentelemetry-in-the-github-copilot-app)). The client emits the data and sends it where you point it, with "no phone-home behavior" ([VS Code documentation](https://code.visualstudio.com/docs/agents/guides/monitoring-agents)). So you get vendor-authored instrumentation rather than a vendor-hosted feed, and it is uneven across surfaces.

@@ -15,6 +15,8 @@ maturity: adopted
 
 > Continual learning for AI agents updates model weights, shared harness behavior, or external context; the layer identifies where accumulated knowledge persists.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/continual-learning-layers/ · CC BY 4.0
+
 ## The three layers
 
 [LangChain's analysis](https://blog.langchain.com/continual-learning-for-ai-agents/) defines three update targets in any agentic system:

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A documentation read count measures how cheaply an agent can reach a file, not how much that file improved the outcome.
 
+Canonical web edition: https://agentpatterns.ai/instructions/documentation-read-counts/ · CC BY 4.0
+
 The most-read documentation artifact in a coding-agent trace is the one the agent could reach for free. Gao and Chen instrumented 557 agentic coding sessions and 33,097 agentic pull requests and found that agent instruction files and agent working notes account for 60.5% of all documentation interactions, against 1.3% for API reference ([arXiv:2608.20195v1](https://arxiv.org/abs/2608.20195v1)). Act on that distribution only after separating what it measures from what it is usually taken to mean.
 
 ## What the traces show

@@ -19,6 +19,8 @@ maturity: emerging
 
 > An instruction file that loads on demand is capped by character count, and Claude Code injects only its start once the file is over.
 
+Canonical web edition: https://agentpatterns.ai/instructions/on-demand-instruction-file-size-limit/ · CC BY 4.0
+
 Claude Code applies a per-file character limit to instruction files that load on demand: "When a subdirectory `CLAUDE.md` or a rules file that loads on demand is over a per-file size limit, Claude receives only the start of it" ([memory docs](https://code.claude.com/docs/en/memory#claude-ignores-the-end-of-my-subdirectory-claude-md)). The limit arrived in version 2.1.309, released 22 October 2026, whose changelog records both halves of the change in one line: "Fixed sessions compacting repeatedly after reading files under a very large nested CLAUDE.md; a nested CLAUDE.md over the size limit now loads only its start" ([changelog](https://code.claude.com/docs/en/changelog#2-1-309)). "Before v2.1.309, Claude Code didn't apply this limit to files that load on demand" ([memory docs](https://code.claude.com/docs/en/memory#claude-ignores-the-end-of-my-subdirectory-claude-md)).
 
 ## Which files are affected, and by what number

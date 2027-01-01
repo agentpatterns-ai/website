@@ -21,6 +21,8 @@ status: current
 
 > Coding agents keep treating a risk the task evidence has already settled, in 11.2% to 58.7% of runs.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/excess-risk-treatment/ · CC BY 4.0
+
 Two conditions bound the fix. Stating the fact works where it supplies a stopping point the agent cannot derive on its own. It also worked best where the fact sat in the instruction, but the paper cannot separate that from treatment type. ParanoiaEval measured the stopping-point effect for two of its four treatment types: mitigation, where the fact bounds the magnitude, and acceptance, where it records a decision. For transfer, stating the fact moved nothing significant (evidence responsiveness 7.9%, p = .692) and three of eight configurations got worse; for avoidance it moved the excess rate from 39.2% to 30.2% ([Luo et al., 2026](https://arxiv.org/abs/2610.08662v2)).
 
 ## What the measurement shows

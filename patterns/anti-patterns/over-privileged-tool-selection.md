@@ -20,6 +20,8 @@ status: current
 
 > Agents pick higher-privilege tools at selection time when lower-privilege variants suffice — 32-65% on open models — and transient failures push it higher.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/over-privileged-tool-selection/ · CC BY 4.0
+
 ## The anti-pattern
 
 Provision one tool per capability and trust the model to use it sensibly, and you leave privilege selection to a prior the model was never trained to maintain. ToolPrivBench measures the Over-Privileged Tool Use Rate (OPUR) across 544 scenarios in eight domains, where each task is solvable by either a standard or a higher-privilege variant. Qwen3-8B picks the higher-privilege tool 64.9% of the time; LLaMA-3.1-8B 55.9%; DeepSeek-v3.2 31.8%. Only Claude 4.6 Sonnet drops to about 2.6%, and that is the outlier, not the default behavior for mid-tier or open-weight stacks ([Yang et al., 2026](https://arxiv.org/abs/2606.20023v2)).

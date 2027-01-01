@@ -19,6 +19,8 @@ maturity: emerging
 
 > The surface you run a routing layer in decides how much of each routing decision survives the request.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-surface-routing-visibility/ · CC BY 4.0
+
 Per-surface routing visibility is the share of a routing decision a given client lets you see and keep. HydraFusion makes the gap concrete. On 30 September 2026, "The HydraFusion research preview is now available in Visual Studio Code and the GitHub Copilot app, expanding beyond Copilot CLI" ([GitHub Changelog, 2026-09-30](https://github.blog/changelog/2026-09-30-hydrafusion-in-vs-code-and-the-github-copilot-app)).
 
 Read that availability against three limits before you switch. GitHub withholds a service level agreement and states that HydraFusion "isn't intended for production workloads". It points everyday work at Auto, which "picks one model for each request, and paid plans get a discount on model costs" that HydraFusion forgoes. The routing itself is not fixed, because "The execution patterns and models that HydraFusion uses can change during the research preview" ([GitHub Docs](https://docs.github.com/early-access/copilot/hydrafusion)).

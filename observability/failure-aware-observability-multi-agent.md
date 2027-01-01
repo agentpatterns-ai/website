@@ -19,6 +19,8 @@ maturity: emerging
 
 > A six-signal trace taxonomy that maps recurring multi-agent failure modes to online observability so wasted runs are caught mid-trajectory, not at final-answer eval.
 
+Canonical web edition: https://agentpatterns.ai/observability/failure-aware-observability-multi-agent/ · CC BY 4.0
+
 Multi-agent LLM systems consume tokens, tool calls, retries, and code-execution attempts before producing an answer. Final-answer evaluation reveals the endpoint but rarely the moment the trajectory stopped making recoverable progress. Failure-aware observability instruments a fixed set of online trace signals whose patterns precede final-answer failure, so postmortem grading becomes mid-run diagnosis ([Li et al., arxiv 2606.01365](https://arxiv.org/abs/2606.01365)).
 
 The framework is taxonomic, not algorithmic. The contribution is the failure-mode-to-signal map, not a stopping rule. Downstream policy — early stop, nudge, escalation, model swap — belongs to the harness.

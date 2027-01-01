@@ -19,6 +19,8 @@ maturity: adopted
 
 > An agent registered as a tool runs in its own context and returns a result; a handoff gives the conversation away.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-as-tool-vs-handoff/ · CC BY 4.0
+
 An agent-as-tool is a specialist agent registered on a parent agent as a callable tool. The parent invokes it with an input, the specialist runs to completion in its own context, and its answer comes back as a tool result. The parent keeps the conversation and decides what happens next. A handoff transfers control instead: the specialist becomes the active agent and answers the user itself ([OpenAI Agents SDK: Agent orchestration](https://openai.github.io/openai-agents-python/multi_agent/)).
 
 Three SDKs ship the choice explicitly. OpenAI pairs `Agent.as_tool()` against handoffs. Google's ADK pairs `AgentTool` against sub-agent transfer, where "Agent A retains control and continues to handle future user input" in the first case and "is effectively out of the loop" in the second ([ADK: Agent-as-a-Tool](https://adk.dev/tools-custom/function-tools/#agent-tool)). Claude Code ships only the tool form, and its transcript shows the delegation as a tool-call row ([Claude Code: subagents](https://code.claude.com/docs/en/sub-agents)). A Towards Data Science write-up covers the same agents-as-tools composition outside the SDK documentation ([Using Agents as Tools](https://towardsdatascience.com/using-agents-as-tools/)).

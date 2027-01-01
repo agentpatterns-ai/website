@@ -19,6 +19,8 @@ maturity: emerging
 
 > In a browser handoff, the person types the password into the live window. No chat message or agent typing call carries it.
 
+Canonical web edition: https://agentpatterns.ai/security/browser-credential-handoff/ · CC BY 4.0
+
 A browser agent at a login wall or a two-factor prompt has three choices. It can stop. It can ask the person to paste the password into chat. It can hand the live browser window to the person.
 
 The third option is a credential boundary. The secret goes from the person's keyboard to the website, and no chat message or agent typing call carries it.

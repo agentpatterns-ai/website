@@ -15,6 +15,8 @@ maturity: adopted
 
 > Replay recorded tasks to collect regression evidence; a matching past result does not establish readiness for new tasks.
 
+Canonical web edition: https://agentpatterns.ai/workflows/simulation-replay-testing/ · CC BY 4.0
+
 ## The problem
 
 When you change an agent's instructions, how do you know the change improves output? Intuition and manual testing on new tasks are unreliable. New tasks have different context, different difficulty, and different [success criteria](eval-driven-development.md). You cannot compare them cleanly to the previous agent's performance.

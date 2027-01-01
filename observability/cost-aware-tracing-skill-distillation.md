@@ -20,6 +20,8 @@ maturity: emerging
 
 > Cost-aware tracing pairs per-step cost with outcome contribution so skill distillation makes economically meaningful prune decisions.
 
+Canonical web edition: https://agentpatterns.ai/observability/cost-aware-tracing-skill-distillation/ · CC BY 4.0
+
 ## Why traces need cost
 
 A distillation pipeline reads agent traces and emits reusable rules. Without per-step cost, it cannot tell adding a missing step that fixes a bug apart from removing an expensive step that never affected the outcome — both look like edits to the trace ([ClawTrace, 2026](https://arxiv.org/abs/2604.23853)).

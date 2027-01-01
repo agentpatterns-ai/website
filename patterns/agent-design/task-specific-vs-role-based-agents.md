@@ -16,6 +16,8 @@ maturity: established
 
 > Scope agents to specific tasks — "canary upgrade", "PR review" — rather than generic roles like "kubernetes admin", because narrow scope produces more precise output.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/task-specific-vs-role-based-agents/ · CC BY 4.0
+
 !!! info "Also known as"
 
     Narrow Agent Scope Over Broad Role, Specialized Agent Roles (sequential context)

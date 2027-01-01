@@ -19,6 +19,8 @@ maturity: emerging
 
 > Sufficiency-tightness decomposition splits agent permission authoring into a coverage pass and a separate tightness audit, escaping the single-pass attractor that more reasoning only entrenches.
 
+Canonical web edition: https://agentpatterns.ai/security/sufficiency-tightness-policy-decomposition/ · CC BY 4.0
+
 ## The permission-boundary inference gap
 
 [AuthBench](https://arxiv.org/abs/2605.14859v2) frames permission-boundary inference as mapping a task instruction and terminal environment to a file-level read/write/execute policy. The policy has to complete the task without granting unused or sensitive accesses. AuthBench scores 120 terminal tasks with executable validators that measure both utility and attack outcome.

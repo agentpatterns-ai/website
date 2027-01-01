@@ -17,6 +17,8 @@ maturity: emerging
 
 > An internal remote-agent platform runs sandboxed coding-agent tasks for internal teams through one API call, and returns the result as a merge request.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/internal-remote-agent-platform/ · CC BY 4.0
+
 An internal remote-agent platform is a shared service that accepts a prompt and environment requirements over an API, runs a coding agent in an isolated sandbox against a target repository, and hands back a merge request plus a machine-readable outcome. This page draws three conditions from the sources below: many repositories, tasks that recur across them, and a team that can own the runtime after launch. iFood, with more than 15,000 repositories, built one and reports more than 25,000 runs at an average inference cost of US$0.04 per run ([OpenAI customer story](https://openai.com/business/customer-stories/ifood)). The figures come from a customer story that OpenAI published.
 
 ## The problem it removes

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Reformatting constraints does not change how reliably models follow them. Compliance turns on what a constraint says, not how it is laid out.
 
+Canonical web edition: https://agentpatterns.ai/instructions/constraint-encoding-compliance-gap/ · CC BY 4.0
+
 Related lesson: [The Ceiling](https://learn.agentpatterns.ai/prompt-engineering/the-ceiling/) — this concept features in a hands-on lesson with quizzes.
 
 ## The experiment

@@ -17,6 +17,8 @@ maturity: emerging
 
 > A Claude Code cloud scheduled task includes all currently connected connectors by default. Review its connector list at creation and after edits.
 
+Canonical web edition: https://agentpatterns.ai/security/scheduled-task-connector-scope/ · CC BY 4.0
+
 A Claude Code cloud scheduled task can include connectors its prompt does not need. The docs say so directly: "When you create a scheduled task, all of your currently connected connectors are included by default. Remove any that aren't needed to limit which tools Claude has access to during the run" ([Routines, Claude Code docs](https://code.claude.com/docs/en/routines#connectors)). Claude Code 2.1.317 adds a signal at this moment: "a warning to `/schedule` when a new cloud scheduled task gets connectors you did not ask for, with how to remove them" ([changelog](https://code.claude.com/docs/en/changelog#2-1-317)).
 
 ## Why the extra connector matters

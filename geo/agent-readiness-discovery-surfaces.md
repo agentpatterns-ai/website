@@ -18,6 +18,8 @@ maturity: emerging
 
 > Publish the discovery surfaces that match your site — a content corpus advertises crawler signals, Link headers, and markdown, not API or MCP metadata.
 
+Canonical web edition: https://agentpatterns.ai/geo/agent-readiness-discovery-surfaces/ · CC BY 4.0
+
 Agent-readiness scanners score a site on the machine-readable surfaces it exposes so AI agents can discover how to consume it. The core judgment is publishing the surfaces that describe what your site actually is, not publishing more surfaces.
 
 ## Match the surface to the site

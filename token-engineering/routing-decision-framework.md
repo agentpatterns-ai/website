@@ -19,6 +19,8 @@ maturity: adopted
 
 > Pick the routing pattern that fits your dominant signal — complexity, blast radius, latency, or cost — instead of stacking every routing page.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/routing-decision-framework/ · CC BY 4.0
+
 The [token engineering hub](index.md) lists eight routing pages under its "right model" axis but does not tell you which one to reach for first. This page is the selection map over those pages: each row names a routing pattern and the dominant signal that should pull you to it. It does not restate any of the linked pages — every cell is a pointer.
 
 It follows the same model as the established [Pattern Selection Map](../patterns/selection-map.md): one matrix, every row a link, picked by the dominant trade-off. Use it the same way — once, to pick, not as a recommendation engine.

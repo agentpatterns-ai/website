@@ -14,6 +14,8 @@ maturity: adopted
 
 > Use the `if` field on hook handlers to declare which tool calls a hook applies to — preventing subprocess spawns for non-matching calls without embedding filter logic in the hook script itself.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/conditional-hook-execution/ · CC BY 4.0
+
 ## The problem
 
 Claude Code hooks run synchronously in the agent loop. A `PreToolUse` hook registered on `Bash` fires for every Bash call, including trivial reads like `ls` or `echo`, and spawns a subprocess each time. With many hooks registered, or in long sessions, this adds measurable overhead to every turn.

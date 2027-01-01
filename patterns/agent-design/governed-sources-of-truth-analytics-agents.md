@@ -18,6 +18,8 @@ maturity: established
 
 > Route analytics agents through semantic layers, lineage, and skill routers — raw warehouse access alone moved Anthropic's accuracy by less than a point.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/governed-sources-of-truth-analytics-agents/ · CC BY 4.0
+
 Governed sources of truth are reference surfaces — semantic layer, lineage graph, curated reference docs, business knowledge graph — that sit between an analytics agent and the raw warehouse and resolve a user's question to a single governed entity before any SQL is written. Anthropic's internal data-analytics agent reached >95% aggregate accuracy (from ≤21% without skills) after this layering, and 95% of business-analytics queries are now Claude-automated ([Anthropic blog](https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude)).
 
 ## The three failure modes

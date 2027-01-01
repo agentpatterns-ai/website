@@ -17,6 +17,8 @@ maturity: established
 
 > Boring technology bias: LLMs recommend tools proportional to training-data frequency, not fitness for the problem — popular beats optimal by default.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/boring-technology-bias/ · CC BY 4.0
+
 ## The problem
 
 When you ask an agent "what should I use for X?", the answer reflects training frequency. Greenfield recommendations cluster around a small set of dominant tools — GitHub Actions for CI/CD, Stripe for payments, shadcn/ui for components, Vercel for deployment — regardless of whether they fit the project. Less-popular alternatives get lower confidence scores, or the model leaves them out.

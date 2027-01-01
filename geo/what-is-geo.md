@@ -15,7 +15,9 @@ maturity: emerging
 
 # What is GEO
 
-> Generative Engine Optimization (GEO) is the practice of structuring content so AI answer engines cite it — not just rank it.
+> [Generative Engine Optimization](index.md) (GEO) is the practice of structuring content so AI answer engines cite it — not just rank it.
+
+Canonical web edition: https://agentpatterns.ai/geo/what-is-geo/ · CC BY 4.0
 
 Learn it hands-on with [The Citation Economy](https://learn.agentpatterns.ai/geo/the-citation-economy/), a guided lesson with quizzes.
 

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A team spend report must join each day's spend to that day's group membership, so identity retention sets how far back it reaches.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cohort-spend-readback-dated-identity/ · CC BY 4.0
+
 Cohort spend readback answers where past agent spend went, by team, developer, or day. A spend cap acts before a call and decides whether it happens. A readback acts afterwards, and it answers the question a team lead gets asked about last month. Claude Code 2.1.317 added "a cost report to the Claude apps gateway admin API" that reads "past spend over a date range in total, per developer, per day or per IdP group" ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-317)).
 
 The per-group view depends on a second change in the same release: "a daily record of each developer's IdP groups on Claude apps gateways with `admin:` set, kept for `admin.identity_retention_days`, which the cost report groups by" (same source).

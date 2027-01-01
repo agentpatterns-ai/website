@@ -14,6 +14,8 @@ maturity: adopted
 
 > Attach economic signals to inter-agent messages so agents self-sort by task priority without a central scheduler.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/economic-value-signaling/ · CC BY 4.0
+
 ## The problem
 
 Standard message queues treat all requests equally. In a large multi-agent network running many concurrent tasks, this causes priority inversion: low-value work blocks high-value work, and agents have no signal for where to focus capacity. A central scheduler (the [orchestrator-worker](orchestrator-worker.md) model) solves this but adds infrastructure complexity and a coordination bottleneck.

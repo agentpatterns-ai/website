@@ -14,6 +14,8 @@ maturity: established
 
 > Write instructions that convey the same guidance in fewer words — because shorter, denser instructions improve agent compliance and reduce token cost.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/prompt-compression/ · CC BY 4.0
+
 Learn it hands-on with the [Signal Per Token guided lesson](https://learn.agentpatterns.ai/context-engineering/signal-per-token/), which includes quizzes.
 
 ## Why density matters

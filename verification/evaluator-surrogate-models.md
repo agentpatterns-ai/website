@@ -18,6 +18,8 @@ maturity: emerging
 
 > A surrogate model trained on eval scores suggests what drives an evaluator, provided it ranks unseen failures better than random and you test each finding.
 
+Canonical web edition: https://agentpatterns.ai/verification/evaluator-surrogate-models/ · CC BY 4.0
+
 A surrogate is a standard ML model, such as a gradient-boosted tree, that predicts one evaluator's pass or fail from the trace. "It learns to copy the evaluator, not to judge whether an answer is good, so anything the evaluator gets wrong, the surrogate learns too" ([LangChain, 2026](https://www.langchain.com/blog/machine-learning-eval-scores)). Use it to form hypotheses about the agent and the evaluator, then test them.
 
 ## When to use it

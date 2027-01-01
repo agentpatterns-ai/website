@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > Tracing, debugging, loop detection, and logging patterns for understanding agent behavior.
 
+Canonical web edition: https://agentpatterns.ai/observability/ · CC BY 4.0
+
 ## Pages
 
 - [Agent Debug Log Panel: Chronological Event Inspection for Session Debugging](agent-debug-log-panel.md) — A persistent, chronological event-log surface separate from the user-facing transcript — lets operators replay and debug past agent sessions from the same events the agent saw

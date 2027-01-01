@@ -16,6 +16,8 @@ last_reviewed: 2026-09-27
 
 > A proactive editing paradigm where the AI predicts both *where* and *what* to edit next — between reactive autocomplete and autonomous agent mode.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/next-edit-suggestions/ · CC BY 4.0
+
 ## Three paradigms of AI-assisted editing
 
 Next Edit Suggestions watches edits in progress and predicts the next location and change, rather than waiting for the cursor to arrive. It fills the gap between line-level autocomplete (reactive, cursor-bound) and agent mode (autonomous, multi-file) ([GitHub Docs, features overview](https://docs.github.com/en/copilot/get-started/features)).

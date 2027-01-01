@@ -20,6 +20,8 @@ maturity: emerging
 
 > A second model finds different, not uniformly better, defects. One same-model and one top-tier cross-model review matched 56.7% of planted errors; two same-model, 42.7%.
 
+Canonical web edition: https://agentpatterns.ai/verification/cross-model-review-independence/ · CC BY 4.0
+
 Cross-model review uses a reviewer from a different model family than the one that produced the artifact. Treat it as a routing decision. The experiment behind these numbers ran 900 review sessions over 30 artifacts carrying 150 planted errors, across 10 conditions and three reviewer models from two developers ([Song, 2026, arXiv:2610.01471v1](https://arxiv.org/abs/2610.01471v1)). No cross-model condition separated from same-model fresh-session review (CCR) on F1.
 
 ## The routing rule

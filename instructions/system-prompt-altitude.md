@@ -17,6 +17,8 @@ maturity: established
 
 > System prompts fail when too brittle on edge cases or too vague to constrain. The right altitude produces consistent behavior across variation.
 
+Canonical web edition: https://agentpatterns.ai/instructions/system-prompt-altitude/ · CC BY 4.0
+
 Learn it hands-on with [The Compliance Stack](https://learn.agentpatterns.ai/prompt-engineering/the-compliance-stack/), a guided lesson with quizzes.
 
 ## The two failure modes

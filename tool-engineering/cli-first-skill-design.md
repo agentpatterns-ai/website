@@ -18,6 +18,8 @@ maturity: adopted
 
 > Design agent skills as CLI tools so the same interface serves both humans debugging locally and agents automating through shell tool calls.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/cli-first-skill-design/ · CC BY 4.0
+
 Related lesson: [The Unix CLI as a Tool Interface](https://learn.agentpatterns.ai/tool-engineering/unix-cli-as-tool-interface/) — this concept features in a hands-on lesson with quizzes.
 
 Write a skill as a shell script, and a human can run it from a terminal while an agent invokes it through a `Bash` or `run()` tool call. You need no separate interfaces. The [awesome-agentic-patterns catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cli-first-skill-design.md) documents this design, and Claude Code best practices call CLI tools "the most context-efficient way to interact with external services" ([Claude Code best practices](https://code.claude.com/docs/en/best-practices)).

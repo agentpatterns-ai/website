@@ -19,6 +19,8 @@ maturity: established
 
 > Prompt caching constrains how agents compose, extend, and compact context so repeated turns reuse immutable prefixes without cache invalidation.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/prompt-caching-architectural-discipline/ · CC BY 4.0
+
 Practice with [The Immutable Prefix guided lesson](https://learn.agentpatterns.ai/context-engineering/caching-static-first/) and its quizzes.
 
 !!! info "Also known as"
@@ -141,25 +143,25 @@ Anthropic's per-model minimum tokens before a breakpoint activates: 1,024 (Sonne
 
 Break-even turns matter more than the headline discount. Take a coding agent with a 4,000-token stable prefix, 200 new tokens per turn, over 50 turns:
 
-=== "Anthropic (Claude Sonnet, $3/MTok uncached)"
+### Anthropic (Claude Sonnet, $3/MTok uncached)
 
-    | | No caching | With caching |
-    |---|---|---|
-    | Prefix cost | $0.60 | $0.06 (cache reads at $0.30/MTok) |
-    | Cache write (turn 1) | -- | $0.015 (4K tokens at $3.75/MTok) |
-    | Dynamic tail cost | $0.77 | $0.77 |
-    | Total input cost | $1.37 | $0.84 |
-    | Savings | -- | 38% |
+| | No caching | With caching |
+|---|---|---|
+| Prefix cost | $0.60 | $0.06 (cache reads at $0.30/MTok) |
+| Cache write (turn 1) | -- | $0.015 (4K tokens at $3.75/MTok) |
+| Dynamic tail cost | $0.77 | $0.77 |
+| Total input cost | $1.37 | $0.84 |
+| Savings | -- | 38% |
 
-=== "OpenAI (GPT-4.1, $2/MTok uncached)"
+### OpenAI (GPT-4.1, $2/MTok uncached)
 
-    | | No caching | With caching |
-    |---|---|---|
-    | Prefix cost | $0.40 | $0.20 (cache reads at $1/MTok) |
-    | Cache write | -- | automatic, no premium |
-    | Dynamic tail cost | $0.51 | $0.51 |
-    | Total input cost | $0.91 | $0.71 |
-    | Savings | -- | 22% |
+| | No caching | With caching |
+|---|---|---|
+| Prefix cost | $0.40 | $0.20 (cache reads at $1/MTok) |
+| Cache write | -- | automatic, no premium |
+| Dynamic tail cost | $0.51 | $0.51 |
+| Total input cost | $0.91 | $0.71 |
+| Savings | -- | 22% |
 
 Per-session cache savings = `prefix_tokens` × `turns` × `base_price` × `discount_rate` − `cache_write_cost`. Caching can lose money in three economic conditions even when the prefix is stable:
 

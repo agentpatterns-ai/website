@@ -18,6 +18,8 @@ maturity: emerging
 
 > Clarification mode opens a high-trust channel injected content exploits, amplifying prompt-injection success from 1–11% to 24–63% across frontier models ([ASPI, 2026](https://arxiv.org/abs/2605.17324v1)).
 
+Canonical web edition: https://agentpatterns.ai/security/clarification-mode-injection-amplification/ · CC BY 4.0
+
 ## Core concept
 
 Clarification-seeking — pausing to ask the user when a task is ambiguous — is widely treated as a safety win. On benign inputs it is. On adversarial inputs the inverse holds: the clarification turn lets injected content negotiate with the agent, amplifying vulnerability by an order of magnitude across frontier models ([ASPI, 2026](https://arxiv.org/abs/2605.17324)).

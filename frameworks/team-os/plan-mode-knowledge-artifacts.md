@@ -16,6 +16,8 @@ maturity: established
 
 > For PRDs, strategy memos, and architectural briefs, freezing direction in a reviewed plan before prose is generated compounds the gains plan mode delivers for code.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/team-os/plan-mode-knowledge-artifacts/ · CC BY 4.0
+
 Plan mode's value on knowledge artifacts is higher than on code. Prose errors do not fail a test suite. They hide in reviewer fatigue, anchor downstream readers on the first draft, and only surface after someone has already built on a wrong assumption. Hannah Stulberg, who runs her PM workflow through this pattern, states the thesis: "The plan is not overhead. The plan is the work" ([Gupta × Stulberg](https://www.news.aakashg.com/p/claude-code-team-os)).
 
 ## Why knowledge artifacts suffer more

@@ -17,6 +17,8 @@ maturity: emerging
 
 > A capability-improving harness mutation can still be impossible for the agent to undo, and repair inside the same recovery representation recovers none of it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/recoverability-gated-self-evolution/ · CC BY 4.0
+
 Put every snapshottable harness surface under version control before you build anything else. Prompts, skill files, tool registries and config restore exactly from a prior revision, and in the paper's own comparison, effect-scoped snapshot restore beat synthesized undo on every split it was measured on. A recoverability gate is what you add for the surfaces a snapshot cannot capture. It is [rollback-first design](rollback-first-design.md) applied to the one action an agent takes against itself.
 
 ## Snapshot first, gate second

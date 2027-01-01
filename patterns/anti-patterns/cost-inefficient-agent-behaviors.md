@@ -21,6 +21,8 @@ maturity: emerging
 
 > Three repeated behaviors showed up in 79.00% to 98.00% of coding tasks, at an average 6.86% to 22.75% of task cost depending on the harness.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cost-inefficient-agent-behaviors/ · CC BY 4.0
+
 Your agent re-reads a file a subagent already read, writes a fourth probe script almost identical to the third, and runs the same test again without having touched the patch. A study of 1,200 trajectories from Claude Code and Mini-SWE-Agent on 300 SWE-bench Verified tasks names those three behaviors, counts them, and attributes a share of task cost to each ([Hu et al., "Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents", arXiv:2609.30725v1](https://arxiv.org/abs/2609.30725v1)). In this study the harness moved the cost share more than the model did: Claude Code 6.86% against 21.16% for Mini-SWE-Agent on the same Sonnet 4.6, and 21.16% to 22.75% across three models inside Mini-SWE-Agent. And the obvious fix, bolting on a tool that removed the behavior under Claude Code, made the bill go up in the same study.
 
 ## What the study counted

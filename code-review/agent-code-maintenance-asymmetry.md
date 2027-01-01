@@ -18,6 +18,8 @@ maturity: emerging
 
 > AI-generated files get about half the commit frequency of human-authored ones, and their changes skew toward features over bug fixes — a distinct maintenance footprint.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-code-maintenance-asymmetry/ · CC BY 4.0
+
 ## The evidence
 
 An empirical study measured how AI-generated and human-authored files diverge after merge. It tracked 508 AI-generated files and 1,543 modifying commits across 100 GitHub repositories in the AIDev dataset ([arXiv:2605.06464](https://arxiv.org/abs/2605.06464v2)). Three asymmetries appear in a file's first six months.

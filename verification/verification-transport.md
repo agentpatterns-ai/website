@@ -17,6 +17,8 @@ maturity: emerging
 
 > Among correct verifier judgments in four non-coding benchmarks, 20.3% to 31.0% broke when the same run was shown through an abstraction.
 
+Canonical web edition: https://agentpatterns.ai/verification/verification-transport/ · CC BY 4.0
+
 Verification transport asks whether a verifier's correct judgment of an agent run stays correct when the verifier sees the same run through a composed tool, a delegation boundary, or a compacted history. Sheshanarayana and Goli measured 31.0% failures among native-correct judgments under macro abstraction, 30.9% under delegation, and 20.3% under compaction ([Sheshanarayana and Goli, 2026](https://arxiv.org/abs/2611.18471v1), §5.1 RQ1). Restoring the hidden events recovered 85.5% of those failures and degraded 5.2% of judgments that had survived abstraction (§5.1 RQ3). The 85.5% is a share of broken verdicts, and the 5.2% is a share of verdicts that stayed correct under abstraction.
 
 Limits:

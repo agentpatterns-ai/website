@@ -19,6 +19,8 @@ maturity: emerging
 
 > An agent that starts a task from code with failing earlier tests builds on the defect, and the new task fails on the same mismatch.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/building-on-inherited-test-failures/ · CC BY 4.0
+
 Building on inherited test failures is the practice of letting an agent start a new task while tests from its earlier tasks fail, then asking it to build on that code. Pan et al. measured the cost on 100 three-event episodes from 50 Python repos. Each later event ran twice with the same task, agent, and tests, once from the developers' preceding patches and once from the agent's own preceding changes ([Pan et al., 2026](https://arxiv.org/abs/2610.14768v1)).
 
 ## Conditions that set the size of the effect

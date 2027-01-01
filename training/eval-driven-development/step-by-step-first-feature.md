@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > A hands-on walkthrough building your first eval-driven feature — a PR description generator from scratch, with complete task definitions, graders, and iteration examples.
 
+Canonical web edition: https://agentpatterns.ai/training/eval-driven-development/step-by-step-first-feature/ · CC BY 4.0
+
 [Eval-driven development](../../workflows/eval-driven-development.md) starts by defining measurable success criteria — eval tasks and graders — before writing any agent code. The feature built here is a PR description generator that takes a git diff as input and produces a structured description. Each step below follows the eval-first loop: define tasks, build graders, run a baseline, implement, iterate until the bar is met, then ship.
 
 ---

@@ -17,6 +17,8 @@ status: current
 
 > Copilot CLI v1.0.11 discovers instructions, MCP servers, skills, and agents at each directory level up to the git root, enabling per-package monorepo configuration.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/monorepo-hierarchical-discovery/ · CC BY 4.0
+
 ## How discovery works
 
 When you start a session in a working directory, Copilot CLI walks the directory tree from your current working directory up to the git root, collecting configuration at each level ([v1.0.11 release notes](https://github.com/github/copilot-cli/releases/tag/v1.0.11)). Lower directories take precedence over parent directories — package-level configuration overrides root-level defaults.

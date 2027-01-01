@@ -18,6 +18,8 @@ status: current
 
 > Plugins declare a top-level `monitors` manifest key; Claude Code arms each monitor at session start or on skill invoke for the lifetime of the session.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/plugin-background-monitors/ · CC BY 4.0
+
 Plugin-declared background monitors landed in Claude Code v2.1.105: "Added background monitor support for plugins via a top-level `monitors` manifest key that auto-arms at session start or on skill invoke" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The plugin author ships the watcher; the harness arms it. Consumers do not write boilerplate to register supervision.
 
 ## The manifest contract

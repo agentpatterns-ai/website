@@ -21,6 +21,8 @@ status: current
 
 > Agentic autofix validates code scanning alerts by re-running the query that raised them, so a closed alert is weaker evidence than it looks.
 
+Canonical web edition: https://agentpatterns.ai/verification/out-of-query-evidence-code-scanning-alerts/ · CC BY 4.0
+
 Take the closed alert as sufficient when all three hold: the alert came from the default code scanning query suite, the diff removes the sink or constrains the source rather than inserting a sanitizer the query already models, and the weakness class is one where agent repair lands. Outside those conditions, accept the fix on evidence the query cannot produce. Treat that as a routing rule rather than a gate on the whole queue, because the second oracle is expensive enough to be worth only where one of the three fails.
 
 ## What the gate checks
@@ -84,6 +86,7 @@ Reading the diff for which of the three happened takes about a minute. The third
 ## Related
 
 - [Classification Before Repair in an Analyzer Backlog](classification-before-repair-analyzer-backlog.md) — the same queue shape for code-quality findings, where the agent can suppress and the classification call is the expensive one.
+- [Memory-Fed Autofix Review](../code-review/memory-fed-autofix-review.md) — what to check in Copilot Memory before merging a fix.
 - [Layered Oracle Stack for Agent IaC Security Repair (TerraProbe)](layered-oracle-iac-security-repair.md) — the Terraform case, with a measured deceptive-fix rate and a prescribed five-layer stack.
 - [Explained Feedback for LLM Vulnerability Repair](explained-feedback-vulnerability-repair.md) — how much of the scanner diagnostic to hand the agent before it starts patching.
 - [Staged Evidence Gates for Agentic Program Repair](staged-evidence-gates-program-repair.md) — ordering gates by cost when a target test exists to constrain intent.

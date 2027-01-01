@@ -9,6 +9,8 @@ last_reviewed: 2026-05-27
 
 > All site content grouped by theme, cutting across sections. Find related concepts regardless of where they live in the navigation.
 
+Canonical web edition: https://agentpatterns.ai/concepts/ · CC BY 4.0
+
 This map cuts across the directory tree to reflect the practitioner-resource spine — patterns, anti-patterns, paper summaries, and tool features sit together when they're about the same problem. See the [Tags index](tags.md) for topic-tag entry points or [STANDARDS.md](https://github.com/agentpatterns-ai/content/blob/main/STANDARDS.md#what-this-site-is) for what makes the cut.
 
 Prefer a section-by-section entry point instead? [Foundations](foundations.md) lands you in context engineering and instructions, [Patterns](patterns/index.md) in agent design, multi-agent, and anti-patterns, and [Reference](reference.md) in standards, human factors, emerging, and fallacies.
@@ -565,6 +567,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Calibrated Deciders for In-Loop Agent Decisions](patterns/agent-design/calibrated-deciders-in-loop-decisions.md)
 - [Caller-Actionable Error Steps in Tool Responses](patterns/agent-design/caller-actionable-error-steps.md)
 - [Capability Declarations for Agents That Act on Data](patterns/agent-design/capability-declarations-for-agent-actions.md)
+- [Clarifying Question Menu Design](patterns/agent-design/clarifying-question-menu-design.md)
 - [Client-Keyed Gateway Controls: Where a Spend Cap's Trust Comes From](patterns/agent-design/client-keyed-gateway-controls.md)
 - [Code-Native Memory Substrates for Coding Agents](patterns/agent-design/code-native-memory-substrates.md)
 - [Cohesion-Aware Task Partitioning for Multi-Agent Coding](patterns/multi-agent/cohesion-aware-task-partitioning.md)
@@ -649,11 +652,13 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Persistent Agents: Goals That Outlast a Run, Woken by Events](patterns/agent-design/persistent-agents.md)
 - [Plugin optionalDependencies: Companions Users Can Disable](patterns/agent-design/plugin-optional-dependencies.md)
 - [Pool-Bound Router Results: Test Routers on Your Pool](patterns/agent-design/pool-bound-router-results.md)
+- [Precedent-Backed Assumption Review for Coding Agents](patterns/agent-design/precedent-backed-assumption-review.md)
 - [Price Auto-Skipped Approvals in False Negatives](patterns/agent-design/approval-savings-false-negative-tradeoff.md)
 - [Query-History Precedent Library for Analytics Agents](patterns/agent-design/query-history-precedent-library.md)
 - [Report Unknown Outcomes for Interrupted Tool Calls](patterns/agent-design/interrupted-tool-call-reporting.md)
 - [Run-Level Failure When Auto Mode Cannot Check an Action](patterns/agent-design/unchecked-action-fails-the-run.md)
 - [Sandbox Auto-Allow Is Now an Opt-In in Claude Code](patterns/agent-design/sandbox-auto-allow-opt-in.md)
+- [Screening a Swarm's Shared Record for Reward Hacks](patterns/multi-agent/shared-record-monitor.md)
 - [Self-Chosen Side Activity in Long-Running Agent Teams](patterns/multi-agent/self-chosen-activity-long-running-agent-teams.md)
 - [Shared Agent Desktop: One Input Holder at a Time](patterns/agent-design/shared-desktop-one-input-holder.md)
 - [Shared Task Board for Agent Fleets: Leases, Dependencies and Scoped Grants](patterns/multi-agent/shared-task-board-leases-dependencies-grants.md)
@@ -1241,6 +1246,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [GitHub App Workload Federation for Agent Workflows](security/github-app-workload-federation.md)
 - [Graph-Guided Execution Auditing for LLM Coding Agents](security/graph-guided-execution-auditing.md)
 - [Guard the Scripts Your Hooks Run From Agent Edits](security/guard-the-scripts-your-hooks-run.md)
+- [Guard-Executor Parse Differentials: Check the Call That Runs](security/guard-executor-argument-parse-differential.md)
 - [Hidden AI-Directed Text in GitHub Issues and Pull Requests](security/hidden-ai-directed-text-github.md)
 - [Honey-Tools and Honey-Data as Agent Hijack Tripwires](security/honey-tool-hijack-tripwires.md)
 - [Host-Environment Agent Sandboxes: What the Codex Defaults Leave Open](security/host-environment-sandbox-residual-risks.md)
@@ -2139,6 +2145,7 @@ For application policies, see [Agent Patterns Videos privacy and terms](privacy-
 - [Destructive MCP Tool Calls Where Neither Side Confirms](patterns/anti-patterns/destructive-mcp-calls-neither-side-confirms.md)
 - [Direct Prompt Injection via Collaboration (User as Attack Vector)](patterns/anti-patterns/direct-prompt-injection-collaboration.md)
 - [Discussion Transcript as the Record of Agent Belief](patterns/anti-patterns/discussion-transcript-as-agent-state.md)
+- [Dismissive Teammate Asides in Agent-Read Logs](patterns/anti-patterns/dismissive-teammate-asides.md)
 - [Do-Not-Use Warnings for Stale Test Files](patterns/anti-patterns/stale-test-file-do-not-use-warning.md)
 - [Documenting Code the Agent Can Already Read](patterns/anti-patterns/documenting-code-the-agent-can-read.md)
 - [Dynamic Tool Fetching Destroys KV Cache Performance](patterns/anti-patterns/dynamic-tool-fetching-cache-break.md)

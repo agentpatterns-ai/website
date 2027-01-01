@@ -20,6 +20,8 @@ maturity: emerging
 
 > A leaderboard gap orders two systems only while enough instances separate them. At the top of SWE-bench Verified, no adjacent pair separates.
 
+Canonical web edition: https://agentpatterns.ai/verification/rank-resolution-converged-leaderboards/ · CC BY 4.0
+
 Rank resolution is the count of instances on which two systems actually disagree. An audit of 254 SWE-bench submissions across four splits found that the top ten Verified entries share 285 successes and 51 failures, leaving 164 of 500 instances that distinguish any of their outcomes, and exact paired McNemar tests separated none of the 29 adjacent top-thirty pairs at alpha 0.05 ([Liu et al., 2026](https://arxiv.org/abs/2609.17394v1)). Read those rows as a tier, not as an order.
 
 ## The conditions this holds under

@@ -19,6 +19,8 @@ status: current
 
 > A Claude Code parameter-level permission rule denies or prompts on one tool argument and leaves the tool available.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/tool-param-value-permission-rules/ · CC BY 4.0
+
 Claude Code v2.1.178 (June 15, 2026) [added `Tool(param:value)`](https://code.claude.com/docs/en/changelog#2-1-178) with `*` wildcards for input parameters, such as `Agent(model:opus)` to block Opus subagents. The changelog dates settings-file support for [MCP tools](#mcp-tool-parameters) to v2.1.352.
 
 ## `Tool(param:value)` syntax and matching

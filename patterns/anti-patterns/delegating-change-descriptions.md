@@ -18,6 +18,8 @@ maturity: adopted
 
 > Letting the agent write the whole PR or commit description restates the diff and drops the intent a reviewer needs — keep the why human-authored.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/delegating-change-descriptions/ · CC BY 4.0
+
 Handing the agent the entire change description is a false economy. A model that writes a PR or commit message from the diff can only restate what the diff already shows. It has no channel to the intent behind the change, which is the context a reviewer relies on most. So keep the description human-authored even when the code is agent-written: the agent may draft what changed, but why it changed has to come from you.
 
 Kenton Varda put a moratorium on AI-written change descriptions across his team after finding them "worse than useless" for review — "outlining details of the code that could easily be seen by looking at the code, but omitting the higher-level framing needed to understand broadly what the code is doing" ([Simon Willison, quoting Kenton Varda](https://simonwillison.net/2026/Jul/8/kenton-varda/)). The output looks thorough, which is why teams reach for it, but thorough diff-restatement adds length without adding intent.

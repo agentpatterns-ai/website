@@ -21,6 +21,8 @@ status: current
 
 > List every shell-starting tool in your harness, then check each name against your hook rules.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/shell-surface-hook-matcher-coverage/ · CC BY 4.0
+
 Three conditions decide whether this audit applies. First, your guard must use a hook's `if` condition or a content-scoped permission rule, since those layers carry a tool name. Neither half of the 2.1.314 change touches a handler that matches broadly and dispatches on `tool_name` inside its script. Second, your Claude Code build must be 2.1.314 or later, the release where a `Monitor(...)` condition starts matching Monitor's shell commands the way `Bash(...)` matches Bash's. Third, your goal must be a block or prompt rather than enforcement.
 
 Where all three hold, the audit is one pass over `settings.json`. Claude Code's sandbox scope is the vendor's own enumeration of the surfaces: "Bash, PowerShell, and Monitor tool commands and their child processes" ([permissions reference](https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing)). Three names, and a rule naming one of them covers one of them.

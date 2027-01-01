@@ -21,6 +21,8 @@ maturity: emerging
 
 > Scoring coding-agent transcripts on Clarity, Actionability, Fidelity, and Efficiency surfaces hidden context defects, only as a fixed-configuration diagnostic paired with deterministic checks.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/agent-experience-transcript-scoring/ · CC BY 4.0
+
 Agent Experience (AX) transcript scoring uses a rubric-guided LLM evaluator to rate coding-agent sessions on four friction dimensions of the CAFE(S) framework: Clarity, Actionability, Fidelity, and Efficiency ([Fu, Beitler, and Houck, 2026](https://arxiv.org/abs/2611.33480v1)). Current evidence is exploratory, drawn from one vendor study with no blinded human ground truth and n=1 runs per controlled defect condition. Use AX scores only as an internal diagnostic within one pinned evaluator configuration, paired with deterministic outcome and security checks.
 
 ## The four CAFE dimensions

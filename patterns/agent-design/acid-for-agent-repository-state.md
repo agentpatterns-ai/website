@@ -17,6 +17,8 @@ maturity: established
 
 > Apply database transaction theory — Atomicity, Consistency, Isolation, Durability — as the operating contract for how an agent commits, verifies, partitions, and persists repository work.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/acid-for-agent-repository-state/ · CC BY 4.0
+
 ## Why ACID, not another mnemonic
 
 "Save your state," "commit progress," "leave the repo clean" — each phrase is vague. ACID, Codd and Gray's four-property contract for database transactions, gives you a precise mapping instead. Each letter names a discipline you can observe, with a verification step. Together they describe a repository that survives both context compaction and concurrent writers.

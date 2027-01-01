@@ -16,6 +16,8 @@ maturity: adopted
 
 > Feeding an agent its evaluation transcripts surfaces tool-selection errors, description ambiguities, and cross-transcript failure patterns manual review misses at scale.
 
+Canonical web edition: https://agentpatterns.ai/verification/agent-transcript-analysis/ · CC BY 4.0
+
 Learn it hands-on with [Gates That Catch Regressions](https://learn.agentpatterns.ai/observability/gates-that-catch-regressions/), a guided lesson with quizzes.
 
 ## Why manual review misses patterns

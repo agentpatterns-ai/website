@@ -20,6 +20,8 @@ maturity: emerging
 
 > A local server can refuse a tool-call request before the model runs, and the harness records that refusal as the model declining.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/serving-stack-confound-tool-call-evaluation/ · CC BY 4.0
+
 A tool-call failure rate measured through a local serving stack describes the model, the server, and the server's launch flags together. On Ollama 0.30.8, Phi-3 and Gemma-3 have the request rejected with HTTP 400 "does not support tools" before inference, so a per-turn analysis reports both at 0% when "100% of their turns are rejected requests, so the model never ran and the rate is properly undefined" ([arXiv:2609.26693v1](https://arxiv.org/abs/2609.26693v1)).
 
 ## When the reading goes wrong

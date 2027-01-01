@@ -19,6 +19,8 @@ maturity: emerging
 
 > Put exact limits in a code guard that decides every action, and leave unstated judgment to a model that may only narrow.
 
+Canonical web edition: https://agentpatterns.ai/security/exact-limits-in-code-judgment-in-model/ · CC BY 4.0
+
 An agent that spends money, delegates authority, or opens records should let the model propose and let code decide. Code holds every limit that can be written as a predicate over structured fields: amounts, approvals, clearances, signed delegation chains. A model handles the judgment no predicate states, such as a conflict of interest, and it may only narrow: it can turn "the code would let me act" into "ask the owner first", never the reverse. The test used 1,340 episodes written by authors outside the study team. Models deciding alone executed unauthorized actions in up to 151 of 340 purchasing episodes and 269 of 470 delegation episodes. The guard executed none ([Roth, arXiv:2611.01043v1](https://arxiv.org/abs/2611.01043v1)).
 
 ## When the split applies

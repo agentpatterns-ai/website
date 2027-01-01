@@ -18,6 +18,8 @@ maturity: emerging
 
 > Record a reviewer that fails or returns nothing as not run, retry it once, and let any not-run reviewer block a clean round.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/failed-reviewer-not-clean-pass/ · CC BY 4.0
+
 An empty merged findings list has two causes. Every reviewer read the target and found nothing, or a reviewer never reported. An aggregator that collects only findings cannot tell them apart. The [Elephant-Goldfish Model](elephant-goldfish-design-review.md) (EGM) separates them with a status for each reviewer. Its synthesizer persona says "A reviewer that times out, fails, or returns no report did not review." It adds "Never count it as a reviewer with zero findings" ([synthesizer](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/agents/synthesizer.md#L39-L40)).
 
 ## How the status rule works

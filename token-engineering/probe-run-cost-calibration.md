@@ -19,6 +19,8 @@ maturity: emerging
 
 > One measured run calibrates a cost curve, cutting median error in predicting an unseen coding task's token spend from 161% to 36%.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/probe-run-cost-calibration/ · CC BY 4.0
+
 Probe-run calibration estimates what an agentic coding task will cost by measuring one run at a fixed configuration, then scaling a cost curve learned from other tasks. In a 2,700-run study across five SWE-bench Verified tasks, predicting a held-out task's spend from the other four was a median 161% off. One probe run at $0.11 cut that to 36% ([Smékal, arXiv:2608.25399v1](https://arxiv.org/abs/2608.25399v1)).
 
 ## When it pays

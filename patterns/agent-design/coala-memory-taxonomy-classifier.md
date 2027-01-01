@@ -19,6 +19,8 @@ maturity: emerging
 
 > Use CoALA's four memory types — working, episodic, semantic, procedural — to classify harness artifacts and surface capability gaps.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/coala-memory-taxonomy-classifier/ · CC BY 4.0
+
 CoALA is a descriptive framework that maps language agents onto four memory types inherited from Soar and ACT-R ([Sumers et al., 2024](https://arxiv.org/abs/2309.02427)). Applied to a Claude Code, Copilot, or Cursor harness, it names what each artifact is and which memory type has no representative — not how to implement any of them.
 
 ## When the classifier earns its keep

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A plugin keeps a toolkit current without making it authoritative. In Copilot CLI local agents beat packaged ones and packaged MCP servers beat local ones.
 
+Canonical web edition: https://agentpatterns.ai/instructions/shared-toolkit-plugin-ownership/ · CC BY 4.0
+
 Package the artifacts whose value is being current, and leave the ones whose value is being local. A Microsoft team shipped an enterprise migration toolkit that way, as versioned GitHub Copilot plugins carrying agent instructions, skills, and MCP configuration. They ruled out the alternative because "Copying files into each application repository would leave teams responsible for reconciling shared updates with their local changes" ([de Oliveira, Lasmar and Mignoli, 2026-09-29](https://devblogs.microsoft.com/blog/enabling-consistent-ai-assisted-engineering-with-github-copilot-plugins/)). The program covered thousands of applications.
 
 Three conditions decide whether a release process costs less than the copying.

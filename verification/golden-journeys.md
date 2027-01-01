@@ -16,6 +16,8 @@ maturity: adopted
 
 > Golden Journeys are named end-to-end paths through the running system, each with a per-step failure signal, gating completion on a clean restart.
 
+Canonical web edition: https://agentpatterns.ai/verification/golden-journeys/ · CC BY 4.0
+
 Learn it hands-on: [Golden Journeys guided lesson with quizzes](https://learn.agentpatterns.ai/verification/golden-journeys/).
 
 ## The pattern

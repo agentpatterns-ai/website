@@ -18,6 +18,8 @@ status: current
 
 > From Claude Code 2.1.340, auto mode blocks MCP browser and simulator actions that its safety check flags, even when a rule allows them.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/auto-mode-mcp-browser-allow-rules/ · CC BY 4.0
+
 In Claude Code 2.1.340 or later, an allow rule does not guarantee that a flagged MCP browser action runs in auto mode. The changelog entry dated December 8, 2026 reads: "Changed auto mode to block browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them" ([changelog 2.1.340](https://code.claude.com/docs/en/changelog#2-1-340)). The entry blocks the actions the check flags, not every MCP browser action, and it does not name the rule type. This page covers allow rules.
 
 ## What the docs leave open

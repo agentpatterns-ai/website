@@ -19,6 +19,8 @@ maturity: emerging
 
 > Test summarization, storage, and retrieval against three separate adversarial datasets so a memory regression resolves to one component rather than an aggregate accuracy drop.
 
+Canonical web edition: https://agentpatterns.ai/verification/component-isolated-memory-stress-testing/ · CC BY 4.0
+
 !!! info "Also known as"
     MemFail-style memory testing, three-operation memory benchmark, per-component memory diagnostics
 

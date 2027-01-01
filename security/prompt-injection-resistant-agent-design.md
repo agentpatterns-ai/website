@@ -19,6 +19,8 @@ maturity: emerging
 
 > Prompt injection is unlikely to ever be fully solved. Treat it as permanent and design architectures where a successful injection cannot cause harm.
 
+Canonical web edition: https://agentpatterns.ai/security/prompt-injection-resistant-agent-design/ · CC BY 4.0
+
 ## The unsolvable problem
 
 Prompt injection has no parameterized-query equivalent -- the instruction and data boundary in LLMs is implicit. A meta-analysis of 78 studies (2021--2026) shows attack success rates above 85% against the strongest known defenses. [Source: [Maloyan and Namiot, 2026](https://arxiv.org/abs/2601.17548v1)] No single defense works. Only defense-in-depth is viable.

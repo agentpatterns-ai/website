@@ -18,6 +18,8 @@ maturity: established
 
 > Memory is a property of the harness, not a pluggable module. The seams where the two meet are the axis for choosing an agent system.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-memory-coupling/ · CC BY 4.0
+
 ## Memory is not a plugin
 
 People often discuss agent memory as a separate service bolted onto a harness. Harrison Chase (LangChain, April 2026) argues the opposite: "Managing context, and therefore memory, is a core capability and responsibility of the agent harness" ([LangChain](https://blog.langchain.com/your-harness-your-memory/)). The harness manipulates short-term memory (messages, tool results) every turn. The same loop writes and reads long-term memory (cross-session summaries, preferences, corrections). Both share one context window and one token budget. A memory system outside the harness re-implements turn-aware decisions the harness already makes.

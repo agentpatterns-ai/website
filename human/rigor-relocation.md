@@ -18,6 +18,8 @@ maturity: established
 
 > Engineering discipline does not disappear when agents write the code -- it relocates from code style and abstractions to scaffolding, feedback loops, and constraint enforcement.
 
+Canonical web edition: https://agentpatterns.ai/human/rigor-relocation/ · CC BY 4.0
+
 ## The shift
 
 When agents write the code, the human's point of influence moves. Code quality now depends on the quality of the environment.

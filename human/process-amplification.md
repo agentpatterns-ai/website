@@ -14,6 +14,8 @@ maturity: established
 
 > Agents magnify existing engineering practices. Strong processes improve dramatically; weak processes degrade at scale. Invest in your environment before investing in your prompts.
 
+Canonical web edition: https://agentpatterns.ai/human/process-amplification/ · CC BY 4.0
+
 ## The amplifier effect
 
 Agents do not raise or lower your engineering standards. They speed up whatever trajectory you are already on. The [2025 DORA report](https://dora.dev/research/2025/dora-report/) frames AI as a "mirror and multiplier" of existing organizational capability ([IT Revolution analysis](https://itrevolution.com/articles/ais-mirror-effect-how-the-2025-dora-report-reveals-your-organizations-true-capabilities/)). Teams with high AI adoption [merged 98% more PRs, but review times increased 91% and PR size grew 154%](https://addyo.substack.com/p/the-80-problem-in-agentic-coding) -- organizational delivery metrics stayed flat even as individual output surged.

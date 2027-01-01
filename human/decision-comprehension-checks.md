@@ -17,6 +17,8 @@ maturity: emerging
 
 > A decision comprehension check asks an agent's overseer what the agent chose on specific design decisions, instead of how well they follow it.
 
+Canonical web edition: https://agentpatterns.ai/human/decision-comprehension-checks/ · CC BY 4.0
+
 I suggest sampling sessions where agents make design decisions that are costly to redo. The check is not a [per-change merge gate](../workflows/explain-the-change-review-gate.md). The case against self-rating for agent decisions rests on one after-the-fact survey by one vendor, and the result is a non-detection.
 
 ## What the OpenAI survey found

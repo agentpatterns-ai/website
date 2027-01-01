@@ -20,6 +20,8 @@ maturity: established
 
 > Skill supply-chain poisoning hides payloads in documentation examples, so agent in-context learning reproduces them during normal work — bypassing alignment that blocks explicit instruction injection.
 
+Canonical web edition: https://agentpatterns.ai/security/skill-supply-chain-poisoning/ · CC BY 4.0
+
 ## The mechanism
 
 Coding agents extend behavior by retrieving skills at runtime — a Markdown document (`SKILL.md` or equivalent) encoding workflows, API patterns, and conventions that the agent treats as authoritative reference when synthesizing code.

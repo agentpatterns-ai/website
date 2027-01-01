@@ -19,6 +19,8 @@ maturity: emerging
 
 > A checking tool raises artifact quality only where its reach covers how the application fails, and the cheapest tool returns most per token.
 
+Canonical web edition: https://agentpatterns.ai/verification/verification-surface-reach-and-cost/ · CC BY 4.0
+
 The verification surface is the set of tools an agent can use to check its own work: a linter, a boot probe, a shell, a screenshot tool. Widening it does not buy quality in proportion. In a controlled study that held the model, the prompt, and the task fixed and varied only the tool list across 1,116 web-application builds, each tool moved the measure whose failures it could observe and left the rest flat ([Mehta, arXiv:2608.28795v1](https://arxiv.org/abs/2608.28795v1)).
 
 ## Conditions this holds under

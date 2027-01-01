@@ -17,6 +17,8 @@ maturity: emerging
 
 > A tool that delegates long-running work returns the state its caller needs for the next call, when the model itself polls.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/delegated-run-state-tool-responses/ · CC BY 4.0
+
 The design applies when the calling model picks each next call, the client does not run MCP Tasks polling for it, and the server keeps run state between calls ("ABC keeps the run on the server."). The run must also outlive one call and have side effects, such as opened pull requests, that someone may need to undo. Its source is one vendor's account of one product, Sourcegraph's Agentic Batch Changes (ABC). The post's stale-status failure comes from a local replay, and the post prints no success rates, latency, or cost ([Sourcegraph](https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience)).
 
 ## The response contract

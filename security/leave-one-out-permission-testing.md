@@ -19,6 +19,8 @@ maturity: emerging
 
 > Withhold one permission an instruction file asks for, re-run the task against tests you wrote, and see whether it still passes.
 
+Canonical web edition: https://agentpatterns.ai/security/leave-one-out-permission-testing/ · CC BY 4.0
+
 Leave-one-out permission testing audits an agent instruction file by removing a single requested permission and re-running the unchanged file and task in a sandbox that denies it. When the restricted run still passes independently written tests, the task did not need that authority. Aletheia calls that result a dispensability witness, and nothing more: "These witnesses establish task-relative dispensability, rather than malicious intent or a globally minimum policy" ([arXiv:2609.39678v1](https://arxiv.org/abs/2609.39678v1)).
 
 ## Four conditions decide whether the test says anything

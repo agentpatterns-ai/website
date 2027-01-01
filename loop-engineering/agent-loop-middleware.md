@@ -17,6 +17,8 @@ maturity: established
 
 > Wrap the agent loop from the outside: middleware nodes guarantee critical steps run regardless of agent behavior and inject queued input before each model call.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/agent-loop-middleware/ · CC BY 4.0
+
 ## The problem
 
 Agents are probabilistic. The model may skip a critical step — committing changes, opening a PR, logging state — depending on context, token pressure, or model attention. Prompt instructions reduce the failure rate. They do not remove it.

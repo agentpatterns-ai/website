@@ -14,6 +14,8 @@ maturity: established
 
 > A single-CLI agent platform bundles scaffold, eval, deploy, and publish into one binary — worth it only on one cloud and ecosystem, lock-in accepted.
 
+Canonical web edition: https://agentpatterns.ai/workflows/single-cli-agent-platform/ · CC BY 4.0
+
 ## The pattern: one CLI for the whole lifecycle
 
 A single-CLI agent platform exposes every phase of the agent development lifecycle — scaffold, local run, eval, infrastructure provisioning, deploy, publish, operate — as subcommands of one binary. Google shipped the most explicit version on April 22, 2026 with `agents-cli` in Agent Platform, which exposes `create`, `eval run`, `eval compare`, `eval optimize`, `infra single-project`, `infra setup-cicd`, `deploy`, `publish gemini-enterprise`, `playground`, `lint`, and `data-ingestion` as subcommands of a single tool ([Google Developers Blog](https://developers.googleblog.com/en/agents-cli-in-agent-platform-create-to-production-in-one-cli/), [agents-cli CLI reference](https://google.github.io/agents-cli/cli/)).

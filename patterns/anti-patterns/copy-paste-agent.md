@@ -18,6 +18,8 @@ maturity: adopted
 
 > Duplicating agent definitions across projects instead of composing from shared skills causes independent drift and prevents improvements from propagating.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/copy-paste-agent/ · CC BY 4.0
+
 ## What it looks like
 
 You build a useful agent for one project, then copy it to a second. After a few projects, 5 slightly different versions exist. Each one has been tuned locally. When you improve the original, the copies do not benefit.

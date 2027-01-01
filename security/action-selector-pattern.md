@@ -20,6 +20,8 @@ maturity: adopted
 
 > The LLM decodes intent into a pre-approved action ID; tool outputs never re-enter the model, making control-flow hijacking structurally impossible.
 
+Canonical web edition: https://agentpatterns.ai/security/action-selector-pattern/ · CC BY 4.0
+
 Related lesson: [Decide Before You Look](https://learn.agentpatterns.ai/security/decide-before-you-look/) covers this pattern in a hands-on lesson with quizzes.
 
 ## The feedback loop prompt injection requires

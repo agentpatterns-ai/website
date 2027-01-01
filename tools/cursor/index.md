@@ -13,6 +13,8 @@ status: current
 
 > Tool-specific reference for Cursor's agentic features.
 
+Canonical web edition: https://agentpatterns.ai/tools/cursor/ · CC BY 4.0
+
 ## Pages
 
 - [Agents Window](agents-window.md) — Parallel agents across local, cloud, worktree, and SSH environments with `/worktree` and `/best-of-n` commands

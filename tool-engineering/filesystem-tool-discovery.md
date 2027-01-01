@@ -21,6 +21,8 @@ maturity: established
 
 > Filesystem-based tool discovery stores each MCP tool as a file, so the agent loads only needed definitions and cuts token overhead up to 98%.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/filesystem-tool-discovery/ · CC BY 4.0
+
 ## The problem with upfront tool registration
 
 The standard MCP pattern registers every tool definition at session start. As tool collections grow — hundreds of tools across dozens of servers — this becomes a large context cost. [Anthropic's MCP code execution research](https://www.anthropic.com/engineering/code-execution-with-mcp) reports that large tool collections can consume 150,000+ tokens on tool definitions alone before any task work begins.

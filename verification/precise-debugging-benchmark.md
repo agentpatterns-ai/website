@@ -21,6 +21,8 @@ maturity: emerging
 
 > A model that passes the unit tests may not have debugged — it may have rewritten. Pair pass rate with edit-level precision and bug-level recall to tell debugging apart from regeneration.
 
+Canonical web edition: https://agentpatterns.ai/verification/precise-debugging-benchmark/ · CC BY 4.0
+
 ## The gap a single pass rate hides
 
 Unit-test pass rate treats "debugged" and "rewrote half the file" as the same outcome. A debugging task asks the model to localize a fault and apply a targeted edit. That conflation hides a systematic failure mode: frontier models often produce correct but over-edited solutions. Prior debugging benchmarks like [DebugBench](https://arxiv.org/abs/2401.04621) score only pass rate across thousands of LeetCode-derived bugs, so this regeneration pattern stays invisible.

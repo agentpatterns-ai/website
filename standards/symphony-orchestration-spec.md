@@ -17,6 +17,8 @@ maturity: emerging
 
 > Symphony is an open Apache 2.0 specification published by OpenAI in April 2026 for running coding agents continuously off an issue tracker — each open ticket gets a claimed workspace, an agent session, and a retry-aware lifecycle until the issue reaches a terminal state.
 
+Canonical web edition: https://agentpatterns.ai/standards/symphony-orchestration-spec/ · CC BY 4.0
+
 ## What Symphony covers
 
 The [Symphony spec](https://github.com/openai/symphony/blob/main/SPEC.md) defines a long-running service. It polls an issue tracker, claims eligible issues, prepares a workspace for each issue, runs an agent session in each, and reconciles state. The spec owns five concerns:

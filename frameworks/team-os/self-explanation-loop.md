@@ -16,6 +16,8 @@ maturity: established
 
 > The explanation an agent returns can inflate confidence without building competence, so lead with the conditions under which the loop backfires.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/team-os/self-explanation-loop/ · CC BY 4.0
+
 The loop is simple. After an agent proposes a structural or tooling decision, the user asks: why this, and what would change if we chose the alternative? The returned answer is the learning artifact, not the code. This inverts the default user-to-agent direction, from 'produce X' to 'justify X against its alternatives', so the user commits a hypothesis before hearing the rationale. On a Team OS repo, a non-engineer [curates agent-chosen conventions long-term](../../human/strategy-over-code-generation.md). A repo they cannot explain is a repo they cannot evolve.
 
 Treat the page as a qualified technique. The cognitive mechanism is strong. The failure modes live in applying it through an LLM surface.

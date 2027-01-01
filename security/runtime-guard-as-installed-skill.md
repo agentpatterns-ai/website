@@ -21,6 +21,8 @@ maturity: emerging
 
 > The same guard policy cut in-distribution attack success from 0.353 to 0.104 when installed as a skill instead of pasted into the system prompt.
 
+Canonical web edition: https://agentpatterns.ai/security/runtime-guard-as-installed-skill/ · CC BY 4.0
+
 Defense-as-Skill ships the runtime guard as an ordinary installable skill. It loads alongside the untrusted task skills, checks each proposed action against the user's task boundary, and routes that action to allow, replan, or confirm, with no change to the agent runtime ([Yang et al., 2026](https://arxiv.org/abs/2609.01487v1)). The guard is prose the model reads, so it ranks below any control your harness evaluates for itself. An instruction the model weighs against the task never reaches the 0% a structural filter reaches ([Uppala, 2026](https://arxiv.org/abs/2605.18414v3)). It is worth writing anyway because placement moves the numbers: with the decision-relevant content held identical, loading the policy through skill files rather than one always-on system prompt cut in-distribution attack success from 0.353 to 0.104 and raised task utility from 0.655 to 0.815 ([Yang et al., 2026](https://arxiv.org/abs/2609.01487v1)).
 
 ## When this applies

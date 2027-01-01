@@ -19,6 +19,8 @@ maturity: adopted
 
 > The model composes a task-specific reasoning structure from atomic modules before solving, rather than applying one fixed strategy to every problem.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/self-discover-reasoning/ · CC BY 4.0
+
 ## The technique
 
 Fixed reasoning strategies — CoT, ReAct, Chain-of-Thought Self-Consistency — apply the same cognitive approach to every problem. SELF-DISCOVER ([Zhou et al., 2024](https://arxiv.org/abs/2402.03620)) inverts this: the model first identifies which reasoning primitives fit the task, composes them into an explicit JSON plan, then executes that plan.

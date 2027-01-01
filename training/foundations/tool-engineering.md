@@ -14,6 +14,8 @@ last_reviewed: 2026-05-27
 
 > The quality of an agent's tools bounds the quality of its output -- no prompt compensates for a tool interface the model cannot use reliably.
 
+Canonical web edition: https://agentpatterns.ai/training/foundations/tool-engineering/ · CC BY 4.0
+
 Tool engineering is the discipline of designing the interfaces agents use to act on the world. Every tool call injects tokens into the context window, selects from competing options, and either succeeds or fails based on schema and description quality. The discipline sits at the convergence of [context cost](context-engineering.md), [instruction clarity](prompt-engineering.md), and [mechanical enforcement](harness-engineering.md) -- the three foundations covered in earlier modules. Where those shape what the agent sees and how it reasons, tool engineering shapes what it can do and how reliably it does it.
 
 ---

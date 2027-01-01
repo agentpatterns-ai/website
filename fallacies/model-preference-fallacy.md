@@ -19,6 +19,8 @@ maturity: adopted
 
 > Models don't have preferences — bare-chat tallies measure prompt framing and training-data distribution, not a stable model "preference."
 
+Canonical web edition: https://agentpatterns.ai/fallacies/model-preference-fallacy/ · CC BY 4.0
+
 ## The belief
 
 A genre of comparison content claims to surface which language, framework, or library a model "prefers." The method is always the same: run N prompts in an empty chat window, tabulate which option each model reaches for, and publish a heatmap. Readers then let those tallies determine real decisions — model routing, stack selection, default scaffolding choices.

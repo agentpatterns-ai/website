@@ -15,6 +15,8 @@ maturity: emerging
 
 > Claude Code supports `@path/to/file` imports in CLAUDE.md, enabling modular instruction authoring. Other major agent tools do not — they rely on hierarchical discovery instead.
 
+Canonical web edition: https://agentpatterns.ai/instructions/import-composition-pattern/ · CC BY 4.0
+
 Related lesson: [The Layer Stack](https://learn.agentpatterns.ai/context-engineering/prompt-layering/) covers this concept in a hands-on lesson with quizzes.
 
 ## How Claude Code imports work

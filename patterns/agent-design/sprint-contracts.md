@@ -18,6 +18,8 @@ maturity: adopted
 
 > A pre-coding agreement that converts vague goals into graded scoring dimensions before implementation begins, preventing evaluator rationalization in multi-agent loops.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/sprint-contracts/ · CC BY 4.0
+
 ## The problem
 
 Multi-agent loops break down when success criteria are undefined at coding time. Evaluators score output against whatever the generator produced. They drift toward approval because they have no prior commitment to contradict — the failure mode a bare [evaluator-optimizer](evaluator-optimizer.md) loop leaves open. Generators optimize for undefined targets and produce inconsistent results.

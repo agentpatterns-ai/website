@@ -20,6 +20,8 @@ status: current
 
 > GitHub now reports the names your organization gave its Copilot customizations, and four conditions decide whether a given name appears.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/named-customization-metrics-copilot/ · CC BY 4.0
+
 Read a named entry under four conditions: report day, reporting surface and version, name shape, and rank. A missing name does not establish disuse.
 
 GitHub's 22 October release makes five arrays report configured customer names: `totals_by_skill`, `totals_by_custom_agent`, `totals_by_mcp`, `totals_by_slash_cmd`, and `totals_by_plugin`. It leaves `interaction_count` and `distinct_*_use_count` calculations unchanged ([GitHub Changelog, 2026-10-22](https://github.blog/changelog/2026-10-22-custom-skills-agents-and-mcp-servers-in-usage-metrics-api)).

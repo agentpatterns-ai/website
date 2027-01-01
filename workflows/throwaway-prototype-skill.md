@@ -20,6 +20,8 @@ maturity: established
 
 > A throwaway-prototype skill forbids tests, error handling, and abstractions to keep the spike cheap; the only durable output is the verdict it produces.
 
+Canonical web edition: https://agentpatterns.ai/workflows/throwaway-prototype-skill/ · CC BY 4.0
+
 Agents over-engineer prototypes. Given "spike to see if approach X works", a default agent adds types, error handling, lint compliance, and tests — burning hours and producing code so polished it gets merged when it should have been deleted. Anthropic's eval team added a dedicated over-engineering eval to Claude Code for exactly this failure mode ([Demystifying evals for AI agents — Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)). A skill with explicit "this will be deleted" framing changes the agent's quality target for one bounded session.
 
 Matt Pocock's open-source [`/prototype` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md) is the worked reference. The pattern is portable to any agent harness that supports model-invocable skills.

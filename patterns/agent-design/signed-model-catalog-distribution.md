@@ -20,6 +20,8 @@ status: current
 
 > A harness fetches its per-model settings as a signed file at runtime, so vendor metadata corrections land without waiting for a client release.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/signed-model-catalog-distribution/ · CC BY 4.0
+
 Per-model settings decide how a harness treats a model, down to the shape of the system prompt it builds. Bundle that table into the client and it goes stale between releases. Fetch it at runtime and the fetch becomes a configuration-injection surface. A signature on the fetched file is what makes the second option safe to take, and it covers less than the word suggests.
 
 ## When the pattern applies

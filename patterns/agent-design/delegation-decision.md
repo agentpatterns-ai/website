@@ -13,6 +13,8 @@ maturity: emerging
 
 > Delegation has overhead; match task characteristics to agent strengths and weigh the review tax.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/delegation-decision/ · CC BY 4.0
+
 ## Delegation overhead
 
 Delegating to an agent costs time: writing the prompt, waiting for output, reviewing the result, fixing mistakes. For some tasks this overhead is small next to the value delivered. For others, it exceeds the task itself. To model that trade-off, see [cost-aware agent design](../../token-engineering/cost-aware-agent-design.md).
@@ -127,5 +129,6 @@ Often not. A task looks verifiable because a criterion exists, but the suite may
 - [The Yes-Man Agent](../anti-patterns/yes-man-agent.md)
 - [Agent Backpressure](agent-backpressure.md)
 - [Agent Composition Patterns](../multi-agent/agent-composition-patterns.md)
+- [Selective Dynamic Concurrency](../multi-agent/selective-dynamic-concurrency.md) — when to split a task among parallel subagents
 - [Agents vs Commands](agents-vs-commands.md)
 - [Delegated-Autonomy Boundary Artifacts (AJR and ADP)](delegated-autonomy-boundary-artifacts.md) — the artifact that records this delegation decision, including the rationale when an agent is rejected

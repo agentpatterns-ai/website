@@ -19,6 +19,8 @@ aliases:
 
 > A GitHub App installation token makes Copilot SDK model requests and spends an organization's AI credits, but the agent tasks API refuses it.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-server-to-server-authentication/ · CC BY 4.0
+
 A GitHub App installed on an organization can make Copilot SDK requests using its installation access token, with no signed-in user or Copilot seat. This capability is in public preview ([GitHub Changelog, 2026-10-27](https://github.blog/changelog/2026-10-27-github-copilot-supports-server-to-server-authentication)) and covers [Copilot SDK](copilot-sdk.md) requests rather than GitHub as a whole. Separately, GitHub documents app approval and audit controls for organization owners on Copilot Enterprise or Copilot Business ([GitHub Docs: managing app Copilot access](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-app-copilot-access)).
 
 ## Installation token and Copilot Requests

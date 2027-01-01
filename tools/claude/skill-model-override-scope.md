@@ -14,6 +14,8 @@ status: current
 
 > From v2.1.330, when Claude runs a skill with a `model` setting, the skill leaves subagents, forks, compaction and `/recap` on the session's model. `context: fork` skills are the exception.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/skill-model-override-scope/ · CC BY 4.0
+
 A skill's `model` frontmatter field sets the model for the skill's own work. From v2.1.330, when Claude runs the skill, it does not set the model that subagents, forks, compaction and `/recap` use. The entry does not say whether the same holds when you invoke the skill yourself with `/name`. The v2.1.330 changelog (November 20, 2026) records the change: "Changed skills that Claude runs with a `model` setting, other than `context: fork` skills, to leave subagents, forks, compaction and `/recap` on the session's model" ([changelog](https://code.claude.com/docs/en/changelog)). The `model` row of the skills reference does not state this scope as of November 23, 2026.
 
 ## What the field sets

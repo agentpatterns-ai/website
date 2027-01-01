@@ -18,6 +18,8 @@ maturity: adopted
 
 > Describe a customization in plain language; the agent drafts the instruction file, skill, subagent, or hook in tool-specific format for you to review and commit.
 
+Canonical web edition: https://agentpatterns.ai/instructions/natural-language-customization-bootstrap/ · CC BY 4.0
+
 ## The pattern
 
 AI coding tools accumulate customization surfaces — CLAUDE.md, AGENTS.md, `.github/copilot-instructions.md`, skill files, subagent definitions, hook configurations. Each one carries syntax and convention cost: frontmatter keys, directory placement, validation rules, tool scopes. Authoring cost is the activation barrier for users who would benefit from customizing but have not read the spec.

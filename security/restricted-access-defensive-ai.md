@@ -17,6 +17,8 @@ maturity: established
 
 > Gating frontier vulnerability-discovery models to vetted defenders is a distinct deployment category — warranted when broad release raises the offensive ceiling faster than defenses adapt.
 
+Canonical web edition: https://agentpatterns.ai/security/restricted-access-defensive-ai/ · CC BY 4.0
+
 ## The deployment model
 
 Project Glasswing distributes Claude Mythos Preview — an unreleased frontier model — through invitation-only access to 12 launch partners (AWS, Anthropic, Apple, Broadcom, Cisco, CrowdStrike, Google, JPMorganChase, Linux Foundation, Microsoft, NVIDIA, Palo Alto Networks) plus 40+ critical-infrastructure organizations ([Project Glasswing](https://www.anthropic.com/glasswing)). Anthropic's docs say access is invitation-only with no self-serve sign-up ([Claude models overview](https://platform.claude.com/docs/en/about-claude/models)).

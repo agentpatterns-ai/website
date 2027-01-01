@@ -18,6 +18,8 @@ maturity: established
 
 > Sample production traces on intent, split each disagreement into scorer-wrong or agent-wrong, and feed only agent failures back into the golden set.
 
+Canonical web edition: https://agentpatterns.ai/verification/human-review-golden-dataset-curation/ · CC BY 4.0
+
 The loop applies when three conditions hold: a domain SME is available for review, the production distribution shifts faster than synthetic data can track, and failure modes include subjective or semantic correctness an assertion scorer cannot decide. Outside those conditions the loop is a net cost — skip it and tune the [LLM judge](golden-query-pairs-regression.md) once instead.
 
 ## The loop

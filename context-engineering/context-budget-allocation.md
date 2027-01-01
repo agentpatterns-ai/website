@@ -17,6 +17,8 @@ maturity: adopted
 
 > Context is a finite budget: every token preloaded into the context window displaces a token available for reasoning, tool results, and implementation.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-budget-allocation/ · CC BY 4.0
+
 Learn it hands-on: [Every Token Has a Cost](https://learn.agentpatterns.ai/context-engineering/every-token-has-a-cost/), a guided lesson with quizzes.
 
 !!! info "Also known as"

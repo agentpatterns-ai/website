@@ -17,6 +17,8 @@ maturity: emerging
 
 > A conflict-resolution skill file pays off where commit history carries intent and the checks fail on a bad resolution.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/merge-conflict-resolution-skill/ · CC BY 4.0
+
 A merge-conflict resolution skill is a named procedure an agent runs against an in-progress merge or rebase. It works hunk by hunk, traces each side back to the commit, pull request, or ticket that produced it, runs the project's own checks, and finishes with a commit ([AI Hero](https://www.aihero.dev/skills-resolving-merge-conflicts)). Writing it as a file rather than a prompt is the point: the same two steps run on every conflict.
 
 ## When it earns its keep

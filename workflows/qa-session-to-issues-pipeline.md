@@ -15,6 +15,8 @@ maturity: established
 
 > A multi-stage agent pipeline turns raw QA session documents into context-rich GitHub issues through deduplication, codebase investigation, and quality filtering.
 
+Canonical web edition: https://agentpatterns.ai/workflows/qa-session-to-issues-pipeline/ · CC BY 4.0
+
 Unlike [continuous triage](continuous-triage.md), this pipeline runs before issues exist. It converts unstructured QA notes, recordings, and bug reports into a smaller set of well-formed, codebase-anchored issues for human review.
 
 ## What codebase investigation adds

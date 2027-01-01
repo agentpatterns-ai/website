@@ -14,6 +14,8 @@ maturity: emerging
 
 > The running product becomes its own development environment — operators change behavior from inside the app and ship it via background agents.
 
+Canonical web edition: https://agentpatterns.ai/emerging/product-as-ide/ · CC BY 4.0
+
 ## The concept
 
 Traditional development assumes a separation. You write code in an IDE, build it, deploy it, and then use the product. Product-as-IDE collapses this boundary. The application exposes a "designer mode" — a toggle that surfaces an [editing substrate inside the running product](first-party-agent-composition.md). An operator changes behavior from within the app itself.

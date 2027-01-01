@@ -18,6 +18,8 @@ maturity: established
 
 > LLM code generation accuracy drops sharply as the number of simultaneous constraints increases — reduce constraint load through decomposition, schemas, and mechanical enforcement.
 
+Canonical web edition: https://agentpatterns.ai/instructions/constraint-degradation-code-generation/ · CC BY 4.0
+
 !!! info "Also known as"
     Multi-Constraint Degradation, Constraint Count Ceiling
 

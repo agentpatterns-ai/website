@@ -18,6 +18,8 @@ maturity: emerging
 
 > On API billing, a cost gap between two agent setups can come from cache settings, the meter, run order or noise.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/agent-cost-comparison-checks/ · CC BY 4.0
+
 Agent cost comparison checks are tests to run before you accept that one agent setup is cheaper than another. Run them when you pay per token and the decision justifies extra runs.
 
 Most effect sizes here come from one arXiv preprint ([Reischl and Feurer, arXiv:2612.15434v1](https://arxiv.org/abs/2612.15434v1)). It compared native tool calling with code mode, where the agent writes a program that calls its tools. It covered six models and two task suites.

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Loop engineering stacks outer loops — verification, scheduling, hill-climbing — around the inner agent loop so the human stops being the throughput ceiling.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/loop-engineering/ · CC BY 4.0
+
 ## The discipline
 
 Loop engineering is the practice of replacing the human as the agent's prompter with a system of stacked outer loops. The inner-most loop is the familiar [agent loop](../patterns/agent-design/anthropic-effective-agents-framework.md) — a model calling tools until a task is complete. The outer loops add automated grading, automated initiation, and automated harness improvement. Each layer removes one place where a human used to sit between the agent and its next action.

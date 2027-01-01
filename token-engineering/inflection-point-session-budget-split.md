@@ -19,6 +19,8 @@ maturity: emerging
 
 > Past the budget where a session's marginal quality gain falls below repeated sampling, a fresh parallel session buys more than more tokens.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/inflection-point-session-budget-split/ · CC BY 4.0
+
 Three conditions gate this technique, and most agent work fails at least one. Intermediate solutions need a continuous automated score. The per-session budget has to reach the crossing point, which the paper's worked task puts at 38M tokens. The task shape has to recur often enough to pay back the profiling runs. Miss one and a single long session is the better spend.
 
 ## The three conditions

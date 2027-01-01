@@ -20,6 +20,8 @@ maturity: emerging
 
 > A second evidence route held 53.0% of faulted runs against 3.3% for a single chain, and its fault tolerance turns on where it branches.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/evidence-path-divergence/ · CC BY 4.0
+
 Evidence-path divergence is the point where a redundant delivery route splits from the primary one, measured against the point where the information it carries gets produced. Downstream of that point, and only while the fault does not also reach it, the second route is a fault-tolerance control. Upstream of it the measured gain stays under 0.7%, because both routes then wait on the same message that never arrived.
 
 ## The two conditions

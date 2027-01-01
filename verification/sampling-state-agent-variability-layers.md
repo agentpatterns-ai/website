@@ -20,6 +20,8 @@ maturity: adopted
 
 > Run-to-run agent variability has at least three distinct layers — separate them before picking a mitigation, because lowering temperature does not fix an orchestration-state cascade.
 
+Canonical web edition: https://agentpatterns.ai/verification/sampling-state-agent-variability-layers/ · CC BY 4.0
+
 This pattern pays off only when three conditions hold: the agent runs a real multi-step orchestration loop (not a single model call), you control enough of the stack to act on the attribution, and the mitigation cost is justified by the decision. Single-shot or hosted-API-only workloads should skip to [pass@k and pass^k metrics](pass-at-k-metrics.md) and accept the aggregate spread.
 
 When they hold, decomposition is the framework Hydari & Iqbal (2026) propose for validating non-deterministic coding agents: trace the variability to the layer where the mitigation lives, instead of tuning whichever knob is most visible [Source: [Hydari & Iqbal, *The Token Not Taken*](https://arxiv.org/abs/2606.08998)].

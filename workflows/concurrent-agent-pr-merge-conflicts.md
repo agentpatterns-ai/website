@@ -17,6 +17,8 @@ maturity: emerging
 
 > Fanning out multiple agents on one repo makes concurrent, overlapping pull requests the norm — plan for the merge-conflict cost before dispatching them in parallel.
 
+Canonical web edition: https://agentpatterns.ai/workflows/concurrent-agent-pr-merge-conflicts/ · CC BY 4.0
+
 ## When the cost is real
 
 The merge-conflict cost of parallel agents is not universal. It scales with three conditions:

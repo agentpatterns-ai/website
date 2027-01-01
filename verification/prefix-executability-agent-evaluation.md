@@ -21,6 +21,8 @@ maturity: emerging
 
 > Prefix executability checks whether every tool call was legal when made, so final success splits into uninterrupted execution and recovery after an invalid call.
 
+Canonical web edition: https://agentpatterns.ai/verification/prefix-executability-agent-evaluation/ · CC BY 4.0
+
 Prefix executability replays an agent's emitted tool calls in order and records the depth at which the first one stops being executable. The test is the tool schema, argument validators, referenced values and state preconditions in force at that moment. Rezaeian and colleagues build four metrics on that one predicate ([Rezaeian et al., arXiv:2610.40444v1](https://arxiv.org/abs/2610.40444v1)):
 
 - First-error depth (FED): the depth at which the first call stops being executable.

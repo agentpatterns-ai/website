@@ -14,6 +14,8 @@ maturity: adopted
 
 > An eval readiness gate reads real agent traces and clears pipeline and grader faults before you build datasets and graders.
 
+Canonical web edition: https://agentpatterns.ai/verification/agent-eval-readiness-gate/ · CC BY 4.0
+
 The gate applies when your agent already produces traces and something sits between the task and the score: tools, parsers, a harness, a grader. With no traces yet, write tasks from manual checks and follow [eval-driven development](../workflows/eval-driven-development.md).
 
 ## The pre-build checklist

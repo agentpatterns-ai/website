@@ -19,6 +19,8 @@ maturity: established
 
 > A remote agent host owns the session log and runs the agent independently of clients that connect through SSH or dev tunnels.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/remote-agent-host-sessions/ · CC BY 4.0
+
 The pattern applies when three conditions hold: the host is a process or service whose lifecycle is decoupled from the client editor, the tunnel auth is account-bound (not anonymous), and the team owns the operational cost of keeping that host alive. Without all three, [a cloud agent](cloud-agent-session-bootstrap.md) or a [tmux-wrapped local CLI](#example) is the lighter choice.
 
 ## What the pattern is not
@@ -99,6 +101,7 @@ VS Code 1.121's Agents window ships the same shape behind AHP: "Sessions keep ru
 ## Related
 
 - [Remote Session Control for Local CLI Agents](remote-session-control.md) — control-plane sibling: the loop stays local, the client steers from a phone or browser
+- [Agent Host Review Comments](../../tools/copilot/agent-host-review-comments.md) — how review feedback survives a client disconnect
 - [Long-Running Agents: Durability and Resumability Across Sessions](long-running-agents.md) — the operational shape that makes the host-owns-state split worth running
 - [Session Harness Sandbox Separation for Long-Running Agents](session-harness-sandbox-separation.md) — the three-primitive architecture this pattern projects across a network boundary
 - [Cloud-Agent Session Bootstrap: Cached Install plus Per-Session Start](cloud-agent-session-bootstrap.md) — the cloud-runner alternative when no local execution context is required

@@ -15,6 +15,8 @@ maturity: adopted
 
 > Deterministically configure an agent's ephemeral environment before it starts working, pre-installing dependencies instead of letting the agent discover them through trial and error.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-environment-bootstrapping/ · CC BY 4.0
+
 Related lesson: [Snapshot and Roll Back](https://learn.agentpatterns.ai/workflows/snapshot-and-roll-back/) — this concept features in a hands-on lesson with quizzes.
 
 ## The problem with trial-and-error setup

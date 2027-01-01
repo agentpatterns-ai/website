@@ -23,6 +23,8 @@ maturity: emerging
 
 > A frozen task set turns one public benchmark's repeated trials into a cheap instrument you rerun after every change to skills and instructions.
 
+Canonical web edition: https://agentpatterns.ai/workflows/frozen-task-set-agent-ab-testing/ · CC BY 4.0
+
 Build the instrument once, then stop touching it. You take tasks from a benchmark that publishes repeated per-task trials and keep only the ones whose single run tracks the full-benchmark score. You re-run those in your own harness to get a real baseline. Then the tasks, the scoring and the weights stay fixed for every comparison after that. DeltaSelect is the published implementation of this cycle, and its case study ran 13 evaluations over an eight-task set for $27.86 in recorded model cost ([Conn, 2026](https://arxiv.org/abs/2609.19607v1)).
 
 What you end up with settles cost questions and leaves score questions open. That asymmetry is the thing to plan around.

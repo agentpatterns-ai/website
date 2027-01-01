@@ -17,6 +17,8 @@ maturity: established
 
 > Visible step-by-step output resembles reasoning but does not constitute it — the explanation is generated after the answer, not before.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/chain-of-thought-reasoning-fallacy/ · CC BY 4.0
+
 ## The fallacy
 
 When a model outputs "first I checked X, then I concluded Y," the steps look like deduction. Practitioners then treat the conclusion as verified, because a coherent chain seems to imply a sound answer.

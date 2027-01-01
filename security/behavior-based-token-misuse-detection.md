@@ -17,6 +17,8 @@ maturity: emerging
 
 > Behavior-based token misuse detection flags agent sessions by spending pattern, such as endless rework or variation, and still needs a per-turn output cap.
 
+Canonical web edition: https://agentpatterns.ai/security/behavior-based-token-misuse-detection/ · CC BY 4.0
+
 Use it when external users drive your agent's token spend and a flat per-user or per-session token cap would also stop your heaviest honest users. It replaces that flat cap as the way to tell waste from heavy work. It does not replace the per-turn output cap or the other bounds in [Unbounded Consumption](unbounded-consumption-resource-bounds.md), because detection lags the session and never stops a running turn ([Google Developers Blog, 2026](https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/)).
 
 ## Why a flat cap misfires

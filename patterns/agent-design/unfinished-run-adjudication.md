@@ -21,6 +21,8 @@ status: current
 
 > An outer harness reads a stopped agent's trajectory and returns one verdict of three: retry, terminate the job, or escalate to a human.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/unfinished-run-adjudication/ · CC BY 4.0
+
 One precondition and three conditions decide whether an outer adjudicator earns its cost. The precondition is that the run must stop. Only 18% of failed trajectories in Zhao et al. terminate shortly after they become unrecoverable ([arXiv:2607.09510v1](https://arxiv.org/abs/2607.09510v1)), so cap steps or wall-clock time first.
 
 The three conditions:

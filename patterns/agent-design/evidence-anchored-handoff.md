@@ -20,6 +20,8 @@ status: current
 
 > A blocked agent's tool feedback settles an unrecoverable impasse within a few steps, so anchor the handoff there and report progress.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/evidence-anchored-handoff/ · CC BY 4.0
+
 An evidence-anchored handoff ties the stop decision to the step at which the agent's own tool output has established what the fault is, instead of to the step cap. On ImpasseBench, which injects twelve environment blockers into otherwise solvable Python repair tasks, agents facing a barrier that only outside help can clear collected sufficient evidence in 98.6% of runs, at a mean of 7.51 steps out of a budget of 80, and then went on "issuing tool calls for dozens of steps after their own feedback has settled the matter" ([Chen et al., arXiv:2610.31895v2](https://arxiv.org/abs/2610.31895v2)). That rate covers 4,344 paired runs under persistent barriers with no escalation tool available; the step mean is taken over the 4,271 pairs that reached sufficient evidence in both interface settings.
 
 ## Three conditions decide whether this applies

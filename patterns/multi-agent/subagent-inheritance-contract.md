@@ -18,6 +18,8 @@ maturity: emerging
 
 > A subagent that starts fresh still starts loaded. What crosses down unasked, and what comes back, decide what the delegation actually cost.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/subagent-inheritance-contract/ · CC BY 4.0
+
 The subagent inheritance contract is what a harness copies from parent to delegate without being asked, plus the single thing it sends back up. Two shipped implementations now let you compare. Codex spawns each subagent in its own thread and returns findings "to the main agent for synthesis" ([Guo, From One Agent to a Team](https://towardsdatascience.com/from-one-agent-to-a-team-understanding-codex-subagents/)); Claude Code gives each one "a fresh, isolated context window" and returns a summary ([Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents)). They agree on the return path and invert their defaults on the way down.
 
 ## When the isolation argument holds

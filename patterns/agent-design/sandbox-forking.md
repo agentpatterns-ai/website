@@ -17,6 +17,8 @@ maturity: adopted
 
 > Prepare an agent environment once, snapshot it, then fork a private copy per run so each run skips provisioning instead of repeating it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/sandbox-forking/ · CC BY 4.0
+
 Sandbox forking branches each parallel agent run off a saved snapshot of an already-provisioned environment rather than building that environment again. The child inherits the parent's filesystem, installed dependencies, and configuration, so five variations of a task cost one setup plus five copies instead of five setups.
 
 Four vendors ship the primitive. Vercel exposes `Sandbox.fork()` and a `sandbox fork` command ([Vercel changelog, July 2026](https://vercel.com/changelog/vercel-sandbox-supports-forking)). Modal offers filesystem, directory, and memory snapshots for "branching your Sandbox's state to test different code changes independently" ([Modal docs](https://modal.com/docs/guide/sandbox-snapshots)). E2B's `fork()` takes a `count` parameter, and "You can request up to 100 forks at once" ([E2B docs](https://e2b.dev/docs/sandbox/fork)). GKE Pod snapshots let you "capture a specific state and use it as a base to start multiple new sandboxes with the same initialized state" ([Google Cloud docs](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/agent-sandbox-pod-snapshots)).

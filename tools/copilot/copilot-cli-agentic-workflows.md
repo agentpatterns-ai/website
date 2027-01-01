@@ -19,6 +19,8 @@ status: current
 
 > Terminal-native agentic coding with GitHub Copilot CLI — interactive and headless modes, graduated authorization, delegation to cloud agents, and MCP integration in the terminal.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-cli-agentic-workflows/ · CC BY 4.0
+
 ## Operating modes
 
 Copilot CLI (GA February 2026) gives all paid Copilot subscribers two operating modes ([GitHub Changelog](https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/)):

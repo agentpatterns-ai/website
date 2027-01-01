@@ -19,6 +19,8 @@ maturity: emerging
 
 > Stating the memory ceiling and time budget in the prompt changes which implementation a model writes, before any execution feedback exists.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/runtime-resource-limits-as-prompt-context/ · CC BY 4.0
+
 Your container has a memory limit and the model writing code for it usually does not know the number. Adding a RAM ceiling and a wall-time target to the prompt moved measured peak memory down in 13 of 14 comparisons across three frontier models, and cut mean wall time in every cohort by up to 3.09x ([Agrawal, 2026](https://arxiv.org/abs/2609.05232v1)). No algorithm was prescribed and no failed run was needed first.
 
 ## When this applies

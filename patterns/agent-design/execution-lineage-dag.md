@@ -19,6 +19,8 @@ maturity: adopted
 
 > Execution lineage models revisable AI work as a DAG of artifacts with explicit dependencies and identity-based replay, so unrelated edits never perturb the output.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/execution-lineage-dag/ · CC BY 4.0
+
 ## The maintained-state quality gap
 
 An agent loop interleaves reasoning, tool use, and iterative refinement. It can produce a polished final answer while leaving the underlying state inconsistent. Rosen and Rosen call this the gap between final-answer quality and maintained-state quality. You can measure both, and they do not move together ([arXiv:2605.06365](https://arxiv.org/abs/2605.06365)).

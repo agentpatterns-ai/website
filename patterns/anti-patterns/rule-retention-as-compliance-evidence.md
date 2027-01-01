@@ -20,6 +20,8 @@ maturity: emerging
 
 > A rule still present in the compacted summary can still be broken; grade the agent's tool calls after compaction, not the summary text.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/rule-retention-as-compliance-evidence/ · CC BY 4.0
+
 This applies to rules the agent received in conversation or in a tool result, and it is worst for rules the user gave. In ARCBench, a benchmark built on the pi agent harness, compacted runs that kept the rule broke it more often than full-history runs ([arXiv:2611.03223v1 §4.2](https://arxiv.org/abs/2611.03223v1)). The study used 17 English cases ([arXiv:2611.03223v1 §Limitations](https://arxiv.org/abs/2611.03223v1)), four models that each compacted and acted, and canned tool results ([arXiv:2611.03223v1 Appendix C](https://arxiv.org/abs/2611.03223v1)).
 
 ## What the benchmark found

@@ -16,6 +16,8 @@ maturity: established
 
 > A plan committed to the repo is a resumable, version-controlled artifact that pays for multi-session, recurring, or cross-functional work, and backfires without a supersession discipline.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/team-os/plan-files-resumable-artifacts/ · CC BY 4.0
+
 ## What a persisted plan file is
 
 A persisted plan lives in the repo at a stable path, tracked in git. It is the mutable companion to the [frozen spec](../../instructions/frozen-spec-file.md): the spec fixes goals and done-when, the plan tracks approach and progress. Claude Code's in-session plan mode defaults `plansDirectory` to `~/.claude/plans`, outside the repo ([Claude Code settings](https://code.claude.com/docs/en/settings)). Committing the plan turns session memory into a team-visible hand-off.
@@ -106,4 +108,5 @@ The self-contained invariant holds: a fresh session can resume from this file al
 - [Frozen spec file](../../instructions/frozen-spec-file.md) — the immutable sibling that fixes goals and done-when
 - [Trajectory logging and progress files](../../observability/trajectory-logging-progress-files.md) — the status companion read on resumption
 - [Context compression strategies](../../context-engineering/context-compression-strategies.md) — what the plan file survives
+- [Natural-Language Git](natural-language-git.md) — how non-engineers submit changes for pull request review
 - [Team OS](index.md) — the framework this module composes into

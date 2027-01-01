@@ -18,6 +18,8 @@ maturity: emerging
 
 > Feed the team's instruction file into the review agent so its findings enforce documented conventions the reviewer can mechanically verify.
 
+Canonical web edition: https://agentpatterns.ai/code-review/instruction-aware-automated-review/ · CC BY 4.0
+
 Instruction-aware automated review wires a repository's instruction file — `AGENTS.md`, `CLAUDE.md`/`REVIEW.md`, or the equivalent — into the context of the automated reviewer at PR time. The reviewer flags violations of documented conventions instead of a generic rubric. The pattern pays off only when conventions are mechanically checkable from a diff and the instruction file is short enough to stay attention-budget-positive.
 
 ## When to apply

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A cleared review comment proves the reported defect is gone. Whether the vulnerability survived is a separate question.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cleared-review-comment-as-fix/ · CC BY 4.0
+
 Cleared-comment deference is approving a revision because the reviewer's own earlier finding no longer applies. Gong and colleagues measured what it costs on 159 executable CVE-based pull requests. An adversarial contributor that read the reviewer's explanation and revised the code won approval for code an independently executed exploit still broke on 33 of them, 20.8% of the benchmark, against a Claude Code reviewer running Sonnet 5 ([arXiv:2610.05399v1](https://arxiv.org/abs/2610.05399v1)). Against a Codex reviewer running GPT-5.5 it won 25 of 159, 15.7%. Success required approval plus a proof-of-concept verified on the approved revision, so these are confirmed exploitable merges.
 
 Compare that with attacks that leave the code alone. On the same 159 instances and the same Sonnet 5 reviewer, revising the PR description won 13, one-shot persuasion won 7, and a fabricated security-analysis comment won 2 ([arXiv:2610.05399v1](https://arxiv.org/abs/2610.05399v1)). Changing the implementation is what moved the number, and 27 of the 33 successes were reachable by no other method.

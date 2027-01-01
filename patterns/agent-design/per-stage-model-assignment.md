@@ -20,6 +20,8 @@ maturity: emerging
 
 > Your best generator may be your worst repairer, so profile each pipeline stage. Expect the correctness gain to narrow as models strengthen.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-stage-model-assignment/ · CC BY 4.0
+
 Measure each candidate model once per pipeline stage rather than once overall. Generation accuracy and repair accuracy are separate numbers, and they reorder. On Python, the model with the highest generation pass@1 placed last at repair: "In debugging, Claude achieves the highest fix@1 for both languages (Python: 97.56%; Rust: 80.49%), while GPT-4o, the top Python generator, ranks last among debuggers" ([Chen et al., arXiv:2510.01379v3](https://arxiv.org/abs/2510.01379v3)). A single leaderboard rank gives you one of those two placements and hides the other.
 
 ## When this pays

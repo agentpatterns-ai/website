@@ -18,6 +18,8 @@ maturity: adopted
 
 > Extensions that each pass their own evals can combine to degrade an agent — the failure lives in the composition, so per-extension tests miss it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/agent-extension-conflicts/ · CC BY 4.0
+
 Agent extension conflicts are the degradation that appears when you install independently-tested skills, MCP servers, or plugin tools together on one agent. Each extension passes its own evals. The combination loses accuracy, predictability, or context headroom because the extensions compete for the same finite substrate — context budget, descriptive vocabulary, and instruction surface. Microsoft Developer Blog names this overhead the composition tax and warns that the model "doesn't process your extension's content in isolation" but "attends to everything at once" ([Microsoft Developer Blog, 2026](https://developer.microsoft.com/blog/when-your-agent-extensions-fight-each-other)).
 
 The failure is structurally distinct from over-stacking scaffold components inside a single agent design ([Cross-Component Interference](cross-component-interference.md)) and from catalog governance over time ([Agent Sprawl](agent-sprawl.md)). It is the marketplace-shaped failure at the extension boundary: you install N extensions, each one tested in isolation, and the agent gets worse.

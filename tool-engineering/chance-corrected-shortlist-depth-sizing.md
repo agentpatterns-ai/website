@@ -19,6 +19,8 @@ maturity: adopted
 
 > Bits-over-Random measures whether a tool-retrieval shortlist of depth K beats random selection at that depth — the chance-corrected sizing metric.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/chance-corrected-shortlist-depth-sizing/ · CC BY 4.0
+
 ## When this applies
 
 Adaptive shortlist depth is the right control problem only when four conditions hold. If any fails, a small fixed-K (Anthropic suggests "three to five most-used tools always loaded" — [Anthropic, Advanced Tool Use](https://www.anthropic.com/engineering/advanced-tool-use)) is usually simpler and equal-or-better.

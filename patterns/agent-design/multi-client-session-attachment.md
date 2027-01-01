@@ -18,6 +18,8 @@ maturity: emerging
 
 > Several clients attach to one running agent session, and ordered updates from the host keep every view in step.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/multi-client-session-attachment/ · CC BY 4.0
+
 Multi-client session attachment means the agent session runs in a host process that "owns agent sessions independently of the clients that display and control them," holding session state as "the source of truth" ([VS Code Agent Host architecture](https://code.visualstudio.com/docs/agents/concepts/agent-host)). An editor window, a separate agents window, and a browser can each attach to that one session at the same time. Every attached client can "observe progress, contribute actions, approve tool calls, or cancel work" ([VS Code, 2026-08-26](https://code.visualstudio.com/blogs/2026/08/26/agent-host-architecture)).
 
 ## Conditions this depends on

@@ -16,6 +16,8 @@ maturity: established
 
 > AI abundance commoditizes code production, splitting engineering identity along a long-dormant fault line: do you love writing code, or building things?
 
+Canonical web edition: https://agentpatterns.ai/human/ai-abundance-engineering-identity/ · CC BY 4.0
+
 AI coding assistants have decoupled code-writing from software-building — two activities fused so tightly for decades that separating them felt impossible. The data is measurable, and the displacement is visible. The identity crisis is underway. Whether AI amplifies or atrophies a career depends on a conscious choice: do you relocate your rigor, or let the tools erode it?
 
 "Software developer" and "software engineer" were interchangeable titles on the same business card — a distinction debated in university hallways and ignored in industry. Writing code was building software. That coupling has now broken.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Attach the artifacts an agent already produced to its pull request, so reviewers spend depth where the change earns it.
 
+Canonical web edition: https://agentpatterns.ai/verification/evidence-bundled-agent-prs/ · CC BY 4.0
+
 An evidence-bundled agent PR carries the reproduction, the failing probe, and the executed test the authoring agent ran, together with a short statement of fit and risk. The reviewer reads the bundle first and picks a depth for that one change. Vercel built its `ai-sdk-factory` around this goal: "a comprehensive assessment of each change for both fit and risk, including a full chain of documented evidence, making it easy for reviewers to apply the right amount of effort". Its published tiers run from "a quick glance for verification" on docs fixes to "deep review" on a new public API ([Vercel, 2026](https://vercel.com/blog/building-a-software-factory-for-ai-sdk)).
 
 Adjacent patterns size review effort from outside the change. [Risk-score threshold calibration](../code-review/risk-score-threshold-calibration.md) scores a diff with an independent learned model and decides whether a human reviews at all, and [tunable effort levels](../code-review/tunable-review-effort.md) put the dial on the reviewing agent. This one is the producer-side artifact: the author ships its own working notes so a human can size the read.

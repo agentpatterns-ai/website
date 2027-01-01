@@ -15,6 +15,8 @@ maturity: established
 
 > Tacit knowledge — the expert judgment practitioners cannot articulate on demand — becomes agent instructions, examples, and eval criteria through structured elicitation.
 
+Canonical web edition: https://agentpatterns.ai/workflows/encoding-tacit-knowledge/ · CC BY 4.0
+
 ## The encoding problem
 
 Most teams carry two kinds of knowledge. Documented institutional knowledge — ADRs, [runbooks](runbooks-as-agent-instructions.md), onboarding guides — encodes directly into instruction files or skills. Tacit knowledge is different. It lives in the judgment of experienced practitioners who apply it automatically but struggle to articulate it on demand ([LangChain](https://blog.langchain.com/human-judgment-in-the-agent-improvement-loop/)).

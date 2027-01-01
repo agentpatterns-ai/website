@@ -20,6 +20,8 @@ maturity: emerging
 
 > Write preconditions and postconditions for `SKILL.md` steps with checkable outputs so reviewers can compare declared intent against implementation.
 
+Canonical web edition: https://agentpatterns.ai/instructions/per-step-skill-preconditions/ · CC BY 4.0
+
 Give each step in a `SKILL.md` two lines: what must hold before it runs, and what must be true after. That gives a reviewer or checker two separately derived descriptions of the same step; comparing them finds defects. SkillSpec confirmed 763 defects across 239 of 515 real-world skills that way, at 61.2% precision ([arXiv:2609.06052v1](https://arxiv.org/abs/2609.06052v1)).
 
 ## When step conditions pay off

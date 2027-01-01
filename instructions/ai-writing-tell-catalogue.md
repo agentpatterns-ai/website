@@ -17,6 +17,8 @@ maturity: emerging
 
 > A catalog of AI writing tells belongs in instruction files as a revision standard for all prose, never as an authorship test.
 
+Canonical web edition: https://agentpatterns.ai/instructions/ai-writing-tell-catalogue/ · CC BY 4.0
+
 Adopt a tell catalog under two conditions: it governs all prose regardless of author, and only entries with a narrow false-positive surface become blocking checks. [Better Tropes](https://github.com/fromfireside/better-tropes) is the reference set, "a catalogue of 49 AI writing tells, each with a plain rewrite", released under CC BY 4.0 with the instruction to "Paste it into a system prompt, a `CLAUDE.md`, a Cursor rule, or an agent skill." Those conditions give reviewers words for objections that otherwise arrive as taste.
 
 ## Sentence patterns style guides skip

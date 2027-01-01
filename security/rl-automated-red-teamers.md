@@ -18,6 +18,8 @@ maturity: established
 
 > Train an LLM-based attacker using reinforcement learning to discover novel prompt injection attack vectors end-to-end — before human red teamers or external adversaries do.
 
+Canonical web edition: https://agentpatterns.ai/security/rl-automated-red-teamers/ · CC BY 4.0
+
 ## The limits of manual red teaming
 
 Manual red teaming against prompt injection is slow and misses long-horizon attacks that unfold across dozens of tool calls. Human testers probe the obvious surface areas. They rarely find the multi-step attack sequences that exploit interactions between tools, context accumulation, and deferred action.

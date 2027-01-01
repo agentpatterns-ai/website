@@ -19,6 +19,8 @@ maturity: emerging
 
 > On 90 Django patches, Claude 5.5 reviewers accepted fewer wrong ones at high effort than low, and at least 45% in every setting.
 
+Canonical web edition: https://agentpatterns.ai/code-review/reviewer-reasoning-effort/ · CC BY 4.0
+
 Reasoning effort controls how much work a reviewer model does before it returns a verdict. A preprint measured what that buys against plausible-but-wrong patches. Claude Opus 5.5, Sonnet 5.5, and Haiku 5.5 each reviewed the same 90 agent-written patches from SWE-bench Verified at low, medium, and high effort ([Shen et al., arXiv:2611.33639v1](https://arxiv.org/abs/2611.33639v1)). A patch first counted as wrong if it passed the benchmark's tests and failed stronger SWE-ABS tests. A label check after the runs left 55 wrong and 35 correct.
 
 ## What the study ran

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Wrap each agent turn with prospective per-call monitors and route verification between a cheap and an advanced judge by per-step risk.
 
+Canonical web edition: https://agentpatterns.ai/security/inline-lifecycle-safety-harness/ · CC BY 4.0
+
 An inline safety harness evaluates each prospective tool call before it executes, and adaptively chooses how much verification to spend on it. It does not filter only at the conversation boundary or audit after the agent terminates. FinHarness ([Jia et al., 2026](https://arxiv.org/abs/2605.27333)) is the finance-domain instance: a Query Monitor that fuses single-turn intent with cross-turn drift, a Tool Monitor that scores each prospective call, and a Cascade module that routes verification between a lightweight and an advanced-tier judge.
 
 The pattern pays off only under specific conditions. Outside this envelope, a simpler stack wins.

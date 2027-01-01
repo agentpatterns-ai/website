@@ -20,6 +20,8 @@ maturity: emerging
 
 > A security rule in CLAUDE.md is an instruction the model interprets, and rarely one a built-in control enforces.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/unenforced-claude-md-security-rules/ · CC BY 4.0
+
 Write "never commit secrets" into CLAUDE.md and the file accepts it. Write `Read(./.env)` into the `permissions.deny` array and the runtime blocks the read. Both express one security goal, both sit in plain text in the same repository, and nothing reports which of the two you have. Ting Yan measured how often the second backs the first across 481 public CLAUDE.md files. Under the strictest standard, 4.4% of security rules had a matching built-in control, with a 95% confidence interval of 2.6 to 6.7% ([arXiv:2608.23550v1](https://arxiv.org/abs/2608.23550v1)).
 
 Two conditions bound that number, and both cut against the alarming reading. Hooks sit outside the paper's control set by construction. A rule that does map to a deny entry is still not a boundary. Treat the finding as a prompt to sort your rules, not as a score on your file.

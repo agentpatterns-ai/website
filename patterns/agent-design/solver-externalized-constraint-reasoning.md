@@ -19,6 +19,8 @@ maturity: emerging
 
 > Have the agent emit a formal encoding for z3, python-sat, or OR-Tools instead of reasoning through constraints in prose — then verify the solver's output.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/solver-externalized-constraint-reasoning/ · CC BY 4.0
+
 Solver-externalized constraint reasoning is a three-step pattern: the agent translates a multi-constraint problem into a formal encoding (MaxSAT, SMT, or CP), an exact off-the-shelf solver returns an optimum, and an independent check confirms the result satisfies the original intent. It extends the Program-of-Thought line, "let the model write code, not reason in prose", to constraint satisfaction ([Wolfe — Program-Aided Language Models](https://cameronrwolfe.substack.com/p/program-aided-language-models)).
 
 ## When this pattern applies

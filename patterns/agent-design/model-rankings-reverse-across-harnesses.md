@@ -20,6 +20,8 @@ maturity: emerging
 
 > Swap the harness and the better model can become the worse one, so benchmark the configuration you will ship rather than the model alone.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/model-rankings-reverse-across-harnesses/ · CC BY 4.0
+
 Measure the pairing when the harness is still yours to change. How much the harness matters depends on the model. The same study moved Claude Opus 5 by about 11 points on the general-terminal and professional-workflow collections and 27 on Terminal-Bench 4. It moved DeepSeek V4 Pro less on Terminal-Bench 4 than on either of the others. Two other studies measured smaller harness effects again.
 
 A campaign of 66 configurations put four configurable harnesses (OpenHands, DeepSeek Harness, PI, openJiuwen) against five models on three benchmarks, plus the native Codex-GPT and Claude Code-Claude pairings. Its headline result is a reversal: "Model rankings reverse across harnesses". The recommendation follows from it: "A more natural practice is to select the model and harness for the benchmark and task at hand, and to evaluate each runtime support within that configuration" ([Li et al., arXiv:2610.00917v1](https://arxiv.org/abs/2610.00917v1)).

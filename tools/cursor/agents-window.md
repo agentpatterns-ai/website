@@ -18,6 +18,8 @@ status: current
 
 > Run multiple agents simultaneously across isolated environments from a single control surface.
 
+Canonical web edition: https://agentpatterns.ai/tools/cursor/agents-window/ · CC BY 4.0
+
 Cursor 3, released April 2, 2026, introduced the Agents Window as the central multi-agent interface. The window runs agents in parallel across local workspaces, cloud environments, git worktrees, and remote SSH. You open it with `Cmd+Shift+P → Agents Window` ([Cursor changelog 3.0](https://cursor.com/changelog/3-0); [Cursor 3 announcement](https://cursor.com/blog/cursor-3)). Agent Tabs inside the window let you view multiple chats side-by-side or in a grid.
 
 ## /worktree command

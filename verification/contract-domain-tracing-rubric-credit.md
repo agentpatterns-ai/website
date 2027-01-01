@@ -19,6 +19,8 @@ maturity: emerging
 
 > Every decision in the rubric's safety and boundary domain took full credit. A containment guard inside it accepts the parent directory.
 
+Canonical web edition: https://agentpatterns.ai/verification/contract-domain-tracing-rubric-credit/ · CC BY 4.0
+
 Contract-domain tracing labels each rubric criterion with the version-contract requirement it claims to check, then tests that requirement instead of reading the score built from it. Liu and colleagues traced a shipped plugin-upgrade skill across 64 archived reports and 328 criterion decisions. The defect they found sat in a domain the original judge had scored at full credit in both arms ([Liu et al., 2026, §5.2](https://arxiv.org/abs/2609.30120v1)).
 
 ## When tracing earns its cost

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Store and retrieve memory at the granularity of individual reasoning stages — not whole task sessions — to prevent misguided retrieval when tasks share surface similarity but require distinct reasoning at specific steps.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/subtask-level-memory/ · CC BY 4.0
+
 ## The granularity mismatch problem
 
 Instance-level memory stores a whole episode as one unit. Retrieval returns the full episode when a new task resembles it — useful when reasoning matches throughout, harmful when only one stage overlaps.

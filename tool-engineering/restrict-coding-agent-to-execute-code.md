@@ -17,6 +17,8 @@ maturity: emerging
 
 > Restricting a coding agent to one execute_code tool matches a bash surface on solve rate and often costs less — except for edit-heavy modification work.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/restrict-coding-agent-to-execute-code/ · CC BY 4.0
+
 Modern coding agents expose several tool surfaces at once: native file primitives (Read, Edit, Write), a bash shell, and an MCP `execute_code` sandbox. A crossed ablation across two regimes and two agents found that the surface you pick changes the path and the cost of a run, not whether it succeeds — pass rates differ by under three percentage points across every configuration, none significantly ([Yang et al., 2026](https://arxiv.org/abs/2607.10569)). So the decision is a cost and regime question, not a capability sacrifice.
 
 ## When narrowing to execute_code pays off

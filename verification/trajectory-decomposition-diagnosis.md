@@ -21,6 +21,8 @@ maturity: emerging
 
 > Decompose an agent's trajectory into search, read, and edit stages, scoring each independently to diagnose where a failing run went wrong.
 
+Canonical web edition: https://agentpatterns.ai/verification/trajectory-decomposition-diagnosis/ · CC BY 4.0
+
 ## The problem with binary outcomes
 
 [pass@k metrics](pass-at-k-metrics.md) tell you whether an agent solved a problem. [Outcome grading](grade-agent-outcomes.md) tells you whether the final state is correct. Neither tells you where the agent went wrong when it fails.

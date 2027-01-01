@@ -17,6 +17,8 @@ maturity: emerging
 
 > What this instruction changes is when the agent returns control, so the measured gain belongs to the agent and its resuming loop together.
 
+Canonical web edition: https://agentpatterns.ai/instructions/stop-and-report-instruction/ · CC BY 4.0
+
 Three conditions decide whether this instruction earns its place. Something must re-invoke the agent after it returns. The run must have room for more tokens. And the effect has to be measured on your own tasks, because the study that measured it found a gain on two benchmarks and none on a third.
 
 The change is a single line in the text a harness sends at the start of a run and again on every continuation. One study ran a Codex-based agent in two variants differing only in that line, deployed unchanged across three benchmarks, on GPT-5.5 at high and xhigh reasoning effort and GPT-5.6-sol at xhigh and max ([Rodionov, 2026](https://arxiv.org/abs/2610.22289v1)). The baseline reads "Continue working until you have completed your task." The replacement reads:

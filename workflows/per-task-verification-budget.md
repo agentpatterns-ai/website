@@ -21,6 +21,8 @@ status: current
 
 > A fixed 30-to-60-second human review budget per agent task is a sizing rule: work that takes longer to verify stays outside the batch.
 
+Canonical web edition: https://agentpatterns.ai/workflows/per-task-verification-budget/ · CC BY 4.0
+
 Eivind Kjosbakken runs one daily Claude Code session against a ticket queue, and names the volume at which one session per task stops working: "you start having problems once you receive 50 to 100 tasks per day, where you obviously don't want to spin up that many separate coding sessions". His rule for human review is a number: "I find that in most cases, it's worth just spending 30 seconds to 1 minute verifying the work for one task" ([Kjosbakken, Towards Data Science, 2026](https://towardsdatascience.com/how-to-effectively-solve-100-tasks-with-claude-code/)). As a review technique that says almost nothing. As an admission rule it says something exact. A task that cannot be checked inside a minute leaves the batch for its own thread.
 
 ## Why set a fixed verification budget

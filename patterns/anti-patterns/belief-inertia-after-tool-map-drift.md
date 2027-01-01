@@ -21,6 +21,8 @@ maturity: emerging
 
 > Belief inertia is an agent re-calling tools it has already seen invalidated, or brute-forcing the space, instead of deducing from its own map.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/belief-inertia-after-tool-map-drift/ · CC BY 4.0
+
 Belief inertia is the failure to retire an invalidated tool mapping. The agent discovered how a tool behaves, recorded it correctly, then kept executing that discarded hypothesis after the tool surface changed underneath it. The same failure has a second form: abandoning the recorded map and re-probing everything rather than reasoning about what changed.
 
 ## Where this applies

@@ -16,6 +16,8 @@ maturity: emerging
 
 > Agents produce better output in codebases with strong types, comprehensive tests, consistent patterns, and documented decisions — the same qualities that improve code for humans.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/codebase-readiness/ · CC BY 4.0
+
 ## Agent-hostile versus agent-friendly
 
 Agents do not work from requirements. They pattern-match against existing code. A codebase with weak types, no tests, inconsistent patterns, and undocumented decisions gives agents nothing to match against, so they invent. [Laying the architectural foundation first](../../workflows/architectural-foundation-first.md) is meant to close that gap.

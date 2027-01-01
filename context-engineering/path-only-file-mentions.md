@@ -18,6 +18,8 @@ maturity: emerging
 
 > Handing Claude the path of an `@` file mention instead of the file's contents defers the load to the agent's own read decision.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/path-only-file-mentions/ · CC BY 4.0
+
 Consider switching expansion off when large mentioned files crowd later evidence out of a long session. First check whether you can detect missed reads in the output. Leave expansion on if you cannot. A mention is a human saying a file matters, and the flag converts that certainty into a decision the agent can get wrong.
 
 Claude Code 2.1.299 added the control ([Claude Code changelog, October 14, 2026](https://code.claude.com/docs/en/changelog#2-1-299)). Setting `CLAUDE_CODE_DISABLE_FILE_MENTIONS` to `1` stops the harness "from expanding `@` mentions of files and directories. Claude instead gets the mentioned paths with a note to read them using its file tools" ([Claude Code environment variables](https://code.claude.com/docs/en/env-vars)). Two constraints come with it. The variable is "Ignored in project and local settings", so a repository cannot turn it on for contributors, and it "Requires Claude Code v2.1.299 or later".

@@ -19,6 +19,8 @@ maturity: emerging
 
 > At a fixed slot budget, the retriever configuration that maximizes file recall@k can lower issue resolution — A/B the task, not the flag's own metric.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/recall-trap-retriever-tuning/ · CC BY 4.0
+
 The recall trap is the failure to notice that raising retrieval recall@k under a fixed slot budget can lower the downstream task the retrieval feeds. A controlled SWE-bench Verified study toggles one production flag — one-chunk-per-file deduplication — on an otherwise identical retriever, generator, and 12-slot pack. Deduplication is the higher-recall arm (gold file present in 0.878 of served packs against 0.806), yet turning it off raises the single-shot resolve rate on gpt-5.6-sol from 39.2% to 46.8% (n=500, McNemar exact p=0.0003), and a pre-registered open-weights replication on Qwen3.6-27B carries +3.6pp (n=499, p=0.0133) ([Adkins & Trapaidze, 2026, /abs/2608.14838v1](https://arxiv.org/abs/2608.14838v1)).
 
 ## When this applies

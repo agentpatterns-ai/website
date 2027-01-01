@@ -15,6 +15,8 @@ maturity: established
 
 > A token preservation instruction creates a competing objective the agent resolves by doing less work, not by completing the task better.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/token-preservation-backfire/ · CC BY 4.0
+
 Learn it hands-on with the [guided Token Preservation Backfire lesson and quizzes](https://learn.agentpatterns.ai/anti-patterns/token-preservation-backfire/).
 
 ## The pattern
@@ -96,6 +98,7 @@ Make constraints mechanical. Anthropic recommends requiring absolute filepaths r
 
 - [Instruction Polarity: Positive Rules Over Negative](../../instructions/instruction-polarity.md)
 - [Instruction Compliance Ceiling](../../instructions/instruction-compliance-ceiling.md)
+- [LLM Laziness Deficit Fallacy](../../fallacies/llm-laziness-deficit-fallacy.md)
 - [Distractor Interference](distractor-interference.md)
 - [Objective Drift](objective-drift.md)
 - [Pre-Completion Checklists](../../verification/pre-completion-checklists.md)

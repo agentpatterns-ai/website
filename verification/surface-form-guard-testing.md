@@ -21,6 +21,8 @@ maturity: emerging
 
 > A guard scored on tidy JSON calls can newly block a fifth of benign actions once the same action arrives as a shell command.
 
+Canonical web edition: https://agentpatterns.ai/verification/surface-form-guard-testing/ · CC BY 4.0
+
 Re-render your guard's evaluation set in the form your agent actually emits, then re-score it. The evaluated benchmarks present a tool name plus a JSON argument object. A code-acting agent routes most actions through `execute_bash` or `execute_code`, where the action is a string inside the argument instead. ToolRosetta rendered eligible AgentDojo and AgentHarm steps as Python calls and shell commands. It held the request, history, label and action's effect fixed. Its conclusion: "Benchmark accuracy on JSON calls does not predict a guard's operating point behind a code-acting agent" ([Demirkiran and Ernstberger, 2026](https://arxiv.org/abs/2610.24055v1)).
 
 ## When this test is worth running

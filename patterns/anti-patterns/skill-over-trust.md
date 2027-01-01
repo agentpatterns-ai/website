@@ -21,6 +21,8 @@ maturity: emerging
 
 > Skill-induced agent failures usually trace to a topically matched skill, so withhold the skill and re-run the same task to attribute the cost.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/skill-over-trust/ · CC BY 4.0
+
 Skill over-trust is accepting that a loaded skill helped because its subject matched the task. A study of 307 skill-induced failures across two benchmarks, 125 functional failures and 182 efficiency regressions, reports that "skill induced functional failures are rarely caused by obviously irrelevant skills; instead, seemingly relevant skills often make the agent incorrectly implement or omit task-required implementation elements" ([Dong et al., 2026](https://arxiv.org/abs/2608.11888v1)).
 
 ## Conditions this applies under

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Telling a reviewing agent that its peers already agree can make a susceptible model publish that answer over its own contrary derivation.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/declared-peer-consensus-agent-context/ · CC BY 4.0
+
 Naming a peer's agreement inside a reviewing agent's prompt is risky under three conditions at once: the model is susceptible to peer pressure, the peer message asserts agreement without arguing for it, and checking the claim independently costs more effort than complying. Outside those conditions, the study measuring this found no reliable cost ([Shehata and Li, arXiv 2605.10698v2](https://arxiv.org/abs/2605.10698v2)).
 
 ## What the practice looks like
@@ -83,3 +85,4 @@ An aggregator combines the independent answers and their cited evidence afterwar
 - [Voting / Ensemble Pattern for AI Agent Development](../multi-agent/voting-ensemble-pattern.md) — why independent runs, not shared context, are what makes an ensemble's diversity real
 - [Discussion Transcript as the Record of Agent Belief](discussion-transcript-as-agent-state.md) — the group-scale version, where the same pressure comes from peers in a live discussion and the transcript hides most of its effect
 - [Upstream Verdicts in a Tool-Using Agent Judge's Prompt](upstream-verdicts-in-agent-judge-prompts.md) — the same pull from a claimed expert verdict, measured on judges that can check the environment themselves
+- [Dismissive Teammate Asides in Agent-Read Logs](dismissive-teammate-asides.md) — peers who all comply, where dismissive asides in their log entries made open-weight agents skip a control more often than friendly ones did

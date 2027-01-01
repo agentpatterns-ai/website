@@ -20,6 +20,8 @@ maturity: emerging
 
 > A scheduled GitHub Actions agent that reads CLAUDE.md and all `@path`-referenced instruction files, verifies each factual claim against the live codebase, and opens a correction PR — keeping instruction files accurate as the project evolves.
 
+Canonical web edition: https://agentpatterns.ai/workflows/instruction-file-fact-checker/ · CC BY 4.0
+
 ## The problem
 
 Instruction files are written at a point in time. The codebase changes continuously. File paths move, command names change, deprecated patterns propagate, new conventions emerge. The agent following CLAUDE.md silently degrades as the gap between "what the file says" and "what the project actually is" widens.

@@ -17,6 +17,8 @@ status: current
 
 > Ephemeral, isolated agents that execute focused tasks and return results to the parent.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/sub-agents/ · CC BY 4.0
+
 Learn it hands-on with the [Sub-Agents & Orchestration](https://learn.agentpatterns.ai/harness-engineering/sub-agents-and-orchestration/) guided lesson, which includes quizzes.
 
 ## How they work

@@ -18,6 +18,8 @@ maturity: established
 
 > Seed breadcrumbs — files, comments, and markers — that agents discover during exploration and use to shape their behavior.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/seeding-agent-context/ · CC BY 4.0
+
 !!! note "Also known as"
     Providing Context to Agents, Context Priming, Breadcrumbs in Code. Seeding embeds contextual hints directly in the codebase for agents to discover during exploration. For the general technique of loading relevant context before a task, see [Context Priming](context-priming.md).
 

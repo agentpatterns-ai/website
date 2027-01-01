@@ -18,6 +18,8 @@ maturity: established
 
 > Inject mandatory confirmation checkpoints before irreversible or high-stakes actions so humans can catch injection-driven misbehavior before it causes real harm.
 
+Canonical web edition: https://agentpatterns.ai/security/human-in-the-loop-confirmation-gates/ · CC BY 4.0
+
 !!! info "Also known as"
     Confirmation Gates, Human-in-the-Loop Approval Gates. For the broader pattern on where and how to place human oversight in agent pipelines, see [Human-in-the-Loop Placement](../workflows/human-in-the-loop.md).
 

@@ -18,6 +18,8 @@ maturity: emerging
 
 > The producer answers each reviewer finding with one verdict: fix, contest with readable evidence, escalate to the human, or decline a nit.
 
+Canonical web edition: https://agentpatterns.ai/code-review/resolving-reviewer-findings/ · CC BY 4.0
+
 A reviewer finding needs a reply from the agent that wrote the work. In the [critic agent pattern](../patterns/agent-design/critic-agent-plan-review.md), the critic approves or rejects, and a rejected plan goes back for revision. The [Elephant-Goldfish Model](../patterns/multi-agent/elephant-goldfish-design-review.md) (EGM) gives its drafting agent four verdicts and five rules. The EGM resolve skill tells the agent to "Give each finding exactly one category" ([egm-resolve](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/skills/egm-resolve/SKILL.md#L54-L67)).
 
 ## The four verdicts

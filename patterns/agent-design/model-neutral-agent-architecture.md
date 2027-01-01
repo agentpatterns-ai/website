@@ -19,6 +19,8 @@ maturity: adopted
 
 > A model-neutral agent architecture pays back faster than cloud neutrality when frontier capability churns quarterly and portable evals gate every swap.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/model-neutral-agent-architecture/ · CC BY 4.0
+
 A model-neutral agent architecture treats the backing model as a swappable component behind a provider-agnostic harness — prompt schemas, tool schemas, middleware, and evals belong to the team; the model is configuration. Cloud neutrality stopped at the contract, but "agent neutrality has to follow the request" because labs are "leapfrogging each other every quarter, often every month" while application teams move clouds "maybe once every few years" ([LangChain, June 2026](https://blog.langchain.com/model-neutrality)).
 
 The bet is conditional. It pairs with [The Agent Stack Bet](agent-stack-bets.md) (platform-layer bets), [Per-Model Harness Tuning](per-model-harness-tuning.md) (the spatial mechanic that keeps neutrality from collapsing to the LCD), and [Managed vs Self-Hosted Harness](managed-vs-self-hosted-harness.md) (the deployment decision that determines whether the harness surface exists at all).

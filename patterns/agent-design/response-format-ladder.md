@@ -17,6 +17,8 @@ maturity: emerging
 
 > A response format ladder picks Markdown, a prebuilt card, composed components or HTML for each request, by what the reader needs and will wait for.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/response-format-ladder/ · CC BY 4.0
+
 The ladder applies when your product renders model replies and you control the renderer. Markdown is the base format. Go higher when the reader needs to interact or compare across several dimensions, or can wait for a richer answer. The composed rung also needs a runtime that you build or adopt.
 
 ## The four formats

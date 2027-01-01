@@ -19,6 +19,8 @@ maturity: established
 
 > Force agent conversations into public channels so the team learns from every transcript: high-yield given psychological safety and a sensitive-data-free scope, a surveillance trap otherwise.
 
+Canonical web edition: https://agentpatterns.ai/workflows/public-channel-agent-work/ · CC BY 4.0
+
 ## The mechanism
 
 Default-private agent interactions — IDE chat, terminal sessions, agent DMs — concentrate learning on the prompter. The transcript is thrown away when the session closes. No one else watches a senior engineer scope a request, react to a failed plan, or refine a skill. Knowledge of how to prompt this particular agent against this particular codebase stays tacit.

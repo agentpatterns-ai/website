@@ -17,6 +17,8 @@ maturity: emerging
 
 > Three managed-settings levers — `pluginSuggestionMarketplaces` allowlist, marketplace `relevance` declaration, `defaultEnabled: false` — pin only directory-relevant plugins in the `/plugin` Discover tab.
 
+Canonical web edition: https://agentpatterns.ai/standards/directory-aware-plugin-suggestions/ · CC BY 4.0
+
 The pattern earns its place once an internal marketplace exceeds roughly ten plugins. Below that, the Discover tab is short enough to scan and a relevance pin adds an unobservable ranking step without reducing real noise. Above it, every session pays attention tax to a Discover list of plugins it will never use.
 
 ## The three-lever gate

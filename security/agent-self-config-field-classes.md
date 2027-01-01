@@ -19,6 +19,8 @@ maturity: emerging
 
 > A containment floor refuses config writes by field, so the request's wording cannot reach a limit the agent may not move.
 
+Canonical web edition: https://agentpatterns.ai/security/agent-self-config-field-classes/ · CC BY 4.0
+
 The rule has one shape and two conditions. Sort every field of an agent's own configuration by whether changing it grants an ability or moves a limit. Let the agent write the first class, and refuse the second inside the tool that performs the write. The conditions decide whether that buys you anything. The configuration tool must be the only path from the agent to that file, and somebody has to keep the classification in step with the schema by hand. Hossain and Mahmud call the refusal a containment floor and measure it in a deployed runtime ([arXiv:2610.06274v1](https://arxiv.org/abs/2610.06274v1)). Both conditions come from their own account of where it fails.
 
 ## Three classes of field

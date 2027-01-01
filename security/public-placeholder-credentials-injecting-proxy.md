@@ -18,6 +18,8 @@ maturity: emerging
 
 > A fixed, public placeholder in the sandbox lets the proxy inject the real credential and reject any request carrying that placeholder out of place.
 
+Canonical web edition: https://agentpatterns.ai/security/public-placeholder-credentials-injecting-proxy/ · CC BY 4.0
+
 Three conditions have to hold before this pattern is available to you. The proxy must terminate TLS, because injection and inspection both need plaintext. It must be able to parse each protocol it carries, since the injection point differs per protocol. And you must accept that it defends against credential disclosure only: the generated code still runs with the user's authority.
 
 Where those hold, Vercel's v0 runs the design in production against Snowflake. Generated code gets "a fixed, public, 72-byte string that grants no access" written where the token would go, so standard Snowflake SDK and CLI flows work unchanged ([Vercel, 2026-08-20](https://vercel.com/blog/how-v0-authenticates-to-snowflake-without-exposing-the-users-oauth-token)).

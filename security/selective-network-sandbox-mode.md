@@ -17,6 +17,8 @@ maturity: established
 
 > Keeping filesystem isolation while lifting network restrictions trades away the egress half of [dual-boundary sandboxing](dual-boundary-sandboxing.md) — safe only when egress is enforced below the harness.
 
+Canonical web edition: https://agentpatterns.ai/security/selective-network-sandbox-mode/ · CC BY 4.0
+
 Related lesson: [The URL Is the Leak](https://learn.agentpatterns.ai/security/the-url-is-the-leak/) — this concept features in a hands-on lesson with quizzes.
 
 ## The two-axis model

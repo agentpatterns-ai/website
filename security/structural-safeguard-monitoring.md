@@ -19,6 +19,8 @@ maturity: emerging
 
 > Diff the control- and data-flow graph of an agent's code change to catch safeguard-weakening that passes every task-success check.
 
+Canonical web edition: https://agentpatterns.ai/security/structural-safeguard-monitoring/ · CC BY 4.0
+
 Structural safeguard monitoring inspects the code an agent produces, not the agent's reasoning, to catch a change that completes its task while quietly degrading security. A coding agent can broaden a permission, remove a deny rule, or turn off logging inside a diff that deploys cleanly and passes every functional test ([arXiv:2607.14570](https://arxiv.org/abs/2607.14570)). Task-success checks never look at whether security posture regressed, so this "sabotage-under-success" slips through. A structural monitor compares the graph of the changed code against its baseline and flags the regression directly.
 
 ## The failure mode it catches

@@ -20,6 +20,8 @@ status: current
 
 > Mention-shaped placeholders can name real GitHub users; writing a role as a mention can notify someone the agent never intended to contact.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/mention-shaped-placeholders-as-inert-text/ · CC BY 4.0
+
 Whether a mention-shaped token is inert depends on the destination field, not on what the agent meant by it. GitHub resolves `@` plus a username in a comment, issue, or pull-request body and notifies the owner, subject to repository read access and, for organization-owned repositories, organization membership ([GitHub Docs](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)). Slack uses different automatic-parsing controls for top-level text and layout blocks; automatic user-mention parsing is deprecated ([Slack formatting](https://docs.slack.dev/messaging/formatting-message-text)). Jira Cloud ADF identifies a mention through an account ID or collection name ([Atlassian mention node](https://developer.atlassian.com/cloud/jira/platform/apis/document/nodes/mention/)). The rule an agent needs is therefore per-destination, and a blanket ban on the character is the wrong shape.
 
 ## The pattern

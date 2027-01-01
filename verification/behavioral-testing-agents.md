@@ -15,6 +15,8 @@ maturity: established
 
 > Agent outputs are non-deterministic. Test decision quality and end-state, not exact execution paths, and define acceptable behavioral variance as a product decision.
 
+Canonical web edition: https://agentpatterns.ai/verification/behavioral-testing-agents/ · CC BY 4.0
+
 Learn it hands-on with [Testing What It Decides](https://learn.agentpatterns.ai/verification/testing-what-it-decides/), a guided lesson with quizzes.
 
 ## Why traditional testing breaks down

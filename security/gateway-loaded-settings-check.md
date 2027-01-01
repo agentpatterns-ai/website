@@ -18,6 +18,8 @@ applies_to: "claude-code@2.x"
 
 > `require_loaded_settings` makes the Claude apps gateway refuse requests from people whose Claude Code has not loaded organization settings.
 
+Canonical web edition: https://agentpatterns.ai/security/gateway-loaded-settings-check/ · CC BY 4.0
+
 The Claude apps gateway is a self-hosted service that "sits between your developers' Claude Code clients and your model provider" ([gateway overview](https://code.claude.com/docs/en/claude-apps-gateway)). Claude Code 2.1.340, released December 8, 2026, added the `managed.require_loaded_settings` key to it. The key "refuses requests from people whose Claude Code hasn't loaded your organization's settings" ([changelog](https://code.claude.com/docs/en/changelog#2-1-340)).
 
 Use it to stop requests from gateway users who run without your settings, once you have tried it against the clients you support. Do not count it as a security boundary. That is this page's judgment, since the one description this page found does not say how the gateway decides that settings are loaded.

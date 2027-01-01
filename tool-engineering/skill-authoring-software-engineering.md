@@ -20,6 +20,8 @@ maturity: emerging
 
 > Software-engineering discipline improves skill authoring where selection reliability is the constraint — single responsibility and interface separation transfer, token economy does not.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-authoring-software-engineering/ · CC BY 4.0
+
 Treating a skill as a software artifact means applying single responsibility, separation of interface from implementation, low coupling, and economy in a shared token budget, with behavioral evaluation standing in for deterministic tests ([Destefanis, 2026](https://arxiv.org/abs/2607.25032)). The framing is argued, not measured — the paper presents no experiments — so the useful question is which of its principles have an independent evidence channel and which do not.
 
 ## When the framing pays

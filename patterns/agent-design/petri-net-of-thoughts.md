@@ -17,6 +17,8 @@ maturity: emerging
 
 > Derive reasoning structure from process evidence — Petri net places define states, transitions define decisions, and token replay drives each prompt step with accumulated context.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/petri-net-of-thoughts/ · CC BY 4.0
+
 ## The technique
 
 Standard structured prompting (CoT, ToT, [GoT](graph-of-thoughts.md)) relies on the developer to decompose reasoning steps by hand. Petri Net of Thoughts (PNoT) inverts this. The structure comes from a formally discovered or expert-defined process model, not hand-built intuition.

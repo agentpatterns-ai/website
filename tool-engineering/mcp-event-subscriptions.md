@@ -18,6 +18,8 @@ maturity: emerging
 
 > An MCP event subscription lets a server's event start Claude working in your open session, with your current permissions.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-event-subscriptions/ · CC BY 4.0
+
 Claude Code can [subscribe to events from an MCP server](https://code.claude.com/docs/en/mcp#mcp-events), such as a finished build, and start working when one arrives. The feature is in public beta and "may change". The [changelog for 2.1.349](https://code.claude.com/docs/en/changelog#2-1-349) lists it as an opt-in beta on Pro, Max and Ultra. Use it when you trust the server and can keep the session open.
 
 ## Conditions

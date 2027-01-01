@@ -19,6 +19,8 @@ maturity: established
 
 > An auto-fetching renderer downstream of an agent's authoring tool acts as deferred egress — closing the lethal trifecta without a network grant.
 
+Canonical web edition: https://agentpatterns.ai/security/agent-authored-message-rendered-image-exfiltration/ · CC BY 4.0
+
 An agent without a network tool is not a closed-egress agent. If it can author messages on a surface whose renderer auto-fetches external resources, the renderer performs egress on the user's behalf. The lethal trifecta closes through composition, not a single tool grant.
 
 ## The composite-egress mechanism

@@ -19,6 +19,8 @@ maturity: established
 
 > Mixing unrelated tasks in a single Claude Code session fills the context window with irrelevant history and degrades output quality.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/session-partitioning/ · CC BY 4.0
+
 Learn it hands-on with [The Kitchen Sink Session guided lesson](https://learn.agentpatterns.ai/anti-patterns/the-kitchen-sink-session/), which includes quizzes.
 
 ## The problem

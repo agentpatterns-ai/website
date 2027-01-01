@@ -14,6 +14,8 @@ maturity: emerging
 
 > Ground the spec-conformance oracle in real execution traces — judge `(input, output)` pairs against the spec, not the code itself.
 
+Canonical web edition: https://agentpatterns.ai/verification/spec-derived-execution-correctness-judging/ · CC BY 4.0
+
 Spec-derived execution judging is a post-hoc correctness oracle for code that already exists. The judge derives test inputs from the natural-language spec via category partitioning, executes them against the candidate, and scores each `(input, output)` pair against the spec; per-input scores aggregate into a code-level verdict ([Tambon & Papadakis, 2026](https://arxiv.org/abs/2605.29822)). It swaps the model's hardest task — simulating dynamic behavior from static code — for its easiest: paraphrase-and-compare against a description.
 
 ## When to reach for it

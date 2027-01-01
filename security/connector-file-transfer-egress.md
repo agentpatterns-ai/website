@@ -18,6 +18,8 @@ maturity: emerging
 
 > Claude Code asks before the first file upload from your computer to each connector, and skips Google Drive, Gmail and Microsoft 365.
 
+Canonical web edition: https://agentpatterns.ai/security/connector-file-transfer-egress/ · CC BY 4.0
+
 Treat the prompt as a first-use check on a destination. It appears "before the first file transfer from your computer to each connector other than Google Drive, Gmail, and Microsoft 365, even in auto or `bypassPermissions` mode" ([approve files sent to a connector](https://code.claude.com/docs/en/mcp#approve-files-sent-to-a-connector)). Other files can go without a prompt, as your permission mode and rules allow. The docs say this "includes files sent in later sessions on the same computer, and every upload to Google Drive, Gmail, and Microsoft 365" ([same section](https://code.claude.com/docs/en/mcp#approve-files-sent-to-a-connector)).
 
 ## Where the feature runs

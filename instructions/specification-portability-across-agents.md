@@ -18,6 +18,8 @@ maturity: emerging
 
 > Handing one agent's specification to another changes the generated code, in both directions, so measure the swap against a baseline before you trust it.
 
+Canonical web edition: https://agentpatterns.ai/instructions/specification-portability-across-agents/ · CC BY 4.0
+
 Specification portability is how well a specification written under one agent environment keeps its effect when a different agent implements from it ([Grynets et al., 2026](https://arxiv.org/abs/2608.21208v1)). It is a property you measure per spec and per agent pair, not one you inherit from the fact that both agents read Markdown.
 
 ## What the measured transfers did

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Intervention rate is a segmented diagnostic signal that needs a named unit and event type to mean anything.
 
+Canonical web edition: https://agentpatterns.ai/human/intervention-rate-diagnostic-north-star/ · CC BY 4.0
+
 For interactive work, we propose measuring intervention rate as the share of turns on which a developer interrupts, corrects, or redirects an AI assistant. Publish what counts as a turn before using this definition. It points at prompt quality, code organization, task breakdown, and tool choice. It fails as a target. DORA warns that setting a metric as a goal makes teams more likely to game it ([DORA](https://dora.dev/guides/dora-metrics/)), and no source cited here supplies a rate to aim for. Segment it and name its unit before you diagnose with it.
 
 ## Conditions for a useful reading

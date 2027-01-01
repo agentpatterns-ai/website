@@ -18,6 +18,8 @@ maturity: emerging
 
 > smolvm runs each workload in a hardware-isolated libkrun microVM on macOS, Linux, or Windows, without adding a container daemon to the host.
 
+Canonical web edition: https://agentpatterns.ai/security/smolvm-library-microvm-cross-os-sandbox/ · CC BY 4.0
+
 smolvm is a single-binary microVM runtime that launches each workload in a KVM, Hypervisor.framework, or Windows Hypervisor Platform guest with its own kernel, using [libkrun](https://github.com/containers/libkrun) as an in-process VMM instead of a background daemon ([smolmachines.com](https://smolmachines.com)). The isolation boundary is the same hardware virtualization Firecracker relies on, exposed through per-workload CLI flags for CPU, memory, timeout, storage, mounts, and network. It fits the microVM slot in the [sandbox runtime comparison](sandbox-runtime-comparison.md) when sandbox hosts are not all Linux or the deployment cannot add a container-runtime daemon.
 
 ## When to reach for it

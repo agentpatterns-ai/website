@@ -19,6 +19,8 @@ maturity: emerging
 
 > A file the agent may legitimately write cannot be protected by a rule that decides on the write alone.
 
+Canonical web edition: https://agentpatterns.ai/security/self-state-update-boundary/ · CC BY 4.0
+
 Sort the agent's persistent state by whether the agent has a legitimate reason to write each part, then protect the two halves differently. Parts the agent never updates get kernel-enforced immutability. Parts it does update need a second authorization step that runs on something other than the write, because a deny rule cannot tell the agent's own update from an attacker's.
 
 Self-state is the memory, instruction and configuration files that shape what the agent does next. Chen and colleagues define it by function rather than filename: a file belongs to self-state when changing it can influence the agent's future decisions, tool use, or retained knowledge ([arXiv:2607.17986v2](https://arxiv.org/abs/2607.17986v2)). Once an injected instruction compromises the agent, corrupting those files needs no privilege escalation. The agent already has the write bit. The authors read it as the confused-deputy problem, with the twist that the object the deputy writes is its own future decision context.
@@ -77,5 +79,6 @@ The agent cannot export that variable into its own running process, so the autho
 - [Gate Agent Writes to Executable Config Files as Privileged Actions](gate-agent-writes-to-executable-config.md) — the same write-site gate for project build config that grants code execution.
 - [Enforced Versus Advisory Controls](enforced-versus-advisory-controls.md) — why the boundary has to be evaluated by the runtime rather than stated in the agent's context.
 - [Human-in-the-Loop Confirmation Gates](human-in-the-loop-confirmation-gates.md) — the placement rules that keep an approval step out of the rubber-stamping regime.
+- [Copilot Dreaming](../tools/copilot/copilot-dreaming.md) — which background updates to Copilot memory and instructions you can review
 - [Recall-Before-Send Memory Poisoning Detection](recall-before-send-memory-poisoning-detection.md) — a detection rule for the read side, after a poisoned memory has landed.
 - [Blast Radius Containment](blast-radius-containment.md) — bounding what a compromised agent reaches once a write does get through.

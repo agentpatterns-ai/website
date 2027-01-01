@@ -19,6 +19,8 @@ maturity: emerging
 
 > An approval bound to one file leaves its delegated files unbound, and an agent asked to name them binds different sets from run to run.
 
+Canonical web edition: https://agentpatterns.ai/security/authority-set-binding-approvals/ · CC BY 4.0
+
 An authority-set binding records an approval as the digests of every repository file the approved run is configured to read. The file put in front of the reviewer is one member of that set. Hossen calls that set the authority set of a task, and one path with one digest is sound only when the task reads a single file ([arXiv:2610.15137v1 §4](https://arxiv.org/abs/2610.15137v1)).
 
 ## When the wider binding earns its cost

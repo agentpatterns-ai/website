@@ -19,6 +19,8 @@ maturity: emerging
 
 > A per-call egress confirmation matches an outbound call's arguments against values the harness knows identify the user, then asks before the call goes out.
 
+Canonical web edition: https://agentpatterns.ai/security/per-call-egress-confirmation/ · CC BY 4.0
+
 Claude Code 2.1.317 shipped one on 3 November 2026: "Added a check that asks before a web or shell tool call sends your account email address to the network" ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-317)). A host-only rule leaves the payload unrestricted. Claude Code also supports exact-command rules and wildcard rules; their coverage depends on the pattern ([permission rules](https://code.claude.com/docs/en/permissions#permission-rule-syntax)).
 
 ## Conditions that make it worth the interruption

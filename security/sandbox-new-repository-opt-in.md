@@ -19,6 +19,8 @@ status: current
 
 > On macOS, `sandbox.allowNewRepositories` lets sandboxed commands clone or create a git repository in a new folder, and the docs say it weakens the sandbox.
 
+Canonical web edition: https://agentpatterns.ai/security/sandbox-new-repository-opt-in/ · CC BY 4.0
+
 Claude Code 2.1.346 (December 11, 2026) added the key. The changelog says "with it on, sandboxed commands can clone or create git repositories inside your project" ([changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)). It is off by default. The settings reference lists its scope as user or managed and says "Turning this key on weakens the sandbox" ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-allownewrepositories)). The docs name only macOS.
 
 ## What the setting allows

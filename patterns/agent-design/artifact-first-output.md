@@ -16,6 +16,8 @@ maturity: emerging
 
 > Artifact-first output puts every long deliverable in a named file; the chat reply points to it and yields when a decision is pending.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/artifact-first-output/ · CC BY 4.0
+
 An agent that follows this rule writes drafts, plans, and review reports to files. Its chat reply names the file, adds little else, and stops when the human must decide. The [Elephant-Goldfish Model](../multi-agent/elephant-goldfish-design-review.md) (EGM) design plugin applies the rule in its drafting and review skills. The authors state a reason for the rule, and nothing in the plugin measures its effect.
 
 ## How EGM applies the rule

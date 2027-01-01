@@ -19,6 +19,8 @@ maturity: emerging
 
 > A prefix monitor scores a partial agent trace for failure. Learning that scorer offline cuts LLM-judging cost, but strong ranking need not yield usable alerts.
 
+Canonical web edition: https://agentpatterns.ai/verification/learned-prefix-monitors-agent-traces/ · CC BY 4.0
+
 ## The problem with final-outcome checks
 
 Long agent runs surface failure too late — the intervention window closes before the grader sees the result. The two common alternatives both have costs:

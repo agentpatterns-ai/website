@@ -21,6 +21,8 @@ maturity: emerging
 
 > Individually approved tool calls can breach an episode's authorization policy, and no false-alarm-free per-action guard detects relational purpose violations.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/per-action-approval-as-episode-authorization/ · CC BY 4.0
+
 A per-action guard allows or denies each tool call against current state; the harness treats the approved sequence as an approved episode. Pandey et al. reject that inference: "A guard inspects each tool call in isolation and decides whether it is permitted, and a sequence of approved steps is treated as an approved sequence" ([arXiv 2610.27620v1, §I](https://arxiv.org/abs/2610.27620v1)). They call a witness to the gap a compositional authorization failure.
 
 ## When the purpose limit applies

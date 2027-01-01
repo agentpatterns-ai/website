@@ -20,6 +20,8 @@ maturity: emerging
 
 > Document a legacy C repository's architecture, hand that blueprint to coding agents, then validate by redocumenting the Rust output and diffing against the original.
 
+Canonical web edition: https://agentpatterns.ai/workflows/documentation-guided-legacy-migration/ · CC BY 4.0
+
 File-by-file and function-by-function LLM translators lose architectural intent. They mirror C syntax into unsafe Rust that compiles, passes some tests, and silently violates ownership invariants the original codebase enforced implicitly. The documentation-guided approach inserts a structured intermediate representation — a human-readable architecture document — between the source and the agent that writes the target language.
 
 RustPrint, the system that introduced this pattern, reported 93.26% feature preservation against a 52.52% Claude Code agentic baseline and a 95.17% test pass rate against 79.85%, evaluated on eight real-world C repositories from 11K to 84K LoC ([arXiv:2605.14634](https://arxiv.org/abs/2605.14634v3)).

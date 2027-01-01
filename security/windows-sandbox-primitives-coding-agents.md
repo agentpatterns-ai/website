@@ -14,6 +14,8 @@ maturity: established
 
 > No single Windows primitive sandboxes a coding agent cleanly; the working pattern composes a synthetic SID, write-restricted token, and dedicated principal user, or uses WSL2.
 
+Canonical web edition: https://agentpatterns.ai/security/windows-sandbox-primitives-coding-agents/ · CC BY 4.0
+
 ## The four requirements
 
 OpenAI's [Codex Windows sandbox post](https://openai.com/index/building-codex-windows-sandbox/) (May 2026) lists four conditions a coding-agent sandbox on Windows must satisfy:

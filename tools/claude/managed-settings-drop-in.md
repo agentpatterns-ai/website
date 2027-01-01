@@ -16,6 +16,8 @@ status: current
 
 > Deploy independent policy fragments per team using `managed-settings.d/`, eliminating merge conflicts and centralizing ownership without a single shared file.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/managed-settings-drop-in/ · CC BY 4.0
+
 ## The problem it solves
 
 Enterprise Claude Code deployments typically start with a single `managed-settings.json` owned by one team. As more teams need to add policies — security, platform, product — the file becomes a shared resource with contention. Whoever owns the file must coordinate, review, and deploy each change, which creates a bottleneck.

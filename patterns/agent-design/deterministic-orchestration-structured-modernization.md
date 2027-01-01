@@ -20,6 +20,8 @@ maturity: established
 
 > When a modernization workflow has a stable shape, encode orchestration in code and reserve the LLM for translation: comparable accuracy at 3.5x lower token cost.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/deterministic-orchestration-structured-modernization/ · CC BY 4.0
+
 ## The decision
 
 Two orchestration strategies sit at opposite ends of a control axis:

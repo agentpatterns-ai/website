@@ -19,6 +19,8 @@ maturity: emerging
 
 > Claim-scoped invalidation asks whether one stored claim still holds after a change, rather than whether the change preserved behavior.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/claim-scoped-invalidation/ · CC BY 4.0
+
 Claim-scoped invalidation is how a memory system phrases its staleness question when a commit lands. Instead of classifying the commit once and applying that verdict everywhere it reached, it shows a model one stored claim beside the diff and asks whether that claim holds. [Anand (2026)](https://arxiv.org/abs/2609.25130v1) measures the swap on an execution-grounded benchmark.
 
 ## When it applies

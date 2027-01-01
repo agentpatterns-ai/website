@@ -20,6 +20,8 @@ maturity: emerging
 
 > Carry agent state across iterations through a state-read tool instead of replaying the full transcript each turn — converts O(n²) loop token cost to O(n).
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/stateful-iteration-state-carry/ · CC BY 4.0
+
 Learn it hands-on: [Remember, Don't Re-Read](https://learn.agentpatterns.ai/context-engineering/remember-dont-re-read/) — guided lesson with quizzes.
 
 ## When this pattern applies

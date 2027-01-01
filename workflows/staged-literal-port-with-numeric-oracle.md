@@ -21,6 +21,8 @@ maturity: emerging
 
 > Stage an LLM port one axis at a time, ban improvements, and gate every stage on a numeric oracle drawn from the prior version.
 
+Canonical web edition: https://agentpatterns.ai/workflows/staged-literal-port-with-numeric-oracle/ · CC BY 4.0
+
 Koldunov et al. ported ~74,000 lines of core FESOM2 Fortran first to C and then to C++/Kokkos using Claude Code on Claude Opus 4.7 in auto-accept mode, with a domain expert directing strategy and reviewing diffs ([arXiv:2606.11356](https://arxiv.org/abs/2606.11356)). Their first attempt silently broke physics — the discipline below is what made the second attempt work. It couples three rules: stage the port so each step changes one axis at a time, require strictly literal translation per stage so any divergence is a port bug by definition, and tie every stage to an oracle that runs the prior version end-to-end.
 
 ## The silent-drift problem

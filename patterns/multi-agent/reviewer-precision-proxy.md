@@ -17,6 +17,8 @@ maturity: emerging
 
 > A precise reviewer stage improves multi-agent outcomes only if the protocol forces its critique into the next candidate — precision is not the binding variable.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/reviewer-precision-proxy/ · CC BY 4.0
+
 Treating a reviewer agent's precision as a proxy for pipeline quality is a mistake. A hierarchical multi-agent pipeline can field a more accurate reviewer and still solve fewer problems than a lower-precision peer-discussion setup, because outcomes depend on whether critique is carried into the next answer — not on how good the critique is. On 4,181 verifier-graded Omni-MATH problems, a planner-executor-reviewer (PER) pipeline whose reviewer scored 0.861 precision reached 85.2% final accuracy, while a broadcast three-peer discussion with a weaker 0.644-precision reviewer reached 89.2% ([Yang et al., 2026](https://arxiv.org/abs/2607.15388v1)).
 
 ## The trap

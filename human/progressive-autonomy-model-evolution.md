@@ -16,6 +16,8 @@ maturity: established
 
 > Treat agent autonomy as a dial you turn up over time based on demonstrated reliability — not a switch you flip on day one.
 
+Canonical web edition: https://agentpatterns.ai/human/progressive-autonomy-model-evolution/ · CC BY 4.0
+
 ## The tension
 
 Restricting autonomy limits productivity. Granting too much risks costly mistakes. Progressive autonomy expands the boundary one stage at a time. Each stage produces evidence that justifies the next. Autonomy is one dial. [Ambition scaling](ambition-scaling.md) (task scope) is the other.

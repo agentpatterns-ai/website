@@ -19,6 +19,8 @@ maturity: emerging
 
 > Connect coding agents to server-indexed code search and symbol navigation over MCP when sparse-checkout monorepos hide callers from local tools.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/server-indexed-code-search-sparse-monorepos/ · CC BY 4.0
+
 Server-indexed code search links an agent in a sparse monorepo checkout to a centralized search and symbol index over Model Context Protocol (MCP) ([Sourcegraph, 2026](https://sourcegraph.com/blog/monorepo-code-search-ai-coding-agents); [Sourcegraph MCP Server docs](https://sourcegraph.com/docs/api/mcp)). The agent queries committed, indexed code across the full repository instead of seeing only its local slice ([Sourcegraph, 2026](https://sourcegraph.com/blog/monorepo-code-search-ai-coding-agents)). Adopt it only once a monorepo outgrows full local checkouts; on modest monorepos, local search or an IDE avoids indexing and hosting overhead ([Sourcegraph, 2026](https://sourcegraph.com/blog/monorepo-code-search-ai-coding-agents)).
 
 ## When the pattern pays off

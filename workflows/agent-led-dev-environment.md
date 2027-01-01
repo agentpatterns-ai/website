@@ -17,6 +17,8 @@ maturity: established
 
 > An agent authors and iterates on its own Dockerfile, gated by a smoke test, with snapshot rollback per attempt and an audit log per change.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-led-dev-environment/ · CC BY 4.0
+
 Agent-led dev-environment iteration is the workflow where the coding agent — not an operator — writes the environment spec (Dockerfile, dependency manifest, build steps), runs a validator against the resulting image, and only promotes the new spec when the validator passes. Failed attempts roll back to the previous working snapshot. Every change lands in a version history with an audit log.
 
 This is the next shape after [operator-authored bootstrapping](agent-environment-bootstrapping.md). Bootstrapping is what an operator does once and freezes; agent-led iteration is what the harness does on every dependency change.

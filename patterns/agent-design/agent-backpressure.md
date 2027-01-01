@@ -14,6 +14,8 @@ maturity: adopted
 
 > Automated tooling — type systems, test suites, linters, CI pipelines — creates feedback loops that agents use to self-correct without human intervention.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-backpressure/ · CC BY 4.0
+
 ## What backpressure means
 
 Backpressure, as defined by the [Latent Patterns glossary](https://latentpatterns.com/glossary), is the automated feedback signal that tells an agent when its output is wrong. The agent runs code, reads the error, fixes the issue, and runs again. No human review required in the loop.

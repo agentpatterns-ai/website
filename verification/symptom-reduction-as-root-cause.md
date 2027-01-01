@@ -21,6 +21,8 @@ status: current
 
 > Agents iterating against a fiducial-point oracle adjust coefficients inside an architecture that cannot represent the target, while the test stays green.
 
+Canonical web edition: https://agentpatterns.ai/verification/symptom-reduction-as-root-cause/ · CC BY 4.0
+
 ## When this applies
 
 This anti-pattern fires under three conditions:

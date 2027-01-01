@@ -17,6 +17,8 @@ maturity: adopted
 
 > A checkpoint primitive that stores only the per-step diff of append-only agent state and writes a full snapshot every K steps — so long-session storage stays O(N) instead of O(N²) and resume latency is bounded by K.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/delta-channels-checkpoint-storage/ · CC BY 4.0
+
 ## The O(N²) checkpoint problem
 
 Long-running agent runtimes write a checkpoint at every super-step so any worker can resume the run from any point. Under the default model, each checkpoint serializes the full value of every state field. Fields like `messages` and `files` are append-only accumulators — they only grow. At step N the runtime writes everything from steps 1 through N, so total bytes across the session sum to roughly N²/2. For a Deep Agents coding session running 200 turns this hits 5.3 GB; a lighter workload still hits ~4 GB at 500 turns ([Runkle, LangChain, 2026-05-12](https://blog.langchain.com/delta-channels-evolving-agent-runtime/)).

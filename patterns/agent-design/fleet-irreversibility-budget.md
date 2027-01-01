@@ -19,6 +19,8 @@ maturity: emerging
 
 > An irreversibility budget denies the effect that would tip a whole fleet past its risk limit, which no per-action gate can see.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/fleet-irreversibility-budget/ · CC BY 4.0
+
 An irreversibility budget is a running balance of residual loss that a runtime keeps per principal and charges before an effect leaves the process. Each effect is priced at the loss left over "after available compensation, recovery, and revocation have been applied". The charge lands on every ledger along the path from the agent to its workflow to the tenant, and the next effect is denied once any of those balances would pass its allocation ([Mohammadi and Bindschaedler, 2026, arXiv:2609.00275v1](https://arxiv.org/abs/2609.00275v1)). Three conditions decide whether it is worth building, and the first rules most fleets out.
 
 ## When this applies

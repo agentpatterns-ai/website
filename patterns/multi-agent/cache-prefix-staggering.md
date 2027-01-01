@@ -17,6 +17,8 @@ maturity: emerging
 
 > When the shared prefix is cacheable, delaying later siblings until the first response begins can turn N cache writes into one write plus N-1 reads.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/cache-prefix-staggering/ · CC BY 4.0
+
 A provider writes a prompt-cache entry only while serving a request. Simultaneous siblings have no entry to read, so each prefills and pays for the shared prefix. Anthropic states the constraint directly: "For concurrent requests, note that a cache entry only becomes available after the first response begins. If you need cache hits for parallel requests, wait for the first response before sending subsequent requests" ([Prompt caching, Claude Platform Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 
 ## When prompt-cache staggering pays

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Say what you think the system does and ask the agent to correct you. The answer counts only when the agent can look it up.
 
+Canonical web edition: https://agentpatterns.ai/human/stated-understanding-checks/ · CC BY 4.0
+
 A stated-understanding check is a turn where the developer writes out their model of how some part of the system works and asks the coding agent to confirm or correct it, before requesting any edit. Eivind Kjosbakken describes the form as "is my understanding correct: \<present understanding\>" and reports running it 10 to 20 times a day ([Kjosbakken, Towards Data Science](https://towardsdatascience.com/how-to-effectively-align-your-intents-with-claude-code/)). It catches intent drift at the point where correcting it costs a sentence, instead of at review, where it costs a diff.
 
 The check is not reliable by default. An agent asked to rule on a claim it cannot look up will tend to agree with you instead, which is the [yes-man](../patterns/anti-patterns/yes-man-agent.md) failure applied to your own assumptions.

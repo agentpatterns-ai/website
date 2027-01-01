@@ -19,6 +19,8 @@ maturity: emerging
 
 > Tag every value with a sink-specific capability budget and intersect budgets through composition — authority can only shrink, closing permission laundering.
 
+Canonical web edition: https://agentpatterns.ai/security/monotonic-capability-attenuation/ · CC BY 4.0
+
 ## When this recommendation applies
 
 The pattern adds real security only when all these conditions hold ([Jiang et al., 2026](https://arxiv.org/abs/2605.26542)):

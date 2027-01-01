@@ -13,6 +13,8 @@ maturity: emerging
 
 > Commands define what to do; agents define who does it — separating orchestration from expertise lets you change either without touching the other.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agents-vs-commands/ · CC BY 4.0
+
 Learn this hands-on with the [Commands vs Agents lesson](https://learn.agentpatterns.ai/harness-engineering/commands-vs-agents/) — a guided lesson with quizzes.
 
 ## The split

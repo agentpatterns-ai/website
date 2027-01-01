@@ -20,6 +20,8 @@ maturity: emerging
 
 > A density-normalized quality metric falls when AI adoption inflates the denominator faster than smells grow — the ratio reports code growth, not improvement.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/density-normalized-quality-metric/ · CC BY 4.0
+
 Density-normalized quality metrics — architectural smells per KLOC, warnings per file, complexity per method — appear to fall after a team adopts AI coding assistants. Platform teams cite the drop as evidence the tools improve code. A 151-repo causal study of Java codebases found the apparent improvement is arithmetic: smell counts stay flat (+1.1%, p = 0.82) while lines of code grow +12.8% (p = 0.003), mechanically producing the headline −6.7% density figure (p = 0.004) without a single architectural defect being removed ([Larsen & Moghaddam, 2026, *arxiv:2606.13298*](https://arxiv.org/abs/2606.13298v1)).
 
 ## The pattern

@@ -17,6 +17,8 @@ maturity: adopted
 
 > Scale verification effort to match task risk — trivial changes get quick checks, high-risk changes get multi-model adversarial review and human approval gates.
 
+Canonical web edition: https://agentpatterns.ai/verification/risk-based-task-sizing/ · CC BY 4.0
+
 ## The problem
 
 Most agent workflows apply uniform verification: every change runs the same checks, whether it touches a comment or an auth module. Low-risk changes waste cycles. High-risk changes pass with too little scrutiny, because the bar is set for average tasks.

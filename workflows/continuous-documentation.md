@@ -15,6 +15,8 @@ maturity: established
 
 > Continuous documentation runs AI agents on schedule or push to detect documentation-code drift and open reviewable PRs that realign docs as a pipeline.
 
+Canonical web edition: https://agentpatterns.ai/workflows/continuous-documentation/ · CC BY 4.0
+
 ## The drift problem
 
 Continuous documentation keeps code and documentation in sync. AI agents run on schedule or trigger, detect mismatches, and open reviewable PRs with proposed corrections. GitHub's [Continuous AI](continuous-ai-agentic-cicd.md) paradigm lists continuous documentation as one of six agentic workflow categories: "keep READMEs and documentation aligned with code changes" ([GitHub Blog](https://github.blog/ai-and-ml/automate-repository-tasks-with-github-agentic-workflows/)).

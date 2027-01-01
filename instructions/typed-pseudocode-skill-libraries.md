@@ -20,6 +20,8 @@ maturity: emerging
 
 > Converting prose skill files to typed pseudocode pays only when the invocation template ships with the contract; the schema alone tested below prose.
 
+Canonical web edition: https://agentpatterns.ai/instructions/typed-pseudocode-skill-libraries/ · CC BY 4.0
+
 Skill-as-Pseudocode (SaP) converts a markdown skill library into typed pseudocode automatically. Each converted skill carries a type signature plus a concrete action template, and a deterministic verifier decides which conversions to accept. On the ALFWorld unseen split it won 82 of 402 paired games against Graph-of-Skills retrieval's 47, at 22.8% fewer input tokens and 14.5% fewer LLM calls per game ([Li et al., 2026](https://arxiv.org/abs/2605.27955v2)). That came from one library, one benchmark, one model family, and the paper's own ablation shows the type signature is not the half earning it.
 
 ## When conversion pays

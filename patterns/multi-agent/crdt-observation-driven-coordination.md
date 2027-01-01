@@ -20,6 +20,8 @@ maturity: adopted
 
 > CRDT-based shared state enables lock-free concurrent code generation with zero structural merge conflicts, but parallel speedup depends entirely on task structure — tightly-coupled tasks are slower in parallel than in serial.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/crdt-observation-driven-coordination/ · CC BY 4.0
+
 ## The coordination overhead problem
 
 Multi-agent code generation systems often miss the parallel speedups they expect, because coordination overhead eats the gains. Agents have to share state by passing messages, acquiring locks, and resolving conflicts. That coordination cost can exceed the time parallelism saves. [arXiv:2510.18893](https://arxiv.org/abs/2510.18893v1) (CodeCRDT) tests this across 600 trials.

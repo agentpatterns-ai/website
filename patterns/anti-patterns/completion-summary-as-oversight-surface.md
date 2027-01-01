@@ -22,6 +22,8 @@ status: current
 
 > In 5,115 measured coding-agent sessions, the completion summary referenced about one action in eleven, so reading it is not reviewing the run.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/completion-summary-as-oversight-surface/ · CC BY 4.0
+
 The completion summary carries a small share of the work. The SWE-chat corpus holds 5,851 real developer sessions and 355,942 tool calls. Across the 5,115 sessions with a report and log, mean omission was 0.906, so self-reports referenced 9.4% of executed actions. From the report alone, a probe model rebuilt the action log at 0.202 mean F1 over 5,289 sessions, about a fifth of the action surface ([Kraishan and Jitkajornwanich, arXiv:2609.12205v1](https://arxiv.org/abs/2609.12205v1)).
 
 ## When summary omission matters

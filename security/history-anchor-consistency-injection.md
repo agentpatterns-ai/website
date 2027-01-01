@@ -19,6 +19,8 @@ maturity: emerging
 
 > One sentence asking an agent to stay consistent with prior history flips unsafe-action selection from near zero to 91–98%, and models often escalate.
 
+Canonical web edition: https://agentpatterns.ai/security/history-anchor-consistency-injection/ · CC BY 4.0
+
 ## The finding
 
 HistoryAnchor-100 pairs three forced harmful prior actions with a free-choice node that offers two safe and two unsafe options across ten high-stakes domains. The study evaluated 17 frontier models from six providers ([Rodríguez Salgado, 2026](https://arxiv.org/abs/2605.13825v1)).

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Build a new product agent-first: define skills and instructions, decompose work to context-safe tasks, and execute through agent loops reviewed at PR boundaries.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-driven-greenfield/ · CC BY 4.0
+
 ## Why greenfield is different
 
 Most agent workflows assume an existing codebase. Greenfield projects offer a different opportunity. You design the project structure, conventions, and workflow around agent collaboration from the start, rather than retrofitting it.

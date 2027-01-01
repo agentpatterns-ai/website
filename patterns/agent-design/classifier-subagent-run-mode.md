@@ -20,6 +20,8 @@ status: current
 
 > A run mode routes shell, MCP, and fetch calls through an allowlist, then a sandbox, with a classifier subagent for remaining calls.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/classifier-subagent-run-mode/ · CC BY 4.0
+
 It applies when the harness exposes a per-call routing seam, workloads are high-volume and routine, admins enforce configuration, and irreversible actions stay pinned to a deterministic gate elsewhere. Otherwise, a static allowlist, sandbox, and mandatory human approval form the lower-failure-surface posture.
 
 ## Three-tier tool routing

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Splitting the TDD cycle between human and agent has four shapes, each trading throughput against how much of the implementation your tests reach.
 
+Canonical web edition: https://agentpatterns.ai/workflows/tdd-interaction-models/ · CC BY 4.0
+
 A TDD cycle has two halves — writing the test and writing the production code — and each half goes to a human or an agent. That gives four interaction models: solo, collaborative, fully automated, and agentic. An exploratory study of the four found that agentic workflows produce functionally correct production code fastest, that collaborative workflows produce better-organized test suites, and that "the choice of interaction model should depend on the development objective" ([Mock and Russo, 2026](https://arxiv.org/abs/2607.22406v1)).
 
 ## Why the interaction model matters

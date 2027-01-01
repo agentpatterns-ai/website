@@ -14,6 +14,8 @@ maturity: adopted
 
 > A user-chosen cut point compresses earlier turns to a summary while the recent turns stay verbatim — a targeted alternative to whole-session compaction.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/selective-rewind-summarization/ · CC BY 4.0
+
 Selective rewind summarization splits the session at a chosen turn: everything before the cut becomes an AI-generated summary, while the selected message and everything after it stay verbatim. Claude Code exposes it as "Summarize up to here" and its mirror "Summarize from here" in the Rewind menu ([Checkpointing docs](https://code.claude.com/docs/en/checkpointing)), shipping in v2.1.139+ ([Week 20 digest](https://code.claude.com/docs/en/whats-new/2026-w20)). Blanket compaction summarizes the whole window when a threshold trips, often at the wrong moment. Selective summarization lets you pick where to cut — the part the harness cannot infer.
 
 ## Cut at the last verified milestone

@@ -16,6 +16,8 @@ maturity: established
 
 > Skill atrophy is the cumulative loss of a developer's ability to review, debug, and architect code independently, driven by prolonged delegation to AI agents.
 
+Canonical web edition: https://agentpatterns.ai/human/skill-atrophy/ · CC BY 4.0
+
 ## The mechanism: cognitive offloading
 
 Delegating code generation to an AI agent bypasses the effortful practice that builds durable skill. Psychology researchers call this cognitive offloading: handing a task to a tool reduces your mental engagement. Researchers have documented the effect for calculators and GPS navigation, and AI assistants repeat the same pattern at a higher level of abstraction ([Psychology Today on cognitive offloading and skill formation](https://www.psychologytoday.com/us/blog/the-asymmetric-brain/202602/cognitive-offloading-using-ai-reduces-new-skill-formation)).

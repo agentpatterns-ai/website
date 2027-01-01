@@ -18,6 +18,8 @@ maturity: emerging
 
 > A Claude Code `prompt` or `agent` hook returns a model's verdict, not an exit code, so a guard built on one is judged, not enforced.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/model-judged-hook-as-deterministic-control/ · CC BY 4.0
+
 This page applies to Claude Code. The anti-pattern is to write a `prompt` or `agent` hook, count it as part of the deterministic hook layer, and rely on it as the only control on a boundary that matters. The hook fires and runs, and the model's reading of its wording decides the outcome. Claude Code 2.1.294 shows the exposure: it fixed `prompt` and `agent` hooks "written as instructions (such as "Block commands that...") allowing what they should block" ([Claude Code changelog 2.1.294](https://code.claude.com/docs/en/changelog#2-1-294)).
 
 ## Two decision mechanisms

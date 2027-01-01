@@ -19,6 +19,8 @@ last_reviewed: 2026-10-09
 
 > When two skills do the same job, the model can run the other, your skill's exclusive rules go unread, and the task still passes.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/silent-skill-substitution/ · CC BY 4.0
+
 Silent skill substitution is the loss of an installed skill's rules when a similar skill from another source claims the same job and the model runs that one instead. The model picks between skills from their names and descriptions alone, and the skill body, where constraints usually live, loads only after the choice. A completion check cannot see the swap ([paper](https://arxiv.org/abs/2610.11647v1)).
 
 ## When it applies

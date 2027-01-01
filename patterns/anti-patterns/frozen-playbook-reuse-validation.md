@@ -20,6 +20,8 @@ maturity: emerging
 
 > A frozen playbook can hold its single-attempt pass rate on a new target while tool calls climb 2.4x, so an accuracy-only gate passes it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/frozen-playbook-reuse-validation/ · CC BY 4.0
+
 The anti-pattern is treating a distilled playbook as portable knowledge: validate it on the source setting, freeze it, drop it into a new model or runtime, check the pass rate held, and ship. A prompt-side playbook is a deployment artifact carrying the assumptions of the setting it came from ([Lin, Sun & Zhang, arXiv:2608.05778v1](https://arxiv.org/abs/2608.05778v1)).
 
 ## When reuse without measurement is defensible

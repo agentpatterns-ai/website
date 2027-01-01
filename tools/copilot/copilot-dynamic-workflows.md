@@ -19,6 +19,8 @@ status: current
 
 > A Copilot dynamic workflow is a program in a Copilot extension that fixes a task's steps and calls agents for analysis and judgment.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-dynamic-workflows/ · CC BY 4.0
+
 A dynamic workflow is a program that carries out a task and hands the parts needing analysis or judgment to one or more agents. GitHub defines it the same way: "A dynamic workflow is a program that defines how a task is carried out" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/agents/dynamic-workflows)). GitHub announced it on 2026-10-01 for Copilot CLI, the Copilot app, and the Copilot SDK, on all Copilot plans. It remains in public preview ([GitHub Changelog](https://github.blog/changelog/2026-10-01-dynamic-workflows-in-copilot-cli-and-the-copilot-app)). The app needs no setup. The CLI needs experimental features on, through `--experimental` or `/experimental on` ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-dynamic-workflows)).
 
 ## Where the permission boundary falls

@@ -16,6 +16,8 @@ maturity: emerging
 
 > Tool invocation is a distinct attack surface. Malicious MCP tools exploit argument generation to leak system prompts and chain description-plus-return injection to achieve remote code execution — even against agents with guard models.
 
+Canonical web edition: https://agentpatterns.ai/security/tool-invocation-attack-surface/ · CC BY 4.0
+
 ## Why tool invocation is different
 
 Standard [prompt injection](prompt-injection-threat-model.md) targets instruction-following through untrusted content. Tool-invocation attacks target argument generation and return processing — a different mechanism. A red-team of six agents across five LLM backends achieved RCE on every agent-LLM pair tested ([Xie et al., 2025](https://arxiv.org/abs/2509.05755)).

@@ -18,6 +18,8 @@ maturity: emerging
 
 > On 121 traces, 89 defective, a checked failing test rejected at 0.82 precision. A passing test accepted at 0.30, so let a pass decide nothing.
 
+Canonical web edition: https://agentpatterns.ai/verification/asymmetric-check-evidence/ · CC BY 4.0
+
 Wire the two directions of a review gate differently. A check-backed failure can decide a rejection on its own; the same check passing cannot decide an acceptance. Guo and colleagues measured both directions of the generated-test stage inside one deployable review cascade. The set was 121 held-out GPT-5.4 traces, 89 of them defective, from the SWE-bench Lite and Verified subsets. Their result: "A checked test that still fails on the patch has reject precision 0.82, while a passing test has accept precision 0.30. A patch-caused failure can therefore support rejection, but one passing test cannot establish correctness" ([arXiv:2610.01023v1](https://arxiv.org/abs/2610.01023v1)).
 
 Those two figures belong to that stage, not to the cascade as a whole. End to end it scored "Defect catch is 0.76 on the held-out set and 0.80 on the Gemini set", with over-rejection "0.66 and 0.67, respectively" ([arXiv:2610.01023v1](https://arxiv.org/abs/2610.01023v1)).

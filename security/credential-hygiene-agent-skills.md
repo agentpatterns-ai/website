@@ -18,6 +18,8 @@ maturity: adopted
 
 > Credentials embedded in skill definitions leak when skills are shared, committed, or reproduced verbatim by agents — a risk runtime secrets management does not cover.
 
+Canonical web edition: https://agentpatterns.ai/security/credential-hygiene-agent-skills/ · CC BY 4.0
+
 ## Why skills are a different surface
 
 Runtime secrets management — env var injection, wrapper scripts, proxy isolation — covers how credentials enter a running session. It does not cover credentials baked into the skill files.

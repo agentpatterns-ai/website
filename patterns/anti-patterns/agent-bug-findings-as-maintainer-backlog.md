@@ -21,6 +21,8 @@ maturity: emerging
 
 > Agents and maintainers find different bug distributions, so agent finding lists are not priority queues.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/agent-bug-findings-as-maintainer-backlog/ · CC BY 4.0
+
 ## PROBE recall and precision
 
 A team runs a repository-wide bug hunt, gets back a list of findings, and works it top to bottom as if maintainers had written it. PROBE measures what that list is. Across ten frontier models auditing 20 repositories against 2,457 bugs that maintainers fixed over the following 18 months, the best configuration recovered 20.8% of those bugs, and no configuration exceeded 8.1% precision ([Paina et al., 2026](https://arxiv.org/abs/2610.35987v1)).

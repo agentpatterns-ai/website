@@ -17,6 +17,8 @@ maturity: emerging
 
 > Trouble writing an eval signals the product was not designed for users to verify — redesign the artifact for checkability before scaling the scorer.
 
+Canonical web edition: https://agentpatterns.ai/verification/eval-difficulty-product-smell/ · CC BY 4.0
+
 When an AI feature resists evaluation, the first move is to redesign the artifact so users can verify outputs the way a domain expert would. Hamel Husain frames the difficulty itself as a diagnostic: "Artifacts that are hard for you to verify are often hard for users too. In the worst case, users have to redo the work from scratch to verify the output" ([Hamel Husain — "It's Hard to Eval" Is a Product Smell](https://hamel.dev/blog/posts/eval-smell/), 2026-06-29). The eval gap is downstream of a verifiability gap in the product.
 
 ## How to read the smell

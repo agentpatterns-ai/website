@@ -17,6 +17,8 @@ maturity: emerging
 
 > A persistent agent works toward a goal that outlasts any one run and wakes on events or schedules, including schedules it sets itself.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/persistent-agents/ · CC BY 4.0
+
 Build one only when a bounded run cannot do the job. A webhook or a cron schedule that starts a task and lets it end covers two of the three wake-up sources below. LangChain's white paper [Building Persistent Agents](https://www.langchain.com/blog/building-persistent-agents) (2026-12-08) names the category "persistent agents". It is a vendor document that ends with a trial offer for LangSmith. OpenAI uses the same word in its own post: "persistent agents run 24/7 with a broad scope and the ability to proactively take actions without user input" ([OpenAI](https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai)).
 
 ## When it is worth building

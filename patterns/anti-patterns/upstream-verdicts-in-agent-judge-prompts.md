@@ -20,6 +20,8 @@ status: current
 
 > A false upstream verdict in a tool-using judge's prompt flipped correct calls for every judge tested, even after the judge verified the work.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/upstream-verdicts-in-agent-judge-prompts/ · CC BY 4.0
+
 Giving an evaluator tools and environment access does not stop it deferring to a verdict someone else wrote into its prompt. Brown and colleagues found that "a single false pre-screening note, attributed to an authority and carrying no evidential bearing on the correct verdict, overturns up to 40% of a tool-using judge's correct verdicts across four judges and five datasets, even though the judge collects decisive evidence" ([Brown et al., 2026](https://arxiv.org/abs/2611.05662v1)). The risk is highest when the upstream text asserts an outcome, names an authority, sounds certain, and has not been checked.
 
 ## The anti-pattern

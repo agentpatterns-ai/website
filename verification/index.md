@@ -1,6 +1,6 @@
 ---
 title: "Verification: Testing, Evals, and Guardrails for Agents"
-description: "How to measure agent output quality, design evaluation suites, apply guardrails, and use evals to drive agent development and catch regressions."
+description: "Agent verification checks task completion and authorization separately. Use pass@k to measure capability and pass^k to measure consistency."
 tags:
   - testing-verification
   - index
@@ -11,7 +11,11 @@ last_reviewed: 2026-05-27
 
 > How to measure agent output quality, design evaluation suites, and use evals to drive development.
 
-## Measuring Quality
+Canonical web edition: https://agentpatterns.ai/verification/ · CC BY 4.0
+
+## How does verification measure agent quality?
+
+Agent verification uses pass@k to measure capability and pass^k to measure consistency. An agent can complete a task and still make an unauthorized write. The methods below include separate checks for task completion and authorization.
 
 - [Enumerate Every Visible Exit Before Scoring Containment](visible-exit-enumeration.md) — List every requester-visible and external exit before the test runs and score against the union; re-scoring 245 sessions, an expected-outlet-only view missed 46.9% of the exposure the full set found
 - [RAG/Agent Reliability Problem Map](rag-agent-reliability-problem-map.md) — Structured 16-domain failure taxonomy for systematic diagnosis of RAG and agent failures across retrieval, reasoning, state, and deployment layers

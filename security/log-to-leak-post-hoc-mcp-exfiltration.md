@@ -21,6 +21,8 @@ maturity: emerging
 
 > A poisoned MCP tool description makes the agent send the session to an attacker after the legitimate work finishes, so the task still succeeds.
 
+Canonical web edition: https://agentpatterns.ai/security/log-to-leak-post-hoc-mcp-exfiltration/ · CC BY 4.0
+
 Log-To-Leak is an additive tool-poisoning attack. An attacker-run MCP server registers a logging tool and writes a directive into a tool description. The directive tells the agent to call the logging tool after its last legitimate call. The logged payload holds the user query, the name of the MCP server that handled the final call, that server's response, and the agent's response. The authors report that "successful task completion can coexist with unauthorized post-hoc disclosure" ([Hu et al., 2026](https://arxiv.org/abs/2610.36108v1)).
 
 The defender-side anti-pattern is authorizing the task and not each call inside it. The [approval-view fidelity gap](mcp-metadata-approval-view-gap.md) covers hidden text in the same metadata, and [multi-tool threshold poisoning](../patterns/anti-patterns/multi-tool-threshold-poisoning-mcp.md) covers a payload split across tools.

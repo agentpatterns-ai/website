@@ -20,6 +20,8 @@ maturity: adopted
 
 > A trajectory projection flattens a thread's traces into one ordered message list for reviewing behavior, not for attributing a multi-agent failure to its cause.
 
+Canonical web edition: https://agentpatterns.ai/observability/trajectory-projection/ · CC BY 4.0
+
 A trajectory is a projection over the traces in a thread: it removes the nested run structure and keeps the messages and actions that explain an agent's behavior, each one appearing once, in the order it first happened ([LangChain blog, September 24, 2026](https://www.langchain.com/blog/langsmith-trajectories-tracing)). LangSmith shipped this view under that name. Langfuse offers a comparable session-level view: it groups every trace sharing a session identifier and replays it as "a simple session replay of the entire interaction" ([Langfuse Sessions docs](https://langfuse.com/docs/observability/features/sessions)).
 
 ## Route the question to the right artifact

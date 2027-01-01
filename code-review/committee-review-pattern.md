@@ -20,6 +20,8 @@ maturity: established
 
 > A committee review pattern routes agent-produced work through specialized reviewers — each applying a distinct lens — before accepting or iterating on the output.
 
+Canonical web edition: https://agentpatterns.ai/code-review/committee-review-pattern/ · CC BY 4.0
+
 The committee review pattern routes agent-produced work through multiple specialized reviewer agents running in parallel, each evaluating a single dimension (correctness, security, test coverage). An orchestrator aggregates structured verdicts and either accepts the output or routes feedback to the implementer for revision.
 
 For same-task reviewers, see [reviewer aggregation](independent-reviewer-aggregation.md).

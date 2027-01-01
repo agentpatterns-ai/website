@@ -19,6 +19,8 @@ maturity: emerging
 
 > With queryable production telemetry, telemetry-gated severity caps an ordinary agent-found bug at Medium until production shows its symptom or exact trigger.
 
+Canonical web edition: https://agentpatterns.ai/verification/telemetry-gated-bug-severity/ · CC BY 4.0
+
 Telemetry-gated severity is a triage rule for agent bug hunts in a shipped product with queryable production telemetry. You record two ratings. Confidence is the strength of the agent's code trace. Severity is the impact on customers and the service, and production evidence limits it ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).
 
 The rule comes from Regression Scout, a workflow that a preprint reports as deployed against Microsoft SQL Server. Hunter agents propose defects, and separate tester agents try to refute them ([Leeka, 2026](https://arxiv.org/abs/2612.40654v1)).

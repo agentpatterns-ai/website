@@ -18,6 +18,8 @@ maturity: emerging
 
 > An engine-free page score estimates query-page fit. Visibility also needs engine-specific exposure, and cross-engine citation overlap runs from 0.0079 to 0.237.
 
+Canonical web edition: https://agentpatterns.ai/geo/exposure-vs-selection-geo-measurement/ · CC BY 4.0
+
 Observed citation is the product of two probabilities. One is whether an engine exposes your page to its answer process. The other is whether it cites the page given exposure. A deterministic score computed without a live engine reaches the second factor's inputs. It cannot reach the first, because exposure is a property of one engine's search triggering, query rewriting, retrieval, and reranking ([Tannenbaum, 2026 — arXiv:2609.22655v1](https://arxiv.org/abs/2609.22655v1)).
 
 ## When the split is worth paying for

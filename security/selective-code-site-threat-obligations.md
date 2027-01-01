@@ -19,6 +19,8 @@ maturity: emerging
 
 > A code-site threat obligation names the hostile input and required check where an agent writes, and a NONE option limits needless checks.
 
+Canonical web edition: https://agentpatterns.ai/security/selective-code-site-threat-obligations/ · CC BY 4.0
+
 This applies when an agent writes one function in a repository that already has the guard it needs, such as a sanitizer or an authorization check. The evidence is one preprint on 138 fixes that reused such a guard, with security graded by a Claude Sonnet judge. The authors put such fixes at 6% to 13% of advisory fixes in Go, npm and PyPI ([Tran Thanh et al., arXiv:2612.40693v1](https://arxiv.org/abs/2612.40693v1)). Their compact selective form, STO-S, raised the share of secure implementations over a generic security reminder by these margins, in percentage points (pp):
 
 | Agent | Runs | Gain over the reminder |

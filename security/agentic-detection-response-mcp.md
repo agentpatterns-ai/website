@@ -21,6 +21,8 @@ maturity: emerging
 
 > Instrument the MCP transport so agent reasoning, prompts, and tool calls become a runtime detection signal that endpoint tools cannot reconstruct.
 
+Canonical web edition: https://agentpatterns.ai/security/agentic-detection-response-mcp/ · CC BY 4.0
+
 Agentic Detection and Response (ADR) is the runtime monitoring half of MCP-mediated agent security. An in-process sensor captures prompts, reasoning, tool calls, and server responses. A two-tier detector then classifies each session as benign or compromised before the action chain completes. Uber's production deployment reports 97.2% precision at >10,000 agent sessions daily across 7,200+ hosts ([Li et al., 2026](https://arxiv.org/abs/2605.17380v1)).
 
 ADR complements the [MCP Runtime Control Plane](mcp-runtime-control-plane.md). The control plane gates calls before execution. ADR observes the full trajectory, so detection can fire on signals the gate cannot evaluate in isolation.

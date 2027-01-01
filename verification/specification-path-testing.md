@@ -19,6 +19,8 @@ maturity: emerging
 
 > Requirement histories with the same final contract flip which tasks an agent passes while the pass rate holds flat.
 
+Canonical web edition: https://agentpatterns.ai/verification/specification-path-testing/ · CC BY 4.0
+
 Specification-path testing runs one agent against several requirement histories that resolve to the same final contract, then reports which individual tasks changed outcome. It applies when a requirement reaches its final form through amendment (split across turns, overridden, retracted and restated) rather than arriving consolidated. Under those conditions, pass-rate comparisons reveal little because the rate can hold steady while passing tasks turn over.
 
 ## What specification-path testing holds constant

@@ -18,6 +18,8 @@ maturity: established
 
 > Pair an A/B/C/D quality rubric with a simplification log to make agent harness health measurable per module and harness shrinkage visible over time.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/quality-score-rubric/ · CC BY 4.0
+
 The pattern is two artifacts: a `QUALITY_SCORE.md` that grades each module, and a simplification log that records every harness primitive retired once model capability grew enough to remove it. The rubric makes harness health legible; the log makes harness shrinkage legible. The canonical [template lives in the walkinglabs repo](https://github.com/walkinglabs/learn-harness-engineering/blob/main/docs/en/resources/openai-advanced/repo-template/docs/QUALITY_SCORE.md); treating the harness as a first-class engineering surface draws on research into terminal coding agents ([Bui, 2026](https://arxiv.org/abs/2603.05344)).
 
 ## The four tiers

@@ -18,6 +18,8 @@ maturity: established
 
 > Cap an agent's active task count at one until verification passes. Little's Law makes the resulting cycle time a quantitative harness property, not a guess.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/wip-1-littles-law-agent-throughput/ · CC BY 4.0
+
 ## The queueing identity
 
 Little's Law states that in any stable queueing system, the average number of items in the system equals the average arrival rate multiplied by the average time each item spends in the system: `L = λ × W`. John Little [proved the result in full generality in 1961](https://www.jstor.org/stable/167570), and it holds regardless of arrival distribution or service discipline.

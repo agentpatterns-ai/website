@@ -18,6 +18,8 @@ maturity: emerging
 
 > Ask the model to invent a plausible label, then resolve that invention to the nearest real entry by embedding similarity.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/hypothetical-classification/ · CC BY 4.0
+
 Hypothetical classification splits a large-vocabulary classification problem into two cheap steps. A small model invents a label that does not exist in your taxonomy, and an embedding lookup snaps that invention onto the closest entry that does. The vocabulary never enters the prompt, so its size stops constraining the model. Doug Turnbull demonstrated the technique on the Wayfair WANDS taxonomy, sorting a query such as `brown coffee table` into one of hundreds of category paths ([Turnbull, 2026](https://softwaredoug.com/blog/2026/08/10/hypothetical-classifications)).
 
 ## When to reach for it

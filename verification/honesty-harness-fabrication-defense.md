@@ -18,6 +18,8 @@ maturity: established
 
 > Four uncorrelated checks — honesty rules, verify-before-write, hooks that feed output back, and an external-tool fact-checker — make coding-agent fabrication rare.
 
+Canonical web edition: https://agentpatterns.ai/verification/honesty-harness-fabrication-defense/ · CC BY 4.0
+
 ## When the four-layer harness pays off
 
 The harness adds setup, latency, and operational surface. It earns that cost only under specific conditions:

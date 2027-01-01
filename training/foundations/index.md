@@ -12,6 +12,8 @@ last_reviewed: 2026-05-27
 
 > The four practitioner disciplines that determine agent output quality — independent of which tool you use.
 
+Canonical web edition: https://agentpatterns.ai/training/foundations/ · CC BY 4.0
+
 These modules teach the conceptual frameworks behind effective AI-assisted development. Each discipline addresses a different layer of the system: what you say (prompts), what the agent sees (context), what it can do (tools), and what catches mistakes (harness). The [capstone](prompt-context-harness-capstone.md) shows how the four compound.
 
 ## Core Modules

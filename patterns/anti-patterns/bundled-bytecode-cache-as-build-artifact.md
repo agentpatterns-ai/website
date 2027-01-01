@@ -20,6 +20,8 @@ maturity: emerging
 
 > Python's acceptance check establishes that a bundled bytecode cache may load, not that it was compiled from the source a scanner read.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/bundled-bytecode-cache-as-build-artifact/ · CC BY 4.0
+
 Three conditions have to hold together. The skill comes from a third party and ships Python, it arrives with a `__pycache__` you did not compile, and your review reads the source. Where they do, the file you approved and the file Python runs are two different artifacts, and nothing in the import machinery relates them.
 
 ## Why it works

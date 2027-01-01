@@ -21,6 +21,8 @@ maturity: established
 
 > Pin the model and task, swap whole harnesses, then measure pass rate and tokens across a model fleet to attribute outcomes to the harness.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/fleet-harness-attribution/ · CC BY 4.0
+
 Apply this when (a) you run the same harness against more than one backing model, (b) you measure input-token consumption alongside task-resolution rate, and (c) you guard for per-model interaction effects. Outside those conditions the method either collapses into ordinary [isometric harness ablation](isometric-harness-ablation.md) or reports interaction terms as harness contribution.
 
 ## The methodology

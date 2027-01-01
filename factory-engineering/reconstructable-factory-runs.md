@@ -13,6 +13,8 @@ maturity: emerging
 
 > Factory run records support reconstruction when they preserve relevant evidence and declare missing inputs, access rules, and retention limits.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/reconstructable-factory-runs/ · CC BY 4.0
+
 A reconstructable factory run retains enough evidence to explain a delivery attempt within declared boundaries. Warp recommends preserving original task state and artifacts alongside traces. OWASP recommends collecting evidence for a defined analysis purpose. These support bounded reconstruction, without guaranteeing identical regeneration ([Warp](https://www.warp.dev/blog/build-production-software-factory), [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)).
 
 ## Separate the state boundaries

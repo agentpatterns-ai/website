@@ -18,6 +18,8 @@ maturity: adopted
 
 > Return each function call as a symbolic future so a stock LLM keeps decoding while tools run in the background. Same synchronous schema, no retraining.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/future-based-async-function-calling/ · CC BY 4.0
+
 Related lesson: [Annotations and Safe Concurrency](https://learn.agentpatterns.ai/tool-engineering/annotations-and-concurrency/) — this concept features in a hands-on lesson with quizzes.
 
 ## Latency decomposition

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A 0.5B comparator that only ranks the actor's proposal against sampled alternatives can steer a 284B actor it could never replace.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/comparison-only-advisor/ · CC BY 4.0
+
 A runtime supervisor does not have to be able to do the task. In COTA, a fine-tuned Qwen2.5-0.5B-Instruct comparator judges whether any of four sampled alternatives beats the actor's proposed next action, then returns the winner as advice the actor may ignore. It improved all nine actor-environment settings, including actors at 35B and 284B parameters ([Jiang et al., 2026](https://arxiv.org/abs/2608.21027v1)).
 
 ## Two conditions decide whether you can build this

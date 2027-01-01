@@ -19,6 +19,8 @@ maturity: emerging
 
 > A renderer left 53 of 60 judged steps blank while hashes matched and checkers passed, so test the judge's input directly.
 
+Canonical web edition: https://agentpatterns.ai/verification/judge-input-assurance-tests/ · CC BY 4.0
+
 Input assurance is evidence that the text an LLM judge reads meets the evaluation's requirements. Xia and colleagues define it as "what evidence establishes that a judge’s input meets the evaluation’s requirements" and split it into four obligations: required content survives rendering, each checker covers its stated requirements, a failed check stops later use, and the judge reads the bytes last checked ([arXiv:2611.02676v1](https://arxiv.org/abs/2611.02676v1)). The technique applies when software sits between recorded agent runs and the judge, such as a renderer that turns structured trajectories into text packets, checkers, and a staging step that copies packets for the judge.
 
 ## What went wrong in one pipeline

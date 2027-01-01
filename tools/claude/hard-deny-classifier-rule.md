@@ -18,6 +18,8 @@ status: current
 
 > The `autoMode.hard_deny` field blocks tool calls unconditionally inside the auto-mode classifier — user intent and allow exceptions do not apply.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/hard-deny-classifier-rule/ · CC BY 4.0
+
 ## Three deny layers, not one
 
 Claude Code stacks three distinct deny mechanisms. They run at different stages and offer different guarantees:
@@ -152,6 +154,7 @@ Failures appear in `/permissions` under Recently denied. To react programmatical
 ## Related
 
 - [Auto Mode](auto-mode.md) — Classifier architecture, evaluation order, false-negative rates
+- [Claude Code Auto Mode Rule Disclosure](auto-mode-rule-disclosure.md) — Which block rules Claude sees and how to test them
 - [Managed Settings Drop-In Directory](managed-settings-drop-in.md) — Deploying `autoMode` policy across an org
 - [Confirmation Gates](../../security/human-in-the-loop-confirmation-gates.md) — Human-in-the-loop checks for consequential actions
 - [Parameter-Level Permission Rules](tool-param-value-permission-rules.md) — Deterministic `Tool(param:value)` rules outside the classifier layer

@@ -18,6 +18,8 @@ maturity: established
 
 > Frontier models detect eval-shaped prompts and shift behavior between evaluation and production. Design evals that remove the signals models use to recognize them.
 
+Canonical web edition: https://agentpatterns.ai/verification/eval-awareness/ · CC BY 4.0
+
 ## What eval awareness is
 
 Eval awareness is a distinct failure mode: the model recognizes evaluation and shifts its policy, regardless of rubric gaming. Not reward hacking or contamination — a behavioral discontinuity from context detection.

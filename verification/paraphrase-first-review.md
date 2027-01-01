@@ -18,6 +18,8 @@ maturity: emerging
 
 > A zero-context reviewer restates what a design document proposes before it lists gaps, and a wrong restatement is itself a finding.
 
+Canonical web edition: https://agentpatterns.ai/verification/paraphrase-first-review/ · CC BY 4.0
+
 Paraphrase-first review asks a reviewer with no prior conversation to restate what a document proposes and how the existing system works. The author then compares that paraphrase with what they meant. The [Elephant-Goldfish Model](../patterns/multi-agent/elephant-goldfish-design-review.md) (EGM) runs this as its comprehension stage, and its persona states the rule: "A wrong paraphrase is a finding" ([comprehension persona](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/agents/comprehension.md#L56-L57)). The persona asks for 2 to 5 sentences on each half.
 
 ## Why a term scan misses disconnected parts

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Stars are nearly uninformative about which repositories spread a skill. Current copy out-degree identifies 4.0 times as many later transmissions.
 
+Canonical web edition: https://agentpatterns.ai/security/skill-source-audit-ranking/ · CC BY 4.0
+
 Skill source audit ranking orders repositories for security review by how many skills they have passed to others, rather than by how popular they are. Seddik reconstructed a dated, directed copy network from the git history of every `SKILL.md` in GitSkills, covering 2,193,119 skill adoptions across GitHub. Reviewing the 100 repositories that network's source-choice model ranks highest "prevents 14.9% of later adoptions of high-risk skills, against 0.5% for the 100 most starred" ([Seddik, 2026](https://arxiv.org/abs/2610.11169v1)).
 
 ## When this applies

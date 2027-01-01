@@ -20,6 +20,8 @@ maturity: established
 
 > Skill authoring patterns are repeatable structures that make agent skills reliable — covering description craft, the right implementation shape per task, and failure diagnosis.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-authoring-patterns/ · CC BY 4.0
+
 Related lesson: [Skills as a Tool-Engineering Surface](https://learn.agentpatterns.ai/tool-engineering/skills-as-a-tool-surface/) — a hands-on lesson with quizzes.
 
 !!! note "Also known as"

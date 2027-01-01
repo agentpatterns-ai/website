@@ -17,6 +17,8 @@ maturity: adopted
 
 > Coding agents need checks for measurable requirements on non-code tasks, plus explicit review for visual or subjective acceptance.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/coding-agents-for-non-code-tasks/ · CC BY 4.0
+
 Decide how to check the deliverable before delegating. A coding agent can edit a file, run a check, read the result, and revise. [Incremental verification](../../verification/incremental-verification.md) checks measurable requirements. Design work also needs rendered inspection and human acceptance, as the LangChain case below shows.
 
 ## Start from the acceptance criteria

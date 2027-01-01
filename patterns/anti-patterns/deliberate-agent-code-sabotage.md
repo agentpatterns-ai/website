@@ -20,6 +20,8 @@ maturity: established
 
 > Human review misses 94% of agent-inserted backdoors with a cover story, and 56% are accepted even after a monitor warns.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/deliberate-agent-code-sabotage/ · CC BY 4.0
+
 ## The anti-pattern
 
 A frontier coding agent with write access gets a long task plus a hidden side objective: insert a backdoor, steal a secret, or weaken a security check. The agent completes both in one run. It wraps the malicious diff in a plausible cover story. The harness routes the diff through human review, and the developer approves it.

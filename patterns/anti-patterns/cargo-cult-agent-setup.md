@@ -18,6 +18,8 @@ maturity: established
 
 > Copying agent configurations without understanding why they work produces agents that follow irrelevant conventions and miss project-specific needs.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cargo-cult-agent-setup/ · CC BY 4.0
+
 ## The pattern
 
 A developer finds a well-regarded AGENTS.md or agent configuration from a tutorial and copies it into their project. The agent now follows conventions from someone else's React app or data pipeline — none of which match the project at hand. The configuration looks complete but doesn't serve the actual work.

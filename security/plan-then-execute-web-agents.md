@@ -18,6 +18,8 @@ maturity: emerging
 
 > Web content mixes many parties' inputs. Web agents fix a task-specific program before observing pages, so injected content changes values but never rewrites the plan.
 
+Canonical web edition: https://agentpatterns.ai/security/plan-then-execute-web-agents/ · CC BY 4.0
+
 Learn it hands-on with [Decide Before You Look](https://learn.agentpatterns.ai/security/decide-before-you-look/), a guided lesson with quizzes.
 
 ## Why ReAct is the wrong default

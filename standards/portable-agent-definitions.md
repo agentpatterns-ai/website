@@ -17,6 +17,8 @@ maturity: emerging
 
 > Package an entire agent -- identity, model, tools, compliance rules, and composition hierarchy -- as a version-controlled, framework-agnostic artifact that any runtime can consume.
 
+Canonical web edition: https://agentpatterns.ai/standards/portable-agent-definitions/ · CC BY 4.0
+
 ## The config fragmentation problem
 
 Each tool stores agent definitions in its own format:

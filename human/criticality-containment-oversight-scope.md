@@ -19,6 +19,8 @@ maturity: emerging
 
 > Criticality sets how much oversight a component earns; containment decides whether reading its internals is part of that oversight.
 
+Canonical web edition: https://agentpatterns.ai/human/criticality-containment-oversight-scope/ · CC BY 4.0
+
 Two conditions have to hold before you stop reading the inside of an agent-written component. The boundary has to be enforced, not assumed, and the properties you measure from outside it have to include structure, not behavior alone. Miss the second and functional correctness is all you are watching. A systematic audit of AI-generated software found that correctness does not mitigate the structural decay it measured.
 
 ## Criticality and the containment precondition

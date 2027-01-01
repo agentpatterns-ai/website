@@ -18,6 +18,8 @@ status: current
 
 > A CLI coding agent rollout spreads through visible peer use; measure retention and quality-adjusted impact, not seat count, before scaling spend.
 
+Canonical web edition: https://agentpatterns.ai/human/org-scale-cli-agent-rollout/ · CC BY 4.0
+
 Rolling out command-line coding agents across an organization runs on two separate mechanisms: adoption spreads socially, but retention and impact do not. A study of tens of thousands of Microsoft engineers during the early-2026 rollout of Claude Code and GitHub Copilot CLI separated first use, sustained use, and output — and found each is driven by a different thing ([Murphy-Hill et al., arXiv:2607.01418](https://arxiv.org/abs/2607.01418)). Plan the rollout around that separation rather than around seat count.
 
 ## What the evidence licenses

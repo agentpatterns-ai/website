@@ -19,6 +19,8 @@ maturity: emerging
 
 > A fixed constraint preamble moved named defect classes in all five models tested, and your scanner cannot see most of the gain.
 
+Canonical web edition: https://agentpatterns.ai/instructions/constraint-preamble-before-generation/ · CC BY 4.0
+
 A constraint preamble is a short fixed block of text stating what must be true of the generated code, prepended unchanged to every generation prompt. Money is not a float. Timestamps carry a zone. A retryable handler checks an idempotency key. It says nothing about how the team works. That is what separates it from repository context files, where "providing context files does not generally improve task success rates, while increasing inference cost by over 20% on average" ([arXiv:2602.11988v2](https://arxiv.org/abs/2602.11988v2)).
 
 ## The conditions this depends on

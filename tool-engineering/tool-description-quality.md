@@ -18,6 +18,8 @@ maturity: established
 
 > Tool description quality affects whether agents select the right tool and how they use it.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/tool-description-quality/ · CC BY 4.0
+
 Learn it hands-on with [The Right Call, Obvious](https://learn.agentpatterns.ai/mcp-server-design/the-right-call-obvious/), a guided lesson with quizzes.
 
 !!! info "Also known as"

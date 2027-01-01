@@ -19,6 +19,8 @@ maturity: emerging
 
 > A durable turn log records an intent before each call and an outcome after, so a replacement process resumes the turn.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/durable-turn-log-crash-recovery/ · CC BY 4.0
+
 Log every model and tool call twice, before and after, when losing a turn costs more than the two writes. Vercel's `durable-harness` is explicit about the shape: it "writes each step of a turn to a durable log. Before a model call or tool call runs, it records an intent, and when the call finishes, it records the outcome" ([Vercel, 2026](https://vercel.com/blog/making-every-harness-durable)). A replacement process reads the log rather than starting over. What that buys is narrower than the word durable suggests, so take the conditions first.
 
 ## When it pays

@@ -17,6 +17,8 @@ status: current
 
 > A Claude Code skill lists `disallowed-tools` in frontmatter to remove tools from the model while active — the deny-side complement to `allowed-tools`.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/skill-disallowed-tools/ · CC BY 4.0
+
 The `disallowed-tools` frontmatter field removes the listed tools from Claude's available pool while a skill is active. It shipped in Claude Code v2.1.152 on 2026-05-27: "Skills and slash commands can now set `disallowed-tools` in frontmatter to remove tools from the model while the skill is active" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). Say you want a read-only or analysis skill to never touch `Bash`, `Write`, or `Edit`. You list those tools and they disappear for the skill's turn. This applies least privilege at the skill layer, without editing global settings.
 
 ## allowed-tools vs disallowed-tools

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Transforming raw issue descriptions into structured requirements before code generation improves patch resolution rates — issue quality is a variable to optimize, not a constraint.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/issue-requirements-preprocessing/ · CC BY 4.0
+
 ## The problem: agents take issues at face value
 
 Most coding agents treat the issue description as the task specification. They go straight to codebase exploration and patch generation. The REAgent paper describes this as default behavior across the five agent systems it benchmarks ([Kuang et al., 2026](https://arxiv.org/abs/2604.06861)). Real issues routinely contain:

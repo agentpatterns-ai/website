@@ -18,6 +18,8 @@ maturity: emerging
 
 > In long cached sessions with a strong model, a lever that saves tokens per call can raise session cost, so measure whole sessions.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/whole-session-cost-lever-measurement/ · CC BY 4.0
+
 The rule has conditions. It holds for a strong model, in a long session, on a provider that caches the conversation prefix. The paper's authors suggest that per-call decisions save the most where the main model is weak or the task is short ([Torun and Yılmaz, arXiv:2612.11850v1](https://arxiv.org/abs/2612.11850v1)).
 
 ## Where the evidence comes from

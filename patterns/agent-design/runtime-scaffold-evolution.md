@@ -19,6 +19,8 @@ maturity: emerging
 
 > A mutable scaffold lets capable agents synthesize domain-specific tools at runtime, outperforming fixed toolkits.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/runtime-scaffold-evolution/ · CC BY 4.0
+
 ## The core insight
 
 A capable LLM already knows how to write code and reason about tooling. The missing piece is permission and prompting: you explicitly ask the agent to treat tool creation as a first-class action alongside tool use.

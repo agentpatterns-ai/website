@@ -19,6 +19,8 @@ maturity: emerging
 
 > Pre-disclosure coordination across an ecosystem stages distributors, providers and government agencies by protective role, so protections are ready the day the patch ships.
 
+Canonical web edition: https://agentpatterns.ai/workflows/ecosystem-predisclosure-coordination/ · CC BY 4.0
+
 Three conditions determine whether this cycle applies. The maintainer must be free to brief selected parties ahead of the public, which the Linux kernel security team is not. Greg Kroah-Hartman describes the kernel's constraint as "the only policy by which all the legal/governmental agencies have agreed to allow us to operate in, so we are stuck with it" ([LWN, 2026-05-06](https://lwn.net/Articles/1070698/)). The finding must affect many products, and the notification window must account for independent rediscovery.
 
 ## The coordination problem

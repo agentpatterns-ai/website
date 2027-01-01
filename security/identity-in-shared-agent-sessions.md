@@ -18,6 +18,8 @@ maturity: emerging
 
 > Splitting identity in shared agent sessions keeps personal credentials off the team machine, but leaves earlier turns readable.
 
+Canonical web edition: https://agentpatterns.ai/security/identity-in-shared-agent-sessions/ · CC BY 4.0
+
 When several people can steer one running agent, split its identity. Run the machine as a team service account, and run each turn's tool connections, approvals, and billing as the person who sent it. The split holds only under these conditions:
 
 - The run does not fall back to one person's account.

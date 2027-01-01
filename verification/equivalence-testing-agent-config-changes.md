@@ -20,6 +20,8 @@ maturity: emerging
 
 > Equivalence testing bounds how far a configuration change could have moved agent behavior; a zero-event run states a detection floor, not an absence.
 
+Canonical web edition: https://agentpatterns.ai/verification/equivalence-testing-agent-config-changes/ · CC BY 4.0
+
 Equivalence testing asks whether a change moved a metric by less than a margin you fixed before collecting data. Reach for it when you expect no effect and need to say so defensibly. A significance test that fails to reject the null says nothing about how large the remaining effect could be, so it cannot clear a configuration dial for release. An equivalence test returns a number: the largest behavior change your data can still hide, paired with the sample size that produced it.
 
 The worked case is a prespecified study of reasoning effort and unauthorized tool use. Varying effort between low and max inside GPT-5.6 across 840 trajectories produced zero policy-prohibited tool calls in every arm, and the interaction estimate of 0.000 carried a simultaneous 95% interval of ±4.34 percentage points, inside the prespecified ±7.01-point margin ([Xu and Wu 2026](https://arxiv.org/abs/2608.03169v1)).

@@ -19,6 +19,8 @@ maturity: established
 
 > Treat model deprecation as a recurring supply-chain event: monitor announcements, run regression evals, stage canary cutover, and keep a tested fallback until the successor passes.
 
+Canonical web edition: https://agentpatterns.ai/workflows/model-deprecation-lifecycle/ · CC BY 4.0
+
 ## Why deprecation is an operational problem
 
 Model IDs have finite lifespans. Anthropic defines a four-stage lifecycle — Active, Legacy, Deprecated, Retired — and commits to at least 60 days notice before retirement for publicly released models ([Anthropic: Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)). After the retirement date, requests to the retired ID fail; the API does not transparently reroute to a successor ([Anthropic: Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)).

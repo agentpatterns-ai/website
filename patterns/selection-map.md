@@ -19,6 +19,8 @@ maturity: established
 
 > This selection map compares patterns by what they cost, where they break, and what they assume — so you pick the cheapest one that works.
 
+Canonical web edition: https://agentpatterns.ai/patterns/selection-map/ · CC BY 4.0
+
 Adopting agent patterns without comparing their costs produces two documented failure modes: stacking sophisticated patterns ([cargo-cult agent setup](anti-patterns/cargo-cult-agent-setup.md)) and stacking frontier-model roles until economics collapse ([compound engineering's 80/20 inversion](../workflows/compound-engineering.md)). The matrix below surfaces the trade-offs from each pattern's canonical page so you can compare without re-reading every one.
 
 It is scoped to this site's 14 patterns that share a common set of axes. Patterns where these axes are not the dominant trade-off live on their own pages.

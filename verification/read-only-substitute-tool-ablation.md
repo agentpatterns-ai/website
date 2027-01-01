@@ -19,6 +19,8 @@ maturity: emerging
 
 > A matched read-only substitute splits a tool's ablation drop into the tool's own contribution and the effect of restoring its view.
 
+Canonical web edition: https://agentpatterns.ai/verification/read-only-substitute-tool-ablation/ · CC BY 4.0
+
 A read-only substitute is an extra ablation arm. It removes the tool and returns the information the tool showed, without performing the tool's operation. Run it when you need to know why a tool matters and the tool is also how the agent sees its environment. The evidence is one preprint on a semantic-layer text-to-SQL agent over Spider 2.0-Lite tasks, untested in other domains ([Khoeurn et al., arXiv:2611.41327v1](https://arxiv.org/abs/2611.41327v1)).
 
 ## The three arms

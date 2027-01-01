@@ -18,6 +18,8 @@ maturity: emerging
 
 > An approved plan carries the agent's elevated scopes, and the runtime re-checks that plan is active before it selects a credential.
 
+Canonical web edition: https://agentpatterns.ai/security/plan-scoped-production-access/ · CC BY 4.0
+
 Plan-scoped authorization makes the approved plan the unit a credential is issued against. The agent investigates under a read-only grant, then proposes a plan naming the work and the scopes it needs. Vercel ships it in Vercel Agent, which "runs as a Vercel App" the user authorizes to act on their behalf within a team. Approving a plan "grants the additional permissions to carry it out, so the user can review the proposed fix before authorizing any changes" ([Vercel](https://vercel.com/blog/how-vercel-agent-accesses-production-safely)).
 
 ## The two conditions it depends on

@@ -20,6 +20,8 @@ status: current
 
 > A measured agent bug corpus maps a few observable failure symptoms onto the component most likely to hold the defect.
 
+Canonical web edition: https://agentpatterns.ai/verification/symptom-first-agent-bug-triage/ · CC BY 4.0
+
 ## When this applies
 
 The corpus is 1,268 annotated bug reports from Stack Overflow, GitHub, and Hugging Face forums, covering agents built with seven frameworks (LangChain, LangChain-js, LangGraph, LlamaIndex, CrewAI, AutoGen, Semantic Kernel) plus custom implementations ([arxiv 2601.15232v3](https://arxiv.org/abs/2601.15232v3)). The distributions below are the Stack Overflow half: 951 retained posts, each labeled independently by two annotators who reached Cohen's kappa of 0.93 to 1.00 on bug type, root cause, effect, and component. The Hugging Face set has no reported distribution; it evaluates the study's automated labeler.

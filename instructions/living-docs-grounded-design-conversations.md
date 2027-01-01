@@ -18,6 +18,8 @@ maturity: established
 
 > Hand the agent your current domain glossary and architectural decision records during the design interview — the docs become both a question generator and a vocabulary checker, and stale entries surface as the conversation runs.
 
+Canonical web edition: https://agentpatterns.ai/instructions/living-docs-grounded-design-conversations/ · CC BY 4.0
+
 The technique applies under three conditions: the codebase has non-trivial domain vocabulary not already encoded by types, at least a thin `CONTEXT.md`-style glossary and `docs/adr/` set exists (or is created lazily during the session), and the change is large enough that wrong terminology will leak into code. Outside those conditions, anchoring an interview in prose docs adds cost without value or propagates stale definitions into the new design ([Gloaguen et al., 2026](https://arxiv.org/abs/2602.11988v3); [MemU, *Context Drift Causes 65% of Enterprise AI Agent Failures*](https://memu.pro/blog/ai-context-drift-enterprise-agent-memory)).
 
 ## How the pattern differs from sibling techniques

@@ -20,6 +20,8 @@ status: current
 
 > Graph-guided execution auditing maps agent code, weaknesses, and guardrails into execution paths for pre-release security testing.
 
+Canonical web edition: https://agentpatterns.ai/security/graph-guided-execution-auditing/ · CC BY 4.0
+
 Use graph-guided execution auditing before release when you have source access and a restricted test environment. Across five open-source coding agents, AgentLens uncovered 44 execution-validated vulnerabilities, 12 of which received CVE IDs. The audits averaged 2,396.44 seconds (about 40 minutes) per agent, and security experts manually reviewed the findings. The five-agent study lacked independent ground truth and could not measure recall. In a separate OpenClaw v2026.3.8 benchmark, AgentLens missed 5 of 20 selected public CVEs reproducible on Linux ([AgentLens, arXiv:2611.34380v1](https://arxiv.org/abs/2611.34380v1)).
 
 ## How the audit knowledge graph works

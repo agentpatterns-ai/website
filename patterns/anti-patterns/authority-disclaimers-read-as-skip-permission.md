@@ -21,6 +21,8 @@ status: current
 
 > An authority disclaimer in delegated task text can make an agent skip its step while the run still reports success.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/authority-disclaimers-read-as-skip-permission/ · CC BY 4.0
+
 This bites if your harness writes provenance into text it hands a delegated agent. Claude Code 2.1.301 lists it as a bug fix, for workflow agents specifically. "Fixed workflow agents sometimes skipping their step, and the run still reporting success, after reading the harness note that their task text carries no user authority" ([Claude Code changelog, 2.1.301, October 15, 2026](https://code.claude.com/docs/en/changelog)). One line. It names the trigger and both symptoms, and no rate.
 
 ## What the note is for

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Run a model-alone baseline before coupling rules; model capability and workload determine whether the hybrid improves accuracy.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/model-alone-baseline-gate-rule-coupling/ · CC BY 4.0
+
 A model-alone baseline gate is one measurement you take before moving policy out of the prompt and into executable rules. Run the same cases with the model applying the rules itself. Keep that arm. Adopt the coupling only when a named condition says it wins.
 
 The comparison often goes the other way. A thirteen-pattern catalog of model-plus-rules couplings opens its own decision guide by conceding ground: "A model alone was the better or equal choice in four measured situations, and the guide says so first" ([Handschuh et al., arXiv:2610.40036v1, §10.1](https://arxiv.org/abs/2610.40036v1)).

@@ -17,7 +17,9 @@ maturity: emerging
 
 > A meat proxy forwards agent output to a colleague without reading it, so the verification cost lands downstream under a human name.
 
-A meat proxy pastes an agent's answer to a colleague — in Slack, under a pull request, in a group chat — without reading, understanding, or validating it first. Niklas Gruhn coined the term in August 2026 for people who "blindly copy and paste the output of AI systems to their peers" ([Willison, 2026](https://simonwillison.net/2026/Aug/3/dont-be-a-meat-proxy/)). The failure is the unread relay rather than the verbatim quote: forwarding a stack trace or an exact command is often what the receiver asked for.
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/meat-proxy/ · CC BY 4.0
+
+A meat proxy pastes an agent's answer to a colleague — in Slack, under a pull request, in a group chat — without reading, understanding, or validating it first. Niklas Gruhn used the term in August 2026 for people who "blindly copy and paste the output of AI systems to their peers" ([Willison, 2026](https://simonwillison.net/2026/Aug/3/dont-be-a-meat-proxy/)). Willison's update notes that Frank Allenby used the term in a similar but more fleshed-out fashion in March 2026. The failure is the unread relay rather than the verbatim quote: forwarding a stack trace or an exact command is often what the receiver asked for.
 
 ## What it looks like
 

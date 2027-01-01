@@ -18,6 +18,8 @@ maturity: established
 
 > The AI knowledge generation fallacy: treating an LLM as a source of net-new information when it can only recombine patterns from its training data.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/ai-knowledge-generation-fallacy/ · CC BY 4.0
+
 ## The fallacy
 
 Teams use AI to generate architecture decisions, design novel APIs, or produce "creative" solutions. They assume generative AI is a source of net-new information beyond its training data.

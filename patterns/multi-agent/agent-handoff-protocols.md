@@ -14,6 +14,8 @@ maturity: adopted
 
 > An agent handoff protocol is an explicit contract — what the upstream stage produces and the downstream stage expects — preventing information loss between agents.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/agent-handoff-protocols/ · CC BY 4.0
+
 Learn it hands-on with the [Handoffs and Coordination Contracts](https://learn.agentpatterns.ai/multi-agent/handoffs-and-contracts/) guided lesson, which includes quizzes.
 
 ## The handoff problem

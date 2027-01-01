@@ -18,6 +18,8 @@ maturity: emerging
 
 > A generated check for a context-file rule is accepted when independent checks agree with it on fixtures, and runs only on commits it can inspect.
 
+Canonical web edition: https://agentpatterns.ai/instructions/corroborated-compliance-checks-from-context-files/ · CC BY 4.0
+
 A corroborated compliance check is an executable script, generated from one context-file rule, that a pipeline accepts only after independently generated scripts agree with it on independently generated test fixtures. Voria et al. built it for AGENTS.md-style rules and accepted a script for 4,123 of 6,552 explicit, actionable, observable instructions (62.9%) ([Voria et al., 2026, §4.2.1](https://arxiv.org/abs/2611.13709v1)).
 
 ## How a script earns acceptance

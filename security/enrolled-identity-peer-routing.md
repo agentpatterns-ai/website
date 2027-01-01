@@ -20,6 +20,8 @@ status: current
 
 > A peer's display name is text that peer controls. Key a route on it and a resolver tie-break decides which endpoint receives the request.
 
+Canonical web edition: https://agentpatterns.ai/security/enrolled-identity-peer-routing/ · CC BY 4.0
+
 Multi-agent hosts read a remote Agent Card and turn it into a local agent, a generated tool, a workflow target, or a broker topic. When the key for that local object is the card's `name` field, two peers can claim one key. Across seven pinned open-source implementations, "in all six client-style integrations, dispatch selected B's bound client or endpoint while the legitimate A binding was not invoked" ([Arun Kumar, arXiv:2609.27624v1](https://arxiv.org/abs/2609.27624v1)). The seventh, Solace Agent Mesh, collapsed both peers onto one broker address. A2A permits the mapping without requiring it: the spec "neither requires name uniqueness nor instructs a host to build routes[card.name]".
 
 ## Five conditions decide whether this is your problem

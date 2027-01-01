@@ -19,6 +19,8 @@ maturity: adopted
 
 > The `terminalSequence` field on hook JSON output lets a hook ping the human — desktop notification, window title, bell — without writing to the agent's transcript and without depending on `osascript`, `notify-send`, or a writable `/dev/tty`.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/terminal-sequence-hook-notifications/ · CC BY 4.0
+
 ## The channel
 
 [Claude Code v2.1.141](https://code.claude.com/docs/en/changelog) (May 13, 2026) added `terminalSequence` to hook JSON output. When a hook returns

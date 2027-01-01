@@ -20,6 +20,8 @@ maturity: emerging
 
 > Sort spec content by expected longevity where retained specs are read again; the spec decay link is argued, not measured.
 
+Canonical web edition: https://agentpatterns.ai/workflows/spec-content-longevity-partition/ · CC BY 4.0
+
 Goals, requirements, and acceptance criteria can outlive an implementation. Named classes, paths, and library versions can change during refactoring. Separate retained content by expected lifetime so readers see what still applies.
 
 ## When partitioning applies

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A world spec holds the domain knowledge every eval task shares, so building the next task stops meaning rediscovering the domain.
 
+Canonical web edition: https://agentpatterns.ai/verification/world-spec-eval-environments/ · CC BY 4.0
+
 A world spec is a versioned file of project-wide knowledge that every task in an eval dataset draws on: schemas for the services the environment must mock, scripts for parsing traces, and which grader type suits which kind of output. It sits above per-task specs in a two-step construction pipeline. LangChain describes the split as a first step that "takes traces, code, and/or human input to build a detailed spec" and a second that "takes that spec and creates an eval task and an environment for that task" ([Trivedy and Hollon, LangChain](https://www.langchain.com/blog/building-agent-environments-and-tasks)).
 
 [Agent-authored eval suites](agent-authored-eval-suites.md) covers getting one runnable task out of a repository and its traces. The world spec is what stops you paying that discovery cost again on every task after it.

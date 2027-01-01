@@ -18,6 +18,8 @@ maturity: established
 
 > Use existing OpenAPI 3.x specs as the source of truth for agent tool definitions — generating tool schemas, descriptions, and parameter constraints from API documentation instead of writing them by hand.
 
+Canonical web edition: https://agentpatterns.ai/standards/openapi-agent-tool-spec/ · CC BY 4.0
+
 ## The mapping
 
 OpenAPI operation objects map directly to agent tool schema fields:

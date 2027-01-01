@@ -17,6 +17,8 @@ maturity: adopted
 
 > Publish grain, join semantics, authoritative markers, and completeness windows in the warehouse itself, since an analytics agent cannot infer them from a schema.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-ready-data-architecture/ · CC BY 4.0
+
 An agent-ready data warehouse publishes the facts an analytics agent would otherwise guess: what one row represents, how tables join, which of several candidate tables is authoritative, and how complete each one is. Three conditions decide whether the work pays back. The facts have to be human-authored, because machine-generated database descriptions lifted SQL accuracy by only 0.93% over no descriptions at all ([arXiv:2502.20657v1](https://arxiv.org/abs/2502.20657v1)). The errors you are attacking have to be schema-linking errors rather than analytical ones. And every change needs per-domain validation, because the same transformation that helps most domains measurably hurts others ([arXiv:2606.03145v1](https://arxiv.org/abs/2606.03145v1)).
 
 This is the layer beneath [Governed Sources of Truth for Analytics Agents](governed-sources-of-truth-analytics-agents.md), which covers which source wins and how a semantic layer routes a question. This page covers what the warehouse must state before anyone can define a governed metric on top of it.

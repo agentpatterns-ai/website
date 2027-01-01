@@ -20,6 +20,8 @@ maturity: established
 
 > Auto model selection hands per-task model choice to the harness, which picks from a vendor pool by health, policy, and plan — fit trails availability.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/auto-model-selection/ · CC BY 4.0
+
 Auto model selection is a harness-side routing policy that picks the backing model per request from a vendor-managed pool, using availability and policy signals rather than a user-pinned choice. GitHub Copilot ships it across Chat, CLI, JetBrains, VS Code, and the cloud coding agent ([GitHub Changelog 2026-05-14](https://github.blog/changelog/2026-05-14-copilot-cloud-agent-supports-auto-model-selection/)). Copilot is not the only vendor shipping it: Cursor ships Cursor Router, first-party automatic per-request model routing built into the coding agent ([Cursor Changelog 2026-07-22](https://cursor.com/changelog/router)), so the pattern now has more than one shipping vendor instance. When the user is absent, as with a cloud agent on an issue or a scripted CLI call, the decision lives in the harness or never happens.
 
 This is the harness policy layer, distinct from the gateway infrastructure layer ([Gateway Model Routing](gateway-model-routing.md)) and the per-tier budget layer ([Cost-Aware Agent Design](../../token-engineering/cost-aware-agent-design.md)).

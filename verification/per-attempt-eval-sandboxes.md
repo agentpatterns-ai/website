@@ -20,6 +20,8 @@ maturity: emerging
 
 > An agent whose output is filesystem state gets scored by reading the workspace, and that takes a clean sandbox per attempt.
 
+Canonical web edition: https://agentpatterns.ai/verification/per-attempt-eval-sandboxes/ · CC BY 4.0
+
 A per-attempt sandbox gives each eval trial its own container, built from a pinned image and thrown away once the verifier has read it. Two claims travel together under the phrase "a clean container per attempt", and only one is settled. That attempts must not inherit each other's state is measured, and it holds. That the container therefore makes the score trustworthy is false as most benchmarks build it. The gap between those two is what this page is about.
 
 ## Conditions that make it worth building

@@ -19,6 +19,8 @@ maturity: established
 
 > Split a cloud agent's session bootstrap into a cached install phase and a per-session start phase so dependency churn amortizes while ephemeral setup stays explicit.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cloud-agent-session-bootstrap/ · CC BY 4.0
+
 Cursor reports that the single biggest factor in cloud-agent output quality is giving the agent a full development environment — the kind a local agent inherits from a developer's laptop for free ([What we've learned building cloud agents](https://cursor.com/blog/cloud-agent-lessons)). A cloud agent has no laptop to inherit, so it must bootstrap that environment explicitly. That makes how you structure the bootstrap a first-order quality lever, not just a latency optimization.
 
 ## When this pattern applies

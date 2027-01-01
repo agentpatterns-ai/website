@@ -20,6 +20,8 @@ maturity: emerging
 
 > A defect an agent finds in a vendored library needs a separate fix and a separate severity call at each hop downstream.
 
+Canonical web edition: https://agentpatterns.ai/workflows/downstream-disclosure-coordination/ · CC BY 4.0
+
 That traversal, not the detection, sets your exposure window. Three conditions decide whether this cycle is worth running. The finding is reproduced with a working proof of concept; below that bar your problem is triage rather than coordination. The vulnerable code reaches you transitively, through a library you consume rather than one you own, so there is a fan-out at all. And the reachable feature can be turned off, which is what gives you something to ship while the upstream fix is in flight. Lose that last one and your exposure window equals the full upstream release cycle however well you coordinate.
 
 ## The coordination problem

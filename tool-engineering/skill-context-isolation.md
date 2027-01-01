@@ -19,6 +19,8 @@ maturity: established
 
 > Run a skill in a forked subagent context so its auxiliary tokens — search hits, plans, tool output — stay out of the main chat.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-context-isolation/ · CC BY 4.0
+
 Related lesson: [Skills as a Tool-Engineering Surface](https://learn.agentpatterns.ai/tool-engineering/skills-as-a-tool-surface/) covers this concept in a hands-on lesson with quizzes.
 
 !!! note "Also known as"

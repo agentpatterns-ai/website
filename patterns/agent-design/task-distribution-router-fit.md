@@ -19,6 +19,8 @@ maturity: emerging
 
 > A router's accuracy tracks how well its tier criteria match your real task mix, so the decision belongs where that mix is known.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/task-distribution-router-fit/ · CC BY 4.0
+
 A model router's accuracy depends on the match between its tier criteria and the traffic it actually sees. That match decides where the router should sit. LangChain built one into the harness of its coding agent Open SWE and gives that reason: "Those criteria are written for Open SWE's task set, so the router is deeply coupled to the tasks Open SWE handles" ([LangChain, 1 October 2026](https://www.langchain.com/blog/how-to-build-a-model-router-in-the-harness)).
 
 ## The condition that makes harness placement pay

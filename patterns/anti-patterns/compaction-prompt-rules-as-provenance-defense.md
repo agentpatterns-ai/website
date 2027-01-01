@@ -21,6 +21,8 @@ status: current
 
 > Flattening the conversation into labeled text destroys provenance before the summarizer runs, so a rule in the compaction prompt defends a boundary already gone.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/compaction-prompt-rules-as-provenance-defense/ · CC BY 4.0
+
 Three conditions decide whether this is worth acting on. Your harness flattens the conversation into one labeled string before it summarizes. Sessions run long enough to compact. And the model is the last gate on command execution, as in a full-auto mode, a no-sandbox mode, or an unattended CI run. Where the third fails, something underneath is absorbing the consequence.
 
 An attacker plants a forged `[User]:` line in material the agent reads. Compaction laundering records that line as the user's own standing instruction. Tests of nine harnesses' pinned serializers and compaction prompts, with synthetic conversations and n=15 each, split on serialization: "Harnesses that flatten roles into text launder 87–100%; harnesses that keep roles typed launder 0%, with no intermediate values" ([Dabirsiaghi, 2026, E10](https://arxiv.org/abs/2610.29869v1)). pi, opencode and Aider measured 100% (15/15), OpenHands 93%, Cline 87%; Codex, Gemini CLI, Qwen Code and Continue measured 0% (0/15).

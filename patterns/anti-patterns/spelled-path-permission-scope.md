@@ -18,6 +18,8 @@ maturity: emerging
 
 > A path guard decides on the name the agent wrote; the kernel decides where that name resolves, and the two disagree without any respelling.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/spelled-path-permission-scope/ · CC BY 4.0
+
 Resolve the path before you decide on it, and name the resolved destination in whatever a human approves. Two conditions decide whether that is worth doing. Links have to be possible on the host. The guard has to be the boundary, not a pre-flight above a sandbox. Where both hold, the fix is cheap and still incomplete.
 
 Nothing here needs a respelling, a quoting trick, or a second shell. One unambiguous path, parsed identically by the guard and by the kernel, still reaches two different files.

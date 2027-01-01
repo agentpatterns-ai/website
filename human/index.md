@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > The human side of working with AI agents — cognitive load, sustainable use, and team dynamics.
 
+Canonical web edition: https://agentpatterns.ai/human/ · CC BY 4.0
+
 ## Pages
 
 - [The Addictive Flow State of Agent-Assisted Development](addictive-flow-agent-development.md) — Dark flow, variable ratio reinforcement, and friction removal as mechanisms driving compulsive agent-assisted coding sessions

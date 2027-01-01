@@ -21,6 +21,8 @@ status: current
 
 > Developers in a 100-person study judged AI suggestions by whether a defensive block was visible, and the insecure suggestion had one.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/edge-case-handling-as-security-signal/ · CC BY 4.0
+
 Scanning an AI suggestion for a visible edge-case handling block and accepting it on that basis is the failure mode. The block is a surface feature. Whether the code frees on the error path, or checks the previous pointer before relinking, does not follow from it. The study that isolated this evaluation step calls clear edge-case handling "not a reliable standalone security indicator" ([arXiv:2609.21020v1](https://arxiv.org/abs/2609.21020v1)).
 
 ## What the evidence covers

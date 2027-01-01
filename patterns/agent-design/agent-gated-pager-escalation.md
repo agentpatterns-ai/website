@@ -19,6 +19,8 @@ maturity: emerging
 
 > An agent grading alerts before the pager belongs on one destination, beside an unfiltered one, and must escalate whatever it cannot judge.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-gated-pager-escalation/ · CC BY 4.0
+
 The gate is a property of the notification destination, not of the alert rule. Vercel shipped it that way: "With validation enabled for a webhook destination, only alerts Agent classifies as Critical are sent to it" ([Vercel changelog, 28 October 2026](https://vercel.com/changelog/vercel-agent-can-now-validate-alerts-before-paging-you)). You create or link a webhook destination for the paging system, then select **Critical Only** beside it. The same control is scriptable through `vercel monitors notifications` with `--critical-only` when linking or updating that destination.
 
 ## Two filters at two layers

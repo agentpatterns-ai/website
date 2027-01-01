@@ -18,6 +18,8 @@ maturity: established
 
 > Compose three primitives — steering, scaling, and stacking — so an audit harness produces actionable findings at maintainer-tolerable triage cost rather than slop.
 
+Canonical web edition: https://agentpatterns.ai/security/security-audit-harness-composition/ · CC BY 4.0
+
 ## The asymmetric-cost problem
 
 AI-generated security bug reports through 2025 were mostly slop. Mozilla frames the economics: "it's cheap and easy to prompt an LLM to find a 'problem' in code, but slow and expensive to respond to it" ([Mozilla Hacks, May 2026](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/)). The curl project received 20 AI-generated submissions in early 2026 with zero confirmed vulnerabilities ([IT Pro](https://www.itpro.com/software/open-source/ai-slop-security-reports-are-driving-open-source-maintainers-mad)). Any system whose validation cost stays human while generation cost falls to inference loses on volume ([Bugcrowd](https://www.bugcrowd.com/blog/sloptimism-is-breaking-any-system-built-on-human-validation/)).
@@ -109,6 +111,7 @@ Replications published after Mozilla's report found cheaper open-weight models r
 ## Related
 
 - [AI-Powered Vulnerability Triage](../workflows/ai-powered-vulnerability-triage.md)
+- [Graph-Guided Execution Auditing](graph-guided-execution-auditing.md)
 - [FLARE: Coverage-Guided Fuzzing for Multi-Agent LLM Systems](../verification/flare-multi-agent-fuzzing.md)
 - [Coverage-Guided Fuzz Harness Generation](../verification/coverage-guided-fuzz-harness-generation.md)
 - [Decomposed Red-Teaming Agent Monitors](../verification/decomposed-red-teaming-agent-monitors.md)

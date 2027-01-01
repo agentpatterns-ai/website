@@ -12,6 +12,8 @@ last_reviewed: 2026-06-13
 
 > Sparse-checkout worktrees (`worktree.sparsePaths`) restrict an agent's working tree to one monorepo subtree, so it cannot touch unrelated services.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/sparse-paths-monorepo-isolation/ · CC BY 4.0
+
 ## The problem
 
 An agent in a full monorepo checkout sees noise from every service. Glob results, file listings, and search outputs span the entire repo. An agent assigned to the payments service still sees ML infrastructure, frontend assets, and shared tooling. It cannot use that context, and it may change those files by accident.

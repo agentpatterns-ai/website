@@ -17,6 +17,8 @@ maturity: emerging
 
 > Agentic Resource Discovery describes resources as searchable entries so clients can find capabilities through registries before invoking their underlying protocols.
 
+Canonical web edition: https://agentpatterns.ai/standards/agentic-resource-discovery/ · CC BY 4.0
+
 The Agentic Resource Discovery specification (ARD) defines how MCP servers, A2A agents, and skills are described, discovered, and searched across federated networks. Version 1.0, status "Release", is dated December 17, 2026. An ARD entry is a JSON-LD node and a subclass of a pinned version of the AI Catalog entry, and `@context` lets it add terms from other namespaces ([ARD specification, sections 1 and 4](https://github.com/ards-project/ard-spec/blob/main/spec/ard.md)).
 
 ## What discovery supplies

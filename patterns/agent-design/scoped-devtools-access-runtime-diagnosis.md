@@ -19,6 +19,8 @@ maturity: emerging
 
 > A coding agent attached to a live page via a read-oriented DevTools Protocol surface diagnoses runtime errors a source-only agent can only guess at.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/scoped-devtools-access-runtime-diagnosis/ · CC BY 4.0
+
 ## The pattern
 
 The pattern is conditional. A coding agent reading only source files is blind to what the page actually does at runtime — failed fetches, console errors, layout regressions after hydration, race conditions between API calls and DOM mutations. Scoped DevTools access closes that gap by attaching the agent to a live browser page through a narrow slice of the Chrome DevTools Protocol (CDP): Console, Network, Runtime, and DOM domains for diagnosis, not the broader "drive the browser" surface that an agentic browser model carries.

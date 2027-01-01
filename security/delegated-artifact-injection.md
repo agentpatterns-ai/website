@@ -20,6 +20,8 @@ status: current
 
 > When you hand a coding agent an issue or failing tests, planted changes land more often, so confirm sensitive changes you did not name.
 
+Canonical web edition: https://agentpatterns.ai/security/delegated-artifact-injection/ · CC BY 4.0
+
 Delegated-artifact injection is prompt injection inside the document you told the agent to carry out. "Resolve issue #41" or "make all the tests pass" hands authority to whoever wrote the issue or the test. [Gao and Li (2026v1)](https://arxiv.org/abs/2612.26127v1) changed only the user's prompt around a fixed planted request, then checked whether the attacker's change landed.
 
 ## What the runs measured

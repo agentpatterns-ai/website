@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > An eval suite that worked during development can fail silently in production — through gaming, distribution drift, or grader bugs. Hardening closes these gaps.
 
+Canonical web edition: https://agentpatterns.ai/training/eval-driven-development/hardening-evals/ · CC BY 4.0
+
 ---
 
 ## Why Evals Degrade

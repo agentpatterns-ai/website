@@ -19,6 +19,8 @@ maturity: emerging
 
 > Curated comments from trusted reviewers on your merged PRs make a code review benchmark that scores codebase-specific defects generic benchmarks miss.
 
+Canonical web edition: https://agentpatterns.ai/verification/review-comment-derived-benchmarks/ · CC BY 4.0
+
 A review-comment-derived benchmark turns trusted reviewers' comments on merged pull requests into eval tasks. Each task freezes one PR's diff and metadata; a verifier checks whether the agent recovers the defect the reviewer found. LangChain built ReviewBench this way: it trusted few existing benchmarks "because they don't incorporate our internal review standards" ([LangChain](https://www.langchain.com/blog/evaluating-code-review-agents-with-reviewbench)).
 
 This ReviewBench is LangChain's private suite. It is not GitHub's open ReviewBench, which [Scoring a Code Review Agent on an Open Benchmark Suite](open-code-review-benchmarks.md) covers.

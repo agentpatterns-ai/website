@@ -20,6 +20,8 @@ maturity: emerging
 
 > An administrative effort ceiling caps reasoning effort above every operator control, so a higher request runs at the cap instead of being refused.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/administrative-effort-ceilings/ · CC BY 4.0
+
 Set an effort ceiling when the levels you remove are ones your workload does not need. Claude Code shipped the control in v2.1.267 on 9 September 2026 ([changelog](https://code.claude.com/docs/en/changelog#2-1-267)). `maxEffortLevel` caps the effort level a session can use, and any higher level "runs at the cap instead, including one from `/effort`, the `/model` picker, `--effort`, `CLAUDE_CODE_EFFORT_LEVEL`, a skill's or subagent's `effort` frontmatter, or the model's own default" ([settings reference](https://code.claude.com/docs/en/settings-reference#maxeffortlevel)). Where task difficulty varies widely, the ceiling takes depth the work needed, and the docs describe no warning when `maxEffortLevel` clamps a run.
 
 ## What makes it a ceiling rather than a default

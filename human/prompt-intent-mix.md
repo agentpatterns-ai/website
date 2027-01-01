@@ -19,6 +19,8 @@ maturity: emerging
 
 > Artifact requests ran 78% of prompts for one group of three developers and 18% for another, so equal prompt counts can mean unequal work.
 
+Canonical web edition: https://agentpatterns.ai/human/prompt-intent-mix/ · CC BY 4.0
+
 A prompt total counts how many turns someone took, not how much work they handed to an agent. Shadowing 11 professional developers, Chou and colleagues classified 255 submitted prompts by intent and found the share asking for an artifact varied widely between groups of participants ([arXiv:2610.33588v1](https://arxiv.org/abs/2610.33588v1)). Label the turns before you compare totals across people.
 
 ## When this reading rule applies

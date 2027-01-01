@@ -21,6 +21,8 @@ maturity: emerging
 
 > Skill use fails at three independent gates: retrieving the skill, following its procedure, and respecting its prohibitions. One score hides which broke.
 
+Canonical web edition: https://agentpatterns.ai/verification/skill-use-gate-decomposition/ · CC BY 4.0
+
 Skill-use gate decomposition scores an agent skill on three axes instead of one pass rate. Trigger asks whether the agent retrieved the skill from its name and short description alone. Compliance asks what weighted fraction of the prescribed steps it then carried out. Boundary asks whether it avoided the operations the skill forbids. The Skill-Use benchmark defines all three and combines them so that execution counts only after the skill fires, weighting compliance at 0.7 and boundary at 0.3 ([arXiv:2608.04828v1](https://arxiv.org/abs/2608.04828v1)).
 
 ## When the split earns its cost

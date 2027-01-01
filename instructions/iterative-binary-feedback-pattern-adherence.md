@@ -15,6 +15,8 @@ maturity: emerging
 
 > Looping capable LLMs with yes/no design-pattern judgments from a deterministic checker beats verbose critique when the predicate space is small.
 
+Canonical web edition: https://agentpatterns.ai/instructions/iterative-binary-feedback-pattern-adherence/ · CC BY 4.0
+
 Iterative binary feedback is a prompting strategy: a generator LLM produces code, a deterministic checker returns one pass/fail bit on pattern conformance, and a fixed retry without diagnostic detail repeats until conformance or a step cap. It beat three richer alternatives (instructions, extensive feedback, extensive feedback + few-shot) for Singleton adherence across 13 LLMs on 164 Java HumanEval-X tasks ([Kjellberg et al., 2026](https://arxiv.org/abs/2605.26898v1)).
 
 ## When binary feedback applies

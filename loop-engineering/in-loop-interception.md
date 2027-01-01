@@ -17,6 +17,8 @@ maturity: adopted
 
 > Code at the model-to-tool boundary reads the proposed call before it runs. Runtimes differ less in what they rewrite than in whether they can ask.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/in-loop-interception/ · CC BY 4.0
+
 Reach inside the loop when the side effect is irreversible, or when a correction has to land before the model acts. Stopping a destructive shell command is the first case: once the runtime dispatches it, no later check helps. For every other rule, wrap the loop from outside, where [agent loop middleware](agent-loop-middleware.md) sits off the critical path and cannot stall a turn. The in-loop point is `PreToolUse`. The model has proposed a tool call, the runtime has not dispatched it, and your handler decides what happens next.
 
 ## What the handler can see

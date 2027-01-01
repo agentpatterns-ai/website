@@ -18,6 +18,8 @@ maturity: emerging
 
 > Group agent threats into four layers — context/instruction, tool/action, state/persistence, ecosystem/automation — to map controls against attack surfaces and expose coverage gaps where threats chain across them.
 
+Canonical web edition: https://agentpatterns.ai/security/four-layer-agent-security-taxonomy/ · CC BY 4.0
+
 ## The four layers
 
 [Xu and Chen (2026)](https://arxiv.org/abs/2604.27464) survey autonomous agent security risks and organize them into four execution-relevant layers. The taxonomy is a navigation tool. It does not prescribe defenses; it tells you which defenses sit at which boundary.

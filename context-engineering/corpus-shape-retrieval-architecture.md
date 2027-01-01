@@ -17,6 +17,8 @@ maturity: emerging
 
 > Three yes/no questions about a document collection predict which retrieval failures a re-ranker can fix and which sit above it.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/corpus-shape-retrieval-architecture/ · CC BY 4.0
+
 Classify the collection when a measured baseline has already failed, not before. The classification is a diagnostic that tells you which lever is left, and it costs a domain-expert interview.
 
 ## When classification pays

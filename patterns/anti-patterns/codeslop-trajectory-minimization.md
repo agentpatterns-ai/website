@@ -18,6 +18,8 @@ maturity: emerging
 
 > CodeSlop is the removable code an agent's search leaves in the patch — speculative edits that survive because tests pass, not because they are needed.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/codeslop-trajectory-minimization/ · CC BY 4.0
+
 CodeSlop is the gap between an agent's patch and the smallest behavior-preserving patch that produces the same repair — formally, `len(AP) − len(AP*)` ([Mathai et al., 2026](https://arxiv.org/abs/2607.18161)). It is not bad code. A slop line can be clean, well-named, and reviewed; it is still slop if removing it changes nothing the tests observe. The distinction matters because static quality checks never flag it.
 
 ## Where it comes from
@@ -59,6 +61,7 @@ Not every extra line is slop. The step earns its place only where "passes tests"
 ## Related
 
 - [Abstraction Bloat](abstraction-bloat.md) — the sibling mechanism: over-engineering by training incentive rather than by search residue
+- [Cross-Session Re-Implementation](cross-session-reimplementation.md) — why a fresh session can duplicate a utility that an earlier one wrote
 - [Refactoring Runaway](refactoring-runaway.md) — agents bundling unrequested refactors into a fix, a related source of patch inflation
 - [Shadow Tech Debt](shadow-tech-debt.md) — how per-PR drift compounds silently across a codebase
 - [AI Slop as a Process Problem](../../workflows/slop-as-process-problem.md) — the pipeline-gate mitigation that catches slop at PR time

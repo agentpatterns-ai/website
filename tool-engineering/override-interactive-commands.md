@@ -16,6 +16,8 @@ maturity: adopted
 
 > Suppress interactive prompts with a one-line instruction override so the same command definition serves both human-in-the-loop and fully automated execution.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/override-interactive-commands/ · CC BY 4.0
+
 ## The problem
 
 Commands built for people include interactive decision points: confirmation dialogs, picker menus, review steps. They reach those points through tools like `AskUserQuestion`. Pipeline agents run those same commands unattended, hit the prompts, and stall. The obvious fix is to duplicate each command into "interactive" and "batch" variants. That creates maintenance burden and drift.

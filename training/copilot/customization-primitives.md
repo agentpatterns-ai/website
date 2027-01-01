@@ -12,6 +12,8 @@ last_reviewed: 2026-10-13
 
 > Copilot's customization primitives — instructions, prompt files, agents, skills, hooks, MCP servers, memory, Spaces, and content exclusions — let you override default behavior at increasing levels of specificity. Each addresses a different problem: guidance, enforcement, tool access, or persistent context.
 
+Canonical web edition: https://agentpatterns.ai/training/copilot/customization-primitives/ · CC BY 4.0
+
 Ten primitives compose to control what the agent knows, how it behaves, and what it can do. The [Surface Map](surface-map.md) covers what each surface does — the sections below cover how to extend and constrain them.
 
 ---

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Factory as code keeps the agent delivery definition in version control for configuration comparisons ([configuration](https://www.warp.dev/factories/configuration), [rationale](https://www.warp.dev/blog/build-production-software-factory)).
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/factory-as-code/ · CC BY 4.0
+
 Version the factory definition to compare configurations, as [Lloyd proposes for Warp](https://www.warp.dev/blog/build-production-software-factory). The recommendation here requires covering the concerns that affect outcomes and recording the revision each run uses. [Hadlow's configuration critique](https://mikehadlow.blogspot.com/2012/05/configuration-complexity-clock.html) favors considering ordinary code when a slicker build-test-deploy cycle makes it simpler.
 
 ## What three sources put in the definition

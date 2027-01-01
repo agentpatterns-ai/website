@@ -20,6 +20,8 @@ maturity: emerging
 
 > Prompt-encoded safety constraints drift across memory, delegation, communication, tool use, audit, and optimization; treat them as runtime state that stays fresh, inherited, enforceable, and auditable.
 
+Canonical web edition: https://agentpatterns.ai/security/constraint-drift-multi-agent-safety/ · CC BY 4.0
+
 ## The drift problem
 
 A multi-agent system can produce a compliant final answer while leaking private information through an internal message, delegating authority beyond scope, calling a tool with sensitive context, or losing the evidence needed to reconstruct why an action was allowed ([Li et al., 2026](https://arxiv.org/abs/2605.10481)). The output passes review; the trajectory does not.

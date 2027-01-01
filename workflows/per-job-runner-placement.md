@@ -18,6 +18,8 @@ maturity: emerging
 
 > `runs-on` sets the agent job's runner. Other job classes read their own placement fields, and detection inherits the agent's runner unless overridden.
 
+Canonical web edition: https://agentpatterns.ai/workflows/per-job-runner-placement/ · CC BY 4.0
+
 On GitHub-hosted runners, leave this alone. Hosted runners "execute code within ephemeral and clean isolated virtual machines" ([GitHub Docs: Secure use](https://docs.github.com/en/actions/reference/security/secure-use)), and the Cloud Hypervisor micro-VM runtime requires a "GitHub-hosted Ubuntu x86_64 KVM runner" ([gh-aw Security Architecture](https://github.github.io/gh-aw/introduction/architecture/)). Moving placement gives up both. The decision below starts once something forces the move anyway.
 
 [GitHub Agentic Workflows](../tools/copilot/github-agentic-workflows.md) reached general availability on 2026-10-28, and the Actions Runner Controller path is one of the named additions since the public preview: "Run agentic workflows on self-hosted ARC runners with Docker-in-Docker" ([GitHub Changelog](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available)). That addition is what puts placement in front of a team running agentic workflows on its own infrastructure.

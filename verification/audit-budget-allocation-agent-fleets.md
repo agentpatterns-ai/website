@@ -20,6 +20,8 @@ status: current
 
 > Measure whether an agent's self-reported confidence separates right from wrong on your tasks before you let it order the audit queue.
 
+Canonical web edition: https://agentpatterns.ai/verification/audit-budget-allocation-agent-fleets/ · CC BY 4.0
+
 One person reviewing many agents can inspect only a fraction of the output. Ranking that review queue by stated confidence works only while the score separates correct output from incorrect. Past a threshold it does worse than random, and on five open-weight models tested it carried almost no information ([arXiv:2607.28317](https://arxiv.org/abs/2607.28317v1)).
 
 ## Screen the signal before you rank on it

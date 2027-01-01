@@ -18,6 +18,8 @@ maturity: emerging
 
 > A bounded second retrieval pass that detects a pointer in a retrieved passage, resolves it against the source's own reference table, and re-answers.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/cross-reference-dereference-hop/ · CC BY 4.0
+
 Retrieval can return a pointer instead of an answer. A passage reading "the two versions produced nearly identical results, see Table 3 row (E)" satisfies a top-1 retrieval policy and reads as a finished answer, while the figure the question asked for sits on another page ([Shi, 2026](https://towardsdatascience.com/loop-engineering-for-cross-references-when-rag-answers-see-section-7-2-instead-of-the-actual-answer/)). The dereference hop adds one bounded pass: generation flags the pointer, the orchestrator looks its target up in a table the parser already built, re-retrieves that region, and regenerates.
 
 ## When this applies

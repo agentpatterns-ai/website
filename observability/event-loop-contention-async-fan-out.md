@@ -19,6 +19,8 @@ maturity: adopted
 
 > Fan-out latency rises with agent count when per-response CPU work serializes on one event loop, even while every provider call stays fast.
 
+Canonical web edition: https://agentpatterns.ai/observability/event-loop-contention-async-fan-out/ · CC BY 4.0
+
 A fan-out service that slows down as you add agents has at least three plausible causes, and they share one symptom: the provider reports fast completions while your users see rising latency and timeouts. Telling event-loop contention apart from the other two takes one measurement, not a rewrite.
 
 ## Three causes, one signature

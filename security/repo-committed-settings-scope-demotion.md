@@ -21,6 +21,8 @@ maturity: adopted
 
 > Claude Code honors capability-enabling values only from shell, user, or managed scope and ignores them in a repository's committed file.
 
+Canonical web edition: https://agentpatterns.ai/security/repo-committed-settings-scope-demotion/ · CC BY 4.0
+
 Claude Code resolves each settings key by direction and scope. A value in `.claude/settings.json` that restricts the session can apply, sometimes over managed settings; one that grants a capability or relaxes a limit is dropped. The rule is dependable for that capability and limit-relaxing class. Each key's settings reference entry states the answer, so read its Scope field rather than deduce one from the precedence stack.
 
 ## Where scope demotion applies

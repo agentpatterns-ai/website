@@ -17,6 +17,8 @@ maturity: established
 
 > Reliable agents externalize cognitive burdens into persistent infrastructure rather than waiting for larger models — across four components: memory, skills, protocols, and a coordinating harness.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/externalization-in-llm-agents/ · CC BY 4.0
+
 ## The core shift
 
 Early LLM agents assumed the model's weights would handle everything: recall past decisions, apply consistent procedures, coordinate with tools, and manage execution. This assumption fails at moderate complexity.

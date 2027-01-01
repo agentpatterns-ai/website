@@ -18,6 +18,8 @@ maturity: emerging
 
 > Make spec-code divergence a blocking merge gate and narrow each agent to one ownership path in a machine-readable spec graph.
 
+Canonical web edition: https://agentpatterns.ai/workflows/spec-growth-engine/ · CC BY 4.0
+
 This workflow applies only under three conditions: a codebase large enough that whole-repo context degrades agent output, a specification mature enough that a blocking drift gate produces real signal rather than false-positive noise, and a domain where contracts are stable enough that gating merges on spec adherence does not amount to brittleness tax. Outside those bounds the maintenance cost of the spec graph exceeds the benefit. Within them, the four-component framework (spec graph, spine context assembler, vertical-slice growth protocol, drift gate) closes two failure modes simultaneously — context explosion and silent spec-code drift — without the overhead of heavyweight processes like RUP or MDA ([Grabowski, 2026](https://arxiv.org/abs/2606.27045)).
 
 ## The two failure modes

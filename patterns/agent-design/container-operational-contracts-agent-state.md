@@ -19,6 +19,8 @@ status: current
 
 > A container platform treats the container as disposable. An agent framework saves state in it. The deployment must close that gap.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/container-operational-contracts-agent-state/ · CC BY 4.0
+
 Docker, Compose, and Kubernetes assume you can stop and replace a container at any time. Agent frameworks assume the opposite: they carry conversations across requests, pause a run until a person approves, and resume interrupted work from saved state. Each side documents only its own behavior. Mastouri, Ksontini, and Barrak call the obligations that the combination creates "operational contracts". They test 14 of them against 433 public LangGraph deployments ([Mastouri et al., 2026](https://arxiv.org/abs/2610.34620v1)).
 
 ## What the study covers

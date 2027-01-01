@@ -19,6 +19,8 @@ maturity: emerging
 
 > Severity-stratified evaluation scores findings by band because GPT-4o security prompts shifted the mix toward low severity in one Python study.
 
+Canonical web edition: https://agentpatterns.ai/verification/severity-stratified-security-prompt-evaluation/ · CC BY 4.0
+
 Score security prompts on the severity distribution of findings instead of headline counts. Across 424 security-sensitive Python tasks scanned with Bandit and CodeQL, structural and security guidance in GPT-4o prompts redistributed weakness severity without consistently reducing overall prevalence ([Urmi et al., 2026](https://arxiv.org/abs/2608.24857v1)). Total counts can hide that shift. On LLaMA 3.1-8B, those prompts had no such effect.
 
 | Severity band | GPT-4o, structured | GPT-4o, adversarial-aware | LLaMA 3.1-8B, same progression |

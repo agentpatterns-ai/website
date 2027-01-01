@@ -15,6 +15,8 @@ maturity: established
 
 > Writing a spec doesn’t eliminate engineering precision — it relocates the work. A spec tight enough to drive reliable code generation accumulates schemas, pseudocode, and formal constraints until it becomes code-adjacent. Make it vague and reliability collapses; make it exhaustive and model adherence collapses.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/spec-complexity-displacement/ · CC BY 4.0
+
 ## The fallacy
 
 People sell “just write a spec” as a shortcut: describe what you want, skip the cost of building it. The fallacy is that you cannot skip the cost of precision. You can only move it.

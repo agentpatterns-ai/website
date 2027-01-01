@@ -18,6 +18,8 @@ maturity: established
 
 > Design tools so that each call injects the minimum tokens needed for the next agent decision.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/token-efficient-tool-design/ · CC BY 4.0
+
 Learn it hands-on with [Tool-Call Cost & Latency Budgeting](https://learn.agentpatterns.ai/tool-engineering/cost-and-latency-budgeting/), a guided lesson with quizzes.
 
 !!! note "Also known as"

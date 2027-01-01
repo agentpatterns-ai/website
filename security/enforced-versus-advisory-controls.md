@@ -20,6 +20,8 @@ maturity: emerging
 
 > A control the runtime evaluates bounds an LLM-native IDE. A control stated inside the model's context does not.
 
+Canonical web edition: https://agentpatterns.ai/security/enforced-versus-advisory-controls/ · CC BY 4.0
+
 Sort every safeguard around a coding agent by where it gets evaluated. Filesystem permissions, container boundaries, and scoped credentials are checked outside the model, so the agent cannot argue with them. Ignore files, rules files, and prompt-level prohibitions are resolved by the model alongside the task, and they lose to it often enough to dominate the categories developers report.
 
 ## What developers actually report

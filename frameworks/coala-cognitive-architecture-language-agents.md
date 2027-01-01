@@ -1,7 +1,7 @@
 ---
-title: "Cognitive Architectures for Language Agents (CoALA): A Classifier for Agent Harnesses"
+title: "CoALA Agent Architecture (Cognitive Architectures for Language Agents)"
 term: "Cognitive Architectures for Language Agents (CoALA)"
-description: "CoALA names language agents along three axes — memory, action space, decision loop — as a classifier for harness artifacts coding-agent teams already maintain."
+description: "The CoALA agent framework classifies a harness by memory, action space, and decision loop. Use it to identify missing types of memory."
 tags:
   - frameworks
   - agent-design
@@ -17,6 +17,8 @@ maturity: established
 
 > A descriptive framework that names harness artifacts along three axes — memory, action space, decision loop — so structural gaps in an agent become visible.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/coala-cognitive-architecture-language-agents/ · CC BY 4.0
+
 CoALA (Cognitive Architectures for Language Agents) is a peer-reviewed conceptual framework published by Sumers, Yao, Narasimhan, and Griffiths in 'Transactions on Machine Learning Research' ([arXiv:2309.02427](https://arxiv.org/abs/2309.02427)). It organizes every language agent — from a one-shot Copilot edit to a long-running Claude Code session — along three axes borrowed from cognitive science and symbolic AI: a modular memory system, a structured action space, and a generalized decision-making loop. The contribution is taxonomy, not implementation. The paper describes its use as "retrospectively" surveying existing agents and "prospectively" identifying gaps, never as a build recipe ([arXiv:2309.02427](https://arxiv.org/abs/2309.02427)).
 
 The value for a practitioner shipping with Claude Code, Copilot, or Cursor is exactly that scope. Naming each component an agent already uses — context window, transcript, RAG index, instruction file — exposes which CoALA category is missing.
@@ -31,7 +33,9 @@ CoALA earns its keep under three conditions. Outside them, it adds vocabulary wi
 
 For single-turn agents — a one-shot code completion, a one-call shell command — CoALA's loop and four memory types describe phases that do not exist. Anthropic's [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) names this directly: "find the simplest solution possible, and only increase complexity when needed." Apply CoALA only after the agent is already complex enough to confuse you.
 
-## The three axes
+## How does CoALA classify agent architecture?
+
+The CoALA framework classifies a coding agent's architecture by its memory, action space, and decision loop. In Claude Code, the classifier treats the context window as working memory and `CLAUDE.md` as procedural memory.
 
 ### Memory
 

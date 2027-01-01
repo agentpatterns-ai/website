@@ -18,6 +18,8 @@ maturity: established
 
 > Supervise an agent pipeline by gating before irreversible actions and public-impact decisions, not reversible steps — over-gating defeats automation, under-gating ships errors.
 
+Canonical web edition: https://agentpatterns.ai/workflows/human-in-the-loop/ · CC BY 4.0
+
 Related lesson: [Where You Stand](https://learn.agentpatterns.ai/workflows/where-you-stand/) covers this concept in a hands-on lesson with quizzes.
 
 !!! info "Also known as"

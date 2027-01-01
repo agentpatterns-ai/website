@@ -19,6 +19,8 @@ maturity: established
 
 > Replace self-reported agent claims ("Build passed") with structured records — every verification step is an INSERT, every evidence bundle is a SELECT.
 
+Canonical web edition: https://agentpatterns.ai/verification/verification-ledger/ · CC BY 4.0
+
 Learn it hands-on with [The Verification Ledger guided lesson](https://learn.agentpatterns.ai/verification/the-verification-ledger/), which includes quizzes.
 
 ## The problem with self-reported verification

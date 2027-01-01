@@ -14,6 +14,8 @@ status: current
 
 > Managed PostToolUse hooks skip tool calls refused before they ran (Claude Code 2.1.328), so an audit log built on them misses refusals.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/managed-posttooluse-skips-refused-calls/ · CC BY 4.0
+
 Claude Code 2.1.328 (November 19, 2026) changed managed `PostToolUse` hooks so they no longer fire for calls refused before they ran. A managed hook that wrote a log entry, rewrote a result, blocked, or stopped the turn on those calls does none of that now. Log refusals at an event that sees the decision, and treat `PostToolUse` as a record of calls that completed.
 
 ## What changed

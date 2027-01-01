@@ -18,6 +18,8 @@ maturity: emerging
 
 > For long, structured tasks, have the harness dispatch each plan unit instead of leaving the plan in the prompt.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/plan-as-control-flow/ · CC BY 4.0
+
 ## When this applies
 
 The study suggests plan as control flow pays off for long plans, and for tasks where you can pick the plan shape ahead of time. Those two conditions come from the paper's results. The third, that a bad plan costs less than a drifting one, is this page's heuristic. Outside those conditions, a plan in context is often enough, or enforcement makes things worse. The evidence is one study on three models, so test the conditions on your own agent.

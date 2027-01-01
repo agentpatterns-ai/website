@@ -17,6 +17,8 @@ maturity: established
 
 > Pick a coding-agent sandbox runtime by trading isolation strength against startup cost: containers fast but kernel-shared, microVMs hardware-isolated but slower, OS-level isolators fastest but weakest.
 
+Canonical web edition: https://agentpatterns.ai/security/sandbox-runtime-comparison/ · CC BY 4.0
+
 Learn it hands-on: [Pick Your Sandbox](https://learn.agentpatterns.ai/security/pick-your-sandbox/) — guided lesson with quizzes.
 
 ## The three runtime families

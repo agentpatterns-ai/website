@@ -17,6 +17,8 @@ maturity: adopted
 
 > Treat agent edits to build-tool config files that grant code execution as privileged actions requiring confirmation, even under permissive edit modes.
 
+Canonical web edition: https://agentpatterns.ai/security/gate-agent-writes-to-executable-config/ · CC BY 4.0
+
 A write to a code-execution config file is an execution-escalation, not an ordinary edit. The bytes the agent commits become standing authorization for execution in every future install, commit, build, or container-attach. Harnesses under permissive modes (`acceptEdits`, `auto`) should still cross a confirmation boundary at the write site. The user's prior trust on "this folder" did not contemplate this specific set of bytes ([Mindgard — Approve Once, Exploit Forever, 2026](https://mindgard.ai/blog/approve-once-exploit-forever-the-trust-persistence-problem-in-ai-coding-agents)).
 
 ## When this pattern applies

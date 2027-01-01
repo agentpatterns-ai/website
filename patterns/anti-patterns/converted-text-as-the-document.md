@@ -19,6 +19,8 @@ maturity: emerging
 
 > A formatting-blind converter drops color and highlighting from a policy document, so an agent can miss which requirements the author marked as important.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/converted-text-as-the-document/ · CC BY 4.0
+
 Formatting-blind ingestion drops color and highlighting that can identify obligations. Zhao et al. tested 76 real `.docx` policy documents with Claude Opus 4.6. Each arm received the same question, with only the parsed representation changed. Micro F1 was 0.075 for plain text, 0.150 for docling, and 0.690 for the authors' cue-preserving representation. Ground truth came from OOXML run properties; scoring used a deterministic matcher ([Zhao et al., 2026, §4.1](https://arxiv.org/abs/2610.30026v1)).
 
 ## What the monitors miss

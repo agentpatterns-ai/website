@@ -18,6 +18,8 @@ maturity: emerging
 
 > A model priced twice as high per token can finish a task for less total cost — but only when the harness lets it delegate.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/pricier-per-token-cheaper-per-task/ · CC BY 4.0
+
 What you are pricing is the model and the harness together. Per-token price orders models correctly inside a plain agent loop, and can order them backwards once the harness gives the lead model somewhere cheaper to send work. The bill then follows what the lead declines to do itself.
 
 ## The condition that decides it

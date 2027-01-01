@@ -18,6 +18,8 @@ maturity: established
 
 > Split a cloud agent into three independent layers — agent loop, machine state, conversation state — so pods, sessions, and threads recover separately.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cloud-agent-state-layer-decoupling/ · CC BY 4.0
+
 Three-layer state decoupling keeps a cloud agent's agent loop, machine state, and conversation state as separate runtime components — each addressable and reassignable so no single infrastructure failure costs a user thread, a sandbox, or in-flight reasoning. Cursor names the pattern directly: "keep the agent loop, the machine state, and the conversation state as decoupled components" ([Cursor, 2026-05-21](https://cursor.com/blog/cloud-agent-lessons)).
 
 ## When this pattern applies

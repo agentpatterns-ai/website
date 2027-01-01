@@ -19,6 +19,8 @@ maturity: emerging
 
 > A deterministic fast path answers the easy majority of requests from a score, a cache, or a dictionary, with no model call at all.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/deterministic-fast-paths/ · CC BY 4.0
+
 A deterministic fast path is a routing rung that sits below every model in the stack. Before a request goes to a cheap model, the fast path asks whether it needs a model at all, using signals the system has already computed. One enterprise retrieval pipeline began with "Three round-trips to a hosted model, in series, before the user sees a word" for parsing, arbitration, and generation. Routing an easy question past all three gave the reported contrast: "Two seconds through the full pipeline, or a tenth of a millisecond routed past it" ([Shi, Towards Data Science](https://towardsdatascience.com/cut-an-enterprise-rag-pipelines-latency-and-cost-by-calling-the-llm-less-not-by-buying-a-faster-model/)).
 
 ## When this applies

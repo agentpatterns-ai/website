@@ -20,6 +20,8 @@ maturity: emerging
 
 > Declare where a subtask ends without spawning an agent to run it. On SWE-Milestone, inline scopes matched delegation's score at 73.7% lower cost.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/subtask-boundaries-over-delegation/ · CC BY 4.0
+
 Three conditions decide whether declaring subtask boundaries beats delegating them. The work has to nest more than one level, the markers have to reach the model's input rather than sit only in the harness, and child-agent turns have to be what your bill is made of. Where all three hold, the saving is large. On SWE-Milestone with GPT-5.6 Sol, SpineCodex scored 42.6% against Recursive Subagent's 42.4% and spent $460.77 against $1,749.73 ([Xiang et al., arXiv:2610.37224v1](https://arxiv.org/abs/2610.37224v1)). Where they do not, you are buying a tie and maintaining a runtime for it.
 
 ## The two decisions in one call

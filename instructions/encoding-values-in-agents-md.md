@@ -18,6 +18,8 @@ maturity: emerging
 
 > Values written as AGENTS.md prose rarely change agent behavior; pair each one with a verification command or move it to a lower enforcement layer.
 
+Canonical web edition: https://agentpatterns.ai/instructions/encoding-values-in-agents-md/ · CC BY 4.0
+
 ## The empirical gap
 
 Two recent corpus studies measured what developers encode in context files. Functional content dominates; values content is sparse.

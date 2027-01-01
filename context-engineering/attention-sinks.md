@@ -17,6 +17,8 @@ maturity: emerging
 
 > Transformer models disproportionately attend to initial tokens regardless of their semantic content. Position determines attention weight, not importance.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/attention-sinks/ · CC BY 4.0
+
 Related lesson: [Lost in the Middle](https://learn.agentpatterns.ai/context-engineering/lost-in-the-middle/). This concept features in a hands-on lesson with quizzes.
 
 !!! info "Also known as"

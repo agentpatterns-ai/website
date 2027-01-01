@@ -20,6 +20,8 @@ maturity: emerging
 
 > On a point release, keep your prompt, re-test effort and token budgets on your own tasks, and make the switch one you can revert.
 
+Canonical web edition: https://agentpatterns.ai/workflows/model-upgrade-retest-and-rollback/ · CC BY 4.0
+
 Use this when you own the prompt, the effort setting and the model ID, and you have tasks you can run again. A jump across model generations needs a [fresh prompt baseline](../instructions/prompt-rewrite-on-cross-generation-migration.md) instead. The worked case is Claude Opus 5.5 to Claude Opus 5.6.
 
 ## Why a point release still needs a re-test

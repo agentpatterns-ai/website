@@ -19,6 +19,8 @@ status: current
 
 > `gh skill` turns skill install, search, update, and publish into scriptable GitHub CLI operations — usable in repo bootstrap scripts, CI, and enterprise provisioning.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/gh-skill-cli-management/ · CC BY 4.0
+
 Released 2026-04-16 in GitHub CLI v2.90.0, `gh skill` is a new top-level command group that discovers, installs, manages, and publishes [agent skills](../../standards/agent-skills-standard.md) from GitHub repositories ([GitHub Changelog](https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli)). The feature shipped as public preview.
 
 ## Command surface

@@ -13,6 +13,8 @@ maturity: emerging
 
 > Write goals, non-goals, constraints, and completion criteria into an immutable file the agent reads but cannot modify — preventing drift even across context compaction.
 
+Canonical web edition: https://agentpatterns.ai/instructions/frozen-spec-file/ · CC BY 4.0
+
 ## The problem
 
 Agents build impressive things that are wrong. Over long sessions, the original objective blurs: context compaction drops nuance, the agent reinterprets constraints it finds inconvenient, and scope creeps in directions nobody asked for. The result is coherent, high-quality code that solves a subtly different problem than assigned.

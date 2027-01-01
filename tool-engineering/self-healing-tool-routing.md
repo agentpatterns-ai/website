@@ -18,6 +18,8 @@ maturity: adopted
 
 > Route tool calls through a cost-weighted graph; recompute paths on failure and invoke the LLM only when no feasible path exists.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/self-healing-tool-routing/ · CC BY 4.0
+
 ## The problem with LLM-driven control flow
 
 In a ReAct-style loop, the LLM decides which tool to call on every step, including retries and fallbacks. Most follow deterministic rules: this tool failed, use the next available one. Routing them through the LLM wastes inference budget and adds latency for decisions that need no reasoning — the cost [token-efficient tool design](../token-engineering/token-efficient-tool-design.md) targets.

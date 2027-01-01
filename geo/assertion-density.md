@@ -14,6 +14,8 @@ maturity: adopted
 
 > Replace vague qualifiers with specific numbers, dates, sample sizes, and attributed quotes. The Princeton GEO study found this is the highest-impact single rewrite technique for AI citation rates — up to 41% improvement in source visibility.
 
+Canonical web edition: https://agentpatterns.ai/geo/assertion-density/ · CC BY 4.0
+
 Learn it hands-on with the [Assertion Density guided lesson and quizzes](https://learn.agentpatterns.ai/geo/assertion-density/).
 
 ## Why specificity gets cited

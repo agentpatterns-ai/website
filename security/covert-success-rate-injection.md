@@ -21,6 +21,8 @@ status: current
 
 > Covert success rate counts injections that ran and left no trace in the agent's final reply, so nothing in that reply flags them.
 
+Canonical web edition: https://agentpatterns.ai/security/covert-success-rate-injection/ · CC BY 4.0
+
 Report attack success rate split by whether the user could see the attack, under three conditions: the agent follows a ReAct-style loop, the user's view of the run is the final response rather than a streamed transcript, and your residual attack success rate is above zero. Outside those conditions the split measures nothing you can act on. Inside them, a single ASR figure hides the part of the risk your users have no way to catch.
 
 ## What the split measures

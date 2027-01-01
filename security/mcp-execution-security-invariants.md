@@ -20,6 +20,8 @@ maturity: emerging
 
 > Eight named runtime invariants make MCP execution-layer security explicit and testable, so no single bypassed check authorizes an attack.
 
+Canonical web edition: https://agentpatterns.ai/security/mcp-execution-security-invariants/ · CC BY 4.0
+
 Execution-layer security invariants are named properties a Model Context Protocol runtime enforces on every tool call and data movement, checked in code rather than assumed across clients, servers, prompts, and approval dialogs. A benchmark of the HCP (Handle-Capability Protocol) reference runtime names eight and shows that a runtime enforcing all of them blocks all ten modeled attacks, while a connection-layer mitigation that checks one boundary at a time blocks only four ([Liu, 2026](https://arxiv.org/abs/2606.29073)).
 
 The full runtime earns its complexity under specific conditions: a multi-server deployment, an attack surface that includes confused-deputy and cross-tool data-movement risk, and providers willing to expose canonical resources and declared capabilities. A single-server, low-risk setup pays for a grant store, a handle vault, and a data-pipe policy engine it may never exercise — reach for it when the threat model, not the protocol, demands it.

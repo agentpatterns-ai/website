@@ -19,6 +19,8 @@ maturity: emerging
 
 > Post-success agent spend splits two ways: tokens after a pass the agent observed, and tokens after one it never checked for.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/observed-pass-token-accounting/ · CC BY 4.0
+
 Compute that split before you buy a stopping rule, under two conditions: your harness leaves running the check to the model, and that check is the acceptance oracle for the task. Where both hold, the split names which intervention your spend needs. Where either fails, the split either returns nothing or sends you to suppress verification worth keeping.
 
 ## What the split showed

@@ -17,6 +17,8 @@ maturity: emerging
 
 > CRA-only reviewed PRs merge at 45.20% versus 68.37% for human-only reviewed PRs — a 23-point gap explained by low signal ratios, not tool failure.
 
+Canonical web edition: https://agentpatterns.ai/code-review/cra-merge-rate-gap/ · CC BY 4.0
+
 ## The evidence
 
 An empirical study of 3,109 PRs from the AIDev dataset (HuggingFace-hosted repositories) measures how reviewer composition affects merge outcomes ([arXiv:2604.03196](https://arxiv.org/abs/2604.03196v1)). The study sorts each PR by reviewer type — CRA-only, human-only, or mixed — and tracks the merge rate.

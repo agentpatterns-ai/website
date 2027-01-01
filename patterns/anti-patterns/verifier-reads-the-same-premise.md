@@ -20,6 +20,8 @@ status: current
 
 > A verifier prompted from the same task description inherits its false premise, so selection returns a wrong program over a correct one in the pool.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/verifier-reads-the-same-premise/ · CC BY 4.0
+
 Two conditions have to hold. The task description asserts something untrue, and that same description reaches both the candidate generator and whatever writes the tests used to pick the winner. The pass rate then stops being an independent check, because the tests that would expose the shortcut are the ones the verifier no longer writes. The authors name this Verification Trap. A task counts as trapped when the "candidate pool contains at least one hidden-test-correct program, but the selector returns a hidden-test-wrong candidate" ([He et al., 2026](https://arxiv.org/abs/2610.05170v1)).
 
 ## The anti-pattern

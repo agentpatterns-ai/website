@@ -20,6 +20,8 @@ status: current
 
 > Hidden AI-directed text in GitHub issues is real but mostly not an attack; filter it by author, and grant permission through labels or checks.
 
+Canonical web edition: https://agentpatterns.ai/security/hidden-ai-directed-text-github/ · CC BY 4.0
+
 Hidden AI-directed text is text in an issue, pull request, or comment that GitHub does not render for people but that an agent reading the raw Markdown receives in full. A scan of 142.7 million issues, pull requests and comments found 2,281 validated items in 435 repositories, about 16 per million ([Nakibly and Babo, 2026](https://arxiv.org/abs/2611.28763v1)). Only 43 of them, 2%, were attacks.
 
 The risk applies under three conditions. An outsider can trigger the agent by opening an issue or posting a comment. The agent holds secrets, a shell, or write scopes. Or your own automation acts on hidden markers without checking who wrote them. If none of these hold, the measured attack rate of one in 3.3 million items gives little reason to build more.

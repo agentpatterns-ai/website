@@ -19,6 +19,8 @@ maturity: emerging
 
 > A runtime control checks only the agent actions whose path crosses it, so map each action path to the layer that sees it.
 
+Canonical web edition: https://agentpatterns.ai/security/runtime-control-path-coverage/ · CC BY 4.0
+
 Runtime control path coverage is the set of an agent's action paths that a control actually evaluates. The guardscope paper states the limit plainly: "a control can only evaluate the actions that cross the point where it is placed, and an agent can act through more paths than the tool-call channel" ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)). It counts 15 action paths and eight topology designs for where a control sits. In its derived matrix, five of the paths cross no enforcement point below the kernel ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)).
 
 This applies when your agent can execute locally: run a shell, write files, or spawn processes. In the paper's path table, P3 is when "the harness launches a subprocess (shell, interpreter, or executable)", and a P12 process "continues running or resumes after the invocation returns" ([Toyoda et al., 2026](https://arxiv.org/abs/2611.15223v1)).

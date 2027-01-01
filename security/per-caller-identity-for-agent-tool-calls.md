@@ -18,6 +18,8 @@ maturity: emerging
 
 > The identity a tool call carries decides what the agent sees, what the audit log records, and whose rate limit drains.
 
+Canonical web edition: https://agentpatterns.ai/security/per-caller-identity-for-agent-tool-calls/ · CC BY 4.0
+
 Every tool call arrives at the external system carrying one identity, and that system decides authorization, attribution, and quota from it. LangChain's Connections splits the decision into two independent axes: "A connection has an owner and a credential type, and they are independent." The owner is either the deployment or the caller, and the credential is either a static secret or an OAuth grant ([Moreira, LangChain, 2026-09-09](https://www.langchain.com/blog/connections-managed-credentials-and-per-caller-identity-for-managed-deep-agents)). Where you keep the key is a different question: "A key in `.env` answers what the agent may do. It has no way to answer who asked."
 
 ## When per-caller identity earns its cost

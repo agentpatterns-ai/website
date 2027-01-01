@@ -20,6 +20,8 @@ maturity: emerging
 
 > An unattended run's posted message is the only output a human sees, so it must tell apart every state the run can end in.
 
+Canonical web edition: https://agentpatterns.ai/workflows/unattended-run-reporting-contract/ · CC BY 4.0
+
 An unattended agent run needs a reporting contract. The contract fixes which run states the destination message must distinguish and when the run may move its own state forward. Anthropic's reference build of a weekday Slack and GitHub "daily brief" on Claude Managed Agents states the design goal directly: "Most of the design is about failing well when nobody is watching" ([daily-brief README](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/daily-brief)).
 
 The contract applies when the run has a human reader at the end and the task is well defined enough to write its bookkeeping down. It does not cover which tasks belong on a schedule. The source post does not answer that question, and this page does not put an answer in Anthropic's mouth. For trigger choice, see [Loop Trigger Selection](../loop-engineering/loop-trigger-selection.md).

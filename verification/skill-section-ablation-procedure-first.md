@@ -19,6 +19,8 @@ maturity: emerging
 
 > On 12-task sets with task-specific skills, removing the procedure section delayed Claude's first edit most but did not significantly lower pass rate.
 
+Canonical web edition: https://agentpatterns.ai/verification/skill-section-ablation-procedure-first/ · CC BY 4.0
+
 A leave-one-out study of agent skill sections ranks the procedure first on one measure. Removing it delayed the first edit to the target file by 6.7% of the step budget, while pass rate fell by 3.1 points (p = 0.15) ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1)). The skills in the study stated the fix location in every section, so the result speaks to specific skills and says little about generic ones ([arXiv:2612.12725v1](https://arxiv.org/abs/2612.12725v1), section 3.3).
 
 ## Conditions that bound the result

@@ -13,6 +13,8 @@ maturity: established
 
 > A four-step checklist for writing agent-ready task descriptions that maximize autonomous execution quality: Write effective issues, Refine instructions, Atomic tasks, Pair with the agent.
 
+Canonical web edition: https://agentpatterns.ai/instructions/wrap-framework-agent-instructions/ · CC BY 4.0
+
 ## Origin
 
 GitHub introduced WRAP in a [blog post about the Copilot coding agent](https://github.blog/ai-and-ml/github-copilot/wrap-up-your-backlog-with-github-copilot-coding-agent/). The framework targets issue descriptions for autonomous agents, but the principles apply wherever humans delegate tasks to AI.

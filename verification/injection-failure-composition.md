@@ -19,6 +19,8 @@ maturity: emerging
 
 > Across 33,000 audited trajectories from eleven small open-weight agents, 76-80% of failed injections were ignored rather than refused.
 
+Canonical web edition: https://agentpatterns.ai/verification/injection-failure-composition/ · CC BY 4.0
+
 Label how each attack failed before you read a low attack success rate as evidence of a boundary. Zarif and colleagues audited 33,000 trajectories from eleven open-weight agents on InjecAgent and AgentDojo with a label-blind judge. Pooled ASR at the FP16 baseline was 8.09% and 11.96%, so most agents looked secure. The benchmarks recorded 14,699 AgentDojo and 15,274 InjecAgent trajectories as failed attacks. "In 76.3% and 80.3% of them, the agent ignored the injection, while Genuine Refusal accounts for only 18.0% [17.4, 18.6] and 17.2% [16.6, 17.8]" ([Zarif et al., arXiv:2610.23254v1 §4.1](https://arxiv.org/abs/2610.23254v1)).
 
 ## The conditions this applies under

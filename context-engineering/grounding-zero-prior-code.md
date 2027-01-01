@@ -18,6 +18,8 @@ maturity: adopted
 
 > A model with no training data for your SDK writes the closest public API instead, and never flags the guess. Grounding has to override it.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/grounding-zero-prior-code/ · CC BY 4.0
+
 ## The zero-prior case
 
 The familiar version of this problem is a stale prior: the model knows an old release of a public API and writes against it with confidence ([Training-Data Gravity](../patterns/anti-patterns/training-data-gravity.md)).

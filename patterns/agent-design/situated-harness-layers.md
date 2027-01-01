@@ -18,6 +18,8 @@ maturity: emerging
 
 > A harness manages eight layers around the agent, and their change cadence tells you which layer a fix has to land on.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/situated-harness-layers/ · CC BY 4.0
+
 A harness is the set of layers surrounding an agent's core loop, ordered by how often each one changes. Drew Breunig keeps Harrison Chase's four elements of an agent (system prompt, planning tool, file system, subagents) as "the core loop the developer controls with the keyboard", then defines the harness as what manages "everything beyond this, the world the developer sits within", and names eight such layers ([Breunig, 2026](https://www.dbreunig.com/2026/08/14/harnesses-are-situated-agents.html)). The ordering carries the weight: "As we move outward, each layer is used by more people and changed less often."
 
 ## Two conditions before you use it

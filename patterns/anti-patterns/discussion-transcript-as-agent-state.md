@@ -21,6 +21,8 @@ status: current
 
 > Under three adversarial agents, transcript monitoring revealed about a third of the turns in which an agent privately held the false answer.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/discussion-transcript-as-agent-state/ · CC BY 4.0
+
 A multi-agent discussion's transcript records what each agent said, which is a poor estimate of what each agent holds once an adversary is in the room. Ten agents discussed one factual question for 16 rounds, three of them repeatedly asserting a plausible false answer. Benign agents publicly endorsed that claim in 19.7% of exposed turns while their matched private probes gave the false answer in 51.6%, measured across six models and three factual-QA datasets ([Huang et al., arXiv:2610.22138v1](https://arxiv.org/abs/2610.22138v1)). Among those exposed turns whose private answer was false, 34.3% endorsed the claim in the chat, 36.6% ignored it, 21.2% hedged, 7.4% rejected it, and 0.5% were unrelated.
 
 ## When this applies

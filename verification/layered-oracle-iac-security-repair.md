@@ -19,6 +19,8 @@ maturity: emerging
 
 > Stack scanner-pass, full-scanner, validate, plan, and plan-diff oracles so an LLM security fix has to clear behavioral checks, not just clear the targeted finding.
 
+Canonical web edition: https://agentpatterns.ai/verification/layered-oracle-iac-security-repair/ · CC BY 4.0
+
 ## When this pattern applies
 
 The stack only earns its CI cost when these conditions hold. Skip it when any one fails — a simpler gate covers the case.

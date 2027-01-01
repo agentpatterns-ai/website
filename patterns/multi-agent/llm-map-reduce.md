@@ -19,6 +19,8 @@ maturity: established
 
 > Map-reduce splits a large input into context-window-sized chunks, processes each independently (map), then combines the chunk results into one coherent output (reduce).
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/llm-map-reduce/ · CC BY 4.0
+
 !!! note "Also known as"
     Chunk-Process-Merge, Parallel Summarization, Input-Partitioned Fan-Out. For the task-level delegation variant, see [Orchestrator-Worker](orchestrator-worker.md). For same-task parallel diversity, see [Fan-Out Synthesis](fan-out-synthesis.md). For implementation, see [Sub-Agents Fan-Out](sub-agents-fan-out.md).
 

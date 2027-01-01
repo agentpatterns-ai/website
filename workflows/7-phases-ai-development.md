@@ -17,6 +17,8 @@ maturity: established
 
 > Feature-scale AI-assisted development runs through seven alternating phases, each with a distinct human/agent ratio and a concrete handoff criterion.
 
+Canonical web edition: https://agentpatterns.ai/workflows/7-phases-ai-development/ · CC BY 4.0
+
 Related lesson: [Research, Plan, Implement](https://learn.agentpatterns.ai/workflows/research-plan-implement/) — a hands-on lesson with quizzes covers this concept.
 
 This model operates at the feature lifecycle level — a single feature or project from idea to production. It is distinct from the [Research-Plan-Implement pattern](research-plan-implement.md) (a per-task inner loop) and the [AI Development Maturity Model](ai-development-maturity-model.md) (a career-phase adoption arc).

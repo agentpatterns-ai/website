@@ -20,6 +20,8 @@ maturity: emerging
 
 > An error step the caller cannot execute costs more recovery than saying nothing, and only on failures the agent cannot diagnose itself.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/caller-actionable-error-steps/ · CC BY 4.0
+
 A server that answers an expired session with `Please run: reddit-mcp-buddy --auth` is writing for a reader with a terminal. An agent limited to that server's tools reads the same sentence, has no terminal, and stops. Over 24 expired-credential scenarios and five OpenAI models, the cause statement alone recovered 82% of tasks. With the terminal command added, recovery "fell from 82% to 45% on average, and 55% of trials ended without a repair" ([Xu and Wu, §5.1](https://arxiv.org/abs/2609.35381v1)). Replacing the command with the name of the server's own login tool returned recovery to 84%.
 
 The rule has two halves, and they apply in different places. Delete any next step your caller may not be able to perform. Add a step naming one of your tools only where the agent cannot see the failure in its own call.

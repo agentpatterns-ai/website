@@ -18,6 +18,8 @@ maturity: established
 
 > Preserve failed actions and error traces in context. Retained failures act as negative examples that steer the model away from approaches it has already tried.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/error-preservation-in-context/ · CC BY 4.0
+
 Related lesson: [Staying on Target](https://learn.agentpatterns.ai/context-engineering/staying-on-target/) covers this concept in a hands-on lesson with quizzes.
 
 ## The counter-intuitive tradeoff

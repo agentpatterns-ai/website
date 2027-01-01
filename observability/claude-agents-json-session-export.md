@@ -18,6 +18,8 @@ maturity: adopted
 
 > `claude agents --json` prints live background Claude Code sessions as a JSON array — a scriptable inventory substrate for status bars, dashboards, and fleet checks.
 
+Canonical web edition: https://agentpatterns.ai/observability/claude-agents-json-session-export/ · CC BY 4.0
+
 Related lesson: [Leaving a Trail, a hands-on lesson with quizzes](https://learn.agentpatterns.ai/observability/leaving-a-trail/).
 
 `claude agents --json` is the read-only inventory surface for background sessions — it answers "what is running, where, in what state" without scraping the TUI or reading state files.

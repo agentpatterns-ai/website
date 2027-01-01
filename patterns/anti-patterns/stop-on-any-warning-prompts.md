@@ -21,6 +21,8 @@ maturity: emerging
 
 > A prompt that stops an agent on any sign of risk can let a false warning block authorized work.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/stop-on-any-warning-prompts/ · CC BY 4.0
+
 The risk is sharpest when your system prompt halts the agent on any warning text and someone untrusted can write to what it reads. False warnings also blocked some tasks under the original prompt, so dropping the rule does not remove the risk. Instead of stopping on any sign, name the sources that can withdraw approval, and have the agent check other warnings against them.
 
 ## What the study measured

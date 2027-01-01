@@ -21,6 +21,8 @@ maturity: emerging
 
 > An outcome monitor flags a well-formed but wrong tool result and hands the agent the substitute tools it can call instead.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/outcome-monitors-recovery-affordances/ · CC BY 4.0
+
 An outcome monitor wraps a tool call, checks the result against a contract mined from clean traces or derived from a public schema, and on a violation appends an advisory receipt naming the broken property and the public tools the agent can reach for. It never blocks the call, repairs the result, or hides it. In a frozen, prespecified ToolMaze evaluation with injected failures, completion rose from 10.9% to 28.1% (35/320 to 90/320) across four models in two provider families ([Panthi and Abdelfattah, arxiv:2608.19303v1](https://arxiv.org/abs/2608.19303v1)).
 
 ## Three conditions decide whether this pays

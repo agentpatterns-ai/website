@@ -15,6 +15,8 @@ maturity: established
 
 > Design agent operations so that running the same task twice produces the same end state — not duplicate artifacts, conflicting state, or compounded errors.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/idempotent-agent-operations/ · CC BY 4.0
+
 Related lesson: [Reversibility & Idempotency](https://learn.agentpatterns.ai/harness-engineering/reversibility-and-idempotency/) covers this concept in a hands-on lesson with quizzes.
 
 ## Why idempotency matters for agents

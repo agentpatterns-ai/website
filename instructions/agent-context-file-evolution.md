@@ -18,6 +18,8 @@ maturity: adopted
 
 > Agent Context Files grow monotonically; pair every add-on-drift update with a compact pass that deletes or consolidates.
 
+Canonical web edition: https://agentpatterns.ai/instructions/agent-context-file-evolution/ · CC BY 4.0
+
 Agent Context Files (ACFs) — `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md` — are not write-once documentation. The first large-scale empirical study of 2,303 ACFs from 1,925 repositories found that 67.4% of Claude Code files are modified in multiple commits, in short bursts at median intervals of 24.1h (Claude Code), 22.0h (Codex), and 70.7h (Copilot) ([Chatlatanagulchai et al., 2025](https://arxiv.org/abs/2511.12884v2)). Median deletions are under 15 words per commit. Those numbers imply one maintenance discipline: update triggers tied to code-evolution events, paired with an explicit pruning pass.
 
 ## When this applies

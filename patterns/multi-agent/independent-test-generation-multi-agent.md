@@ -20,6 +20,8 @@ maturity: established
 
 > Separate code generation and test generation into independent agents so the test writer never sees the generated code. When a single agent writes both, test accuracy drops from 87.8% to 61.0% — the test writer inherits the code writer's blind spots.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/independent-test-generation-multi-agent/ · CC BY 4.0
+
 !!! note "Also known as"
     Blind Test Generation, Code-Test Separation Pattern. For the general evaluator-generator loop, see [Evaluator-Optimizer Pattern](../agent-design/evaluator-optimizer.md). For human-written tests as agent spec, see [TDD Agent Development](../../verification/tdd-agent-development.md). For role specialization in parallel agents, see [Specialized Agent Roles](../agent-design/specialized-agent-roles.md).
 

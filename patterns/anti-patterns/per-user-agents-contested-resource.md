@@ -22,6 +22,8 @@ status: current
 
 > No per-user agent holds the cross-user ranking of a contested shared resource, so the untreated team trails one coordinator in all four environments measured.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/per-user-agents-contested-resource/ · CC BY 4.0
+
 Four developers' agents shared one or two CI runners before a release freeze. They merged 81% (Claude Opus 5) and 78% (Claude Sonnet 5) of the value of the best feasible release plan. One agent serving all four reached 92% and 93%, and it "outperforms in every scenario" ([arXiv:2610.00583v1](https://arxiv.org/abs/2610.00583v1)). The two diverged on order. The team's merge order "agrees with the value order for 19–49% of merged PR pairs, against 97–100% for the coordinator".
 
 ## When this applies

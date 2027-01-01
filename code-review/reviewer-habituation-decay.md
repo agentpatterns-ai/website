@@ -20,6 +20,8 @@ maturity: emerging
 
 > Repeat exposure to agent PRs lifts a reviewer's approval rate and cuts comments while latency grows. Three co-moving signals separate habituation from trust gain.
 
+Canonical web edition: https://agentpatterns.ai/code-review/reviewer-habituation-decay/ · CC BY 4.0
+
 ## When this pattern applies
 
 The longitudinal decay shows up only under repeat within-reviewer exposure to agent-authored PRs over months. A team where each reviewer sees fewer than ten agent PRs per quarter, or where revert telemetry feeds back to specific approvals, will not see this curve. The risk concentrates in the opposite conditions: sustained queues of plausible-looking agent PRs reviewed by the same people, with weak revert visibility ([arXiv:2606.22721](https://arxiv.org/abs/2606.22721)).

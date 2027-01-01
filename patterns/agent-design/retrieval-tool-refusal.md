@@ -20,6 +20,8 @@ maturity: emerging
 
 > A retrieval tool that always returns passages hides its misses. An explicit refusal raises abstention on some models and barely moves others.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/retrieval-tool-refusal/ · CC BY 4.0
+
 A retrieval tool returns its top-k passages whether or not the index holds the answer, so the agent cannot tell a miss from a hit. A tool-side refusal replaces the passages with a short null observation when the query has no good answer. The change is small: one line in the tool contract, no weights, and it works on closed models ([Search Engines Never Say No, §1](https://arxiv.org/abs/2610.05348v1)).
 
 ## Conditions that decide whether it works

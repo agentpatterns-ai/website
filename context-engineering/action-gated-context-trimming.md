@@ -20,6 +20,8 @@ status: current
 
 > Where lost state cannot be refetched, hold every item an open dependency needs and stop trimming before an irreversible write.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/action-gated-context-trimming/ · CC BY 4.0
+
 Action-gated context trimming makes the retention budget a function of workflow state rather than a constant. In Gaggar's guardrail condition the trimmer holds an item whole while the action that consumes it is still pending. It compresses less in the steps before an irreversible or externally state-changing action. When it cannot reconstruct a required entity, constraint, or dependency with exact correspondence, it pulls the archived material back in ([Gaggar, arXiv:2609.16461v1](https://arxiv.org/abs/2609.16461v1)). The unit of protection is the open dependency rather than the line type or the token count.
 
 ## Check these conditions first

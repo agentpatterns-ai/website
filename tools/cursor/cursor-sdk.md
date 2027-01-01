@@ -16,6 +16,8 @@ status: current
 
 > Embed Cursor's agent harness in TypeScript applications, with local, Cursor-hosted, or self-hosted runtimes behind one interface.
 
+Canonical web edition: https://agentpatterns.ai/tools/cursor/cursor-sdk/ · CC BY 4.0
+
 The [Cursor SDK](https://cursor.com/blog/typescript-sdk) entered public beta on April 29, 2026 as `@cursor/sdk`, exposing the agent runtime that powers Cursor's desktop, CLI, and web apps as a programmable TypeScript library ([Cursor changelog](https://cursor.com/changelog)). Like the [GitHub Copilot SDK](../copilot/copilot-sdk.md) and [Claude Agent SDK](../claude/agent-sdk.md), it lets applications inherit a production harness — indexing, planner, tool orchestration, MCP routing — instead of reimplementing one.
 
 ## What the SDK exposes
@@ -135,6 +137,7 @@ const result = await Agent.prompt("What does this code do?", {
 ## Related
 
 - [Cursor 3 Agents Window](agents-window.md)
+- [Cursor Customize Page](customize-page.md)
 - [Cursor Self-Hosted Cloud Agents](self-hosted-cloud-agents.md)
 - [Claude Agent SDK](../claude/agent-sdk.md)
 - [GitHub Copilot SDK](../copilot/copilot-sdk.md)

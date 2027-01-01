@@ -20,6 +20,8 @@ maturity: established
 
 > Multi-agent workflows follow four structural patterns — sequential chains, parallel fan-out, staged pipelines, and supervisor coordination — each suited to a different task structure.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/agent-composition-patterns/ · CC BY 4.0
+
 Related lesson: [Sub-Agents and Orchestration](https://learn.agentpatterns.ai/harness-engineering/sub-agents-and-orchestration/), a hands-on lesson with quizzes.
 
 !!! note "Also known as"

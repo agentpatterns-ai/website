@@ -18,6 +18,8 @@ maturity: emerging
 
 > Name three nested loops in an agent session — tool, verification, convergence — so the symptom you see tells you which intervention applies.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/three-loops-agentic-coding/ · CC BY 4.0
+
 The three loops are a diagnostic mental model, not a new architecture. An agent session looks like one stream of activity until you slice it into three: the inner tool loop (model and tool calls inside a single turn), the verification loop (run tests or build, feed results back, fix), and the outer convergence loop (plan → act → verify repeated across turns until the work converges). Each loop has a different boundary, a different stopping condition, and a different way of failing. So the symptom you see tells you which loop is broken and which fix to reach for.
 
 ## When to use this frame

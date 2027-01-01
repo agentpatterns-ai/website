@@ -19,6 +19,8 @@ maturity: established
 
 > An agent turn is an iterative sequence of model inference and tool-call steps, repeating until the model emits a response with no pending tool calls.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-turn-model/ · CC BY 4.0
+
 ## The misconception
 
 When building agent UX, you may assume each user input maps to one model response. That assumption is wrong. It shapes how you design timeouts, error handling, context management, and progress indicators.

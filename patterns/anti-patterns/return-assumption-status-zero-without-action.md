@@ -20,6 +20,8 @@ status: current
 
 > An agent that reads status 0 as proof the action happened misses commands that asked a question, read end of file, and skipped the work.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/return-assumption-status-zero-without-action/ · CC BY 4.0
+
 The return assumption is the belief that each tool call returns "within a bounded time and with its requested action finished" ([arXiv:2611.01930v1](https://arxiv.org/abs/2611.01930v1)). It fails when a command asks a question before it acts and nobody answers. Seven of the 8 tested harnesses close the command's input when no terminal is attached. The program then reads end of file (EOF). It can then take its default and return status 0 without acting.
 
 ## When this applies

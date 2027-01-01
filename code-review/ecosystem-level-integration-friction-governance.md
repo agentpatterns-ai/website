@@ -18,6 +18,8 @@ maturity: emerging
 
 > Integration friction is half a repository property, and agent PRs concentrate it twice as much as human PRs — govern the repository, not the agent.
 
+Canonical web edition: https://agentpatterns.ai/code-review/ecosystem-level-integration-friction-governance/ · CC BY 4.0
+
 ## When the repository lens wins
 
 The repository-level governance lens is the right primary unit when all three of these conditions hold:

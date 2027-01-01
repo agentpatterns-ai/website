@@ -19,6 +19,8 @@ maturity: emerging
 
 > Verification-gated autonomy lets an agent act more widely while an automated reviewer screens its output for safety.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/verification-gated-agent-autonomy/ · CC BY 4.0
+
 Verification-gated autonomy substitutes an automated reviewer for per-action human approval on the high-volume routine cases, escalating to a human only when the reviewer denies an action or its circuit breaker trips. The gate moves from "approve each action" to "screen the result-class against a stated request" — economic only when the reviewer is class-isolated from the doing agent, reasoning-blind, paired with deterministic carve-outs for irreversible actions, and backed by a per-action audit trail. Vendors who ship this pattern frame it explicitly as a probabilistic floor, not a safety guarantee.
 
 ## When the technique earns its complexity

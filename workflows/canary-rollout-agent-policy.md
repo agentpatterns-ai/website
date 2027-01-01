@@ -19,6 +19,8 @@ maturity: established
 
 > Apply traffic-split deployment discipline to agent policy updates — route a small percentage of requests to the new policy, monitor behavior under load, and trigger automatic rollback if monitored thresholds breach.
 
+Canonical web edition: https://agentpatterns.ai/workflows/canary-rollout-agent-policy/ · CC BY 4.0
+
 ## Why policy changes need deployment discipline
 
 Agent policy changes carry risk that grows with traffic volume. These changes include system prompt updates, model swaps, tool configuration changes, and permission scope adjustments. A change that looks correct in offline testing can still degrade production behavior at scale. The damage shows up as latency spikes, higher safety flag rates, unexpected spend, or goal achievement regressions.

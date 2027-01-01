@@ -19,6 +19,8 @@ maturity: adopted
 
 > Repeating a critical instruction at a prompt's start and end exploits primacy and recency bias for higher compliance than a single placement.
 
+Canonical web edition: https://agentpatterns.ai/instructions/critical-instruction-repetition/ · CC BY 4.0
+
 Learn it hands-on with the [Top and Tail guided lesson](https://learn.agentpatterns.ai/prompt-engineering/top-and-tail/), which includes quizzes.
 
 !!! info "Also known as"

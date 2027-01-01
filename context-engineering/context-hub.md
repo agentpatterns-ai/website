@@ -21,6 +21,8 @@ maturity: established
 
 > Fetch current, versioned API documentation into agent context at generation time so agents write against the live spec rather than stale training-data snapshots.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-hub/ · CC BY 4.0
+
 Related lesson: [Mind the Version Gap](https://learn.agentpatterns.ai/context-engineering/mind-the-version-gap/) covers this concept in a hands-on lesson with quizzes.
 
 !!! info "Also known as"

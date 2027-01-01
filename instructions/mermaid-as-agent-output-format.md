@@ -18,6 +18,8 @@ maturity: emerging
 
 > Ask for a Mermaid block over prose for graph-shaped information, but only on surfaces that render it inline. The decision is surface-gated, not model-gated.
 
+Canonical web edition: https://agentpatterns.ai/instructions/mermaid-as-agent-output-format/ · CC BY 4.0
+
 Output format value is a property of the consumer surface, not the agent. A fenced ` ```mermaid ` block renders as a diagram on GitHub, mkdocs-material, Notion, Obsidian, and — as of [VS Code 1.121](https://code.visualstudio.com/updates/v1_121) — the built-in Markdown preview, notebook cells, and chat panes. On Slack, plain email, or a terminal without ASCII fallback, the same block prints as raw markup. Make the request conditional on what the host renders.
 
 ## The surface shift already happened

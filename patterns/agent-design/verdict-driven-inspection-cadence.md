@@ -22,6 +22,8 @@ status: current
 
 > A monitor's own verdict sets its next inspection interval: widen after advisory guidance, reset to the base after a discarded step.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/verdict-driven-inspection-cadence/ · CC BY 4.0
+
 Cadence makes a runtime monitor's inspection interval a function of the monitor's own last verdict, so the supervision rate follows the run ([arXiv:2610.12269v1](https://arxiv.org/abs/2610.12269v1)). A fixed interval gives a healthy agent and a failing one the same frequency of checks. That is the design [Wink's trajectory observer](wink-agent-misbehavior-correction.md) uses, where the interval "is statically predetermined and remains indifferent to the agent's real-time execution status" ([arXiv:2610.12269v1](https://arxiv.org/abs/2610.12269v1)). The gain shows up twice. It holds the resolve rate of a fixed 5-step schedule for fewer inspections, and beats a fixed 7-step schedule at nearly the same cost by 9.00 points ([arXiv:2610.12269v1](https://arxiv.org/abs/2610.12269v1)).
 
 ## When this earns its cost

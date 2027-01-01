@@ -14,6 +14,8 @@ maturity: established
 
 > Comprehension debt is the gap between code an AI agent produces and the developer's understanding of it. It lives in people, not the codebase.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/comprehension-debt/ · CC BY 4.0
+
 ## The problem
 
 AI coding agents generate code faster than developers can thoroughly read it. Tests pass, the diff looks reasonable, you merge — the [trust-without-verify](trust-without-verify.md) reflex that accepts output because it looks polished. Three days later you cannot explain how the feature works. You own code you did not write and do not understand.
@@ -74,40 +76,40 @@ Debt does not accumulate uniformly. Three conditions keep it low or zero:
 
 A coding agent produces a retry utility with exponential backoff, jitter, and [circuit-breaker](../../observability/circuit-breakers.md) logic. The developer merges it after a glance.
 
-=== "Blind acceptance"
+### Blind acceptance
 
-    ```python
-    # Agent-generated, tests pass
-    def resilient_call(fn, max_retries=5, base=0.3, cap=30):
-        fails = 0
-        for attempt in range(max_retries):
-            if fails >= CIRCUIT_THRESHOLD:
-                raise CircuitOpenError()
-            try:
-                return fn()
-            except TransientError:
-                fails += 1
-                jitter = random.uniform(0, 1)
-                delay = min(base * (2 ** attempt) + jitter, cap)
-                time.sleep(delay)
-        raise RetriesExhausted()
-    ```
+```python
+# Agent-generated, tests pass
+def resilient_call(fn, max_retries=5, base=0.3, cap=30):
+    fails = 0
+    for attempt in range(max_retries):
+        if fails >= CIRCUIT_THRESHOLD:
+            raise CircuitOpenError()
+        try:
+            return fn()
+        except TransientError:
+            fails += 1
+            jitter = random.uniform(0, 1)
+            delay = min(base * (2 ** attempt) + jitter, cap)
+            time.sleep(delay)
+    raise RetriesExhausted()
+```
 
-    The developer cannot explain what `cap` does, why jitter is added, or when the circuit breaker trips. Next week a timeout bug appears and they ask the agent to fix its own code -- paying off debt with more debt.
+The developer cannot explain what `cap` does, why jitter is added, or when the circuit breaker trips. Next week a timeout bug appears and they ask the agent to fix its own code -- paying off debt with more debt.
 
-=== "Explain-before-merge"
+### Explain-before-merge
 
-    Before merging, the developer asks the agent to explain the function:
+Before merging, the developer asks the agent to explain the function:
 
-    > Agent: The function retries `fn` up to 5 times. Each retry waits `base * 2^attempt` seconds plus random jitter (0--1 s) to avoid thundering-herd retries, capped at 30 s. If cumulative failures hit `CIRCUIT_THRESHOLD`, it stops retrying entirely to protect the downstream service.
+> Agent: The function retries `fn` up to 5 times. Each retry waits `base * 2^attempt` seconds plus random jitter (0--1 s) to avoid thundering-herd retries, capped at 30 s. If cumulative failures hit `CIRCUIT_THRESHOLD`, it stops retrying entirely to protect the downstream service.
 
-    The developer follows up:
+The developer follows up:
 
-    > Developer: What resets the circuit breaker?
-    >
-    > Agent: Nothing in this code -- `fails` is local to each call. You would need shared state (e.g., a class attribute with a cooldown timer) for a real circuit breaker.
+> Developer: What resets the circuit breaker?
+>
+> Agent: Nothing in this code -- `fails` is local to each call. You would need shared state (e.g., a class attribute with a cooldown timer) for a real circuit breaker.
 
-    The developer now understands the design gap, requests a fix, and merges with full comprehension.
+The developer now understands the design gap, requests a fix, and merges with full comprehension.
 
 ## FAQ
 

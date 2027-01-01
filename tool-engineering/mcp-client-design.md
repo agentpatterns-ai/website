@@ -19,6 +19,8 @@ maturity: adopted
 
 > MCP client design is the host-side logic that connects to MCP servers, negotiates capabilities, routes tool calls, caches descriptions, and degrades gracefully on failure.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-client-design/ · CC BY 4.0
+
 ## Host, client, server
 
 MCP separates three participants. Each client handles one server connection with its own session state, capabilities, and transport:

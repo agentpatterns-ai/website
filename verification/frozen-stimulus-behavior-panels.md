@@ -18,6 +18,8 @@ maturity: emerging
 
 > One frozen stimulus, sent unchanged to every model and harness on your shortlist, is what makes the behavior difference between them legible.
 
+Canonical web edition: https://agentpatterns.ai/verification/frozen-stimulus-behavior-panels/ · CC BY 4.0
+
 A frozen-stimulus panel sends one fixed prompt or scenario identically to every candidate model, product, and harness, scored by a rule you fix before the run. One study ran panels like this across four years of model releases: "Each battery is a frozen stimulus that puts a model in a situation where behavior matters, sent identically to every model on a cross-vendor panel" ([Parikh, 2026a](https://arxiv.org/abs/2609.30012v1)). At September 2026 list prices its API assays "cost a median of three cents per model", and its agent assay's metered runs "cost about two dollars per configuration" (same source).
 
 ## Read the result at the scope you measured

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A `PreToolUse` hook returns `"defer"` to pause a headless Claude Code session at a tool call, exit cleanly with the pending call serialized, and resume after the caller collects human approval through its own UI.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/deferred-permission-pattern/ · CC BY 4.0
+
 ## The problem
 
 [Headless Claude Code sessions](../../workflows/headless-claude-ci.md) (invoked with `-p`) cannot show interactive permission prompts. An agent in CI or inside an Agent SDK subprocess reaches a sensitive operation — a deployment command, a file deletion, an `AskUserQuestion`. The session blocks waiting for input that never comes, or it fails.

@@ -18,6 +18,8 @@ maturity: established
 
 > Context poisoning is when an early hallucination becomes a trusted premise, and every later step builds confidently on that false foundation.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/context-poisoning/ · CC BY 4.0
+
 Learn it hands-on with [When the Window Lies](https://learn.agentpatterns.ai/context-engineering/when-the-window-lies/), a guided lesson with quizzes.
 
 ## The pattern

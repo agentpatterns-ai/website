@@ -18,6 +18,8 @@ status: current
 
 > Bundling agent approvals cuts reviewer load only when the bundle removes decisions; batching the queue moves wait time and leaves the count unchanged.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/approval-gate-granularity/ · CC BY 4.0
+
 An approval gate spends two quantities that teams routinely conflate. Wait time is how long the agent idles before a human answers. Decision count is how many judgments the reviewer makes per hour. Only the second one saturates, so a granularity change that leaves it alone will not move the bottleneck. Anthropic reports that Claude Code users approve 93% of permission prompts ([auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)), which puts a real decision behind roughly 7 prompts in 100. Re-timing when those 100 prompts arrive does not change that ratio.
 
 ## Where the bundle can sit

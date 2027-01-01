@@ -19,6 +19,8 @@ maturity: emerging
 
 > The compiler must open a build input, and no rule that matches a path or a command can tell its read from the agent's.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/read-denial-on-a-build-input/ · CC BY 4.0
+
 Four conditions have to hold together before this costs anything, and all four come from the deployment Shobhan Roy describes ([arXiv:2609.35557v1](https://arxiv.org/abs/2609.35557v1)). The protected file is an input the build cannot run without. You are an ordinary user of the harness, so you cannot load a kernel policy or replace the language runtime. The agent and the build share one account, and the compiler starts from the agent's own shell. And something follows from the bytes reaching a transcript, such as a license term that permits publishing results but not passing on the algorithms. Drop one of the four and the ordinary advice on [protecting sensitive files](../../security/protecting-sensitive-files.md) applies instead.
 
 ## Which routes each mechanism covers

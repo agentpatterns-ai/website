@@ -20,6 +20,8 @@ maturity: emerging
 
 > For line-level code completion, function-based chunking is the wrong default; use Sliding Window or cAST, and doubling cross-file context length matters more than that choice.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/chunking-strategy-rag-code-completion/ · CC BY 4.0
+
 ## The counter-intuitive result
 
 Practitioner guides recommend chunking code along function or class boundaries to preserve semantic units, citing the failure mode where a sliding window cuts a function mid-body and severs its return type from the call site ([Stack Overflow, 2024](https://stackoverflow.blog/2024/12/27/breaking-up-is-hard-to-do-chunking-in-rag-applications/)). A controlled empirical study running 864 settings across four chunking strategies, four retrievers, five generators, and nine parameter configurations on RepoEval and CrossCodeEval reports the opposite. Function chunking underperforms every other strategy by 3.57-5.64 percentage points on RepoEval, with Cliff's delta of -1.0, and never lands on the cost-quality Pareto frontier ([Wu et al., 2026](https://arxiv.org/abs/2605.04763v1)).

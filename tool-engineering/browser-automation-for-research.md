@@ -18,6 +18,8 @@ maturity: adopted
 
 > When an agent's HTTP client is blocked by CDN bot detection, switching to browser automation tools like Playwright lets agents fetch web content that would otherwise return a 403.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/browser-automation-for-research/ · CC BY 4.0
+
 ## The problem
 
 Browser automation tools like Playwright let agents reach bot-protected web content. They launch a real Chromium instance instead of sending a raw HTTP request. An HTTP client often gets a 403 or challenge page from basic CDN bot detection. A full browser passes the user-agent and header checks, then loads the page normally.

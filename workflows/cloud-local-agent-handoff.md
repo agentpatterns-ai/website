@@ -14,6 +14,8 @@ maturity: adopted
 
 > Cloud-local handoff moves an agent session between cloud and local surfaces while preserving the branch, session logs, and conversation context for continuous work.
 
+Canonical web edition: https://agentpatterns.ai/workflows/cloud-local-agent-handoff/ · CC BY 4.0
+
 ## The problem
 
 You work across several surfaces: web-based GitHub interfaces, local IDEs, and terminal CLIs. Without a handoff mechanism, switching between a [cloud agent](../tools/copilot/cloud-agent-org-controls.md) and a local environment loses your conversation history, restarts your context, and forces you to check out branches by hand. Cloud-local handoff fixes this. It treats the agent session as portable state that moves between surfaces.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > A defect reaching b passing scenarios contributes at most b/N to a generated suite's pass-rate drop, so publish that ceiling and score its covered cells.
 
+Canonical web edition: https://agentpatterns.ai/verification/coverage-ceiling-generated-eval-suites/ · CC BY 4.0
+
 This applies when each generated scenario records the requirement or tool it exercises. A coverage ceiling is the most a defect can itself move a suite's pass rate. If b of the scenarios it reaches pass at baseline, its contribution over a suite of N is at most b/N, and you can compute that from baseline results before the defect exists ([Yadav, arXiv:2611.17632v1](https://arxiv.org/abs/2611.17632v1)). When the ceiling sits at or below your detection threshold, the defect's own effect cannot push the suite mean past it. Scoring the covered cells alone recovered a tool-removal defect the mean missed. It did not recover a behavioral defect, forced escalation, which only the whole suite detected.
 
 ## The study behind the ceiling

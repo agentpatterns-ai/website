@@ -18,6 +18,8 @@ status: current
 
 > Agents reach every language, but the language you pick still decides performance ceiling, run cost, and verification effort.
 
+Canonical web edition: https://agentpatterns.ai/human/programming-language-choice-shapes-agent-artefacts/ · CC BY 4.0
+
 Language choice is no longer a feasibility check for AI coding agents — frontier agents produce working systems in any language, including ones with no prior open-source examples ([Acher and Jézéquel, 2026](https://arxiv.org/abs/2606.13763)). It still decides the artifact's shape along four dimensions: strength ceiling, run cost, engineering effort, and the human-verification work you inherit. Prefer well-represented languages when artifact quality matters. Budget extra verification when something forces a long-tail target.
 
 ## The four dimensions language choice still decides

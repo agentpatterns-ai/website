@@ -18,6 +18,8 @@ maturity: established
 
 > A dashboard shipped with an agent stack turns an unused OTel emitter into a glanceable surface, given a shared backend, stable models, and verified telemetry.
 
+Canonical web edition: https://agentpatterns.ai/observability/prebuilt-agent-monitoring-dashboard/ · CC BY 4.0
+
 A prebuilt agent monitoring dashboard is a JSON or template artifact shipped with an agent harness — Grafana, Datadog, Honeycomb, or equivalent — that shows a fixed panel set (per-model latency, token cost, tool-call rate, session count) against the metrics the harness already emits. The dashboard is the consumer in the OTel pipeline. Its panel set defines which spans, metrics, and attributes the upstream emitter must produce.
 
 ## When this pattern applies

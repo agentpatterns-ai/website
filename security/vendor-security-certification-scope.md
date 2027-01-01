@@ -19,6 +19,8 @@ maturity: emerging
 
 > A certificate's scope statement says which halves of a vendor's security story an outsider checked. Nothing outside it was looked at.
 
+Canonical web edition: https://agentpatterns.ai/security/vendor-security-certification-scope/ · CC BY 4.0
+
 A coding-agent security certificate is worth reading for its scope statement and little else. The scope names two things you can act on: whether an auditor inspected the vendor's organizational controls, attacked the running product, or did both, and which product surfaces that attack covered. Cursor's AIUC-1 certificate, published 13 August 2026, states both, and describes the standard as one that "combines an audit of organizational controls with adversarial testing of the product itself" ([Cursor, 2026-08-13](https://cursor.com/blog/aiuc-1)).
 
 ## What each half attests

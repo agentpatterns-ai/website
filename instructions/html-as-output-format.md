@@ -16,6 +16,8 @@ maturity: adopted
 
 > Markdown defaulted because it fit 8K-token windows; on frontier models, ask for HTML to unlock interactive artifacts when the output opens in a browser.
 
+Canonical web edition: https://agentpatterns.ai/instructions/html-as-output-format/ · CC BY 4.0
+
 ## The default was set by 2023's constraints
 
 Markdown won as the agent output format under a constraint that no longer dominates: small context windows. Simon Willison: "I've been defaulting to asking for most things in Markdown since the GPT-4 days, when the 8,192 token limit meant that Markdown's token-efficiency over HTML was extremely worthwhile" ([Simon Willison, 8 May 2026](https://simonwillison.net/2026/May/8/unreasonable-effectiveness-of-html/)). On million-token frontier models, the verbosity tax of HTML buys affordances Markdown cannot represent: SVG diagrams, severity-coded annotations, filterable tables, collapsible sections.

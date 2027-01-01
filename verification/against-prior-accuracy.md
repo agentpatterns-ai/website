@@ -19,6 +19,8 @@ maturity: emerging
 
 > An instruction-compliance score counts rules the agent would have obeyed anyway. Remove them and the score drops.
 
+Canonical web edition: https://agentpatterns.ai/verification/against-prior-accuracy/ · CC BY 4.0
+
 Against-Prior Accuracy (AP-Acc) is a compliance rate computed over only those rules that oppose what the agent does unprompted. A rule earns that label by being withheld: run the task without it, and if behavior does not move, any later compliance on that rule was coincidence. Across 12 frontier models on 60 multi-turn coding items, AP-Acc came in below aggregate accuracy for every model, by 3.6 to 7.4 points with a mean of 5.81 ([Huang et al., 2026](https://arxiv.org/abs/2608.11727v1)).
 
 ## When the correction is worth computing

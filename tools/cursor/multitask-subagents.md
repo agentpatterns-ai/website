@@ -1,6 +1,6 @@
 ---
-title: "Cursor /multitask: Async Subagent Dispatch in the Editor"
-description: "Cursor 3.2's /multitask command runs async subagents from inside an editor session — parallelizing queued prompts and decomposing large tasks across a fleet of background subagents."
+title: "Cursor Multitask Command for Parallel Subagents"
+description: "The Cursor multitask command (/multitask) runs queued prompts in parallel. It can also split one large request among background subagents."
 tags:
   - cursor
   - multi-agent
@@ -18,11 +18,13 @@ status: current
 
 > Dispatch async subagents from the editor session — parallelize queued prompts and let Cursor break a large task across a background subagent fleet.
 
+Canonical web edition: https://agentpatterns.ai/tools/cursor/multitask-subagents/ · CC BY 4.0
+
 Cursor 3.2 (April 24, 2026) added `/multitask` to the [Agents Window](agents-window.md). Instead of queueing prompts, `/multitask` spawns async subagents that run in parallel and can decompose a request into chunks "for a fleet of async subagents to tackle simultaneously" ([Cursor changelog](https://cursor.com/changelog)).
 
-## What /multitask actually does
+## How does Cursor multitask work?
 
-`/multitask` has two behaviors, both routed through async subagents ([Cursor changelog](https://cursor.com/changelog)):
+In the Agents Window, Cursor uses [`/multitask`](https://cursor.com/changelog) to run background subagents in parallel. How Cursor divides the work depends on whether you submit several prompts or one large request.
 
 1. Queue parallelization — stacked prompts run concurrently as background subagents instead of sequentially.
 2. Auto-decomposition — Cursor splits a larger request into chunks and dispatches each to its own subagent.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Interoperability protocols like MCP and A2A coordinate agent tasks but cannot express governance — voting, escalation, or audit — so build that separately.
 
+Canonical web edition: https://agentpatterns.ai/standards/protocol-governance-layer/ · CC BY 4.0
+
 Agent interoperability protocols standardize task-oriented coordination — identity, capability discovery, tool access, and message exchange — but they do not encode governance. If you are building a multi-agent fleet that must make collective decisions under governance constraints, you implement membership, voting, dissent preservation, human escalation, and audit out-of-band, on a layer above the protocol. A 2026 gap analysis scored five protocols (MCP, A2A, ACP, ANP, ERC-8004) against a six-dimension governance taxonomy and found every one scored at most 2 of 12 possible points ([Governance Gaps in Agent Interoperability Protocols](https://arxiv.org/abs/2606.31498v1)).
 
 ## The six governance dimensions

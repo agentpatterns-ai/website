@@ -18,6 +18,8 @@ maturity: established
 
 > In applications with a bump-bot, replace agent-emitted caret-or-tilde ranges with exact pins and lockfile-enforced installs because floating ranges admit future-compromised releases.
 
+Canonical web edition: https://agentpatterns.ai/security/agent-emitted-dependency-ranges/ · CC BY 4.0
+
 This pattern applies only to deployable applications with an active bump-bot and a lockfile-enforced install command in CI. It is wrong for libraries and net-neutral for very large dependency graphs without a transitive-side defense ([Renovate docs](https://docs.renovatebot.com/dependency-pinning/); [He et al. — arXiv:2502.06662](https://arxiv.org/abs/2502.06662)).
 
 ## When pinning applies

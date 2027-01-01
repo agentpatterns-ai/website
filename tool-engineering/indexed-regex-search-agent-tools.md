@@ -15,6 +15,8 @@ maturity: established
 
 > Back an agent's regex search with a pre-built text index so query latency stays bounded on large repositories, at the cost of freshness machinery.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/indexed-regex-search-agent-tools/ · CC BY 4.0
+
 ## The harness-level bottleneck
 
 Agents use regex search constantly. `ripgrep`-style scans walk every file in the tree, so wall-clock time grows with repository size. Cursor's engineering team measured `rg` invocations on large enterprise monorepos "routinely" taking more than 15 seconds, and frames regex search as "one of the few Agent operations whose latency scales with the size and complexity of the code being worked on" ([Cursor: Fast regex search](https://cursor.com/blog/fast-regex-search)). Below a few hundred thousand files this is invisible; above it, search becomes a dominant tax on every agent turn — multiplied by the number of agents running in parallel.

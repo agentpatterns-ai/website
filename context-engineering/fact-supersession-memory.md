@@ -21,6 +21,8 @@ maturity: emerging
 
 > Fact supersession memory keys each stored assertion by subject and relation, then retires the old row when the value changes.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/fact-supersession-memory/ · CC BY 4.0
+
 Fact supersession memory stores what an assistant learns as (subject, relation, object) assertions carrying validity intervals. A new assertion whose (subject, relation) key matches an active row with a different object closes that row and opens its own. Retrieval then surfaces "only currently-valid rows" ([Yadav 2026](https://arxiv.org/abs/2608.20685v1)) with "no similarity threshold and no LLM call" ([Yadav 2026](https://arxiv.org/abs/2606.26511v1)). It fixes one narrow shape of change, and the operating range decides whether it is worth building.
 
 ## When it applies

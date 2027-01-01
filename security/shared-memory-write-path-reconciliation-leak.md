@@ -19,6 +19,8 @@ maturity: emerging
 
 > In shared agent memory, the extractor's reconciliation step can copy another user's value into the writer's own record, past read-side checks.
 
+Canonical web edition: https://agentpatterns.ai/security/shared-memory-write-path-reconciliation-leak/ · CC BY 4.0
+
 Model-maintained memory has a write path that read-side isolation does not cover. On each write, an extractor model retrieves existing memories and reconciles the new message against them. If that retrieval ignores the application's read policy, a user who only writes and reads their own records can recover other users' private values. Owner-scoping the extractor's context, so other users' records never reach it, closed the leak in the paper's tests.
 
 Wang and Kadri tested this on Mem0 2.2.1 ([arXiv:2612.12108v1](https://arxiv.org/abs/2612.12108v1)). Their setup is their own construction: one shared pool, no per-user id, reads gated per user.

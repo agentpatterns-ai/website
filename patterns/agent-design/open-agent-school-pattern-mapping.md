@@ -19,6 +19,8 @@ maturity: adopted
 
 > The Open Agent School taxonomy names 11 Data Autonomy Patterns; five map cleanly onto coding-agent primitives like `maxTurns` and `PreToolUse` hooks, while six stay data-pipeline-specific.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/open-agent-school-pattern-mapping/ · CC BY 4.0
+
 ## Why a mapping page
 
 The [Open Agent School (OAS) patterns library](https://www.openagentschool.org/patterns) indexes a family of "Data Autonomy Patterns". They cover perception, planning, execution governance, tool safety, memory, and multi-agent orchestration. The eleven pattern names used below circulate in the coding-agent community as a working taxonomy derived from that material. Treat them as a shared vocabulary rather than canonical OAS nomenclature when you cite them. Five of the eleven map directly to challenges coding-agent practitioners face daily. The other six target data pipelines and domain-specific workflows, and transfer poorly.
@@ -159,6 +161,7 @@ If you need the formal guarantees OAS describes, budget for vector retrieval, an
 ## Related
 
 - [Classical SE Patterns as Agent Design Analogues](classical-se-patterns-agent-analogues.md) — another pattern taxonomy mapping, connecting GoF and SOLID patterns to agent system design
+- [Inversion Analysis](inversion-analysis.md) — which capabilities your architecture supports that another system cannot copy
 - [Agent Loop Middleware](../../loop-engineering/agent-loop-middleware.md) — safety nets and message injection via PreToolUse hooks; implements the Policy-Gated Tool Invocation pattern in production
 - [Episodic Memory Retrieval](episodic-memory-retrieval.md) — retrieval mechanics for the episodic memory component of Strategy Memory Replay
 - [Reasoning Budget Allocation](reasoning-budget-allocation.md) — allocating reasoning compute across phases; complements the Budget-Constrained Execution Loop pattern

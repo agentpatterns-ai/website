@@ -18,6 +18,8 @@ maturity: emerging
 
 > An agent and skill catalog grows faster than it is pruned, leaving unowned overlapping entries that degrade routing accuracy.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/agent-sprawl/ · CC BY 4.0
+
 Agent sprawl is the structural failure mode that follows agent-native development without governance. Augment Code defines it as "deploying agents without ownership, accountability, or governance" ([Augment Code](https://www.augmentcode.com/guides/agentic-design-patterns)); IBM calls it "the uncontrolled proliferation of AI agents across an organization" ([IBM Think](https://www.ibm.com/think/topics/ai-agent-sprawl)). The shape is the same at every scale: the catalog gains entries faster than anyone prunes them.
 
 Sprawl is not over-agentification. Over-agentification is a per-task design error — choosing an agent when a deterministic workflow would do ([Augment Code](https://www.augmentcode.com/guides/agentic-design-patterns)). Sprawl is a fleet-management failure over time. Each agent may have been the right choice when created, but the catalog has no owner, no audit, and no deprecation path.

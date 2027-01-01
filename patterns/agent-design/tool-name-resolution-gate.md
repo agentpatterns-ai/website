@@ -19,6 +19,8 @@ maturity: emerging
 
 > This constrained repair layer needs a resolvable tool target, so measure how often your model names a visible tool first.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/tool-name-resolution-gate/ · CC BY 4.0
+
 Count invalid calls that still name no visible tool after the candidate-set retry. These unresolved targets cannot enter constrained repair ([Chattopadhyay et al., arXiv:2610.23342v1](https://arxiv.org/abs/2610.23342v1), §6.7).
 
 The layer needs no model training. SchemaShield-Lite validates the emitted call against the tool's required fields and argument structure, retries over the visible candidate set when the call omits a tool name, then issues one constrained repair call carrying the validation errors. On Qwen3.5-9B it moved accuracy under interface drift from 0.580 to 0.805 on a 200-example BFCL slice with no repair harms observed ([Chattopadhyay et al., arXiv:2610.23342v1](https://arxiv.org/abs/2610.23342v1)). On a different base model the same stack moved accuracy 0.030, because that model frequently failed to name a tool at all.

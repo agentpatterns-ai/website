@@ -21,6 +21,8 @@ maturity: established
 
 > The factory model replaces real-time human attention with automated feedback loops and parallel agents — but only once the supporting infrastructure is in place.
 
+Canonical web edition: https://agentpatterns.ai/workflows/factory-over-assistant/ · CC BY 4.0
+
 Related lesson: [Becoming a Tech Lead](https://learn.agentpatterns.ai/workflows/becoming-a-tech-lead/) — this concept features in a hands-on lesson with quizzes.
 
 This page describes one factory design. The broader [Factory Engineering definition](../factory-engineering/factory-engineering.md) leaves agent count and review policy as separate design choices.

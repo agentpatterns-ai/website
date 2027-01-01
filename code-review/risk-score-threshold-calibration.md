@@ -19,6 +19,8 @@ maturity: emerging
 
 > Expose the auto-approval cutoff on a learned diff-risk score as an explicit yield-vs-safety knob, with revert and incident telemetry to recalibrate it.
 
+Canonical web edition: https://agentpatterns.ai/code-review/risk-score-threshold-calibration/ · CC BY 4.0
+
 ## The pattern
 
 A learned diff-risk model scores each diff by likelihood of revert or production incident. A single percentile threshold separates auto-approved diffs from those routed to human review ([arXiv:2605.30208](https://arxiv.org/abs/2605.30208)). Moving it up automates more diffs at strictly higher marginal risk. Moving it down trades yield for safety. The point on the curve is an operator choice, not a property of the model.

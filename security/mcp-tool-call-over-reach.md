@@ -19,6 +19,8 @@ maturity: emerging
 
 > A gateway can permit an MCP tool call whose backend then returns or changes objects outside the agent's grant.
 
+Canonical web edition: https://agentpatterns.ai/security/mcp-tool-call-over-reach/ · CC BY 4.0
+
 An over-reach is a permitted tool call whose "response discloses an object at a level the agent's grant excludes, or its side effect changes an object outside the grant" ([Nguyen Tran Thanh Lam, OverReach, 2026](https://arxiv.org/abs/2612.04826v1)). It applies when an agent reaches a multi-user backend through an MCP server and a gateway checks each call by tool name and arguments. In the tested deployments, ToolHive v0.66.0 with Cedar and agentgateway v1.7.0 with CEL, "neither gateway's authorization policy inspects tool-call results" ([OverReach, 2026, §2.1](https://arxiv.org/abs/2612.04826v1)). The agent needs no attacker. The threat model states that it "needs no prompt injection, stolen credential or software bug" (§2.3).
 
 ## How the backend widens a permitted call

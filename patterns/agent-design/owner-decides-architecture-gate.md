@@ -17,6 +17,8 @@ maturity: emerging
 
 > At a design choice with more than one defensible answer, the agent lists up to three options with their failure conditions and the human picks.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/owner-decides-architecture-gate/ · CC BY 4.0
+
 The agent withholds its own preference at architecture decisions. It lists the options, says how each one fails, and asks the human to choose. It does not rank, default, or pick, and a "just pick one" reply gets the same question back. The [Elephant-Goldfish Model](../multi-agent/elephant-goldfish-design-review.md) (EGM) drafting skill is the worked example. It states the rule as Execution Constraint 13, "Owner Decides Architecture" ([egm-draft SKILL.md](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/skills/egm-draft/SKILL.md#L63-L71)).
 
 ## The rule

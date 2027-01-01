@@ -20,6 +20,8 @@ maturity: emerging
 
 > A documentation file in the diff proves only that a documentation file was touched; the check clears on a CHANGELOG edit.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/doc-co-change-as-merge-gate/ · CC BY 4.0
+
 The study behind the 63.2% drift figure rejects documentation presence as the trigger for human review. It does not evaluate merge gates. Its advice to organizations is to trigger human review on change size, "not on the presence of documentation, and treat drift itself as a risk signal" ([arXiv:2610.27381v1](https://arxiv.org/abs/2610.27381v1)). Its stated reason is that "undocumented changes are more often followed by fixes and drift persists" ([arXiv:2610.27381v1](https://arxiv.org/abs/2610.27381v1)).
 
 ## What the measure counts

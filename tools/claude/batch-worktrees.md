@@ -1,6 +1,6 @@
 ---
-title: "Claude Code /batch and Worktrees for AI Agent Development"
-description: "Parallel execution at scale — decompose large changes into independent units, each in an isolated worktree. The /batch command orchestrates parallel agents."
+title: "Claude Code Worktrees: EnterWorktree and /batch"
+description: "EnterWorktree moves a running Claude Code session into a new worktree. Use --worktree to start a new session or /batch to run agents in parallel."
 tags:
   - agent-design
   - workflows
@@ -14,6 +14,8 @@ status: current
 # Claude Code /batch and Worktrees
 
 > Parallel execution at scale — decompose large changes into independent units, each in an isolated worktree.
+
+Canonical web edition: https://agentpatterns.ai/tools/claude/batch-worktrees/ · CC BY 4.0
 
 ## /batch
 
@@ -29,9 +31,9 @@ The [`--worktree` (`-w`) flag](https://code.claude.com/docs/en/common-workflows#
 
 Git worktrees let multiple working directories share a single object database while keeping independent index and working-tree state. Each worktree has its own `HEAD`, branch, and checkout, so parallel edits cannot collide on disk, but all commits remain visible from the main repository's history. [Git's own worktree documentation](https://git-scm.com/docs/git-worktree) covers the underlying model.
 
-## EnterWorktree / ExitWorktree
+## What does `EnterWorktree` do in Claude Code? {#enterworktree-exitworktree}
 
-The `EnterWorktree` and `ExitWorktree` tools let an agent manage worktree sessions mid-conversation:
+In Claude Code, `EnterWorktree` creates a worktree from `HEAD` and switches the running session to it. The two tools handle entry and exit during the same conversation.
 
 - `EnterWorktree` — creates a new worktree under `.claude/worktrees/`, branches from `HEAD`, and switches the session's working directory into it.
 - `ExitWorktree` — leaves the worktree session and returns to the parent working directory. If no changes exist, the worktree and its branch are [cleaned up automatically](https://code.claude.com/docs/en/common-workflows#worktree-cleanup); if commits or uncommitted changes exist, Claude Code prompts to keep or remove.

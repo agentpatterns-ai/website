@@ -17,6 +17,8 @@ maturity: emerging
 
 > In one controlled study, structural code views helped a coding agent most when localization was the bottleneck, and less when patch or test writing was.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/bottleneck-matched-code-views/ · CC BY 4.0
+
 Choose the repository view an agent gets by asking which step limits the task. Sepidband et al. gave Claude Code with Haiku 4.5 on-demand MCP maps built from abstract syntax trees, call graphs, module dependencies, documentation, or all four. The maps cut tokens and raised recall when localization was the hard part. Success gains narrowed or reversed when the decisive step was patch or test authoring ([Sepidband et al., 2026](https://arxiv.org/abs/2611.07286v1)).
 
 ## When a structural view pays off

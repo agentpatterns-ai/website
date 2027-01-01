@@ -18,6 +18,8 @@ maturity: emerging
 
 > Unpinned `npx` scaffolding silently resolves to old versions when the runtime falls outside the latest engines window; agents treat the obsolete output as ground truth.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/unversioned-scaffolding-stale-templates/ · CC BY 4.0
+
 When an agent runs `npx create-something` with no `@version`, it assumes "no version means latest". npm's resolver does not work that way. It walks back the manifest list to the most recent version whose `engines.node` field satisfies the current Node runtime. On an older or mismatched runtime, that can be a release that shipped years before the latest tag.
 
 ## The pattern

@@ -17,6 +17,8 @@ maturity: adopted
 
 > Guide–Collaborator–Peer–Launcher scaffolding fades support during team onboarding to agentic coding tools and gates transitions on independent reconstruction rather than self-reported confidence.
 
+Canonical web edition: https://agentpatterns.ai/human/agentic-education-persona-progression/ · CC BY 4.0
+
 ## The onboarding gap
 
 Tool docs teach surface commands. [Team onboarding](../workflows/team-onboarding.md) aligns vocabulary and review culture. Neither shows how a developer moves from needing step-by-step instruction on a new agentic tool to using it independently. [Naboulsi's cc-self-train (2026)](https://arxiv.org/abs/2604.17460) proposes a scaffold for this transition: four instructor personas driven by engagement signals rather than elapsed time.

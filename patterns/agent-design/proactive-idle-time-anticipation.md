@@ -21,6 +21,8 @@ maturity: emerging
 
 > Anticipation of likely next user needs runs during idle wall-clock between turns, using dialogue history and persistent memory to direct speculative prefetching.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/proactive-idle-time-anticipation/ · CC BY 4.0
+
 Proactive idle-time anticipation runs a future-state predictor over recent dialogue and persistent memory during the wall-clock between user turns, value-scores candidate needs, and spends a bounded search budget acquiring evidence before the user asks. The technique only outperforms a reactive baseline when the dialogue admits predictable need chains, the idle window is long enough for delivery before the next turn, dollar cost is not the binding constraint, and the deployment context tolerates the privacy posture of speculative memory reads ([Hu et al., arXiv:2605.25971](https://arxiv.org/abs/2605.25971)).
 
 ## When this applies

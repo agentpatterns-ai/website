@@ -16,6 +16,8 @@ maturity: established
 
 > A convenience loop forms when AI produces better code in typed codebases, driving adoption that improves training data and reshapes technology selection.
 
+Canonical web edition: https://agentpatterns.ai/human/convenience-loops-ai-friendly-code/ · CC BY 4.0
+
 ## The convenience loop
 
 Convenience loops form when ease of use creates a preference that, at scale, reshapes whole markets. In AI-assisted development ([GitHub blog](https://github.blog/ai-and-ml/generative-ai/how-ai-is-reshaping-developer-choice-and-octoverse-data-proves-it/)):

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Requirement-keyed checkpoints record which requirement each snapshot satisfied, so a withdrawn requirement sends the agent back to a compatible snapshot.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/requirement-keyed-checkpoints/ · CC BY 4.0
+
 A requirement-keyed checkpoint is a restorable snapshot of an agent's work that carries the requirement state it satisfied. When a user withdraws or corrects an earlier requirement, you restore the newest checkpoint whose requirement still holds, instead of continuing from the latest state. The pattern applies only to that case. For an additive change, continue from the head. For a session whose context has drifted, consolidate the current requirements and restart.
 
 ## Choose the resume point by the kind of change

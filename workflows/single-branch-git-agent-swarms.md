@@ -15,6 +15,8 @@ maturity: adopted
 
 > At 10+ parallel agents committing small changes, branching becomes the bottleneck. Single-branch git with mechanical guards is the alternative — if guards exist first.
 
+Canonical web edition: https://agentpatterns.ai/workflows/single-branch-git-agent-swarms/ · CC BY 4.0
+
 Related lesson: [Sandboxes for Swarms](https://learn.agentpatterns.ai/workflows/sandboxes-for-swarms/) covers this concept in a hands-on lesson with quizzes.
 
 !!! warning "Conflicts with Claude Code's official recommendation"

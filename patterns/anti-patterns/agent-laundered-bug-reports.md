@@ -18,6 +18,8 @@ maturity: established
 
 > An agent-laundered bug report runs a first-hand observation through an LLM before filing, swapping the load-bearing fact for confident speculation that misleads maintainers.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/agent-laundered-bug-reports/ · CC BY 4.0
+
 ## The pattern
 
 A contributor pastes a symptom into an LLM and asks it to "write this up as a bug report". The LLM expands it into a full report — a speculative root cause, a fake-minimal repro, a suggested fix, and error classes that "might" be involved. The four pieces the maintainer needs are buried or missing.

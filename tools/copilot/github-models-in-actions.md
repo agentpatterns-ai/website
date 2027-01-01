@@ -15,6 +15,8 @@ status: current
 
 > GitHub Models runs version-controlled AI prompts in GitHub Actions without external API keys for deterministic branching on probabilistic outputs.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/github-models-in-actions/ · CC BY 4.0
+
 ## Architecture
 
 GitHub Models exposes 40+ AI models (OpenAI, Mistral, xAI, and others) through a single inference endpoint. Access from Actions needs only `permissions: models: read` and authenticates with the built-in `GITHUB_TOKEN`, so you manage no external API keys ([GitHub Blog](https://github.blog/ai-and-ml/generative-ai/automate-your-project-with-github-models-in-actions/)).

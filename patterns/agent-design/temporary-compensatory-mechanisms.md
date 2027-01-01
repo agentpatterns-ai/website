@@ -16,6 +16,8 @@ maturity: adopted
 
 > Design scaffolding that compensates for current model limitations as removable layers, not load-bearing architecture. Track which mechanisms are compensatory and which are permanently valuable.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/temporary-compensatory-mechanisms/ · CC BY 4.0
+
 ## The problem
 
 Agent harnesses accumulate mechanisms that compensate for model limitations — unreliable self-verification, instruction fade-out, infinite loops. When this scaffolding becomes load-bearing, removing it requires a rewrite. Design it for removal from the start.

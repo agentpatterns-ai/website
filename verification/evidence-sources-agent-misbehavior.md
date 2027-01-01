@@ -13,6 +13,8 @@ maturity: emerging
 
 > Static evals, deployment monitoring, and adversarial auditing have different blind spots, so one benchmark score is partial evidence about agent misbehavior.
 
+Canonical web edition: https://agentpatterns.ai/verification/evidence-sources-agent-misbehavior/ · CC BY 4.0
+
 OpenAI [measures model alignment](https://openai.com/index/how-we-measure-alignment) with these three approaches. That is a lab measuring its own models. Applying them to a team that judges a vendor coding agent is this page's extrapolation. It pays off when you have agent traffic to review, can record sessions, and can contain an auditor agent.
 
 ## The three sources

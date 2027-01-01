@@ -15,6 +15,8 @@ maturity: established
 
 > The belief that task framing doesn't matter — only the underlying problem does — is demonstrably wrong and reliably produces lower output quality.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/task-framing-irrelevance-fallacy/ · CC BY 4.0
+
 ## The fallacy
 
 If a model is capable enough, it should solve a problem regardless of presentation. Variable names, [surrounding context](../context-engineering/context-engineering.md), and prompt wording are noise the model filters out. Prompt engineering is aesthetics, not substance.

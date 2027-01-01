@@ -20,6 +20,8 @@ maturity: emerging
 
 > Compiling a skill into an executable guardrail moves the *trigger* out of the model into code — worthwhile only when baseline failure is high.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/skill-program-functions/ · CC BY 4.0
+
 ## When the conditions hold
 
 Skill Program Functions (PFs) replace advisory skill text with runtime predicates: a Python function checks the agent's state each step and, on a failure-prone match, modifies the next action or injects corrective context ([Liu et al., 2026](https://arxiv.org/abs/2605.17734)). They earn the engineering cost only under four conditions; outside them, advisory skills plus hooks dominate.
@@ -131,6 +133,7 @@ The PF should still pass a per-function pilot eval — a sample of 50 trajectori
 - [Agent Loop Middleware](../../loop-engineering/agent-loop-middleware.md) — deterministic loop-boundary nodes; PFs extend this to mid-loop intervention with compiled triggers
 - [Event-Driven System Reminders](../../instructions/event-driven-system-reminders.md) — the static-template predecessor pattern; PFs replace the hand-authored templates with skill-derived ones
 - [Skill as Knowledge](../../tool-engineering/skill-as-knowledge.md) — the source-of-truth layer that PFs compile from, not against
+- [Skill as Instruction Surface and Callable API](../../tool-engineering/interpreter-skills.md) — how to pair a skill with a module the interpreter can call
 - [Skill Authoring Patterns](../../tool-engineering/skill-authoring-patterns.md) — the canonical home for the skill guidance PFs compile into runtime predicates
 - [Steering Running Agents](steering-running-agents.md) — human-in-the-loop intervention; PFs are the automated counterpart on detected failure states
 - [Guardrails Beat Guidance for Coding Agents](../../instructions/guardrails-beat-guidance-coding-agents.md) — counter-evidence that much of skill-text value is context priming rather than instruction content

@@ -20,6 +20,8 @@ status: current
 
 > Window headroom did not stop a third of tool results being cut. In 15 runs per arm, the cut raised median calls 28%.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/window-headroom-as-delivery-evidence/ · CC BY 4.0
+
 Window occupancy records what the harness decided to send. It carries no information about what the tool produced. One agent diagnosing injected faults from Linux kernel traces sent a largest prompt of 23k tokens against a 400k window across 720 runs, and 3,827 of its 11,189 tool results were still cut before the model read them, every cut one arriving as invalid JSON ([Sehgal et al., arXiv:2610.36114v1](https://arxiv.org/abs/2610.36114v1)). That is one harness, one domain, and one model at temperature 0, so the shape transfers and the magnitudes stay local.
 
 ## The conditions that make headroom misleading

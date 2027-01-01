@@ -19,6 +19,8 @@ maturity: established
 
 > A tiered risk badge before a terminal command is an attention lever, not a gate; it tunes which confirmations get read, while allowlists enforce policy.
 
+Canonical web edition: https://agentpatterns.ai/security/pre-execution-command-risk-classification/ · CC BY 4.0
+
 ## The problem risk badges address
 
 [Confirmation gates](human-in-the-loop-confirmation-gates.md) fail when every prompt looks identical. Reviewers pattern-match and approve without reading.

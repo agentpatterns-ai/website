@@ -20,6 +20,8 @@ status: current
 
 > A skill that ships both a SKILL.md and an importable module the interpreter can call — the model picks when, the runtime picks how.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/interpreter-skills/ · CC BY 4.0
+
 Interpreter skills bundle the instruction surface of a regular skill with a code module the agent's embedded interpreter can `import` and run. The model still decides when the behavior applies and what inputs to pass. The procedure itself lives in reviewable, testable code rather than in instructions the model has to read and carry out correctly ([LangChain, 2026-05-29](https://blog.langchain.com/interpreter-skills)). This pattern only applies inside a harness that exposes an interpreter to the model — see [when the conditions hold](#when-the-conditions-hold).
 
 ## When the conditions hold

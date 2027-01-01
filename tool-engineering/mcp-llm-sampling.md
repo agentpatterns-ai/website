@@ -14,6 +14,8 @@ maturity: adopted
 
 > MCP sampling lets a server request the host's LLM mid-execution, turning a deterministic tool into a hybrid that embeds AI reasoning inline.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-llm-sampling/ · CC BY 4.0
+
 ## Inverted request direction
 
 Standard MCP flows in one direction: the client calls a tool on the server. Sampling inverts this. The server sends a `sampling/createMessage` request to the client, the client runs inference against its hosted model, and the result flows back to the server — all within a single tool execution.

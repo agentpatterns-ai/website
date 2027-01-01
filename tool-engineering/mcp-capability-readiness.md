@@ -17,6 +17,8 @@ maturity: adopted
 
 > An MCP capability becomes dependable once a client you can target ships it, regardless of its specification ratification date.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-capability-readiness/ · CC BY 4.0
+
 Ratification only makes a capability legal to implement; whether a connected client answers it decides whether your server works. For clients you do not ship, pair connect-time checks with a safe degradation path to cover the gap.
 
 Supabase describes that gap from the server side, quoted in the MCP maintainers' 2026-07-28 release post: "Supporting elicitations has been on our roadmap for a while, but since Supabase MCP runs statelessly, it wasn't something we could do easily" ([Model Context Protocol](https://blog.modelcontextprotocol.io/posts/2026-07-28/)).

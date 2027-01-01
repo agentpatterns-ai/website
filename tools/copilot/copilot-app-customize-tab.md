@@ -17,6 +17,8 @@ status: current
 
 > The Customize tab installs customization outside the repository, and the cloud agent installs plugins only from the committed `.github/copilot/settings.json`.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-app-customize-tab/ · CC BY 4.0
+
 The Customize tab in the GitHub Copilot app is a discovery and install surface, not an editor for `.github/copilot-instructions.md`. It "allows you to discover and manage MCP servers, plugins, skills, and canvases in one place" ([GitHub Docs — Customizing the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app)), and it reached general availability on 2026-08-25 ([GitHub Changelog, 2026-08-25](https://github.blog/changelog/2026-08-25-github-copilot-app-customize-tab-is-generally-available/)).
 
 Customization does not move out of the repository into it. The flow runs the other way. "Any skills configured for your repositories or Copilot CLI are automatically available in the GitHub Copilot app," and GitHub prints the same sentence for MCP servers ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app)). Your reviewed files arrive in the app on their own. So the [file-first convention](copilot-instructions-md-convention.md) survives this release intact, and the useful question is narrower: which app-side state has no repository copy at all.

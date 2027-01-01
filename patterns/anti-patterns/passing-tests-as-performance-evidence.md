@@ -20,6 +20,8 @@ maturity: emerging
 
 > Two patches passed the same tests and ran 3.97 and 9.15 seconds in one measured case, and the tests reported neither figure.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/passing-tests-as-performance-evidence/ · CC BY 4.0
+
 Correctness-only patch acceptance is reading a green test run as a verdict on an agent's fix. The gate answers one question, whether the issue is repaired, and says nothing about what the repair costs to execute. One study measured that cost on 262 Python repository issues, each carrying two or more distinct correct patches, drawn from the verified splits of SWE-bench and SWE-bench-Live. It found statistically distinguishable runtime differences between those patches in 41.98% of cases on instruction count and 34.73% on wall-clock time ([Peng et al., arXiv:2610.13563v1](https://arxiv.org/abs/2610.13563v1)). The patches came from four frontier models under one agent framework, plus the developer's own fix.
 
 ## Read the runtime only under these conditions
@@ -73,3 +75,4 @@ All three passed the same test. Measured, "the three strategies cost 48.8/103.4/
 - [Profiler-Guided Optimization Loops for Coding Agents](../../verification/profiler-guided-optimization-loop.md) — what to give an agent when runtime cost is the goal rather than a side effect
 - [CodeSlop: Search-Trajectory Residue in Agent Patches](codeslop-trajectory-minimization.md) — the other patch property a green suite accepts without comment, removable code the tests never observe
 - [Passing Tests Are Not Evidence an Agent Patch Is Secure](passing-tests-as-patch-security-evidence.md) — the same gate read as a verdict on the security axis, where the unmeasured property is a branch the suite never runs
+- [Locally Correct, Globally Wrong](passing-tests-as-system-correctness-evidence.md) — what a passing test can miss about the system as a whole

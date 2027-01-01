@@ -17,6 +17,8 @@ maturity: emerging
 
 > A performance alert opens a task that agents and engineers move through four states, and a recovery check closes it.
 
+Canonical web edition: https://agentpatterns.ai/workflows/alert-to-recovery-regression-workflow/ · CC BY 4.0
+
 An alert-to-recovery workflow turns each performance alert into a task record with explicit states: needs investigation, root caused, fix proposed, resolved. An agent investigates and drafts the fix, an engineer reviews and deploys it, and a later agent compares the metric with its earlier baseline before the task closes. OpenAI describes this shape as the Regression Workflow inside its Performance Factory ([OpenAI, 2026](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast)). The post is a vendor account of its own system, with no merged-fix count, recovery count or cost.
 
 ## When this applies

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Third-party serving-path audits check stored retention at a point in time, while canary URL probes detect out-of-band reads between audits.
 
+Canonical web edition: https://agentpatterns.ai/security/audited-zdr-and-canary-verification/ · CC BY 4.0
+
 Audited zero data retention (ZDR) and canary verification pair third-party serving-path audits with recurring canary URL probes at an inference gateway. Use this two-layer pattern only when you also plan for what stays outside it: passive write-only storage added between audits, provider-run tools and stateful endpoints, upstream safety or legal retention overrides, and a small initial audited pool.
 
 Vercel announced Audited ZDR and canary ZDR audits for AI Gateway on 23 November 2026 ([Vercel, 2026-11-23](https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway); [Vercel Changelog, 2026-11-23](https://vercel.com/changelog/ai-gateway-now-runs-canary-zdr-audits)). Three launch partners (Baseten, Modal, and Wafer) had started audits, with published reports expected by 8 December 2026. The gateway tier below reflects Vercel's design; upstream retention limits come from Anthropic and OpenAI documentation.

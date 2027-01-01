@@ -20,6 +20,8 @@ maturity: emerging
 
 > Enterprise agent hardening secures agentic systems for production through three control layers — governance (what agents may do), observability (what they did), and reproducibility (that outcomes are auditable and resumable) — enforced as deployment gates.
 
+Canonical web edition: https://agentpatterns.ai/security/enterprise-agent-hardening/ · CC BY 4.0
+
 Moving an agent to production requires three categories of control. An enterprise survey across Kore.ai, Salesforce Agentforce, TrueFoundry, ZenML, and LangChain converged on MUST/SHOULD checklists for each pillar ([arXiv:2602.10479](https://arxiv.org/abs/2602.10479)).
 
 ```mermaid

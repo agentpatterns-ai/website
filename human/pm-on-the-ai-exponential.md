@@ -16,6 +16,8 @@ maturity: established
 
 > Exponential AI model improvement breaks traditional product management assumptions. Features designed around current limitations become over-engineered when the next model ships.
 
+Canonical web edition: https://agentpatterns.ai/human/pm-on-the-ai-exponential/ · CC BY 4.0
+
 ## Why the exponential matters
 
 Traditional PM assumes constraints stay stable through a project lifecycle. AI capabilities do not. METR benchmarks show Claude 3.5 Sonnet (October 2024) completed software tasks needing about 21 minutes of human work. Claude Opus 4.6 (February 2026) handles tasks of about 12 hours -- roughly 35x in 16 months ([METR time horizons](https://metr.org/time-horizons/), [Time Horizon 1.1](https://metr.org/blog/2026-1-29-time-horizon-1-1/)).

@@ -18,6 +18,8 @@ maturity: emerging
 
 > An agent emits a per-sub-task verification report — request verbatim, change summary, test steps — and the human's verdict routes back as the completion signal.
 
+Canonical web edition: https://agentpatterns.ai/verification/agent-generated-verification-report/ · CC BY 4.0
+
 A verification report is a routing artifact, not evidence. The agent writes down what it was asked, what it changed, and the exact steps to check the change. The human runs those steps and records verified or not-fixed with a comment, and the verdicts return to the agent, which keeps working until every sub-task closes. The report says what to check and where; only the executed check says the work is correct.
 
 ## When the round-trip pays off

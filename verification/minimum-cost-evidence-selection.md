@@ -18,6 +18,8 @@ maturity: emerging
 
 > An assurance envelope is the least-cost set of prior evidence whose forward-chaining closure re-establishes every property a change must preserve.
 
+Canonical web edition: https://agentpatterns.ai/verification/minimum-cost-evidence-selection/ · CC BY 4.0
+
 Earlier runs leave a repository full of machine-produced evidence: passing tests, type-check results, discharged contracts, static-analysis verdicts, traces. Restoring all of it for the next change carries irrelevant history, and dropping the wrong piece leaves a property that change depends on unsupported. An assurance envelope settles that by fixing the acceptance rule first: a selection counts only when forward chaining from it derives every obligation you named ([Goswami, 2026](https://arxiv.org/abs/2609.16302v1)).
 
 ## When this applies

@@ -12,6 +12,8 @@ status: current
 
 > Tool-specific reference for Claude Code's agentic features.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/ · CC BY 4.0
+
 These features run on Anthropic's current model line. As of June 2026 the Claude models reference lists Claude Fable 5 at general availability and Claude Mythos 5 in preview, both fronting adaptive thinking and a 1M-token context window — positioned above the prior Opus 4.8 generation ([Claude models overview](https://platform.claude.com/docs/en/docs/about-claude/models)).
 
 ## Pages

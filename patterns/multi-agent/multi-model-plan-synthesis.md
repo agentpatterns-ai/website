@@ -19,6 +19,8 @@ maturity: adopted
 
 > Synthesize one hybrid architecture plan from several frontier models' independent plans, adopting each model's strongest ideas before writing code.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/multi-model-plan-synthesis/ · CC BY 4.0
+
 ## Why triangulate
 
 Frontier models have distinct training distributions, so they emphasize different parts of an architecture. Commit to one model's plan and you import its biases.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > A stored allow rule fixes the command text and records nothing about who may run it or for how long.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/unbound-approval-records/ · CC BY 4.0
+
 An unbound approval record is a persisted permission entry that pins a command pattern while leaving the acting agent and the session unrecorded, so any principal in any later run satisfies it. One study instrumented Claude Code's `PreToolUse` mediation point and measured each class separately.
 
 A subagent exercised the main session's grant in 18 of 19 valid runs. A rule pre-written into `settings.json` to stand in for an earlier session's decision drew no fresh confirmation in all 20 ([arXiv 2609.38983v1, Table III](https://arxiv.org/abs/2609.38983v1)). Replaying those same runs through a credential that also binds the agent and the session took both figures to zero.

@@ -71,6 +71,7 @@ nav:
       - assuming-agent-interchangeability.md
       - multi-agent-shared-state-isolation-anomalies.md
       - declared-peer-consensus-agent-context.md
+      - dismissive-teammate-asides.md
       - peer-refusal-as-coordination-control.md
       - seller-written-listings-as-capability-signal.md
       - per-branch-checks-on-joint-requirements.md

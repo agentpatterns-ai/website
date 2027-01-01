@@ -18,6 +18,8 @@ maturity: emerging
 
 > Reproducibility artifacts double as agent context, but each loads through a different channel, and only the non-discoverable slice belongs in always-on instructions.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/reproducibility-artifacts-as-agent-context/ · CC BY 4.0
+
 The artifacts a project maintains so a stranger can rerun its work are the same artifacts an agent reads to work in it. Two conditions decide what that is worth. The five reach the agent through different channels at different costs, so treating them as one block of always-on context spends budget on items that should be executed or queried instead. And the argument inverts when the agent's job is to check the claim an artifact asserts rather than build on it.
 
 ## Five artifacts, five loading channels

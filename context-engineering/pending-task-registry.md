@@ -18,6 +18,8 @@ maturity: adopted
 
 > A pending task registry binds handles to asynchronous calls when an agent needs to track work across turns and retrieve delayed results.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/pending-task-registry/ · CC BY 4.0
+
 A pending task registry is the harness-side record binding every in-flight asynchronous tool call to a handle the model can name. The agent uses the handle to ask what is still running, and the harness returns each result on the call that started it.
 
 ## When this applies

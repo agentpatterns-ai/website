@@ -20,6 +20,8 @@ status: current
 
 > A permission prompt names an action and a target. Whether it fits your task and whether it can be undone come from you.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/action-class-permission-gates/ · CC BY 4.0
+
 A permission prompt gets answered on the text it shows, and that text names an action and a target. Salerno et al. interviewed 18 practitioners between June and August 2026 and then surveyed 115, reporting that "permission decisions rely on heuristics such as scope, risk, familiarity, and task fit rather than a full assessment of what an agent is about to do", with those heuristics standing in because understanding of agent behavior stays partial ([arXiv:2610.06047v1](https://arxiv.org/abs/2610.06047v1)).
 
 Scrutiny follows the part the prompt carries. Of the 107 respondents reaching the permission-focused questions, 76.6% said they check write, delete, or privilege-escalation requests more carefully, and the fields they report reading are the fields a prompt has: 31.8% the named file, 25.2% the command or title ([arXiv:2610.06047v1](https://arxiv.org/abs/2610.06047v1)).

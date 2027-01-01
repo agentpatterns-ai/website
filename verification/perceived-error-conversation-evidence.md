@@ -19,6 +19,8 @@ maturity: emerging
 
 > Perceived error grades a conversation for evidence the user hit a mistake, turning unrated production traces into a triage queue.
 
+Canonical web edition: https://agentpatterns.ai/verification/perceived-error-conversation-evidence/ · CC BY 4.0
+
 Perceived error is a judge that reads a production transcript and answers one question: does this conversation contain evidence the agent made a mistake, misunderstood a request, or took the interaction in the wrong direction? LangChain, which ships it as a managed evaluator, uses those exact terms and returns a binary flag, `true` "when the user appears to perceive an error and `false` otherwise" ([LangChain docs, 2026](https://docs.langchain.com/langsmith/tuned-evaluators)). The flag is a triage filter over traces nothing else would have surfaced. LangChain documents the feedback as an input to investigation, comparison of flagged traces "to find repeated failure modes", eval-dataset curation, and routing "ambiguous conversations for human review" ([LangChain, 2026](https://www.langchain.com/blog/introducing-langsmith-tuned-evaluators-starting-with-perceived-error)).
 
 ## When this applies

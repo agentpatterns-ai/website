@@ -15,6 +15,8 @@ maturity: adopted
 
 > Encode each agent's domain, responsibilities, constraints, output artifacts, and scope exclusions as a Markdown file so roles are explicit, auditable, and composable.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/persona-as-code/ · CC BY 4.0
+
 !!! warning "Deprecated in Claude 5.x"
     Anthropic now advises against fixed sub-agent roles ([Overall guidance](https://claude.dev/blog/unhobbling-agent-harnesses/#overall-guidance)), because a single agent using skills often outperformed a pre-defined team of specialists ([Mis-calibrated sub-agents](https://claude.dev/blog/unhobbling-agent-harnesses/#mis-calibrated-sub-agents)).
 

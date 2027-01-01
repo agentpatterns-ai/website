@@ -19,6 +19,8 @@ maturity: adopted
 
 > Expose security scanners as an MCP server so an agent invokes typed scans in-loop and reasons over structured findings, distinct from CI-step delivery.
 
+Canonical web edition: https://agentpatterns.ai/security/scanner-as-mcp-server/ · CC BY 4.0
+
 On 2026-05-05, GitHub MCP Server secret scanning went GA and dependency scanning entered preview ([Secret scanning GA](https://github.blog/changelog/2026-05-05-secret-scanning-with-github-mcp-server-is-now-generally-available/), [Dependency preview](https://github.blog/changelog/2026-05-05-dependency-scanning-with-github-mcp-server-is-in-public-preview/)). Existing scanners gain a new delivery shape: the agent calls `list_secret_scanning_alerts` or the dependency equivalent as a typed tool and parses JSON in-loop.
 
 ## Scanner delivery shapes

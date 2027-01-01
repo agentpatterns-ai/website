@@ -15,6 +15,8 @@ maturity: established
 
 > Use permission rules and hooks to prevent agents from reading credentials and secrets, even when those files are present in the working directory.
 
+Canonical web edition: https://agentpatterns.ai/security/protecting-sensitive-files/ · CC BY 4.0
+
 Related lesson: [Keep the Keys Out](https://learn.agentpatterns.ai/security/keep-the-keys-out/) covers this concept in a hands-on lesson with quizzes.
 
 Two mechanisms protect sensitive files: path-based permission rules and pre-read hooks. Both intercept tool calls before the agent can read file contents. The principles below apply to any agent with filesystem access. The configuration examples use Claude Code; other tools implement the same mechanisms differently.

@@ -14,6 +14,8 @@ status: current
 
 > In terminal sessions, Claude Code now writes subagent progress summaries from short notes, not the whole conversation, and one environment variable turns them off.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/subagent-progress-summary-cost/ · CC BY 4.0
+
 Three changelog entries between v2.1.327 and v2.1.330 say that, in terminal sessions, subagent progress summaries are written from short notes and use "far fewer tokens" ([changelog](https://code.claude.com/docs/en/changelog)). Each entry covers a different route to the model. The entries give no figure for the saving, and the costs page does not list progress summaries under background token usage as of November 23, 2026 ([costs](https://code.claude.com/docs/en/costs.md#background-token-usage)).
 
 ## Which releases cover which route

@@ -14,6 +14,8 @@ status: archived
 
 > Deprecated. GitHub App-based Copilot Extensions were [sunset on November 10, 2025](https://github.blog/changelog/2025-09-24-deprecate-github-copilot-extensions-github-apps/). Build [MCP servers](mcp-integration.md) instead. This page is retained as historical reference.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-extensions/ · CC BY 4.0
+
 > GitHub Copilot Extensions let you integrate external tools and services into Copilot Chat.
 
 ---

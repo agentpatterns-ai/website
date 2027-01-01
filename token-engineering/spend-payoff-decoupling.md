@@ -19,6 +19,8 @@ maturity: emerging
 
 > In simulation, project velocity and token price set agent spend; capability decides whether that spend bought anything.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/spend-payoff-decoupling/ · CC BY 4.0
+
 A team's agent spend and the payoff from its agents move on different variables. How much goes to agents follows the volume of work the project demands and the price of the tokens that absorb it. Whether that money beat a human-only team follows agent capability, which the bill never records. A simulation that searched for cost-optimal mixed human-agent teams states the split directly: "the project velocity determines how much is spent on agents, while the capability of the agents determines whether agents are worth using at all" ([Herbold, arXiv:2610.20394v1](https://arxiv.org/abs/2610.20394v1)).
 
 ## The conditions this rests on

@@ -14,6 +14,8 @@ maturity: emerging
 
 > A study of 2,923 GitHub repositories finds that context files dominate configuration while advanced mechanisms — Skills, Subagents, Hooks, MCP — remain shallowly adopted across every tool.
 
+Canonical web edition: https://agentpatterns.ai/instructions/empirical-baseline-agentic-config/ · CC BY 4.0
+
 ## The study
 
 [Galster et al. (arXiv:2602.14690v5)](https://arxiv.org/abs/2602.14690v5) analyzed 2,853 public GitHub repositories that use Claude Code, GitHub Copilot, Cursor, Gemini, and OpenAI Codex. The study names eight configuration mechanisms — context files, skills, subagents and agents, hooks, MCP servers, memory, permissions, and settings and model config — and measures how often each appears in practice.

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Cap generate-validate-repair loops near three to four rounds — the first iterations capture most of the achievable gains and later rounds mostly burn tokens.
 
+Canonical web edition: https://agentpatterns.ai/verification/bounded-repair-loop-iterations/ · CC BY 4.0
+
 Treat the iteration count in a generate-validate-repair loop as an explicit budget, not an arbitrary constant. An empirical study across five software-engineering workflows — code generation, test generation, and code translation — and three models finds that most achievable gains concentrate in the first three to four repair rounds, with sharp diminishing returns after ([Kiecker et al., 2026](https://arxiv.org/abs/2607.05197)). The completion curves are consistently concave across every model-and-tool pairing, so a fixed budget of three to four rounds captures nearly the full benefit at a fraction of the token cost.
 
 Independent work on different benchmarks and model scales lands in the same place: gains concentrate in the first two rounds, with pass-rate lifts of +4.9 to +17.1 pp on HumanEval and +16.0 to +30.0 pp on MBPP fading fast across five attempts ([Arimbur, 2026](https://arxiv.org/abs/2604.10508v1)). The practical default is a low cap plus a stop-on-plateau check — end the loop when a round produces no measurable improvement rather than running a long fixed budget.

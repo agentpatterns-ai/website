@@ -19,6 +19,8 @@ maturity: emerging
 
 > Where a codebase's own code dominates, the model has no prior to be uncertain against, so a pre-generation sufficiency signal must come from the repository.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/retrieval-sufficiency-gate/ · CC BY 4.0
+
 A retrieval sufficiency gate sits between retrieval and generation. It scores whether the retrieved context structurally covers the query; below a calibrated threshold it fires a follow-up retrieval or routes the output to human review instead of generating against thin context.
 
 The named proposal is RCL, which pairs a call-graph-derived coverage score with a novelty score estimating how far a query depends on knowledge outside the model's prior ([Ravuri, arxiv 2609.11023v1, 2026](https://arxiv.org/abs/2609.11023v1)). Read it as a design, not a result: a single-author position paper with no HTML rendering on arXiv and an evaluation section I could not verify. No number below is attributed to RCL.

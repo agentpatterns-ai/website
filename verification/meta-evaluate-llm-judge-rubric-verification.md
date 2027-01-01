@@ -18,6 +18,8 @@ maturity: emerging
 
 > An LLM judge's rubric verdict hides its own error rate; measure that rate against human labels before you trust it in agentic evals.
 
+Canonical web edition: https://agentpatterns.ai/verification/meta-evaluate-llm-judge-rubric-verification/ · CC BY 4.0
+
 Before you let an LLM-as-a-Judge gate a pipeline on rubric compliance, verify the judge against a human-labeled sample of your own outputs. A rubric verdict is a bare "satisfied" or "not satisfied" with no confidence attached, so a wrong verdict looks identical to a right one. The only way to know how often the judge is wrong is to compare its verdicts against human labels — and that error rate does not transfer from someone else's benchmark to your setup.
 
 ## When this is worth the cost

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Parsimonious agent routing emits one delegation plan — keep, single-route, or split-and-route — jointly optimizing decompose, worker, and budget decisions that pipelines treat separately.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/parsimonious-agent-routing/ · CC BY 4.0
+
 ## The disjoint-decisions problem
 
 Multi-agent dispatch makes three hidden decisions: whether to decompose at all, which worker handles each branch, and how much inference budget that branch deserves. Most production orchestrators fix two of the three at design time. They set decomposition depth in a workflow graph and budget in a global cap, then learn only the worker choice. The result is globally wasteful plans: deep decompositions sent to expensive models, or shallow plans that starve complex queries.

@@ -15,6 +15,8 @@ maturity: established
 
 > Semantic caching with LLM-based equivalence detection achieves 67% cache hit rates in production and reduces token consumption by 40–60% when combined with intent-driven context filtering.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/semantic-caching-multi-agent/ · CC BY 4.0
+
 ## The cost problem
 
 Multi-agent systems multiply token costs. Each request can trigger several LLM calls across orchestrators, sub-agents, and reviewers. Exact-match caching helps little, because users rarely phrase the same query the same way. Semantic caching closes the gap: it detects equivalence rather than requiring exact repetition.

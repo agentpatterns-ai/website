@@ -20,6 +20,8 @@ maturity: established
 
 > Tenant model policy is the admin-tier rule plane that decides which AI models an organization can invoke — above picker and routing.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/tenant-model-policy/ · CC BY 4.0
+
 ## The four layers
 
 Tenant model policy sits between the model invocation request and the model itself. Map any harness against four stacked decision points before you treat per-tenant rules as the right surface:

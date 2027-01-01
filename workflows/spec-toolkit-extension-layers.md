@@ -18,6 +18,8 @@ maturity: emerging
 
 > A spec toolkit's extension layers distribute organizational standards by default, and its resolution order ranks the project above the organization.
 
+Canonical web edition: https://agentpatterns.ai/workflows/spec-toolkit-extension-layers/ · CC BY 4.0
+
 Run the layers for distribution and put the hard gate somewhere else. Spec Kit's extensibility model gives an organization four places to install policy without forking the toolkit, and its documented resolution stack places project-local overrides above every one of them. That makes the layers a good way to set a default and a poor way to require anything.
 
 Three conditions decide whether this is worth building.

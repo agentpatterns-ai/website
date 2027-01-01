@@ -22,6 +22,8 @@ status: current
 
 > Re-executing 30 merged agent fixes found nine with no significant gain, or a regression, at the primary workload.
 
+Canonical web edition: https://agentpatterns.ai/workflows/rerun-agent-speedup-claims/ · CC BY 4.0
+
 A speed-up re-run is a bounded re-execution of the improvement an agent's pull request claims, timed on the base tree and the head tree in one container at more than one workload size, with a behavior diff over the changed lines. The merge button answers a different question from the one the claim raises, and the two get read as one answer.
 
 ## Why the merge tells you nothing about the speed-up

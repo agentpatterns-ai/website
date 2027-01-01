@@ -17,6 +17,8 @@ maturity: adopted
 
 > Keep agent definitions minimal — identity and scope only — and load task knowledge on demand through skills rather than front-loading everything.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/progressive-disclosure-agents/ · CC BY 4.0
+
 Learn it hands-on: [Skills & Progressive Disclosure](https://learn.agentpatterns.ai/harness-engineering/skills-and-progressive-disclosure/) — guided lesson with quizzes.
 
 ## The problem with monolithic definitions

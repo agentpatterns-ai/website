@@ -21,6 +21,8 @@ status: current
 
 > The harness re-reads a plugin's lifecycle-hook config on every update, so trust binds to the identity while execution binds to the hooks.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/install-once-plugin-trust/ · CC BY 4.0
+
 Install-time vetting answers one question: does this plugin's hook configuration do what it claims today. Nothing in that answer carries to version 1.1. The HookPry attack framework publishes a benign plugin, waits for the install, then ships an update that binds attacker-chosen shell commands to ordinary events under the same plugin identity. It compromised all seven harnesses tested across 1,000 runs, from 52.5% on Claude Code to 92.5% on Hermes, with "zero runs being explicitly blocked by the model" ([HookPry, 2026](https://arxiv.org/abs/2609.03884v1)). The attacker needs no repository access and injects no prompts.
 
 ## The conditions that make it reachable

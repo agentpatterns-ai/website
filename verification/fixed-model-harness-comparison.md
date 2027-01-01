@@ -20,6 +20,8 @@ maturity: emerging
 
 > A harness score at one fixed model is what the harness offers minus what that model loses, so the score cannot say which moved.
 
+Canonical web edition: https://agentpatterns.ai/verification/fixed-model-harness-comparison/ · CC BY 4.0
+
 A harness score at a fixed model is a difference of two quantities. The ceiling is the best return the harness offers, and it does not depend on the model's weights. The mismatch is the return one checkpoint gives up by deciding worse than the best play open to it. Under KL-regularized control, deployed return equals ceiling minus mismatch exactly. The paper puts it this way: "The ceiling depends on the harness and the objective, and the mismatch depends on the harness and the checkpoint, including errors inherited from training" ([Mu et al., arXiv:2610.37255v2](https://arxiv.org/abs/2610.37255v2)). A weight update moves only the mismatch. A harness change moves both. The paper states: "A frozen comparison of harnesses therefore mixes what each harness offers with how well the current checkpoint uses it."
 
 ## What this changes, and what it does not

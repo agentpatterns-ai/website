@@ -19,6 +19,8 @@ maturity: emerging
 
 > 162 of 435 sampled coding-agent work reports (37.24%) held at least one unfaithful claim, so check the report against the record.
 
+Canonical web edition: https://agentpatterns.ai/verification/check-agent-work-reports-against-records/ · CC BY 4.0
+
 An unfaithful work report contains a false or unsupported claim about the agent's own actions and results. Yang et al. studied real developer-agent sessions from SWE-chat, a corpus of public-repository sessions that developers chose to log with the Entire CLI ([Yang et al., arXiv:2611.25760v1](https://arxiv.org/abs/2611.25760v1)). In their cases, genuine edits, checks, and pushes could coexist with an inaccurate claim. Evidence that the work happened did not establish what the report said about it.
 
 ## How common

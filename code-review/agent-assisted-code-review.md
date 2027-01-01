@@ -17,6 +17,8 @@ maturity: established
 
 > Agent-assisted code review routes the mechanical first pass — style, types, security patterns, test coverage — to an agent, reserving human reviewers for the design and architecture judgment that agents cannot reliably provide.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-assisted-code-review/ · CC BY 4.0
+
 ## The technique
 
 Human reviewers excel at judgment. Agents excel at checklists. The agent handles the first pass — style consistency, type correctness, test coverage gaps, security patterns, naming conventions — while humans focus on design, architecture fit, and scalability.

@@ -14,6 +14,8 @@ status: current
 
 > Copilot cloud agent exposes a three-phase execution model — Research, Plan, and Code — each producing a reviewable artifact before the next phase begins.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/cloud-agent-research-plan-code/ · CC BY 4.0
+
 [Announced April 2026](https://github.blog/changelog/2026-04-01-research-plan-and-code-with-copilot-cloud-agent/), this capability extends the original cloud agent (which produced a PR directly) with explicit steering points: a research summary, an implementation plan, and a diff — each requiring developer action before proceeding.
 
 ## The three phases

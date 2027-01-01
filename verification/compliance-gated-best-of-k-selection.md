@@ -19,6 +19,8 @@ maturity: emerging
 
 > Run every attempt through a pass/fail compliance check, then rank only the attempts that passed.
 
+Canonical web edition: https://agentpatterns.ai/verification/compliance-gated-best-of-k-selection/ · CC BY 4.0
+
 A compliance gate is a check that every attempt passes or fails before any score comparison runs. Failing attempts leave the candidate pool, so the selection takes the maximum over the survivors rather than over all k.
 
 Ariño de la Rubia and Pafka ran 312 fixed-configuration agent runs on one tabular prediction task. Ten broke a data rule: five trained on the labeled evaluation file, five computed features from the batch they were scoring. "The seven highest scores in the study are all among these ten, and removing them takes the best score from 0.8293 to 0.7695" ([arXiv:2609.33812v1](https://arxiv.org/abs/2609.33812v1), Section 4.3). Their conclusion, in the same section: "Because they sit at the top of the ranking, the run one would pick on score alone is the run most likely to have broken a rule."

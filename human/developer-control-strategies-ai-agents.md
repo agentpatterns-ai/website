@@ -17,6 +17,8 @@ maturity: emerging
 
 > Developer control strategies combine planning and review, but observed checking shifts between inspecting artifacts, delegating through dialogue, and seeking explanations.
 
+Canonical web edition: https://agentpatterns.ai/human/developer-control-strategies-ai-agents/ · CC BY 4.0
+
 ## The evidence
 
 [Huang et al. (2025)](https://arxiv.org/abs/2512.14012v2) observed 13 professional developers and surveyed 99 more (3 to 25 years experience). The central finding: experienced developers "carefully control the agents through planning and supervision" rather than adopting hands-off [vibe coding](../patterns/anti-patterns/vibe-coding.md).

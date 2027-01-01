@@ -20,6 +20,8 @@ maturity: established
 
 > Run the same task N times in parallel, then aggregate results through voting to trade compute for confidence.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/voting-ensemble-pattern/ · CC BY 4.0
+
 Related lesson: [Fan-Out and Synthesis](https://learn.agentpatterns.ai/multi-agent/fan-out-and-synthesis/) — this concept features in a hands-on lesson with quizzes.
 
 !!! note "Also known as"

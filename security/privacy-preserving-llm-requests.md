@@ -19,6 +19,8 @@ maturity: emerging
 
 > Privacy-preserving LLM requests combine local routing with redact-and-rephrase, cutting PII leakage to 0.6% while leaving 31% of proprietary code exposed.
 
+Canonical web edition: https://agentpatterns.ai/security/privacy-preserving-llm-requests/ · CC BY 4.0
+
 Coding agents and LLM-powered tools send prompts to cloud APIs that may log, retain, or train on request content. Organization-level DLP and TLS protect transport and egress. Neither protects the content of the prompt itself. An empirical evaluation across 1,300 labeled samples compared eight techniques on leakage, utility, latency, and cost ([arXiv:2604.12064](https://arxiv.org/abs/2604.12064v1)).
 
 ## The eight techniques
@@ -113,6 +115,7 @@ For the second, the router detects proprietary code patterns. Even with placehol
 ## Related
 
 - [PII Tokenization in Agent Context](pii-tokenization-in-agent-context.md)
+- [Audited ZDR and Canary Verification](audited-zdr-and-canary-verification.md)
 - [Secrets Management for Agent Workflows](secrets-management-for-agents.md)
 - [Credential Hygiene for Agent Skill Authorship](credential-hygiene-agent-skills.md)
 - [Scoped Credentials via Proxy Outside the Agent Sandbox](scoped-credentials-proxy.md)

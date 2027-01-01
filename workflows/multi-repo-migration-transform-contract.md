@@ -20,6 +20,8 @@ maturity: emerging
 
 > A shared transform contract coordinates per-repository agents, and it depends on expert contract authors, working checks and reviewer capacity.
 
+Canonical web edition: https://agentpatterns.ai/workflows/multi-repo-migration-transform-contract/ · CC BY 4.0
+
 A transform contract coordinates coding agents across repositories, and three conditions bound it. Compose "still relies on users with expertise in the codebase and migration area" to guide the decisions that shared instructions leave open ([arXiv:2612.06202v1](https://arxiv.org/abs/2612.06202v1)). Its evidence layer records the outcomes of the validation commands the contract names. Review speed limited Google's JUnit3-to-JUnit4 migration ([arXiv:2501.06972v1](https://arxiv.org/abs/2501.06972v1)). The last section lists the cases where one condition fails. The design comes from one paper, whose Microsoft authors evaluated their own system and report no run without it ([arXiv:2612.06202v1](https://arxiv.org/abs/2612.06202v1)). Treat the rules below as one team's design rationale, not as a measured effect.
 
 ## The coordination problem

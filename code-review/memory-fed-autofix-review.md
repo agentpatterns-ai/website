@@ -20,6 +20,8 @@ maturity: emerging
 
 > Agentic autofix stores its fix pattern before any merge decision, so the merge review is the time to check what it taught.
 
+Canonical web edition: https://agentpatterns.ai/code-review/memory-fed-autofix-review/ · CC BY 4.0
+
 A repair agent that writes to a shared memory store makes two changes per run, and the pull request shows one of them. Agentic autofix reads Copilot Memory for context on a security alert. "When it creates a fix, it stores the fix pattern as a memory for future use" ([GitHub Changelog, 2026-09-25](https://github.blog/changelog/2026-09-25-agentic-autofix-now-uses-copilot-memory)). Other surfaces can read what it wrote, because "Facts and preferences captured by one Copilot surface can be used by another Copilot surface" ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)).
 
 ## When the write is worth reviewing

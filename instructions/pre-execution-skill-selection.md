@@ -19,6 +19,8 @@ maturity: emerging
 
 > Among skills that are all already popular, stars, downloads, and install counts barely predict how a skill performs on your task.
 
+Canonical web edition: https://agentpatterns.ai/instructions/pre-execution-skill-selection/ · CC BY 4.0
+
 Pre-execution skill selection is shortlisting candidate skills by reading their contents, before you spend tokens running any of them. One study drew on 63,812 skills from the OpenClaw skill Hub. Scored against measured downstream performance, community popularity produced Spearman correlations between −0.1557 and 0.0679 on three benchmarks, none reaching p<0.05 ([arXiv:2610.01506v1](https://arxiv.org/abs/2610.01506v1)). Among candidates that have all already cleared the popularity bar, the registry counts are not a tie-breaker.
 
 ## When this applies

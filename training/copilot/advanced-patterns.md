@@ -13,6 +13,8 @@ last_reviewed: 2026-07-28
 
 > Multi-agent orchestration, parallel sessions, CI/CD integration, and event-driven automation extend GitHub Copilot beyond single-agent work into coordinated, repeatable workflows.
 
+Canonical web edition: https://agentpatterns.ai/training/copilot/advanced-patterns/ · CC BY 4.0
+
 Running multiple agents simultaneously shifts your role from individual contributor to tech lead — you make architectural decisions and review output instead of writing code. Combining that shift with event-driven triggers and CI/CD integration turns ad-hoc agent tasks into structured, repeatable pipelines. The patterns below assume familiarity with core modules (A–E).
 
 ---

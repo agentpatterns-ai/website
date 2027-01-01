@@ -20,6 +20,8 @@ maturity: emerging
 
 > A persistent repository blueprint pairing each entry's symbolic architectural coordinates with semantic content, read whole before any task to give the agent global structure.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/aoci-symbolic-semantic-indexing/ · CC BY 4.0
+
 ## The orientation problem AOCI targets
 
 Retrieval, summarization, and agent exploration each build a different view at query time. The view varies between runs, and what persists is usually ad-hoc. Without global repository structure, agents focus narrowly on specific files and settle into local optimums. ([Liu et al., 2026](https://arxiv.org/abs/2605.02421); [Preprints 202510.0924](https://www.preprints.org/manuscript/202510.0924))

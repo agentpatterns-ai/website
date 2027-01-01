@@ -19,6 +19,8 @@ maturity: emerging
 
 > An execution-state ledger tracks which observations still describe the repository, then informs the coding agent and screens its next command against that state.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/execution-state-ledger-coding-agents/ · CC BY 4.0
+
 An execution-state ledger is a deterministic record of what an agent has observed, modified, and attempted, held outside the model and consulted at two points in every step. It exists because an append-only trajectory never marks an observation superseded. The transcript shows that the agent read `parser.py` at step 40; nothing in it shows whether step 62 changed the file. [Wang et al. (2026)](https://arxiv.org/abs/2608.00808v1) built such a layer for coding agents, adding no language-model calls and wrapping an otherwise unmodified agent.
 
 ## When this pays back

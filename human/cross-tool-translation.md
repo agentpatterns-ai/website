@@ -16,6 +16,8 @@ maturity: established
 
 > Cross-tool translation applies shared concepts across AI assistants, while each tool's runtime determines which instructions and skills work unchanged.
 
+Canonical web edition: https://agentpatterns.ai/human/cross-tool-translation/ · CC BY 4.0
+
 [Agent Skills](https://agentskills.io) and [AGENTS.md](https://agents.md) define shared formats for skills and project instructions. Check each assistant's implementation before reusing either format.
 
 ## Open standards enable portability

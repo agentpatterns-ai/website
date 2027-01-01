@@ -20,6 +20,8 @@ maturity: established
 
 > Academic coding benchmarks overstate real-world capability. Benchmark-driven tool selection uses telemetry-derived suites like DevBench, where performance varies sharply by language and task type.
 
+Canonical web edition: https://agentpatterns.ai/verification/benchmark-driven-tool-selection/ · CC BY 4.0
+
 ## The gap between benchmarks and reality
 
 Most code-generation benchmarks (HumanEval, MBPP, SWE-bench) use self-contained puzzles or curated repository tasks. [Source: [Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374v2)] Developers work differently. They complete partial functions mid-file, call unfamiliar APIs, and navigate multi-file dependencies. DevBench addresses this by deriving 1,800 evaluation instances from real developer telemetry across six languages and six task categories.

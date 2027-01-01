@@ -19,6 +19,8 @@ maturity: emerging
 
 > Each recall multiplies a memory item's stability, so heavily-used facts survive idle stretches that a fixed recency window silently evicts.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/usage-reinforced-memory-decay/ · CC BY 4.0
+
 Reach for usage-reinforced decay when the facts you cannot afford to lose are ones the agent keeps consulting. It replaces the recency window's binary "touched within N turns" test with a continuous retention score that rises every time an item is recalled. It gives you nothing for a constraint stated once and never referenced again.
 
 ## How it differs from a recency window

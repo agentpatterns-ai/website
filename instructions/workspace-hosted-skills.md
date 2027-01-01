@@ -19,6 +19,8 @@ maturity: emerging
 
 > A workspace-hosted skill's edit permission is its review gate, so mirror the workspace into git to keep a revision you can revert to.
 
+Canonical web edition: https://agentpatterns.ai/instructions/workspace-hosted-skills/ · CC BY 4.0
+
 A workspace-hosted skill is an agent skill whose source of truth is a page in a document workspace rather than a file in a repository. The skills CLI added this route on 17 September 2026: `npx skills add notion` "lists the skill packs shared with you and installs every skill in the packs you select" ([Vercel changelog](https://vercel.com/changelog/skills-cli-notion-skills)). The announcement summarizes the change as "No Git repository required." That sentence is the trade. Revision identity, an approval gate, a diff and a rollback target stop coming from the repository, and start coming from page permissions and page history.
 
 ## When this applies

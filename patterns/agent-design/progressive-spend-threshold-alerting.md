@@ -19,6 +19,8 @@ maturity: established
 
 > Progressive spend threshold alerting fires alerts at fixed budget percentages (typically 50/80/100) against a soft cap, giving operators an intervention window before the hard cutoff.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/progressive-spend-threshold-alerting/ · CC BY 4.0
+
 ## The signal that cost gives you
 
 Cost accumulates monotonically inside a billing window. Unlike error rate or latency — which reset across operations — spend is a one-way ratchet: once consumed, only the period boundary returns capacity. That makes percent-of-budget a forecasting signal in its own right, separate from the failure-rate signal driving [tool-level circuit breakers](agent-circuit-breaker.md) or the loop-progress signals in [Circuit Breakers for Agent Loops](../../observability/circuit-breakers.md).

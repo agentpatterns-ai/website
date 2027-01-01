@@ -18,6 +18,8 @@ maturity: emerging
 
 > Gating decides *whether* to suggest before deciding *what* to suggest — fixing the ~90% of AI completion inference generated but never usefully shown.
 
+Canonical web edition: https://agentpatterns.ai/human/suggestion-gating/ · CC BY 4.0
+
 ## The waste problem
 
 JetBrains measured its completion pipeline: only 31% of inferences produce a shown suggestion, and 31% of those get accepted — [~10% useful output from raw inference](https://arxiv.org/abs/2601.20223v1). Every unwanted suggestion interrupts flow and erodes trust. This mirrors the [alert fatigue dynamic](../code-review/signal-over-volume-in-ai-review.md) in AI code review: when signal-to-noise drops, developers ignore the signal.

@@ -17,6 +17,8 @@ maturity: emerging
 
 > In Microsoft's tests, agents struggled with non-REST APIs only without the docs; given an API description, REST and RPC scored the same.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/non-rest-apis-for-coding-agents/ · CC BY 4.0
+
 The condition comes first. In one 1,356-run study, agents given an OpenAPI description, or a README link to a reference page, used POST-only and RPC-style APIs as reliably and as cheaply as REST. Agents given only a base URL could not guess verb-named endpoints, and completed none of the RPC tasks. So the work for a non-REST API is getting its description to the agent. Restyling the API, or wrapping it in a REST-shaped tool, is the fallback.
 
 ## The evidence

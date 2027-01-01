@@ -13,6 +13,8 @@ maturity: emerging
 
 > Agents never learn between runs, so replaying one change prompt after each refactoring step measures refactoring payback in tokens directly.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/refactoring-payback-in-tokens/ · CC BY 4.0
+
 Replay one representative change prompt in a fresh sub-agent after every refactoring step and record the input tokens it consumes. The falling number is the refactoring's payback. The design works because an agent carries nothing between runs, so every replay meets the same information. The same protocol on a human engineer would be contaminated by learning ([Giles Edwards-Alexander on the economic benefit of refactoring](https://martinfowler.com/articles/exploring-gen-ai/refactoring-economic-benefit.html)).
 
 Run it under three conditions: the module has one file far larger than its siblings, you expect to keep changing that module, and you can throw away every replayed change. Outside those, the instrumentation costs more than it tells you.

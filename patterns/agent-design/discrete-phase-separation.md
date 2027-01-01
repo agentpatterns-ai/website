@@ -19,6 +19,8 @@ maturity: adopted
 
 > Each phase — research, planning, execution — runs in its own conversation. Only distilled artifacts cross boundaries, not full history.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/discrete-phase-separation/ · CC BY 4.0
+
 Related lesson: [Reasoning Budget — The Sandwich](https://learn.agentpatterns.ai/harness-engineering/reasoning-budget/) — this concept features in a hands-on lesson with quizzes.
 
 ## The problem with mixed phases

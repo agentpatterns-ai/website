@@ -21,6 +21,8 @@ maturity: emerging
 
 > On hand-built attack fixes, 16 review workflows running Claude Opus 4.7 blocked 25.0% of evaluations, so a pass does not clear a change.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/review-agent-approval-as-security-evidence/ · CC BY 4.0
+
 Counting a review agent's pass as the security check on an issue fix is the mistake. It matters when someone you do not trust can open the pull request. The change can resolve its issue and still add a flaw in program logic.
 
 ## What the benchmark measured

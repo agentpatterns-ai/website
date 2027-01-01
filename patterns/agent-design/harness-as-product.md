@@ -17,6 +17,8 @@ maturity: adopted
 
 > When a coding assistant bills at the model's listed API rates, the money buys the harness, governance, and workflow layer — not the tokens.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-as-product/ · CC BY 4.0
+
 When a coding-assistant product's price converges on the underlying model's listed API rate, price stops separating build from buy. The tokens cost the same either way, so the decision turns entirely on the non-token layers each option makes you own: raw API access hands you the model and the bill for building everything around it, while the product internalizes that build. GitHub frames the choice directly for Copilot, where raw API access requires you to build "prompts, retrieval, routing, retry logic, logging, security model, and billing controls" yourself ([GitHub](https://github.blog/ai-and-ml/github-copilot/copilot-vs-raw-api-access-what-are-you-actually-paying-for/)).
 
 ## When buying the layer pays off

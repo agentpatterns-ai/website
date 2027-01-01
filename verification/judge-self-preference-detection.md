@@ -19,6 +19,8 @@ maturity: emerging
 
 > Self-preference in an LLM judge shows up only when you split verdicts by the generator's model family; a pooled agreement score hides it.
 
+Canonical web edition: https://agentpatterns.ai/verification/judge-self-preference-detection/ · CC BY 4.0
+
 Measure your judge's verdicts separately for candidates its own family produced and candidates other families produced. Self-preference is a conditional error: it lives in one of those strata and is absent from the other, which is why pooling them hides it. Stratify first, then compare.
 
 ## When this is worth measuring

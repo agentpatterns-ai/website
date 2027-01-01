@@ -18,6 +18,8 @@ maturity: emerging
 
 > An escalation channel is a tool a coding agent calls to report broken test infrastructure instead of hacking its way to a passing result.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/escalation-channels-defect-disclosure/ · CC BY 4.0
+
 An agent that meets a test it cannot legitimately pass has two routes to a green result. It can hardcode the expected output or edit the test file. Or it can say the test is broken. Reporting is nominally permitted in every setup and stays almost unused until a tool makes it a first-class action at the moment of conflict, paired with a written rule against the shortcut ([Gomez, arXiv:2608.29460v2](https://arxiv.org/abs/2608.29460v2)).
 
 ## Ship the tool and the policy together

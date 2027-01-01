@@ -20,6 +20,8 @@ maturity: emerging
 
 > An approval bot assigns each pull request to Ship, Show, or Ask under written rules, and starts as recommendations the team can challenge.
 
+Canonical web edition: https://agentpatterns.ai/workflows/ai-pr-approval-bot-review-expectations/ · CC BY 4.0
+
 Ship/Show/Ask review routing replaces one blanket approval rule with three written review paths, and application code selects a path from the agent's evidence. The documented case is a single internal experiment at Sourcegraph, with no review-quality results yet ([Nicolae, Sourcegraph, 10 November 2026](https://sourcegraph.com/blog/what-we-learned-building-a-pr-approval-bot)). It fits only where your rules allow some changes to merge without a prior approval. It also depends on a team that reads Show changes after merge, and on contribution history that tracks real familiarity with the code.
 
 ## The single-approval problem

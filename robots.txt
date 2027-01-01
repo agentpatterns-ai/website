@@ -1,9 +1,5 @@
 # robots.txt — agentpatterns.ai
 # All crawlers welcome, including AI training scrapers.
-#
-# Note: Bytespider (ByteDance) is blocked at Cloudflare WAF level —
-# that block is independent of this file. To allow it too, remove
-# the WAF rule via Cloudflare Dashboard > Security > WAF > Custom Rules.
 
 # Explicit welcome for the AI retrieval / user-fetch / training crawlers we
 # know by name (a named User-agent group overrides the * group for that bot,

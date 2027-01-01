@@ -19,6 +19,8 @@ maturity: emerging
 
 > Load relevant context before asking an agent to act — the order information enters the context window shapes the quality of everything that follows.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-priming/ · CC BY 4.0
+
 Learn it hands-on: [Prime the Pump](https://learn.agentpatterns.ai/context-engineering/prime-the-pump/) — guided lesson with quizzes.
 
 !!! note "Also known as"

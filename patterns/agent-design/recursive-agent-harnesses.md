@@ -19,6 +19,8 @@ last_reviewed: 2026-06-12
 
 > A parent agent runs a script that spawns subagent harnesses in parallel, making the recursive unit a full harness rather than a model call.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/recursive-agent-harnesses/ · CC BY 4.0
+
 ## When to use it
 
 A Recursive Agent Harness (RAH) is conditional, not a default. Use it only when all three hold ([Lumer et al., 2026](https://arxiv.org/abs/2606.13643); [Anthropic multi-agent retrospective](https://www.anthropic.com/engineering/built-multi-agent-research-system)):

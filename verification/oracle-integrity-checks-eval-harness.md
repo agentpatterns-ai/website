@@ -19,6 +19,8 @@ maturity: emerging
 
 > An eval oracle can return a correct verdict and leave the state it graded holding the reference solution.
 
+Canonical web edition: https://agentpatterns.ai/verification/oracle-integrity-checks-eval-harness/ · CC BY 4.0
+
 Oracle-integrity checks are assertions about what your grading function does to the state it grades, run in continuous integration beside the tests on everything else. Chen's audit of one widely used agent benchmark reports a reward function that resets the environment database to build a ground-truth hash and never restores it. Over 4,320 archived episodes, "recorded labels report 4,194 database passes over 4,320 episodes, replay gives 2,883, and success falls from 94.3% to 65.5%" ([arXiv:2610.16067v2](https://arxiv.org/abs/2610.16067v2)). Chen found the defect during an earlier study and later tested eight checks against injected faults. Their detection claim is counterfactual: "The suite would therefore have caught the defect had it been pointed at the benchmark as it stood before the repair".
 
 ## When these checks apply

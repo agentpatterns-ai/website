@@ -17,6 +17,8 @@ maturity: emerging
 
 > A one-holder input lock on a shared agent desktop covers its own path; check other routes, such as `adb`.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/shared-desktop-one-input-holder/ · CC BY 4.0
+
 Streaming a sandbox desktop to a person lets them watch an agent's graphical work and step in. Before you rely on a handoff button, list every route that can click or type, and decide who may use each.
 
 The dated example here is Vercel's [screen-relay](https://github.com/vercel-labs/screen-relay), a Vercel Labs experiment announced for Vercel Sandbox on 7 December 2026 ([changelog](https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client)). Its browser viewer follows a single-holder rule: one viewer or agent controls input at a time.

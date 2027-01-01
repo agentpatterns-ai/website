@@ -18,6 +18,8 @@ maturity: emerging
 
 > LLM-pinned library versions routinely carry known CVEs because the model's prior favors popular-but-outdated releases; a bias shared across models, so pin against external CVE data.
 
+Canonical web edition: https://agentpatterns.ai/security/llm-pinned-vulnerable-versions/ · CC BY 4.0
+
 Related lesson: [The Package That Doesn't Exist](https://learn.agentpatterns.ai/security/the-package-that-doesnt-exist/) — this concept features in a hands-on lesson with quizzes.
 
 ## The finding

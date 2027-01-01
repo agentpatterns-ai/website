@@ -18,6 +18,8 @@ maturity: emerging
 
 > Score an agent's release evidence on several independent axes so a failure on one cannot be averaged away by strong scores on the others.
 
+Canonical web edition: https://agentpatterns.ai/verification/non-compensatory-readiness-gates/ · CC BY 4.0
+
 A non-compensatory readiness gate evaluates an agent on separate axes of deployment evidence — how it behaved under adversarial testing, how well its operating context is engineered, whether required controls have evidence behind them, and whether an owner and a rollback path exist — then combines them under a rule that refuses trade-offs between axes. A named instance is the ProofAgent Index, which scores Evaluation, Context, Compliance, and Governance, aggregates them with a weighted geometric mean, and lets any of eight hard-block conditions cap the result below the release threshold outright ([arxiv:2607.27677v1](https://arxiv.org/abs/2607.27677v1)).
 
 ## When this earns its cost

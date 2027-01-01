@@ -17,6 +17,8 @@ maturity: adopted
 
 > Break the context window into rules, skills, MCP returns, subagent transcripts, and conversation — so operators prune the source actually responsible, not the wrong one.
 
+Canonical web edition: https://agentpatterns.ai/observability/context-usage-attribution/ · CC BY 4.0
+
 ## Two cuts of the same telemetry
 
 A single "78% of the context window" indicator names the symptom, not the cause. Two attribution cuts close it:

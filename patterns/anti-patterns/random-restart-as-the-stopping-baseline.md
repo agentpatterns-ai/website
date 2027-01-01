@@ -20,6 +20,8 @@ maturity: emerging
 
 > A mid-run kill switch validated against random restart has been measured against the wrong thing. The baseline it has to beat is doing nothing.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/random-restart-as-the-stopping-baseline/ · CC BY 4.0
+
 Shipping a mid-run stop on two numbers, a monitor's pooled AUC and a solve-rate win over random restart, leaves both of its real decisions unmeasured. Pooled AUC says which repository issues are hard, which a pre-execution filter tells you for free. A win over random restart says the stopping quota landed on better-chosen runs than a coin flip, not that stopping beat continuing. The scope is narrow and load-bearing: this indicts cold restart under a shared token budget on repository-scale work, where the replacement starts from an empty context. Three other stopping designs clear the same bar, and the section on when this backfires names them.
 
 ## The two measurements that are missing

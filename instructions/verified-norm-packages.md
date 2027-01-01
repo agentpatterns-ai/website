@@ -19,6 +19,8 @@ maturity: emerging
 
 > A patch that passes 171 functional checks can still skip the changelog entry the repository requires.
 
+Canonical web edition: https://agentpatterns.ai/instructions/verified-norm-packages/ · CC BY 4.0
+
 A verified norm package is a set of repository rules extracted before any task starts, checked against repository evidence and filed under the paths it governs. One record carries four fields: the rule, the artifacts it governs as paths or globs, the condition that activates it, and any exception ([He et al., 2026, §3.1](https://arxiv.org/abs/2610.07757v1)). The package also records where the evidence was found, separately from the scope, because "a test may provide evidence about a production API without restricting the norm to test files".
 
 ## Reach for it under these conditions

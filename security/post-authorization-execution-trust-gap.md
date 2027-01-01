@@ -20,6 +20,8 @@ maturity: emerging
 
 > An OAuth grant on a remote MCP server names the client and the audience, never the workload that runs the call.
 
+Canonical web edition: https://agentpatterns.ai/security/post-authorization-execution-trust-gap/ · CC BY 4.0
+
 The post-authorization execution trust gap is the interval between authorizing a remote Model Context Protocol server and executing a tool call on it, during which the provider-side workload can change without invalidating the grant. OAuth answers "whether a client or user may access a resource", but "does not establish that the concrete provider-side workload executing a later invocation is still the execution unit that the relying party intended to trust". So an endpoint stays authorized after execution shifts to a substituted workload or traverses an undeclared downstream component ([Ding et al., 2026](https://arxiv.org/abs/2609.02690v1)).
 
 Treat the gap as a checklist before an architecture. The machinery that closes it is provider-side, so a consumer of someone else's server cannot build it.

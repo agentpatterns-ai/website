@@ -20,6 +20,8 @@ maturity: emerging
 
 > One injected fault at an agent-to-agent handoff amplified ChatDev's end-to-end runtime 59x on the mean and 6.6x on the median run.
 
+Canonical web edition: https://agentpatterns.ai/verification/handoff-boundary-fault-injection/ · CC BY 4.0
+
 Handoff-boundary fault injection pauses a message on its way between two agents, then compares that run against a baseline trace with the same span structure. The comparison unit is a metric the paper calls amplification: "the extra end-to-end runtime caused by the fault divided by the injected delay" ([Seyedghorban et al., arxiv 2608.24271v1](https://arxiv.org/abs/2608.24271v1)). A value near 1 means the delay cost what it cost. Values above 1 mean the pipeline spread it.
 
 ## Three conditions before the number means anything

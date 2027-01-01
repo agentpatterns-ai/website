@@ -18,6 +18,8 @@ maturity: emerging
 
 > Agent Plugins fixes where skills, MCP servers, and hooks sit in a plugin directory, and leaves installation, trust, and permissions to each client.
 
+Canonical web edition: https://agentpatterns.ai/standards/agent-plugins-standard/ · CC BY 4.0
+
 The standard pays off under two conditions. You publish a plugin that several different agent clients consume, and the parts you ship are skills, MCP servers, or hooks. Outside those conditions the format costs a manifest and returns little, because the portable surface stops short of a whole plugin.
 
 ## What the format fixes

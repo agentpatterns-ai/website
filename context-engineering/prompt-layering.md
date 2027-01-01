@@ -16,6 +16,8 @@ maturity: established
 
 > Prompt layering stacks agent instructions across four sources — system prompt, project instructions, skill content, user message — where specificity determines precedence on conflicts.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/prompt-layering/ · CC BY 4.0
+
 Learn it hands-on with [The Layer Stack](https://learn.agentpatterns.ai/context-engineering/prompt-layering/), a guided lesson with quizzes.
 
 ## The layer stack

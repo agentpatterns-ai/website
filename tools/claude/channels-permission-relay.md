@@ -15,6 +15,8 @@ status: current
 
 > Forward tool-use approval prompts from a running Claude Code session to your phone via Telegram, Discord, or iMessage — so agents can run overnight without requiring you at the terminal for every permission decision.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/channels-permission-relay/ · CC BY 4.0
+
 Unattended agent runs face a binary choice: `--dangerously-skip-permissions` removes safety checks, or the agent blocks waiting for terminal input. The channels permission relay sits between those extremes — routine tool use proceeds automatically while ambiguous or high-stakes actions pause, forward a prompt to your phone, and resume the moment you reply.
 
 ## How it works

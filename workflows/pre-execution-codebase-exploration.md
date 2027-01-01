@@ -16,6 +16,8 @@ maturity: emerging
 
 > Invest in problem statement quality before launching an agent — a lightweight exploration phase that adds reproduction steps, expected behaviors, and targeted exploration hints improves resolution rates by 20% on SWE-bench Verified.
 
+Canonical web edition: https://agentpatterns.ai/workflows/pre-execution-codebase-exploration/ · CC BY 4.0
+
 Related lesson: [Plan Before Code](https://learn.agentpatterns.ai/workflows/plan-before-code/) — this concept features in a hands-on lesson with quizzes.
 
 ## The root cause of agent trajectory failure

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Artifact-level accountability mapping audits each workflow event for authority, execution, verification, consequence, and record — the artifact schema decides whether responsibility can be traced.
 
+Canonical web edition: https://agentpatterns.ai/human/artifact-level-accountability-mapping/ · CC BY 4.0
+
 Artifact-level accountability mapping is a workflow audit: walk every event an agentic coding pipeline produces, and record who held authority, who executed and under which identity, who had to verify, who bears the consequence, and which artifact carries the trace. Do it when a team enables agent authorship, agent review, or agent merge, and again whenever a provider's terms or defaults change. The framework earns its keep on events current tooling records opaquely, not on events an existing gate already documents cleanly.
 
 ## When the mapping earns its keep

@@ -16,6 +16,8 @@ maturity: adopted
 
 > Run untrusted agent-generated code inside a WebAssembly runtime embedded in the host process — deny-by-default I/O, fuel-bounded CPU, capped memory, host-function interop.
 
+Canonical web edition: https://agentpatterns.ai/security/wasm-sandbox-agent-code-execution/ · CC BY 4.0
+
 ## When this pattern fits
 
 WebAssembly fills the in-process slot in the sandbox-runtime trade-space ([containers vs microVMs vs OS-level isolators](sandbox-runtime-comparison.md)): no container daemon, no hypervisor, no separate process — the sandbox is a library the host application instantiates. It applies when a Python or JavaScript application needs to run agent- or LLM-generated code without a container runtime, on targets that cannot or should not run Docker or a hypervisor (developer laptops, edge nodes, hosted SaaS workers), and where the threat model is "buggy or compromised guest code", not a hostile tenant with hardware access (see [When this backfires](#when-this-backfires)).

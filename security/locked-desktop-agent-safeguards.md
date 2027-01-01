@@ -18,6 +18,8 @@ status: current
 
 > Bound a desktop-controlling agent along four axes — time, visibility, presence, recovery — so failure on any single axis is contained by the others.
 
+Canonical web edition: https://agentpatterns.ai/security/locked-desktop-agent-safeguards/ · CC BY 4.0
+
 ## The threat shape
 
 A desktop-controlling agent holds the user's session credentials and operates the machine the user just locked. Examples include Codex driving Mac apps, a browser-use harness, and an RPA bridge. Four failure modes follow. A long-lived authorization outlives the operator's attention, so a token replays after the task ends. An uncovered display leaks what the agent surfaces. A returning user finds an already-privileged agent acting under their identity. An agent in an ambiguous state retries silently into a half-controlled desktop.

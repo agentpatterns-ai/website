@@ -20,6 +20,8 @@ maturity: emerging
 
 > Score candidate tool-use code against a task-specific rubric and repair contract violations before any execution — catching silent inter-tool failures that runtime feedback misses.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/rubric-refine-pre-execution-tool-use/ · CC BY 4.0
+
 ## When this pattern applies
 
 This pattern needs code-mode tool use with multi-step inter-tool contracts. On benchmarks that are mostly single-step (API-Bank), RubricRefine is flat. The gain comes from inter-tool contract structure, not from refinement itself ([LeVine et al., 2026](https://arxiv.org/abs/2605.09730)).

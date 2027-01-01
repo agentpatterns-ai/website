@@ -18,6 +18,8 @@ maturity: emerging
 
 > Describe tools in prose and parse the model's plain-language choice instead of forcing JSON tool calls — a large accuracy win on weaker models.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/natural-language-tool-selection/ · CC BY 4.0
+
 Natural Language Tools (NLT) present the available tools as a prose list and ask the model to pick in plain language — for example a `YES`/`NO` per tool — then a regex extracts the selection. Structured tool calling instead forces the model to emit a valid JSON function call. A 14-model replication study found NLT reached 62.3% tool-calling accuracy versus 47.4% for structured calling, a 14.9 percentage-point gain, and cut critical errors by 93% (51 versus 755) across 8,560 trials ([Somma et al., 2026](https://arxiv.org/abs/2607.03953v1)).
 
 ## When to reach for it

@@ -14,6 +14,8 @@ maturity: adopted
 
 > Merge conflicts are the dominant seam between agent-authored PRs and the rest of the codebase. The working interaction contract is agent-proposes-and-validates, human-confirms — not auto-merge.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-proposed-merge-resolution/ · CC BY 4.0
+
 ## The contract
 
 Agent-proposed merge resolution splits the work in a specific way:

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Routing entry-level work to a senior plus an agent is faster per task, and it deletes what juniors learn from.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/entry-level-work-absorption/ · CC BY 4.0
+
 Absorption is the redirection of entry-level engineering work into senior-plus-agent workflows, so the tasks that used to train juniors stop arriving. [Yu and Moon (arXiv:2607.17067v3)](https://arxiv.org/abs/2607.17067v3) named the pattern from 14 interviews with juniors and senior engineers in South Korea, reporting that "the entry-level work that had historically provided learning opportunities for entry-level engineers was no longer reaching them." A senior in the study stated the routing decision outright: "What can a junior engineer do better than a 100,000-won Claude subscription? I don't think there's anything."
 
 Every task assignment is also a training assignment. The first decision gets made every sprint, on throughput grounds, and it settles the second one by default.

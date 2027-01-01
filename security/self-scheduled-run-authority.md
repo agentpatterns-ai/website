@@ -19,6 +19,8 @@ maturity: adopted
 
 > A detached schedule the agent creates pins a principal at creation and spends that authority later, with nobody in the room.
 
+Canonical web edition: https://agentpatterns.ai/security/self-scheduled-run-authority/ · CC BY 4.0
+
 A self-scheduled run acts as whichever principal the schedule named. The agent picks that principal mid-conversation, and the run spends it later. LangChain's Schedules SDK makes that principal a required `owner` parameter with two values: `{ type: "user" }` "selects the authenticated person of the current run, and the schedule runs as that person", while `{ type: "agent" }` schedules "run as the agent's service identity" ([Schedules, LangChain docs](https://docs.langchain.com/langsmith/python/managed-deep-agents-schedules)). Inherit the requester where the answer depends on who asked, and declare the authority at the schedule everywhere else.
 
 ## Three answers, forced by how detached the run is

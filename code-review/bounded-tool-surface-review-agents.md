@@ -20,6 +20,8 @@ maturity: emerging
 
 > Capping what a review agent's tools can return, and fixing which files get which criteria, raises review precision and cuts cost while lowering recall.
 
+Canonical web edition: https://agentpatterns.ai/code-review/bounded-tool-surface-review-agents/ · CC BY 4.0
+
 Give a review agent a general-purpose shell and it will read as much of the repository as it can reach. That freedom is where precision goes. Replace the shell with tools that each return a bounded amount of text, and decide outside the model which files get reviewed against which criteria, and the result is measurable and lopsided.
 
 ## When to bound the reviewer

@@ -18,6 +18,8 @@ maturity: emerging
 
 > An approval record can name a command correctly and still miss what that command's workflow does.
 
+Canonical web edition: https://agentpatterns.ai/security/approval-laundering-transitive-effects/ · CC BY 4.0
+
 Agent approval laundering is a gap between the invocation an approval record names and the effects the workflow behind it reaches. A paper studying package installs and MCP tool calls names and measures the gap directly ([arXiv 2609.28586v1](https://arxiv.org/abs/2609.28586v1)). Closing it earns its cost only where nothing else already contains the effect: an unsandboxed shell command, an MCP tool call, or an auto-allow rule that skips a human check. Where an OS sandbox already covers the command, or lifecycle scripts are already disabled with `ignore-scripts=true` ([npm docs: config](https://docs.npmjs.com/cli/v10/using-npm/config)), reading more of the record adds a prompt and changes no outcome.
 
 ## Where the record runs out

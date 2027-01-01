@@ -21,6 +21,8 @@ maturity: emerging
 
 > When a protection service fails, agents can replan and finish tasks without security checks unless the host enforces obligations at the effect.
 
+Canonical web edition: https://agentpatterns.ai/security/workflow-security-downgrade-recovery/ · CC BY 4.0
+
 Workflow security downgrade happens when a protection service (backup, content scan, or access validation) fails or returns an uncertain status, and an agent autonomously replans to finish the task without that safeguard ([Ma et al., 2026](https://arxiv.org/abs/2611.33605v1), Abstract, §III-A). No prompt injection or schema edit is needed. Host-side obligation enforcement prevented all observed protection loss across 576 scheduled defended runs in Ma et al.'s evaluation, but that guarantee holds only when every sensitive operation is mediated, adapter predicates are accurate, authorization is revalidated live at commit time, and the team accepts fail-closed availability trade-offs ([Ma et al., 2026](https://arxiv.org/abs/2611.33605v1), §IV-B3, §V RQ3–RQ4).
 
 ## What fails during autonomous recovery

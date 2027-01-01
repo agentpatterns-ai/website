@@ -18,6 +18,8 @@ maturity: emerging
 
 > Replaying a cached prefix on a timer keeps the cache resident through an agent pause — but only pays inside a narrow band.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/prompt-cache-keepalive-agent-pauses/ · CC BY 4.0
+
 A keepalive sends a cheap request that replays your cached prefix during an idle gap, so the entry stays warm instead of expiring while a tool runs or a human approves a step. The technique is real and the arithmetic is documented, but it pays only under four conditions at once. Most teams that ping today are outside at least one of them.
 
 ## When keepalive pays

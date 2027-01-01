@@ -16,6 +16,8 @@ maturity: established
 
 > Semantically related but inapplicable instructions actively reduce compliance with the instructions that are applicable — proximity in meaning creates interference, not safety.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/distractor-interference/ · CC BY 4.0
+
 Learn it hands-on: [Distractor Interference guided lesson](https://learn.agentpatterns.ai/anti-patterns/distractor-interference/) with quizzes.
 
 ## The pattern

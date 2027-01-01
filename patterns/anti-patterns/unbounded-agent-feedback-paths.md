@@ -19,6 +19,8 @@ maturity: emerging
 
 > An agent feedback path with no effective stopping bound repeatedly fires costly or state-growing actions until cost, context, or a rate limit runs out.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/unbounded-agent-feedback-paths/ · CC BY 4.0
+
 An Infinite Agentic Loop (IAL) is an execution failure in which an agentic feedback path repeatedly triggers costly or state-growing actions without an effective stopping bound ([When Agents Do Not Stop, arXiv 2607.01641](https://arxiv.org/abs/2607.01641)). It is not an ordinary program loop. A `for` loop terminates on a deterministic predicate you can read in the source; an agentic loop continues on non-deterministic runtime outputs — model decisions, tool results, external state, exceptions — and its feedback path spans wrappers, configuration, and runtime dispatch rather than one syntactic block. So a visible exit condition can sit outside the actual feedback path and never gate it, while messages and workflow state grow every iteration.
 
 The failure amplifies a single request into long-running model and tool execution. Across 6,549 real-world agent repositories, one detector confirmed 68 IALs in 47 distinct projects at 91.9% precision; 95.6% caused API cost exhaustion and model denial of service, and 27.9% exhausted the context window ([arXiv 2607.01641](https://arxiv.org/abs/2607.01641v1)).

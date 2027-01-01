@@ -20,6 +20,8 @@ maturity: emerging
 
 > Compile a recurring request pattern into a specialist agent instead of retrieving memories into a general one, only where the pattern repeats.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/compiled-specialist-agents/ · CC BY 4.0
+
 Compiled specialist agents treat memory as a build-time problem. Rather than storing experience for a general orchestrator to retrieve and interpret every turn, a pipeline mines a user's history for patterns that recur, then generates a purpose-built agent whose behavior already encodes the format, depth, and scope that user keeps asking for ([Omran et al., 2026 — arXiv:2608.08995v1](https://arxiv.org/abs/2608.08995v1)). A router selects the specialist at request time. The payoff is consistency on repeated work, and the cost is a decision frozen before the request arrives.
 
 ## Apply only when these conditions hold

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A query-history precedent library gives an analytics agent filtered past queries as examples, built offline where enough people query a stable warehouse.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/query-history-precedent-library/ · CC BY 4.0
+
 We judge that the pattern fits when many people query a stable enough warehouse and an eval set can show whether the library helps. GitHub built one for Qubot, its internal analytics agent, from "queries that Hubbers already write" ([GitHub, 2026](https://github.blog/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/)). The library is built between requests.
 
 ## What runs between requests

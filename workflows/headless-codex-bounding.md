@@ -19,6 +19,8 @@ maturity: emerging
 
 > `codex exec` has no turn cap, so bounding an unattended Codex run falls to the sandbox policy and the caller's wall clock.
 
+Canonical web edition: https://agentpatterns.ai/workflows/headless-codex-bounding/ · CC BY 4.0
+
 OpenAI's Codex CLI runs non-interactively through `codex exec`, and it has no equivalent of Claude Code's `--max-turns`. That flag was requested as [openai/codex#12336](https://github.com/openai/codex/issues/12336) and closed as not planned. The `codex exec` event loop carries no iteration ceiling: it runs until the task completes, the client shuts down, or an interrupt arrives ([`exec/src/lib.rs`](https://github.com/openai/codex/blob/rust-v0.149.0/codex-rs/exec/src/lib.rs)).
 
 Carry the Claude bounding model across unchanged and the pipeline ships with no ceiling at all. Codex bounds a run on a different axis, and the three layers below are what a caller supplies instead.

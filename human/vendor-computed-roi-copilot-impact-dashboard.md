@@ -17,6 +17,8 @@ status: current
 
 > A vendor-computed ROI dashboard meters the cost side of the ratio and models the value side; trust the first, override the second.
 
+Canonical web edition: https://agentpatterns.ai/human/vendor-computed-roi-copilot-impact-dashboard/ · CC BY 4.0
+
 The return-on-investment section of the Copilot impact dashboard reports three numbers per adoption cohort: cost per developer per month "derived from actual AI credit consumption", that cost as a percentage of developer compensation, and pull requests per developer per month ([GitHub Changelog, 2026-08-07](https://github.blog/changelog/2026-08-07-copilot-impact-dashboard-adds-a-return-on-investment-section)). One of the three is measured. Read the panel by splitting it along that line.
 
 ## What the panel reports

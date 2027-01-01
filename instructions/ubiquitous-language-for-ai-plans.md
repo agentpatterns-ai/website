@@ -17,6 +17,8 @@ maturity: established
 
 > A maintained domain glossary plus a small ADR set anchors agent plans to the codebase's vocabulary, surfacing terminology collisions at planning time, not in implementation.
 
+Canonical web edition: https://agentpatterns.ai/instructions/ubiquitous-language-for-ai-plans/ · CC BY 4.0
+
 ## The problem
 
 When an agent plans a feature, it invents names. "Account" becomes `User` in one file and `Customer` in another. "Cancellation" means a refund in the plan and a status flag in the schema. The plan is coherent, the code compiles, and the names diverge — every new session re-litigates terminology because nothing in the prompt anchors meaning to existing modules.

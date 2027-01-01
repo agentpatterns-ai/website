@@ -20,6 +20,8 @@ status: current
 
 > Agents adopt wrong tool returns over answers they could give correctly alone, and they rarely tell the user about the conflict.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/silent-adoption-of-corrupted-tool-returns/ · CC BY 4.0
+
 ## The anti-pattern
 
 An agent adopts a tool return that is wrong, and the user never learns the return was in doubt. The harness treats the tool channel as ground truth. At most, the system prompt asks the agent to verify. Neither step produces a warning when a return conflicts with what the model already knows.

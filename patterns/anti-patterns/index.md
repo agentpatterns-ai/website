@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > What not to do when working with AI agents, and why.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/ · CC BY 4.0
+
 ## Pages
 
 - [Periodic Completion Hooks and Duplicate Side Effects](periodic-completion-hook-firing.md) — check lifecycle timing and make completion writes safe to repeat
@@ -124,6 +126,7 @@ last_reviewed: 2026-05-27
 - [Permission Gates That Deny the Agent's Own Cleanup (Denied Remediation Path)](denied-remediation-path.md) — A permission classifier scores each command by destructive surface, so it allowed a malware process to start and then blocked the agent's attempt to terminate it; the blindness is the same reasoning-blinding that makes the gate injection-resistant
 - [Homogeneous Debate Panels as a Groundedness Quality Lever](homogeneous-debate-panel-groundedness.md) — a three-agent judge panel sharing one model and one evidence pool recalibrates rather than verifies; accuracy moved +8.5 to -4.4 points across six benchmarks, with advocate/domain-expert errors correlated at phi 0.858
 - [Declared Peer Consensus as Context for a Reviewing Agent](declared-peer-consensus-agent-context.md) — Telling a reviewing agent that its peers already agree made GPT-5.4 publish the peers' decoy over its own derivation (SWE-bench accuracy 1.00 to 0.23), while Claude Sonnet 4.6 showed zero loafing; pass evidence, not agreement
+- [Dismissive Teammate Asides in Agent-Read Logs](dismissive-teammate-asides.md) — offhand remarks in a teammate log made open-weight agents skip a prompt-only control more often than friendly remarks did, although every logged teammate kept it
 - [Discussion Transcript as the Record of Agent Belief](discussion-transcript-as-agent-state.md) — Under three adversarial agents, benign agents privately held the false answer in 51.6% of exposed turns and publicly endorsed it in only 19.7%, so transcript review showed about a third of the infected turns
 - [Pooled-Evidence Factuality Checks for MCP Agents (Cross-Source Conflation)](pooled-evidence-mcp-factuality-conflation.md) — pooled-evidence NLI verifiers pass claims supported somewhere in MCP traces but attributed to the wrong source; on 50 controlled clinical conflation probes the source-blind baselines retained every injected attribution swap
 - [Trusting Model-Level Privilege Restraint at Tool Selection](over-privileged-tool-selection.md) — mainstream open-weight agents pick higher-privilege tools 55-65% of the time when a lower-privilege variant suffices, and transient failures amplify the rate; general safety alignment does not transfer to tool-selection privilege

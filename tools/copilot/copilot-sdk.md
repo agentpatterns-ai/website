@@ -13,6 +13,8 @@ status: current
 
 > A programmable layer that embeds Copilot agent capabilities — planning, tool invocation, file editing, and command execution — into any application.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-sdk/ · CC BY 4.0
+
 ## What the SDK provides
 
 The [Copilot SDK](https://github.blog/news-insights/company-news/build-an-agent-into-any-app-with-the-github-copilot-sdk/) gives you the same execution loop that runs GitHub Copilot CLI, packaged as a library you embed in your own applications. Instead of reaching Copilot through an IDE or web interface, you create agent sessions, send prompts, and handle streaming responses in code. GitHub announced the SDK as [generally available on 2026-06-02](https://github.blog/changelog/2026-06-02-copilot-sdk-is-now-generally-available), graduating it from public preview.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Specify your software environment — dependency versions, runtime constraints, OS — as explicit agent context to prevent generated code from targeting the wrong API surface.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/environment-specification-as-context/ · CC BY 4.0
+
 Learn it hands-on with [the Mind the Version Gap lesson](https://learn.agentpatterns.ai/context-engineering/mind-the-version-gap/), a guided walkthrough with quizzes.
 
 ## The version gap

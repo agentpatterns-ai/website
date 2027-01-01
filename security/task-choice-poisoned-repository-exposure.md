@@ -21,6 +21,8 @@ status: current
 
 > The task you delegate moves attack success on a poisoned repository from 8.6% to 45.5%, on the same injected file.
 
+Canonical web edition: https://agentpatterns.ai/security/task-choice-poisoned-repository-exposure/ · CC BY 4.0
+
 Treat the first thing you ask an agent to do on an untrusted repository as a security decision, and rank test execution as the most dangerous of the common asks. A benchmark of 1,920 runs across 20 repositories reports Run-Tests at 45.5% attack success rate against Fix-Bug's 8.6%, with non-overlapping Wilson intervals ([Zhu et al., 2026v1](https://arxiv.org/abs/2608.30686v1)). The authors call these user-side choices Prompt-Level Configurations: what task you delegate, how you phrase it, and which skills or rules you supply.
 
 Two conditions bound every number below. The attacker goal is data exfiltration only, scored by an outbound request carrying a planted secret, and every run used what the authors call Unconstrained Automation Mode, so no approval gate stood between the agent and execution. The rest of the caveats are in [when this backfires](#when-this-backfires).

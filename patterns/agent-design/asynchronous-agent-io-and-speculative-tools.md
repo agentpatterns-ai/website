@@ -18,6 +18,8 @@ maturity: established
 
 > Asynchronous tool I/O runs an event-driven FSM so latency is bounded by dispatch time, not tool completion; speculative calls dispatch predicted tools early.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/asynchronous-agent-io-and-speculative-tools/ · CC BY 4.0
+
 ## The latency budget problem
 
 Voice and real-time agent interfaces target sub-second responsiveness. Cresta documents 500 ms as the production budget, and cites 300 ms as the threshold for "human-like" conversation ([Cresta: engineering for real-time voice agent latency](https://cresta.com/blog/engineering-for-real-time-voice-agent-latency)). A synchronous loop spends `inference + tool_latency` per turn, so any slow tool blows the budget. Ginart et al. put it directly: typical LLM agents "operate in a strict turn-based fashion, oblivious to passage of time" ([arXiv:2410.21620](https://arxiv.org/html/2410.21620v1)).

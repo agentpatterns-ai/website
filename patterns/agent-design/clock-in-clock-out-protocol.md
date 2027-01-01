@@ -19,6 +19,8 @@ maturity: adopted
 
 > A deterministic protocol that brackets every agent session: read continuity artifacts on entry, update them on exit, so the next session reaches executable state fast.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/clock-in-clock-out-protocol/ · CC BY 4.0
+
 ## What the protocol is
 
 Long-running agentic work crosses session boundaries — context resets, compaction events, paused-and-resumed shifts, parallel forks. Without a protocol on each side, the next session pays a rebuild cost. The [walkinglabs lecture on continuity loss](https://github.com/walkinglabs/learn-harness-engineering/blob/main/docs/en/lectures/lecture-05-why-long-running-tasks-lose-continuity/index.md) treats that cost as the load-bearing metric: harnesses cut it from roughly 15 minutes to roughly 3 by enforcing entry and exit steps over a small artifact set.

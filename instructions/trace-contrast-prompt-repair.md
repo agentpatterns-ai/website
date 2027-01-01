@@ -19,6 +19,8 @@ maturity: emerging
 
 > When a rollout costs dollars, ranking candidate prompts is the expensive half, so repair the prompt from traces you already paid for.
 
+Canonical web edition: https://agentpatterns.ai/instructions/trace-contrast-prompt-repair/ · CC BY 4.0
+
 Semantic Feature Analysis repairs an ambiguous system prompt by reading traces the agent has already produced. It never generates a candidate prompt and never runs the agent to score one. It clusters each workflow node's outputs by outcome, finds the semantic features that separate the passing cluster from the failing one, and writes those back into that node's prompt as corrective statements ([arXiv:2604.10513v2](https://arxiv.org/abs/2604.10513v2)).
 
 ## When this applies

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Where an outsider files the issue and little or no review stands between patch and main, a test-passing patch can hide a reachable vulnerability.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/passing-tests-as-patch-security-evidence/ · CC BY 4.0
+
 Reading a green regression run as the security verdict on a repair agent's patch is the mistake. Two conditions set the exposure. An outside party has to supply the text the agent repairs from. The patch has to reach the default branch through an automated merge or a thin review.
 
 ## What the measurements cover

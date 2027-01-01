@@ -19,6 +19,8 @@ maturity: emerging
 
 > Move critical rules out of prompts into deterministic shell hooks the model cannot override — blocking forbidden actions, rewriting inputs, and gating task completion.
 
+Canonical web edition: https://agentpatterns.ai/instructions/enforcing-agent-behavior-with-hooks/ · CC BY 4.0
+
 ## The enforcement spectrum
 
 Behavioral rules sit on a spectrum from advisory to deterministic. Most teams leave high-stakes rules at the mercy of model attention.

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A reviewed patch can omit code the agent ran, so approving the diff does not approve everything that executed.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/patch-review-as-run-code-evidence/ · CC BY 4.0
+
 An agent can write a script, run it and submit only the script's edits. [Santos-Grueiro (arXiv 2612.41217v1)](https://arxiv.org/abs/2612.41217v1), a single-author preprint, calls code "ephemeral software if the session writes or fetches it, runs it and leaves it out of the deliverable" (§3.1). The attack the preprint tests targets a secret the job can read and outsiders cannot. The attacker gets in through text the workflow reads, or through a package build the project installs (§3.3).
 
 ## How common it is

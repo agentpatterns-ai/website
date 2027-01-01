@@ -22,6 +22,8 @@ status: current
 
 > Skill misevolution keeps an unsafe shortcut in a library where benign updates do not reliably erase it, and a clean session later reuses it.
 
+Canonical web edition: https://agentpatterns.ai/security/skill-misevolution-lifecycle-gates/ · CC BY 4.0
+
 Skill misevolution is the retention of an unsafe procedure by a skill library because the task containing it succeeded. The update objective is task outcome rather than procedure safety, so a shortcut that helped a trajectory finish gets stored alongside the useful steps and outlives the input that produced it. Across 25 agent-method configurations of 525 tasks each, all 21 configurations that evolved a library authored an unsafe artifact ([Mao et al., 2026](https://arxiv.org/abs/2608.12851v1)).
 
 ## When this applies

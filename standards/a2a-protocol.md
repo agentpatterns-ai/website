@@ -14,6 +14,8 @@ maturity: adopted
 
 > An open protocol for inter-agent communication — enabling agents built on different frameworks to discover capabilities, delegate tasks, and exchange structured results over HTTP.
 
+Canonical web edition: https://agentpatterns.ai/standards/a2a-protocol/ · CC BY 4.0
+
 ## What A2A solves
 
 MCP connects agents to tools. A2A connects agents to agents. When a client needs capabilities it does not have, A2A gives it a standard way to discover a remote agent, delegate a task, track the task lifecycle, and collect structured results. Neither agent has to share a framework, runtime, or orchestrator.

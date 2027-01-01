@@ -17,6 +17,8 @@ maturity: established
 
 > Keep broad credentials entirely outside the agent's sandbox and use an external proxy that attaches scoped tokens only to validated, allowlisted requests.
 
+Canonical web edition: https://agentpatterns.ai/security/scoped-credentials-proxy/ · CC BY 4.0
+
 Related lesson: [Keep the Keys Out](https://learn.agentpatterns.ai/security/keep-the-keys-out/) covers this concept in a hands-on lesson with quizzes.
 
 !!! note "Also known as"

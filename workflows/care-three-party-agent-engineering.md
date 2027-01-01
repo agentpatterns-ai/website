@@ -19,6 +19,8 @@ maturity: emerging
 
 > Collaborative Agent Reasoning Engineering (CARE) splits agent construction across SMEs, developers, and helper agents, with five stage-gated phases producing reviewable artifacts at every gate.
 
+Canonical web edition: https://agentpatterns.ai/workflows/care-three-party-agent-engineering/ · CC BY 4.0
+
 CARE is a disciplined alternative to ad-hoc prompt iteration for building LLM agents in domains where correctness depends on knowledge that lives outside the engineering team. It organizes construction around four design targets, five named phases, and three roles, with helper agents drafting the artifacts that humans approve at gates ([Ramachandran, Jha & Ramasubramanian, 2026](https://arxiv.org/abs/2604.28043)).
 
 ## Four design targets

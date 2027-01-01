@@ -20,6 +20,8 @@ maturity: emerging
 
 > In-session task success does not certify an agent-built tool — it can pass its one verification input and still return wrong answers on new ones.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/task-completion-as-tool-certification/ · CC BY 4.0
+
 An agent that synthesizes its own tools ships two artifacts per answer: the answer, and a reusable script later tasks compose and depend on. Task completion certifies the answer, not the script. Treating a green in-session run as a passing grade is the mistake: the tool can execute cleanly and still be wrong on every input it did not see during creation.
 
 A pilot preserved each synthesized tool's source and replayed it against a held-out conformance suite. Across 222 tools from three tool-creating protocols on Claude Haiku 4.5, [96.8% recorded per-tool correctness of zero](https://arxiv.org/abs/2604.00392v2): two protocols failed 100% of their tools, one failed 91.7%. Session-level task completion was highest for the protocol whose tools all scored zero, so the gap is invisible to pass-rate dashboards. Hand-written reference implementations scored perfectly on all 16 suites, ruling out a mis-calibrated test ([Kaliyev & Maryanskyy, 2026](https://arxiv.org/abs/2604.00392v2)).

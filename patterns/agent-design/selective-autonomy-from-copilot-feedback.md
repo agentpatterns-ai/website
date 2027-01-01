@@ -18,6 +18,8 @@ maturity: emerging
 
 > A policy proposes the next action; a critic learned from operator accept/correct feedback decides whether to act autonomously or defer to a human.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/selective-autonomy-from-copilot-feedback/ · CC BY 4.0
+
 ## The pattern
 
 A staged pipeline runs two models against every step:

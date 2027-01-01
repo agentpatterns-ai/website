@@ -14,6 +14,8 @@ last_reviewed: 2026-12-26
 
 > A safety case is a reviewed argument that a workload's safeguards suffice; as a pre-run gate, the job system requires approval before running.
 
+Canonical web edition: https://agentpatterns.ai/security/safety-case-pre-run-gate/ · CC BY 4.0
+
 A safety case pre-run gate makes approval a condition of execution. The team that owns a workload writes down why its safeguards can handle the risk, with evidence. Reviewers approve or send it back. The system that launches jobs checks for that approval.
 
 The source here is OpenAI's [account of its own research practice](https://openai.com/index/openai-safety-cases-update) (December 2026). It is one frontier lab describing itself, and it gives no comparison with a setup that lacks the gate. OpenAI writes: "Today, every research job at OpenAI involving inference must be covered by an approved safety case before it can run." A central system called Control Room enforces the requirement automatically.

@@ -18,6 +18,8 @@ maturity: emerging
 
 > In the Copilot app, the local sandbox's network and Git credential settings start open; only the filesystem setting restricts by default.
 
+Canonical web edition: https://agentpatterns.ai/security/copilot-app-local-sandbox-credentials/ · CC BY 4.0
+
 The credential axis is the sandbox setting that decides whether an agent's commands may use the credentials already on your machine. It is separate from what those commands read and where they connect. GitHub ships it as its own group of project settings in the Copilot app, beside filesystem and network: "Credentials: Git credentials for authenticated HTTPS git operations, and GitHub CLI credentials for GitHub CLI authentication" ([GitHub Changelog, 2026-09-23](https://github.blog/changelog/2026-09-23-local-sandboxing-in-the-github-copilot-app)). Neither of the other two axes can express what this one decides.
 
 The feature reached general availability on 2026-10-07, in "GitHub Copilot CLI, the GitHub Copilot app, and VS Code sessions using Agent Host" ([GitHub Changelog, 2026-10-07](https://github.blog/changelog/2026-10-07-local-sandboxing-for-github-copilot-now-generally-available)). The 2026-10-07 changelog announces availability.

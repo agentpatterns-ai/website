@@ -20,6 +20,8 @@ maturity: established
 
 > LLMs systematically flag correct code as non-compliant; more detailed review prompts make the misclassification rate worse, not better.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/llm-review-overcorrection/ · CC BY 4.0
+
 ## The problem
 
 [arXiv:2603.00539](https://arxiv.org/abs/2603.00539) documents a systematic failure mode in LLM-based code review: overcorrection. LLMs consistently misclassify correct implementations as non-compliant. The misclassification is not random noise — it is a directional bias toward finding problems.

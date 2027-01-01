@@ -20,6 +20,8 @@ maturity: emerging
 
 > An end-state grader passes a trajectory that called a tool where it should have asked. Action-class recall beside that score shows the miss.
 
+Canonical web edition: https://agentpatterns.ai/verification/action-class-decomposition-tool-calling-evals/ · CC BY 4.0
+
 Action-class decomposition scores each turn against the kind of action its context called for. Zhao et al. use four classes: call, ask, refuse, and confirm. They report Gold Action Recall, the share of cases emitting the required class at any turn, beside the aggregate pass rate ([arXiv:2609.00949v2](https://arxiv.org/abs/2609.00949v2)).
 
 ## What you need before the numbers mean anything

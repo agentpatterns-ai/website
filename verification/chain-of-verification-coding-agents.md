@@ -15,6 +15,8 @@ maturity: emerging
 
 > Chain-of-Verification helps coding agents only in its factored variant, applied to claims no test, type checker, or LSP reaches; used naively, it overturns correct code.
 
+Canonical web edition: https://agentpatterns.ai/verification/chain-of-verification-coding-agents/ · CC BY 4.0
+
 Learn it hands-on with the [Chain-of-Verification guided lesson](https://learn.agentpatterns.ai/verification/chain-of-verification/), which includes quizzes.
 
 Chain-of-Verification (CoVe) is a four-step self-correction loop — draft, plan verification questions, answer each independently, revise — introduced by [Dhuliawala et al. (2023)](https://arxiv.org/abs/2309.11495) for hallucination reduction on fact-recall and longform tasks. For coding agents it is conditional: it pays off only with the factored variant and only over claims no external oracle covers. Applied naively, it degrades code quality.

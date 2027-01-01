@@ -20,6 +20,8 @@ maturity: emerging
 
 > An organization pushes MCP servers to every user through managed settings, and the channel refuses any entry that names a program to run.
 
+Canonical web edition: https://agentpatterns.ai/security/centrally-provisioned-mcp-servers/ · CC BY 4.0
+
 `managedMcpServers` is a managed-settings key that gives every user in an organization a set of remote MCP servers alongside the ones they add themselves. Claude Code v2.1.259 shipped it on 2 September 2026, and "Earlier clients ignore the key" ([Control MCP server access for your organization](https://code.claude.com/docs/en/managed-mcp#provide-servers-through-managed-settings)). Two conditions bound it. The transport restriction covers this settings channel only, not central provisioning in general, and a rejected entry is recorded on the user's machine rather than at the console where the mistake was made.
 
 ## What an entry may contain

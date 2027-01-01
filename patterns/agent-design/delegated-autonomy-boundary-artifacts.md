@@ -19,6 +19,8 @@ maturity: emerging
 
 > The delegated-autonomy boundary — what an agent may do, under what authority, with what oversight — belongs in reviewable artifacts, not implicit in prompts.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/delegated-autonomy-boundary-artifacts/ · CC BY 4.0
+
 An agent plans, keeps state, and acts in external systems, so the decision about what it may do on its own is a requirements-level commitment. Today that commitment lives scattered across prompts, tool schemas, and runtime policies, where no one can review, version, or test it. The pattern names it and writes it down as two artifacts: an Agency Justification Record (AJR) for whether to use an agent at all, and an Agentic Delegation Policy (ADP) for the boundary itself ([arxiv:2607.17225](https://arxiv.org/abs/2607.17225)).
 
 ## When to use it

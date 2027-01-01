@@ -18,6 +18,8 @@ maturity: adopted
 
 > Route every coding-agent model call through one gateway that enforces spend caps by organization, workspace, user, and API key across hourly-to-monthly windows.
 
+Canonical web edition: https://agentpatterns.ai/observability/llm-gateway-per-dimension-budgets/ · CC BY 4.0
+
 A centralized LLM budget gateway is a proxy that sits in front of every model call a coding-agent fleet makes and rejects any call that would breach a preset budget. Budgets attach to four dimensions — organization, workspace, user, and API key — and each dimension carries caps on hourly, daily, weekly, and monthly windows, with per-project exceptions for work that needs more headroom ([LangChain, 2026](https://www.langchain.com/blog/how-we-made-coding-agent-spend-predictable)). The gateway turns an opaque monthly bill into per-minute, per-user visibility with an enforceable shutoff.
 
 ## When this pays off

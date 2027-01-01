@@ -18,6 +18,8 @@ maturity: emerging
 
 > Grounding a non-functional requirement in a published quality model lowers static defect density and stabilizes output across rewordings. Correctness stays flat; error handling regresses.
 
+Canonical web edition: https://agentpatterns.ai/instructions/standard-grounded-nfr-specification/ · CC BY 4.0
+
 A standard-grounded NFR specification replaces a one-line quality phrase such as "make it performant" with a paragraph or object that names the ISO/IEC 25010 characteristic and spells out intent, constraints, and acceptance criteria. In a controlled comparison on HumanEval, that enrichment cut unreadability density across all four requirement types tested and shrank the spread of results across ten rewordings of the same requirement. Pass rates held steady everywhere except error handling, where they fell ([Pereira and Garcia, 2026](https://arxiv.org/abs/2608.13742v1)). Treat it as a trade you make deliberately.
 
 ## What was measured

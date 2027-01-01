@@ -18,6 +18,8 @@ maturity: established
 
 > Vibe coding delegates implementation entirely to the agent and evaluates only outcomes — appropriate for low-risk work where wrong output is cheap to discard.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/vibe-coding/ · CC BY 4.0
+
 !!! info "Also known as"
     Anti-Pattern: Vibe Coding, Outcome-Oriented Agent-Assisted Development
 

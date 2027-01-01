@@ -13,6 +13,8 @@ maturity: emerging
 
 > Factory engineering designs and improves software delivery systems that use coding agents, where repeatable work and checkable outcomes justify maintaining those systems.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/factory-engineering/ · CC BY 4.0
+
 Factory engineering is this site's editorial category for designing, operating, and improving the process that produces software with coding agents. Use it when decisions span delivery stages. Its boundary synthesizes [Warp's production-process responsibility](https://www.warp.dev/blog/adapting-for-a-world-of-software-factories) and [Factory Engineering's repeatable team processes](https://factoryengineering.dev/getting-started/introduction/overview/). The terminology is still developing; these sources do not establish an industry standard. For occasional tasks, [Anthropic's simplicity guidance](https://www.anthropic.com/research/building-effective-agents) supports starting with less orchestration.
 
 ## Different definitions retain different controls
@@ -76,5 +78,6 @@ This account separates 3 events: the agent completes its run, prepares a change,
 - [Work Dispatch and Change Integration in Agent Pipelines](work-dispatch-and-change-integration.md)
 - [Factory as Code: Versioning the Agent Delivery Definition](factory-as-code.md)
 - [The Software Factory Model](../workflows/software-factory-model.md) — production and review choices
+- [Engineering](../engineering.md) — guides to tool design, review, verification, security and observability
 - [Factory Over Assistant](../workflows/factory-over-assistant.md) — asynchronous agent work
 - [Judgment Relocation](../human/judgment-relocation.md) — ownership of product and verification decisions

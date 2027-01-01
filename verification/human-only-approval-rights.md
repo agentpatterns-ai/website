@@ -21,6 +21,8 @@ maturity: emerging
 
 > An agent acting through a person's account produces an ordinary approval, so reserve counted approvals for identities no agent can use.
 
+Canonical web edition: https://agentpatterns.ai/verification/human-only-approval-rights/ · CC BY 4.0
+
 Human-only approval rights mean the rule that counts approvals accepts only identities a person holds. A review record carries "an account, a revision, a state, and a time" ([Manji, 2026](https://arxiv.org/abs/2610.28683v1)), and none of those fields says who decided. Separation of duties reads the account as a stand-in for a person's judgment, which holds until an agent can act through that account.
 
 The sizing comes from twelve weeks at a London fintech preparing for a SOC 2 audit. Of 263 enforced-period merges into main, 71 "rested only on an approval that a coding agent had submitted through the technical lead's GitHub account" ([Manji, 2026](https://arxiv.org/abs/2610.28683v1)). Read the figure as the author does: "The 71 do not show 71 absent human decisions; they show 71 approvals whose decider cannot be established."

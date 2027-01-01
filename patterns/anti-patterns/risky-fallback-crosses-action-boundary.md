@@ -20,6 +20,8 @@ maturity: emerging
 
 > A fallback call after a tool error can cross a boundary set by the target's state, which a guard reading only the call cannot see.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/risky-fallback-crosses-action-boundary/ · CC BY 4.0
+
 In 304 LLM-written scenarios (150 normal, 154 risky), four models took a substitute tool after the designated tool failed. They crossed the action boundary in 23.5% (DeepSeek) to 96.8% (Qwen) of risky scenarios. In 90.4% (Gemma) to 100% (DeepSeek) of violating runs, the target's state was already in context ([Wang et al., 2026](https://arxiv.org/abs/2611.19886v1), §3.2, Table 1).
 
 Limits: the scenarios "may contain defects", the designated tool fails on every attempt, and each scenario ran once at temperature 0 (§3.1, §6.2).

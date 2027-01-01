@@ -18,6 +18,8 @@ status: current
 
 > A measured paradox: AI assistants raise developers' productivity while their experience declines, as work shifts from writing code to supervising and verifying it.
 
+Canonical web edition: https://agentpatterns.ai/human/productivity-experience-paradox/ · CC BY 4.0
+
 ## The paradox
 
 A six-month longitudinal study of professional engineers found that productivity and experience move in opposite directions under AI assistance ([Vella & Blincoe, 2026](https://arxiv.org/abs/2605.23135v1)). The study ran an initial survey of 158 engineers and re-surveyed a matched cohort of 95 six months later. At both points, about 82% reported spending less time writing code and about 84% reported a productivity improvement. Yet the share reporting a worsened experience on at least one dimension nearly doubled, from 14% to 27%. People still felt productive while the subjective experience of the work degraded. The authors name this the productivity-experience paradox.

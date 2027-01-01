@@ -12,6 +12,8 @@ last_reviewed: 2026-05-27
 
 > The two disciplines that underpin every effective agent interaction: what information enters the context window, and how instructions shape agent behavior.
 
+Canonical web edition: https://agentpatterns.ai/foundations/ · CC BY 4.0
+
 Context engineering and instructions form the foundation of productive work with AI coding agents. Getting either wrong undermines every pattern and technique built on top.
 
 This page is the entry point for two sections. For content grouped by cross-cutting theme rather than section, use the [Concept Map](concepts.md); for design, coordination, and failure-mode patterns, start at [Patterns](patterns/index.md); for standards and surrounding context, start at [Reference](reference.md).

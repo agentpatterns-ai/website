@@ -18,6 +18,8 @@ maturity: emerging
 
 > A bounded agent step runs an agentic loop as one workflow stage, fenced by a pre-set goal, tool allowlist, turn cap, and typed output.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/bounded-agent-step/ · CC BY 4.0
+
 A bounded agent step keeps the agentic loop — a model that picks tools and iterates until it is satisfied — but strips it of the two powers that make a run unrepeatable: choosing what happens next, and deciding when the work is finished. The surrounding workflow owns both. Shuai Guo's [worked implementation](https://towardsdatascience.com/put-the-agent-inside-the-workflow/) shows the shape: one stage of an experimentation pipeline receives a typed `ExperimentSpec`, may call exactly one tool, runs at most ten turns, and must return a typed `AgentRecommendation` before the next stage will accept it.
 
 This is a weaker move than handing control flow back to the program, which the [LLM-as-Code](llm-as-code-agentic-programming.md) and [deterministic orchestration](deterministic-orchestration-structured-modernization.md) pages cover. Those replace the agent with a plain model call. This one keeps the agent and builds the fence.

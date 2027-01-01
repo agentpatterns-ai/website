@@ -19,6 +19,8 @@ maturity: emerging
 
 > Layer CLAUDE.md files at multiple scopes so each agent session receives only the context relevant to its working location.
 
+Canonical web edition: https://agentpatterns.ai/instructions/hierarchical-claude-md/ · CC BY 4.0
+
 !!! info "Also known as"
     Hierarchical CLAUDE.md · Layered Instruction Scopes · Directory-Level Instruction Hierarchy
 

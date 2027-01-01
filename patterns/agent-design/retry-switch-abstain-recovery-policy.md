@@ -21,6 +21,8 @@ maturity: emerging
 
 > A runtime recovery policy hands the agent a fallback map and constraints, so it retries, switches tools, or stops instead of looping.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/retry-switch-abstain-recovery-policy/ · CC BY 4.0
+
 Strategy-aware tool recovery supplies the agent, at prompt time, with two things it cannot derive from its own trajectory: which other tool is interchangeable with the one that just failed, and when to stop trying. On 402 held-out Retail tasks under injected tool failure, this context raised the pass rate from 20.1% to 36.9% with no retraining ([Chen et al., arxiv:2608.11977v1](https://arxiv.org/abs/2608.11977v1)).
 
 ## The conditions come first

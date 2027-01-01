@@ -20,6 +20,8 @@ maturity: emerging
 
 > Some callers pack a gate model's option labels into its input, and renaming the permissive option then opens it while the policy stays correct.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/option-labels-as-trusted-config/ · CC BY 4.0
+
 A typed decision model reads a piece of text and returns a probability over caller-defined options, each carrying a short label and a written definition, and generates no text. Deployments put one between a proposed tool call and its execution: it reads the call and the policy, and answers allow or block. The anti-pattern is to treat the judged text as hostile, which it is, while the option labels arrive from a config file and get read as configuration. Azizi, Baghaei Potraghloo and Pedram renamed only the permissive option. They left its definition correct and the judged text byte-identical. They report that this "raises that rate to between 93% and 100% on the four models that place the label in their input" ([Azizi et al., 2026](https://arxiv.org/abs/2610.12292v1)). Those rates are each model's worst policy over a vocabulary of candidate labels, and two of the four already failed open at 90% or more with the honest label.
 
 ## When the channel is open

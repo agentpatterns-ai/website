@@ -20,6 +20,8 @@ maturity: established
 
 > Making usability explicit while leaving security implicit drives the model to silently drop the implicit constraints — up to 98.1% attack success across 25 CWEs.
 
+Canonical web edition: https://agentpatterns.ai/security/usability-pressure-security-regression/ · CC BY 4.0
+
 ## The asymmetry
 
 Most production coding prompts read like everyday tickets: "make this endpoint faster", "simplify the validation logic", "add a CSV export". Usability requirements (features, performance, simplicity) are explicit and high-signal. Security requirements (input sanitization, bounds checking, authorization invariants) are usually absent from the prompt and present only in the model's pretraining priors.

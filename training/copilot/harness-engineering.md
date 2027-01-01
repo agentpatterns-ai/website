@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > Harness engineering is the discipline of shaping the development environment — types, tests, linters, CI gates, repo structure, and session scaffolding — so that agents self-correct by default rather than requiring manual inspection of every output.
 
+Canonical web edition: https://agentpatterns.ai/training/copilot/harness-engineering/ · CC BY 4.0
+
 Environment design beats prompt tuning. A codebase with strict types, comprehensive tests, and good linter rules makes Copilot dramatically more effective than any amount of instruction crafting in a codebase without feedback loops. The type system, test suite, linters, CI pipeline, repo structure, and session scaffolding determine whether agents can self-correct — or whether every output requires manual review.
 
 ---

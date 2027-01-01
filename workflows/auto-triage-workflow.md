@@ -15,6 +15,8 @@ maturity: established
 
 > An agent that monitors alerts, correlates against prior incidents, investigates, and opens a fix PR — only safe under three named preconditions.
 
+Canonical web edition: https://agentpatterns.ai/workflows/auto-triage-workflow/ · CC BY 4.0
+
 Auto-triage is a bug-monitoring agent wired to alert streams. It watches a stream of webhooks (Sentry, Datadog, Linear, Slack, GitHub), groups related reports against memory of prior investigations, investigates with codebase and observability tools, and either tags the right human owner or opens a fix PR ([Cognition: Introducing Auto-Triage, 2026-05-18](https://cognition.ai/blog/auto-triage)).
 
 ## Why auto-triage

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Both vendors ship official devcontainer paths but they solve different problems — Claude Code delivers isolation, Copilot CLI delivers installation.
 
+Canonical web edition: https://agentpatterns.ai/workflows/devcontainers-for-ai-coding-agents/ · CC BY 4.0
+
 A `.devcontainer/` gives a coding agent a reproducible, pre-provisioned workspace, and both major CLIs now ship official-but-different support. Claude Code publishes a [full reference configuration](https://code.claude.com/docs/en/devcontainer) — Dockerfile, `devcontainer.json`, and an `init-firewall.sh` that allowlists outbound network traffic — designed so that passing `--dangerously-skip-permissions` inside the box is defensible. Copilot CLI publishes a [devcontainer Feature](https://github.com/devcontainers/features/tree/main/src/copilot-cli) that installs the binary into any base image, and is preinstalled in the [default GitHub Codespaces image](https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/). The first gives you isolation. The second gives you availability. Knowing which is which is what lets you decide whether relaxed permissions inside the container is actually defensible.
 
 ## The two official shapes

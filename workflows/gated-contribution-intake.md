@@ -22,6 +22,8 @@ status: current
 
 > Gated contribution intake sets submission conditions; compare disclosure, approval, vouching, and channel limits before choosing a policy for agent-generated work.
 
+Canonical web edition: https://agentpatterns.ai/workflows/gated-contribution-intake/ · CC BY 4.0
+
 ## Read the adoption count as adoption, not as effectiveness
 
 A 50-document review found seven adopted project policies among 12 documents that restricted contributions. Among 11 documents proposing a pull-request replacement, only Zed reported use, by its own staff ([Treude and Baltes, 2026](https://arxiv.org/abs/2610.34933v1), §IV-B). These are document-level findings, not industry adoption rates. [Knowledge-based pull requests](knowledge-based-pull-requests.md) records the corpus, coding method, and adoption limits.

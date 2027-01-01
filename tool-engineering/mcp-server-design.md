@@ -16,6 +16,8 @@ maturity: established
 
 > A well-designed MCP server makes the right tool call obvious. A poorly designed one burns tokens on retries, confuses routing, and forces blind debugging.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-server-design/ · CC BY 4.0
+
 Learn it hands-on: [What a Server Exposes](https://learn.agentpatterns.ai/mcp-server-design/what-a-server-exposes/) — guided lesson with quizzes.
 
 ## First decision: tool, resource, or prompt

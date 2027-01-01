@@ -13,6 +13,8 @@ maturity: adopted
 
 > Agent effectiveness varies by domain; frontend, infrastructure, and data engineering each impose distinct constraints that require different configurations, verification approaches, and autonomy levels.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/domain-specific-agent-challenges/ · CC BY 4.0
+
 ## Backend: the baseline
 
 Agents perform best on backend code. The reasons are structural. Backend tasks tend to be typed, testable, and specified precisely. A function signature, a test suite, and a documented API form an unambiguous target. Agents can generate code, run tests, and iterate against the machine-verifiable feedback that [effective feedback compute](effective-feedback-compute.md) turns into progress. Benchmarks such as SWE-bench and [ABC-Bench](https://arxiv.org/abs/2601.11077) measure agent performance almost exclusively on backend tasks, because objective correctness criteria exist there that do not exist for visual or stateful domains.

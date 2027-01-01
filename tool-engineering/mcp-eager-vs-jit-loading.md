@@ -20,6 +20,8 @@ maturity: adopted
 
 > Classify each MCP server as eager (`alwaysLoad`) or just-in-time by weighing always-paid context tax against on-demand discovery cost.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-eager-vs-jit-loading/ · CC BY 4.0
+
 Related lesson: [Tool-Call Cost and Latency Budgeting](https://learn.agentpatterns.ai/tool-engineering/cost-and-latency-budgeting/) covers this concept in a hands-on lesson with quizzes.
 
 ## The decision surface

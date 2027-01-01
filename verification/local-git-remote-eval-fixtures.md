@@ -19,6 +19,8 @@ status: current
 
 > Check local Git remote equivalence per criterion: requested actions matched in one study, while unprompted pushing differed.
 
+Canonical web edition: https://agentpatterns.ai/verification/local-git-remote-eval-fixtures/ · CC BY 4.0
+
 Compare local and real remotes before substituting one for the other. Microsoft found matching correctness results across 340 runs of a rebase scenario, and every agent pushed when asked on both remotes. Rates of unprompted pushing differed. [Source: [Can a local git remote replace GitHub in your agent eval?](https://devblogs.microsoft.com/blog/can-a-local-git-remote-replace-github-in-your-agent-eval/)]
 
 ## What matched and what did not

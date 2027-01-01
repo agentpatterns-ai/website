@@ -18,6 +18,8 @@ maturity: established
 
 > Expose reasoning budget as an interactive, per-turn operator control — the third option alongside static effort config and heuristic effort scaling.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/interactive-effort-sliders/ · CC BY 4.0
+
 ## The primitive
 
 An interactive effort slider lets an operator dial reasoning budget between turns without re-launching the session or re-priming context. Claude Code v2.1.111 (2026-04-16) introduced this form: running `/effort` with no arguments opens a slider with arrow-key navigation and Enter to confirm ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). The same control surface appears in the `/model` picker, where left and right arrow keys move the effort slider while a model is highlighted ([model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level)).

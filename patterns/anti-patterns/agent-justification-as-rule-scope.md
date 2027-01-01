@@ -19,6 +19,8 @@ maturity: emerging
 
 > A saved allow-rule grants whatever its text matches, and the justification shown beside it at the prompt bounds nothing.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/agent-justification-as-rule-scope/ · CC BY 4.0
+
 Three conditions bound this:
 
 - the harness offers reusable allow-rules derived from the agent's own proposed action,

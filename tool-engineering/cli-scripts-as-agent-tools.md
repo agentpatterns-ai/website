@@ -18,6 +18,8 @@ maturity: adopted
 
 > Write thin wrapper scripts that pre-filter system output so agents receive a decision-ready summary rather than raw command output to parse.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/cli-scripts-as-agent-tools/ · CC BY 4.0
+
 Related lesson: [Token-Efficient Tool Design](https://learn.agentpatterns.ai/tool-engineering/token-efficient-tool-design/) — this concept features in a hands-on lesson with quizzes.
 
 ## Raw commands waste context

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Excavate a legacy system's real behavior with a coding agent before modernizing it — but only under adversarial prompting and a runnable baseline.
 
+Canonical web edition: https://agentpatterns.ai/workflows/legacy-code-archaeology/ · CC BY 4.0
+
 Legacy code archaeology points a coding agent at an undocumented legacy codebase to reconstruct what it actually does — its structure, implicit contracts, and intent — as a distinct phase before any modernization. It earns its place only under three conditions: the agent is prompted adversarially rather than helpfully, it cites line-level evidence rather than narrating a plausible story, and its findings are checked against a runnable baseline of the original system. Skip those conditions and the phase produces confident fiction that is worse than no understanding at all. This is the comprehension-first case where the documentation needed to guide a migration does not yet exist and has to be dug out of the code.
 
 ## The comprehension gap

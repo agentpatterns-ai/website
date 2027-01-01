@@ -19,6 +19,8 @@ maturity: adopted
 
 > Multi-agent architecture adopted before a single loop is tried trades reliability for moving parts; handoff context loss usually costs more than coordination buys.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/prefer-simplest-agent-architecture/ · CC BY 4.0
+
 Over-orchestration is the per-task design error of reaching for an orchestrator, sub-agents, or a multi-agent topology before the simplest loop that meets the requirement has been tried and found wanting. The default should invert: start with one agent holding the full context, and add structured complexity only on the narrow class of tasks where the benchmarks show it pays back its token cost ([Anthropic Engineering, *Building Effective Agents*](https://www.anthropic.com/engineering/building-effective-agents)).
 
 ## When multi-agent earns its complexity

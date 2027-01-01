@@ -18,6 +18,8 @@ maturity: emerging
 
 > A bolt-on context-reduction tool that removes tokens can leave the billed cost flat or higher — judge it by cost, not tokens removed.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/token-reduction-not-cost-reduction/ · CC BY 4.0
+
 The anti-pattern is adopting or tuning a context-reduction layer — a command-output compressor, a retrieval ranker, a payload-optimizing proxy — on a "percent of tokens removed" number and booking that number as the saving. On a cached agent, tokens removed and dollars billed can move in opposite directions.
 
 ## The trap

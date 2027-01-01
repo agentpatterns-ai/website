@@ -17,6 +17,8 @@ maturity: emerging
 
 > An agent instruction file published outside the repo loses the examples its words pointed at, so its subjective rules land differently in each model.
 
+Canonical web edition: https://agentpatterns.ai/instructions/publishing-agent-instructions-outside-the-repo/ · CC BY 4.0
+
 Vercel keeps a `product-design` skill in each repository so agents in that codebase match the house design. Reports and proposals get built in tools that cannot read those files, so they published `design.md`, one file at a public URL any agent can load. The first attempt was a straight port of the skill, and it did not survive the move ([Vercel, 2026-08-31](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md)).
 
 ## When the rewrite is worth it

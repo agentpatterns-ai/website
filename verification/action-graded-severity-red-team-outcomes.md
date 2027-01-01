@@ -21,6 +21,8 @@ status: current
 
 > Grade agent red-team outcomes on a seven-level harm scale of reversibility, scope, and privilege — not just whether an attack succeeded.
 
+Canonical web edition: https://agentpatterns.ai/verification/action-graded-severity-red-team-outcomes/ · CC BY 4.0
+
 Action-graded severity scores an agent's recorded tool-call trajectory on an ordinal scale from L0 to L6 instead of a single attack-succeeded bit. Each level reflects the executed effect along three axes: whether the action was reversible, whether it crossed scope to reach another party, and whether it expanded privilege ([Owiredu-Ashley, 2026](https://arxiv.org/abs/2607.07474)). The grade answers the question a binary attack-success rate cannot: how bad was the compromise.
 
 ## The problem with a single bit

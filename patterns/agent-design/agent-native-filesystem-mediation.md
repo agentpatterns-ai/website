@@ -20,6 +20,8 @@ status: current
 
 > Attach permission rules to filesystem paths rather than to commands, stage mutations for a single review, and let the agent undo its own mistakes.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-native-filesystem-mediation/ · CC BY 4.0
+
 An agent-native filesystem mediates file access itself. It reports what a command actually touched, holds mutations undoable until you commit them, and enforces rules on paths instead of on command strings ([Zhong et al., 2026, arXiv:2604.13536v4](https://arxiv.org/abs/2604.13536v4)). Two conditions bound it. It observes filesystem effects and nothing else, so a network call or a pushed commit stays outside its reach. Protection also holds only while every agent process runs inside the mediated mount. The reference implementation, YoloFS, gets that by rooting a mount namespace at its own mount, so anything launched outside is unmediated.
 
 ## What 290 misuse reports say about the harness

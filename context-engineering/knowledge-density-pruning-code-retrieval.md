@@ -19,6 +19,8 @@ maturity: emerging
 
 > Deduplicate the retrieved snippets first, then spend the freed tokens on the imported definitions the completion references.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/knowledge-density-pruning-code-retrieval/ · CC BY 4.0
+
 SaraCoder divides a fixed context budget between retrieved code examples and cross-file definitions. Its HF_OP module prunes the reference pool; its External-Aware Identifier Disambiguator injects definitions. The authors report that similar or redundant snippets can crowd out dependencies ([Chen et al.](https://arxiv.org/abs/2508.10068v3)).
 
 Consider this split when retrieved snippets repeat information, the context budget is binding, and the unfinished file imports cross-file symbols.

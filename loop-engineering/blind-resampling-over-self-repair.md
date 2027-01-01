@@ -18,6 +18,8 @@ maturity: emerging
 
 > Below 7B, discarding a failed program and resampling from the original prompt beats returning the failure to the model for repair.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/blind-resampling-over-self-repair/ · CC BY 4.0
+
 Three conditions gate this technique: a model under roughly 7B parameters, a self-contained function as the unit of work, and a real test deciding pass or fail on every attempt. Inside that box, throwing the failed program away wins on accuracy and on tokens. The study does not establish a default outside those conditions.
 
 The usual evaluation hides the effect. Self-repair returns a failed program to the model with its test output and asks for a correction. It is almost always measured against a single attempt with no retry. That comparison confounds the value of the feedback with the value of getting another draw at all ([Verma, 2026](https://arxiv.org/abs/2607.26117)). A matched-budget design separates the two. On MBPP+ with Qwen2.5-Coder at Q4_K_M quantization, four arms each get eight attempts: blind resampling from the original prompt, a content-free notice that the program was wrong, execution feedback, and feedback plus written self-reflection.

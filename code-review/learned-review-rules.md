@@ -17,6 +17,8 @@ maturity: established
 
 > Code review agents that persist rules extracted from accepted and rejected PR feedback, improving future reviews without manual reconfiguration.
 
+Canonical web edition: https://agentpatterns.ai/code-review/learned-review-rules/ · CC BY 4.0
+
 ## The problem
 
 A first-generation review agent treats every PR as a fresh start. It flags the same false positives your team has dismissed dozens of times, misses patterns your codebase convention already handles, and produces a noise-to-signal ratio that degrades trust. This includes the systematic [overcorrection bias](../patterns/anti-patterns/llm-review-overcorrection.md), where LLMs misclassify correct code as non-compliant. The agent does not learn.

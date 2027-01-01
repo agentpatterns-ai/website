@@ -19,6 +19,8 @@ maturity: emerging
 
 > Since 2.1.332, a Claude Code `PreSkillShellCommand` hook can block a skill's injected shell commands one by one, if it fails closed and clients are current.
 
+Canonical web edition: https://agentpatterns.ai/security/preskillshellcommand-hook/ · CC BY 4.0
+
 A skill can embed shell commands that run as it loads, and `PreToolUse` hooks don't fire for them. Claude Code 2.1.332 (November 25, 2026) added "a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands as it loads" ([changelog 2.1.332](https://code.claude.com/docs/en/changelog#2-1-332)). The hook gives per-command control only when four conditions hold:
 
 1. Every client runs 2.1.332 or later. Earlier versions "run injected commands without calling it" ([Claude Code hooks](https://code.claude.com/docs/en/hooks#preskillshellcommand)).

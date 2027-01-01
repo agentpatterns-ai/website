@@ -19,6 +19,8 @@ maturity: emerging
 
 > A rerunnable claim graph stores each agent's result as a commit a peer can check out and rerun, so independent verification costs a checkout.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/rerunnable-claim-graph/ · CC BY 4.0
+
 Run several unattended agents on one problem and each session starts from nothing, so more agents tend to mean more duplicated search rather than more discovery. A rerunnable claim graph makes the commit the unit of sharing: every result, insight, hypothesis, verification, and report is an immutable commit whose parent edges say what it builds on, and no filesystem, runtime, or conversation passes between workers ([Zhang et al., 2026](https://arxiv.org/abs/2609.18094v1)). Four conditions decide whether that record earns its cost.
 
 ## When this pays off

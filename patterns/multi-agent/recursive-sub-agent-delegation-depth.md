@@ -19,6 +19,8 @@ maturity: emerging
 
 > Nested sub-agent hierarchies trade compounding token cost, latency, and tracing burden for one more isolated context window at each delegation level.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/recursive-sub-agent-delegation-depth/ · CC BY 4.0
+
 A sub-agent that itself spawns sub-agents produces a delegation tree rather than the star of flat [Sub-Agents for Fan-Out](sub-agents-fan-out.md) or single-level [Orchestrator-Worker](orchestrator-worker.md). The design parameter that matters is depth, and its trade-offs differ from the trade-offs of wider fan-out at one level.
 
 ## When the depth is worth buying

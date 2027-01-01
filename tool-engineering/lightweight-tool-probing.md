@@ -19,6 +19,8 @@ maturity: emerging
 
 > A one-time sandbox probe that keeps raw tool responses lifted one model's multi-turn accuracy 8.0 points; the gain depends on what the model already knows.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/lightweight-tool-probing/ · CC BY 4.0
+
 The benefit of Lightweight Tool Probing (LTP) depends on what the model already knows about the tools. Every headline result is author-reported on BFCL, ACEBench Agent, AppWorld, and WorkBench ([Mao et al., 2026](https://arxiv.org/abs/2611.36974v1)); the page cites no independent replication.
 
 ## When to try it

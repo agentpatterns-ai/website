@@ -19,6 +19,8 @@ maturity: adopted
 
 > Once detection fires, climb a bounded recovery ladder — nudge, replan, escalate, reset, hand off — until the stuck agent escapes.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/stuck-loop-recovery/ · CC BY 4.0
+
 [Loop detection](../observability/loop-detection.md) catches a stuck agent. [Convergence detection](convergence-detection.md) tells a healthy loop when to stop. The gap between them is the recovery playbook: what the harness does once the detector says "stuck." Recovery is a separate discipline from detection because the cheap fix that breaks a repeater fails on a wanderer, and the heaviest move — human handoff — is a poor first choice when a single nudge would have sufficed.
 
 ## Stuck vs slow-but-converging

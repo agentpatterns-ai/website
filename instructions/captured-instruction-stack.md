@@ -20,6 +20,8 @@ maturity: emerging
 
 > The system prompt was 13% of one captured Claude Code request; tool definitions were 77.4%. Capture the request when comparing releases or attributing code.
 
+Canonical web edition: https://agentpatterns.ai/instructions/captured-instruction-stack/ · CC BY 4.0
+
 A study that intercepted the first model request of 1,886 npm releases published before 25 August 2026 across five coding agents found that in Claude Code's latest capture within that cutoff the 20 tool definitions took 57,346 of 74,078 characters, while "its system prompt takes only 9,517 characters, 13% of the request" ([de Sant'Anna Paixão et al., 2026, arXiv:2610.37332v1](https://arxiv.org/abs/2610.37332v1)). The captured instruction stack is the instruction content assembled for the recorded model request. So record the request the agent sent instead of reading the prompt and inferring the rest.
 
 ## When capture is worth the rig

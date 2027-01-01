@@ -20,6 +20,8 @@ maturity: emerging
 
 > A clean-run effect diff tests prompt injection by running a case with and without the injected text, then comparing privileged effects.
 
+Canonical web edition: https://agentpatterns.ai/verification/clean-run-effect-diff-injection-testing/ · CC BY 4.0
+
 A clean-run effect diff needs no hand-written attack-goal check for each case. You declare once, per harness, which tool calls and state changes matter, then compare the two runs. The method comes from [Ma's single-author preprint (arXiv:2612.40396v1)](https://arxiv.org/abs/2612.40396v1), and it fits under these conditions:
 
 - You test offline, before deployment, on cases you can pair (§III-D).

@@ -17,6 +17,8 @@ maturity: adopted
 
 > Direct the agent to challenge your plan rather than execute it — surfacing hidden assumptions and decision gaps before implementation begins.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/grill-me-technique/ · CC BY 4.0
+
 ## The inversion
 
 The default agent workflow runs one way: developer specifies, agent executes. Grill Me reverses the direction for one focused session. You describe your plan, and the agent interrogates it. It asks probing questions until every branch of the decision tree is resolved.
@@ -114,6 +116,7 @@ Invoke it by including this text in your system prompt or as a slash command ski
 - [Agent Pushback Protocol](agent-pushback-protocol.md)
 - [Interactive Clarification for Underspecified Tasks](interactive-clarification-underspecified-tasks.md)
 - [Critic Agent Pattern](critic-agent-plan-review.md)
+- [Clarifying Question Menu Design](clarifying-question-menu-design.md) — how a recommended option relates to clicks in multiple-choice menus
 - [Daily-Use Skill Library](../../workflows/daily-use-skill-library.md)
 - [Spec-Driven Development](../../workflows/spec-driven-development.md)
 - [Discrete Phase Separation](discrete-phase-separation.md)

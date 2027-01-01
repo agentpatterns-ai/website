@@ -19,6 +19,8 @@ maturity: emerging
 
 > A permission policy binds only where a component intercepts the call, so VS Code 1.142 relocates policy-managed chats to an enforcing harness.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/permission-policy-enforcement-prerequisite/ · CC BY 4.0
+
 Visual Studio Code 1.142 routes policy-managed chats to an enforcing harness. The trigger and opt-out below determine which sessions move ([release notes](https://code.visualstudio.com/updates/v1_142)).
 
 ## The conditions that arm the requirement

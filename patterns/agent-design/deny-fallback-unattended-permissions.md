@@ -21,6 +21,8 @@ status: current
 
 > In an unattended run, Claude Code denies whatever would have reached a permission prompt, while the permission mode keeps deciding every other call.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/deny-fallback-unattended-permissions/ · CC BY 4.0
+
 Claude Code v2.1.259 added `--permission-prompts none`: "anything that would prompt is denied automatically while the active permission mode (including auto mode) keeps deciding" ([Claude Code changelog 2.1.259](https://code.claude.com/docs/en/changelog#2-1-259)). The flag sits beside the permission mode rather than replacing one. It takes two values, `host` and `none`, and applies to print mode only ([CLI reference](https://code.claude.com/docs/en/cli-reference)).
 
 ## When the fallback earns its place

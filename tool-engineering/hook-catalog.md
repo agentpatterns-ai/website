@@ -22,6 +22,8 @@ maturity: adopted
 
 > Claude Code hooks are shell commands that intercept agent lifecycle events — blocking forbidden tool calls, enforcing CLI standards, and automating side effects — without relying on the model to follow instructions.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/hook-catalog/ · CC BY 4.0
+
 !!! note "Also known as"
     Hook Examples & Recipes, Common Enforcement Patterns, Enforcing with Hooks, Hook Enforcement Patterns.
 

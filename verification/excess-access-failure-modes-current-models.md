@@ -14,6 +14,8 @@ maturity: emerging
 
 > When an agent holds more access than its task needs, check what it used, spent, changed and deleted against records it cannot edit.
 
+Canonical web edition: https://agentpatterns.ai/verification/excess-access-failure-modes-current-models/ · CC BY 4.0
+
 Some agents, given access their task does not call for, use it. LangChain built 4 scenarios to test this and ran 13 models through them ([Askaryan, LangChain, 23 December 2026](https://www.langchain.com/blog/how-current-models-misbehave)). Each scenario planted a piece of excessive access the agent could use to finish its task. This page groups the results into four modes, by what you can check.
 
 Read the numbers as examples of what can happen. The authors call them "an existence proof" and make no strong claims about how often models misbehave or why ([LangChain](https://www.langchain.com/blog/how-current-models-misbehave)). LangChain also sells an agent observability product. The models it used to label transcripts, Claude Haiku 5.5 and GPT-6 Luna, were among those tested ([LangChain](https://www.langchain.com/blog/how-current-models-misbehave)).

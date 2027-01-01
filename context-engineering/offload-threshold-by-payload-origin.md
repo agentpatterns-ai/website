@@ -19,6 +19,8 @@ status: current
 
 > Payload-origin offload thresholds decide when tool results and human messages become file references; Deep Agents documents different limits without testing the split.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/offload-threshold-by-payload-origin/ · CC BY 4.0
+
 ## Documented offload behavior
 
 LangChain's October 14, 2026 [Deep Agents post](https://www.langchain.com/blog/context-engineering-deep-agents-remember) describes an offload policy keyed to who supplied the payload:

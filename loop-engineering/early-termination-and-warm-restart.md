@@ -20,6 +20,8 @@ maturity: emerging
 
 > Stop a doomed agent run against a false-positive-rate budget, then restart it with the killed attempt's diff offered as an optional overlay.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/early-termination-and-warm-restart/ · CC BY 4.0
+
 Three conditions gate this technique. Your harness must show a measurable length gap between failing and succeeding runs, because that gap is the signal. You need past runs with known outcomes, because the design knob is a target false-positive rate and labels are what set it. And cost the two halves separately: early termination saves tokens, warm restart spends them.
 
 ## Step count is the free tier

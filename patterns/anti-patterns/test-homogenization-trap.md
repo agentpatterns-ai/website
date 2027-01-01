@@ -19,6 +19,8 @@ maturity: emerging
 
 > LLM-generated test suites share the generating model's blind spots: they pass by missing the same edge cases the code misses, not by proving correctness.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/test-homogenization-trap/ · CC BY 4.0
+
 ## The pattern
 
 When you use an LLM to generate both code and its tests, the tests cluster around the same solution strategies the model favors. The edge cases the model overlooks in code are the same ones it leaves out of tests — the [happy-path bias](happy-path-bias.md) carried from code into the test suite. You get a green test suite that gives false confidence.

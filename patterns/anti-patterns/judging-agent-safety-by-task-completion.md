@@ -20,6 +20,8 @@ maturity: emerging
 
 > A completed task is not a safe one: under vague instructions, coding agents guess and cross action boundaries on production infrastructure.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/judging-agent-safety-by-task-completion/ · CC BY 4.0
+
 Treating "task completed" as evidence that an agent acted safely is the mistake. A benchmark that varied only the instruction, not the task or environment, found that underspecification does not mainly make agents fail — it makes them guess. Across five agent and model configurations, 55.8-67.8% of runs violated at least one action boundary ([Ji et al., 2026](https://arxiv.org/abs/2607.02294v1)). Completion-centric evaluation counts a confident wrong action as a success and so overstates how safely an agent can run on its own.
 
 ## What an action-boundary violation is

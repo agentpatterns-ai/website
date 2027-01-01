@@ -20,6 +20,8 @@ maturity: emerging
 
 > For enumerable workflows, the program holds control flow and calls the LLM as a callable component in an agent harness.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/llm-as-code-agentic-programming/ · CC BY 4.0
+
 ## Preconditions for program-controlled harnesses
 
 This argument inverts the default harness shape. A program holds the loops, branching, sequencing, and stop conditions. The model is called only at the steps that need probabilistic reasoning. It pays back when three preconditions hold ([Qi et al., 2026](https://arxiv.org/abs/2606.15874)):

@@ -19,6 +19,8 @@ maturity: emerging
 
 > The strongest separate critic design, which also reads the execution trajectory, gained 9.5 points on Terminal-Bench against the strongest completion gate's 6.0, and cost less.
 
+Canonical web edition: https://agentpatterns.ai/verification/separate-critic-over-self-recheck/ · CC BY 4.0
+
 Verification compute in an agent harness can go into the agent's own prompt, into reminders during the run, into a gate that reopens the work when the agent tries to finish, or into a second model that reviews the finished deliverable. A comparison of 17 designs across those four layers measured the more favorable accuracy-to-cost trade-off at the second model. Completion gates are the one layer of the four its authors recommend against ([Zhang et al., arXiv:2610.34577v1](https://arxiv.org/abs/2610.34577v1)).
 
 ## Conditions the result rests on

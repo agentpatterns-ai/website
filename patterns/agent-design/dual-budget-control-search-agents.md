@@ -20,6 +20,8 @@ maturity: emerging
 
 > Dual-budget control lets a search agent under tool-call and token caps score each action by Value-of-Information per unit budget, spending next on the highest-ranking one.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/dual-budget-control-search-agents/ · CC BY 4.0
+
 ## The two-budget problem
 
 Search agents operate under two hard limits at inference time: a cap on tool calls and a cap on generated tokens. Both bind. Better answers do not come from a stronger model alone — they come from explicit control over which action receives the next budget unit and when accumulated evidence is sufficient to commit ([Fang et al., 2026](https://arxiv.org/abs/2605.05701)).

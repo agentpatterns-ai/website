@@ -18,6 +18,8 @@ maturity: established
 
 > `PreCompact` can block compaction — exiting with code 2 or returning `{"decision": "block"}` defers context compression until the agent reaches a safer checkpoint.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/precompact-hook-compaction-veto/ · CC BY 4.0
+
 ## What changed
 
 Claude Code v2.1.105 ([2026-04-13](https://code.claude.com/docs/en/changelog)) added `PreCompact` block support. Exit code 2 or `{"decision": "block"}` now vetoes compaction, making the hook a control point — not just an observability one ([Claude Code hooks reference](https://code.claude.com/docs/en/hooks)).

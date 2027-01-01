@@ -19,6 +19,8 @@ maturity: established
 
 > A versioned, addressable store of context bundles — AGENTS.md, skills, policies — that multiple agents pull at runtime instead of duplicating across repos.
 
+Canonical web edition: https://agentpatterns.ai/instructions/shared-context-bundle-registry/ · CC BY 4.0
+
 A shared context bundle registry centralizes the instruction artifacts that shape agent behavior — `AGENTS.md`, `SKILL.md`, policies, examples — in a versioned, multi-consumer store separate from any application repo. Agents address a bundle by stable handle and pin a commit or an environment tag, so production behavior stays reproducible and easy to roll back ([LangChain: Introducing LangSmith Context Hub](https://www.langchain.com/blog/introducing-context-hub)).
 
 ## When the pattern pays off

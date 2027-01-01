@@ -16,6 +16,8 @@ maturity: emerging
 
 > GEO for technical docs is the practice of structuring API references, tutorials, how-to guides, and pattern pages so AI engines can extract, quote, and cite them accurately — using format-specific schema, answer-first structure, and sourced claims matched to each content type.
 
+Canonical web edition: https://agentpatterns.ai/geo/geo-for-technical-docs/ · CC BY 4.0
+
 Related lesson: [Capstone — Measure & Decide](https://learn.agentpatterns.ai/geo/capstone-measure-and-decide/) — this concept features in a hands-on lesson with quizzes.
 
 Technical documentation needs the same GEO principles as any content, but you apply them differently by format. An API reference page, a tutorial, and a pattern page each have their own structure, reader intent, and schema type. Each format maps to a distinct checklist. The sections below give format-specific checklists, schema selection guidance, and an agent-discovery loop for finding citation gaps.

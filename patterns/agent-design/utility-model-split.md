@@ -18,6 +18,8 @@ maturity: established
 
 > Pin the primary reasoning model and route background harness calls (titles, commit messages, intent detection) to a cheaper utility model.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/utility-model-split/ · CC BY 4.0
+
 The utility-model split routes calls within a single user turn. The agent-loop model stays constant. Background calls the user never directly issues (session title generation, summarization, commit messages, prompt categorization, intent detection, Git review) go to a cheaper model. VS Code 1.121 (2026-05-20) ships this as two settings, `chat.utilityModel` and `chat.utilitySmallModel`, with the small tier reserved for "fast, lightweight utility flows" ([VS Code: AI language models](https://code.visualstudio.com/docs/copilot/customization/language-models)).
 
 This is distinct from the three routing patterns already in this directory. [Gateway Model Routing](gateway-model-routing.md) covers catalog discovery, [Auto Model Selection](auto-model-selection.md) does per-request vendor pool routing, and [Cost-Aware Agent Design](../../token-engineering/cost-aware-agent-design.md) splits per-task tiers across the loop. Utility-model split is finer-grained — it draws a line between the foreground reasoning call and every background call the harness makes inside the same turn.

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Constraints like access control, network policy, and tooling-enforced conventions form a substrate that lets a small reviewer oversee coding agents cheaply.
 
+Canonical web edition: https://agentpatterns.ai/security/constraint-substrate-scalable-oversight/ · CC BY 4.0
+
 !!! note "Also known as"
     Constraint substrate for oversight | Management controls for coding agents
 

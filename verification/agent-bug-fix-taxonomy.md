@@ -16,6 +16,8 @@ maturity: emerging
 
 > 930 real bug fixes in LLM agents distill to 23 recurrent patterns dominated by tools-component edits, framework-version churn, and external-resource changes — scoped to Python + LangChain/LlamaIndex.
 
+Canonical web edition: https://agentpatterns.ai/verification/agent-bug-fix-taxonomy/ · CC BY 4.0
+
 ## Where the bugs live
 
 Islam, Raza, and Wardat mined 930 buggy instances from Stack Overflow (665), GitHub (180), and HuggingFace (85) ([arxiv 2604.17699](https://arxiv.org/abs/2604.17699v1), EASE 2026). In the AgentDefect benchmark (37 runtime-executable), the component split is curated, not measured: the authors "ensured" it spans all four components, "with a maximum of 19 out of 37 bugs occurring in the tools".

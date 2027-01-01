@@ -16,6 +16,8 @@ maturity: adopted
 
 > The L1→L2 transition adds automated feedback loops (strong types, tests, remediation-rich linters) so agents can verify and self-correct their work without human review.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/brownfield-to-agent-first/level-1-to-2/ · CC BY 4.0
+
 ---
 
 ## What L1 looks like

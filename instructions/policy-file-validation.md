@@ -18,6 +18,8 @@ maturity: emerging
 
 > A policy file defect stops the rule applying with no error, so where you cannot fail closed, validate the file and report its path.
 
+Canonical web edition: https://agentpatterns.ai/instructions/policy-file-validation/ · CC BY 4.0
+
 Policy file validation checks a checked-in governance file for defects that stop it applying. The report names each one with the file and the path inside it. Reach for it where the policy carries indirection you cannot test by hand: files referenced from other files, team overrides, a fleet of clients on their own refresh cycles. Two conditions bound what it buys. The report has to distinguish a clean result from a check that never ran, and it only covers defects visible in the file's shape.
 
 ## The state it exists to surface

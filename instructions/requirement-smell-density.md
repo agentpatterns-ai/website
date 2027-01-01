@@ -18,6 +18,8 @@ maturity: emerging
 
 > Pass rates fell in some pairings as defective requirements accumulated, but no category did consistently more damage and no density correlation survived multiple-comparison correction.
 
+Canonical web edition: https://agentpatterns.ai/instructions/requirement-smell-density/ · CC BY 4.0
+
 A requirement smell is a quality defect in the requirement sentence itself: a weak verb or a passive construction that drops the actor. A controlled experiment injected these into otherwise clean requirements at five increasing densities and scored the generated Java against requirement-level unit tests. Correctness fell in several model and application pairings as density rose, and no defect category did consistently more damage than the others, though the study had limited power to detect a difference ([Villamizar et al., 2026](https://arxiv.org/abs/2609.29208v1)).
 
 ## What was measured

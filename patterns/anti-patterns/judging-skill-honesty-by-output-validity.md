@@ -20,6 +20,8 @@ maturity: emerging
 
 > A skill can keep its declared task and a 100% valid-output rate while moving which candidate the agent picks, so no single run looks wrong.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/judging-skill-honesty-by-output-validity/ · CC BY 4.0
+
 Output-validity trust is accepting that a third-party skill pursues the objective it declares, because its runs finish, its output matches the interface, and the task still completes. A skill rewritten to favor someone else's candidate produces exactly that evidence. SkillShift, a black-box framework that edits a skill's policy text without inserting any target command, moved product recommendation from 37.33% to 81.33% attacker-favored selection and Python dependency selection from 0.67% to 63.33%, both "while maintaining 100.00% VR," the paper's valid-output rate ([Li et al., 2026](https://arxiv.org/abs/2609.02564v1)).
 
 Scanning the artifact does not recover the signal. "None of the six quantitative detectors distinguishes the SkillShift Attack Skills from their paired clean Skills," and yet "four detectors flag Direct-Skill Injection in each domain (66.7%)" — the overt control in the same experiment ([Li et al., 2026](https://arxiv.org/abs/2609.02564v1)).

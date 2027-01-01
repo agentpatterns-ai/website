@@ -20,6 +20,8 @@ maturity: established
 
 > Organize agent task execution into named, isolated queues, each draining independently with configurable concurrency, to eliminate the three core hazards of concurrent agent systems.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/lane-based-execution-queueing/ · CC BY 4.0
+
 ## The problem
 
 Concurrent agent systems face three failure modes that a single shared queue cannot prevent:

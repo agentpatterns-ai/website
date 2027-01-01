@@ -17,6 +17,8 @@ maturity: emerging
 
 > Time cost used to reject weak features for you. At an hour per feature it rejects nothing, and conceptual integrity erodes.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/conceptual-integrity-erosion/ · CC BY 4.0
+
 Conceptual integrity erosion is the loss of a system's coherent design once the cost of building a feature collapses. Fred Brooks named the property in *The Mythical Man-Month*; Simon Willison summarizes it as software that holds no surprises and fits together. The discipline protecting it was never a review step. It was the price. "It used to be that the discipline was enforced on you by the amount of time it took... If it takes an hour, it's so much easier to justify" ([Willison, August 2026](https://simonwillison.net/2026/Aug/19/conceptual-integrity-and-counting-lines-of-code/)). Claire Giordano's analogy in the same conversation is the Winchester Mystery House: 140 rooms, added over forty years. No single addition was the mistake.
 
 ## What it looks like

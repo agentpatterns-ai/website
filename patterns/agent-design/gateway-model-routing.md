@@ -19,6 +19,8 @@ maturity: adopted
 
 > An Anthropic-compatible gateway serves inference and publishes the model catalog, so one config knob drives both the inference target and the model picker.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/gateway-model-routing/ · CC BY 4.0
+
 ## The pattern
 
 A traditional harness ships with a hard-coded model list and uses a base-URL override only to redirect inference traffic. You then have to add gateway-served models by hand with custom-model env vars or settings flags. The pattern decouples model identity from the harness binary: when the inference endpoint and the catalog come from the same gateway, model choice follows the same configuration path as model invocation.

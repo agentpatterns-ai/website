@@ -11,6 +11,8 @@ last_reviewed: 2026-07-28
 
 > GitHub Copilot runs across five distinct surfaces — VS Code, GitHub.com, CLI, coding agent, and mobile — each with different environments, trade-offs, and capabilities. A layered customization stack (instructions, agents, skills, hooks, Spaces, memory) extends behavior across all of them.
 
+Canonical web edition: https://agentpatterns.ai/training/copilot/surface-map/ · CC BY 4.0
+
 Copilot's surfaces differ in latency, autonomy, context access, and control model. Choosing the wrong surface is the most common cause of friction. This reference maps every surface and customization primitive so you can match each task to the right environment.
 
 ---

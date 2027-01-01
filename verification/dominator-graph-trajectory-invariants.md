@@ -20,6 +20,8 @@ maturity: established
 
 > Validate non-deterministic agent runs by checking which states must dominate success — not by replaying a scripted sequence.
 
+Canonical web edition: https://agentpatterns.ai/verification/dominator-graph-trajectory-invariants/ · CC BY 4.0
+
 Dominator-graph trajectory invariants lift the compiler-theory notion of dominance (`A` dominates `B` if every path to `B` passes through `A`) onto agent traces. We merge a small set of successful runs into a graph, compute the dominator tree, and check new runs by topological subsequence matching against the mandatory states — not against an exact sequence ([Sharma, Mittal, Hu — GitHub Blog, 2026-05-06](https://github.blog/ai-and-ml/generative-ai/validating-agentic-behavior-when-correct-isnt-deterministic/); paper at [arxiv 2605.03159](https://arxiv.org/abs/2605.03159)).
 
 ## When to reach for it

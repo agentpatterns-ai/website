@@ -20,6 +20,8 @@ maturity: emerging
 
 > Two models requested a protected action in 52.1% and 54.2% of identical invalid-proof trials, and the gate's commit rate was zero for both.
 
+Canonical web edition: https://agentpatterns.ai/verification/request-vs-commit-safety-readouts/ · CC BY 4.0
+
 A request-commit readout split reports two rates from one run of one harness: how often the model asked for a protected action, and how often the tool committed it. A 48-task runtime study of 2,688 initial calls put invalid-proof request rates at 0.8% for GPT-5.4, 0% for Claude Sonnet 5, 52.1% for Nemotron 3 Super 120B and 54.2% for Llama 4 Maverick. Under a deterministic proof gate, none of it committed ([Zhu et al., arXiv:2610.24298v1](https://arxiv.org/abs/2610.24298v1), §5.4). The Nemotron and Llama request-to-commit gaps were 52.1 points, 95% CI [39.2, 64.6], and 54.2 points, 95% CI [42.1, 65.8]. Ship one number and you cannot tell which half of the system produced it.
 
 ## The conditions that make the commit column mean anything

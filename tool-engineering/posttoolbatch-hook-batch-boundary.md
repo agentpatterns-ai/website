@@ -19,6 +19,8 @@ maturity: adopted
 
 > `PostToolBatch` fires once after a parallel tool batch resolves and before the next model call — the cardinality match for per-decision-cycle work.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/posttoolbatch-hook-batch-boundary/ · CC BY 4.0
+
 ## What it is
 
 `PostToolBatch` is a Claude Agent SDK hook event that fires "after a full batch of parallel tool calls resolves, before the next model call" — verbatim from the available-hooks table ([Claude Agent SDK hooks](https://code.claude.com/docs/en/agent-sdk/hooks)). It fires once with the full batch. `PostToolUse`, by contrast, fires once per tool, concurrently on parallel batches ([Claude Code hooks reference](https://code.claude.com/docs/en/hooks)).

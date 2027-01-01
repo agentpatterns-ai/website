@@ -18,6 +18,8 @@ maturity: emerging
 
 > An acceptance example settles an ambiguity only when the two readings disagree on it, and nothing in the usual practice checks that they do.
 
+Canonical web edition: https://agentpatterns.ai/verification/execution-confirmed-decision-pins/ · CC BY 4.0
+
 A decision pin is an acceptance example whose discriminating power has been confirmed by execution. Name the point the requirement leaves open, write two throwaway implementations differing only at that point, and keep a candidate input only if running both produces different results. You record the named point, that input, and the result you picked ([Mitsui, 2026](https://arxiv.org/abs/2610.03237v1)).
 
 Confirming the input earns its cost on two conditions: the decision will be checked or asked again, and its scope resists a clean one-sentence statement. Otherwise a prose rule stating that scope did as well.

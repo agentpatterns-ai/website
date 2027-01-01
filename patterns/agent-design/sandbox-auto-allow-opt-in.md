@@ -21,6 +21,8 @@ status: current
 
 > Since Claude Code 2.1.325, sandbox auto-allow is off by default, so sandboxed Bash commands follow the normal permission flow until you opt in.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/sandbox-auto-allow-opt-in/ · CC BY 4.0
+
 The 2.1.325 changelog entry (November 13, 2026) reads "Changed sandboxed Bash commands to follow the normal permission flow by default; set `sandbox.autoAllowBashIfSandboxed: true` to keep running them without prompts" ([changelog 2.1.325](https://code.claude.com/docs/en/changelog#2-1-325)). To run sandboxed commands without a prompt, you now set both `sandbox.enabled` and the auto-allow key ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed)).
 
 ## What changed

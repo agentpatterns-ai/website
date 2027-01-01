@@ -18,6 +18,8 @@ maturity: adopted
 
 > The evaluator-optimizer pattern loops a generator and an evaluator: the generator produces output, the evaluator critiques it, and feedback recycles until quality is met.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/evaluator-optimizer/ · CC BY 4.0
+
 Learn it hands-on with the [guided Evaluator-Optimizer lesson](https://learn.agentpatterns.ai/harness-engineering/evaluator-optimizer/), which includes quizzes.
 
 ## Structure

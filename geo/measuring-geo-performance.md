@@ -19,6 +19,8 @@ maturity: established
 
 > Measurement of GEO performance is fundamentally harder than measuring SEO. There are no fixed positions, no platform APIs, and no guaranteed consistency across sessions.
 
+Canonical web edition: https://agentpatterns.ai/geo/measuring-geo-performance/ · CC BY 4.0
+
 Learn this hands-on with the [Capstone: Measure and Decide lesson](https://learn.agentpatterns.ai/geo/capstone-measure-and-decide/), a guided lesson with quizzes.
 
 ## The core problem

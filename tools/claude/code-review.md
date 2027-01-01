@@ -14,6 +14,8 @@ status: current
 
 > Claude Code Review is a managed service that reviews GitHub pull requests with several agents and posts findings as inline comments.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/code-review/ · CC BY 4.0
+
 ## What it is
 
 [Code Review](https://code.claude.com/docs/en/code-review) is a first-party service for GitHub repositories. It is [generally available](https://code.claude.com/docs/en/claude-ship#who-can-use-claude-ship) on [Team and Enterprise plans](https://code.claude.com/docs/en/code-review#availability). It is not available to organizations with Zero Data Retention or the HIPAA configuration, and not yet to those using customer-managed encryption keys.

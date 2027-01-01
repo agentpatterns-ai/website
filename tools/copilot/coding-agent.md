@@ -17,6 +17,8 @@ status: current
 
 > Asynchronous agent that works via GitHub Actions to plan, implement, test, and open pull requests.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/coding-agent/ · CC BY 4.0
+
 ## How it works
 
 The [coding agent](https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent) is Copilot's asynchronous counterpart to agent mode. Assign it a GitHub issue, or prompt it through Copilot Chat. The agent then starts a temporary development environment powered by GitHub Actions. It explores the code, plans the work, writes changes, runs automated tests and linters, and opens a pull request.

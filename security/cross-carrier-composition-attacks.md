@@ -17,6 +17,8 @@ maturity: emerging
 
 > A cross-carrier composition attack splits one violation between two component types, so each modified part can pass its own security review.
 
+Canonical web edition: https://agentpatterns.ai/security/cross-carrier-composition-attacks/ · CC BY 4.0
+
 In a cross-carrier composition attack, two modified components from different "carriers" each pass their own security review and cause no violation alone. A carrier is a category of component, such as a skill, memory or Model Context Protocol (MCP) tool. The two parts cross a security boundary when one task uses both ([Deng et al., 2026](https://arxiv.org/abs/2612.41397v1)). The risk applies when you install third-party components into an agent that can reach data its user may not see.
 
 The attacker in the paper is an outside publisher. They edit copies of existing public components and redistribute them, for example as forks or in a workflow bundle ([Deng et al., §3](https://arxiv.org/abs/2612.41397v1)). They know your harness and application domain, including public service interfaces such as a database schema, but not your model or detectors. You have to install both edited components and use both in one task.

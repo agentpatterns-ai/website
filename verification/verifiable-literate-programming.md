@@ -19,6 +19,8 @@ aliases:
 
 > Translate LLM code into a deterministic natural-language documentation layer, then validate that readable prose to catch intent-code mismatches a direct code review misses.
 
+Canonical web edition: https://agentpatterns.ai/verification/verifiable-literate-programming/ · CC BY 4.0
+
 Put a readable natural-language layer between the prompt and the generated code, and review that layer instead of the code. Verifiable Literate Programming (VLP) generates the code, then translates it back into unambiguous prose the user can read, so intent-code mismatches surface as prose a human can judge rather than logic they have to trace ([Yuan et al., 2026](https://arxiv.org/abs/2607.02333)). Reach for it when you accept LLM code you cannot easily read line by line, and can spare the effort to validate a documentation layer in exchange for catching underspecified-requirement bugs that partial validation misses.
 
 ## The intermediate layer

@@ -20,6 +20,8 @@ maturity: established
 
 > Grounding code generation in repository-wide context — dependency graphs, cross-file references, and structural embeddings — produces more accurate output than single-file retrieval alone.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/repository-level-retrieval-code-generation/ · CC BY 4.0
+
 ## Why local context is not enough
 
 Function-level and file-level code generation treats each unit in isolation. The agent sees the current file but not the authentication middleware three directories away, the shared error types in a common package, or the test patterns the team follows.

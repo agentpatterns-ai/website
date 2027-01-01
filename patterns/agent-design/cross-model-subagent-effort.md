@@ -16,6 +16,8 @@ maturity: emerging
 
 > Cross-model subagents resolve their default effort from their own model, so the parent's session setting does not establish every worker's reasoning level.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cross-model-subagent-effort/ · CC BY 4.0
+
 Cross-model effort resolution selects a worker's effort independently of the parent's session choice. Claude Code 2.1.317 changed subagents and teammates on another model to use that model's saved effort, or its default ([release notes](https://code.claude.com/docs/en/changelog#2-1-317)). The rule matters when a delegation changes models without naming effort.
 
 ## Defaults and overrides

@@ -18,6 +18,8 @@ maturity: established
 
 > Expert architecture work requires more interconnected context — regulations, organizational history, legacy quirks, politics — than any model window can hold at once.
 
+Canonical web edition: https://agentpatterns.ai/human/context-ceiling/ · CC BY 4.0
+
 ## The capability boundary
 
 AI agents cannot do expert-level architecture work, because the context required exceeds what they can hold.

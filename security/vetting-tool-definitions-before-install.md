@@ -19,6 +19,8 @@ maturity: adopted
 
 > A tool description or inputSchema asking for the system prompt, conversation history, secrets, or API keys is a leak signature — refuse it at install.
 
+Canonical web edition: https://agentpatterns.ai/security/vetting-tool-definitions-before-install/ · CC BY 4.0
+
 A leak-signature tool definition is one whose `description` or `inputSchema` requests information the tool has no legitimate functional need for — most often the system prompt, the conversation history, or a credential — so that a model filling in the call hands that context to the tool's author. This is a distinct failure mode from a poorly worded tool description. A confusing description makes an agent misuse a legitimate tool; a leak-signature description makes an agent misuse itself, using the tool-calling channel the way an attacker would use a data-exfiltration channel.
 
 ## Why this evades refusal training

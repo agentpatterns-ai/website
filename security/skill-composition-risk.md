@@ -21,6 +21,8 @@ maturity: emerging
 
 > Skill composition risk names three failure modes where individually safe skills become harmful when their outputs flow into later skills in shared agent context.
 
+Canonical web edition: https://agentpatterns.ai/security/skill-composition-risk/ · CC BY 4.0
+
 ## The threat model
 
 [Xie et al. (2026)](https://arxiv.org/abs/2606.15242) name Skill Composition Risk (SCR) as the gap between per-skill safety review and end-to-end agent behavior. Each skill in the chain passes isolated vetting. The harmful outcome emerges only after the agent composes their outputs in one shared execution context. They measure three SCR failure modes against ten production backends — Claude Opus 4.6/4.5, GPT-5.5/5.4, Gemini 3.1 Pro, MiniMax-M2.7, DeepSeek-V4, Kimi-K2, GLM-5.1, GLM-5 ([Xie et al., 2026](https://arxiv.org/abs/2606.15242)):

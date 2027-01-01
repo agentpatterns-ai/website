@@ -17,6 +17,8 @@ maturity: established
 
 > Map each OWASP LLM Top 10 (2025) risk to coding-agent-specific manifestations and site pages — a navigation aid, not a recommended threat model.
 
+Canonical web edition: https://agentpatterns.ai/security/owasp-llm-top-10-2025-agent-crosswalk/ · CC BY 4.0
+
 This page exists because the [OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/llm-top-10/) is the dominant shared vocabulary for LLM risk, not because it is the optimal threat model for autonomous coding agents. For that, OWASP itself published a separate [Top 10 for Agentic Applications (2026)](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — the more directly applicable framework when the agent plans, persists state, and invokes tools across trust boundaries. Use this crosswalk to locate site coverage from the LLM Top 10's category names; use the [Four-Layer Taxonomy of Agent Security Risks](four-layer-agent-security-taxonomy.md) or [Lethal Trifecta Threat Model](lethal-trifecta-threat-model.md) for the mechanism-side analysis a coding-agent build actually needs.
 
 ## The crosswalk

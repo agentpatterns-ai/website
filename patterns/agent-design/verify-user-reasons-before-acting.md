@@ -20,6 +20,8 @@ status: current
 
 > In TPR-Bench, one sentence telling agents to check the user's reason lifted false-claim repair to 96–100% on clear replies and cut true-claim action 5–12 points.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/verify-user-reasons-before-acting/ · CC BY 4.0
+
 Third-position repair is what an agent does after it explains two options and the user picks one with a reason about the code. "In the third position, the agent should act if that reason is true, but if the reason is false, it should say what the user got wrong and ask before acting" ([Sun, 2026, arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). By default, the Codex CLI agents and DeepSeek Harness in that study acted on 96–100% of false claims ([arXiv:2612.01056v1](https://arxiv.org/abs/2612.01056v1)). With clear replies, one added sentence raised repair to 96–100% for all six systems tested, at a measured cost on true claims.
 
 ## The conditions the evidence covers

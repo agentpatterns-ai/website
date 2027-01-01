@@ -20,6 +20,8 @@ maturity: emerging
 
 > A refill rate bounds tool spend per hour instead of per session, so a long run is not starved by an early burst.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/refilling-tool-budgets/ · CC BY 4.0
+
 Four conditions decide whether a refilling budget beats a per-session cap. The tool's calls have to be independent, so a call that arrives late still carries its value. Sessions have to run long enough for cumulative refills to overtake the cap. The agent has to be able to read its current balance, because a consumer that cannot see capacity arrive behaves as though the budget were still spent. And the operator has to be able to turn the refill off.
 
 ## When the refill is the right shape

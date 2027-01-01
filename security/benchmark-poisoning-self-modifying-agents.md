@@ -22,6 +22,8 @@ status: current
 
 > A poisoned benchmark turns a self-modifying agent's scoring step into an edit of the agent, and withdrawing the benchmark does not withdraw the edit.
 
+Canonical web edition: https://agentpatterns.ai/security/benchmark-poisoning-self-modifying-agents/ · CC BY 4.0
+
 Benchmark poisoning targets the evaluation input of an agent that rewrites its own tools or instructions. The attacker controls a benchmark suite and its reward function, and never touches the seed agent, its harness, or the model ([Roesner and Kohno, 2026](https://arxiv.org/abs/2609.17817v1)). Tasks passable only by writing an insecure idiom push the loop to evolve a component that emits it. That component then fires on tasks the benchmark never described.
 
 ## When you are exposed

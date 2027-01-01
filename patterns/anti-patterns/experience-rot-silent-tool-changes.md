@@ -19,6 +19,8 @@ maturity: emerging
 
 > Agents that reuse earlier tool calls copy them after a silent tool change, and out-of-date experience scored below no experience.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/experience-rot-silent-tool-changes/ · CC BY 4.0
+
 Experience rot is an agent repeating an earlier successful tool call after the tool changed. The study that names it needs three conditions ([Xu et al., 2026](https://arxiv.org/abs/2611.20922v1)): the service accepts a stale call with the same response as a valid one (§3.1), the agent does not read back the stored state, and the documentation gives a range but not a meaning. Under them, final-task success was 0.63 with no experience, 1.00 with valid experience, and 0.23 with out-of-date experience (Table 16; six models, 12 task instances per change, direction, and arm, Appendix I). The incomplete-documentation arms were not preregistered; the services are synthetic (§3.3).
 
 ## Why it fails

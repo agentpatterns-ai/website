@@ -17,6 +17,8 @@ maturity: adopted
 
 > An agent loop earns its cost only when task cadence, automated verification, absorbable token budget, and real tooling all hold simultaneously.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/agent-loop-go-no-go-gate/ · CC BY 4.0
+
 ## The decision gate
 
 This is the upstream question to every loop-mechanics page on this site — [Loop Strategy Spectrum](loop-strategy-spectrum.md), [Ralph Wiggum Loop](ralph-wiggum-loop.md), [Goal-Driven Autonomous Loop](goal-driven-autonomous-loop.md), [Evaluator-Optimizer](../patterns/agent-design/evaluator-optimizer.md). Those answer how to build a loop. This answers whether you should.

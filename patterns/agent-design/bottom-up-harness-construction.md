@@ -20,6 +20,8 @@ maturity: emerging
 
 > Start a fixed self-hosted model on a near-empty harness and keep a component only when it beats a score margin and passes a justification check.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/bottom-up-harness-construction/ · CC BY 4.0
+
 Build the harness up from almost nothing when the model is fixed and self-hosted, a security review prices every tool and line of harness code, and you have an expert-labeled question set to score against. Two more conditions apply. The base model must already handle multi-step tool use, and a frontier supervisor must be allowed to read run traces (see [When this backfires](#when-this-backfires)). On a held-out investigative-analysis benchmark, the bottom-up harness reached an 83.8% pass rate at about 3k lines of code. A bare Claude Code SDK on the same model scored 85.0% ([arXiv:2611.03434v1](https://arxiv.org/abs/2611.03434v1)). The win is size at near parity, not accuracy.
 
 ## The conditions

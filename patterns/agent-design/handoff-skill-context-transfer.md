@@ -20,6 +20,8 @@ maturity: adopted
 
 > A model-invocable skill that compacts the current session into a temp-file handoff document a fresh agent picks up at an explicit transfer point.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/handoff-skill-context-transfer/ · CC BY 4.0
+
 ## What the skill does
 
 The handoff skill is user-triggered and model-dispatched. You ask the agent to "hand off this work" and the model invokes the skill. The body directs it to compact the conversation into a temp file (`mktemp -t handoff-XXXXXX.md` in Matt Pocock's reference implementation), name the skills the next session should pre-load, and — critically — not re-state content already captured in PRDs, plans, ADRs, issues, or commits. Those are referenced by path or URL ([SKILL.md, mattpocock/skills](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md)).

@@ -17,6 +17,8 @@ maturity: adopted
 
 > A carousel control reviews multiple pending tool calls in one navigable surface instead of scattered modals — useful only for the residual approvals that allowlists and sandboxes cannot absorb.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/tool-confirmation-carousel/ · CC BY 4.0
+
 ## The residual-prompt problem
 
 Allowlists and sandboxes remove most permission prompts. Anthropic reports an [84% reduction](https://www.anthropic.com/engineering/claude-code-sandboxing) in Claude Code from pre-authorizing read-only and locally scoped operations (see [Safe Command Allowlisting](../../security/safe-command-allowlisting.md)). The residue — destructive writes, unknown commands, network calls — must stay per-call because each decision depends on context the allowlist cannot encode.

@@ -19,6 +19,8 @@ maturity: established
 
 > One concept per page makes documentation chunk cleanly, raising retrieval accuracy for AI answer engines.
 
+Canonical web edition: https://agentpatterns.ai/geo/atomic-pages-and-chunking/ · CC BY 4.0
+
 Related lesson: [Answer-First, Atomic Pages](https://learn.agentpatterns.ai/geo/answer-first-atomic-pages/) covers this concept in a hands-on lesson with quizzes.
 
 An AI answer engine retrieves the most relevant passage from a chunked and embedded index, not the full page. How you structure content decides which passages surface and whether they carry enough context to be cited accurately.

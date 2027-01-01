@@ -17,6 +17,8 @@ status: current
 
 > Written priority rules tell coding agents when a new convention takes precedence over existing code during a migration.
 
+Canonical web edition: https://agentpatterns.ai/instructions/written-priority-rules-for-migrations/ · CC BY 4.0
+
 A written priority rule names the target implementation and states that it overrides conflicting repository precedent. Use it when new code must follow a convention that existing handlers still contradict. Zhu et al. (2026) study this migration condition in [Precedent or Intent?, sections 3.4 and 4.5](https://arxiv.org/abs/2610.38244v1).
 
 ## What the experiment measures

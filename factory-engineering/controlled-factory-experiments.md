@@ -14,6 +14,8 @@ maturity: emerging
 
 > Factory experiments support promotion decisions when representative tasks, complete outcome records, and production checks bound what replay results can establish.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/controlled-factory-experiments/ · CC BY 4.0
+
 A controlled factory experiment compares a candidate configuration with a recorded baseline before wider use. Replay supports conclusions about the tested tasks. Production claims need representative exposure and a suitable comparison design. [Warp's benchmarks](https://docs.warp.dev/factories/benchmarks/) document replay and follow-up; [Google's canary guidance](https://sre.google/workbook/canarying-releases/) explains exposure and attribution limits.
 
 ## Record the decision before running trials

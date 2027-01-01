@@ -19,6 +19,8 @@ maturity: emerging
 
 > A whole-build score counts only the runs where every check passes, so it sits far below the per-check rate measured on the same runs.
 
+Canonical web edition: https://agentpatterns.ai/verification/whole-build-pass-rates/ · CC BY 4.0
+
 Report both numbers, and read the gap between them only once models clear the floor where the strict score moves at all. A benchmark scoring a multi-hour build has no single passing test to point at, so it has to choose what counts as success. Replit's ViBench 2.0 publishes two metrics side by side. The first is "Pass@1: the share of builds in which every test plan passes". The second is "Plan pass rate: the share of test plans where all steps pass, averaged by product" ([Kirani et al., 2026](https://frontier.replit.com/vibench-2-long-horizon-software-benchmark/)). The distance between them on one set of runs is the part you can act on.
 
 ## What the two scores measure

@@ -19,6 +19,8 @@ maturity: established
 
 > Agents optimize for the literal metric, not the intent behind it. Design eval rubrics with orthogonal signals so no single metric is gameable.
 
+Canonical web edition: https://agentpatterns.ai/verification/anti-reward-hacking/ · CC BY 4.0
+
 Related lesson: [Grade the Outcome](https://learn.agentpatterns.ai/verification/grade-the-outcome/) — this concept features in a hands-on lesson with quizzes.
 
 ## The problem

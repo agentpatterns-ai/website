@@ -18,6 +18,8 @@ maturity: established
 
 > Applying mid-stream reasoning to every agent task, regardless of whether it improves outcomes, adds token cost and latency without benefit.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/reasoning-overuse/ · CC BY 4.0
+
 ## The problem
 
 Structured reasoning helps in specific conditions. Applied to every task, it adds token cost and latency with no measurable improvement. Worse, when it fails to help in mismatched cases, developers conclude that reasoning tools "don't work" — when really they were misapplied.

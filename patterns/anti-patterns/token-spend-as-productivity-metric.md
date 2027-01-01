@@ -20,6 +20,8 @@ maturity: emerging
 
 > In a JetBrains study, token spend tracked agent use: at similar commit counts, the 90th-percentile week used 39 to 240 times the 10th's tokens.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/token-spend-as-productivity-metric/ · CC BY 4.0
+
 The anti-pattern is reading an engineer's token spend as output or efficiency. A panel study of 404 JetBrains engineers names the forms it takes: usage leaderboards, minimum spending targets, and token cost per merged pull request reported as return on investment. The same study found that spend tracks output weakly. Its authors recommend "using token spend at most for resource accounting, and evaluating agent-assisted work with evidence about tasks and outcomes" ([Agarwal et al., arXiv:2611.13396v1](https://arxiv.org/abs/2611.13396v1)).
 
 ## What the panel measured

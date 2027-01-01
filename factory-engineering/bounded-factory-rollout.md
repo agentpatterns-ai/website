@@ -13,6 +13,8 @@ maturity: emerging
 
 > A bounded factory rollout starts with recurring work, a willing output owner, and explicit limits on volume, spending, and review load.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/bounded-factory-rollout/ · CC BY 4.0
+
 A bounded factory rollout is an incremental trial for repeatable work with an identified consumer and capacity to check outputs. Use it when an owner can pause intake. Warp recommends narrow workloads and clear output owners; Vercel reports an incremental rollout for its AI SDK. These accounts establish no causal productivity gains. [Warp's rollout advice](https://www.warp.dev/blog/rolling-out-software-factories), [Vercel's rollout account](https://vercel.com/blog/building-a-software-factory-for-ai-sdk).
 
 ## Define the pilot contract

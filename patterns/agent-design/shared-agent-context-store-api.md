@@ -14,6 +14,8 @@ maturity: adopted
 
 > Use an API-backed shared context store only when the writer is a system, ingestion is controlled, and the team accepts retrieval-time selection over deterministic reads.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/shared-agent-context-store-api/ · CC BY 4.0
+
 A shared agent context store API is a programmatic CRUD interface over a team-scoped, retrieval-grounded knowledge bundle that agents and humans both read from. The first shipped instance is the [Copilot Spaces REST API, GA on 2026-05-18](https://github.blog/changelog/2026-05-18-copilot-spaces-api-now-generally-available/) — it exposes the same Spaces a human curates in the GitHub UI ([reference](https://docs.github.com/en/rest/copilot-spaces/copilot-spaces)) so CI jobs, sub-agents, and orchestrators can create, update, and attach resources at runtime. The pattern generalizes to any tool shipping an API alongside a curated context surface.
 
 ## When to apply

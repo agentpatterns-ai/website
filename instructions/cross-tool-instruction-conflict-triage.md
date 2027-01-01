@@ -17,6 +17,8 @@ maturity: emerging
 
 > About one in five sampled repositories with instruction files for several coding tools hold a cross-tool conflict, and tested lightweight screeners caught almost none.
 
+Canonical web edition: https://agentpatterns.ai/instructions/cross-tool-instruction-conflict-triage/ · CC BY 4.0
+
 A cross-tool instruction conflict is a pair of rules, in the instruction files of two coding tools, that one agent cannot follow at once. One single-author preprint puts the rate at 20.83% of eligible public GitHub repositories, those with English instruction files for at least two tools ([Context Clash, arXiv:2612.00485v1](https://arxiv.org/abs/2612.00485v1)). The three lightweight screeners it tested each found at most one of 23 held-out conflicts. Route instruction changes to a human reviewer, and do not let a screener block a merge.
 
 ## What counts as a conflict

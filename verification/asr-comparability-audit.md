@@ -21,6 +21,8 @@ maturity: emerging
 
 > An attack success rate is set by six choices the paper usually leaves out, and four of them can reverse a ranking.
 
+Canonical web edition: https://agentpatterns.ai/verification/asr-comparability-audit/ · CC BY 4.0
+
 Before you carry an attack success rate from one paper into a comparison with another, recover the six measurement choices that produced it. Pathade et al. argue that ASR "is not a single quantity but a family of metrics parameterized by six design choices", and their meta-analysis of 259 agentic-security papers found that most papers state few of them ([arXiv:2609.25173v1](https://arxiv.org/abs/2609.25173v1)). Two numbers set by different choices are two different quantities. Subtract them and you get a gap that describes the measurement rather than the defense.
 
 ## The condition this applies under

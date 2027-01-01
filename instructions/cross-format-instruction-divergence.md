@@ -17,6 +17,8 @@ maturity: emerging
 
 > In a 1,000-repository study, 16.1% of sampled same-topic section pairs across coexisting agent instruction files gave divergent guidance, and none contradicted outright.
 
+Canonical web edition: https://agentpatterns.ai/instructions/cross-format-instruction-divergence/ · CC BY 4.0
+
 When one repository keeps both an `AGENTS.md` and a `CLAUDE.md`, or adds Copilot or Cursor rules beside them, the copies of a rule can drift apart. Consolidate to one file where every tool you use can read it. Where two files must stay, compare their sections paired by topic, not by heading, and only where both sections apply to the same scope.
 
 ## What the study measured

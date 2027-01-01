@@ -15,6 +15,8 @@ maturity: established
 
 > Reframe AI-generated slop as a process gap — a per-PR agent gate enforcing version-controlled standards, sized to agent throughput.
 
+Canonical web edition: https://agentpatterns.ai/workflows/slop-as-process-problem/ · CC BY 4.0
+
 ## The framing shift
 
 AI-generated slop is a process gap, not a discipline failure. The agent ships low-quality code because nothing in the pipeline catches it before merge, not because the human approving the PR was careless. Continue's Patrick Erichsen argues this is the same misdiagnosis teams made before CI/CD existed: blame the developer for the broken build, when the actual fix is to remove "did this break?" from individual carefulness and place it inside an automated pipeline ([Erichsen, Continue, 2026-02-27](https://blog.continue.dev/ai-slop-team-sport)).

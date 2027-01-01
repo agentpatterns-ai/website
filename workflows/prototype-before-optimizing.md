@@ -21,6 +21,8 @@ maturity: adopted
 
 > Prototype with generous budgets to establish a quality baseline before applying optimization pressure — otherwise compression hides regressions and locks in suboptimal architectures.
 
+Canonical web edition: https://agentpatterns.ai/workflows/prototype-before-optimizing/ · CC BY 4.0
+
 Related lesson: [Monolith to Sub-Agents](https://learn.agentpatterns.ai/workflows/monolith-to-subagents/) — this concept features in a hands-on lesson with quizzes.
 
 ## The problem with early optimization

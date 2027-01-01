@@ -16,6 +16,8 @@ maturity: established
 
 > Framework-first agent development reaches for LangChain or CrewAI before the raw LLM API, adding abstraction layers that obscure failures and lock in architecture early.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/framework-first/ · CC BY 4.0
+
 ## The problem
 
 Frameworks reduce boilerplate. They also hide the mechanics that matter when things go wrong, a cost related to [abstraction bloat](abstraction-bloat.md). When an agent misbehaves in a framework-built system, the failure source is unclear: prompt formatting, the memory layer, tool routing, or error handling may each be at fault. The cause is hidden intermediate state. Each layer transforms inputs and outputs without showing them, so one misbehavior makes you traverse every layer to find the source. An empirical study of agent developer practices across ten frameworks found that developers must navigate multiple abstraction layers, and that frameworks like LangChain take significant expertise to debug ([Wang et al., 2025](https://arxiv.org/abs/2512.01939)). To debug, you must understand the full abstraction stack, not just the code you wrote.

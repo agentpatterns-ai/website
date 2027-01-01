@@ -16,6 +16,8 @@ maturity: adopted
 
 > An L2 repo lets agents self-correct after errors. An L3 repo prevents whole categories of error first — mechanical enforcement before the agent acts.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/brownfield-to-agent-first/level-2-to-3/ · CC BY 4.0
+
 ---
 
 ## What L2 looks like

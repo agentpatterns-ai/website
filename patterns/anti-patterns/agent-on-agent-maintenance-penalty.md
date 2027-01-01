@@ -18,6 +18,8 @@ maturity: emerging
 
 > An agent extending agent-written code resolves fewer tasks than one extending human code, and the inherited code's maintainability metrics do not predict the penalty.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/agent-on-agent-maintenance-penalty/ · CC BY 4.0
+
 Across four frontier agents and four benchmarks, downstream resolve rate fell by "up to 13.1%" when the inherited patch came from an agent, not a human ([Patel et al., 2026](https://arxiv.org/abs/2606.21804v2)). An agent did the follow-on work throughout. When people evolved AI-co-developed code, a 151-participant experiment "revealed no significant differences in subsequent evolution with respect to completion time or code quality" ([Borg et al., 2026](https://arxiv.org/abs/2507.00788v3)).
 
 ## How big the effect is

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Feed each newly discovered prompt injection class straight from red teaming into adversarial fine-tuning, shipping a hardened agent checkpoint before the attack spreads.
 
+Canonical web edition: https://agentpatterns.ai/security/close-attack-to-fix-loop/ · CC BY 4.0
+
 ## Why prompt injection resilience degrades
 
 Prompt injection resilience is not a fixed property. As attackers or your own [automated red teamers](rl-automated-red-teamers.md) find new attack strategies, defenses that worked yesterday stop working. System-level mitigations such as confirmation gates, narrow permissions, and filtered inputs cover known attack patterns. They do not adapt as attack strategies change.

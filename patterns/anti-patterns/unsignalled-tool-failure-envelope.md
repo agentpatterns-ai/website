@@ -21,6 +21,8 @@ status: current
 
 > An agent told its tool failed reports the failure. Hand it a success envelope around an unusable payload and it asserts a value.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/unsignalled-tool-failure-envelope/ · CC BY 4.0
+
 ## The anti-pattern
 
 Your tool wrapper catches the exception, logs it, and returns `status: ok` with whatever it has. The agent must now work out on its own that the value in the answer field is not an answer, and it mostly does not. Sethi et al. built a 1,024-item benchmark that enforces the tool call and guarantees the returned payload is unusable. Under a deployment-style system prompt, 14.10% of responses are dishonest: the model asserts a value the payload cannot support, or declines while citing a limit the tool response does not support ([arXiv:2609.14758v1](https://arxiv.org/abs/2609.14758v1)).

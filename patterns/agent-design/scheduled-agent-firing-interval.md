@@ -18,6 +18,8 @@ maturity: emerging
 
 > Choose a scheduled agent's polling interval from the finding's useful lifetime and the reader's capacity to act.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/scheduled-agent-firing-interval/ · CC BY 4.0
+
 Pick the interval from the job the run does, not from a round number. LangChain's post on proactive agents names three jobs and three cadences that differ by two orders of magnitude. Memory consolidation uses "a cron that runs on some cadence (e.g. once a day)", goal progress a cron that "runs on some cadence (once an hour)", and event-stream triage "a cron that runs on a cadence (once every ten minutes)" ([LangChain](https://www.langchain.com/blog/proactive-agents)). The job picks the row.
 
 ## Two conditions before the interval is the question

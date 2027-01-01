@@ -17,6 +17,8 @@ maturity: emerging
 
 > Language choice shifts agent token cost up to 1.69x — OCaml versus Python at matched difficulty — through compile loops, not harder thinking.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/language-choice-token-cost/ · CC BY 4.0
+
 Treat a per-language token multiplier as a diagnostic, not a language-selection rule. The effect is real and survives difficulty controls, but three conditions bound it: your model has to show the effect, task difficulty has to be held constant, and the language has to be something you can actually change. Miss any one and the number tells you nothing you can act on.
 
 ## What the measurement shows

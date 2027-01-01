@@ -17,6 +17,8 @@ maturity: established
 
 > Inject credentials as environment variables or wrapper scripts so agents can do authenticated work without secrets appearing in context, prompts, or generated code.
 
+Canonical web edition: https://agentpatterns.ai/security/secrets-management-for-agents/ · CC BY 4.0
+
 Learn it hands-on with [Keep the Keys Out](https://learn.agentpatterns.ai/security/keep-the-keys-out/), a guided lesson with quizzes.
 
 !!! note "Also known as"

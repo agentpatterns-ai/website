@@ -19,6 +19,8 @@ maturity: emerging
 
 > A subagent's result is text the parent did not write, so the harness delivers it under a marker naming it as delegate output.
 
+Canonical web edition: https://agentpatterns.ai/security/subagent-return-framing/ · CC BY 4.0
+
 Frame the return, and keep restricting what the delegate can reach. Framing is one layer of several. Lee and Tiwari measured a provenance marker on agent-to-agent messages and found that alone it "reduces the attack success rate by only 5%"; their usable results came from pairing it with a second defense ([arXiv:2410.07283v1](https://arxiv.org/abs/2410.07283v1)).
 
 ## The return path is a trust boundary

@@ -19,6 +19,8 @@ status: current
 
 > Sharding divides test work and multiplies per-job setup, so fixed CI overhead decides how far parallelism pays. Cut it first.
 
+Canonical web edition: https://agentpatterns.ai/workflows/ci-setup-overhead-before-sharding/ · CC BY 4.0
+
 Every job pays a fixed cost before it runs a single test: booting a runner, checking out the repository, installing dependencies, provisioning a database. Sharding divides the test work across more jobs and pays that fixed cost once per job, so overhead sets a ceiling on parallelism that arrives well before the runners run out.
 
 ## The CI capacity problem

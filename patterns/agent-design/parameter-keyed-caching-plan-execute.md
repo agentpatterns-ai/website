@@ -21,6 +21,8 @@ maturity: emerging
 
 > Three separate plan-execute optimizations: a proposed parameter-keyed cache for parameter-varying queries, disk-backed tool discovery for pipelines that rediscover MCP servers on every query, and parallel execution of independent steps.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/parameter-keyed-caching-plan-execute/ · CC BY 4.0
+
 ## When this pattern earns its complexity
 
 Parameter-keyed caching, disk-backed tool discovery, and dependency-aware parallelism target a narrow workload profile. Apply each only when its condition holds. These conditions, and the backfire cases and alternatives below, are this page's judgment. The paper does not test them as adoption rules.

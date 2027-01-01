@@ -18,6 +18,8 @@ maturity: established
 
 > Tool design is an interface discipline: the same affordances, constraints, feedback, and error prevention that make human UIs usable make agent tools effective.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/agent-computer-interface/ · CC BY 4.0
+
 Related lesson: [What Makes a Tool Agent-Friendly](https://learn.agentpatterns.ai/tool-engineering/agent-friendly-tools/) — this concept features in a hands-on lesson with quizzes.
 
 ## From HCI to ACI

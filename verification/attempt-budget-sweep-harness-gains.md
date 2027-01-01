@@ -20,6 +20,8 @@ maturity: emerging
 
 > A harness change scored at one attempt budget can reverse at another, so sweep the budgets your deployment uses.
 
+Canonical web edition: https://agentpatterns.ai/verification/attempt-budget-sweep-harness-gains/ · CC BY 4.0
+
 An attempt-budget sweep scores one harness change at several values of *k* instead of at pass@1 alone. Run the old and the changed harness *n* times over the same tasks, then read pass@*k* across the range.
 
 The two curves can swap places partway along it. On LawBench an optimized GPT-OSS-20B harness led the GPT-OSS-120B baseline by 16.05 pp at pass@1, trailed it by 4.00 pp at pass@64, and gave up its advantage at *k*=11 ([Kim et al., arXiv:2610.27889v1](https://arxiv.org/abs/2610.27889v1)).

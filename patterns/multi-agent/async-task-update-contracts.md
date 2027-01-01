@@ -13,6 +13,8 @@ maturity: emerging
 
 > Give every background task an explicit update, cancellation, and approval contract before accepting its result.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/async-task-update-contracts/ · CC BY 4.0
+
 LangChain's [async-agent design discussion](https://www.langchain.com/blog/agents-are-going-async) describes work that continues while the user is elsewhere. This changes the handoff problem: the application must deliver later results and requests for input. A task identifier alone does not tell a reviewer which instructions produced an artifact.
 
 ## Distinguish a task from its runs

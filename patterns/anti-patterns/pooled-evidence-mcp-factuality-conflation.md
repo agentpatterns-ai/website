@@ -20,6 +20,8 @@ maturity: emerging
 
 > When an MCP agent draws on multiple sources, a pooled-evidence factuality verifier passes claims supported *somewhere* but attributed to the *wrong* source.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/pooled-evidence-mcp-factuality-conflation/ · CC BY 4.0
+
 ## When this matters most
 
 The failure mode only appears under three conditions at once ([Alvarez et al., 2026 — arxiv:2606.18037](https://arxiv.org/abs/2606.18037)):

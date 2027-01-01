@@ -19,6 +19,8 @@ status: current
 
 > Agentic skill decay removes the unprompted use of a capability at the moment it used to fire, while the underlying knowledge stays.
 
+Canonical web edition: https://agentpatterns.ai/human/agentic-skill-decay/ · CC BY 4.0
+
 Two conditions must hold together before a capability decays. The agent absorbs a sub-task you used to do by hand, and it succeeds there quietly. Miss either condition and the skill stays exercised. Bappy et al. observed 15 professional engineers and found that AI assistants "reorganize rather than eliminate security thinking, shifting it from the act of writing code to the act of reviewing it" ([arxiv 2605.23130v2](https://arxiv.org/abs/2605.23130v2)). None of their observed coding sessions put security requirements in the initial prompt, "even when they possessed the relevant knowledge." The knowledge was intact. Its trigger had moved.
 
 ## The mistake is the reflection trigger

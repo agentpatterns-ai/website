@@ -18,6 +18,8 @@ maturity: adopted
 
 > Google ADK implements the Agent Skills standard through the `SkillToolset` class, loading `SKILL.md` directories via three auto-generated tools mapped to the L1/L2/L3 progressive disclosure levels.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/adk-skills/ · CC BY 4.0
+
 !!! note "Also known as"
     ADK SkillToolset, Google ADK agent skills. For the portable format, see [Agent Skills Standard](../standards/agent-skills-standard.md); for authoring rules, see [Skill Authoring Patterns](skill-authoring-patterns.md).
 

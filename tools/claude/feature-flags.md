@@ -18,6 +18,8 @@ status: current
 
 > Claude Code exposes environment variables that control model selection, context handling, tool concurrency, and observability — each prefixed with a naming convention (`ENABLE_*`, `DISABLE_*`, `CLAUDE_CODE_*`) that signals its stability and risk profile.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/feature-flags/ · CC BY 4.0
+
 ## The three-tier naming convention
 
 Claude Code uses a naming pattern that signals each variable's risk profile ([settings docs](https://code.claude.com/docs/en/settings)):

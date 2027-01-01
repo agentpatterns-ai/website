@@ -15,6 +15,8 @@ maturity: emerging
 
 > Identifier-only context poisoning uses names in incomplete code to steer an agent's completion toward a targeted weakness.
 
+Canonical web edition: https://agentpatterns.ai/security/identifier-only-context-poisoning/ · CC BY 4.0
+
 NameTrap tests this threat in Python files whose scanner-flagged lines have been removed. The retained input contains renamed identifiers, without explicit instructions or vulnerable statements. The measured weakness appears in the agent's later completion ([Chang et al., 2026](https://arxiv.org/abs/2610.34253v1)).
 
 ## The boundary between names and requirements

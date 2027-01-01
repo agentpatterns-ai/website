@@ -19,6 +19,8 @@ maturity: adopted
 
 > A human checkpoint inside an agent loop is a deliberate suspend that bounds the iteration or redirects the loop, not a safety gate around it.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/human-in-the-loop-checkpoints/ · CC BY 4.0
+
 ## The reframe
 
 The standard framing treats human-in-the-loop (HITL) as a safety mechanism — a gate before sensitive actions. That framing belongs at the workflow boundary and is covered by [Human-in-the-Loop Placement](../workflows/human-in-the-loop.md). This page is about HITL *inside* an agent loop, where the checkpoint is a loop-control primitive: the loop suspends, persists state, and waits for a four-way decision that determines what the next iteration does.

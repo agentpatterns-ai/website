@@ -18,6 +18,8 @@ maturity: emerging
 
 > A skill pack gives a team one addressable, updatable bundle; pinning, review, and a size limit are what make it safe to standardize on.
 
+Canonical web edition: https://agentpatterns.ai/instructions/skill-pack-registry-distribution/ · CC BY 4.0
+
 A skill pack is a named bundle of agent skills published to a registry, installed by one command and refreshed by another. Vercel shipped packs to the `skills.sh` registry on 4 August 2026: a pack holds public or private skills, gets its own registry URL, installs with `npx skills add https://skills.sh/p/<pack-id>`, and can be shared "with anyone, or with your Vercel organization to standardize the skills used across your team's projects" ([Vercel changelog](https://vercel.com/changelog/skill-packs-are-now-available)). That turns a team's skill set into an addressable artifact. It does not make that artifact a dependency you can pin, reproduce, or review.
 
 ## When this applies

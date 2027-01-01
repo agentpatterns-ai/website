@@ -13,6 +13,8 @@ status: current
 
 > Tool-specific reference for GitHub Copilot's agentic features.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/ · CC BY 4.0
+
 ## Pages
 
 - [Agent Mission Control](agent-mission-control.md) — Centralized dashboard for assigning, steering, and tracking coding agent tasks across repositories

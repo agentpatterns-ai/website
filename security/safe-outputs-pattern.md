@@ -18,6 +18,8 @@ maturity: established
 
 > The safe outputs pattern gives agents read-only access by default and gates every write behind explicit per-type authorization, bounding the blast radius.
 
+Canonical web edition: https://agentpatterns.ai/security/safe-outputs-pattern/ · CC BY 4.0
+
 Related lesson: [Capstone — Symptom to Mitigation](https://learn.agentpatterns.ai/security/the-capstone/) covers this concept in a hands-on lesson with quizzes.
 
 ## The principle

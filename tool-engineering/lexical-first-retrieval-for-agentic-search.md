@@ -21,6 +21,8 @@ maturity: emerging
 
 > A tuned BM25 index plus a frontier agent loop with deep retrieval can match dense retrieval on deep-research benchmarks — when the loop filters noise.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/lexical-first-retrieval-for-agentic-search/ · CC BY 4.0
+
 ## The default worth questioning
 
 The reflex choice for retrieval-augmented agents is a dense vector index plus optional reranker. The reasoning was sound when LLMs were weaker: ranking precision had to come from the retriever, because the generator could not discard irrelevant context. Frontier agents in a search loop change that contract. They reformulate queries, read documents in context, and discard non-evidence themselves ([Hsu, Yang, Lin, 2026](https://arxiv.org/abs/2605.10848)).

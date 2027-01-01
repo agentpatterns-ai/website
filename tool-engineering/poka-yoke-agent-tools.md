@@ -18,6 +18,8 @@ maturity: adopted
 
 > Redesign agent tool interfaces so the wrong call cannot compile — prevention over documentation.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/poka-yoke-agent-tools/ · CC BY 4.0
+
 Learn it hands-on: [Idempotent, Safe-to-Retry Tools](https://learn.agentpatterns.ai/tool-engineering/idempotent-tools/) — guided lesson with quizzes.
 
 !!! info "Also known as"

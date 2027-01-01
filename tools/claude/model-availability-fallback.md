@@ -14,6 +14,8 @@ status: current
 
 > When your cloud account can't use the planned model, Claude Code can answer on another one instead of failing the request.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/model-availability-fallback/ · CC BY 4.0
+
 Model availability fallback is Claude Code running a session on a model other than the one it planned, because the provider doesn't offer that model to your account. The troubleshooting page says "Claude Code doesn't silently change model versions" ([error reference](https://code.claude.com/docs/en/errors.md#responses-seem-lower-quality-than-usual)). The provider pages describe the notice or message for the startup and mid-session cases, cited in the table below. A notice does not stop an unattended run. An eval or a cost report can then name a model the session did not use.
 
 ## Where it happens

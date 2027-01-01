@@ -19,6 +19,8 @@ maturity: established
 
 > SKILL.md frontmatter controls how a skill is discovered, invoked, and executed — each field governs one aspect of that lifecycle: invocation control, subagent delegation, tool restriction, lifecycle hooks, and argument handling.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-frontmatter-reference/ · CC BY 4.0
+
 Related lesson: [Skills as a Tool-Engineering Surface](https://learn.agentpatterns.ai/tool-engineering/skills-as-a-tool-surface/) — this concept features in a hands-on lesson with quizzes.
 
 !!! note "Also known as"

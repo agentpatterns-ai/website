@@ -19,6 +19,8 @@ status: current
 
 > Persistent memory that Copilot builds as you work, shared across surfaces with citation checks and a 90-day default expiry without reinforcement.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-memory/ · CC BY 4.0
+
 ## How Copilot Memory works
 
 Copilot Memory captures knowledge from agent interactions without manual curation. Agents identify patterns worth remembering and store them as structured entries ([GitHub engineering blog](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)).

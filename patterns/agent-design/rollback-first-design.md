@@ -17,6 +17,8 @@ maturity: established
 
 > Before choosing how an agent performs an action, choose how you will undo it — if recovery costs more than one command, reconsider the approach.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/rollback-first-design/ · CC BY 4.0
+
 Learn it hands-on with the [Reversibility and Idempotency guided lesson](https://learn.agentpatterns.ai/harness-engineering/reversibility-and-idempotency/), which includes quizzes.
 
 ## The premise

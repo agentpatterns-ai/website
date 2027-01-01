@@ -17,6 +17,8 @@ maturity: emerging
 
 > A proprioceptive dashboard shows an agent the size, age, and usage of each context block, so it self-manages memory instead of compressing blindly.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/proprioceptive-context-dashboard/ · CC BY 4.0
+
 A proprioceptive context dashboard is a runtime surface that reports, to the agent itself, the state of its own working memory: how many tokens each block holds, how many turns ago it was created, how often it has been read, and how much budget remains. The agent uses those signals to decide what to keep, archive, or recover — instead of handing context management to a hidden layer that summarizes or truncates on its behalf. The idea comes from [Xu, Li, and Zhang (2026)](https://arxiv.org/abs/2606.30005), who argue that frontier models are "proprioceptively blind" to their own context and that competent management is latent in the model, waiting on the right interface rather than a new learned policy.
 
 ## The blindness the dashboard fixes

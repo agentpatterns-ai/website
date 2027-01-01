@@ -16,6 +16,8 @@ maturity: emerging
 
 > Folding usage examples into a tool index can push tools without shared usage out of the retrieved candidates.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/pooled-tool-usage-retrieval/ · CC BY 4.0
+
 Folding adds past requests as extra searchable entries for their tools, alongside documentation. The best entry sets the score. Tools with usage gain extra chances to match a request, while tools without usage must compete through their documentation alone ([Chakraborty, v2, Setup](https://arxiv.org/html/2610.30867v2#Sx2)).
 
 ## Where retrieval drops

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Publish task-to-model selection guidelines, bound spend with administrative quotas per department and person, and leave the per-task choice with each engineer.
 
+Canonical web edition: https://agentpatterns.ai/human/model-selection-guidelines-with-budget-quotas/ · CC BY 4.0
+
 Reach for this when your constraint is budget predictability and adoption rather than per-task optimality. It needs no routing code, so a team whose only instrumentation is a billing console can run it. It bounds what you spend; it tells you nothing about cost per completed task, because nothing in the arrangement measures that.
 
 ## How the guideline and the quota divide the work

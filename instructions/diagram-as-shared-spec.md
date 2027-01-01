@@ -19,6 +19,8 @@ maturity: emerging
 
 > Keep one diagram source that the human reads as a picture and the agent reads as its spec. It buys sync, not quality.
 
+Canonical web edition: https://agentpatterns.ai/instructions/diagram-as-shared-spec/ · CC BY 4.0
+
 A Mermaid block is text. The renderer draws it and the model reads the same bytes, so the picture in the README and the structure the agent works from cannot drift apart. There is no export step and no second copy to update. That property is the reason to do this, and the only one the evidence supports. In a controlled experiment of 90 multi-turn agent trials across six models, format moved overall quality by 0.17 points on Sonnet 4.6, and the diagram format spent 2.4 times the tokens of prose ([arXiv:2608.21747v1](https://arxiv.org/abs/2608.21747v1)).
 
 ## Put structure in the diagram, rules where a checker can see them

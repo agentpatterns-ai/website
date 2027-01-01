@@ -16,6 +16,8 @@ maturity: established
 
 > Distribute accuracy verification across every agent in a pipeline so no single agent is the sole gatekeeper.
 
+Canonical web edition: https://agentpatterns.ai/verification/layered-accuracy-defense/ · CC BY 4.0
+
 Related lesson: [Chain-of-Verification](https://learn.agentpatterns.ai/verification/chain-of-verification/) covers this concept in a hands-on lesson with quizzes.
 
 ## The pattern

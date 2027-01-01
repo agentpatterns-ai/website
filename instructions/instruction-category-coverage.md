@@ -19,6 +19,8 @@ maturity: emerging
 
 > Instruction-category count did not determine generation cost and did not necessarily improve the correctness of generated code.
 
+Canonical web edition: https://agentpatterns.ai/instructions/instruction-category-coverage/ · CC BY 4.0
+
 Stop budgeting an agent file by how many kinds of instruction it covers. Across 310 generated variants, category count did not determine token usage and did not necessarily improve correctness. Its per-category rankings come from one reconstruction per condition and do not establish which category to remove.
 
 ## The conditions this holds under

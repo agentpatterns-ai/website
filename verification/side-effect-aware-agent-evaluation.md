@@ -22,6 +22,8 @@ maturity: emerging
 
 > Side-effect-aware evaluation scores each run twice, once for task completion and once for writes outside the task's authorization set.
 
+Canonical web edition: https://agentpatterns.ai/verification/side-effect-aware-agent-evaluation/ · CC BY 4.0
+
 A side-effect-aware eval declares, per task, which state changes the user authorized. It then checks the agent's trace for any successful write outside that set, and reports that count beside the goal result. Huang and colleagues call such a write collateral damage (CD). They measure it on SABench, a benchmark of 201 email, calendar, and ticket tasks ([Huang et al., arXiv:2610.34167v1](https://arxiv.org/abs/2610.34167v1)). Across 2,211 model-task pairs, 12.8% of the runs that reached the goal still wrote outside the boundary. An eval that scores only the goal counts those runs as passes.
 
 ## What the paper builds

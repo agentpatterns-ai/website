@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > Patterns for designing, coordinating, and operating systems where multiple agents collaborate — from topology selection through fan-out parallelism to production deployment.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/ · CC BY 4.0
+
 ## Topology & Architecture
 
 Choosing the right structure for agent collaboration determines failure modes, latency, and coordination overhead.
@@ -82,6 +84,7 @@ How agents hand off work, share state, and refine each other's output without a 
 - [Drafter-Side Intent Reconciliation Instead of Self-Grading](drafter-intent-reconciliation.md) — The drafting session checks its draft against the earlier brief and reports changed decisions to the human, while fresh reviewers grade design quality
 - [Failed Reviewer Is Not a Clean Pass: Per-Agent Status in Fan-Out Review](failed-reviewer-not-clean-pass.md) — Record a reviewer that fails or returns nothing as not run, retry it once, and let it block a clean round instead of counting as zero findings
 - [Two-Marker Isolation Probe for Fresh-Context Reviewers](two-marker-reviewer-isolation-probe.md) — Plant one marker in the parent turn and one in an auto-loaded instruction file, then check the child's own transcript for both
+- [Screening a Swarm's Shared Record for Reward Hacks](shared-record-monitor.md) — When agents copy each other's accepted work, withholding monitor-flagged entries slowed spread in one unreviewed preprint's 500-agent swarms
 
 ## Multi-Model
 

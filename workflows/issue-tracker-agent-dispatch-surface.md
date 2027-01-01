@@ -19,6 +19,8 @@ maturity: established
 
 > Issue-tracker dispatch turns tickets into agent prompts and works only with WRAP ticket discipline, assignment-vs-mention rules, status-echo gating, and opt-in pickup filters.
 
+Canonical web edition: https://agentpatterns.ai/workflows/issue-tracker-agent-dispatch-surface/ · CC BY 4.0
+
 Issue-tracker dispatch is the fourth invocation surface after the IDE, chat platform, and [programmatic REST API](programmatic-cloud-agent-dispatch.md). As of May 2026, it ships on three trackers: GitHub Issues (Copilot coding agent), Jira (Cursor and Copilot via Rovo), and Linear (Linear Agent and Copilot). All three share the same contract; field models, mention semantics, and field-reported failure modes differ. The pattern reuses every team's async work queue as the agent control plane when ticket discipline holds. Without it, dispatch amplifies noise: agent-authored GitHub PRs jumped from 4M in September 2025 to 17M in March 2026, with anecdotal reports that only 1 in 10 is legitimate. ([danilchenko.dev](https://www.danilchenko.dev/posts/2026-04-11-github-ai-agents-pull-requests/))
 
 ## Dispatch preconditions

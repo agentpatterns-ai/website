@@ -18,6 +18,8 @@ maturity: emerging
 
 > An *observation contract* is tool output an external system later validates by exact bytes or expiry — preserve it verbatim or the chain breaks silently.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/observation-contract-preservation/ · CC BY 4.0
+
 An observation contract is any tool output that an external system will later validate by exact bytes, by a timestamp, or by a one-use rule. When the agent reasons about the artifact instead of carrying it verbatim, the second call breaks — even if every individual step looks correct in isolation. The benchmark that defines the term, [ContractBench](https://arxiv.org/abs/2605.17281v1), found no frontier model clears 80% on contract preservation across 38 evaluated models, with the best score 77.8% (Claude Opus 4.6).
 
 ## When this pattern applies

@@ -16,6 +16,8 @@ maturity: established
 
 > Layered domain architecture pins one intra-domain order with downward-only dependencies a linter enforces, so an agent slots new code into the same layer every session.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/layered-domain-architecture/ · CC BY 4.0
+
 ## The default layer order
 
 The [walkinglabs/learn-harness-engineering SOP](https://github.com/walkinglabs/learn-harness-engineering/blob/main/docs/en/resources/openai-advanced/sops/layered-domain-architecture.md) prescribes this directional flow within a business domain:

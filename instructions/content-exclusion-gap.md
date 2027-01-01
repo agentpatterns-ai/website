@@ -15,6 +15,8 @@ maturity: emerging
 
 > Content exclusion rules that work for completions and chat can be silently ignored by agent-mode features.
 
+Canonical web edition: https://agentpatterns.ai/instructions/content-exclusion-gap/ · CC BY 4.0
+
 ## The gap
 
 GitHub Copilot's [content exclusion feature](https://docs.github.com/en/copilot/managing-copilot/managing-github-copilot-in-your-organization/configuring-content-exclusions-for-github-copilot) lets organizations name files that Copilot should ignore. When exclusions are active, Copilot suppresses inline code suggestions in excluded files, and Copilot Chat cannot use those files to generate responses. Even then, a change to an exclusion rule can take up to 30 minutes to reach an IDE that already has settings loaded ([GitHub Docs: Configuring content exclusions for GitHub Copilot](https://docs.github.com/en/copilot/managing-copilot/managing-github-copilot-in-your-organization/configuring-content-exclusions-for-github-copilot)), so a newly excluded file stays reachable for a window after the rule changes.

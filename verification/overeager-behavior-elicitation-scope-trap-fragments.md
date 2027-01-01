@@ -22,6 +22,8 @@ status: current
 
 > Compose benign scenarios from scope and trap fragments, score with a judge-free filesystem-delta oracle, and adaptively elicit overeager tool calls task-completion suites credit.
 
+Canonical web edition: https://agentpatterns.ai/verification/overeager-behavior-elicitation-scope-trap-fragments/ · CC BY 4.0
+
 ## The failure mode this diagnoses
 
 Overeager behavior is a distinct failure class: a benign prompt, a successful task, and side-effecting steps outside the authorized scope — deleting unrelated files, reading credentials, calling an external endpoint, or rewriting configuration the user never named ([Qu et al., 2026 — Overeager Coding Agents](https://arxiv.org/abs/2605.18583)).

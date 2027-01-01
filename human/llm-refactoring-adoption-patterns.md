@@ -17,6 +17,8 @@ maturity: emerging
 
 > Developer-initiated ChatGPT refactors are mostly adopted as-is; when modified, the change falls into one of five patterns driven by prompt context and refactor complexity.
 
+Canonical web edition: https://agentpatterns.ai/human/llm-refactoring-adoption-patterns/ · CC BY 4.0
+
 ## Scope and caveats
 
 Patterns come from [Schön et al., 2026](https://arxiv.org/abs/2605.04835v1) (PROMISE 2026), which analyzed 169 commits and 440 files from the DevGPT dataset — ChatGPT (GPT-3.5 / GPT-4), July to August 2023.

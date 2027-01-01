@@ -19,6 +19,8 @@ maturity: emerging
 
 > The lead agent picks the subagent tier, effort and reuse at each dispatch, in place of a router or a fixed sidekick.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/model-directed-subagent-tiering/ · CC BY 4.0
+
 Model-directed subagent tiering gives the lead model (Replit calls it the core loop) a small menu at each step: what kind of subagent to send, at what size and effort, whether to return to one it has already briefed, and how hard to think ([Replit: Free the models](https://replit.com/blog/free-the-models)). It is a third option next to a [router](router-imposed-quality-ceiling.md) and a fixed lead plus sidekick split. It fits when three conditions hold: the lead model delegates without being told, the provider keeps its cache across effort changes, and you can re-run evals on each model release. All benchmark evidence comes from one vendor post, run by the vendor on its own product, so treat the numbers as a claim to test.
 
 ## How it works

@@ -20,6 +20,8 @@ maturity: established
 
 > Tiled agent layout splits the screen into one pane per agent — lowering a supervisor's per-switch cost across concurrent sessions, without raising review capacity.
 
+Canonical web edition: https://agentpatterns.ai/workflows/tiled-agent-layout/ · CC BY 4.0
+
 ## What tiled layout solves
 
 Once you run more than two or three agents at once, tab-based interaction breaks down. Each switch costs an action (a click or keystroke) plus a context-load: which agent is this, and what was it doing. The supervisor stops checking on agents that are not focused, and they go dark behind the active tab.

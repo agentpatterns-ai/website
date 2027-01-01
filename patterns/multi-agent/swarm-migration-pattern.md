@@ -20,6 +20,8 @@ maturity: established
 
 > A swarm migration fans a coordinator's task list out to 10–20 parallel workers, each migrating an independent file slice for 6–10x speedup.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/swarm-migration-pattern/ · CC BY 4.0
+
 ## How it works
 
 Two phases:

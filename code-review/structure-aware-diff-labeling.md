@@ -15,6 +15,8 @@ maturity: emerging
 
 > A two-stage LLM pipeline labels diff hunks against a 12-type taxonomy, then refines cross-hunk relationships as a polyglot supplement to static analysis.
 
+Canonical web edition: https://agentpatterns.ai/code-review/structure-aware-diff-labeling/ · CC BY 4.0
+
 Structure-aware diff labeling assigns each patch hunk a change type, then resolves cross-hunk relationships such as which hunk declares a renamed symbol and which consume it. A two-stage LLM pipeline runs without per-language static analysis tooling and trades determinism and cost for language coverage and label customization ([arxiv:2605.26100](https://arxiv.org/abs/2605.26100)).
 
 The approach is qualified: the paper's own evaluation shows performance varies across label types and recommends a hybrid with static analysis for the categories that matter most.

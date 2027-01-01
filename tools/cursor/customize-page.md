@@ -18,6 +18,8 @@ status: current
 
 > The Cursor Customize page is one surface to add and manage plugins, skills, MCPs, subagents, rules, commands, and hooks at user, team, or workspace scope.
 
+Canonical web edition: https://agentpatterns.ai/tools/cursor/customize-page/ · CC BY 4.0
+
 Cursor 3.9, released June 22, 2026, ships a Customize page that federates seven customization primitives behind a single UI with explicit install scopes and a team-popularity leaderboard ([Cursor changelog — Customize](https://cursor.com/changelog/customize); [Cursor docs, Customize Cursor](https://cursor.com/docs/customize-cursor)). It is a discovery and management surface, not a new storage backend, and its value depends on team size, config-as-code discipline, and supply-chain posture.
 
 ## When This Pays Off

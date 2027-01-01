@@ -19,6 +19,8 @@ status: current
 
 > A truncating read plus a whole-file write deletes everything the agent never saw, and the write call is where a harness can stop it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/partial-read-overwrite/ · CC BY 4.0
+
 Neither tool is wrong alone. The reader truncates because the file does not fit the budget it was given. The writer replaces the file because a whole-file write has no way to say "keep the rest". Compose them and the region past the cut is deleted, with a success report and no error.
 
 ## How two safety behaviors composed

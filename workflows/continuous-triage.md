@@ -17,6 +17,8 @@ maturity: established
 
 > AI agents replace manual issue triage by classifying, labeling, and routing issues on every event or schedule, running continuously with read-only defaults and constrained writes.
 
+Canonical web edition: https://agentpatterns.ai/workflows/continuous-triage/ · CC BY 4.0
+
 ## Three triage operations
 
 Continuous triage splits into three operations. You can automate each one on its own:

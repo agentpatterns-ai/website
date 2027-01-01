@@ -20,6 +20,8 @@ maturity: emerging
 
 > A task-wide allowlist must grant the union of every subtask's needs, so split the ceiling into one capability store per agent.
 
+Canonical web edition: https://agentpatterns.ai/security/per-agent-capability-scoping/ · CC BY 4.0
+
 Giving each sub-agent its own attenuated capability store, rather than sharing one task-scoped policy, cut executed prompt injections from 33 of 75 runs to 3 of 75 with task success unchanged at 68/75 ([Bouras et al., 2026v1](https://arxiv.org/abs/2609.08371v1)). The load-bearing comparison there is against a task-specific policy generated for that same run, the control most hardened harnesses already have. Ambient authority admitted 47/75 and a static global denylist 46/75, so the denylist bought one run out of seventy-five.
 
 ## When this is worth the cost

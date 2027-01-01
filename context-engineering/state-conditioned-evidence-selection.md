@@ -19,6 +19,8 @@ maturity: emerging
 
 > Subtract the evidence the agent has already read, then score what remains as a set, worth it when one decision needs several facts.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/state-conditioned-evidence-selection/ · CC BY 4.0
+
 State-conditioned evidence selection scores retrieval against what an agent's next decision still lacks, given what its trajectory has already established. The observed set comes out first, and a set counts only when it covers every requirement the decision leaves open.
 
 ## When it pays

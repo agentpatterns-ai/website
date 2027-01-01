@@ -16,6 +16,8 @@ status: current
 
 > Custom agents, skills, and plugins are GitHub Copilot's three extensibility layers — agents codify team workflows, skills teach Copilot specialized tasks via progressive disclosure, and plugins bundle everything into shareable packages.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/custom-agents-skills/ · CC BY 4.0
+
 ## Custom agents
 
 Define [`CUSTOM-AGENT-NAME.md` files](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents) under `.github/agents/` to create specialized agents with their own tools, [MCP servers](mcp-integration.md), and instructions. Agents then become available in the [coding agent on GitHub.com, coding agent in IDEs, and GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents).

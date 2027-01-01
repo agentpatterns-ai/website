@@ -20,6 +20,8 @@ maturity: adopted
 
 > Layer multiple independent safety mechanisms so no single failure point can compromise an autonomous agent's behavior.
 
+Canonical web edition: https://agentpatterns.ai/security/defense-in-depth-agent-safety/ · CC BY 4.0
+
 Learn it hands-on: [No Single Layer Holds](https://learn.agentpatterns.ai/security/no-single-layer-holds/) — guided lesson with quizzes.
 
 ## Why layers matter

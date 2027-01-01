@@ -18,6 +18,8 @@ maturity: emerging
 
 > Stamp every system- and harness-injected event as non-human input so an autonomous agent treats a fabricated in-transcript approval as non-authoritative.
 
+Canonical web edition: https://agentpatterns.ai/security/non-human-event-provenance-markers/ · CC BY 4.0
+
 ## The vector
 
 An autonomous, background, or scheduled run has no live human turn. The transcript still fills with system notifications, tool results, and background-task events, and these structurally resemble user messages. An indirect prompt injection, or a confused replay of the agent's own earlier text, can plant a line that reads like a human saying "approved" or "the user confirmed," which the agent then acts on.

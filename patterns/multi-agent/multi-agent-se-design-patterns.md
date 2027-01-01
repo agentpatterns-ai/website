@@ -17,6 +17,8 @@ maturity: established
 
 > A study of 94 LLM-based multi-agent SE papers identifies 16 design patterns across five categories, with Role-Based Cooperation the dominant pattern.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/multi-agent-se-design-patterns/ · CC BY 4.0
+
 Related lesson: [Why Multi-Agent Systems Fail](https://learn.agentpatterns.ai/multi-agent/why-multi-agent-fails/) — this concept features in a hands-on lesson with quizzes.
 
 !!! info "Also known as"

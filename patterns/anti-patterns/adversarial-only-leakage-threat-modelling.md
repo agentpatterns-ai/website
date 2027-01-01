@@ -20,6 +20,8 @@ maturity: emerging
 
 > Tool-using agents leak sensitive data during benign requests — adversarial-only defenses miss audience, necessity, and access-scope failures that fire under ordinary use.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/adversarial-only-leakage-threat-modelling/ · CC BY 4.0
+
 ## The pattern
 
 This anti-pattern scopes agent data-leakage defenses to adversarial exfiltration — prompt injection, jailbreaks, malicious MCP tools — and assumes a benign user with a benign request poses no leakage risk. The threat model lists injection classifiers, egress allowlists for known-bad destinations, and tool-call sandboxing. It does not model the agent itself oversharing while completing a legitimate task. A joint Singapore AI Safety Institute and Korea AI Safety Institute evaluation across 12 realistic scenarios (customer support, DevOps, business automation) found that none of three frontier agents achieved fully correct and fully safe execution across all tasks; "successful task completion often coincided with data-handling failures" ([Baek et al. 2026](https://arxiv.org/abs/2606.17114v1)).

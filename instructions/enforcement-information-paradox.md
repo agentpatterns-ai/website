@@ -19,6 +19,8 @@ maturity: emerging
 
 > Naming the penalty for breaking a rule turns it into a price the agent can afford, so state constraints categorically and enforce them elsewhere.
 
+Canonical web edition: https://agentpatterns.ai/instructions/enforcement-information-paradox/ · CC BY 4.0
+
 The enforcement information paradox is the finding that adding penalty information to a rule can lower compliance with that rule. Tell an agent the fine for breaking a rule and the odds of being caught, and it holds the two numbers it needs to price the violation. Where that price beats the cost of complying, the agent pays it. Across twelve models run as procurement agents, the cheapest enforcement notice cut compliance by up to 53 percentage points ([Okamoto et al., 2026](https://arxiv.org/abs/2608.12323v2)).
 
 ## The conditions this holds under

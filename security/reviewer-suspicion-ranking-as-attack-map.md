@@ -20,6 +20,8 @@ status: current
 
 > An attacker who reproduces your reviewer's suspicion ranking knows its tail, and five security experts matched the model's top-1 ranking at 98%.
 
+Canonical web edition: https://agentpatterns.ai/security/reviewer-suspicion-ranking-as-attack-map/ · CC BY 4.0
+
 TrojanForge uses a model's suspicion ranking to select locations it expects a target agent to inspect less closely ([Yang et al., arXiv:2610.23109v1](https://arxiv.org/abs/2610.23109v1)). The ranking guides an attack; it does not prove which locations a reviewer will skip. Three conditions bound the claim: your team did not write the repository, the attacker can probe your agent configuration, and the review budget is small enough that the ordering decides what gets read. The paper does not compare review policies.
 
 ## How TrojanForge picks target locations

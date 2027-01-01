@@ -19,6 +19,8 @@ maturity: emerging
 
 > Deliver operational facts by injecting them when a cue fires, so the agent uses working memory without remembering to look it up.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cue-anchored-working-memory/ · CC BY 4.0
+
 Coding agents have one kind of memory today: documents they must deliberately write and deliberately re-read, such as [CLAUDE.md and its siblings](../../instructions/claude-md-convention.md), plan artifacts, and [auto-written memory directories](agent-memory-patterns.md). [Saha (2026)](https://arxiv.org/abs/2607.20972) argues the load-bearing tier for long-horizon work is a second one that does not yet exist: involuntary, situationally-bound facts (gotchas, file locations, local conventions) surfaced automatically when the situation cues them, and that supplying this tier is the harness's job.
 
 ## Two tiers of memory

@@ -19,6 +19,8 @@ maturity: established
 
 > Adding dependent work to a stalled PR enlarges its review scope. A stack can keep those review decisions separate.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/pr-scope-creep-review-bottleneck/ · CC BY 4.0
+
 ## The pattern
 
 A blocked dependency does not have to become a larger review unit. Adding its dependent work to the same PR combines changes that reviewers could otherwise inspect separately. GitHub's [stacked pull requests](https://github.blog/changelog/2026-10-06-stacked-pull-requests-generally-available/) provide one way to separate those review units while keeping their merge relationship explicit.

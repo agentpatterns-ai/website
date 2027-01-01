@@ -21,6 +21,8 @@ maturity: emerging
 
 > Record a periodic agent task's tool-call sequence once, parameterize what varies, and replay deterministically without the LLM — cutting per-run reasoning cost to zero.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/one-shot-record-deterministic-replay/ · CC BY 4.0
+
 ## The problem with reasoning on every cron tick
 
 Periodic agent workloads — hourly monitoring, daily reports, scheduled triage — run the same task against shifting inputs. The token bill scales with the schedule. Stochastic reasoning also re-introduces failures the prior run already solved. Wang et al. reported a 99% token reduction by replacing repeated reasoning with deterministic replay of a single recorded plan ([Good to Go: The LOOP Skill Engine, 2026](https://arxiv.org/abs/2605.14237v1)). The general record, summarize, and replay paradigm began as a check-function-guarded framework ([AgentRR, 2025](https://arxiv.org/abs/2505.17716v1)). The periodic-task specialization swaps the check function for parameterized templates.

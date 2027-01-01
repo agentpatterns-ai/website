@@ -13,6 +13,8 @@ maturity: established
 
 > Use the gap between an agent's generated task list and your intended steps as a systematic signal for instruction weaknesses.
 
+Canonical web edition: https://agentpatterns.ai/instructions/task-list-divergence-diagnostic/ · CC BY 4.0
+
 ## The diagnostic principle
 
 When an agent breaks a task into steps, that breakdown mirrors how it read your instructions. If the generated task list matches your intended sequence, the instructions communicated clearly. If it diverges, the divergence pattern tells you what was unclear and how to fix it.

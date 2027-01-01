@@ -14,6 +14,8 @@ maturity: adopted
 
 > A pushback protocol makes agents evaluate requests, surface concerns, and wait for explicit confirmation before executing — the cure for the [yes-man agent](../anti-patterns/yes-man-agent.md).
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-pushback-protocol/ · CC BY 4.0
+
 ## Two categories of pushback
 
 Most agent instructions focus on the happy path: receive task, execute task, return result — the same pressure behind [happy path bias](../anti-patterns/happy-path-bias.md). A pushback protocol adds evaluation before execution, in two categories.

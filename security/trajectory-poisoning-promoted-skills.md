@@ -22,6 +22,8 @@ status: current
 
 > Poisoning a self-evolving skill system means poisoning its evidence: three consistent attacker records in thirty promoted a hostile behavior in 25 of 25 trials.
 
+Canonical web edition: https://agentpatterns.ai/security/trajectory-poisoning-promoted-skills/ · CC BY 4.0
+
 Any system that distills agent trajectories into persistent skills opens a trust boundary at the promotion step. PoisonedEvolution attacks that step: the attacker never edits the skill bank, but contributes trajectory records shaped so the evolver judges the behavior they carry worth keeping, and the evolver writes the skill itself ([Chen et al., 2026](https://arxiv.org/abs/2608.05563v1)). Inspecting the finished skill checks the wrong artifact, because a good-faith evolver produced it from evidence that satisfied its own criteria.
 
 ## When this applies

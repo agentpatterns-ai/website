@@ -17,6 +17,8 @@ maturity: established
 
 > Eight overlapping terms — LLM workflow through autonomous agent — name distinct systems with distinct failure modes, and the vendor you read shapes each definition.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-terminology-disambiguation/ · CC BY 4.0
+
 "Agent" is one of the most overloaded words in AI engineering. Anthropic, OpenAI, Google, and LangChain each define it differently, and the ambiguity causes cargo-culting: teams building sequential prompts reach for multi-agent orchestration because they called their system "multi-agent". A 2025 paper argued the term is "diluted beyond utility" and proposed multidimensional characterization — environmental interaction, autonomy, goal complexity, temporal coherence — over single definitions ([arxiv 2508.05338](https://arxiv.org/abs/2508.05338)). This page names the working definitions practitioners meet today and the conflation each invites.
 
 ## Conditions under which this page applies

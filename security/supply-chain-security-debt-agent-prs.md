@@ -19,6 +19,8 @@ maturity: emerging
 
 > Most agent-PR security smells are unpinned CI and Docker supply-chain references — target review at high-impact infra paths, not every diff.
 
+Canonical web edition: https://agentpatterns.ai/security/supply-chain-security-debt-agent-prs/ · CC BY 4.0
+
 This applies when your agent PRs touch GitHub Actions workflows, Dockerfiles, or dependency manifests. If your agents only edit application code and docs, the finding below does not describe your risk.
 
 An empirical study of the AIDev dataset classified security smells across 16,112 file changes in 4,022 agent-authored pull requests and found that 38.9% of those PRs carry at least one security smell, of which 82.3% are supply-chain integrity issues ([arXiv:2607.12428](https://arxiv.org/abs/2607.12428v2)). GitHub Actions workflows and Docker files together held 87.6% of all detected smells. So review of agent PRs pays off most where the debt concentrates — the infrastructure paths — not spread evenly across every changed line.

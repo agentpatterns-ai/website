@@ -19,6 +19,8 @@ maturity: emerging
 
 > Embed defense mechanisms into each phase of the agent execution lifecycle so layers coordinate through feedback channels rather than operating in isolation.
 
+Canonical web edition: https://agentpatterns.ai/security/lifecycle-security-architecture/ · CC BY 4.0
+
 ## Three structural gaps in component-level defenses
 
 Independent components bolted on at fixed points create three gaps ([Lin et al., 2026 §1](https://arxiv.org/abs/2604.13630)):

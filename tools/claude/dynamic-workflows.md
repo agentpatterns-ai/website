@@ -20,6 +20,8 @@ status: current
 
 > A workflow is a JavaScript script Claude writes and the runtime executes to orchestrate subagents at scale, keeping intermediate results out of Claude's context.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/dynamic-workflows/ · CC BY 4.0
+
 ## How they work
 
 [Dynamic workflows](https://code.claude.com/docs/en/workflows) (research preview, requires Claude Code v2.1.154 or later) move the orchestration plan out of the conversation and into a script. You describe a task, Claude writes a JavaScript script that coordinates [subagents](sub-agents.md), and a background runtime executes it while your session stays responsive. The script holds the loop, the branching, and the intermediate results. Only the final answer returns to your context.

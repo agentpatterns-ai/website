@@ -18,6 +18,8 @@ maturity: emerging
 
 > Team-scoped policy delegation marks selected agent-config keys overridable, so teams vary those keys inside a boundary the administrator still owns.
 
+Canonical web edition: https://agentpatterns.ai/security/team-scoped-policy-delegation/ · CC BY 4.0
+
 Team-scoped policy delegation splits one agent configuration into keys a team may vary and keys only the enterprise may set. GitHub shipped it for Copilot managed settings on 3 August 2026, with the stated goal that "large enterprises can scale governance without bottlenecking every configuration change through central administrators or one-size-fits-all policies" ([GitHub Changelog](https://github.blog/changelog/2026-08-03-enterprise-team-specialization-for-managed-settings)). Three conditions decide whether the boundary holds. Where any one fails, per-team config is a set of standing exceptions rather than a delegation.
 
 ## Condition 1: the delegable keys are an explicit allowlist

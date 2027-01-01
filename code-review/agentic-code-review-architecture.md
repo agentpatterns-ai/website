@@ -17,6 +17,8 @@ maturity: adopted
 
 > Agentic code review replaces static diff analysis with a tool-calling architecture where the reviewer explores the repository to judge how changes fit the larger codebase.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agentic-code-review-architecture/ · CC BY 4.0
+
 ## The shift
 
 Traditional AI code review works on the diff alone. The reviewer sees the changed lines without the surrounding architectural context. Agentic code review replaces this with a tool-calling architecture. The reviewer explores the repository, reads linked issues, traces dependencies, and examines the directory structure before it writes feedback.

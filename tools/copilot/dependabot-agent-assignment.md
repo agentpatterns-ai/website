@@ -15,6 +15,8 @@ status: current
 
 > Route Dependabot alerts to GitHub Copilot for autonomous fix generation, with human review at the merge gate.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/dependabot-agent-assignment/ · CC BY 4.0
+
 ## How it works
 
 Dependabot alerts flag vulnerable dependencies. Each alert now accepts an assignee: a collaborator, a team, or `@copilot`. Assigning to a human sends a notification. Assigning to `@copilot` does something different. GitHub invokes the [Copilot coding agent](coding-agent.md) to generate a fix and open a draft pull request. This needs GitHub Code Security and a Copilot plan that includes coding agent access ([Dependabot agent-assignment changelog](https://github.blog/changelog/2026-04-07-dependabot-alerts-are-now-assignable-to-ai-agents-for-remediation/)).

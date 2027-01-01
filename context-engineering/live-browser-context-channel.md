@@ -19,6 +19,8 @@ maturity: established
 
 > Wiring an agent to read the developer's running browser tabs removes copy-paste friction but pulls the logged-in session into the indirect-injection attack surface.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/live-browser-context-channel/ · CC BY 4.0
+
 ## The channel
 
 The agent observes the human's actual browsing session — the tabs already open — rather than spawning a headless instance. Page state is already rendered and post-auth, so the agent reads it rather than reconstructing it.

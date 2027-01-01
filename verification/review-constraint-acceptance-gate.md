@@ -19,6 +19,8 @@ maturity: emerging
 
 > An agent patch that passes the functional suite can still violate a stated review constraint, so the constraint needs its own executable gate.
 
+Canonical web edition: https://agentpatterns.ai/verification/review-constraint-acceptance-gate/ · CC BY 4.0
+
 A functional suite built from a bug report checks that the reported behavior is fixed, and nothing else. What a maintainer raises in review sits outside it: preserving backward compatibility, maintaining established exception semantics, following repository-specific implementation conventions ([arXiv:2609.04167v1](https://arxiv.org/abs/2609.04167v1)). Run those as a second executable suite, scored separately, and they become a gate instead of a comment. On the SWE-Gate benchmark, 644 agent patches passed the functional tests and only 423 passed both suites. The other 221, 34.3% of every functional success, would have cleared a protocol watching only the functional side ([arXiv:2609.04167v1](https://arxiv.org/abs/2609.04167v1), Table 3).
 
 Take 34.3% as evidence the gap exists, not as a rate for your codebase. The 303 instances span 75 Python repositories, the bugs are injected mutants, and the pipeline "mitigates direct solution memorization without claiming to eliminate all training-data contamination" ([arXiv:2609.04167v1](https://arxiv.org/abs/2609.04167v1)). Selecting instances for separability pushes the rate up by construction.

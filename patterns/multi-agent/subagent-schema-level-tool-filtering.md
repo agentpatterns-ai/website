@@ -19,6 +19,8 @@ maturity: adopted
 
 > Restrict subagent capabilities by filtering their tool schemas — making unauthorized tool use structurally impossible rather than relying on prompt instructions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/subagent-schema-level-tool-filtering/ · CC BY 4.0
+
 !!! info "Also known as"
     Tool Calling Schema Standards, Tool Minimalism, Tool Schema Design
 

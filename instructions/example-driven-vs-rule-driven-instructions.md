@@ -18,6 +18,8 @@ maturity: emerging
 
 > Rules generalize and examples anchor — choosing between these instructions determines whether agents interpret your intent or invent their own.
 
+Canonical web edition: https://agentpatterns.ai/instructions/example-driven-vs-rule-driven-instructions/ · CC BY 4.0
+
 Learn it hands-on with the [Rules or Examples](https://learn.agentpatterns.ai/prompt-engineering/rules-or-examples/) guided lesson, which includes quizzes.
 
 !!! info "Also known as"

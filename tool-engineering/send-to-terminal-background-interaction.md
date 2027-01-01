@@ -18,6 +18,8 @@ maturity: established
 
 > VS Code 1.115 adds `send_to_terminal` and the `backgroundNotifications` setting, giving agents bidirectional control over background terminal processes — eliminating polling and enabling recovery from interactive stalls.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/send-to-terminal-background-interaction/ · CC BY 4.0
+
 ## The problem
 
 Agents running terminal commands face two gaps.

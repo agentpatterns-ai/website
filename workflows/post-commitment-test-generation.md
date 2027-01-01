@@ -20,6 +20,8 @@ maturity: emerging
 
 > Tests reused across repair rounds stop being evidence about the implementation they shaped, so draw the audit sample after the candidate is frozen.
 
+Canonical web edition: https://agentpatterns.ai/workflows/post-commitment-test-generation/ · CC BY 4.0
+
 Post-commitment test generation splits one testing budget into two parts that answer different questions. During development, a separate testing agent writes fresh inputs after each candidate implementation is frozen, and a trusted evaluator shrinks the failures into counterexamples the coding agent reads next round. At acceptance, the harness draws a new sample from a population fixed before development began, and that sample alone decides whether the implementation ships. The published formulation is Generative Test-Driven Development ([Kato, 2026](https://arxiv.org/abs/2610.02952v1)).
 
 ## The adaptive-candidate problem

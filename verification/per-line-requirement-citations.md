@@ -18,6 +18,8 @@ aliases:
 
 > Require an inline requirement citation on every generated line, then flag any citation that names a requirement absent from the spec as a hallucination.
 
+Canonical web edition: https://agentpatterns.ai/verification/per-line-requirement-citations/ · CC BY 4.0
+
 Reach for per-line requirement citations when you want a cheap, deterministic hallucination check in a long-lived, spec-driven codebase and can accept less run-to-run reproducibility to get it. The technique makes the model annotate every non-trivial generated line with the requirement it implements, then verifies those annotations against the specification by set difference. It buys automated hallucination detection that no other traceability style achieves, but it lowers output determinism and does nothing for whether the code is correct ([Panda, 2026](https://arxiv.org/abs/2606.30689)). Skip it for exploratory or solo work where no one runs the check, and for pipelines that value reproducible output over detectability.
 
 ## The check

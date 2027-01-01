@@ -20,6 +20,8 @@ maturity: emerging
 
 > On a surface that injects the current date, the baseline you ran today and the candidate you ran tomorrow saw different system prompts.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cross-day-config-comparisons/ · CC BY 4.0
+
 A cross-day comparison scores two agent configurations on different calendar days and reads the gap as the configuration's effect. The date is an input to the model. Where it is injected, you do not see it change. Sanz-Guerrero et al. swept every date from January 1 to December 31, 2024 across 9 models and 6 datasets, "keeping the rest of the configuration fixed and deterministic". The worst-to-best spread reached 6% accuracy on multiple-choice QA, 14.42% on GSM8K, and 7.32% pass@1 on HumanEval ([arXiv:2609.36931v1](https://arxiv.org/abs/2609.36931v1)).
 
 ## When the date is the confound

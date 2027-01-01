@@ -20,6 +20,8 @@ maturity: emerging
 
 > A debate panel built from one model and one evidence pool recalibrates decisions it already had rather than verifying groundedness better.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/homogeneous-debate-panel-groundedness/ · CC BY 4.0
+
 Adding debate rounds to a groundedness judge is unproven as a quality lever when every agent shares a model and an evidence pool. Across six fact-verification and hallucination-detection benchmarks, a homogeneous three-agent panel moved system accuracy from +8.5 to -4.4 percentage points against a single-agent reference: two reliable gains, one reliable loss, three inconclusive ([Ji, 2026 — arxiv:2608.00243v1](https://arxiv.org/abs/2608.00243v1)).
 
 ## The three conditions that produce the null

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Retry budgets, honored 429s, and cost-denominated buckets let an agent client throttle itself inside the gap between a traffic burst and the autoscaler's response.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-client-admission-control/ · CC BY 4.0
+
 Move admission control into the agent client when you ship the client code, the work runs in the background, and the resource you are protecting is your own bill or quota. Under those conditions the client is the only component that can act inside the window where a burst is underway and no extra capacity has arrived. Outside them, server-side enforcement is what protects the service, and client-side pacing costs wall-clock time you do not get back.
 
 ## When this applies

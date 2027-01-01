@@ -18,6 +18,8 @@ maturity: adopted
 
 > Replace ambient TODO comments with one versioned ledger where every deferred item carries an observable Next Trigger — the event that forces re-evaluation.
 
+Canonical web edition: https://agentpatterns.ai/instructions/acknowledged-debt-ledger/ · CC BY 4.0
+
 ## The problem
 
 Agents produce TODOs and never act on them. Scattered `TODO` and `FIXME` comments pile up across files. Nothing indexes them, so they stay invisible until someone reads the line. Fowler's [technical-debt quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html) separates deliberate debt (logged, justified) from inadvertent debt. Without externalization, every agent-emitted TODO defaults to inadvertent.

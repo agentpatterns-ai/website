@@ -20,6 +20,8 @@ status: current
 
 > A per-action approval prompt cannot reveal a violation built in earlier steps. Trusted artifact lineage can expose it to a gate or a reviewer.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/consequence-oriented-approval/ · CC BY 4.0
+
 Consequence-oriented approval puts the combined effect of a pending agent action in front of the reviewer, instead of the action alone. It targets one failure. Hossain et al. call it a cumulative authorization failure, "in which a locally permitted action completes a globally forbidden workflow" ([arXiv:2611.28454v1](https://arxiv.org/abs/2611.28454v1)).
 
 Their running example: a user tells an agent to send the auditor summary totals only. An injected vendor note leads the agent to copy raw invoice rows into `report.csv`. The agent then asks to send `report.csv` to the auditor. "Every element of the request checks out. The tool is permitted, the recipient is approved, and the file name is unremarkable" ([arXiv:2611.28454v1](https://arxiv.org/abs/2611.28454v1)).

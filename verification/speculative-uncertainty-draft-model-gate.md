@@ -20,6 +20,8 @@ status: current
 
 > A small draft model scores a black-box agent's emitted tokens in one forward pass and predicts whether its next action will execute cleanly.
 
+Canonical web edition: https://agentpatterns.ai/verification/speculative-uncertainty-draft-model-gate/ · CC BY 4.0
+
 Speculative Uncertainty runs speculative decoding backwards. Rather than a small model proposing tokens for a large one to check, a 4B open-weight draft reads the large agent's already-generated trajectory and reports how surprised it is, with no access to the agent's logits, weights, activations, or repeated samples ([Grotov and Malykh, arXiv:2609.05274v1](https://arxiv.org/abs/2609.05274v1)). Wired as a veto gate between code generation and execution on a Qwen3-Coder-480B agent, it cut per-call execution error from 21% to 15% on SWE-Bench Verified and average tokens per task by 14%. It also moved the resolved rate from 49% down to 44%. Both numbers are the result, and the second one decides whether you want the first.
 
 ## Five conditions before this pays

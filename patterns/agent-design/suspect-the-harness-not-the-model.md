@@ -20,6 +20,8 @@ maturity: emerging
 
 > When a released coding agent regresses after an update at a fixed model, suspect the harness, not the model.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/suspect-the-harness-not-the-model/ · CC BY 4.0
+
 When a coding agent gets slower, more expensive, or less reliable after an update, the harness is the more likely cause than the model. The harness is the middleware around the model — system prompts, tool execution, context management, and the reasoning loop — and it changes far more often than the model does. A longitudinal study of 35 sequential Qwen Code CLI releases, run against 50 SWE-bench Verified tasks with the backing model held fixed, found no statistically significant improvement in resolve rate across the releases (Spearman ρ=0.208, p=0.231) while token consumption rose more than 70%, from 391K to 668K, a strong upward trend (ρ=0.743, p<0.0001) ([Ben Sghaier et al., 2026](https://arxiv.org/abs/2607.03691v2)).
 
 ## The diagnostic

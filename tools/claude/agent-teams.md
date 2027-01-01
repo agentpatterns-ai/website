@@ -17,6 +17,8 @@ status: current
 
 > Agent teams coordinate multiple Claude Code sessions with shared task lists, direct messaging, and a team lead.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/agent-teams/ · CC BY 4.0
+
 ## How they work
 
 [Agent teams](https://code.claude.com/docs/en/agent-teams) are an experimental Claude Code feature that needs v2.1.32 or later. Multiple sessions coordinate as a team. One session acts as team lead, assigning tasks and synthesizing results. Teammates work independently in their own context windows. They share a task list and message each other directly through a mailbox, rather than routing everything through the lead.

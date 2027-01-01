@@ -19,6 +19,8 @@ maturity: emerging
 
 > On one production log, LLM guardrails saved almost no approvals unless they let declined requests through; measure that trade on your own log.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/approval-savings-false-negative-tradeoff/ · CC BY 4.0
+
 One study replayed 1,540 human approval decisions from a single organization's agent platform through nine LLM guardrails. Asked to block or allow, Claude Sonnet 4.6 skipped 33.2% of approvals and let through 13.1% of the requests that humans had declined ([How Many Human Approvals Can an LLM Guardrail Save?](https://arxiv.org/abs/2612.21585v1)). On this log, at the threshold that let through no declined request, every model held at least 98.8% of requests ([arXiv 2612.21585v1](https://arxiv.org/abs/2612.21585v1)).
 
 ## Conditions on the result

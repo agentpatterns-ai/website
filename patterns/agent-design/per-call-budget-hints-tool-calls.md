@@ -19,6 +19,8 @@ maturity: adopted
 
 > Raise the reasoning or returned-token cap on one tool call, only when that call is infrequent and dense, rather than re-tuning the global default.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-call-budget-hints-tool-calls/ · CC BY 4.0
+
 A coding agent's tool calls have uneven [cost-quality curves](../../token-engineering/cost-aware-agent-design.md). A grep returning ten matches needs no extra reasoning; a deep web search across a regulatory corpus does. A per-call budget hint flags one invocation as "spend more here" without raising the budget for every other call. It pays off only when the call is infrequent, information-dense, and the model or tool can spend the lifted ceiling productively. Applied uniformly, quality drops while cost rises.
 
 ## The three shapes the hint takes

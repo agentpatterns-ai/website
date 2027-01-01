@@ -19,6 +19,8 @@ maturity: emerging
 
 > A `uses:` reference resolves at run time, so locking the CI dependency graph is what ties a reviewed workflow to the commits you read.
 
+Canonical web edition: https://agentpatterns.ai/verification/lock-transitive-ci-dependency-graph/ · CC BY 4.0
+
 Transitive CI dependency locking records resolved commits for actions, their dependencies, and reusable workflows. Runs use those commits even when an upstream tag moves. Coverage has a documented gap, below. GitHub Actions workflow lockfiles reached public preview on 14 October 2026 for Enterprise Cloud, Enterprise Cloud with data residency, Team, and Free plans ([GitHub Changelog](https://github.blog/changelog/2026-10-14-github-actions-workflow-lockfiles-in-public-preview)).
 
 Read it as a reproducibility control. GitHub says so directly: "Locking does not determine whether the dependency itself is safe, so review dependencies before locking them" (same source). The lockfile makes the artifact you reviewed the artifact that executes.

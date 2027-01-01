@@ -18,6 +18,8 @@ maturity: emerging
 
 > Put a companion plugin in `optionalDependencies` only when your plugin still works with it turned off. Anything the core calls belongs in `dependencies`.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/plugin-optional-dependencies/ · CC BY 4.0
+
 A plugin optional dependency is a companion plugin that installs with the plugin listing it and that a user can disable or uninstall on its own. Claude Code 2.1.331 added the `optionalDependencies` manifest field for this ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). It sits beside `dependencies`, which the manifest reference defines as "Plugins that must be enabled for this one to work" ([Manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference)).
 
 ## When to split a plugin

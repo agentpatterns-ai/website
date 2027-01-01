@@ -18,6 +18,8 @@ maturity: emerging
 
 > Each new agent session branches off the previous session's unmerged branch, so a long modernization lands as an ordered stack of reviewable pull requests.
 
+Canonical web edition: https://agentpatterns.ai/workflows/stacked-agent-sessions/ · CC BY 4.0
+
 A stacked agent session starts from the branch an earlier session produced, not from main. The earlier work is already applied in the working tree, so the new session treats it as ground truth instead of re-deriving or conflicting with it. Each session opens its own pull request targeting the branch below it, and the chain lands on main from the bottom up.
 
 Use this when a change breaks into slices that depend on each other. It pays under four conditions: the base branch matches what is deployed, the slices are genuinely dependent, the bottom of the stack gets reviewed promptly, and your platform's stacking support holds the chain.

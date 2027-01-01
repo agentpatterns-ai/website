@@ -18,6 +18,8 @@ maturity: emerging
 
 > A passing test is evidence about a bug only if that same test also fails on the unfixed code.
 
+Canonical web edition: https://agentpatterns.ai/verification/bug-discriminating-validation-evidence/ · CC BY 4.0
+
 When a repair agent runs a test and sees green, it treats the result as evidence that the reported defect is fixed. Replaying that same test against the original buggy code settles whether the treatment was warranted. Across 3,730 validation events in 643 rollouts over 110 tasks, 46.0% of positive comparable events were regression-only or misleading, carrying no information that discriminated the bug ([Xu and Wu, 2026](https://arxiv.org/abs/2607.28871v1)).
 
 ## When this applies

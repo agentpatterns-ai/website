@@ -20,6 +20,8 @@ status: current
 
 > Interviews with 17 people at one large technology company found them individually working out what a proactive agent in shared channels could do.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/proactive-team-agent-tool-rollout/ · CC BY 4.0
+
 An agent that "integrates natively into workspaces via a dedicated service account, functioning as a peer in team chats, code repositories, and shared documents" acts in front of people who did not ask it to ([Qadri et al., arXiv:2609.29901v1](https://arxiv.org/abs/2609.29901v1)). Provisioning it the way a tool is provisioned, with access and an announcement, leaves the rest to whoever is in the channel: deciding when it may speak, what it may surface, and who is allowed to tell it to stop.
 
 ## What the evidence is, and is not

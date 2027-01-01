@@ -16,6 +16,8 @@ maturity: adopted
 
 > The instruction file ecosystem is a set of overlapping per-project context files — `CLAUDE.md`, `.github/copilot-instructions.md`, and `AGENTS.md` — that each AI coding tool reads for project conventions, constraints, and workflow rules.
 
+Canonical web edition: https://agentpatterns.ai/instructions/instruction-file-ecosystem/ · CC BY 4.0
+
 ??? note "Also known as: Instruction File Convention, Project Instruction Files"
     This page is the tool-agnostic overview. For tool-specific details, see:
 
@@ -38,9 +40,9 @@ GitHub Copilot also reads `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` as "agent-sp
 
 ## Discovery differences
 
-Claude Code walks up the directory tree, loading every `CLAUDE.md` it finds. Subdirectory files load on demand. `.claude/rules/*.md` files with `paths` frontmatter add glob-scoped instructions that trigger only when matching files are read ([docs](https://code.claude.com/docs/en/memory)).
+[Claude Code](../tools/claude/index.md) walks up the directory tree, loading every `CLAUDE.md` it finds. Subdirectory files load on demand. `.claude/rules/*.md` files with `paths` frontmatter add glob-scoped instructions that trigger only when matching files are read ([docs](https://code.claude.com/docs/en/memory)).
 
-GitHub Copilot uses a multi-tier model. `.github/copilot-instructions.md` applies repository-wide. `*.instructions.md` files in `.github/instructions/` use `applyTo` globs to target specific paths ([docs](https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot)). All tiers load at the same time. Code review reads only the first 4,000 characters; chat and coding agents have no limit ([docs](https://docs.github.com/en/copilot/concepts/about-customizing-github-copilot-chat-responses)).
+[GitHub Copilot](../tools/copilot/index.md) uses a multi-tier model. `.github/copilot-instructions.md` applies repository-wide. `*.instructions.md` files in `.github/instructions/` use `applyTo` globs to target specific paths ([docs](https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot)). All tiers load at the same time. Code review reads only the first 4,000 characters; chat and coding agents have no limit ([docs](https://docs.github.com/en/copilot/concepts/about-customizing-github-copilot-chat-responses)).
 
 AGENTS.md uses proximity-based discovery: the closest file to the edited file wins. Monorepos nest files in subdirectories to scope instructions per package ([agents.md](https://agents.md)).
 

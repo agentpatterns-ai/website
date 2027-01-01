@@ -17,6 +17,8 @@ status: current
 
 > A mod is plugin code running inside Claude Code's process, so it can draw panes, rewrite events, and approve a call your hook blocked.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/mods/ · CC BY 4.0
+
 Claude Code 2.1.287 shipped the surface on 1 October 2026 with one changelog line: "Added Claude Mods: plugins may now modify deeper behavior" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). Nothing needs switching on, because "Mods require Claude Code v2.1.287 or later, and they're on by default" ([Mods overview](https://code.claude.com/docs/en/plugins/mods/overview)).
 
 ## What a mod is

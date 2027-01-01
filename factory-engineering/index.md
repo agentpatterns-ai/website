@@ -12,6 +12,8 @@ last_reviewed: 2026-11-06
 
 > Factory engineering covers the design, operation, and improvement of the systems that produce software with coding agents.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/ · CC BY 4.0
+
 This section connects work intake, agent execution, verification, release, and production feedback. Use it to find guidance for the whole delivery process. Existing pages keep their public URLs.
 
 Suggested reading order: start with the [category definition](factory-engineering.md), then [stage boundaries](../workflows/issue-to-pr-delegation-pipeline.md) and [factory configuration](factory-as-code.md). Next read acceptance, authority, and recovery. Finish with measurement and a bounded rollout.

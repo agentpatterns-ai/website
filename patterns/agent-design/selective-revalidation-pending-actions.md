@@ -19,6 +19,8 @@ maturity: emerging
 
 > Record the conditions that justified a pending action, then recheck only those a state change reaches, separating version conflicts from decision conflicts.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/selective-revalidation-pending-actions/ · CC BY 4.0
+
 Selective revalidation stores a pending action with the conditions that justify it, written as deterministic checks over named fields of the state the agent read. When that state changes before the action fires, the harness re-evaluates only the conditions the change can reach. ATR, the system that names this split, records "the explicit, executable conditions that justify a pending action and rechecks only the conditions affected by a change before releasing the external operation" ([Lyu, Ren, Lai and Liu, arXiv:2609.08015v1](https://arxiv.org/abs/2609.08015v1)).
 
 The distinction it draws is the useful part. Any detected change is a version conflict. Only a change that falsifies the justification is a decision conflict. Optimistic concurrency control finds the first and stops: it "can report that an agent read version 11 while the resource is now at version 12", but does "not know whether the changed field matters to the refund" ([arXiv:2609.08015v1](https://arxiv.org/abs/2609.08015v1)). An agent that treats every version conflict as a decision conflict aborts because a customer renamed themselves.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > On an agentic generation task with headroom below the model's ceiling, raising reasoning effort buys first-try reliability more cheaply than adding tools.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/reasoning-effort-over-tool-scaffolding/ · CC BY 4.0
+
 Apply this on a fixed budget for a single-shot agentic build when deciding whether to spend on deeper reasoning or extra capabilities like browser-based testing tools and design-oriented system prompts. In an observational study of 90 independent runs building one application from one detailed spec, the reasoning axis moved reliability and the capability axis did not ([Mehta, 2026](https://arxiv.org/abs/2607.02436v1)). The gain holds only under three conditions.
 
 ## When reasoning effort helps

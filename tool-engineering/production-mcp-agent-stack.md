@@ -19,6 +19,8 @@ maturity: established
 
 > Moving an MCP agent from prototype to production means sequencing six orthogonal decisions that constrain each other. The patterns are well-documented; the sequence and the cross-pattern gotchas are where real deployments go wrong.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/production-mcp-agent-stack/ · CC BY 4.0
+
 Learn it hands-on with the [Code Mode guided lesson and quizzes](https://learn.agentpatterns.ai/mcp-server-design/code-mode/).
 
 Anthropic's [production MCP guidance](https://claude.com/blog/building-agents-that-reach-production-systems-with-mcp) (April 2026) frames MCP as "the critical layer" for cloud-resident agents. This page captures the order the guidance skips: which decision forecloses which, and which combinations silently break.

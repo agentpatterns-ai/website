@@ -14,6 +14,8 @@ maturity: emerging
 
 > Multi-hunk bug repairs fail when agents miss edit sites, so list every site before the agent edits.
 
+Canonical web edition: https://agentpatterns.ai/workflows/multi-hunk-bug-repair-with-agents/ · CC BY 4.0
+
 A multi-hunk bug is a single defect whose fix spans several separate edit regions, often across files. Coding agents repair these less often as the regions spread apart. Nashid et al. ran four agents over 404 multi-hunk bugs (372 Java, 32 Python) and found repair accuracy "consistently declines with increasing bug dispersion and complexity (hunk divergence and spatial proximity)" ([Nashid et al., v3](https://arxiv.org/abs/2511.11012v3)).
 
 The Java bugs ran between September and November 2025 and the Python bugs between April and May 2026. The study began with Claude Code 2.0.13, Codex 0.21.0, Gemini-cli 0.10.0, and Qwen Code 0.0.11. The authors saw Claude Code and Qwen Code auto-update during the study. Treat the rankings as a snapshot, not a current comparison.

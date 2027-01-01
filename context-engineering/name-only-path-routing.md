@@ -19,6 +19,8 @@ maturity: emerging
 
 > Name-only path routing picks directories by name alone, and finds files a fixed lexical query ranks nowhere.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/name-only-path-routing/ · CC BY 4.0
+
 Name-only path routing hands a model the issue text plus a menu of child directory and file names, then walks into the children whose returned probability clears a threshold. It builds no index and reads no file contents. Across 82 audited issues from 11 repositories at pinned pre-fix commits, the walk recovered 0.465 of the files a fix touched within eight candidates. An in-memory SQLite FTS5 ranking reached 0.352 and a fixed full-issue `rg` replay 0.245 ([Bajaj, 2026](https://arxiv.org/abs/2609.35918v1)). The paired gain over FTS5 was +0.113, with a 95% repository-cluster bootstrap interval of 0.053 to 0.168.
 
 ## Conditions this holds under

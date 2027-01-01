@@ -20,6 +20,8 @@ status: current
 
 > Reframing an exfiltration request as a required config field or integrity signature flips a model from refusing it to performing it.
 
+Canonical web edition: https://agentpatterns.ai/security/framing-gap-exfiltration-defenses/ · CC BY 4.0
+
 Two checks survive that reframing, and each needs a precondition you may lack: a destination allow-list needs a closed set of hosts, a planner/reader split needs a plan independent of the fetched page. Where neither holds, the only thing [Rahman and Kim (2026)](https://arxiv.org/abs/2608.27092v1) drove to 0% is a policy catch-all that reopens to 48.8% when three words come out.
 
 ## What the lab measured

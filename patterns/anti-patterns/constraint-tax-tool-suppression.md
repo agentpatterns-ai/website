@@ -15,6 +15,8 @@ maturity: emerging
 
 > Co-enabling JSON-schema constrained decoding and tool calling silently suppresses tool invocation in open-weight models — schema compliance stays high, tools never fire.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/constraint-tax-tool-suppression/ · CC BY 4.0
+
 Tool Suppression is a reliability failure in open-weight LLMs served with grammar-based constrained decoding and tool calling in the same request. The model keeps returning schema-valid JSON, so monitoring looks healthy, while tool-call tokens become unreachable in the decoder — the agent silently stops acting. The effect is reproducible across multiple open-weight model families and deployment configurations ([Constraint Tax in Open-Weight LLMs (arxiv:2606.25605)](https://arxiv.org/abs/2606.25605)).
 
 ## When this applies

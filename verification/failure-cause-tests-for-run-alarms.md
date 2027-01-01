@@ -18,6 +18,8 @@ maturity: emerging
 
 > Test which failure cause an alarm tracks before it triggers a stop, retry, or model switch, because each cause needs a different action.
 
+Canonical web edition: https://agentpatterns.ai/verification/failure-cause-tests-for-run-alarms/ · CC BY 4.0
+
 A coding-agent run fails for one of three reasons, and each needs its own response. "The *issue may be hard*, so that most models fail it; the *model may be weak*, so that it fails many issues; or this particular attempt may have gone wrong, a *bad run*". A hard issue calls for a stop or a human, a weak model for a stronger one, and "only a bad run for retrying" ([Shi and Assunção, arXiv:2611.08285v1](https://arxiv.org/abs/2611.08285v1)). On SWE-bench Verified, trajectory-based alarms mostly recognized the first two causes and added nothing measurable about the run. Three tests on logs you may already hold show whether your alarm does the same.
 
 ## Conditions for running the tests

@@ -19,6 +19,8 @@ status: current
 
 > Claude Code sandbox settings can defer paths to a prompt or reserve command exclusions to admins, but the sandbox is no security boundary.
 
+Canonical web edition: https://agentpatterns.ai/security/sandbox-policy-settings/ · CC BY 4.0
+
 Use an ask path when someone is at the session to answer. The admin-only exclusion key suits organizations that manage settings centrally. The docs say "Bash sandboxing isn't a security boundary", because anyone who can choose the commands Claude runs can get around it ([sandboxing](https://code.claude.com/docs/en/sandboxing)).
 
 ## Who decides under each setting

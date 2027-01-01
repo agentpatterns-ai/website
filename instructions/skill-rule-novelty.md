@@ -20,6 +20,8 @@ maturity: emerging
 
 > A skill rule can only pay when it names a command or path the file does not already mention. Restating buys almost nothing.
 
+Canonical web edition: https://agentpatterns.ai/instructions/skill-rule-novelty/ · CC BY 4.0
+
 Before adding a rule to a `SKILL.md`, check whether the token it names already appears in the file. Across 2,608 first/last revision pairs from 3,159 real skills, the gain from an added rule sits almost entirely with rules that introduce something the old version lacked. A new token lifts compliance from a baseline of 0.05 by +0.51 to +0.66; a rule about a token the skill already named starts at 0.61 and lifts it by +0.08 (95% CI +0.03 to +0.12) pooled over 107 probes, and the authors note part of the difference may be headroom, the room left above a high old-version rate ([Wang et al., 2026](https://arxiv.org/abs/2610.04832v1)). The headline figure averages both kinds: "Across 16 open-weight models, an added rule raises compliance in a single answer by +0.41 on average."
 
 ## When this applies

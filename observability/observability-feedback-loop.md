@@ -19,6 +19,8 @@ maturity: established
 
 > A seven-step debug runbook — query, correlate, reason, implement, restart, rerun, verify — that ties the agent's verification predicate back to the originating signal.
 
+Canonical web edition: https://agentpatterns.ai/observability/observability-feedback-loop/ · CC BY 4.0
+
 Learn it hands-on with the [Write and Hope guided lesson](https://learn.agentpatterns.ai/observability/write-and-hope/), which includes quizzes.
 
 ## What the loop is

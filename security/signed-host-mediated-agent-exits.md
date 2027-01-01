@@ -17,6 +17,8 @@ maturity: emerging
 
 > Signed host-mediated exits pair a VM without a network card with an external signer that authorizes boundary crossings and records their outcomes.
 
+Canonical web edition: https://agentpatterns.ai/security/signed-host-mediated-agent-exits/ · CC BY 4.0
+
 Signed host-mediated exits combine containment with authorization evidence. The agent runs inside a VM without a network card. Host services expose narrow channels over `vsock`; a separate signer, unreachable from the guest, decides what passes. Tracekit Box v0 implements this design with Firecracker. The host and signer remain trusted ([Ghosh, sections 3–4](https://arxiv.org/html/2610.38458v1#S3)).
 
 The [network-less egress pattern](network-less-container-unix-socket-egress.md) covers the topology. This design adds signed decisions for connections and commands launched through the host interface, plus per-file approval before changes reach the checkout ([sections 4–5](https://arxiv.org/html/2610.38458v1#S4)).

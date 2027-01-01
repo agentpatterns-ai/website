@@ -17,6 +17,8 @@ maturity: emerging
 
 > Cognitive style shapes how developers converse with Copilot — tailoring per-developer configuration only pays back when team size and tool maturity offset the maintenance cost.
 
+Canonical web edition: https://agentpatterns.ai/human/developer-interaction-style-adaptation/ · CC BY 4.0
+
 A mixed-methods think-aloud study of 27 developers using GitHub Copilot chat identifies five interaction modes and ten underlying needs mapped to problem-solving style and experience ([Richards et al., ICSME 2026](https://arxiv.org/abs/2606.19216v1)). A single default Copilot/Cursor/Claude Code configuration is implicitly tuned for one cognitive style and silently underperforms for the others.
 
 ## Scope and caveats

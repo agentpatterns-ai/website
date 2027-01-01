@@ -18,6 +18,8 @@ maturity: established
 
 > Auto-generated context files do not improve task success and raise cost. Human-written files gain little on success, and tool-specific instructions change agent behavior reliably.
 
+Canonical web edition: https://agentpatterns.ai/instructions/evaluating-agents-md-context-files/ · CC BY 4.0
+
 ## The evidence
 
 Two studies evaluated AGENTS.md-style context files on real coding benchmarks:

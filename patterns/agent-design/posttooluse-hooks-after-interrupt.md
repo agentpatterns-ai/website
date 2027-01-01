@@ -20,6 +20,8 @@ status: current
 
 > PostToolUse hooks survive message interrupts, except when a queued shell command or disabled background tasks make `Ctrl+Enter` act as `Esc`.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/posttooluse-hooks-after-interrupt/ · CC BY 4.0
+
 Claude Code v2.1.319 runs `PostToolUse` hooks on a tool call that finishes after a new message interrupts the turn, and gives them 10 seconds to finish. The changelog states it as "Changed PostToolUse hooks to run, with up to 10 seconds to finish, on tool calls that finish after a new message interrupts the turn" ([Claude Code changelog](https://code.claude.com/docs/en/changelog)). Before that release, "the hooks didn't start after you interrupted the turn with a message, and a running hook was stopped" ([hooks reference](https://code.claude.com/docs/en/hooks#posttooluse-after-an-interrupt)). The guarantee is narrow. Which key you press decides whether the hooks run at all.
 
 ## Which interrupts run the hooks

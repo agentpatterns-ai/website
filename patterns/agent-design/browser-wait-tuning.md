@@ -14,6 +14,8 @@ maturity: emerging
 
 > Browser tool tuning uses traces to identify wasted context and waiting, then checks each harness change against task outcomes.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/browser-wait-tuning/ · CC BY 4.0
+
 Browser tool tuning changes what the model receives and how the runtime executes its requests. LangChain compared seven toolsets before tuning Stagehand through traces and evaluations. Its tools separate compact accessibility snapshots, batched or coded actions, and screenshots ([LangChain report](https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents)).
 
 ## Separate tool selection from wait tuning

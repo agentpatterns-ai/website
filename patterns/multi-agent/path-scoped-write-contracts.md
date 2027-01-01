@@ -20,6 +20,8 @@ maturity: emerging
 
 > A path-scoped write contract names which role may mutate which field of shared state, so the runtime refuses a schema-valid write from the wrong worker.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/path-scoped-write-contracts/ · CC BY 4.0
+
 A path-scoped write contract is the list of state paths one agent role may add to or replace, checked by the runtime before any mutation commits. Give every worker such a contract, route all writes through one validator, and an out-of-role proposal is logged instead of applied. Zhang and colleagues built this as PatchBoard: an Architect agent writes the schema and contracts once, then a deterministic kernel becomes the only component that can mutate committed state ([arXiv:2605.29313v2](https://arxiv.org/abs/2605.29313v2)).
 
 ## When this applies

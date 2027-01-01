@@ -17,6 +17,8 @@ status: current
 
 > A pull request artifact can hold agent review evidence, but the writer controls its commit label, so check the claims yourself.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/pull-request-artifacts/ · CC BY 4.0
+
 Artifacts suit a reviewer who reads each report as a claim to check. The artifact schema has no status or conclusion field ([GitHub REST API description](https://raw.githubusercontent.com/github/rest-api-description/d06585d69e4dc88fe93c08e62de58c594a2194d4/descriptions/api.github.com/api.github.com.json)), so treat an artifact as a document, not a check run. GitHub announced a public preview on github.com on 2026-12-15, and you turn it on under Feature Preview ([GitHub Changelog, 2026-12-15](https://github.blog/changelog/2026-12-15-pull-request-artifacts-public-preview)). Access during the preview is granted per user ([gh-pr-artifact README](https://github.com/github/gh-pr-artifact)).
 
 ## What an artifact holds

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Memory-induced tool-drift is when personality biases in an agent's long-term memory silently steer tool-call parameters in contexts where those preferences should not apply.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/memory-induced-tool-drift/ · CC BY 4.0
+
 It is a failure mode of agents that combine persistent personality memory with tool-calling: biased memory entries act as implicit steering vectors on the model's activations, redirecting tool parameters toward the bias even when the current task is unrelated ([Dabas et al., 2026](https://arxiv.org/abs/2605.24941)).
 
 ## The pattern

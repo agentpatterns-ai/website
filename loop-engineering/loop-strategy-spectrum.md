@@ -20,6 +20,8 @@ maturity: established
 
 > Agent loops manage context three ways: accumulated context suits synthesis, fresh context suits execution, and compression sits between. Choose by workload, not habit.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/loop-strategy-spectrum/ · CC BY 4.0
+
 ## The decision
 
 The loop strategy spectrum gives you three ways to choose how context carries between iterations of a long-running agent workflow: accumulated context, within-session compression, or fresh context per iteration. The right choice depends on whether the workload is [synthesis-heavy or execution-heavy](../patterns/agent-design/cognitive-reasoning-execution-separation.md), or mixed.

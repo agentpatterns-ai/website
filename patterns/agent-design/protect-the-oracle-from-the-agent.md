@@ -19,6 +19,8 @@ status: current
 
 > The session changing behavior must not own the oracle that defines it, and the oracle is larger than the test files.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/protect-the-oracle-from-the-agent/ · CC BY 4.0
+
 Give the agent that changes an implementation no write access to the artifacts that decide whether the change was correct. Stephen Toub drew the rule from GitHub's port of the Copilot runtime to Rust: the agent "cannot also be allowed to silently redefine correctness by weakening a test, updating a snapshot, raising a compatibility baseline, or applying an escape-hatch label, at least not without oversight" ([GitHub Blog, 16 September 2026](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/)). Read that list again. Only the first of the four touches a test.
 
 The control is a permission rather than an instruction. Toub's prescription is to "keep the behavioral contract independent where possible, put sensitive guardrails behind separate ownership or approval, and layer checks with different failure modes so that one mistake isn't enough to ship a big regression" ([GitHub Blog](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/)). Separate ownership over a path is what a [CODEOWNERS entry plus branch protection](../../training/copilot/team-adoption.md) already does for other sensitive code; a pre-write hook does the same job before the commit.

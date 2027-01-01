@@ -18,6 +18,8 @@ maturity: emerging
 
 > Turn a blocked decision into a questionnaire aimed at the one person who holds the missing context, instead of letting the agent guess.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/generated-questionnaires/ · CC BY 4.0
+
 A generated questionnaire is a Markdown document the agent writes for one named human to fill in, covering the questions neither you nor the codebase can answer. Matt Pocock's `to-questionnaire` skill implements it: you supply the recipient and what you need back, and the skill drafts `to-questionnaire-<slug>.md` in the current directory for that person to answer async or to work through with you in a meeting ([AI Hero, The /to-questionnaire Skill](https://www.aihero.dev/skills-to-questionnaire)).
 
 ## Reach for it only when the answers live in another head

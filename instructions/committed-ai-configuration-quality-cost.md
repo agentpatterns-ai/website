@@ -19,6 +19,8 @@ maturity: emerging
 
 > Agent-first repositories with no committed AI configuration take about twice the cognitive-complexity hit after adopting coding agents.
 
+Canonical web edition: https://agentpatterns.ai/instructions/committed-ai-configuration-quality-cost/ · CC BY 4.0
+
 RAMP (Repository AI Maturity Profile) is a four-level scale that grades a repository by the AI configuration files its team has committed. Denisov-Blanch et al. built it from "441 private GitHub repositories from 27 commercial organizations", then re-estimated an existing coding-agent adoption panel within each level. Among agent-first repositories, Level 1 saw cognitive complexity rise 52.70% after adoption against 26.68% at Level 2 or above, and warnings rise 24.08% against 14.04% ([arXiv:2608.25241v1](https://arxiv.org/abs/2608.25241v1)).
 
 ## The four levels

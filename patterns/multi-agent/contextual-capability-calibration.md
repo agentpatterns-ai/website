@@ -20,6 +20,8 @@ maturity: adopted
 
 > Skill-level capability profiles average over heterogeneous task contexts and misdelegate; condition the routing decision on the task features that actually predict success.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/contextual-capability-calibration/ · CC BY 4.0
+
 ## The misdelegation problem
 
 Multi-agent delegation typically treats capability as a fixed per-agent property. Routing then marginalizes over task context — the assumption breaks when performance depends on features the profile discards: horizon length, dependency depth, file health, repo familiarity.

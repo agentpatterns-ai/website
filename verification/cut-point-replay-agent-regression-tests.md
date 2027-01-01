@@ -17,6 +17,8 @@ maturity: emerging
 
 > Serve a recorded agent run's unchanged boundaries from the record and run the changed ones live, so one incident becomes a deterministic regression test.
 
+Canonical web edition: https://agentpatterns.ai/verification/cut-point-replay-agent-regression-tests/ · CC BY 4.0
+
 Set this up only when two conditions hold: every non-deterministic call site in the agent is marked, and you accept that the resulting test covers one input. Given both, a recorded production failure becomes a test that runs on every commit. It costs nothing at the provider whenever the live subset holds no model boundary ([Chawla and Koul, 2026](https://arxiv.org/abs/2609.20625v1)).
 
 ## What gets recorded

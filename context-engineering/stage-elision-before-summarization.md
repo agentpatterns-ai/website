@@ -20,6 +20,8 @@ maturity: emerging
 
 > Run rule-based elision at a soft threshold and summarization only at a hard one. Success rates hold; it is cheapest in seven of eight panels.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/stage-elision-before-summarization/ · CC BY 4.0
+
 Adopt this only when the context window binds. That condition carries the whole result. Across four models and two benchmarks, the success-rate gap between managed context and none "shrinks steadily across 32k, 64k, 96k, and 128k windows: from 35.7 to 15.9, 5.5, and 2.7 percentage points on SWE-Bench, and from 9.5 to 7.5, 4.8, and 2.8 on Terminal-Bench" ([Fan et al., arXiv:2609.20804v1](https://arxiv.org/abs/2609.20804v1)). Where it does bind, the firing order of your compaction mechanisms decides what you spend.
 
 ## The two thresholds

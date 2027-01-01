@@ -22,6 +22,8 @@ maturity: emerging
 
 > One developer passed 112 of 136 tests and could not explain the solution. This review gate is where that surfaces before the merge.
 
+Canonical web edition: https://agentpatterns.ai/workflows/explain-the-change-review-gate/ · CC BY 4.0
+
 An explain-the-change review gate is a review step where the author of a change explains its central mechanism before the change merges, scored against the committed diff rather than against the ticket. A person runs it at merge time, after the test suite and independently of it.
 
 Use the gate where someone will maintain the code, where the change carries core logic, and where you have review minutes to spend. On boilerplate, scaffolding, and throwaway scripts it is overhead. The one study that built this gate and measured it doubts it transfers to experts on routine work: for expert developers "the Explanation Gate would represent purely extraneous load with no germane benefit" ([Sankaranarayanan, arXiv:2602.20206v2](https://arxiv.org/abs/2602.20206v2)).

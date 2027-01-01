@@ -18,6 +18,8 @@ maturity: established
 
 > Compose a sandbox boundary, tiered approvals, an auto-review reviewer, and agent-native telemetry as one governance posture — adopt it only when the trade-off conditions hold.
 
+Canonical web edition: https://agentpatterns.ai/security/sandbox-approvals-auto-review-triad/ · CC BY 4.0
+
 The triad wires an execution boundary, a when-to-ask policy, a reviewer for boundary-crossing requests, and per-action audit logs into one governance posture for coding agents. As OpenAI's Codex posture puts it, "the sandbox defines the technical execution boundary" while "approval policy determines when Codex must ask" ([Running Codex safely at OpenAI](https://openai.com/index/running-codex-safely/)).
 
 ## When the triad pays off

@@ -19,6 +19,8 @@ maturity: established
 
 > AI-generated artifacts reflect the model's statistical priors, not ground truth. Treating them as equivalent to human-verified artifacts introduces feedback loops that compound errors.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/synthetic-ground-truth-fallacy/ · CC BY 4.0
+
 ## The fallacy
 
 Teams use AI to generate tests, evals, documentation, or training examples and [treat the outputs as interchangeable](../patterns/anti-patterns/trust-without-verify.md) with human-verified artifacts. The reasoning: AI is fast and the outputs look correct, so accepting them as ground truth saves time.

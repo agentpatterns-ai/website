@@ -19,6 +19,8 @@ maturity: adopted
 
 > An agent-driven browser is a stateful action space: steps can fail silently, drift, or blow the observation budget.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/browser-as-agent-action-space/ · CC BY 4.0
+
 Give an agent a driven browser only when control flow genuinely depends on what the page returns. That excludes most web automation. An analysis of all 860 WebArena tasks found 81.28% completable "with a purely programmatic plan, without any runtime LLM subroutine", and none requiring runtime replanning ([Piet et al., arXiv:2605.14290](https://arxiv.org/abs/2605.14290v1)). Where a script expresses the task, write one. It is deterministic and reviewable in a diff. It also bounds untrusted content: page text "may influence values or branches inside a predefined execution graph, but it cannot redefine the user task."
 
 Past that gate, the browser becomes an action space rather than a document. Three design decisions carry it.

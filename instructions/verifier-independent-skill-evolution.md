@@ -20,6 +20,8 @@ maturity: emerging
 
 > Extract operational records from inspectable tool scripts and align them with `SKILL.md` and traces to revise skills without a task verifier.
 
+Canonical web edition: https://agentpatterns.ai/instructions/verifier-independent-skill-evolution/ · CC BY 4.0
+
 Verifier-Independent Skill Evolution (VISE) revises `SKILL.md` workflow guidance from tool source code and an unlabeled execution trace ([Liu et al., 2026](https://arxiv.org/abs/2611.32480v1)). Use it when task-specific verifiers are unavailable and skills rely on inspectable local scripts. The pipeline extracts structured operational records before editing and leaves scripts frozen. Added to four evolution methods across SkillsBench and SkillLearnBench on GPT-5.5, it raised overall average task success (P@1) by 9.14 to 13.35 percentage points over No-verifier ([Liu et al., 2026](https://arxiv.org/abs/2611.32480v1)). Three-run success (Hit3) rose by 12.36 to 18.29 points.
 
 ## When this applies

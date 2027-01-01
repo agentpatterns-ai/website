@@ -18,6 +18,8 @@ maturity: emerging
 
 > Replaying recorded coding-agent runs scores a stop rule offline; in one study the deployable rule saved 22.8% without establishing non-inferiority.
 
+Canonical web edition: https://agentpatterns.ai/verification/anytime-stop-rule-evaluation/ · CC BY 4.0
+
 Anytime evaluation replays recorded runs, scores every intermediate patch with hidden tests, and prices each step, so a rule that only ends a run or picks an earlier patch is tested on runs you already have. In the primary study the hindsight saving at passing self-tests ran from under 1% to 57% of cost across eight open models in two scaffolds on SWE-bench Verified: 57% for Qwen3.6-27B in SWE-agent, 25% in mini-SWE-agent ([Yang et al., 2026](https://arxiv.org/abs/2611.22901v1), Abstract, §4.3). Those bounds read the hidden tests, so no deployable rule reaches them. The deployable rule, stop when the same patch passes a self-test twice, saved 22.8% at -1.0 points on 386 new Qwen3.6-27B runs in mini-SWE-agent, but the preregistered test did not establish non-inferiority (Table 2, §4.3). Tasks are limited to those whose gold patch passes, and no closed-API model was run (§3, §7).
 
 ## Why the quality effect varies

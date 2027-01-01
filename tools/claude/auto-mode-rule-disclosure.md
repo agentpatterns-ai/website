@@ -17,6 +17,8 @@ status: current
 
 > From Claude Code 2.1.353, auto mode shows Claude your block rules, so each rule has to hold after Claude reads it.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/auto-mode-rule-disclosure/ · CC BY 4.0
+
 The 2.1.353 changelog entry, dated December 18, 2026, reads: "Changed auto mode to show Claude the block rules from your settings (`permissions.deny`, `autoMode.soft_deny`, `autoMode.hard_deny`), on every provider, so it runs into them less often" ([changelog 2.1.353](https://code.claude.com/docs/en/changelog#2-1-353)). This page's test for each rule: would you let Claude quote it, and does its control still work once Claude has read it?
 
 As of December 19, 2026, the docs on auto mode configuration, permissions and permission modes do not mention the disclosure, so this page does not say how managed settings or subagents are treated, or whether you can turn it off.

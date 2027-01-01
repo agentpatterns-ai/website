@@ -17,6 +17,8 @@ aliases:
 
 > Split a wrong grounded answer by whether the context held it, then make the extraction half checkable with typed fields and verbatim evidence spans.
 
+Canonical web edition: https://agentpatterns.ai/verification/typed-generation-contract/ · CC BY 4.0
+
 ## Split the failure before you pick a fix
 
 A wrong answer from a retrieval-grounded step belongs to one of two classes, and they have opposite fixes. Either the retrieved context contained the answer and the step still emitted the wrong value, or the context never contained it. Better retrieval fixes the second and does nothing for the first. A typed output contract fixes the first and cannot manufacture what retrieval failed to deliver.

@@ -15,6 +15,8 @@ maturity: established
 
 > MCP elicitation lets servers pause a tool call to request structured input; Claude Code hooks intercept, auto-fill, validate, or suppress those requests.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-elicitation/ · CC BY 4.0
+
 ## Elicitation versus upfront parameters
 
 Tool schemas set inputs statically at registration time. Some inputs are only known mid-task, after the server inspects state, resolves dependencies, or reaches a decision point. Elicitation covers that gap: the MCP server requests structured input when it needs it, not before.

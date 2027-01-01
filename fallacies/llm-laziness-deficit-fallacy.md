@@ -19,6 +19,8 @@ maturity: established
 
 > The belief agents can be instructed into the virtue of laziness; because LLMs pay no time cost, restraint comes from harness gates, not prompts.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/llm-laziness-deficit-fallacy/ · CC BY 4.0
+
 ## The fallacy
 
 Larry Wall named laziness a programmer virtue: the drive to produce crisp abstractions so future you spends less time on clunky ones. Bryan Cantrill's ["The peril of laziness lost"](https://bcantrill.dtrace.org/2026/04/12/the-peril-of-laziness-lost/) names the cost function that produces it: "The best engineering is always borne of constraints, and the constraint of our time places limits on the cognitive load of the system that we're willing to accept."

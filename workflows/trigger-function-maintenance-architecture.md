@@ -19,6 +19,8 @@ maturity: emerging
 
 > Wire maintenance events to a small catalog of callable agent functions over a pre-built index and damp the queue at three points.
 
+Canonical web edition: https://agentpatterns.ai/workflows/trigger-function-maintenance-architecture/ · CC BY 4.0
+
 A trigger-to-function architecture pairs an event catalog with a small set of callable agent operations so maintenance starts without a prompt. Dan Adler names both halves on the Sourcegraph blog. The triggers are "'8am on Monday,' a new commit landed in an upstream repo, a new Common Vulnerabilities and Exposures (CVE) was published, a supply chain attack was reported, production logs showed high latency in our indexed search pod". The functions are "a Deep Search codebase-wide investigation, a notification to a human via Slack or email, a coding agent deployed to fix an issue and push a PR, a mechanism to generate batch changes across a codebase" ([Sourcegraph, 2026-09-21](https://sourcegraph.com/blog/the-autonomous-codebase)).
 
 ## The brownfield maintenance problem

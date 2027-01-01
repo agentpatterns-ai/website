@@ -20,6 +20,8 @@ maturity: emerging
 
 > Two tool definitions exposing the identical executable action can produce agent success rates at opposite ends of the scale. That gap is tool-schema bias.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/tool-schema-bias/ · CC BY 4.0
+
 Tool-schema bias is systematic variation in an agent's task success across tool schemas that expose the same executable actions and reach the same environment states. An executable rewriting framework applied nine operators to one native schema, checked every variant against the native actions and final states, and ran eleven models on up to 32 variants. The finding: "success rates range from complete failure to 97% depending solely on the schema" ([Liu et al., arXiv:2609.34971v2](https://arxiv.org/abs/2609.34971v2)). Two conditions bound what to do about it: the effect concentrates in a few of the schema decisions, and it belongs to the model you measured rather than to schemas in general.
 
 ## Which schema changes move the number

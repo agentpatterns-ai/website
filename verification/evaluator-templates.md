@@ -17,6 +17,8 @@ maturity: established
 
 > Treat judge prompts as parameterized templates for the narrow set of evaluation questions whose shape is portable across domains. Use custom evaluators for everything else.
 
+Canonical web edition: https://agentpatterns.ai/verification/evaluator-templates/ · CC BY 4.0
+
 ## What templates actually solve
 
 Every agent project re-authors the same judge prompts: prompt-injection detection, PII leakage, format adherence, tool-choice correctness, trajectory accuracy. LangSmith shipped 30+ evaluator templates on April 16, 2026, across six categories — Security, Safety, Quality, Conversation, Trajectory, Image & Voice — as LLM-as-judge prompts and rule-based evaluators with tuned defaults. [Source: [Reusable Evaluators and Evaluator Templates in LangSmith](https://blog.langchain.com/reusable-langsmith-evaluator-templates/)]
@@ -166,6 +168,7 @@ The template carries the portable question. The custom judge carries the domain-
 ## Related
 
 - [LLM-as-Judge Evaluation with Human Spot-Checking](../workflows/llm-as-judge-evaluation.md)
+- [Eval Smell](eval-difficulty-product-smell.md) — what to change in the product when its output is hard to grade
 - [Anti-Reward-Hacking: Rubrics That Resist Gaming](anti-reward-hacking.md)
 - [Meta-Evaluate the LLM Judge Before Trusting Rubric Verdicts](meta-evaluate-llm-judge-rubric-verification.md) — measure a template judge's reliability against human labels before trusting its rubric verdicts at scale
 - [Eval-Driven Development](../workflows/eval-driven-development.md)

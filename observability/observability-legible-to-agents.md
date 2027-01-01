@@ -14,6 +14,8 @@ maturity: established
 
 > Wire browser automation, metrics, and structured logs into agent context so agents can reproduce bugs, verify fixes visually, and reason about system behavior.
 
+Canonical web edition: https://agentpatterns.ai/observability/observability-legible-to-agents/ · CC BY 4.0
+
 ## The gap
 
 !!! note "Not about observing agents"

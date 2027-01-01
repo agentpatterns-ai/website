@@ -19,6 +19,8 @@ maturity: emerging
 
 > Recording a failed tool call verbatim multiplies a sub-1.7B model's per-token odds of sending that exact call again by 2.8.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/verbatim-failure-records/ · CC BY 4.0
+
 ## When this applies
 
 Three conditions bound the result, and all three must hold before you change a harness over it. The model is instruction-tuned and at or below 1.7B parameters, decoding is greedy, and the harness writes the failed call's own text back into the transcript beside the error. [Gumaan, 2026](https://arxiv.org/abs/2608.23651v1) measured six such checkpoints across four families, in simulated tool calling and MBPP program repair.

@@ -17,6 +17,8 @@ maturity: emerging
 
 > A green mock-based suite can miss real integration failures; mock-boundary validation checks the browser, model API, and SDK behavior it replaces.
 
+Canonical web edition: https://agentpatterns.ai/verification/mock-boundary-validation-agent-built-systems/ · CC BY 4.0
+
 List the boundaries your suite replaces with a test double, then check each one against the real thing before you read a green run as working software. An experience report on one developer building a compliance-critical exam-grading application, with an assistant writing all the code, records that "Four features passed the full suite and an automated headless smoke test, yet failed in use". Its authors draw the practitioner recommendation from that: "Validate in the real environment, not only against mocks: the browser, the language model, and integration boundaries are where the costly defects hide" ([Weber, Zimmermann and Franceschetti, arXiv:2610.30916v1](https://arxiv.org/abs/2610.30916v1)).
 
 ## What the case reports, and how far it reaches

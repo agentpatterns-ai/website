@@ -18,6 +18,8 @@ maturity: emerging
 
 > Where longer reasoning helps a task, a stronger model at higher effort should score higher; an eval missing that ordering is itself the fault.
 
+Canonical web edition: https://agentpatterns.ai/verification/capability-ladder-eval-probe/ · CC BY 4.0
+
 Before you trust an eval score, run it again on a weaker model and at a lower effort setting. You already know which way those two scores should move, so the ordering they produce is a reading you can check. The source that names this test puts the diagnosis beside the property: "More capable models and higher effort levels typically should perform better on an evaluation. If they don't, ambiguous tasks or a miscalibrated grader often are hobbling performance" ([Martin, claude.dev, 2026](https://claude.dev/blog/automating-eval-design-and-hillclimbing/)).
 
 ## When the probe is worth running

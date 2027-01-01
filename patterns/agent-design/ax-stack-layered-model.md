@@ -19,6 +19,8 @@ maturity: adopted
 
 > The AX stack names four layers — model, harness, agent extensions, technology surface — to locate where an agent failure or optimization lives.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/ax-stack-layered-model/ · CC BY 4.0
+
 ## When this helps (and when it misleads)
 
 The stack is a diagnostic and communication tool, not an architecture. Use it when a team needs shared vocabulary to locate a failure ("the agent picked the wrong SDK — that is an extensions-layer problem, not a model swap") or to prioritize where to invest first. Treat the fixed and open boundaries as approximate, not absolute. The cases where the framing actively misleads are cataloged in [when this backfires](#when-this-backfires) below.

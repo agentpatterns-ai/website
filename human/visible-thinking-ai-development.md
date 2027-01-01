@@ -13,6 +13,8 @@ maturity: adopted
 
 > Visible thinking documents reasoning in commits, PRs, and branch names once AI compresses code production.
 
+Canonical web edition: https://agentpatterns.ai/human/visible-thinking-ai-development/ · CC BY 4.0
+
 ## Why documenting reasoning becomes the bottleneck
 
 AI coding tools compress the time between idea and implementation: in a controlled GitHub study, developers using Copilot finished the same task in an average of 1 hour 11 minutes, against 2 hours 41 minutes without it — 55% faster ([GitHub: Quantifying GitHub Copilot's Impact on Developer Productivity and Happiness](https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/)). Code production is no longer the bottleneck. What stays scarce is the reasoning trail — why you made a decision, what alternatives you considered, what constraints shaped the solution. This is the same replayable record that [trajectory logging](../observability/trajectory-logging-progress-files.md) captures from agent runs.

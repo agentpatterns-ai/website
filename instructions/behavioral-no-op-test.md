@@ -18,6 +18,8 @@ maturity: emerging
 
 > A no-op is a line the model already obeys by default. Delete it, rerun the task, and check whether behavior moved.
 
+Canonical web edition: https://agentpatterns.ai/instructions/behavioral-no-op-test/ · CC BY 4.0
+
 The no-op test decides whether a single line in an agent-facing document earns its place. Remove the line, rerun a task it governs, and compare the result against the unedited run. A line that changes nothing restates a default the model already holds, so it spends tokens and attention to buy nothing. The test covers every document an agent reads, because a skill, an `AGENTS.md`, a spec, and a ticket differ in packaging rather than in craft ([Pocock, writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)).
 
 ## When this applies

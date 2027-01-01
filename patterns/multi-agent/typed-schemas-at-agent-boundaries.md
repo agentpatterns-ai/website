@@ -17,6 +17,8 @@ maturity: adopted
 
 > Formal schemas at every agent-to-agent interface establish explicit contracts that prevent state mismanagement, unpredictable outputs, and silent failures in multi-agent systems.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/typed-schemas-at-agent-boundaries/ · CC BY 4.0
+
 ## The problem is missing structure, not model limits
 
 Most multi-agent failures come from missing structure at handoff points, not from gaps in model capability. When agents exchange unstructured text, each agent must guess the format, infer missing fields, and handle ambiguous outputs. [GitHub's engineering team names this as the main failure mode](https://github.blog/ai-and-ml/generative-ai/multi-agent-workflows-often-fail-heres-how-to-engineer-ones-that-dont/) in multi-agent workflows. They recommend the same rigor you apply to distributed systems.

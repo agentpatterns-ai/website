@@ -19,6 +19,8 @@ maturity: established
 
 > A `serverName`-only MCP allowlist filters the user-chosen label, not the underlying server — any binary or URL the user calls `github` passes the check.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/mcp-allowlist-label-vs-identity/ · CC BY 4.0
+
 Claude Code's managed MCP allowlist accepts three matching keys: `serverUrl` (URL pattern with `*` wildcards), `serverCommand` (exact-match command and arguments), and `serverName` (the label assigned at `claude mcp add` time). The first two pin to artifacts the user does not own. The third is a string the user picks, and the vendor doc tags it with a Warning: "An allowlist that uses only `serverName` entries is not a security control … so a user can call any server `github`. To enforce which servers actually run, add `serverCommand` or `serverUrl` entries" ([Match servers by URL, command, or name](https://code.claude.com/docs/en/managed-mcp#match-servers-by-url-command-or-name)).
 
 The trap lands because `serverName` is the most familiar matching shape — it matches how `~/.claude.json` and `.mcp.json` are keyed, and how `claude mcp get <name>` resolves servers locally. Admins reach for it first and ship a policy that filters labels their users control.

@@ -15,6 +15,8 @@ maturity: established
 
 > Distribute shared agent skills, instruction files, and coding conventions from a central repository to downstream projects — enforcing consistency without monolithic coupling.
 
+Canonical web edition: https://agentpatterns.ai/workflows/central-repo-shared-agent-standards/ · CC BY 4.0
+
 ## The multi-repo drift problem
 
 When agent instructions live only in individual repositories, drift is inevitable. [Team A updates their linting conventions, Team B copies an older version, and Team C writes their own from scratch](../patterns/anti-patterns/copy-paste-agent.md). Within months, agents across the organization follow different standards for the same concerns — code style, commit format, security checks, naming patterns.

@@ -17,6 +17,8 @@ last_reviewed: 2026-05-27
 
 > Evals measure agent quality across runs and over time — they answer "is the agent getting better or worse?" in a way that traditional tests cannot.
 
+Canonical web edition: https://agentpatterns.ai/training/eval-driven-development/what-evals-are/ · CC BY 4.0
+
 ---
 
 ## The Non-Determinism Problem

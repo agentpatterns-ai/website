@@ -17,6 +17,8 @@ maturity: emerging
 
 > Elicit action confidence and request uncertainty as two separate prompted scalars so a black-box agent asks the user only when ambiguity lives in the spec.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/prompted-uncertainty-decomposition-clarification/ · CC BY 4.0
+
 Use this technique when the agent runs against a closed model API, the action space is not a typed tool schema, and a human is available to answer mid-task — and only then. Outside those conditions the prompted scalars are unreliable enough that the question becomes "did the agent ask because it was uncertain, or because it was overconfident in being uncertain?"
 
 ## The routing problem the decomposition solves

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Claude Code 2.1.346 can put custom and appended system prompts on trace spans. Leave that off unless one debugging session needs it.
 
+Canonical web edition: https://agentpatterns.ai/observability/system-prompts-on-trace-spans/ · CC BY 4.0
+
 Claude Code 2.1.346 added `OTEL_LOG_SYSTEM_PROMPTS`. The changelog says it "puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default" ([Claude Code changelog 2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)). A span that carries the prompt makes a bad run easier to explain. It also copies the prompt into every backend that stores the span. Enable it for one debugging session, send the traces to a collector with short retention and a narrow reader list, and do not set it fleet-wide.
 
 ## What the docs say and leave out

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Plant deterministic bugs, then verify captured signals lead an agent to the responsible layer. Logs that exist but don't reveal cause are noise, not observability.
 
+Canonical web edition: https://agentpatterns.ai/verification/planted-bug-observability-calibration/ · CC BY 4.0
+
 Planted bugs are deterministic, deliberately injected defects. Their role is to calibrate the observability stack, not to be fixed. They are the inverse of [Incident-to-Eval Synthesis](incident-to-eval-synthesis.md): incidents validate end-to-end behavior against known failures; planted bugs validate the instrumentation that watches it against known causes.
 
 ## Why plant bugs

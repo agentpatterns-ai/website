@@ -20,6 +20,8 @@ maturity: established
 
 > Multi-turn conversation evaluation pairs per-turn scoring with a trace-level resolution check to catch failures that compound across turns.
 
+Canonical web edition: https://agentpatterns.ai/verification/multi-turn-conversation-evaluation/ · CC BY 4.0
+
 ## Two layers, different failures
 
 A conversational agent can score 100% on per-turn brand alignment while resolving 40% of issues — every reply is polite and policy-compliant, but the conversation never reaches a fix. Per-turn scoring sees only local quality. It cannot tell whether the agent dropped a fact from turn 2 or kept the user in a polite loop. ([Braintrust, 2026](https://www.braintrust.dev/blog/multi-turn-scoring))

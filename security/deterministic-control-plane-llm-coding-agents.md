@@ -20,6 +20,8 @@ maturity: emerging
 
 > Govern coding-agent configurations as an installed supply chain — SHA-256 hashes, a per-project lockfile, and declared permission tiers.
 
+Canonical web edition: https://agentpatterns.ai/security/deterministic-control-plane-llm-coding-agents/ · CC BY 4.0
+
 ## When This Pattern Applies
 
 The content-addressed control plane is net-positive only inside a narrow envelope. Outside it, the lockfile machinery is overhead on an artifact whose contents do not measurably move agent behavior ([Gloaguen et al., 2026](https://arxiv.org/abs/2602.11988); [McMillan, 2026](https://arxiv.org/abs/2605.10039)). The three conditions:

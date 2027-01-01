@@ -15,6 +15,8 @@ status: current
 
 > The April 2026 OpenAI Agents SDK update ships three primitives — controlled sandboxes, an inspectable harness, and configurable memory — in one Python library.
 
+Canonical web edition: https://agentpatterns.ai/tools/openai-agents-sdk/ · CC BY 4.0
+
 ## What shipped
 
 OpenAI [released the Agents SDK update](https://openai.com/index/the-next-evolution-of-the-agents-sdk/) on 2026-04-15. It consolidates three primitives that teams previously assembled themselves:

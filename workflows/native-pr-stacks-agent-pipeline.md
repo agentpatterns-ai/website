@@ -18,6 +18,8 @@ maturity: emerging
 
 > Native pull request stacks end the third-party tool requirement for shallow same-repo chains and move the remaining cost onto your automation.
 
+Canonical web edition: https://agentpatterns.ai/workflows/native-pr-stacks-agent-pipeline/ · CC BY 4.0
+
 GitHub made stacked pull requests generally available on 2026-10-06, so a chain of dependent pull requests no longer needs Graphite, ghstack, or spr to hold it together ([GitHub Changelog, 2026-10-06](https://github.blog/changelog/2026-10-06-stacked-pull-requests-generally-available)). For an unattended pipeline the change is narrower than the headline.
 
 ## The unattended pipeline problem

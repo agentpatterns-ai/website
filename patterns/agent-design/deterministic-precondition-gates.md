@@ -19,6 +19,8 @@ maturity: emerging
 
 > A deterministic, read-only predicate checks a proposed tool call against current state and blocks a forbidden write before it silently corrupts that state.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/deterministic-precondition-gates/ · CC BY 4.0
+
 A deterministic precondition gate is a pure function `g(tool_name, args, state) → {allow, reject}` that runs on the write path, before a mutating tool call executes. It reads the same operational state the agent reads, makes no model call, and performs no write of its own. If the proposed transition breaks policy, the gate short-circuits the call and returns a structured rejection instead of letting the tool run. The point is to catch a specific failure: a policy-permissive tool that executes any well-formed call, so the agent reaches a forbidden state while its self-report still looks clean ([Reddy, Challaram & Basu, arxiv:2607.07405](https://arxiv.org/abs/2607.07405)). This is the deterministic counterpart to a [probabilistic reviewer](verification-gated-agent-autonomy.md): the reviewer is an LLM judging output; the gate is a fixed predicate on state, checked before the write.
 
 ## When this applies

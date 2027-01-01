@@ -18,6 +18,8 @@ maturity: established
 
 > The discipline of designing agent environments -- layered architecture, mechanical enforcement, legibility -- so agents reliably produce correct results. Environment design matters more than prompting.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-engineering/ · CC BY 4.0
+
 Learn it hands-on: [Capstone — The Harness Decision Table](https://learn.agentpatterns.ai/harness-engineering/capstone/) — guided lesson with quizzes.
 
 ## The discipline

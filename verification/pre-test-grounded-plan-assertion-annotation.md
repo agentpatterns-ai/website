@@ -18,6 +18,8 @@ status: current
 
 > A source-read test plan plus pre-action assertion annotation makes UI-verifying agents commit to expected behavior upfront, cutting false-pass rationalization.
 
+Canonical web edition: https://agentpatterns.ai/verification/pre-test-grounded-plan-assertion-annotation/ · CC BY 4.0
+
 ## The technique
 
 When an agent verifies its own change end-to-end — computer use, browser use, or any UI-driving test mode — two structural disciplines cut false passes:

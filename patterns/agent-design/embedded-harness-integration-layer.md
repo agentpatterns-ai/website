@@ -18,6 +18,8 @@ maturity: adopted
 
 > Adopting an agent harness fixes an integration layer (one-shot, SDK, or app server), and that choice decides what the host application still builds.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/embedded-harness-integration-layer/ · CC BY 4.0
+
 A harness is the execution system wrapped around the model call. It maintains context over time, calls tools, exposes progress, handles failures, and requests human approval. OpenAI's name for it is direct: "That surrounding execution system is the harness" ([OpenAI](https://developers.openai.com/blog/codex-as-a-platform)). Adopting an open one is a layer decision, and the layer you pick sets what your application still has to build.
 
 ## When to adopt at all

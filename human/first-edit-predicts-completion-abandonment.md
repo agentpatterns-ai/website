@@ -18,6 +18,8 @@ maturity: emerging
 
 > Developers who open by customizing an AI completion abandon it 23% of the time, against 12% for those who change its functionality first.
 
+Canonical web edition: https://agentpatterns.ai/human/first-edit-predicts-completion-abandonment/ · CC BY 4.0
+
 Renaming a completion's variables and adjusting its literals is the opening move most associated with discarding the whole thing later ([Liang et al., 2026](https://arxiv.org/abs/2607.25130v2)). Fixing an error in it, or changing what it does, is not.
 
 ## What the evidence covers, and what it does not

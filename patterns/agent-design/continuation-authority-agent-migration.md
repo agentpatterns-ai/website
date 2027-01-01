@@ -19,6 +19,8 @@ maturity: emerging
 
 > Continuation authority is the right to act as a migrated agent, and copying that agent's memory does not transfer it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/continuation-authority-agent-migration/ · CC BY 4.0
+
 Swapping an agent's model, harness, or host moves two things that need to move separately. State copies freely. The right to produce external effects on the agent's behalf should not, because a backup and an attacker can both copy state. Zhao and Zhao separate the two: memory is "evidence of history, not exclusive proof of continuation", because "a backup, fork, or attacker can copy it" ([arXiv:2609.00546v1](https://arxiv.org/abs/2609.00546v1)). Authority lives in the deployment boundary and is granted once per migration.
 
 ## When this applies

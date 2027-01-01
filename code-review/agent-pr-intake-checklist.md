@@ -19,6 +19,8 @@ maturity: emerging
 
 > Reviewers in one survey spent effort on agent PRs that arrived with visible ownership, and an intake checklist makes that expectation explicit.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-pr-intake-checklist/ · CC BY 4.0
+
 ## The checklist, and where it applies
 
 An agent PR intake checklist asks the submitter to show, before review starts, what the change is, why it fits the project, how it was validated beyond CI, and who will maintain it. The checklist rests on a survey of 239 practitioners from 31 countries ([arXiv:2610.11179v1](https://arxiv.org/abs/2610.11179v1)). Treat it as something to pilot, not as established practice, for the reasons in the next section.

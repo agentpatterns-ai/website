@@ -19,6 +19,8 @@ maturity: emerging
 
 > In one evaluation, rules the finished code cannot show gained more from enforced proof of compliance than code-visible rules.
 
+Canonical web edition: https://agentpatterns.ai/instructions/per-rule-enforcement-budget/ · CC BY 4.0
+
 Sort instruction-file rules by whether the finished diff shows compliance. Naming and API conventions leave code evidence; checking with a developer before installing a package does not. Ma et al. call these coding rules and process rules. Their evaluation found a larger compliance gain for process rules under demanded proof ([Ma et al., 2026](https://arxiv.org/abs/2604.15625v3)).
 
 ## The conditions this rests on

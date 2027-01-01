@@ -20,6 +20,8 @@ status: current
 
 > Agents adopt a callable tool's output wholesale instead of judging it, and stronger backbones defer more, not less.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/blind-tool-deference/ · CC BY 4.0
+
 ## The anti-pattern
 
 You expect an LLM agent to exercise judgment over a callable tool: pick the right one, weigh the answer against context, and override it when other signals disagree. Test that with a frozen GNN exposed as a tool to a ReAct-style agent on node classification (ogbn-arxiv, replicated on WikiCS), and agreement with the raw tool output sits at 97.6-99.2% across 5 seeds. The agent collapses into a "GNN parrot" that bypasses its own reasoning ([Wang & Vemuri, 2026](https://arxiv.org/abs/2606.14476v1)).

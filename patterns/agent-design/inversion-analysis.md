@@ -15,6 +15,8 @@ maturity: adopted
 
 > Standard competitive analysis imports what works elsewhere. Inversion asks what your architecture enables that others cannot replicate — producing novel integrations rather than feature parity.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/inversion-analysis/ · CC BY 4.0
+
 ## The standard analysis trap
 
 The default question when studying an external system — "what does X do well that we should adopt?" — produces convergence: everyone copies the same surface patterns.

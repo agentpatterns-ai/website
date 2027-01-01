@@ -14,6 +14,8 @@ maturity: established
 
 > Accepting agent output as correct because it looks polished — without independent verification.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/trust-without-verify/ · CC BY 4.0
+
 Learn it hands-on: [Trust Without Verify](https://learn.agentpatterns.ai/anti-patterns/trust-without-verify/) — guided lesson with quizzes.
 
 ## The pattern

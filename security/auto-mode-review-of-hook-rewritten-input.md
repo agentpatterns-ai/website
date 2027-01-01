@@ -18,6 +18,8 @@ status: current
 
 > Auto mode's server check reviews the input Claude wrote, so a hook rewrite with no `permissionDecision` can get the call denied.
 
+Canonical web edition: https://agentpatterns.ai/security/auto-mode-review-of-hook-rewritten-input/ · CC BY 4.0
+
 This applies when your session is in auto mode, the server reviews its actions, and a `PreToolUse` hook returns `updatedInput`, the field that replaces a tool's input. The vendor states the mismatch: the server reviewed "the input Claude wrote, not the input your hook returned". With no `permissionDecision`, "Claude Code can deny the changed call" ([hooks reference](https://code.claude.com/docs/en/hooks#pretooluse-updatedinput-in-auto-mode)). The denial "isn't a judgment that the action is unsafe" ([error reference](https://code.claude.com/docs/en/errors#hook-changed-input-after-review)).
 
 Many sessions ask for server review on new enough versions. They include direct Anthropic API connections (as Anthropic rolls it out), Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, LLM gateways, and Anthropic-hosted cloud sessions ([permission modes](https://code.claude.com/docs/en/permission-modes#server-side-classifier-review)). The `Auto mode server` row in `/status` shows whether yours runs on the server ([changelog 2.1.278](https://code.claude.com/docs/en/changelog#2-1-278)).

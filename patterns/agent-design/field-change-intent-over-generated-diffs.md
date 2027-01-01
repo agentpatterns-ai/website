@@ -18,6 +18,8 @@ maturity: emerging
 
 > The agent emits a field-change intent; a deterministic editor finds the target scalar's character span and replaces only that span.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/field-change-intent-over-generated-diffs/ · CC BY 4.0
+
 A field-change intent is a structured record of a config edit — resource kind, resource name, field path, new value — carrying no file bytes. The agent picks the field; a deterministic pipeline works out where that field sits and rewrites those characters only. The split takes away the half of the job models are worst at, which is locating bytes.
 
 ## When this applies

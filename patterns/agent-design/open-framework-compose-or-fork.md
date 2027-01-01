@@ -18,6 +18,8 @@ maturity: emerging
 
 > Composing a harness on a maintained open framework buys an upgrade path worth exactly as much as the upstream's compatibility commitment.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/open-framework-compose-or-fork/ · CC BY 4.0
+
 A team self-hosting a coding agent obtains its harness one of three ways: compose on a maintained framework, fork one, or write it. Composition's case is the upgrade path: pull upstream improvements without re-applying your own changes. LangChain makes that case for its Open SWE framework directly: "When Deep Agents improves (better context management, more efficient planning, optimized token usage), you can incorporate those improvements without rebuilding your customizations" ([LangChain, 17 March 2026](https://blog.langchain.com/open-swe-an-open-source-framework-for-internal-coding-agents)). The case holds only when upstream means to keep that interface stable, so check before reading the architecture diagram.
 
 All three routes ship at scale. LangChain sets Open SWE beside three internal systems in one comparison table, based on publicly available information. It records Open SWE and Ramp's Inspect as composed, Stripe's Minions as "Forked (Goose)", and Coinbase's Cloudbot as built from scratch ([LangChain, 17 March 2026](https://blog.langchain.com/open-swe-an-open-source-framework-for-internal-coding-agents)). Modal confirms the Inspect reading: "Inside the sandbox, OpenCode runs as the coding agent" ([Modal, 19 February 2026](https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal)).
@@ -73,6 +75,7 @@ The sandbox row is the cheap lesson: recovery logic written against the announce
 ## Related
 
 - [Managed vs Self-Hosted Agent Harness](managed-vs-self-hosted-harness.md) — who runs the harness, decided on five signals
+- [Stripe Kai Case Study](../../workflows/stripe-kai-deep-agents-case-study.md) — how one team built a knowledge agent on Deep Agents
 - [Choosing an Integration Layer for an Embedded Agent Harness](embedded-harness-integration-layer.md) — how a host application talks to the harness it adopts
 - [Production Hosting Topology for Self-Hosted Agent SDK Runtimes](agent-sdk-hosting-topology.md) — what running one costs in containers, credentials, and isolation
 - [Harness Impermanence](harness-impermanence.md) — why harness code should be cheap to delete

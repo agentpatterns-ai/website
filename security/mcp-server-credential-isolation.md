@@ -14,6 +14,8 @@ maturity: established
 
 > Spawn each MCP server with its own minimal environment scope so one server's credentials never leak to every other server.
 
+Canonical web edition: https://agentpatterns.ai/security/mcp-server-credential-isolation/ · CC BY 4.0
+
 Per-server MCP environment scoping is a configuration posture. The host spawns each MCP server with its own explicit, minimal environment block, not the agent host's full environment. A GitHub server sees `GITHUB_TOKEN`. A Postgres server sees `DATABASE_URL`. A Stripe server sees `STRIPE_KEY`. None sees the others, so a compromised or tricked server's blast radius stays bounded by what the operator granted.
 
 ## The default that leaks

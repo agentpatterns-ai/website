@@ -17,6 +17,8 @@ maturity: emerging
 
 > Semantic density optimization maximizes task-relevant tokens for agents — cut structural ceremony while preserving naming, docs, and commit context agents cannot cheaply reconstruct.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/semantic-density-optimization/ · CC BY 4.0
+
 Related lesson: [Signal Per Token](https://learn.agentpatterns.ai/context-engineering/signal-per-token/) covers this concept in a hands-on lesson with quizzes.
 
 ## The compression paradox

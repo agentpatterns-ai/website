@@ -18,6 +18,8 @@ maturity: emerging
 
 > Map coding-agent trace spend many-to-many to pull requests as a diagnostic lens, paired with task stratification, quality checks, and billing reconciliation.
 
+Canonical web edition: https://agentpatterns.ai/observability/outcome-attributed-coding-agent-spend/ · CC BY 4.0
+
 Outcome-attributed coding-agent spend tracking links session traces many-to-many to GitHub pull requests or GitLab merge requests while labeling non-PR sessions by work type ([LangChain Blog, 2026-11-18](https://www.langchain.com/blog/langsmith-coding-agents-roi)). Use it as an operational diagnostic across multi-agent fleets, subject to four conditions: stratify comparisons by task type, pair spend with review and defect checks, reconcile trace estimates against contracted or seat billing, and forbid using it as an individual productivity target.
 
 ## Why raw token totals fail

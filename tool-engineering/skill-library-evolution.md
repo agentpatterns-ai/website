@@ -18,6 +18,8 @@ maturity: adopted
 
 > Skill libraries that grow without lifecycle governance degrade agent performance through choice overload, context bloat, and unreliable tool selection. Treat your skill library as a living system with explicit stages, quality gates, and pruning.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-library-evolution/ · CC BY 4.0
+
 ## Why persist skills
 
 Agent sessions are stateless by default — each session rediscovers solutions already found in prior runs. Persisting agent-written code as named skill files makes prior solutions available for later sessions rather than regenerating them. [Source: [Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)]

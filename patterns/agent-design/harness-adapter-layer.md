@@ -19,6 +19,8 @@ maturity: emerging
 
 > One interface across several coding-agent harnesses is worth its cost only when you need two of them and can live in the intersection.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-adapter-layer/ · CC BY 4.0
+
 A harness adapter layer puts one interface in front of several coding-agent harnesses, so changing agent becomes a dependency change rather than an integration rewrite. Vercel's AI SDK ships the design: "The harness layer lets your application run different coding agents through the same `HarnessAgent` interface, so you can switch agents without changing your application code" ([Vercel changelog, 2026-09-10](https://vercel.com/changelog/github-copilot-ai-sdk-harness-adapter)). Ten adapters exist, each normalizing one runtime's "sessions, stream events, tools, usage, lifecycle state, and configuration into the harness contract" ([AI SDK adapter table](https://github.com/vercel/ai/blob/6c6c2210b9532a4c369615c044a16d595f3db117/content/docs/03-ai-sdk-harnesses/05-harness-adapters.mdx)).
 
 ## When the layer earns its cost

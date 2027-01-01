@@ -14,6 +14,8 @@ maturity: established
 
 > Strip predictable-shape noise from terminal output at the harness boundary so context holds signal, not lockfile churn.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/terminal-output-compression/ · CC BY 4.0
+
 ## The pattern
 
 Long shell output splits into two kinds. Predictable noise carries near-zero value per token: `npm install` progress, lockfile diffs, `ls -l` columns, and unchanged hunks inside `git diff`. It still spends context budget at the same rate as signal, so it crowds out the failing test or the changed function.

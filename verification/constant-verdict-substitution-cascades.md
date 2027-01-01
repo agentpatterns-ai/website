@@ -20,6 +20,8 @@ maturity: emerging
 
 > Pin a routed security stage's verdicts to constant malicious and benign outputs beside deletion to bound reachable decisions and catch dead stages.
 
+Canonical web edition: https://agentpatterns.ai/verification/constant-verdict-substitution-cascades/ · CC BY 4.0
+
 Constant-verdict substitution audits a routed stage in a layered prompt-injection gateway by pinning its verdicts to constant malicious and benign outputs. Routing, thresholds, and enforcement stay fixed, so both constant runs isolate what the stage's verdicts can reach. This method applies to stateless, fail-closed cascades with concentrated routing or tight release rules, paired with deletion and per-stage model monitoring. On the BARBICAN Model Context Protocol gateway over 25,000 balanced prompts, deleting the neural arbitrator shifted 12 to 674 decisions depending on how off was defined ([Abasıkeleş-Turgut and Gümüş, 2026, arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2)). Constant substitution on that stage showed its verdicts could alter at most 152 decisions, all attacks ([arXiv:2610.33198v2](https://arxiv.org/abs/2610.33198v2)).
 
 ## When constant-verdict substitution applies

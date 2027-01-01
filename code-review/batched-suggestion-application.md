@@ -18,6 +18,8 @@ maturity: established
 
 > Cluster each mechanical agent suggestion by rule, severity, and file scope, then apply the batch as one reviewed commit with a per-finding audit manifest.
 
+Canonical web edition: https://agentpatterns.ai/code-review/batched-suggestion-application/ · CC BY 4.0
+
 ## The primitive
 
 A reviewer with thirty open agent suggestions on a PR has two options. Walk each one — open, read, accept or dismiss, repeat — and pay the context-switching cost thirty times. Or cluster the suggestions, evaluate the rule once per batch, and apply each batch in a single commit.

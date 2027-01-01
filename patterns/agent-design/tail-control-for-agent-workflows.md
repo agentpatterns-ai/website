@@ -19,6 +19,8 @@ maturity: emerging
 
 > Engineer agent workflows for the failure tail — bad runs are what users behind an API actually experience, not the median benchmark.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/tail-control-for-agent-workflows/ · CC BY 4.0
+
 ## The Framing
 
 A multi-step agent workflow exposed through an API is judged by its worst frequent outcomes, not its median. LLM tool calls and reasoning steps are heavy-tailed in both latency and quality, so a chain fails when *one* step hits its tail — not when many run mildly slow ([Towards Data Science: Tail Control for Reliable Agentic Workflows, 2026-06-28](https://towardsdatascience.com/tail-control-the-counterintuitive-engineering-of-reliable-agentic-workflows/)). Optimizing the average benchmark leaves the tail intact and produces an agent that demos well and ships unreliable.

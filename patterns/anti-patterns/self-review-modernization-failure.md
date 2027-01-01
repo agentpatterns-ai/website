@@ -19,6 +19,8 @@ maturity: emerging
 
 > LLM self-review of its own code modernization misses ~31.7% of silent semantic drift, and the miss rate does not improve with model capability.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/self-review-modernization-failure/ · CC BY 4.0
+
 Self-review by the producing model is not a reliable safety check for code modernization. Across 1,980 Python 2→3 attempts on 11 production LLMs, self-review missed 31.7% of behavior-changing outputs. That includes cases where the same model articulated the exact Py2/Py3 semantic distinction that broke the code, then certified it as preserving behavior ([Reddy et al., arXiv:2605.21537](https://arxiv.org/abs/2605.21537v1)).
 
 ## The pattern

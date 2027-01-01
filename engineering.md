@@ -15,6 +15,8 @@ last_reviewed: 2026-05-27
 
 > The engineering disciplines that turn agent prototypes into production systems — tool design, code review, verification, security hardening, and observability.
 
+Canonical web edition: https://agentpatterns.ai/engineering/ · CC BY 4.0
+
 The engineering disciplines that make agent systems production-ready — from tool design and code review to verification, security, and observability.
 
 ## [Tool Engineering](tool-engineering/index.md)

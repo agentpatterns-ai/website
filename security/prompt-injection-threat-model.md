@@ -17,6 +17,8 @@ maturity: established
 
 > Prompt injection hides malicious instructions in external content an agent consumes — web pages, documents, API responses — overriding agent behavior at the model level.
 
+Canonical web edition: https://agentpatterns.ai/security/prompt-injection-threat-model/ · CC BY 4.0
+
 Learn it hands-on with [The Provenance-Blind Model](https://learn.agentpatterns.ai/security/the-provenance-blind-model/), a guided lesson with quizzes.
 
 ## What prompt injection is

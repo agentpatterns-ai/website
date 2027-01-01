@@ -19,6 +19,8 @@ maturity: emerging
 
 > Every access in an agent workflow can be authorized and the synthesized answer still not be. A per-call gate never evaluates the set.
 
+Canonical web edition: https://agentpatterns.ai/security/aggregation-bounds-agent-authorization/ · CC BY 4.0
+
 An aggregation bound is a policy over which combinations of resources one principal may have synthesized, enforced before the result is returned. It answers a question no per-access check asks. Given authorized accesses to several resources and a synthesis over them, "the synthesis of results may produce information that no individual access would expose" ([Tallam, 2026, §5.2.2](https://arxiv.org/abs/2605.05440v1)). A narrative review screening 89 primary sources from roughly 180 candidates reaches the same place four months later by a different method, naming "runtime enforcement and aggregation bounds as the principal unresolved gaps" in the field ([Surapani et al., 2026](https://arxiv.org/abs/2609.15906v1)).
 
 Read this as a gap with three buildable parts, not as a control you can finish. Tallam's paper "does not solve aggregation inference in the general case" ([§9.4](https://arxiv.org/abs/2605.05440v1)), and the review lists the gap as unresolved rather than closed.
@@ -83,6 +85,7 @@ One caution on the sourcing. The review that names the gap is a version 1 prepri
 ## Related
 
 - [Monotonic Capability Attenuation for Composition-Safe Tool Use](monotonic-capability-attenuation.md) — composition safety for explicit flows, where budgets on values intersect through tool chains; aggregation inference falls outside its stated precondition, because the leak is in the synthesized result rather than in a value the proxy can read
+- [Compositional Authorization Failure](../patterns/anti-patterns/per-action-approval-as-episode-authorization.md) — when a sequence of approved calls violates the policy for the whole run
 - [Authorization Continuity Across Agent Mutation](authorization-continuity-across-agent-mutation.md) — bounds what authority may become active when the agent changes, where an aggregation bound constrains what a set of accesses may produce
 - [Per-Caller Identity: Who an Agent's Tool Call Acts As](per-caller-identity-for-agent-tool-calls.md) — picks the principal each call acts as, which is the input an aggregation policy is written against
 - [Context-Fractured Decomposition Attacks on Tool-Using Agents](context-fractured-decomposition-attacks.md) — decomposition across tools and time as a content-harm problem rather than a disclosure one

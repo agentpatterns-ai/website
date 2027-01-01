@@ -19,6 +19,8 @@ maturity: emerging
 
 > Reserve worst-case cost before each model call and refund the unused hold after; the run halts before a call it cannot afford.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-run-budget-reservation/ · CC BY 4.0
+
 Per-run budget reservation is admission control for an agent's next model call: the controller prices each request's worst-case cost, holds that amount against a run-scoped budget, issues the call, and returns the unused portion once the actual cost is known. The check is prospective, so the run refuses a request whose worst case exceeds the remaining balance and the budget is never breached ([OpenAI Cookbook, 2026-08-17](https://developers.openai.com/cookbook/articles/per_run_spending_controller_responses_api)).
 
 ## When this pattern applies

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A single-source plugin build generates each host's package from one tree and fails CI when the checked-in copy differs from a fresh build.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/single-source-plugin-builds/ · CC BY 4.0
+
 Keep one canonical set of skills and personas, and generate every host package from it with a builder that checks two things. Completeness means the package holds every file the skills read at run time. Freshness means a checked-in generated copy still matches what the builder produces today. In the Elephant-Goldfish Model (EGM), the harness guide states that "No harness gets a fork of the skill text" ([harnesses.md](https://github.com/google/elephant-goldfish-model/blob/36343a16f0e0d830a7ed78b0da97695379ab3243/docs/harnesses.md#L3-L5)). See [Elephant-Goldfish design review](../patterns/multi-agent/elephant-goldfish-design-review.md) for the workflow and [plugin and extension packaging](../standards/plugin-packaging.md) for bundle layout and install trust.
 
 ## Thin host adapters

@@ -19,6 +19,8 @@ maturity: emerging
 
 > These three evasion axes — temporal, spatial, semantic — diagnose what single-turn benchmarks miss for agents that hold state, ingest artifacts, or chain tool calls.
 
+Canonical web edition: https://agentpatterns.ai/security/temporal-spatial-semantic-evasion-taxonomy/ · CC BY 4.0
+
 A three-vector evasion taxonomy organizes agent-security test payloads by the dimension along which they hide from per-prompt review: temporal (fragmented across turns), spatial (concealed inside an artifact whose parsing path bypasses the safety classifier), and semantic (intent obscured by benign-looking context). [Ma et al. (2026)](https://arxiv.org/abs/2605.22321v2) introduce A3S-Bench — 2,254 executable multi-turn test cases, synthesized by perturbing generated benign conversations and run against eleven LLM-backed OpenClaw agents. Adding their three perturbation operator families to existing prompt-injection techniques raises the average risk-trigger rate from 22.9% to 47.4%, judged by an action-grounded oracle that agrees with human annotation at 93.2% binary F1. The framing is diagnostic: it tells an auditor which axis a payload exploits, so you check coverage axis by axis rather than by per-prompt screening alone.
 
 ## When the three-vector framing fits

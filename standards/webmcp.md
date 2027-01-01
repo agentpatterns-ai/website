@@ -17,6 +17,8 @@ maturity: emerging
 
 > WebMCP, a W3C draft, lets a page register JavaScript tools via `navigator.modelContext` so an in-tab agent calls them by name instead of actuating the DOM.
 
+Canonical web edition: https://agentpatterns.ai/standards/webmcp/ · CC BY 4.0
+
 ## When WebMCP is the right tool
 
 WebMCP fits a narrow surface: an interactive in-tab single-page application where a logged-in user and an agent share UI state and the agent operates only while the tab is open. Reach for WebMCP when:

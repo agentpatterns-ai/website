@@ -18,6 +18,8 @@ maturity: emerging
 
 > Advisory prompts distilled from a model's own thinking traces cut output tokens sharply while conceding a model-specific amount of accuracy.
 
+Canonical web edition: https://agentpatterns.ai/instructions/advisory-prompts-from-reasoning-traces/ · CC BY 4.0
+
 Advisory prompt distillation harvests the cases where a model's thinking mode fixed an answer its non-thinking mode got wrong, has a larger model diagnose the difference, and compresses the diagnosis into a few lines of standing procedural advice. That advice then rides in the prompt with reasoning switched off. Across 20 model-task pairs it lifted non-thinking accuracy by a mean of 3.1 pass-rate points while using 58.6% fewer output tokens than the thinking-mode baseline ([Faisal, Devanbu and Ahmed, 2026](https://arxiv.org/abs/2608.00437v1)).
 
 ## The condition that decides it

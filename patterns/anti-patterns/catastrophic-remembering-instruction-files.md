@@ -20,6 +20,8 @@ status: current
 
 > An instruction file diverges when adding a rule stays cheap and removing one becomes unaffordable, because the reason the rule exists is gone.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/catastrophic-remembering-instruction-files/ · CC BY 4.0
+
 Catastrophic remembering is the unbounded growth of an agent instruction file driven by an asymmetry between two edits: appending an instruction costs O(1), while establishing that an existing instruction is safe to delete costs O(2^|D|) in a file of |D| instructions once its original rationale has decayed. Across 1,867 repositories and 247,694 instruction lifetimes, these files grew 226% over their tracked history and gained 4.9 net instructions per commit ([arxiv 2608.11095v1](https://arxiv.org/abs/2608.11095v1)).
 
 ## Disambiguation

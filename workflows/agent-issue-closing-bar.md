@@ -16,6 +16,8 @@ maturity: emerging
 
 > VS Code lets a bot automatically close a backlog issue only after a second review confirms a checkable reason and the issue stays untouched.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-issue-closing-bar/ · CC BY 4.0
+
 Let a bot close an issue on its own only for a checkable claim, such as a named duplicate or fix commit. Leave judgment reasons with a person. The evidence for this bar is one self-reported deployment, the VS Code Sweeper, an AI review tool for the VS Code team's open backlog. By December 2026 it had reviewed more than 25,000 issues and proposed closing about 3,300. Three in four of those were closed, about 670 of them by a bot ([Gamma, VS Code blog, 2026-12-10](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper)).
 
 ## The wrong-close problem

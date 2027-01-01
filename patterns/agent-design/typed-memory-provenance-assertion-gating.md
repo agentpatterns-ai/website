@@ -20,6 +20,8 @@ maturity: emerging
 
 > Typed provenance records each stored claim's role and validity window, and a release gate checks output against it before the agent asserts anything.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/typed-memory-provenance-assertion-gating/ · CC BY 4.0
+
 Three conditions decide whether this pattern is worth building. Your agent makes statements about itself, the user, or a named relationship, so there is something to govern. Some of what reaches its store arrives from a channel you do not control. And you can name the output channels the check has to sit on. Outside those conditions, persisting less and regenerating more is the cheaper answer.
 
 The framing comes from [He and Yu (2026)](https://arxiv.org/abs/2609.02127v1): "Storing or retrieving an unverified string or model inference does not authorize its presentation as an authentic part of the agent's autobiographical history."

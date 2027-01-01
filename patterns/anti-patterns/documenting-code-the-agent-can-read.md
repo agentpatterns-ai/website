@@ -18,6 +18,8 @@ maturity: emerging
 
 > Documentation of a file the agent can open beat the issue alone by at most one task, and the longest form was worst wherever tested.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/documenting-code-the-agent-can-read/ · CC BY 4.0
+
 Before you document a file for a coding agent, ask what the document carries that the agent cannot get by opening that file. If the answer is nothing, the measured return is indistinguishable from zero. Arman and Molybog optimized a describe prompt to near-perfect regeneration fidelity, then tested those descriptions on real issue resolution: "When the source is present, neither static compact documentation nor retrieved context beats the issue alone" ([arXiv:2609.31587v1](https://arxiv.org/abs/2609.31587v1)).
 
 ## What the null actually covers

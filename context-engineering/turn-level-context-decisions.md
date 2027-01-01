@@ -17,6 +17,8 @@ maturity: adopted
 
 > Each completed turn is a context decision point with five moves: continue, rewind, clear, compact, or delegate to a subagent.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/turn-level-context-decisions/ · CC BY 4.0
+
 Learn it hands-on with [The Five Moves](https://learn.agentpatterns.ai/context-engineering/the-five-moves/), a guided lesson with quizzes.
 
 ## Why this decision matters

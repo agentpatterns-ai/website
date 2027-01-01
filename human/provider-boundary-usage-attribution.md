@@ -19,6 +19,8 @@ status: current
 
 > Count model requests where the provider serves them, because tools outside the IDE often send no editor telemetry and vanish from the IDE breakdown.
 
+Canonical web edition: https://agentpatterns.ai/human/provider-boundary-usage-attribution/ · CC BY 4.0
+
 Send the coverage questions to the provider-side count: which tools sent traffic, how many sessions and requests each sent, what those requests cost in tokens, and which models they used. Send the in-editor questions to editor telemetry, because the server-side record "can't see what happens in the editor" ([GitHub Changelog, 2026-10-06](https://github.blog/changelog/2026-10-06-update-your-ide-to-restore-agent-activity-in-copilot-usage-metrics)). Provider-boundary usage attribution answers those four and nothing more, so swapping it in for editor telemetry drops a dimension either way.
 
 On 23 October 2026 the Copilot usage metrics API added a `totals_by_client` array to the enterprise, organization, enterprise-user and organization-user reports, in both the 1-day and 28-day versions ([GitHub Changelog, 2026-10-23](https://github.blog/changelog/2026-10-23-usage-metrics-api-adds-usage-from-tools-like-opencode)). GitHub gives a measurement reason rather than a feature reason: "More developers now use Copilot as the model provider behind tools outside the IDE. Because those tools often don't send editor telemetry, their usage was missing from `totals_by_ide` and hard to account for."

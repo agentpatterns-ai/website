@@ -20,6 +20,8 @@ maturity: emerging
 
 > A sanitizer that deletes flagged text can let an attacker erase facts they cannot edit, by writing a trigger into the same tool output.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/sanitizer-deletion-removal-hijacking/ · CC BY 4.0
+
 Detect-then-remove sanitizers strip suspicious text from tool results and let the agent carry on. The mistake is to assume a wrong deletion costs only some utility. An attacker who can post a comment can aim it at a fact they have no right to change, such as the owner's email address on a directory page. The agent may then adopt a substitute value or abort the task. [Deng et al.](https://arxiv.org/abs/2612.46389v1) call this removal hijacking.
 
 They tested it in simulated AgentDojo across five agents, seven sanitizers and four task suites. The attacker knew the class of defense and could run the sanitizer offline. The main grid put the trigger right before the sentence holding the true value. In each of the 140 settings, the authors took the larger of two excess rates, for wrong writes or unfinished tasks, over two controls. The median was 72 percentage points, and the rise was statistically significant in 108 settings ([Deng et al.](https://arxiv.org/abs/2612.46389v1)).

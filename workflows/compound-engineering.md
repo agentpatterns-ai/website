@@ -15,6 +15,8 @@ maturity: adopted
 
 > A four-step loop -- Plan, Work, Assess, Compound -- where each feature feeds learnings back as prompts, making subsequent features easier.
 
+Canonical web edition: https://agentpatterns.ai/workflows/compound-engineering/ · CC BY 4.0
+
 ## The core idea
 
 Most agent workflows treat each task as independent. You prompt, the agent builds, you review, you ship. The next task starts from scratch with no [memory](../patterns/agent-design/agent-memory-patterns.md) of what went wrong or what worked.

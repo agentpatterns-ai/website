@@ -21,6 +21,8 @@ maturity: emerging
 
 > Benchmark compaction tolerance can coexist with lost instructions; measure constraint retention before treating a stable task score as policy evidence.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/compaction-tolerant-benchmarks-as-policy-evidence/ · CC BY 4.0
+
 Read the conditions before importing the result. The evidence comes from one fixed scaffold (OpenCode), four frontier models, three long-horizon benchmarks, and two runs per task and configuration ([arXiv:2610.31778v1 §3](https://arxiv.org/abs/2610.31778v1)). Every accuracy figure is conditional on the run producing a valid submission, so none of it reports how often a run failed outright. For the two 1M-context models the tested thresholds covered 16 to 38% of the window, which the authors flag themselves: the range "does not test compaction near the scaffold default" of 90 to 95% ([arXiv:2610.31778v1 §4.1](https://arxiv.org/abs/2610.31778v1)). Gemini 3.1 Pro Preview rarely triggered compaction at all, and the authors conclude "its results are weak evidence about compaction" ([arXiv:2610.31778v1 §5](https://arxiv.org/abs/2610.31778v1)). Treat the finding as scoped to large-window models on fixed-objective tasks.
 
 ## What the strategy comparison found

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Long-horizon simulation evals run your production agent against a simulated user for weeks of virtual time, then grade the whole stretch.
 
+Canonical web edition: https://agentpatterns.ai/verification/long-horizon-simulation-evals/ · CC BY 4.0
+
 A long-horizon simulation eval runs your agent with a simulated user over virtual weeks. It tests behavior such as what the agent remembers and when it speaks up. Use it to find defects, and do not read its results as a forecast of real users. It fits when all of these hold:
 
 - The agent keeps memory between sessions or sends messages on its own.

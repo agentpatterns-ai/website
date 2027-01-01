@@ -20,6 +20,8 @@ maturity: emerging
 
 > Copilot's auto tiers reweight which model auto prefers per prompt. They do not cap spend, pin quality, or reach every surface.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-auto-tier-selection/ · CC BY 4.0
+
 GitHub added three tiers to Copilot auto model selection on 2026-09-14: efficiency, balance, and intelligence ([GitHub Changelog, 2026-09-14](https://github.blog/changelog/2026-09-14-configure-cost-and-quality-in-copilot-auto-model-selection)). Pick one and auto weighs cost, quality, and response time differently on every prompt. That is all of it. The tier reorders preference inside a router that was already choosing for you, and changes nothing about which models are reachable, what a response costs, or who can hold the team to the choice.
 
 ## What the tier moves

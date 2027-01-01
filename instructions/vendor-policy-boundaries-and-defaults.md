@@ -14,6 +14,8 @@ status: current
 
 > OpenAI's Model Spec sets firm boundaries and overridable defaults that determine which developer and user instructions should apply.
 
+Canonical web edition: https://agentpatterns.ai/instructions/vendor-policy-boundaries-and-defaults/ · CC BY 4.0
+
 OpenAI's Model Spec separates firm boundaries from defaults developers and users may change. Developers direct applications within OpenAI's boundaries; users direct work within those constraints ([29 October 2026 announcement](https://openai.com/index/updated-model-spec/)).
 
 The update organizes guidance around 5 values: faithfulness to human intent, harm minimization, honesty and transparency, human agency, and care ([announcement](https://openai.com/index/updated-model-spec/)).

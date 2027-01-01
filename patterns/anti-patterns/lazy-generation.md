@@ -19,6 +19,8 @@ maturity: emerging
 
 > Coding agents generating tests quit early and skip complex branches, so coverage stays shallow exactly where the hard-to-test logic lives.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/lazy-generation/ · CC BY 4.0
+
 Lazy generation is when a coding agent tasked with writing tests "prematurely terminate[s] tasks and systematically avoid[s] complex programmatic logic, resulting in inadequate code coverage" ([SCATE, arxiv 2607.08983](https://arxiv.org/abs/2607.08983v1)). The agent reports the job done; the branches it skipped are the ones that most needed a test.
 
 ## What it looks like

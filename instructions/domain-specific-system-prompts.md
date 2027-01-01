@@ -16,6 +16,8 @@ maturity: established
 
 > Generic instructions produce mediocre reasoning. Domain-specific system prompts with worked examples produce consistent, high-quality agent behavior in your specific context.
 
+Canonical web edition: https://agentpatterns.ai/instructions/domain-specific-system-prompts/ · CC BY 4.0
+
 Learn it hands-on: [Show Your Reasoning](https://learn.agentpatterns.ai/prompt-engineering/show-your-reasoning/) — guided lesson with quizzes.
 
 ## The gap between generic and domain-specific

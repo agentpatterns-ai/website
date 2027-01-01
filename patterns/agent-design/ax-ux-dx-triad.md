@@ -18,6 +18,8 @@ maturity: emerging
 
 > Agent Experience (AX), User Experience (UX), and Developer Experience (DX) are distinct design surfaces; evaluate each audience's information needs before choosing a shared format.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/ax-ux-dx-triad/ · CC BY 4.0
+
 ## The problem
 
 Agent systems have three audiences: the LLM, the end user, and the developer. CCA separates these audiences ([CCA paper](https://arxiv.org/abs/2512.10398v6)). Agents need structured, machine-readable interfaces ([Nordic APIs](https://nordicapis.com/what-is-agent-experience-ax/)). Microsoft defines AX through two measurable questions ([Microsoft, What is Agent Experience (AX)](https://devblogs.microsoft.com/blog/what-is-agent-experience-ax/)). Propensity asks "does the agent find your technology and choose it?"; efficacy asks "once the agent uses your technology, does it use it correctly?"

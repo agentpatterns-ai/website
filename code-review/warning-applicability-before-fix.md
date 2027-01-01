@@ -19,6 +19,8 @@ maturity: emerging
 
 > Judge whether a security review warning applies before fixing it. In one study, most unsupported fix claims answered likely inapplicable warnings.
 
+Canonical web edition: https://agentpatterns.ai/code-review/warning-applicability-before-fix/ · CC BY 4.0
+
 Before you edit code for a security warning in pull request review, decide whether it applies to the revision it was raised on. That holds whether a scanner, review tool, agent or person raised it. The support is one study, and its proposed reporting rule is untested ([arXiv:2612.25697v1](https://arxiv.org/abs/2612.25697v1)). Rejecting a warning has its own error rate ([arXiv:2601.22952v3](https://arxiv.org/abs/2601.22952v3)).
 
 Selvanayagam and Lam coded 120 review concerns raised before merge on 74 merged, agent-authored security-fix pull requests from 70 repositories. Of the 93 that alleged a security weakness, they judged 57 likely inapplicable (61%, 95% CI 50 to 72), meaning cited evidence defeated the warning. They judged 32 plausible and could not assess 4 ([arXiv:2612.25697v1](https://arxiv.org/abs/2612.25697v1)). Both coders were authors of the study, and they reached all but four verdicts by reading code.

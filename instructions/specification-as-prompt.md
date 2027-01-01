@@ -14,6 +14,8 @@ maturity: established
 
 > Use types, schemas, tests, and API definitions as agent instructions instead of natural language descriptions.
 
+Canonical web edition: https://agentpatterns.ai/instructions/specification-as-prompt/ · CC BY 4.0
+
 Learn it hands-on with [Point at the Spec](https://learn.agentpatterns.ai/prompt-engineering/point-at-the-spec/) — a guided lesson with quizzes.
 
 ## The core idea

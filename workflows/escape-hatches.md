@@ -17,6 +17,8 @@ maturity: established
 
 > Pre-planned recovery paths for agents that loop, stall, or produce degrading output.
 
+Canonical web edition: https://agentpatterns.ai/workflows/escape-hatches/ · CC BY 4.0
+
 !!! note "Also known as"
     Mid-Run Correction, Steering Running Agents. This page covers reactive, pre-built recovery mechanisms for stuck agents. For proactive human intervention — redirecting agents mid-task before they go off course — see [Steering Running Agents](../patterns/agent-design/steering-running-agents.md).
 

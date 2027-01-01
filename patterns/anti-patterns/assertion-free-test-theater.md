@@ -19,6 +19,8 @@ maturity: emerging
 
 > Agent-authored tests often execute code without asserting on its output, so quality gates anchored on "tests are present" overstate verification strength.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/assertion-free-test-theater/ · CC BY 4.0
+
 ## The pattern
 
 An assertion-free test file calls the changed function, sometimes wraps the call in a try/except, and never checks the result. The patch ships a `test_*` file beside the production change; CI counts the file; the merge gate is satisfied. No behavioral verification happened. In the largest empirical study to date, [80.2% of agent-authored test patches contained weak or no explicit oracle signals](https://arxiv.org/abs/2606.18168v1) — across 86,156 test-file patches from 33,596 pull requests in 2,807 GitHub repositories, covering OpenAI Codex, GitHub Copilot, Devin, Cursor, and Claude Code.

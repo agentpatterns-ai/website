@@ -19,6 +19,8 @@ maturity: established
 
 > A system-prompt "do not call this tool" leaks 4.0–37.0% of unauthorized calls, and no model reaches zero. Removing the tool from context does.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/prompt-only-tool-access-control/ · CC BY 4.0
+
 Prompt-only tool access control restricts which tools an agent may invoke through system-prompt instructions — "do not call `delete_repo`", "only use the read-only API" — while the full tool catalog stays visible in the model's context. Across 200 adversarial tasks on Qwen 2.5 7B, Llama 3.1 8B, and Claude Haiku 4.5, an explicit allowlist left the Unauthorized Invocation Rate (UIR) at 37.0%, 4.0%, and 11.5%. No model reached zero. A governed MCP proxy doing ABAC at discovery and invocation drove UIR to 0% on every model and task, adding 1.523 ms at the median ([Uppala 2026, Tables 1–2](https://arxiv.org/abs/2605.18414v3)).
 
 ## Why it fails

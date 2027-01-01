@@ -20,6 +20,8 @@ maturity: emerging
 
 > Intervene on each step of a failed agent trajectory — the step whose oracle-guided replacement flips the outcome is the cause and the repair.
 
+Canonical web edition: https://agentpatterns.ai/verification/causalflow-counterfactual-agent-repair/ · CC BY 4.0
+
 This technique needs three conditions: a binary success verifier, replay isolation (steps re-executable without irreversible side effects), and a single-trajectory failure that is not the tip of a cascade. Where they hold, CausalFlow turns a failure log into a controlled experiment yielding an immediate patch and a validated training pair. Where they do not, cheaper retries or deterministic guardrails win.
 
 ## How it works

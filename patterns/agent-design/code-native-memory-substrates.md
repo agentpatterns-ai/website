@@ -20,6 +20,8 @@ maturity: emerging
 
 > Code-native memory roots agent state in codebase artifacts — VCS history, AST diffs, git-backed task graphs — so structure replaces lossy natural-language summaries.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/code-native-memory-substrates/ · CC BY 4.0
+
 Natural-language memory summaries lose what coding agents most need: which symbols changed, which conventions hold, which work is done. Code-native substrates store memory in machine-readable structures rooted in codebase artifacts rather than free text. Three designs cover the spectrum — typed units distilled from git history, AST diffs that track structural code state, and a git-backed task graph that records work state across sessions. Each trades summary fidelity for the structure the codebase already carries.
 
 ## Typed memory from VCS history (CommitDistill)

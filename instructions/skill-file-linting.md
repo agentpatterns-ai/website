@@ -19,6 +19,8 @@ maturity: emerging
 
 > Three mechanical checks on a SKILL.md catch most structural defects, buying routing and review hygiene rather than a safety verdict.
 
+Canonical web edition: https://agentpatterns.ai/instructions/skill-file-linting/ · CC BY 4.0
+
 Start a skill linter with three rules: a description of at least 30 characters shaped `[Verb] [what]. Use when [trigger].`, no H1 heading that repeats the frontmatter name, and code and examples moved out of the body into supporting files. Measured across 138,133 deduplicated SKILL.md files from 20,556 repositories, those three cover 71.9% of detected defect instances while flagging 85.9% of skills ([arXiv:2608.08453v1](https://arxiv.org/abs/2608.08453v1)).
 
 ## When the gate pays
@@ -110,6 +112,7 @@ Two of the three checks are this cheap to clear. The third, externalizing code, 
 
 - [Contractual Skill Files](contractual-skill-files.md) — a governance schema for the same file; this page is the mechanical floor beneath it
 - [Skill Authoring Patterns](../tool-engineering/skill-authoring-patterns.md) — the canonical description-craft and implementation-shape catalog that these checks enforce a subset of
+- [Natural-Language Customization Bootstrap](natural-language-customization-bootstrap.md) — how to draft a skill from a plain-language request
 - [Skill Authoring as Software Engineering](../tool-engineering/skill-authoring-software-engineering.md) — which construction principles independent measurement supports, and why guidance without a detector changes nothing
 - [Skill Library Technical Debt](../tool-engineering/skill-library-technical-debt.md) — library-level defects that per-file linting cannot see
 - [Skill Specification Violation Fuzzing](../verification/skill-specification-violation-fuzzing.md) — the behavioral layer a structural gate leaves untouched

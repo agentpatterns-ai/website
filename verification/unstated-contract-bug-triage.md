@@ -19,6 +19,8 @@ maturity: emerging
 
 > Twelve runs on one unstated-contract bug passed 84 tests and corrupted user data, because the answer lived outside the repository.
 
+Canonical web edition: https://agentpatterns.ai/verification/unstated-contract-bug-triage/ · CC BY 4.0
+
 An unstated-contract bug is one whose correct fix depends on information that appears in no repository artifact: how callers structure their data, what behavior they rely on. Nhu Hoang's 28-run debugging study is the concrete case. Agents fixed two hard bugs, in immer and decimal.js, 16 times out of 16, and failed an easy bug in the HTTP client ky 12 times out of 12 ([Towards Data Science](https://towardsdatascience.com/bug-detection-blind-spots-in-ai-coding-harnesses-gstack-and-beyond/)). Every failing run found the root cause, then shipped a patch that "passed all 84 visible retry tests" while silently rewriting any `retry` field in the caller's own `json` payload into a retry configuration object.
 
 ## Conditions this holds under

@@ -14,6 +14,8 @@ maturity: emerging
 
 > Layered misalignment monitoring spends more review effort on suspicious agent activity while sampling unflagged traffic for missed cases.
 
+Canonical web edition: https://agentpatterns.ai/observability/layered-misalignment-monitoring/ · CC BY 4.0
+
 Layered monitoring separates cheap screening from detailed investigation and human response. OpenAI describes four internal layers, with different routes for different workloads ([October 29 report](https://openai.com/index/how-we-detect-frontier-model-misalignment/)).
 
 ## Escalation has workload-specific routes

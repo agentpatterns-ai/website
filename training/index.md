@@ -12,6 +12,8 @@ last_reviewed: 2026-05-27
 
 > Internal training materials for working with AI coding agents — capability maps and real configuration for senior developers.
 
+Canonical web edition: https://agentpatterns.ai/training/ · CC BY 4.0
+
 Internal training materials for working with AI coding agents.
 Audience: senior developers. No 101 content — focus on capability maps and real configuration.
 

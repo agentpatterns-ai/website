@@ -20,6 +20,8 @@ maturity: emerging
 
 > A tool result written into a sub-agent's brief becomes the child's trusted instruction, even when every agent individually runs CaMeL.
 
+Canonical web edition: https://agentpatterns.ai/security/boundary-laundering-subagent-briefs/ · CC BY 4.0
+
 Boundary laundering is the failure where untrusted data crosses an agent boundary inside the natural-language instruction and arrives as trusted input. The paper that names it finds that "CaMeL's guarantees do not compose" ([Peters-Gill et al., arXiv:2610.05640v1](https://arxiv.org/abs/2610.05640v1)). The fix, passing tool-derived values as opaque data the child fetches separately, carries a guarantee only under a runtime that enforces it. Without one, it lowers the authority the text arrives with and nothing more.
 
 ## When the guarantee applies

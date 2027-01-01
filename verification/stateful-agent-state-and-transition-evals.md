@@ -21,6 +21,8 @@ maturity: emerging
 
 > Assert on intermediate state and transitions, not just final output, so state-corruption failures stop hiding behind correct-looking endings.
 
+Canonical web edition: https://agentpatterns.ai/verification/stateful-agent-state-and-transition-evals/ · CC BY 4.0
+
 ## When to Reach for It
 
 This technique is qualified — it pays off only when all of these hold:

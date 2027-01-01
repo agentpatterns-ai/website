@@ -19,6 +19,8 @@ maturity: emerging
 
 > `claude plugin install` and `claude plugin update` accept `--accept-command` with the command `sha256` from a prior `--json` run instead of `-y`.
 
+Canonical web edition: https://agentpatterns.ai/verification/hash-pinned-command-approval/ · CC BY 4.0
+
 `--accept-command` landed in Claude Code 2.1.271 on 14 September 2026, on `claude plugin install` and `claude plugin update` ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-271)). Four conditions decide whether it reaches your pipeline. The flag needs v2.1.271 or later, and the `--json` run that produces the digest needs v2.1.268 or later. Run it from your own terminal, because both `-y` and `--accept-command` have no effect inside a Claude Code session. The plugin must declare a command. Acceptance covers one command, one plugin, and one marketplace catalog together ([Claude Code plugins reference](https://code.claude.com/docs/en/plugins/cli-reference#plugin-install)).
 
 Two things declare a command: a [`command` source](https://code.claude.com/docs/en/plugins/marketplace-reference#command-plugin-source), which runs a locally installed tool that prints the plugin directory's absolute path, and a [`headersHelper`](https://code.claude.com/docs/en/plugins/host-marketplace#authenticate-archive-downloads), which prints the HTTP headers that authenticate an archive download. Where an entry declares neither, no command is displayed and no `sha256` is reported, so the flag has nothing to accept.

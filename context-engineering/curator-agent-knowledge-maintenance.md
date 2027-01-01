@@ -19,6 +19,8 @@ maturity: emerging
 
 > A curator agent maintains company knowledge in the background while working agents flag what is missing or wrong.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/curator-agent-knowledge-maintenance/ · CC BY 4.0
+
 A curator loop keeps the knowledge your agents read current by splitting the work in two. Working agents report gaps and errors as they hit them. A separate curator agent, running on a schedule, reads those reports and edits the knowledge. Harrison Chase of LangChain describes this as part of a "knowledge factory" ([LangChain blog, 2026-11-21](https://www.langchain.com/blog/knowledge-factory)). The post reports it in use for LangChain's internal GTM and content studio agents, and gives no measurements.
 
 ## Knowledge is not context

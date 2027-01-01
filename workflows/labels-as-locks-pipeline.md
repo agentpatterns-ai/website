@@ -14,6 +14,8 @@ maturity: established
 
 > Stage labels gate pipeline steps; a claim label plus a timestamped claim comment forms a lease-based lock that prevents concurrent agents from double-processing.
 
+Canonical web edition: https://agentpatterns.ai/workflows/labels-as-locks-pipeline/ · CC BY 4.0
+
 ## When this pattern applies
 
 The pattern only works under four preconditions; outside them, reach for an external atomic store (Redis `SETNX` with fencing, DynamoDB conditional writes, Postgres `SELECT FOR UPDATE`) instead.

@@ -13,6 +13,8 @@ last_reviewed: 2026-09-29
 
 > Model selection determines cost, quality, and speed for every Copilot interaction. Matching the right model tier to each task — budget for exploration, balanced for implementation, powerful for architecture — prevents both wasted spend and wasted rework.
 
+Canonical web edition: https://agentpatterns.ai/training/copilot/model-selection/ · CC BY 4.0
+
 GitHub Copilot exposes models from multiple providers across every surface: VS Code chat, the coding agent, CLI, custom agents, and GitHub.com. Since 2026-06-01, Copilot [bills usage in AI credits rather than premium requests](https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/): what an interaction costs depends on the model and the input, cached, and output tokens it consumes, priced at that model's published rate. That makes model choice a first-order cost lever — Claude Opus 5 output runs $25 per million tokens against Claude Haiku 4.5's $5.00, a 5x spread on the same work. The strategies below assume familiarity with the core training modules — particularly Module E's cost management section.
 
 ---

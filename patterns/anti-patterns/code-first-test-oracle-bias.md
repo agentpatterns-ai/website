@@ -19,6 +19,8 @@ maturity: emerging
 
 > Tests generated from the code an agent just wrote inherit that code's faults, so they pass instead of catching them.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/code-first-test-oracle-bias/ · CC BY 4.0
+
 ## The anti-pattern
 
 You ask an agent to implement a function, then ask the same agent to write tests for that implementation. The suite runs green and you treat that as proof the code is correct. It is not. Once the model sees the implementation before writing the tests, the tests encode the same wrong assumptions the code does, so a faulty implementation and its tests agree and the bug stays hidden.

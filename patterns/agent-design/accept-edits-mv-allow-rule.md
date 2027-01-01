@@ -20,6 +20,8 @@ status: current
 
 > Claude Code 2.1.340 changed accept edits mode to ask before every `mv`, so unattended runs in that mode need an allow rule.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/accept-edits-mv-allow-rule/ · CC BY 4.0
+
 The changelog for 2.1.340 (December 8, 2026) lists under Changed: "Changed accept edits mode to ask before every `mv`; headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`" ([changelog 2.1.340](https://code.claude.com/docs/en/changelog#2-1-340)). The entry gives no reason. It does not say whether a run with nobody to answer waits or is denied. The rule it names, `Bash(mv *)`, names no path.
 
 ## Conditions that apply

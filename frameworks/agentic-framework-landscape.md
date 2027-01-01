@@ -18,6 +18,8 @@ maturity: established
 
 > Agentic frameworks sit at different layers of the agent stack, so framework selection is a task-shape match, not a feature comparison.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/agentic-framework-landscape/ · CC BY 4.0
+
 ## The selection axes
 
 A framework speeds up your work when its primitives match your task and fights you when they do not. Five axes carry most of the decision:

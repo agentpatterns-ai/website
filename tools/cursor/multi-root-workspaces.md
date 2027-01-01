@@ -1,6 +1,6 @@
 ---
 title: "Cursor Multi-Root Workspaces for Cross-Repo Agent Edits"
-description: "When and how to use Cursor 3.2 multi-root workspaces — one agent session that edits across multiple repository folders without per-repo handoffs."
+description: "Cursor multi-root workspaces let one agent edit several repositories in the same session. Use one when a schema change affects both the frontend and backend."
 tags:
   - cursor
   - workflows
@@ -16,13 +16,15 @@ status: current
 
 > A multi-root workspace gives one agent session several repository folders, for edits whose intent crosses repo boundaries.
 
+Canonical web edition: https://agentpatterns.ai/tools/cursor/multi-root-workspaces/ · CC BY 4.0
+
 Cursor 3.2 (2026-04-24) added multi-root workspaces to the Agents Window: one agent session targets a reusable workspace of multiple folders "without retargeting the agent every time it moves between repos" ([Cursor changelog 3.2](https://cursor.com/changelog/04-24-26)). The same release shipped `/multitask` async subagents and revised worktrees, though worktrees and cloud agents are currently disabled inside multi-root sessions (see below).
 
 The mechanism is inherited from VS Code: a `.code-workspace` file lists folder roots and the editor treats them as one window with folder-scoped settings ([VS Code multi-root workspaces](https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces)). Cursor 3.2 lifts that surface to the agent.
 
-## When multi-root beats per-repo sessions
+## When should I use Cursor multi-root workspaces?
 
-Use multi-root when one intent fragments across repos. For example, renaming `Order.id` from `int` to `UUID` across a frontend, backend, and shared schema package. A per-repo agent rebuilds that intent from PR descriptions on each handoff. A multi-root agent keeps it for the full edit.
+Choose a Cursor multi-root workspace when one agent needs to edit several repositories in the same session. For example, changing `Order.id` from `int` to `UUID` affects the shared schema, backend, and frontend. Use the scope of the change to choose between one session and separate sessions.
 
 | Use multi-root when | Use per-repo sessions when |
 |---|---|

@@ -20,6 +20,8 @@ maturity: adopted
 
 > Pair a cost-effective executor model with a frontier advisor that provides strategic guidance on hard decisions — within a single API call, no orchestration required.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/advisor-strategy/ · CC BY 4.0
+
 ## The pattern
 
 Most agent turns are mechanical: reading files, running commands, writing code. A few need strategic reasoning, such as choosing an architecture, recovering from a dead end, or verifying completeness. An Opus call on every turn wastes compute. A Haiku-class executor alone misses the critical decisions.

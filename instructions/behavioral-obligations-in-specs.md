@@ -17,6 +17,8 @@ maturity: emerging
 
 > In one 72-person study, a spec stating behavioral obligations (invariants, negative requirements, edge cases) cut mean failed hidden tests 47.2%; lightweight structure did not.
 
+Canonical web edition: https://agentpatterns.ai/instructions/behavioral-obligations-in-specs/ · CC BY 4.0
+
 In a controlled experiment, participants who wrote down behavioral obligations before prompting a chat LLM (invariants, prohibitions, edge cases, and tie-breaks the task text never states) had a mean of 11.38 failed hidden tests out of 33, against 21.54 with no spec ([Onagh and Nayebi, 2026](https://arxiv.org/abs/2611.20195v1), §VII-A, Table I). The 47.2% is a relative drop in mean failed tests in Phase I, not a change in percentage points.
 
 Limits sit beside that figure:

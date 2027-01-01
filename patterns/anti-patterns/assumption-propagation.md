@@ -15,6 +15,8 @@ maturity: established
 
 > The agent misunderstands a requirement early and builds on the faulty premise, reinforcing the wrong assumption until the error is too expensive to unwind.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/assumption-propagation/ · CC BY 4.0
+
 Related lesson: [Objective Drift](https://learn.agentpatterns.ai/anti-patterns/objective-drift/) — this concept features in a hands-on lesson with quizzes.
 
 ## What it looks like

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Delivering change requests as line-anchored inline comments, not one holistic prompt, cuts edit tokens on large files — where the model emits valid edit blocks.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/line-anchored-feedback/ · CC BY 4.0
+
 The format you use to request a code change is itself a cost lever. Delivering the same set of edits as structured, line-anchored inline comments rather than one holistic prompt cut generated tokens 22% on Claude Opus and 58% on Claude Sonnet in a paired experiment, and raised correctness for models that had headroom to improve ([Line-Anchored Feedback, arxiv 2607.12713](https://arxiv.org/abs/2607.12713v1)). The model and the task are held fixed — only the feedback format changes.
 
 ## When it pays off

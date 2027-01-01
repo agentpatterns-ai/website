@@ -18,6 +18,8 @@ maturity: emerging
 
 > An underspecified prompt does not make a coding model guess diversely — it collapses onto one confident, wrong interpretation that resampling cannot expose.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/semantic-collapse/ · CC BY 4.0
+
 ## What it looks like
 
 You hand a coding model an ambiguous or incomplete task. To check whether the spec was clear, you sample the model a few times and inspect the spread. The outputs agree, so you conclude the task was well specified and ship. In fact the model resolved the ambiguity the wrong way, and every sample repeated the same wrong choice. You read low variance as clarity; it was collapse.

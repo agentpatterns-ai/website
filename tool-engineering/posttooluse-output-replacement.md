@@ -15,6 +15,8 @@ maturity: adopted
 
 > `PostToolUse` hooks replace the result the model sees from any successful tool call via `updatedToolOutput` — enabling secret redaction, output compression, and platform normalization.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/posttooluse-output-replacement/ · CC BY 4.0
+
 ## The capability
 
 Claude Code v2.1.121 (April 28, 2026) extended `PostToolUse` hooks to replace tool output for all tools, generalizing what was previously MCP-only ([changelog](https://code.claude.com/docs/en/changelog)). The hook returns `hookSpecificOutput.updatedToolOutput`, and Claude receives that value instead of the tool's result. The value must match the tool's output shape. The change covers only what Claude sees: the tool has already run, and OpenTelemetry tool spans and analytics events capture the original output before the hook runs ([PostToolUse decision control](https://code.claude.com/docs/en/hooks#posttooluse-decision-control)).

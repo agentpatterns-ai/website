@@ -17,6 +17,8 @@ maturity: emerging
 
 > An agent loop's trigger decides what can stop it, so pick the start condition and the stopping rule as one decision.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/loop-trigger-selection/ · CC BY 4.0
+
 Loop trigger selection is the choice of what begins each iteration of an agent loop, made together with the rule that ends it. A loop specification names both, alongside the goal, the verification step, and the memory that survives between turns ([arXiv 2607.00038v1](https://arxiv.org/abs/2607.00038v1)). Picking them separately is how a loop ends up with a start it cannot stop.
 
 ## Conditions for this choice to be live

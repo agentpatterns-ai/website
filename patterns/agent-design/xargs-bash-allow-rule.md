@@ -20,6 +20,8 @@ status: current
 
 > Claude Code 2.1.347 stopped Bash allow rules such as `Bash(rm *)` from covering those commands when `xargs` runs them.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/xargs-bash-allow-rule/ · CC BY 4.0
+
 The changelog for 2.1.347 (December 14, 2026) lists under Changed: "Changed (breaking) Bash allow rules such as `Bash(rm *)` and `Bash(sed *)` to no longer cover those commands when `xargs` runs them: they now ask, or are refused in `claude -p`" ([changelog 2.1.347](https://code.claude.com/docs/en/changelog#2-1-347)). The entry gives no reason. It names two commands with "such as", so they are examples, not a full list. It says nothing about deny rules, ask rules, or any permission mode.
 
 This page rests on that entry and on the Claude Code documentation. No run was tested.

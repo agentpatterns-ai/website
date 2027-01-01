@@ -15,6 +15,8 @@ maturity: established
 
 > Autonomous coding agents can generate PRs orders of magnitude faster than humans, but acceptance rates are lower — volume amplifies output without guaranteeing value.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-pr-volume-vs-value/ · CC BY 4.0
+
 ## The finding
 
 The AIDev dataset gives the first large-scale picture of agent-authored PRs in real projects. It covers 456,535 pull requests from five autonomous coding agents (OpenAI Codex, Devin, GitHub Copilot, Cursor, Claude Code) across 61,453 repositories ([arXiv:2507.15003](https://arxiv.org/abs/2507.15003v1)).

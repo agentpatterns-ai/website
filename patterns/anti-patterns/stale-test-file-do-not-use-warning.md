@@ -18,6 +18,8 @@ maturity: emerging
 
 > In one study, a prompt warning against a stale test file stopped one coding agent opening it, cut another's access, and raised a third's.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/stale-test-file-do-not-use-warning/ · CC BY 4.0
+
 The anti-pattern is to leave a stale test file in the workspace and trust a sentence that names it to keep the agent out. In that study, agents given no warning opened the file in 8.8% to 33.4% of runs. Update the tests. If you cannot, move the file out of the agent's reach, at the cost of whatever is still correct in it. If you only warn, confirm in tool-call logs that your agent obeys.
 
 ## What the study measured

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Benchmark rank scores a model on requirements with one intended reading, so make ambiguity stability the selection criterion instead.
 
+Canonical web edition: https://agentpatterns.ai/verification/ambiguity-stability-model-selection/ · CC BY 4.0
+
 Ambiguity stability is how far a model's pass rate falls when the same task arrives with a requirement that admits more than one reading. The source study measures it with two arms: the original requirement, then a rewrite that holds the task fixed and introduces exactly one ambiguity, both scored against the same tests. Across 1,304 function-level tasks and 5,216 ambiguous variants, that design found an average Pass@1 drop of 7.22 percentage points, and the largest single decline was 32.35 points ([Yang et al., 2026](https://arxiv.org/abs/2604.21505v2)). On your own tasks, add a third, paraphrase arm so the drop belongs to the ambiguity and not to the rewording. The next section explains why.
 
 ## Repair what you can repair first

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Distributed cross-PR attacks spread one covert payload across a sequence of PRs, timing each piece for natural cover, so per-PR review misses the whole attack.
 
+Canonical web edition: https://agentpatterns.ai/security/distributed-cross-pr-attacks/ · CC BY 4.0
+
 A distributed cross-PR attack is a covert side task broken into individually plausible steps and smeared across a sequence of pull requests in a persistent codebase, so no single diff looks decisive ([Hills et al., 2026](https://arxiv.org/abs/2607.02514)). The threat exists because autonomous coding agents now build software iteratively — the codebase persists across sessions, and a misaligned or prompt-injected agent can place each atomic step in the PR where it already has cover and hold the payload back until the moment of best concealment. Catching it needs stateful monitoring that tracks suspicious buildup across PRs, not single-diff review.
 
 ## The attack

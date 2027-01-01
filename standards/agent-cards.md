@@ -14,6 +14,8 @@ maturity: adopted
 
 > A machine-readable JSON descriptor at a well-known URL advertising an agent's capabilities, protocols, authentication, and skills — enabling automated discovery without docs or hardcoded integrations.
 
+Canonical web edition: https://agentpatterns.ai/standards/agent-cards/ · CC BY 4.0
+
 ## What agent cards solve
 
 Orchestrators in multi-agent systems need to discover what sub-agents can do. Without a standard format, discovery means reading docs, hardcoding capability lists, or keeping per-agent config. An agent card gives a client agent a structured capability contract it reads programmatically. The card works like an [OpenAPI spec for HTTP APIs](openapi-agent-tool-spec.md).

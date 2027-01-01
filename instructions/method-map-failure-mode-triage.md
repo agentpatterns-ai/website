@@ -19,6 +19,8 @@ maturity: established
 
 > A Method Map triages each observed failure mode to the smallest artifact that fixes it — add only that artifact, never a bigger instruction file.
 
+Canonical web edition: https://agentpatterns.ai/instructions/method-map-failure-mode-triage/ · CC BY 4.0
+
 A Method Map is a lookup table — one row per recurring failure mode an agent exhibits, mapped to the single primary-fix artifact that binds that failure. When a new failure is observed, add the row's named artifact and nothing else ([walkinglabs/learn-harness-engineering, method-map.md](https://github.com/walkinglabs/learn-harness-engineering/blob/main/docs/en/resources/reference/method-map.md)).
 
 ## When this earns its place

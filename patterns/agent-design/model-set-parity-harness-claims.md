@@ -18,6 +18,8 @@ maturity: emerging
 
 > A cross-harness efficiency figure measures the harness only when both arms run the same models.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/model-set-parity-harness-claims/ · CC BY 4.0
+
 Model-set parity is the condition a published harness comparison must meet before its cost difference can be attributed to the harness: both arms run the same models, and only the orchestration layer differs. It is a rule for reading someone else's figure, not a study design. Cognition's Fusion announcement shows what fails it. The post calls Fusion "the most efficient frontier harness for Fable and Astra, up to 39% more efficient compared to other model harnesses across major coding benchmarks". Every Fusion arm in its charts and tables runs two models against the comparison's one, which the post states plainly: "When selecting Fusion, you pick two models instead of one" ([Cognition, 2026-09-11](https://cognition.com/blog/local-fusion)).
 
 ## When the check is worth applying

@@ -18,6 +18,8 @@ maturity: adopted
 
 > A status signal generated off the run it describes may honestly claim only what its own inputs can settle.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-status-signals-as-inference/ · CC BY 4.0
+
 A reaction chosen when the message arrives can say how the agent read the request, because that reading is true or false the moment it is emitted. It cannot say the run is going well. A phrase rotated on a timer says nothing about the run at all, since elapsed time is its only input. The generating input sets the ceiling on what either one may claim, and the copy cannot raise it.
 
 ## The two signal shapes that ship today

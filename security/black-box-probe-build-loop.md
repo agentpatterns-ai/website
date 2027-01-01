@@ -18,6 +18,8 @@ maturity: adopted
 
 > Attacking the running app inside the build loop finds controls that are absent; it cannot show that the controls present work.
 
+Canonical web edition: https://agentpatterns.ai/security/black-box-probe-build-loop/ · CC BY 4.0
+
 Black-box probing runs an automated attacker against the deployed application from outside, with no access to the source. Replit ships it as a scan that reaches the app "over the network, through a browser, with no access to your app's source materials" [Source: [Replit — Black-box pen tests](https://replit.com/blog/black-box-pen-tests)]. The probe observes a different artifact from the one a reviewer reads. A diff contains code. The running deployment contains code composed with configuration, routing, authentication wiring, and whatever the platform provisioned by default.
 
 ## When this earns its place

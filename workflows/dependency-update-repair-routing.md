@@ -20,6 +20,8 @@ maturity: emerging
 
 > When invoking a repair agent is expensive, score every dependency bump first and spend the budget on the top slice.
 
+Canonical web edition: https://agentpatterns.ai/workflows/dependency-update-repair-routing/ · CC BY 4.0
+
 Dependency-update repair routing ranks incoming dependency pull requests by how likely each one is to need compatibility work. A repository-level repair agent then runs on a fixed top fraction of that ranking. Everything below the cut takes the review it would have had anyway. On 497 labeled GitHub dependency-update candidates, routing the top 20% captured 51.4% of the repair-requiring cases and cut calls per captured repair from 6.90 to 2.68 ([arXiv:2609.25911v1](https://arxiv.org/abs/2609.25911v1)).
 
 ## The condition that decides whether this pays

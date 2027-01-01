@@ -20,6 +20,8 @@ status: current
 
 > An agent hill-climbed claude.ai performance for two weeks and merged more than 3,000 changes, after the team instrumented first.
 
+Canonical web edition: https://agentpatterns.ai/workflows/instrument-first-agent-performance-sprint/ · CC BY 4.0
+
 An instrument-first performance sprint is a campaign in which an agent first builds comparable measurements of user-facing journeys, then optimizes against them in many narrow threads, with humans approving every change. It applies only when the team has field telemetry, keeps the evaluator out of the agent's write path, and can absorb the review load. Every outcome figure below comes from one vendor account of its own product, produced with an internal research model ([Anthropic, 2026](https://claude.dev/blog/how-we-made-claude-ai-faster/)).
 
 ## Conditions where the pattern applies

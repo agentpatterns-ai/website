@@ -14,6 +14,8 @@ maturity: established
 
 > A harness sets a well-known environment variable on agent-spawned subprocesses; a CLI that checks it switches to machine-readable output. The contract needs both ends.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/agent-aware-cli-via-env-var/ · CC BY 4.0
+
 ## When this pattern applies
 
 The env-var contract does not replace system-prompt flag instructions. It pays off when:

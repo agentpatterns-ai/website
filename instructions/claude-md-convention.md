@@ -16,6 +16,8 @@ maturity: established
 
 > CLAUDE.md is the project-level instruction file Claude Code reads at session start for conventions, tooling, and behavioral rules.
 
+Canonical web edition: https://agentpatterns.ai/instructions/claude-md-convention/ · CC BY 4.0
+
 ??? note "Also known as: Instruction File Convention, Project Instruction Files"
     See [Project Instruction File Ecosystem](instruction-file-ecosystem.md) and [copilot-instructions.md Convention](../tools/copilot/copilot-instructions-md-convention.md).
 

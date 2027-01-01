@@ -20,6 +20,8 @@ maturity: emerging
 
 > The multitenant RAG relevance-authorization gap: retrieval ranks by relevance, not authorization, so one tenant's top chunk may belong to another. Gate retrieval by policy.
 
+Canonical web edition: https://agentpatterns.ai/security/multitenant-rag-authorization-gap/ · CC BY 4.0
+
 Learn it hands-on: [The Chunk That Wasn't Yours](https://learn.agentpatterns.ai/security/the-chunk-that-wasnt-yours/) — guided lesson with quizzes.
 
 ## The gap

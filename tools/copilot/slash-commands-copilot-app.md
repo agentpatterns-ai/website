@@ -16,6 +16,8 @@ status: current
 
 > Copilot app slash commands are a GitHub-provided set you cannot extend; your own repeatable work ships as a skill or custom agent.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/slash-commands-copilot-app/ · CC BY 4.0
+
 Slash commands in the GitHub Copilot app are shortcuts you type in the prompt box to switch session modes, run built-in skills, and manage a session without writing a long prompt. Type `/` to open the command picker, then select a command or keep typing to filter ([GitHub Docs — app slash commands](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands)). GitHub supplies the set. The reference documents "GitHub-provided slash commands for the GitHub Copilot app," and no documented mechanism adds a new one.
 
 ## What you cannot author

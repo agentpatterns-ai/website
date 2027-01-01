@@ -19,6 +19,8 @@ maturity: established
 
 > Shadow tech debt is the silent architectural drift agents leave when they change *what* a codebase does without knowing *why* it is shaped that way.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/shadow-tech-debt/ · CC BY 4.0
+
 JetBrains coined the term Shadow Tech Debt ([The New Stack](https://thenewstack.io/jetbrains-names-the-debt-ai-agents-leave-behind/)) — debt that is invisible, diffuse, and that compounds when agents run without a structural understanding of the codebase.
 
 ## What it looks like

@@ -16,6 +16,8 @@ maturity: emerging
 
 > Agent-generated code tours help newcomers debug unfamiliar code when they stay near five steps and scale description length to each segment.
 
+Canonical web edition: https://agentpatterns.ai/human/agent-generated-code-tour-step-budgets/ · CC BY 4.0
+
 A code tour is a checked-in sequence of steps, each bound to a file and line and carrying a written description. The [microsoft/codetour](https://github.com/microsoft/codetour) extension stores that sequence as JSON under `.tours` or `.vscode/tours`, so an agent can write one like any other repository artifact. The shaping rules below come from a study of 26 developers reading 26 tours generated from real Java bugs by three open-weight models ([arXiv 2607.26987v1](https://arxiv.org/abs/2607.26987v1)).
 
 ## When this applies

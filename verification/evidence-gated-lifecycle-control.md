@@ -18,6 +18,8 @@ maturity: emerging
 
 > Treat an agent's lifecycle states as unproven claims until fresh, source-bound, mechanically verifiable evidence clears the relevant gate.
 
+Canonical web edition: https://agentpatterns.ai/verification/evidence-gated-lifecycle-control/ · CC BY 4.0
+
 Evidence-gated lifecycle control advances a work unit from one state to the next — reviewed, tested, done, ready-to-merge — only when a gate finds fresh, mechanically verifiable evidence bound to the current source tree. The agent may emit a claim, but the claim never moves the state; the evidence does ([Proof-or-Stop, arxiv:2607.14890](https://arxiv.org/abs/2607.14890)). This is the agent-facing analogue of build provenance, where a signed attestation lets a consumer verify an artifact came from a specific source by a specific process instead of trusting the builder's word ([SLSA Build Provenance](https://slsa.dev/spec/draft/build-provenance)).
 
 ## When it earns its cost

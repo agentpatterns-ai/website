@@ -17,6 +17,8 @@ maturity: emerging
 
 > Generate tests that expose specification ambiguity, validate them against your intent, then constrain code generation — validating tests is cheaper and more precise than review.
 
+Canonical web edition: https://agentpatterns.ai/verification/test-driven-intent-clarification/ · CC BY 4.0
+
 ## The intent gap
 
 "Sort users by activity" could mean descending by last-active timestamp, ascending by total actions, or weighted by recency. An LLM picks one reading. If it differs from your intent, you discover the mismatch during [code review](../code-review/diff-based-review.md) — the most expensive place to catch it.

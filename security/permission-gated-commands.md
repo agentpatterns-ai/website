@@ -18,6 +18,8 @@ maturity: established
 
 > Custom commands declare `allowed-tools` in frontmatter to pre-approve specific tools without prompts and signal the expected surface; unlisted tools remain callable.
 
+Canonical web edition: https://agentpatterns.ai/security/permission-gated-commands/ · CC BY 4.0
+
 Related lesson: [Permissions and Safety Boundaries](https://learn.agentpatterns.ai/harness-engineering/permissions-and-safety-boundaries/) — a hands-on lesson with quizzes.
 
 ## Default tool exposure

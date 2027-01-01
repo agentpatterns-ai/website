@@ -15,6 +15,8 @@ maturity: emerging
 
 > Delegate bounded coding investigations and test runs to a local small model when frontier cost matters more than response time.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/local-small-model-legwork/ · CC BY 4.0
+
 Keep the frontier model responsible for the patch and give a local small language model focused investigation and verification work. Delegent demonstrates this split in a Claude Code harness without training either model. Its evidence supports a conditional choice: measure savings against correctness and latency on your workload ([Gu and Lin, sections 2–4](https://arxiv.org/abs/2611.33098v1)).
 
 ## How the handoff works

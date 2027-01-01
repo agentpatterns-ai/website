@@ -18,6 +18,8 @@ maturity: emerging
 
 > Declare a subagent's context mode on its role where that mode never varies. A per-dispatch choice lets the supervisor decide what its own reviewer sees.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/role-declared-context-mode/ · CC BY 4.0
+
 Two shipped harnesses put the inherit-or-start-fresh decision in different places. LangChain's `deepagents` makes it a field on the subagent definition, alongside `tools` and `permissions`: "Since forking is a mode you set on the subagent itself, that's a decision you make when you define it" ([deepagents subagents](https://docs.langchain.com/oss/python/deepagents/subagents)). Claude Code keeps it at the dispatch. "Claude starts a fork by requesting the `fork` subagent type through the Agent tool", while any other subagent "starts fresh from its definition" ([Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents)). Which mode a task wants is settled in [Forked vs Fresh Subagents](forked-vs-fresh-subagents.md). This page covers where that answer gets written down.
 
 ## When the role should own it

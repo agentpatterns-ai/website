@@ -19,6 +19,8 @@ maturity: emerging
 
 > For teams of four or more coding agents, task shape decides the coordination channel: a shared file, or peer messages.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/coordination-channel-policy/ · CC BY 4.0
+
 Mandating a shared file for eight coding agents cuts output tokens by about 42% when the work is built around one specification, and raises them by about 10% when it is a pipeline ([arXiv:2608.16801v1](https://arxiv.org/abs/2608.16801v1)). Same rule, opposite sign. Classify the task before setting the policy.
 
 ## When this decision applies

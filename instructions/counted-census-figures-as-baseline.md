@@ -18,6 +18,8 @@ maturity: emerging
 
 > A census counts some figures from the GitHub API and codes others with a language model; only the counted ones can become a target.
 
+Canonical web edition: https://agentpatterns.ai/instructions/counted-census-figures-as-baseline/ · CC BY 4.0
+
 Zarzycki's census walked 22,854 popular, active GitHub repositories and read every root AGENTS.md and CLAUDE.md it found ([Zarzycki, 2026](https://arxiv.org/abs/2610.31715v2)). It is a good baseline to audit your own instruction file against, and it is unusually explicit about which half of its own output it trusts. Two conditions decide whether any single figure in it can be a target. First, the figure has to come from something the GitHub API settles, not from a category a model assigned. Second, your repository has to sit inside the frame the census drew.
 
 Miss the first and you chase a number that calibration moved from 78.5% to 49%. Miss the second and you benchmark a library against a population where libraries are under-represented. Even the counted figures are frame-dependent rather than settled, which is the first item under [when this backfires](#when-this-backfires) and the reason this is a question to ask rather than a column to trust.

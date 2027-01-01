@@ -18,6 +18,8 @@ maturity: emerging
 
 > A reviewing agent that closes its own threads breaks resolution-gated merge and resolve-click precision, and a closed thread no longer proves anyone read it.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-resolved-review-threads/ · CC BY 4.0
+
 Two conditions decide how much this change costs your repository.
 
 Is the required-conversation-resolution rule the control between the diff and `main`? Where tests and a merge queue also gate the branch, resolution was one signal among several. Where it was the gate, it now clears without a person acting.

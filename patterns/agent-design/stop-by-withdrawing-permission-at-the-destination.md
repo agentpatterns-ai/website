@@ -18,6 +18,8 @@ maturity: emerging
 
 > In one study, stopping a worker did not stop a replacement from writing after permission was withdrawn; a current-permission check at the destination refused those writes in replay.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/stop-by-withdrawing-permission-at-the-destination/ · CC BY 4.0
+
 Check current permission for the action at the component that commits the write, and only where that component can read your withdrawal at write time. In HaltBench's live trials, terminating a worker ended one process, and a replacement worker could still write because the destination did not refuse it.
 
 ## Conditions that decide whether it applies

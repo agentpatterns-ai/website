@@ -20,6 +20,8 @@ maturity: adopted
 
 > Treat every model ID as a versioned dependency: inventory each surface, propagate the migration atomically, and gate it behind a regression eval before deprecation hits.
 
+Canonical web edition: https://agentpatterns.ai/workflows/model-deprecation-migration-protocol/ · CC BY 4.0
+
 This protocol is the codebase-side complement to [`model-deprecation-lifecycle`](model-deprecation-lifecycle.md). The lifecycle workflow covers monitor, eval, canary, and fallback over time. This protocol covers the spatial dimension: every place a model ID is pinned in the codebase, treated as one inventory and updated atomically. A model ID in an agent-driven codebase is a distributed reference like a package version, so the same lockfile-style discipline applies.
 
 ## When the protocol earns its overhead

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Periodic completion hooks repeat side effects when the runtime fires an event before completion; check event timing and make writes safe to repeat.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/periodic-completion-hook-firing/ · CC BY 4.0
+
 The anti-pattern is treating each completion-hook invocation as proof that a worker finished and needs a new completion record. Claude Code documents [`SubagentStop`](https://code.claude.com/docs/en/hooks#subagentstop) as firing when a sub-agent finishes responding. Its [2.1.311 changelog](https://code.claude.com/docs/en/changelog#2-1-311) records a fix for periodic firing while sub-agents were still running. The entry separates the intended [lifecycle contract](../../tool-engineering/hooks-lifecycle-events.md) from observed runtime behavior.
 
 ## Why repeated firing duplicates writes

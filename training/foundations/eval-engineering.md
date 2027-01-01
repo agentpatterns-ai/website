@@ -16,6 +16,8 @@ last_reviewed: 2026-06-09
 
 > Eval engineering is the discipline of measuring agent quality across sessions and over time — distinct from the harness engineering that catches mistakes during a single execution.
 
+Canonical web edition: https://agentpatterns.ai/training/foundations/eval-engineering/ · CC BY 4.0
+
 A harness (type checker, test suite, linter) tells the agent whether *this run* succeeded. An eval suite tells *you* whether the agent is getting better or worse across runs, across prompt changes, and across model upgrades. Eval engineering builds the [measurement layer](../../workflows/eval-driven-development.md) that sits above runtime verification — giving you the data to decide whether a prompt change, model upgrade, or architectural shift actually improved quality. The two layers are complementary; neither replaces the other.
 
 ---

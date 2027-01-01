@@ -21,6 +21,8 @@ maturity: emerging
 
 > Partition tool-use perturbations by which POMDP component they hit — observation, action, reward, or transition — to predict where a deployed agent's robustness collapses.
 
+Canonical web edition: https://agentpatterns.ai/verification/tool-use-sim-to-real-perturbation-taxonomy/ · CC BY 4.0
+
 ## The sim-to-real gap for tool-use agents
 
 Agents benchmarked on clean inputs rank high. Deployed against real queries, dozens of MCP tools, and flaky APIs, they degrade sharply and unevenly. [Zhou et al. (2026), 'When Simulation Lies'](https://arxiv.org/abs/2605.11928) frames this as a sim-to-real gap in the tool-use POMDP and partitions deployment noise by which component it perturbs.

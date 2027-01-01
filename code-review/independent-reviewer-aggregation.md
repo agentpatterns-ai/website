@@ -18,6 +18,8 @@ maturity: emerging
 
 > Running several independent reviewers and merging their findings can catch more bugs, and the merge rule decides which findings and false alarms survive.
 
+Canonical web edition: https://agentpatterns.ai/code-review/independent-reviewer-aggregation/ · CC BY 4.0
+
 Independent reviewer aggregation gives the same review task to several reviewers in parallel, then merges their findings into one report. In a [committee review](committee-review-pattern.md), by contrast, each reviewer takes its own dimension. Consider it when all three conditions hold:
 
 - The extra cost fits the stage you review at. GitHub designs the Lite tier of Copilot code review for frequent reviews as you iterate and its Max tier for a thorough pass before you merge ([GitHub Blog, 2026-11-30](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).

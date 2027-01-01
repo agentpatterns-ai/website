@@ -20,6 +20,8 @@ maturity: emerging
 
 > A single hit@k confounds embedder lift with lexical overlap; pin BM25 with shared-entity distractors and stratify queries by tag.
 
+Canonical web edition: https://agentpatterns.ai/verification/lexical-leakage-agent-memory-retrieval-evals/ · CC BY 4.0
+
 ## When this protocol is the right instrument
 
 Entity-collision answers one question: does this embedder add signal beyond keyword overlap on agent-memory retrieval? Adopt it when choosing between embedders for an agent-memory or RAG store, with the index held constant, and an eval set you can stratify into 3–5 query categories by retrieval mode. Skip it for end-to-end agent-memory quality — that requires production traces and task-level grading. See When this backfires.

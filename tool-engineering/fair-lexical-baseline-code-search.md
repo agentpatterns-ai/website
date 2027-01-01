@@ -19,6 +19,8 @@ maturity: emerging
 
 > Before you build an embedding index for repository search, score it against whole-file BM25 with stripped queries and test-free relevance labels.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/fair-lexical-baseline-code-search/ · CC BY 4.0
+
 On a Python benchmark of 1,265 queries over 10 repositories, the embedding model jina-code-embeddings-0.5b led BM25 by +0.121 nDCG@10 on 472 curated queries when BM25 was chunked like the encoder. Against whole-file BM25 the lead was +0.034 ([Xue et al., 2026](https://arxiv.org/abs/2611.20455v1), §5.1, Table 2). On raw pull-request queries the lead survived, at +0.059 to +0.125 (n=288, 138 and 367).
 
 Limits:

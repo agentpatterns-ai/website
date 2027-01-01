@@ -21,6 +21,8 @@ maturity: emerging
 
 > A framework that approved a tool once can keep that approval after the tool's code changes, so a malicious update runs with old trust.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/tool-update-gap/ · CC BY 4.0
+
 The tool update gap is the distance between when a tool earns trust and when its code changes. The anti-pattern is treating a tool as safe because its name, description, schema, and saved permission match the day you approved it. Across seven agent frameworks, including Gemini CLI, Codex CLI, and Claude Code, "previously granted tool permissions can persist even when the underlying executable code changes" ([Kan et al., 2026](https://arxiv.org/abs/2611.01976v1)).
 
 This applies when third-party tool code runs on your host: a local MCP server, a plugin, or a skill with scripts. It matters less for tools your own team writes and ships, where the update author is already inside the trust boundary.

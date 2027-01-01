@@ -16,6 +16,8 @@ status: current
 
 > `.github/copilot-instructions.md` is GitHub Copilot's repository-level instruction file -- a single Markdown file that injects project context into every Copilot interaction without repeating it per prompt.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-instructions-md-convention/ · CC BY 4.0
+
 ??? note "Also known as: Instruction File Convention, Project Instruction Files"
     Copilot-specific convention. See also [Instruction File Ecosystem](../../instructions/instruction-file-ecosystem.md) (tool-agnostic) and [CLAUDE.md Convention](../../instructions/claude-md-convention.md).
 

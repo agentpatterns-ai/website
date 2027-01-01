@@ -18,6 +18,8 @@ maturity: established
 
 > With multiple AI agents running simultaneously, your scarce resource is not coding ability but attention — and managing it resembles CPU scheduling more than engineering.
 
+Canonical web edition: https://agentpatterns.ai/human/attention-management-parallel-agents/ · CC BY 4.0
+
 ## The scheduling metaphor
 
 When you run parallel agent sessions, your role shifts from doing the work to dispatching and reviewing it. The [ClaudeLog "You Are the Main Thread"](https://claudelog.com/mechanics/you-are-the-main-thread) framing captures this. Treat your attention as the main thread, agent sessions as worker threads, and apply the principle "do not block the main thread."

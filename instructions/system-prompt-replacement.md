@@ -16,6 +16,8 @@ maturity: adopted
 
 > Replace the default coding-focused system prompt entirely to transform an agent into a domain specialist while preserving its tool ecosystem.
 
+Canonical web edition: https://agentpatterns.ai/instructions/system-prompt-replacement/ · CC BY 4.0
+
 !!! note "Also known as"
     System Prompt Replacement, Domain-Specific Personas. For writing domain-specific prompts with worked examples (without replacing the default prompt), see [Domain-Specific System Prompts](domain-specific-system-prompts.md).
 

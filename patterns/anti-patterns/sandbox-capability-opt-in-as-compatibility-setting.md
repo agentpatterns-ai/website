@@ -20,6 +20,8 @@ maturity: emerging
 
 > A sandbox setting added so named tools can run grants the same bypass to every sandboxed command, so enabling it is a containment decision.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/sandbox-capability-opt-in-as-compatibility-setting/ · CC BY 4.0
+
 Claude Code 2.1.305 added `sandbox.allowNestedUserNamespaces` "so sandboxed commands on Linux can create user namespaces (Chromium, rootless podman); this lets them get around the sandbox's file protections" ([changelog 2.1.305](https://code.claude.com/docs/en/changelog#2-1-305), October 20, 2026). The justification names two tools. The grant names sandboxed commands.
 
 ## What the grant covers

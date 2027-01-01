@@ -19,6 +19,8 @@ maturity: emerging
 
 > Mine stored agent trajectories for dissatisfaction cues to attribute a context failure to the individual skill, knowledge-base entry, or tool description behind it.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/trajectory-attribution-context-repair/ · CC BY 4.0
+
 Trajectory attribution turns a trajectory log into a diagnostic corpus for the context layer. An automated loop reads a failed session, names the single context source that caused the failure, and proposes a concrete edit to that file. TRACE reports 72.7% root-cause node attribution and 82% end-to-end fix effectiveness on 60 dissatisfaction traces spanning up to 16 execution nodes ([arxiv 2608.09153v1](https://arxiv.org/abs/2608.09153v1)).
 
 Those figures come from a synthetic benchmark the authors built themselves, so the technique is conditional.

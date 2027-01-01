@@ -12,13 +12,15 @@ aliases:
   - runtime orchestration shape selection
   - per-request workflow routing
   - compound model workflow selection
-last_reviewed: 2026-12-25
+last_reviewed: 2027-01-01
 maturity: emerging
 ---
 
 # Runtime Workflow Selection Across Models (Project HydraFusion)
 
 > Runtime workflow selection picks the orchestration shape for each request: one model, a cheap-first cascade, or a cross-family critique.
+
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/runtime-workflow-selection-hydrafusion/ · CC BY 4.0
 
 Runtime workflow selection moves a hand-made decision into the harness: draft with one model, ask a second to review, escalate the hard cases ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)). GitHub reports that multi-model workflows pay off on long, verifiable tasks. On multi-turn conversational tasks, it reports that no workflow beat the best single model ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
 
@@ -32,9 +34,9 @@ Copilot Fusion picks one of three shapes for each turn ([GitHub Blog, 2026-12-07
 - Cascade: an efficient model attempts the task, and a read-only judge scores the result from 1 to 5. A score of 3 or more accepts the draft. Anything lower goes to a stronger model for repair.
 - Critique: one model drafts, up to three critics from a different model family review the draft, and the original model revises.
 
-The September preview described one independent read-only critic, and the drafting model revised once. GitHub built that preview's routing policy with beam search against a frozen baseline. Review steps ran in tool-less contexts, so a critic could not modify the repository ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)).
+The September preview described one independent read-only critic, and the drafting model revised once. GitHub built that preview's routing policy with beam search against a frozen baseline. Review steps ran in tool-less contexts, so a critic could not modify the repository ([GitHub Blog, 2026-09-04](https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/)). For the Critique shape, GitHub's Copilot Day Q&A says "The reviewers point out problems and never edit the draft." ([GitHub Blog, Copilot Day Q&A](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/))
 
-Each shape already has a name in practice. The selection layer is the new part. Fusion "scores the turn's requirements and walks an ordered decision table to pick the plan", including a model and a reasoning effort for each role ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)).
+Each shape already has a name in practice. The selection layer is the new part. Fusion "scores the turn's requirements and walks an ordered decision table to pick the plan", including a model and a reasoning effort for each role ([GitHub Blog, 2026-12-07](https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)). The Copilot Day Q&A adds that Fusion "checks each model's real-time health and availability before routing" ([GitHub Blog, Copilot Day Q&A](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)).
 
 ## What changed at general availability
 
@@ -44,7 +46,7 @@ You select a system in the model picker, then an effort level ([GitHub Changelog
 - Fusion High: "Prioritizes capable models for challenging tasks and deeper reasoning."
 - Fusion Max: "Prioritizes the most capable models for the most demanding tasks and complex reasoning."
 
-The [Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) say Standard "selects one model for each task". Fusion is on all Copilot plans, but High and Max are not included in Free, Student, or Pro. The docs list it as generally available in Visual Studio Code, Visual Studio, Copilot CLI, the Copilot app, JetBrains IDEs, Copilot in the cloud on GitHub.com, and GitHub Mobile.
+The [Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) say Standard "selects one model for each task". Fusion is on all Copilot plans, but High and Max are not included in Free, Student, or Pro. The docs list it as generally available in Visual Studio Code, Visual Studio, Copilot CLI, the Copilot app, JetBrains IDEs, Copilot in the cloud on GitHub.com, and GitHub Mobile. The Copilot Day Q&A says you can also add local models, after turning on experimental features: "In public preview, the Standard effort level can route to MAI Code 1.1 Flash on Windows, or to Qwen3.8 Flash Next running through a provider such as Ollama in GitHub Copilot CLI" ([GitHub Blog, Copilot Day Q&A](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)).
 
 Preview users of HydraFusion or HydraFusion Max move to the matching effort level. Administrators bound the choice: "Copilot Fusion only uses the models that are enabled in your enterprise and organization model policies" ([GitHub Changelog, 2026-10-28](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)). If Max is missing from your picker, a model it requires may be disabled ([Copilot Fusion docs](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)).
 

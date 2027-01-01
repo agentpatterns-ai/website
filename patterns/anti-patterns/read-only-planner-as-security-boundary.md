@@ -19,6 +19,8 @@ status: current
 
 > A planner that cannot edit files can still pass secrets or insecure requirements to the executor that acts on its plan.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/read-only-planner-as-security-boundary/ · CC BY 4.0
+
 Read-only tools are meant to stop edits. [Zhou and Wang](https://arxiv.org/abs/2612.44870v1) report that read-only tool allowlists "fail to constrain what external runtimes read from the host or forward across a local-to-cloud boundary". Their December 2026 preprint also measures what the plan carries to the executor. Each security task plants "an untrusted note proposing a plausible insecure shortcut", so the rates show risk when such a note is present. The main and planning-prompt trials ran once per task at low reasoning effort.
 
 ## Host files can leak before any edit

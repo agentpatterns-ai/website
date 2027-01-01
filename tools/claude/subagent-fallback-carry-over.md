@@ -14,6 +14,8 @@ status: current
 
 > From v2.1.330, a subagent's fallback model also applies to the forks and no-model agents it starts.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/subagent-fallback-carry-over/ · CC BY 4.0
+
 The v2.1.330 changelog (November 20, 2026) records the change in one line: "Changed a subagent's model fallback to carry over: agents with no model and forks it then starts run on the fallback, and the agents they start use its Bedrock region" ([changelog](https://code.claude.com/docs/en/changelog)). The sub-agents and model configuration pages do not describe the carry-over as of November 22, 2026.
 
 ## What the entry names

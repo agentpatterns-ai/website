@@ -19,6 +19,8 @@ maturity: emerging
 
 > Where a harness can change between runs, a release snapshot cannot say which one produced a result, so record the run too.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/portable-harness-specification/ · CC BY 4.0
+
 A portable harness specification is a record of the configuration a model actually ran under, written in terms that transfer between products. Gertler, Novelli and Floridi propose one built from eight functional components plus five entries spanning release and run, arguing that "the harness has to be explicitly described and specified as a versioned part of the system" ([arXiv:2610.40917v1](https://arxiv.org/abs/2610.40917v1)). The components name functions to describe; two entries concern the release and three concern each run.
 
 ## Two conditions before you build one

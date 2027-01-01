@@ -14,6 +14,8 @@ status: current
 
 > From Claude Code 2.1.340, project and plugin skills, commands and agents with over 64 KB of frontmatter do not load.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/frontmatter-size-limit/ · CC BY 4.0
+
 This limit matters when a script generates your frontmatter, or when examples and lists pile up in it. The skill listing is no reason to write that much. By default, Claude Code truncates a skill's combined `description` and `when_to_use` text there at 1,536 characters ([skills](https://code.claude.com/docs/en/skills#frontmatter-reference)).
 
 ## What changed in 2.1.340

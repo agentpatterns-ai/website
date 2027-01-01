@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > Multi-page expositions that synthesize atomic patterns into named, coherent ways of operating. A framework is a pattern language, not a pattern.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/ · CC BY 4.0
+
 Individual docs pages describe atomic patterns. A framework is a named collection of patterns that together form a thesis about how to work — bigger than one page, smaller than a discipline.
 
 ## Frameworks vs. Training

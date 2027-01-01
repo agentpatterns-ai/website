@@ -19,6 +19,8 @@ maturity: emerging
 
 > The attribute a gateway policy keys on decides whether its spend cap binds the caller or merely bills them.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/client-keyed-gateway-controls/ · CC BY 4.0
+
 A client-keyed gateway control is a spend cap or rate limit whose subject comes from the request rather than from the credential that authenticated it. The gateway still enforces it: the counter lives at the proxy and the call gets a 402 when the cap is hit. What the caller picks is which counter the call lands against.
 
 ## What the gateway stamps, and what it takes from you

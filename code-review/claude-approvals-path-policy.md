@@ -17,6 +17,8 @@ maturity: emerging
 
 > A path-scoped Claude Approvals rule can require a person who is not an author, and its check blocks a merge only where GitHub requires it.
 
+Canonical web edition: https://agentpatterns.ai/code-review/claude-approvals-path-policy/ · CC BY 4.0
+
 Claude Approvals is a GitHub pull request check that [reports who still has to approve](https://code.claude.com/docs/en/approvals). It follows rules in `.claude/approvals.yml`, which it [reads from the default branch](https://code.claude.com/docs/en/approvals-policy#where-to-put-a-policy-file). Each rule names paths and what a change to them needs. It is in [public beta for Team and Enterprise plans](https://code.claude.com/docs/en/approvals#availability), on github.com including GitHub Enterprise Cloud. Zero Data Retention, the HIPAA configuration and customer-managed encryption keys rule it out, and FERPA or Access Transparency settings stop you starting it.
 
 ## Make the check block

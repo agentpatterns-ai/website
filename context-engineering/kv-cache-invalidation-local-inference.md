@@ -17,6 +17,8 @@ maturity: established
 
 > The attribution header Claude Code adds to every local-inference prompt invalidates the KV cache and slows inference by about 90%.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/kv-cache-invalidation-local-inference/ · CC BY 4.0
+
 ## How KV caching works in local inference
 
 Local inference servers like llama.cpp keep a key-value (KV) cache of attention states they have already computed. When a new request shares the same prefix as an earlier one, the server reuses every cached prefix token and processes only the new suffix. This is the same prefix-matching mechanism cloud providers use for [prompt caching](static-content-first-caching.md), applied at the local serving layer.

@@ -18,6 +18,8 @@ status: current
 
 > The Copilot app's diff, terminal, and browser panels all address one session workspace, so the code you read is the code you ran.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-app-diff-terminal-browser/ · CC BY 4.0
+
 These three panels pay off when the change renders a UI you can open, you can check it without a debugger, and nobody has to audit which sites the agent reached. Drop the debugger condition and you return to the IDE mid-review, with the app as a fourth window instead of a replacement for three. Drop either of the others and a panel sits idle or a compliance question goes unanswered. GitHub compresses the loop into one sentence: "Review the diff, validate in the integrated terminal and browser, and open a pull request that uses your team's existing checks and merge requirements" ([GitHub Changelog, 2026-06-17](https://github.blog/changelog/2026-06-17-github-copilot-app-generally-available/)).
 
 ## The two diff surfaces

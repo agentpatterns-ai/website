@@ -16,6 +16,8 @@ status: current
 
 > Local, synchronous agentic execution that reads files, runs code, checks output, and iterates to fix errors.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/agent-mode/ · CC BY 4.0
+
 ## How it works
 
 Agent mode turns Copilot from a suggestion engine into an autonomous executor. When you submit a prompt, Copilot [iterates across files and works through changes autonomously](https://github.com/newsroom/press-releases/agent-mode). It proposes changes across multiple files, runs terminal commands, checks output, finds errors, and loops back to fix them. It can install packages, run tests, and migrate code. The session mode and effective permission policy determine which actions need approval ([GitHub permission guidance](https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands)).

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Study participants checked beyond the mandatory gate on 65 of 71 silent-defect tasks and fixed 28, so name the stage that lost the defect.
 
+Canonical web edition: https://agentpatterns.ai/verification/oversight-stage-attribution/ · CC BY 4.0
+
 Oversight stage attribution grades a missed defect by how far the review traveled. The study models review of agent output with the five stages listed below. Each is a different thing to get right. Dissanayake and colleagues traced 71 seeded silent-defect tasks with 36 participants, and the losses spread across all four stages after the first ([arXiv:2610.27801v1](https://arxiv.org/abs/2610.27801v1)).
 
 ## When the attribution pays

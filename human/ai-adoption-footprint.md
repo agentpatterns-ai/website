@@ -17,6 +17,8 @@ maturity: established
 
 > AI adoption splits into power users, a chat-tool middle, and a refuser tail. The shape, not the headline number, drives where investment pays back.
 
+Canonical web edition: https://agentpatterns.ai/human/ai-adoption-footprint/ · CC BY 4.0
+
 ## The pattern
 
 Steve Yegge's April 2026 post described a Google contact's view as "20% agentic power users, 20% outright refusers, 60% still using Cursor or equivalent chat tool," and claimed "most of the industry has the same internal adoption curve" ([Simon Willison](https://simonwillison.net/2026/Apr/13/steve-yegge/)). Addy Osmani cited "over 40K SWEs use agentic coding weekly" at Google; Demis Hassabis called the post "pure clickbait" ([VentureBeat](https://venturebeat.com/orchestration/google-leaders-including-demis-hassabis-push-back-on-claim-of-uneven-ai-adoption-internally)).

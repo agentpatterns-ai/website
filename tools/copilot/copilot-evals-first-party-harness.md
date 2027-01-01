@@ -18,6 +18,8 @@ status: current
 
 > Copilot Evals tests a skill, custom agent, or MCP tool with repeatable tasks and saved runs you compare after each change.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-evals-first-party-harness/ · CC BY 4.0
+
 GitHub Copilot Evals turns a task into a saved test for one customization in your Copilot setup, then lets you rerun it after you change that customization. It entered public preview on 17 November 2026 for Copilot Individual, Business, and Enterprise plans, and it uses Vally, "an extensible local eval tool", as its evaluation engine ([GitHub Changelog](https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/)). It lowers the cost of a first eval. Choosing what to measure stays with you.
 
 ## What it measures

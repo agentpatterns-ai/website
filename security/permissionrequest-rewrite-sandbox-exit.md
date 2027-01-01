@@ -19,6 +19,8 @@ status: current
 
 > A PermissionRequest rewrite that lands on an excluded command runs that command outside the sandbox, so the hook's rewrite rules set sandbox scope.
 
+Canonical web edition: https://agentpatterns.ai/security/permissionrequest-rewrite-sandbox-exit/ · CC BY 4.0
+
 Claude Code 2.1.328 (November 19, 2026) lists one change on this path under Changed: "a shell command rewritten by a PermissionRequest hook to a sandbox-excluded command to run outside the sandbox" ([changelog 2.1.328](https://code.claude.com/docs/en/changelog#2-1-328)). The entry states no earlier behavior, so this page claims none.
 
 ## What the rewrite touches

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Retrieve-then-plan wins when the query names its tool. Plan-then-retrieve wins multi-tool pass rate with one planner, once raising k is ruled out.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/tool-discovery-architecture-by-query-shape/ · CC BY 4.0
+
 Two conditions decide whether a tool-discovery pipeline earns a planning call before retrieval. First, your retrieval budget k has to be pinned by something other than habit. Second, the metric you are trying to move has to be pass rate rather than recall. A 46,984-API comparison of both paradigms supplies the numbers for both conditions ([Zhang et al., arXiv:2610.19068v1](https://arxiv.org/abs/2610.19068v1)).
 
 Retrieve-then-plan (RtP) embeds the user's request and hands the top-k nearest tool documents to the planner. Plan-then-retrieve (PtR) asks the model to invent function signatures first, called Abstract Tool Stubs, embeds each stub, and retrieves against those instead.

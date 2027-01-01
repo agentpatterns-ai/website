@@ -17,6 +17,8 @@ maturity: adopted
 
 > Coverage-guided agents generate fuzz harnesses for library APIs automatically, using coverage feedback as the iteration signal that removes the primary harness-authoring bottleneck.
 
+Canonical web edition: https://agentpatterns.ai/verification/coverage-guided-fuzz-harness-generation/ · CC BY 4.0
+
 ## The manual harness bottleneck
 
 Coverage-guided fuzzing finds memory corruption bugs, logic errors, and edge-case crashes in library code. The constraint is harness authoring: hand-written glue code that turns fuzzer byte streams into valid API call sequences. A correct harness requires understanding parameter constraints, call ordering, and state initialization — work that can take a long time per API.

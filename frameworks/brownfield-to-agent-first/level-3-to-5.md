@@ -17,6 +17,8 @@ maturity: adopted
 
 > L3 gives agents a constrained, reliable execution environment. L4 adds validated output gates so agent work is bounded and auditable. L5 is the target state: goal-driven execution where the agent plans and implements multi-step workflows autonomously.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/brownfield-to-agent-first/level-3-to-5/ · CC BY 4.0
+
 ---
 
 ## What L3 looks like

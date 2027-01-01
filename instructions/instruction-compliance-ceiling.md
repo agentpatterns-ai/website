@@ -19,6 +19,8 @@ maturity: established
 
 > Instruction compliance degrades as rule count grows — adding more rules past a threshold produces omission errors, not better behavior.
 
+Canonical web edition: https://agentpatterns.ai/instructions/instruction-compliance-ceiling/ · CC BY 4.0
+
 Learn it hands-on: [The Ceiling guided lesson with quizzes](https://learn.agentpatterns.ai/prompt-engineering/the-ceiling/).
 
 !!! info "Also known as"

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Escalate to the next agent control only when a named failure mode demands it — for reversible, observable, bounded-blast-radius tasks.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/minimum-sufficient-control-ladder/ · CC BY 4.0
+
 The minimum-sufficient control ladder is an escalation algorithm. Start every agent at the cheapest control (Tool Use), then add a heavier mechanism (Reflection, Evaluator-Optimizer, Human-in-the-Loop, Parallelization) only when you observe a specific named failure mode in the current rung. Both the order and each rung's named failure mode carry weight. Without them, the ladder collapses into the pattern-shopping of the [cargo-cult agent setup](../anti-patterns/cargo-cult-agent-setup.md) anti-pattern. This algorithm differs from the [Pattern Selection Map](../selection-map.md), which compares patterns on trade-off axes once you decide to use them. The ladder decides whether a control is needed at all.
 
 ## When this ladder applies

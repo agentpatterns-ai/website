@@ -14,6 +14,8 @@ maturity: adopted
 
 > Block agent completion signals with a mandatory verification sequence — agents must pass explicit checks before they are allowed to declare a task done.
 
+Canonical web edition: https://agentpatterns.ai/verification/pre-completion-checklists/ · CC BY 4.0
+
 Learn it hands-on with [the Pre-Completion Checklist guided lesson](https://learn.agentpatterns.ai/verification/the-pre-completion-checklist/), which includes quizzes.
 
 ## The premature completion problem

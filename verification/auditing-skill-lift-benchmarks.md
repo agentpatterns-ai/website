@@ -21,6 +21,8 @@ maturity: emerging
 
 > Audit skill-lift benchmarks for grader-only rules, built-in harness skills, and small-sample noise before trusting negative deltas or offline gating.
 
+Canonical web edition: https://agentpatterns.ai/verification/auditing-skill-lift-benchmarks/ · CC BY 4.0
+
 Apply this four-check audit when you read a paired skill-lift benchmark or train a selective-loading rule from its logs. A source-code audit of 7,554 SkillsBench trials across 1,421 paired cells found three confounds behind raw lift: grader-only rules, hidden built-in harness skills, and 3-run sampling noise ([Zhang and Long, arXiv:2611.33943v1](https://arxiv.org/abs/2611.33943v1)). Non-significance in a 3-run benchmark leaves real regressions possible, and gating remains viable when validated on a separate probe set ([Wang et al., arXiv:2610.32322v1](https://arxiv.org/abs/2610.32322v1)).
 
 ## Four audit checks before trusting lift

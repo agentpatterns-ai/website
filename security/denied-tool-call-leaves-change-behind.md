@@ -19,6 +19,8 @@ maturity: emerging
 
 > A guard hook that re-evaluates attacker-influenced input in a shell can change a file and still return Deny, which the host honors.
 
+Canonical web edition: https://agentpatterns.ai/security/denied-tool-call-leaves-change-behind/ · CC BY 4.0
+
 A `PreToolUse` guard receives the proposed tool call as JSON on stdin. If the script passes an attacker-influenced field from that JSON, without restricting it to a safe character set, through a non-shell serializer such as Python `repr` into `eval`, or interpolates it into an executable source-code position in a double-quoted `python3 -c` or `node -e` string, a crafted value can run code inside the guard before or while the guard answers ([arXiv 2612.22175v1](https://arxiv.org/abs/2612.22175v1)). The guard can then write a file and return Deny, and the host blocks the tool as usual. The paper names this mismatch Decision-Effect Inconsistency (DEI). It is a single-author v1 preprint dated 14 December 2026, and this page cites no independent replication.
 
 ## Conditions behind the claim

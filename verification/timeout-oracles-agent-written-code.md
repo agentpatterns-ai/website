@@ -18,6 +18,8 @@ maturity: emerging
 
 > Add a timeout oracle beside the crash oracle. In one ten-utility fuzz study, every failure originating in the agent's own code was a hang.
 
+Canonical web edition: https://agentpatterns.ai/verification/timeout-oracles-agent-written-code/ · CC BY 4.0
+
 A timeout oracle is a second failure condition in the test harness. The run fails when it exceeds a wall-clock or memory budget, not only when it crashes. Classic fuzz testing carries one by construction: its oracle "only considers the program to have failed if it crashed or hung" ([arXiv:2609.18298v1](https://arxiv.org/abs/2609.18298v1), §5.1). A functional suite scored on output has no such condition, so a run that never finishes surfaces as a CI timeout with nothing pointing at the code.
 
 The case is narrow: one study, C command-line programs, a heavy agentic workflow. It argues for a second oracle, not for retiring the first.

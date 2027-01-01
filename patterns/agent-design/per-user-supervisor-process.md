@@ -18,6 +18,8 @@ maturity: established
 
 > A per-user daemon hosts background agent sessions as detached children, reconnects via an on-disk roster, evicts idle ones, and restarts onto updated binaries in place.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-user-supervisor-process/ · CC BY 4.0
+
 A per-user supervisor owns the lifecycle of background agent sessions: it spawns each as its own process, survives terminal close, restarts onto an updated binary, stops idle non-pinned sessions, and exits when none remain. It decouples three lifecycles the naive "terminal owns the agent" model conflates — the agent loop, the user's terminal, and the binary version.
 
 ## What the supervisor owns

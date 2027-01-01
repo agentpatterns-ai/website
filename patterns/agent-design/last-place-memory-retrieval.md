@@ -19,6 +19,8 @@ maturity: emerging
 
 > Last-place memory retrieval reads a stored record only after memory-free attempts fail the tests, and keeps that result only if the tests pass.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/last-place-memory-retrieval/ · CC BY 4.0
+
 Use it when a fixed test detects failure but you do not know whether your records help. Plan for later assessment of accepted patches, because a few missing assessments can suspend your records.
 
 The main source is one preprint. Its gain and harm experiments use single faulty functions, two small open-weight models (Qwen3.5-4B and Qwen2.5-1.5B), no tools, and records built with knowledge of the fault ([Iscan, arXiv 2612.41406v1](https://arxiv.org/abs/2612.41406v1)).
@@ -99,3 +101,4 @@ The next attempt needs 2.05 (cap plus reserve), so 0.94 blocks it.
 - [Failure Memory on Agent Retry](../../context-engineering/retry-failure-memory.md) — records of the same task's failure, measured against a plain retry
 - [Blind Resampling Over Self-Repair in Small Code Models](../../loop-engineering/blind-resampling-over-self-repair.md) — why a clean retry counts as a baseline
 - [Memory Retrieval as a Control Decision](memory-retrieval-as-control.md) — abstain or gate at retrieval time instead of fixing the attempt order
+- [Cue-Anchored Working Memory](cue-anchored-working-memory.md) — how to choose the event that brings a stored fact into context

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Set the compression budget for an agent's always-loaded instructions from environment-verified task success, because token-reduction ratios do not predict where control breaks.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/control-context-compression-budget/ · CC BY 4.0
+
 An agent control context is the static system-side layer the model sees on every turn: instructions plus tool documentation, covering tool preconditions, argument constraints, policies, planning rules, output requirements, and recovery rules ([Hou and Yang, arXiv:2608.01056v1](https://arxiv.org/abs/2608.01056v1)). Compressing it is a budget decision, and the only budget you can defend is one you set by running the agent in its environment and counting completed tasks.
 
 ## Check these conditions before compressing

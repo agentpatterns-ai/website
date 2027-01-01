@@ -14,6 +14,8 @@ last_reviewed: 2026-05-27
 
 > Restrict the agent to read-only operations so it explores and proposes before it modifies anything.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/plan-mode/ · CC BY 4.0
+
 Learn it hands-on with the [Plan Mode and Plan-First guided lesson](https://learn.agentpatterns.ai/harness-engineering/plan-mode-and-plan-first/), which includes quizzes.
 
 Plan Mode is a permission mode in Claude Code that blocks all file writes and state-changing shell commands. The agent can read files, search code, and analyze the codebase, but cannot modify anything. This separates understanding from implementation, so you catch wrong approaches before they produce wrong code.

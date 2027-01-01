@@ -19,6 +19,8 @@ status: current
 
 > Your code scanning coverage now reaches further than your merge gate does, so audit per file type which finding can fail a check.
 
+Canonical web edition: https://agentpatterns.ai/security/per-language-merge-gate-coverage/ · CC BY 4.0
+
 Do this audit only if your pull requests actually change files CodeQL does not analyze. List those file types, and for each one write down which code scanning finding can fail a required check. On a repository whose diffs are mostly Java and Python the answer is already known. For Terraform, Dockerfiles, PHP, or shell scripts, AI Scan adds advisory findings. Also record any separate scanner whose required check covers those files.
 
 Two sentences from GitHub's own documentation produce the gap. The last of AI Scan's three trigger conditions is this: "A pull request that is not from a fork or created by Dependabot contains changes in a supported language or framework that CodeQL does not cover" ([GitHub Docs](https://docs.github.com/en/code-security/concepts/code-scanning/ai-powered-security-detections)). Its output is then barred from the gate: "AI Scan findings are advisory. They do not fail the code scanning check and cannot block pull request merges through ruleset requirements" ([GitHub Changelog, 2026-10-15](https://github.blog/changelog/2026-10-15-ai-scan-for-pull-requests-generally-available)). Read together, these rules show that AI Scan adds no blocking finding for those file types. Other configured checks can still block them. The named examples are "PHP, Shell/Bash, Terraform configuration (HCL), Dockerfiles, JSP for Java, and Blazor for C#" ([GitHub Docs](https://docs.github.com/en/code-security/concepts/code-scanning/ai-powered-security-detections)).

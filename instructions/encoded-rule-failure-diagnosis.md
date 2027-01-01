@@ -18,6 +18,8 @@ maturity: emerging
 
 > A rule that passes your eval and keeps failing in production has four candidate defects, and wording is only one of them.
 
+Canonical web edition: https://agentpatterns.ai/instructions/encoded-rule-failure-diagnosis/ · CC BY 4.0
+
 Encoded-rule failure diagnosis is what you run when the correction is already in the instruction file, the eval suite is green, and people keep making the same correction by hand. Vercel treat the production count as the verdict: "Once we encode a fix, that count should start falling. When it does not, something about the fix is wrong" ([Vercel, 2026-08-31](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md)). Running that count as a rate and retiring rules on it belong to the [error-class governance loop](../workflows/instruction-library-governance-loop.md). This page answers the question that loop leaves open: which of four things is wrong.
 
 ## When to trust the production signal over the eval

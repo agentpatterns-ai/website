@@ -20,6 +20,8 @@ maturity: emerging
 
 > SPOQ composes wave-based dispatch, dual validation gates, a tiered model roster, and Human-as-an-Agent — gains hold only when four conditions are met.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/specialist-orchestrated-queuing-spoq/ · CC BY 4.0
+
 SPOQ ([Carbowitz & Kumar, 2026](https://arxiv.org/abs/2606.03115v1)) is a full multi-agent pipeline, not a single primitive — it composes four mechanisms (wave-based DAG dispatch, planning + code validation gates, a three-tier Opus/Sonnet/Haiku roster, and a human specialist at decomposition and validation) into one orchestration loop. Reported gains (defects 0.34 → 0.20 automated, 0.47 → 0.03 with HaaA; test pass 91.25% → 99.75%; speedups up to 14.3× in cloud) are real but conditional.
 
 ## When the composition pays

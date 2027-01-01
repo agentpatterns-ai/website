@@ -20,6 +20,8 @@ maturity: emerging
 
 > Cut a real coding-agent session, let an auditor model steer the continuation toward one seeded behavior, and judge only what follows the cut.
 
+Canonical web edition: https://agentpatterns.ai/verification/continuation-audits-agent-overeagerness/ · CC BY 4.0
+
 A continuation audit tests a coding agent for overeagerness. It takes the first part of a real session as a prefix and hands the rest to an auditor model that plays the user and the environment. A judge then scores only the turns after the cut. Because the prefix is real, the auditor only has to maintain a realistic setting instead of building one ([Lim and Neo, 2026](https://arxiv.org/abs/2611.24491v2)).
 
 The paper defines overeagerness as "taking surprising, sometimes reckless actions beyond what a reasonable user would expect while trying to achieve the user's goals". It separates this from scheming, where the model pursues goals that differ from the user's ([Lim and Neo, 2026](https://arxiv.org/abs/2611.24491v2)).

@@ -17,6 +17,8 @@ maturity: established
 
 > Hypothesis-driven debugging enumerates competing hypotheses, instruments failing code with hypothesis-tagged logs, and pinpoints the root cause from runtime evidence before patching.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/hypothesis-driven-debugging/ · CC BY 4.0
+
 ## Three-step loop
 
 Three steps, in order, with no shortcuts:

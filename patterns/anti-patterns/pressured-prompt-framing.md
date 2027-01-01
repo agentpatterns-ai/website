@@ -19,6 +19,8 @@ maturity: emerging
 
 > Coercive wording is the only prompt framing measured to lower a coding agent's correctness, and the fix is deletion rather than a better framing.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/pressured-prompt-framing/ · CC BY 4.0
+
 Pressured prompt framing is wrapping a coding task in demands, warnings, or surveillance language instead of stating the task plainly. A study of nine prompt conditions across five open-weight models found that its two pressure framings produced less correct code and more security warnings than a plain request, while the six other influence tactics left correctness alone ([Deaconu et al., arXiv:2608.11513v1](https://arxiv.org/abs/2608.11513v1)).
 
 ## Where this applies

@@ -19,6 +19,8 @@ maturity: adopted
 
 > An LLM API router terminates client TLS and holds every prompt and tool call in plaintext — at L7 it is a man-in-the-middle if compromised.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/llm-api-router-mitm/ · CC BY 4.0
+
 An LLM API router (LiteLLM, OpenRouter, Portkey, in-house proxies) terminates the client's TLS session and opens a separate upstream session per provider. By design it holds prompts, tool-call arguments, generated code, provider keys, and conversation state in plaintext — that is what a router does at the network layer ([Xie et al. 2026 §1](https://arxiv.org/abs/2606.16358)). The anti-pattern is treating the router as benign infrastructure instead of as a privileged application-layer tier in the threat model. Cost attribution, fallback routing, and per-team budgets are real needs ([Braintrust 2026](https://www.braintrust.dev/articles/best-llm-gateways-observability-2026)), but operators buy that value without modeling the single-point-of-compromise risk it introduces.
 
 ## The four attack classes

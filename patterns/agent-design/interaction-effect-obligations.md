@@ -19,6 +19,8 @@ maturity: emerging
 
 > A per-call permission check passes on a send to the recipient a user just removed, because no component can see the approval's task revision.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/interaction-effect-obligations/ · CC BY 4.0
+
 An interaction-effect obligation is a record attached to an agent-initiated effect that names what authorized it. Yu, Fang and Chen define it as "the relation Ψₑ=⟨κ,r,βₑ,γₑ,ℓₑ,ϵₑ⟩, linking the task and revision to reviewed payload/object bindings βₑ, role-specific authority γₑ, controller identity and epoch ℓₑ, and available outcome evidence ϵₑ" ([arXiv:2609.11381v1](https://arxiv.org/abs/2609.11381v1)). Written down, it gives the release path something to compare against the task record. Nothing else in the call carries that.
 
 ## Where the per-call check runs out

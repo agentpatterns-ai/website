@@ -19,6 +19,8 @@ maturity: emerging
 
 > A durable rate limit paces call starts across agent runs that share a key, and suspends waiting runs instead of spending compute.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/durable-shared-rate-limits/ · CC BY 4.0
+
 Use a durable shared rate limit when many background runs call one upstream that caps request rate, and waiting is acceptable. The callers that matter must use the same key within one budget. On Vercel, each project and environment has its own budget, even for the same key ([API reference](https://github.com/vercel/workflow/blob/main/docs/content/docs/v5/api-reference/workflow/rate-limit.mdx)). It controls when a call starts. It does not count tokens, pace step retries, or guarantee that no 429 arrives.
 
 ## How the slot reservation works

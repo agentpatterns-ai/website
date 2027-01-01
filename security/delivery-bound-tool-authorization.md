@@ -19,6 +19,8 @@ maturity: emerging
 
 > Progressive tool discovery becomes access control only when the server that delivered a capability also refuses calls outside it.
 
+Canonical web edition: https://agentpatterns.ai/security/delivery-bound-tool-authorization/ · CC BY 4.0
+
 Many harnesses defer tool definitions to save context, then call the result least privilege in a security review. That holds only once a refusal happens somewhere the model cannot reach. Stettler et al. built the coupled version, with one MCP server that teaches a role and executes its tools. They measured it against a flat tool list and a multi-agent split over 13 scenarios and six models ([arXiv:2609.28693v1](https://arxiv.org/abs/2609.28693v1)). The evidence is a white paper by the Skilder team, whose product it evaluates, run against a simulated authorization layer, not the shipped server. Read the design result; discount the product framing.
 
 ## Conditions that have to hold first

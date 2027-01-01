@@ -18,6 +18,8 @@ maturity: emerging
 
 > Trigger filters and tool scope decide what an autonomous agent may do to your issues; approvals only decide when you notice.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/trigger-level-agent-intake-gating/ · CC BY 4.0
+
 Once an agent can act on a tracker without being asked, three separate gates stand between an incoming issue and a changed one. They are not interchangeable, and only two of them carry authority. Getting the order wrong produces a team that believes it has a governance boundary when it has a notification preference.
 
 ## The three gates

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Each pull request adds the new implementation in `main`, shims the old call sites, and deletes the replaced code in one atomic commit.
 
+Canonical web edition: https://agentpatterns.ai/workflows/in-place-atomic-replacement-port/ · CC BY 4.0
+
 An in-place atomic replacement port runs in `main`. Each pull request "ports a single component or slice" into the target language, leaves a thin shim where the original stood, and deletes the original in the same change, so the two implementations never coexist. GitHub ported the Copilot agent runtime from TypeScript to Rust this way between May 12 and August 21, 2026, across 128 port pull requests, with agents writing most of the code ([GitHub Blog, 2026-09-17](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/)).
 
 ## The long-lived branch problem

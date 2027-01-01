@@ -19,6 +19,8 @@ maturity: established
 
 > Return human-readable, contextually filtered output from agent tools to reduce hallucination and improve downstream call accuracy.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/semantic-tool-output/ · CC BY 4.0
+
 Learn it hands-on with the [Result Shaping guided lesson](https://learn.agentpatterns.ai/tool-engineering/result-shaping/), which includes quizzes.
 
 !!! note "Also known as"

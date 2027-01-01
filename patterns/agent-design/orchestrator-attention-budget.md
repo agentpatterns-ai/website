@@ -19,6 +19,8 @@ maturity: emerging
 
 > Delegate to keep work out of the orchestrator's context, not to run it faster — imported tokens charge attention rent on every remaining turn.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/orchestrator-attention-budget/ · CC BY 4.0
+
 ## When this framing applies
 
 The attention argument holds under three conditions.

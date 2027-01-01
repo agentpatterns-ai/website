@@ -20,6 +20,8 @@ maturity: emerging
 
 > A structured relay document that agents read at cycle start and write at cycle end, preserving decisions and forward momentum across multi-session autonomous loops.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cross-cycle-consensus-relay/ · CC BY 4.0
+
 ## The problem
 
 Long-running autonomous loops — agents working over hours or days across repeated sessions — fail in three predictable ways when cross-session state is unstructured. [Anthropic's engineering team identified this directly](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents): "each new session begins with no memory of what came before," requiring explicit structured handoff artifacts so agents can "quickly understand the state of work when starting with a fresh context window."

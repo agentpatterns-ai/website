@@ -14,6 +14,8 @@ maturity: emerging
 
 > Plugins declare dependencies in their manifest; the harness validates them at install, refuses to disable a plugin another enabled one needs, and prunes orphaned auto-installs.
 
+Canonical web edition: https://agentpatterns.ai/standards/plugin-dependency-declaration/ · CC BY 4.0
+
 A flat plugin set duplicates shared skills, MCP servers, and hooks. Plugin dependency declaration is the next layer on top of [plugin packaging](plugin-packaging.md): a `dependencies` array in `plugin.json` plus host rules for install, enable, disable, and prune. Claude Code v2.1.143 (2026-05-15) is the reference implementation. It validates dependencies, auto-installs transitive dependencies, refuses `disable` with a hint, and removes orphans on `prune` ([Claude Code changelog](https://code.claude.com/docs/en/changelog)).
 
 ## When the dependency graph earns its complexity

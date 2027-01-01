@@ -19,6 +19,8 @@ maturity: emerging
 
 > The permission framework drives overeager-action rates more than the base model: identical Sonnet-4.6 weights span 1.1% to 27.7% across harnesses ([Qu et al., 2026](https://arxiv.org/abs/2605.18583v1)).
 
+Canonical web edition: https://agentpatterns.ai/security/permission-framework-over-model/ · CC BY 4.0
+
 Learn it hands-on with [Permissions & Safety Boundaries](https://learn.agentpatterns.ai/harness-engineering/permissions-and-safety-boundaries/), a guided lesson with quizzes.
 
 ## When this recommendation applies

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Hosted delegation moves subagent orchestration into one API request and gives the tree a single model, so that model must fit the hardest subtask.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/provider-hosted-subagent-delegation/ · CC BY 4.0
+
 Provider-hosted subagent delegation lets the model spawn and coordinate subagents without your application implementing orchestration. OpenAI shipped it in beta alongside GPT-6.1 Sol on 2026-09-29: "Let the model delegate work to subagents in a Responses API request" ([OpenAI API changelog](https://developers.openai.com/api/docs/changelog)). Every agent in the tree inherits one model. "The subagents share the request's model and available tools, while agents coordinate through collaboration primitives such as spawning, messaging, and waiting" ([OpenAI: Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent)). This page covers OpenAI's design only, so treat it as one vendor's shape rather than a settled one.
 
 ## Conditions that have to hold

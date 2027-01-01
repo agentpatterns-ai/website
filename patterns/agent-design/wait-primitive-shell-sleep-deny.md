@@ -21,6 +21,8 @@ status: current
 
 > Ship a wait primitive, then block the shell sleep. Claude Code brought that pair to Bedrock, Vertex, Foundry, and sessions with telemetry or nonessential traffic disabled in 2.1.310, and lifted the block on every provider in 2.1.349.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/wait-primitive-shell-sleep-deny/ · CC BY 4.0
+
 An agent told to wait for something can reach for `sleep` in a shell. A foreground sleep holds the tool call open while it waits. This is design reasoning, not a measured result. The pairing has two halves. Supply a primitive that waits without holding the conversation, then deny the shell equivalent. An instruction such as "do not sleep" asks the model to hold back; a deny rule does not.
 
 ## The Claude Code 2.1.310 change

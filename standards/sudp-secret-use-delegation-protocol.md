@@ -17,6 +17,8 @@ maturity: emerging
 
 > SUDP prescribes a three-role secret-use protocol — requester proposes, user authorizes, custodian redeems once — so a compromised agent never holds reusable authority.
 
+Canonical web edition: https://agentpatterns.ai/standards/sudp-secret-use-delegation-protocol/ · CC BY 4.0
+
 ## The authorization-by-exposure problem
 
 Bearer-secret interfaces — API keys, OAuth bearer tokens, refresh tokens — authorize by exposure. To enable an action, you place a reusable secret, or an artifact derived from it, inside the model-steerable boundary. So a one-off prompt injection becomes durable account compromise: the exfiltrated artifact stays valid for any future operation ([Yu et al. 2026](https://arxiv.org/abs/2604.24920)).

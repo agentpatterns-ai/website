@@ -18,6 +18,8 @@ maturity: adopted
 
 > The instruction file is the highest-leverage artifact in agent-assisted development: it gives agents the context to navigate your codebase, follow conventions, and run your toolchain.
 
+Canonical web edition: https://agentpatterns.ai/instructions/getting-started-instruction-files/ · CC BY 4.0
+
 ## Pick your file
 
 Each tool reads a different file. Pick the one that matches your tool, or keep several if your team uses more than one:
@@ -136,70 +138,70 @@ Review and trim the output -- the agent often discovers conventions you follow i
 
 A real progression for a TypeScript API project:
 
-=== "Day 1"
+### Day 1
 
-    ```markdown
-    # billing-api
+```markdown
+# billing-api
 
-    TypeScript + Express API for subscription billing.
+TypeScript + Express API for subscription billing.
 
-    ## Commands
+## Commands
 
-    - Test: `pnpm test`
-    - Build: `pnpm build`
-    - Dev: `pnpm dev`
-    ```
+- Test: `pnpm test`
+- Build: `pnpm build`
+- Dev: `pnpm dev`
+```
 
-=== "Week 2"
+### Week 2
 
-    ```markdown
-    # billing-api
+```markdown
+# billing-api
 
-    TypeScript + Express API for subscription billing.
+TypeScript + Express API for subscription billing.
 
-    ## Commands
+## Commands
 
-    - Test: `pnpm test`
-    - Build: `pnpm build`
-    - Dev: `pnpm dev`
-    - Single test: `pnpm test -- --testPathPattern=<file>`
+- Test: `pnpm test`
+- Build: `pnpm build`
+- Dev: `pnpm dev`
+- Single test: `pnpm test -- --testPathPattern=<file>`
 
-    ## Conventions
+## Conventions
 
-    - Use `unknown` over `any`
-    - Errors return Result types, never throw
-    - All handlers in `src/handlers/` export a single default function
-    ```
+- Use `unknown` over `any`
+- Errors return Result types, never throw
+- All handlers in `src/handlers/` export a single default function
+```
 
-=== "Month 2"
+### Month 2
 
-    ```markdown
-    # billing-api
+```markdown
+# billing-api
 
-    TypeScript + Express API for subscription billing. Monorepo with
-    `packages/api`, `packages/shared`, `packages/worker`.
+TypeScript + Express API for subscription billing. Monorepo with
+`packages/api`, `packages/shared`, `packages/worker`.
 
-    ## Commands
+## Commands
 
-    - Test: `pnpm test`
-    - Build: `pnpm build`
-    - Lint: `pnpm lint` (run before committing)
-    - Single test: `pnpm test -- --testPathPattern=<file>`
+- Test: `pnpm test`
+- Build: `pnpm build`
+- Lint: `pnpm lint` (run before committing)
+- Single test: `pnpm test -- --testPathPattern=<file>`
 
-    ## Conventions
+## Conventions
 
-    - Use `unknown` over `any`
-    - Errors return Result types, never throw
-    - All handlers in `src/handlers/` export a single default function
-    - Database queries use the repository pattern in `src/repos/`
-    - Shared types live in `packages/shared/src/types/`
+- Use `unknown` over `any`
+- Errors return Result types, never throw
+- All handlers in `src/handlers/` export a single default function
+- Database queries use the repository pattern in `src/repos/`
+- Shared types live in `packages/shared/src/types/`
 
-    ## Architecture
+## Architecture
 
-    - See `docs/architecture.md` for system design
-    - Webhook processing: `packages/worker/src/webhooks/`
-    - Do not modify `src/generated/` — these files are auto-generated
-    ```
+- See `docs/architecture.md` for system design
+- Webhook processing: `packages/worker/src/webhooks/`
+- Do not modify `src/generated/` — these files are auto-generated
+```
 
 Each version adds only what the agent needed and did not have. Nothing is added speculatively.
 

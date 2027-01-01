@@ -19,6 +19,8 @@ maturity: adopted
 
 > Each architectural addition opens a failure surface the prior eval cannot see — pick eval surface from current structure, not from the generation number.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/eval-strategy-by-agent-generation/ · CC BY 4.0
+
 The six-generation taxonomy of agent architectures (prompt → chain → ReAct loop → workflow graph → modern loop returns → harness) is a self-location tool, not a maturity ladder. Your eval surface must match the failure-mode surface of the underlying architecture, and each structural addition opens a new failure surface ([Braintrust](https://www.braintrust.dev/blog/six-generations-ai-agents)). The generation labels are shorthand for which structural additions you have made — they do not predict business value.
 
 Use this page to locate your current system's eval surface, then route to the relevant technique page. Apply it when picking eval techniques, when debating whether to add `pass@k`/`pass^k`, span scoring, or branch coverage, or when you have inherited a wrong-generation eval surface (Gen-5 loops graded as Gen-3 single trajectories, Gen-4 graphs graded only end-to-end, Gen-6 harnesses with no peripheral checks).

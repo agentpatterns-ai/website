@@ -20,6 +20,8 @@ status: current
 
 > Across 28 SWE-bench repair systems, explicitly instructing minimality was associated with patches as large as instructing nothing; patch size tracked how the repair ran.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/minimality-prompt-as-patch-size-control/ · CC BY 4.0
+
 Two conditions bound this finding: it was measured on repository-level agentic repair against SWE-bench Verified, and the authors classify the design-factor analysis as "*association* rather than *causation*" ([Luo et al., 2026](https://arxiv.org/abs/2608.13292v1)). Inside those bounds, the line you would write into `AGENTS.md` or a system prompt predicts nothing about the diff that comes back.
 
 ## What the measurement shows

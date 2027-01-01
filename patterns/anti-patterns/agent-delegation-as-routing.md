@@ -20,6 +20,8 @@ maturity: emerging
 
 > A2A binds identity to the transport, so a delegation hop drops it and the agent two hops out cannot tell who started the chain.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/agent-delegation-as-routing/ · CC BY 4.0
+
 ## When this bites
 
 Three conditions have to hold together before the gap is real, and most deployments fail at least one.

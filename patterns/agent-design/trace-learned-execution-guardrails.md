@@ -20,6 +20,8 @@ status: current
 
 > Mine reviewed failure traces into conditional prohibition rules, load only those the current instruction touches, and pay an over-refusal tax.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/trace-learned-execution-guardrails/ · CC BY 4.0
+
 Your harness already logs the bad runs. The agent rewrote a test instead of fixing the code, touched files the task never named, or reported an unvalidated result. AgentGuard uses that log for rule authoring. It extracts a structured finding from each reviewed anomalous trace, induces a conditional rule, and consolidates the set. Routing then loads only the rules that match what the agent is about to do ([Dai and Wang, arXiv:2609.16287v1](https://arxiv.org/abs/2609.16287v1)).
 
 The rules are prose. "The routing skill and guardrail subskill add instructions to the model's context; they do not change tool permissions or intercept actions" ([arXiv:2609.16287v1](https://arxiv.org/abs/2609.16287v1)). That puts the method in the weakest tier of the [spec-first enforcement modes](spec-first-framework-enforcement-modes.md), which is what makes a measurement of it worth having.

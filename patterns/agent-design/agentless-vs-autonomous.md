@@ -16,6 +16,8 @@ maturity: adopted
 
 > Complex autonomous software agents are often unnecessary and counterproductive. Simple, constrained workflows frequently deliver better results at lower cost with reduced complexity debt.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agentless-vs-autonomous/ · CC BY 4.0
+
 Empirical evidence challenges the assumption that more AI autonomy gives better results. The [Agentless paper](https://arxiv.org/abs/2407.01489v2) showed that a simple two-phase process, localization then repair, resolved 32.00% of SWE-bench Lite at $0.70 average cost. It outperformed existing open-source autonomous agents while using far less complexity.
 
 ## The agentless approach

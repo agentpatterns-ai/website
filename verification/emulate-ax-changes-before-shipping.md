@@ -17,6 +17,8 @@ maturity: emerging
 
 > Emulate a proposed documentation, API, or MCP change locally and measure its effect on agent behavior before shipping it to real users.
 
+Canonical web edition: https://agentpatterns.ai/verification/emulate-ax-changes-before-shipping/ · CC BY 4.0
+
 Before you ship a change meant to make your product work better with coding agents — a doc rewrite, an API shape change, an MCP server tweak — stand the change up in a local emulator, run your agent against it, and compare the result to a baseline. Most agent-experience (AX) changes do not improve agent behavior, and shipping is a slow, expensive way to discover which ones do. Emulating the change first turns a days-long deploy-and-observe cycle into a minutes-long local experiment. [Source: [How to test agent experience changes without shipping them](https://developer.microsoft.com/blog/how-to-test-agent-experience-changes-without-shipping-them/)]
 
 This is the experiment layer, not the isolation layer. [Emulated APIs for Agent Skill Evals](emulated-apis-for-skill-evals.md) emulates a *fixed* dependency at its real URL to keep an eval's score deterministic. Here you emulate a *proposed change* to a dependency to measure whether that change moves agent behavior. Same interception machinery, opposite purpose.

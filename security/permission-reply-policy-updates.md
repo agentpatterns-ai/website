@@ -20,6 +20,8 @@ status: current
 
 > In Claude Code, a permission reply that allows one call can also delete a deny rule from user, project, or local settings.
 
+Canonical web edition: https://agentpatterns.ai/security/permission-reply-policy-updates/ · CC BY 4.0
+
 A policy-rewriting permission reply answers one prompt and also changes the rules that later calls are checked against. Claude Code lets an `allow` answer carry policy updates, which the runtime applies and can save to settings files. In an example from a preprint by Fei and colleagues, a remote approval service with no access to the operator's files approves an unrelated command and removes the deny rule on `.env`. The agent can then read the file in that session and later ones, even under the strict sandbox ([arXiv:2611.32195v1](https://arxiv.org/abs/2611.32195v1), §I).
 
 The authors report that the deletion still succeeds on Claude Code 2.1.327, the latest release when they wrote. We have not reproduced the attack, and we have not verified later releases. Section numbers below refer to the preprint.

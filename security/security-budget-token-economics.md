@@ -18,6 +18,8 @@ maturity: established
 
 > Size a security audit as a token budget: when exploit discovery scales with spend, hardening becomes an outspend duel that ends when the curve plateaus.
 
+Canonical web edition: https://agentpatterns.ai/security/security-budget-token-economics/ · CC BY 4.0
+
 Related lesson: [The Bill Is the Attack](https://learn.agentpatterns.ai/security/the-bill-is-the-attack/) covers this concept in a hands-on lesson with quizzes.
 
 ## The framing

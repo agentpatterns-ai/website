@@ -16,6 +16,8 @@ maturity: emerging
 
 > A three-tier operating model where citizens build, agents execute, and experts govern the guardrails that let generated code reach production.
 
+Canonical web edition: https://agentpatterns.ai/human/citizens-agents-experts-operating-model/ · CC BY 4.0
+
 The citizen-agent-expert model describes where engineering value moves when AI writes most of the code: non-specialists can originate work, agents execute it, and experienced engineers own the guardrails, platforms, and feedback loops that decide whether the result reaches production. The framing comes from Rachel Laycock, CTO at Thoughtworks, who proposed the phrase "citizens build, agents execute, experts govern" as a description of a change in role weighting rather than a set of new job titles ([Laycock, martinfowler.com, 2026](https://martinfowler.com/rachels-ramblings/citizens-agents-experts.html)).
 
 ## The three tiers

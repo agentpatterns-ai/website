@@ -12,6 +12,8 @@ maturity: adopted
 
 > Tracking agentic engineering standards, trend analysis, and learning communities keeps practitioners ahead in a field that outpaces any single source.
 
+Canonical web edition: https://agentpatterns.ai/human/initiatives-community/ · CC BY 4.0
+
 ## Why community tracking works
 
 New patterns, tools, and governance frameworks appear weekly — faster than any one practitioner can track. Release notes record what shipped. Communities show what is being designed. Standards bodies and open-source repositories reveal architectural decisions weeks to months before tooling settles. Practitioners who read agents.md discussions while the spec was still a draft understood AGENTS.md conventions before tool support was common. That lowered their cost to adopt the conventions once support landed. Governance follows the same pattern: o16g tracks how organizations respond to jumps in AI capability, and those responses come months before enterprise tooling mandates. Courses and practitioners on social channels meet capability changes in daily work. They report friction or breakthroughs faster than any central source can.

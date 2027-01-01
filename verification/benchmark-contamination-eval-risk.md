@@ -19,6 +19,8 @@ maturity: established
 
 > Static benchmarks become unreliable as models train on their data. Decontaminated pipelines use temporal filtering and continuous fresh task sourcing to measure real capability.
 
+Canonical web edition: https://agentpatterns.ai/verification/benchmark-contamination-eval-risk/ · CC BY 4.0
+
 ## The contamination problem
 
 Models trained on large internet corpora end up seeing benchmark data. When a model has seen the test set during training, its score reflects memorization, not generalization.

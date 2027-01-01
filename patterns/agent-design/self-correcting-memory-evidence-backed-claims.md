@@ -19,6 +19,8 @@ maturity: emerging
 
 > Self-correcting memory anchors each claim to versioned evidence, so a diff marks stale entries without a model call, and fails where evidence is unversioned.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/self-correcting-memory-evidence-backed-claims/ · CC BY 4.0
+
 Self-correcting memory records the evidence behind every fact it stores, along with the version of that evidence, and rechecks those versions before trusting the fact again. The worked implementation is OpenWiki's claims runtime, where the store is a wiki over a codebase and the evidence is a line range in the repository ([LangChain, 2026](https://www.langchain.com/blog/self-correcting-memory-openwiki)). A claim whose recorded version no longer matches the current source is marked stale, which means "OpenWiki can no longer safely assume that the claim is still true without checking the source again."
 
 ## When it applies

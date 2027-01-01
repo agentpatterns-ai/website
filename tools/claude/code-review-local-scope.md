@@ -13,6 +13,8 @@ status: current
 
 > With no target, `/code-review` reviews against `origin`'s default branch, except on stacks that v2.1.347 or later detects and some Opus 5 runs.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/code-review-local-scope/ · CC BY 4.0
+
 The [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) page, read on December 22, 2026, states the default this way: "With no target, `/code-review` reviews your branch's commits ahead of your `origin` remote's default branch, plus your uncommitted changes to tracked files."
 
 Two cases change which commits it reviews, so pass a target when the scope matters.

@@ -15,6 +15,8 @@ maturity: established
 
 > A closed loop where agents analyze their own traces and metrics to generate harness improvements that make all future agent work better.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agentic-flywheel/ · CC BY 4.0
+
 ## Why a flywheel
 
 Most agent improvement is manual: a developer observes a failure, updates a prompt, and retries. The [continuous agent improvement](../../workflows/continuous-agent-improvement.md) workflow formalizes this but keeps a human in the critical path.

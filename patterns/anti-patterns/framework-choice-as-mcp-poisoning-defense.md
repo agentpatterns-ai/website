@@ -19,6 +19,8 @@ maturity: emerging
 
 > Nine core agent frameworks landed within 23.4% to 26.1% attack success against poisoned MCP tools, while the 18 models ranged from 0.4% to 49.7%.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/framework-choice-as-mcp-poisoning-defense/ · CC BY 4.0
+
 Picking an agent framework for its security features does not stop MCP tool poisoning, because none of the tested frameworks inspected tool descriptions. Across 12 frameworks, 18 models, and 45 attack scenarios, no framework validated the tool descriptions it passed to the model, and most of the variation came from the model ([Shaikh & Montaruli, 2026](https://arxiv.org/abs/2611.03555v1)). The result holds under stated conditions: single-turn harnesses, 12 frameworks chosen by download count, models served on 22 to 24 July 2026, and 45 scenarios built from published attacks ([Shaikh & Montaruli, 2026](https://arxiv.org/abs/2611.03555v1)). It describes only the tested framework versions and configurations on those dates.
 
 ## The anti-pattern

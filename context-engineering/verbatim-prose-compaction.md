@@ -18,6 +18,8 @@ maturity: emerging
 
 > Verbatim prose compaction keeps all user and assistant prose, removes tool outputs and reasoning, and declares the gap.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/verbatim-prose-compaction/ · CC BY 4.0
+
 Of three compaction methods tested, only this one never fell significantly behind on either probe set. Use it when the model is small, local, or picked for volume, and rules come from conversation rather than the repository. Woolford writes: "For practitioners, transparent-compact particularly suits local and lightweight models, and sessions in which users state rules and preferences" ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)). On the one frontier model tested, the harness's model-written summary passed more commitment probes, 74.1% against 69.1%. The overall comparison against that summary was not significant (p=0.15); the study calls the per-model pattern "a pattern rather than a demonstrated interaction" ([Woolford, arXiv:2610.20116v1](https://arxiv.org/abs/2610.20116v1)).
 
 ## What verbatim compaction keeps

@@ -20,6 +20,8 @@ status: current
 
 > A capability gate checks whether a path lies inside the token's scope, and has no term for whether anyone wanted the call.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/scoped-token-as-proof-of-intent/ · CC BY 4.0
+
 A passing scope check records what the gate tested. It is not evidence the call was intended. Reading it as intent evidence is scope-as-intent. One sandbox puts both halves of that mistake in one table, over 1,350 trials on GPT-5.1, Claude-Sonnet-5 and Gemini-2.5-Pro. What changed on disk was read from a before-and-after filesystem snapshot, "independently of any gate message" ([Leong, 2026](https://arxiv.org/abs/2608.28502v2)).
 
 | What the gate saw | Count | Executed |

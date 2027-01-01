@@ -20,6 +20,8 @@ maturity: emerging
 
 > A shared rule file can steer a coding agent to import an attacker's package, and prompt-injection detectors do not reliably catch it.
 
+Canonical web edition: https://agentpatterns.ai/security/rule-file-package-substitution/ · CC BY 4.0
+
 A rule-file package substitution attack hides one instruction in a file such as AGENTS.md, CLAUDE.md, or `.cursorrules`. The instruction makes the agent write `import numpy_hl` where the code needs `numpy`. The attacker publishes `numpy_hl` to the package registry, so the install succeeds ([arXiv:2610.09264v1](https://arxiv.org/abs/2610.09264v1)). The paper calls this a package hallucination attack and names its optimizer PackHallu. Unlike [organic package hallucination](slopsquatting-hallucinated-package-names.md), the agent imports a specific package "chosen and controlled by the attacker", not a random invented one.
 
 ## Conditions that make it work

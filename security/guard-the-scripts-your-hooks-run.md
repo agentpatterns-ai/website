@@ -18,6 +18,8 @@ status: current
 
 > Auto mode now checks Claude's edits to hook scripts, but the scope is unpublished, so keep guard scripts out of Claude's write scope.
 
+Canonical web edition: https://agentpatterns.ai/security/guard-the-scripts-your-hooks-run/ · CC BY 4.0
+
 A `PreToolUse` or `PermissionRequest` hook decides a call by running a script, and that script is a file Claude can edit with the tools it uses on any code. Claude Code 2.1.346 (December 11, 2026) "Changed auto mode to check Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run" ([changelog](https://code.claude.com/docs/en/changelog#2-1-346)). That line is the only vendor statement found for this page. It names auto mode only.
 
 ## What the vendor leaves unsaid

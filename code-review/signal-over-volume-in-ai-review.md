@@ -14,6 +14,8 @@ maturity: established
 
 > Design AI code review to stay silent when it has nothing useful to say — high-signal feedback builds trust; exhaustive commenting destroys it.
 
+Canonical web edition: https://agentpatterns.ai/code-review/signal-over-volume-in-ai-review/ · CC BY 4.0
+
 ## The principle
 
 AI review tools that always produce output, whatever its value, train you to ignore them. The signal-over-volume principle treats silence as a valid review outcome. The AI comments only when it matters. It says nothing when it lacks a high-confidence finding — the same silent-drop discipline a [reproduce-before-report gate](reproduce-before-report-verification-gate.md) enforces.

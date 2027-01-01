@@ -16,6 +16,8 @@ maturity: adopted
 
 > Enterprise policy controls for AI agent behavior — agent mode access, model availability, MCP server allowlists, and agent activity metrics — implemented through a hierarchical override model.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-governance-policies/ · CC BY 4.0
+
 ## Policy hierarchy
 
 GitHub Copilot governance follows a three-tier hierarchy where higher tiers override lower ones:

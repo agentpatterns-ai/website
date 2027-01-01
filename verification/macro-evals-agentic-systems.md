@@ -19,6 +19,8 @@ maturity: established
 
 > Macro evaluation aggregates per-trace findings across a corpus of agent runs to surface recurring behavior patterns that single-trace evals cannot expose.
 
+Canonical web edition: https://agentpatterns.ai/verification/macro-evals-agentic-systems/ · CC BY 4.0
+
 Learn it hands-on with the [Evals at Scale guided lesson](https://learn.agentpatterns.ai/verification/evals-at-scale/), which includes quizzes.
 
 Macro evaluation is the population-level layer above per-call and per-trace evals: it asks which problems repeat, where they concentrate, and which part of the workflow to inspect first, questions a single trace cannot answer because the signal is statistical, not local ([OpenAI Cookbook, 2026](https://developers.openai.com/cookbook/examples/partners/macro_evals_for_agentic_systems/macro_evals_for_agentic_systems)). Below the conditions where it earns its keep, it substitutes a heavy unsupervised pipeline for what a sorted frequency table would surface. For the agent-driven route to the same population-level question, where scout agents propose failure hypotheses that an investigator verifies against the corpus, see [Corpus-Level Trace Diagnostics](../observability/corpus-level-trace-diagnostics.md).

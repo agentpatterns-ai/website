@@ -19,6 +19,8 @@ maturity: emerging
 
 > A warning parked beside a stale observation does not displace it. The repair has to act on the block, not sit next to it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/source-linked-tool-observations/ · CC BY 4.0
+
 A source-linked tool observation is a tool result the runtime stores together with the source it came from. A later change to that source can then find the result and repair it. In Concord, the framework proposed for this, "the runtime adapter registers it as a source-linked context block", and that block "is assigned a stable block identifier and associated with the source metadata from which it was derived, including the source identifier, observed version, and relevant selector or range". The context manager then records the relation "from the block to its source set, and from each source to the blocks that depend on it" ([Liu, Fang and Qian, arXiv:2610.05281v2 §3.3](https://arxiv.org/abs/2610.05281v2)). The source-to-block direction is the one that does work: changes arrive from the source side, while the thing needing repair is a transcript entry.
 
 ## Reach for it under these conditions

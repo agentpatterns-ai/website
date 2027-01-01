@@ -19,6 +19,8 @@ maturity: emerging
 
 > Label your agent tests by testing level, data pattern, fixture, and assertion target, then compare that distribution against two published baselines.
 
+Canonical web edition: https://agentpatterns.ai/verification/agent-test-suite-profiling/ · CC BY 4.0
+
 Two independent studies of real agent test suites report the same shape ([Pan et al., arXiv:2608.08413v1](https://arxiv.org/abs/2608.08413v1); [Hasan et al., arXiv:2509.19185v3](https://arxiv.org/abs/2509.19185v3)). Testing effort concentrates on the deterministic parts of the system and thins out sharply on the model-driven parts. Profiling your own suite on the axes those studies used answers one question: where does your reasoning and multi-step coverage live? An answer you cannot give is the finding.
 
 ## Run it when these hold

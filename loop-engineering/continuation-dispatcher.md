@@ -19,6 +19,8 @@ maturity: emerging
 
 > Put the iterate-or-stop decision in one named predicate, but only when the harness owns continuation rather than the model.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/continuation-dispatcher/ · CC BY 4.0
+
 A continuation dispatcher is a single named function that owns whether a loop runs another pass. It reads a declared set of signals, returns a stop reason instead of a boolean, and is the only place in the loop where that decision is made. Angela Shi states the rule directly in a worked retrieval pipeline: "The LLM can contribute signal to the iteration decision but the decision to iterate or stop must be in code, with explicit rules" ([Shi, 2026](https://towardsdatascience.com/rag-workflow-and-loop-engineering-the-dispatcher-that-decides-when-to-loop-and-when-to-stop/)).
 
 "Continuation dispatcher" is this site's name for that function. It is not Shi's: in her pipeline the dispatcher routes patterns and a separate `should_continue` owns the loop decision, and she is explicit that "the dispatcher decides only which patterns to fire upfront, not whether to loop". Read every use of the term here as naming her `should_continue`, not her dispatcher.

@@ -17,6 +17,8 @@ maturity: established
 
 > Across user, workspace, and project MCP configs, the most-specific scope defining a server name wins, and duplicate definitions are suppressed before the agent sees them.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/scoped-mcp-server-discovery/ · CC BY 4.0
+
 Related lesson: [Tool Discoverability at Scale](https://learn.agentpatterns.ai/tool-engineering/tool-discoverability-at-scale/) — this concept features in a hands-on lesson with quizzes.
 
 ## The three scopes

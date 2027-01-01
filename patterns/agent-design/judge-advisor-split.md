@@ -20,6 +20,8 @@ maturity: emerging
 
 > A deterministic monitor decides whether an agent drifted; an advisor model decides what to do, and only sees trajectories the monitor flagged.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/judge-advisor-split/ · CC BY 4.0
+
 Runtime supervision of a long-running coding agent asks two questions: has this trajectory gone wrong, and what should happen next. LivePlan answers them in separate components, with a rule-based monitor gating the advisor LLM ([Liu et al., 2026 — arXiv:2608.06701v1](https://arxiv.org/abs/2608.06701v1)).
 
 ## When the split earns its cost

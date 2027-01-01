@@ -15,6 +15,8 @@ maturity: established
 
 > Design test harnesses as LLM-first interfaces: terse stdout, verbose log files, and grep-friendly error lines that keep agent context clean and actionable.
 
+Canonical web edition: https://agentpatterns.ai/verification/llm-context-test-harness/ · CC BY 4.0
+
 ## The context window is the interface
 
 Every byte a test suite emits enters the agent's context window. A harness tuned for human readability — stack traces, progress bars, timing breakdowns — becomes noise that consumes tokens, obscures root causes, and degrades reasoning.

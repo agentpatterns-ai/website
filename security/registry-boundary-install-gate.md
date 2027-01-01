@@ -19,6 +19,8 @@ maturity: emerging
 
 > A registry-boundary install gate checks the dependency requests routed through it. Keep manifest review as a separate check.
 
+Canonical web edition: https://agentpatterns.ai/security/registry-boundary-install-gate/ · CC BY 4.0
+
 GitHub's package firewall entered public preview on 20 October 2026. It evaluates metadata requests and package downloads against enterprise policy ([changelog](https://github.blog/changelog/2026-10-20-github-package-firewall-in-public-preview)).
 
 ## What the boundary sees

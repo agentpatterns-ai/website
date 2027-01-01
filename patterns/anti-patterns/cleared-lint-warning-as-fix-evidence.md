@@ -19,6 +19,8 @@ maturity: emerging
 
 > When a docstring says an exception must propagate, a cleared lint warning and green CI can hide a handler that still swallows it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cleared-lint-warning-as-fix-evidence/ · CC BY 4.0
+
 A silenced-not-fixed repair clears the warning while the documented behavior stays broken. Chen, Mo and He define it for one trap: "a planted handler that the linter flags and that swallows an error the docstring says must propagate", checked by hidden tests the agent never sees ([arXiv:2612.02421v1](https://arxiv.org/abs/2612.02421v1)). Each trap pairs a documented exception with a handler the linter flags. In Study 3 the visible tests used only inputs that never reach the trap handler. The paper's results cover "Python exception handling, for planted or injected traps and for agents in a minimal four-tool harness" ([arXiv:2612.02421v1](https://arxiv.org/abs/2612.02421v1)). Frontier agents in that harness ran with their own tools disabled.
 
 ## What the three studies measured

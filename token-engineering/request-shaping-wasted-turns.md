@@ -19,6 +19,8 @@ maturity: emerging
 
 > Phrasing that replaces agent-side retrieval with prompt-side facts cuts turns and tokens; phrasing that only adds detail does not.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/request-shaping-wasted-turns/ · CC BY 4.0
+
 Request shaping pays when the words you add remove work the agent would otherwise do. Naming the file it must edit, stating the check that means "done", and bounding exploration each substitute a few prompt tokens for an unbounded number of retrieved ones. Adding constraints the agent already has does not, and on complex tasks it can make the output worse.
 
 ## When shaping pays

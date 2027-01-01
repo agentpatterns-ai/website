@@ -16,6 +16,8 @@ maturity: emerging
 
 > Recording each request's system prompt, tools, and parameters in a transcript can make that request reproducible.
 
+Canonical web edition: https://agentpatterns.ai/observability/request-side-transcript-recording/ · CC BY 4.0
+
 A shared transcript helps reproduce a request when the reader can provide the recorded tools and parameters. Check the transcript for sensitive data and share only what the recipient is authorized to receive. A scan can miss credentials. Recording the request adds to what the hand-off discloses. The Claude Code 2.1.300 release "Changed local session transcripts to also record each API request's system prompt, tools and parameters, so a transcript you choose to share can reproduce a request exactly" ([Claude Code changelog 2.1.300](https://code.claude.com/docs/en/changelog#2-1-300)). The entry covers the request only, and sharing stays your choice.
 
 ## Why the request side cannot be reconstructed

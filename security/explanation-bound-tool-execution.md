@@ -20,6 +20,8 @@ maturity: emerging
 
 > A tool gateway checking typed action claims against its own facts allowed none of 96 authored hard contradictions; a free-form justification allowed 60.
 
+Canonical web edition: https://agentpatterns.ai/security/explanation-bound-tool-execution/ · CC BY 4.0
+
 Explanation-bound tool execution converts an agent's stated reason into a small set of typed claims and compares each claim against a fact the application already holds. The claim set carries no authority of its own. Matching claims stay eligible for execution, contradictions deny, and incomplete or uncertain claims route to a non-executing review ([Zhu & Wang, arXiv:2607.25364v3](https://arxiv.org/abs/2607.25364v3)). Free-form rationales are "neither authorization nor reliable introspection", so the verifier never scores the prose. Only fields a server can look up are enforceable: intent class, selected tool, policy rule identifiers, expected effect and its bounds, risk tier, declared uncertainty, and the provenance category of any untrusted context.
 
 ## When this is worth building

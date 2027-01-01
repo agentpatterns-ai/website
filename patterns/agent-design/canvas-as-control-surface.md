@@ -19,6 +19,8 @@ maturity: emerging
 
 > A control-surface canvas re-encodes an unfolding agent run as inspectable state, so a human can stop a wrong trajectory before paying for it.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/canvas-as-control-surface/ · CC BY 4.0
+
 Build one only when three conditions hold: the workflow recurs often enough to amortize the build, the surface renders whether an intervention would help rather than how risky the run looks, and the approval points are few. Miss any one and the canvas costs more than the runs it watches.
 
 ## What separates this from a canvas as output

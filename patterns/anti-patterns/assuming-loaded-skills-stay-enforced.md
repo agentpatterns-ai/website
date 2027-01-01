@@ -20,6 +20,8 @@ maturity: emerging
 
 > Loading a skill does not keep its requirements active as a trajectory grows long, so individual skill obligations silently drop out.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/assuming-loaded-skills-stay-enforced/ · CC BY 4.0
+
 Loading an Agent Skill packages procedural instructions and checks into the context, but it does not guarantee every requirement stays active until the task ends. As a tool-using trajectory grows, individual obligations drop out one at a time. A white-box study of a production code-audit workflow held the task and 24 executable checks fixed and varied only the surrounding context. The agent passed 8 of 10 runs in a clean 11K-character context, but only 3 of 10 at 299K characters ([How Agent Skills Fail under Long Contexts, 2026](https://arxiv.org/abs/2607.17937v2)). Treating a loaded skill as self-enforcing is the anti-pattern.
 
 ## The anti-pattern

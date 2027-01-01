@@ -19,6 +19,8 @@ maturity: adopted
 
 > A thinking trigger saved in a rules file keeps pushing for more reasoning on every request, long after the model began deciding that itself.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/stale-thinking-triggers/ · CC BY 4.0
+
 Anthropic's Opus 5.5 playbook tells you to remove "think carefully," "think step by step," and similar lines "from your prompts and your saved instructions" ([Getting the most out of Opus 5.5](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/)). Its reason: "Opus 5.5 always thinks before it replies, and it decides how much." A prompt is cheap to fix. A saved instruction file is the costly place to leave one, and nothing reports when it stops paying.
 
 ## When the line has gone stale

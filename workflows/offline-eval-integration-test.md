@@ -20,6 +20,8 @@ maturity: emerging
 
 > A change to the prompt, model, inputs, or system logic triggers the offline suite, and the run gates the release.
 
+Canonical web edition: https://agentpatterns.ai/workflows/offline-eval-integration-test/ · CC BY 4.0
+
 Offline evaluation run as an integration test pushes a fixed dataset through the same pipeline production uses, repeats on every change to the prompt, model, inputs, or system logic, and records the version of each component so a score movement points at one cause. GitHub's team ran their secret-scanning classifier this way and cut false positives by 95% on the offline dataset while holding recall inside a stated bound ([GitHub: How to evaluate LLMs before production](https://github.blog/ai-and-ml/llms/how-to-evaluate-llms-before-production/)).
 
 A green run bounds the risk of one change. It does not certify the feature.

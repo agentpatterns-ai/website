@@ -17,6 +17,8 @@ maturity: established
 
 > Run each agent in its own git worktree, an isolated repo copy on its own branch, so agents never collide with each other or main.
 
+Canonical web edition: https://agentpatterns.ai/workflows/worktree-isolation/ · CC BY 4.0
+
 Learn it hands-on with the [Sandboxes for Swarms guided lesson](https://learn.agentpatterns.ai/workflows/sandboxes-for-swarms/), which includes quizzes.
 
 !!! note "Also known as"

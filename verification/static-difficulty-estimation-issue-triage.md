@@ -19,6 +19,8 @@ maturity: emerging
 
 > Task structure predicts whether a coding agent resolves an issue, but the strongest published predictor is measured on the answer.
 
+Canonical web edition: https://agentpatterns.ai/verification/static-difficulty-estimation-issue-triage/ · CC BY 4.0
+
 Static difficulty estimation forecasts a coding agent's chance of resolving an issue from deterministic properties of the task, its repository, and its issue text, without running the agent. Over CoderForge-Preview (45,769 tasks across 1,553 repositories, mean 4.8 test-verified trajectories each), an XGBoost model on 54 such features reached AUC 0.863 on whether any trajectory succeeded, and R² 0.408 regressing continuous pass rate ([Al-Haque and Johnson, 2026](https://arxiv.org/abs/2608.18280v1)).
 
 ## Read the conditions before the headline

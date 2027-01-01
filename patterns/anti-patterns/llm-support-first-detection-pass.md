@@ -21,6 +21,8 @@ status: current
 
 > Novice inspectors who used an LLM during their first inspection pass scored about 8% lower on defect detection, and improved less between sessions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/llm-support-first-detection-pass/ · CC BY 4.0
+
 Give a novice reviewer an assistant to consult while they work through a document for the first time and their defect detection gets worse. In a crossover experiment with 34 students, the group working without ChatGPT scored about 8% higher on macro-averaged F1 for requirements-smell detection ([Broccia et al., 2026](https://arxiv.org/abs/2608.21298v1)). The credibility intervals around the two group averages still overlap, so this is a measured direction, not a settled effect size.
 
 ## What was measured, and under what conditions

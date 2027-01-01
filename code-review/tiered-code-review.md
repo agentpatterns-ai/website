@@ -18,6 +18,8 @@ maturity: established
 
 > Route review effort by risk: AI handles the first pass, non-critical code merges after AI-only review, and critical code escalates to human review.
 
+Canonical web edition: https://agentpatterns.ai/code-review/tiered-code-review/ · CC BY 4.0
+
 ## The problem
 
 AI-generated code is [increasing PR volume](agent-pr-volume-vs-value.md). PRs are [~18% larger and change failure rates are up ~30%](https://addyo.substack.com/p/code-review-in-the-age-of-ai) compared to human-only codebases. Review capacity limits how fast code ships, and uniform human depth does not scale.

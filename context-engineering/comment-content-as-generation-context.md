@@ -20,6 +20,8 @@ maturity: emerging
 
 > A comment moves pass@1 through the solution content it carries; a comment written for a different problem costs 20.8%.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/comment-content-as-generation-context/ · CC BY 4.0
+
 A model that writes a comment before writing code then decodes that code conditioned on the comment. The comment helps only when it describes a correct solution. Comment volume, comment format, and comment intent do not track pass@1 at all. Pan and colleagues established this by prefilling weak models with comment blocks lifted from stronger models' solutions to the same problems, holding every other decoding parameter fixed ([arXiv:2609.09242v1](https://arxiv.org/abs/2609.09242v1)).
 
 ## What the controlled swap measured

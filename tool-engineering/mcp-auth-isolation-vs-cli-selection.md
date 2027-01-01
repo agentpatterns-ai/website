@@ -20,6 +20,8 @@ maturity: adopted
 
 > The selection heuristic is conditional: MCP wins when auth credentials must stay outside the agent context; otherwise CLI is cheaper and easier to debug.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-auth-isolation-vs-cli-selection/ · CC BY 4.0
+
 Reach for MCP when a capability needs an authenticated API and the credential must never enter the model's context. MCP is structurally better here than a CLI the agent shells out to. When there is no auth boundary — local file operations, unauthenticated public APIs, the agent's own toolchain — a CLI is cheaper in tokens, easier to debug, and runs on shapes the model has seen during pretraining. The decision is conditional, not categorical. The load-bearing condition is where the auth lives. The structural benefit only shows up in deployments where the credential boundary actually matters: multi-user cloud agents, harnesses reading untrusted content, and settings where prompt injection has a credible exfiltration target. For single-developer local setups, the boundary is theoretical and the protocol overhead is real.
 
 ## The conditions that make MCP the right choice

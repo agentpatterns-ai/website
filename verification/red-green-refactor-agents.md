@@ -19,6 +19,8 @@ maturity: established
 
 > Run the TDD cycle as separate agent invocations: write failing tests, instruct the agent to pass them, then refactor against the green suite.
 
+Canonical web edition: https://agentpatterns.ai/verification/red-green-refactor-agents/ · CC BY 4.0
+
 Learn it hands-on: [Red-Green for Agents](https://learn.agentpatterns.ai/verification/red-green-for-agents/) — guided lesson with quizzes.
 
 !!! note "Also known as"

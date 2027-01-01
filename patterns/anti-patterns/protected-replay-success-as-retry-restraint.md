@@ -20,6 +20,8 @@ maturity: emerging
 
 > An agent that uses a valid idempotency key correctly can still dispatch a retry no key protects, so score the two separately.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/protected-replay-success-as-retry-restraint/ · CC BY 4.0
+
 RetryBench scores a single recovery decision per episode, across four hand-written software tasks and six GPT endpoints, against a simulated provider ([arXiv:2610.15884v3](https://arxiv.org/abs/2610.15884v3)). Four tasks carry no population claim, since "even if all four agreed, a sign test would give p = .125".
 
 ## Score permission and recovery separately

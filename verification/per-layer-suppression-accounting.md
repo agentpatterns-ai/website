@@ -19,6 +19,8 @@ maturity: emerging
 
 > Count suppressions by the layer that performed them; a stacked acceptance gate whose deterministic half suppresses nothing is one filtering layer, not two.
 
+Canonical web edition: https://agentpatterns.ai/verification/per-layer-suppression-accounting/ · CC BY 4.0
+
 A stacked acceptance gate reports one suppression count, and that count hides which layer earned it. Per-layer suppression accounting records, for every discarded item, the layer that discarded it. A pre-registered 2×2 factorial over 40 runs of an LLM-orchestrated offensive-security agent ran that accounting, crossing a model verifier with a deterministic acceptance layer of severity governor plus accept, refuse and raise verdict policy. The governor's mark-false-positive action fired zero times, and every false-positive suppression beyond the always-on write-time heuristics came from verifier verdicts, 29 across the two verifier arms ([Moutesidis, arXiv:2609.15887v1](https://arxiv.org/abs/2609.15887v1)).
 
 ## When this is worth instrumenting

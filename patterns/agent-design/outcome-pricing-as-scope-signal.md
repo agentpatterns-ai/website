@@ -18,6 +18,8 @@ maturity: emerging
 
 > A per-outcome price reports bounded cost variance only when the buyer, not the vendor, records the outcome.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/outcome-pricing-as-scope-signal/ · CC BY 4.0
+
 Check who records the outcome before you read anything into an outcome-based price. Where the buyer's own system records it, the vendor has taken delivery risk it can only carry if cost per task is bounded, and the billing unit becomes evidence about the agent. Where the vendor's system infers it, the price reports the contract instead.
 
 Sourcegraph bills Agentic Batch Changes on merges: "You pay per changeset merged into your codebase, not per token, seat, or attempt. If it opens a pull request and your team decides not to merge it, you don't pay for it" ([Sourcegraph, Agentic Batch Changes](https://sourcegraph.com/agentic-batch-changes)). The same page says you approve every changeset before it merges, so the billing event is a git fact on your host.

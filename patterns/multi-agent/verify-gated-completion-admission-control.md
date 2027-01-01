@@ -16,6 +16,8 @@ maturity: emerging
 
 > Verify-gated completion makes a read-only verifier — not the producer — the admission-control authority over every "done" claim: ambiguous cases fail closed, each decision packetized.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/verify-gated-completion-admission-control/ · CC BY 4.0
+
 Learn it hands-on: [Verify-Gated Completion guided lesson with quizzes](https://learn.agentpatterns.ai/multi-agent/verify-gated-completion/).
 
 Verify-gated completion is an architecture in which the agent that produced a result is not the one that decides the work is done. A separate, read-only verifier sits on the critical path of every completion claim. It admits or rejects the claim against deterministic checks, then writes the decision into a structured admission record ([Nguyen & Tran, 2026](https://arxiv.org/abs/2605.17998)). It earns its cost only under the four conditions below.

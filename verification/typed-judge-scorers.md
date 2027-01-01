@@ -18,6 +18,8 @@ maturity: emerging
 
 > Constrain a judge to a fixed choice set and it gains accuracy on classification questions. Each label you add costs you twice.
 
+Canonical web edition: https://agentpatterns.ai/verification/typed-judge-scorers/ · CC BY 4.0
+
 A typed judge scorer replaces the judge's prose with a selected choice from a fixed set. Each choice carries a probability, and the answer carries a confidence value your code reads directly. Braintrust ships this shape over TypeSafe's Jev model: "Your code supplies the relevant state and one or more questions with constrained answer types. Jev evaluates independent questions in parallel and returns answers with probability and confidence data, which your code can use without parsing generated prose" ([Braintrust, 2026-09-18](https://www.braintrust.dev/blog/evaluate-agent-responses-with-jev)). Two conditions decide whether it pays off.
 
 ## When a typed scorer fits

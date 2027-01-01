@@ -19,6 +19,8 @@ maturity: emerging
 
 > A tagged side question lets the agent answer mid-task and return to the main goal — only in long sessions, for short questions, outside transactions.
 
+Canonical web edition: https://agentpatterns.ai/workflows/in-thread-side-channel/ · CC BY 4.0
+
 Related lesson: [Handoffs](https://learn.agentpatterns.ai/workflows/handoffs/) — this concept features in a hands-on lesson with quizzes.
 
 ## When the pattern applies

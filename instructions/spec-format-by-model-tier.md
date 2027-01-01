@@ -19,6 +19,8 @@ maturity: emerging
 
 > Spec format barely moves a frontier model and decides what a weak one ships. Pick the format from the tier you drive.
 
+Canonical web edition: https://agentpatterns.ai/instructions/spec-format-by-model-tier/ · CC BY 4.0
+
 The format you write an architecture specification in changes generated code quality in inverse proportion to model strength. A controlled 5x6 experiment covering 90 multi-turn agent trials measured a quality spread across five informationally equivalent formats of 0.17 points on a 10-point scale for Claude Sonnet 4.6, and 1.67 points for Claude Haiku 4.5 in the same vendor family ([arXiv:2608.21747v1](https://arxiv.org/abs/2608.21747v1)). Across the two frontier models tested the spread ran 0.17 to 0.92; across the four weaker ones, 0.83 to 2.42 ([arXiv:2608.21747v1](https://arxiv.org/abs/2608.21747v1)).
 
 ## The conditions this depends on

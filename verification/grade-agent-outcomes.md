@@ -15,6 +15,8 @@ maturity: established
 
 > Grade agent outcomes — the final state produced — not the execution path taken, so valid alternative solutions are not penalized as failures.
 
+Canonical web edition: https://agentpatterns.ai/verification/grade-agent-outcomes/ · CC BY 4.0
+
 Learn it hands-on with [the Grade the Outcome lesson](https://learn.agentpatterns.ai/verification/grade-the-outcome/), a guided lesson with quizzes.
 
 ## The problem with path-based grading

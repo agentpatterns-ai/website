@@ -15,6 +15,8 @@ maturity: established
 
 > Agents with codebase search tools answer targeted questions about an unfamiliar repository, trace execution paths, and generate architecture documentation — compressing onboarding ramp-up.
 
+Canonical web edition: https://agentpatterns.ai/workflows/codebase-qa-onboarding/ · CC BY 4.0
+
 ## The problem
 
 Reading code, tracing call paths, and locating conventions take up a large share of developer time. Program comprehension is one of the highest-friction activities in software engineering. The knowledge you need is scattered across files, commit history, [tribal knowledge](../patterns/anti-patterns/implicit-knowledge-problem.md), and documentation that drifts from the code within weeks. Research into LLM-powered codebase documentation, for example [RepoAgent, arXiv 2402.16667](https://arxiv.org/abs/2402.16667), confirms that repository-level comprehension is a primary bottleneck for both humans and agents.

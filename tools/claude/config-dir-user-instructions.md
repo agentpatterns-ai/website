@@ -13,6 +13,8 @@ status: current
 
 > With `CLAUDE_CONFIG_DIR` set, Claude Code reads user instructions from that directory, and from v2.1.347 `~/.claude` instruction files can stop loading.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/config-dir-user-instructions/ · CC BY 4.0
+
 The changelog for Claude Code 2.1.347 (December 14, 2026) lists a breaking change: when the variable is set, "~/.claude instructions stop loading" ([2.1.347 entry](https://code.claude.com/docs/en/changelog#2-1-347)). The memory docs hedge it: instruction files there "can stop loading in v2.1.347 or later" ([memory troubleshooting](https://code.claude.com/docs/en/memory#claude-isn%E2%80%99t-following-my-claude-md)). Because the two differ, check what your own session loads.
 
 ## Which files are yours

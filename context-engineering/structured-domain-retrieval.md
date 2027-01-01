@@ -19,6 +19,8 @@ maturity: emerging
 
 > A knowledge graph of package-function hierarchies plus coverage-driven case selection retrieves domain context that flat similarity search misses.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/structured-domain-retrieval/ · CC BY 4.0
+
 ## The problem with flat retrieval
 
 Standard RAG retrieves context by embedding similarity — it vectorizes the query and returns the closest chunks. This fails for domain-specific code generation because API knowledge is hierarchical. A function belongs to a module, which belongs to a package, with specific parameter types and return conventions. Embedding distance does not encode these relationships. Graph-structured retrieval captures relational context better in knowledge-intensive tasks ([Edge et al., "From Local to Global", 2024](https://arxiv.org/abs/2404.16130)).

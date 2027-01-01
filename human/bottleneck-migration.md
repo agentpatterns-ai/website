@@ -17,6 +17,8 @@ maturity: established
 
 > Code generation is now cheap, so the bottleneck migrates to review, verification, and judgment -- output volume balloons while total workload stays flat.
 
+Canonical web edition: https://agentpatterns.ai/human/bottleneck-migration/ · CC BY 4.0
+
 ## The economics
 
 AI coding tools create a rebound effect. The time you save writing code goes into reviewing, verifying, and debugging it. The bottleneck migrates.

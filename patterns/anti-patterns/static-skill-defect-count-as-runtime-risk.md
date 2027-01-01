@@ -20,6 +20,8 @@ maturity: emerging
 
 > Static skill defect counts miss runtime risk because the same repairs improved one model's score nearly six times as much as another's.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/static-skill-defect-count-as-runtime-risk/ · CC BY 4.0
+
 A static audit of 575 agent skills found 1,182 manually validated contract inconsistencies in 67.4% of 488 GitHub skills and 64.4% of 87 SkillBench skills ([arXiv:2610.18927v1](https://arxiv.org/abs/2610.18927v1)). A skill linter prints that total, which fails as a risk ranking because what an inconsistency costs depends on the executing model. The authors write: "Static inconsistency counts are thus poor proxies for runtime risk and motivate runtime-aware Skill quality assessment."
 
 ## Repair gains across three models

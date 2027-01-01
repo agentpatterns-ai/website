@@ -18,6 +18,8 @@ maturity: emerging
 
 > Launch parallel agents 30 seconds apart to break the thundering-herd dynamic — each agent claims work before the next one reads the queue.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/staggered-agent-launch/ · CC BY 4.0
+
 ## The thundering-herd problem
 
 When multiple agents start at the same time, they all read the same queue snapshot and compete for the same high-priority items. The result:

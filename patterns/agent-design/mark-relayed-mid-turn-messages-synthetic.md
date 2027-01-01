@@ -21,6 +21,8 @@ status: current
 
 > Without fetched feature flags, Claude Code 2.1.332 counts Opus 4.8+ SDK and `claude -p` mid-turn messages as user input; mark relayed text `isSynthetic: true`.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/mark-relayed-mid-turn-messages-synthetic/ · CC BY 4.0
+
 When an Agent SDK or `claude -p` harness injects non-human text as a user message mid-turn, send it as its own message with `isSynthetic: true`, `origin` unset, and `client_composed: true` ([TypeScript SDK reference](https://code.claude.com/docs/en/agent-sdk/typescript#sdkmessageorigin)). Claude Code 2.1.332 (November 25, 2026) "Changed SDK and `claude -p` mid-turn messages to count as the user’s where feature flags aren’t fetched, as on clouds or with telemetry off, from Opus 4.8 on; mark relayed text `isSynthetic: true`" ([changelog 2.1.332](https://code.claude.com/docs/en/changelog#2-1-332)). Apply this contract to relayed non-human text only; direct human prompts and host-declared scheduled runs use separate `origin` fields.
 
 ## When feature flags are not fetched

@@ -17,6 +17,8 @@ maturity: established
 
 > Pattern replication is an agent absorbing codebase conventions and reproducing them at scale: deprecated APIs, legacy error handling, and hand-rolled utilities you meant to retire.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/pattern-replication-risk/ · CC BY 4.0
+
 ## The mechanism
 
 Agents learn from what they find. When an agent scans your codebase, it treats golden-path implementations and legacy workarounds the same. Poor patterns spread faster than any team can review them. This is faithful reproduction, not a prompting failure.

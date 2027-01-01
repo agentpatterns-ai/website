@@ -18,6 +18,8 @@ maturity: emerging
 
 > Shadowing production traffic can make the live system a verifier for agent-driven code migrations, as in Anthropic's Messages API move from Python to Rust.
 
+Canonical web edition: https://agentpatterns.ai/verification/shadow-production-traffic-migration-verifier/ · CC BY 4.0
+
 Shadowing runs requests through old and new code and compares the results. The old system acts as the oracle, and a worker agent owns each new kind of difference record. The agent-driven parts of this page rest on one first-party account, Anthropic's Messages API move from Python to Rust, so every figure below is Anthropic's own ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)).
 
 ## Requirements for shadowing production traffic

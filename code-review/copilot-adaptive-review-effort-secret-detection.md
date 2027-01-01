@@ -18,6 +18,8 @@ maturity: emerging
 
 > Copilot code review can pick its own effort level for each pull request and flag exposed secrets in review comments, both in public preview.
 
+Canonical web edition: https://agentpatterns.ai/code-review/copilot-adaptive-review-effort-secret-detection/ · CC BY 4.0
+
 Adaptive is a Copilot code review effort setting. Copilot reads each pull request's complexity and risk, then reviews it at Lite, Balanced, or Max. Secret detection is a separate review feature that flags exposed credentials in review comments. GitHub announced both on 2026-11-17, and the changelog lists them for Copilot Pro, Pro+, Max, Business, and Enterprise plans ([GitHub Changelog, 2026-11-17](https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/)).
 
 Adaptive sets how hard the reviewer reads. Secret detection adds one more thing it looks for. Neither replaces a check you run yourself.

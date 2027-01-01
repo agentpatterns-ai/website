@@ -19,6 +19,8 @@ maturity: emerging
 
 > Independent specification layers — description, constraints, examples, format — absorb prompt noise that degrades code-generation correctness. Prose repetition of one layer does not.
 
+Canonical web edition: https://agentpatterns.ai/instructions/multi-layer-specification-redundancy/ · CC BY 4.0
+
 ## What the evidence shows
 
 Akli et al. evaluated 10 LLMs on HumanEval and LiveCodeBench under three prompt-mutation classes — Under-Specification (US), Lexical Vagueness (LV), Syntax/Formatting (SF). Pass@1 dropped 11.8% on HumanEval under US, but only 0.9% on LiveCodeBench. LV and SF showed the same pattern: HumanEval is brittle, LiveCodeBench is near-flat ([Akli et al., 2026](https://arxiv.org/abs/2604.24712v1)).

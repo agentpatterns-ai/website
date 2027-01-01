@@ -20,6 +20,8 @@ status: current
 
 > Coding agents keep code an edit was meant to remove, wrapping it in a guard so the patch passes tests with the removal undone.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/deletion-avoidance/ · CC BY 4.0
+
 A green suite is not evidence the agent removed what the change required. The suite was written before the removal was required, so nothing in it fails when the old path survives. Across the five leading models on the SWE-bench Verified leaderboard, deletion recall against the developer patch peaks at 71.7% on tasks all five solve ([Ebrahimi et al., arXiv:2607.28887v1](https://arxiv.org/abs/2607.28887v1)).
 
 ## When this applies

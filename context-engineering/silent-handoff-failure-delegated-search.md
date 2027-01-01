@@ -21,6 +21,8 @@ maturity: emerging
 
 > Delegating repository search to a subagent produces a confident wrong answer when the handoff breaks, and the breakdown is silent 91% of the time.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/silent-handoff-failure-delegated-search/ · CC BY 4.0
+
 A silent handoff failure is a delegated search that returns nothing useful while the system reports success. Across 720 repository code questions, breakdowns at the planner-to-subagent handoff accounted for 41.8% of the delegated architecture's failures and 0% of the retrieval architecture's. In 91% of those cases "the agent still returned a fluent, confidently worded answer rather than reporting that anything had gone wrong, so the breakdown was not apparent from the output alone" ([Rafiei Oskooei et al., 2026](https://arxiv.org/abs/2608.01507v1)).
 
 ## Where the finding applies

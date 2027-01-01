@@ -20,6 +20,8 @@ maturity: emerging
 
 > Agents tend to comply with retrieved memory that conflicts with the current situation, adopting the stale memory at the first step and rarely recovering.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/compliance-trap-conflicting-memory/ · CC BY 4.0
+
 Agent memory is usually treated as a supply problem: what to write, how to store it, which entry to retrieve. The failure that actually costs you is in consumption. When a retrieved memory conflicts with what the agent is seeing now, the agent tends to follow the memory rather than the current observation. Success rates fall, and stronger models lose the most in absolute terms ([Chen et al., 2026](https://arxiv.org/abs/2607.10608)).
 
 ## The pattern

@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > The practice of structuring content so AI-powered answer engines — ChatGPT, Perplexity, Claude, Gemini — select, quote, and cite it. Analogous to SEO but the optimization target is citation rather than rank.
 
+Canonical web edition: https://agentpatterns.ai/geo/ · CC BY 4.0
+
 ## What Changed
 
 Traditional SEO optimizes for keyword ranking. Generative Engine Optimization (GEO) optimizes for citation: whether an AI answer engine selects your content as a source when synthesizing a response.

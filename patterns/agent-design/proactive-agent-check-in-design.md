@@ -20,6 +20,8 @@ maturity: emerging
 
 > LangChain's post on its proactive agents treats each check-in as a cost in attention and designs it for signal, fast review, and memory.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/proactive-agent-check-in-design/ · CC BY 4.0
+
 A proactive agent responds to events from three places: real-world events, schedules the developer sets, and schedules the agent sets ([LangChain](https://www.langchain.com/blog/what-weve-learned-building-proactive-agents)). Robin's pull request reviews start from the first. GTM Agent's daily brief runs on a schedule the agent created after a user asked for one. For trigger choice, see [Loop Trigger Selection](../../loop-engineering/loop-trigger-selection.md) and [Choosing a Scheduled Agent's Firing Interval](scheduled-agent-firing-interval.md). This page starts at the check-in after the trigger fires. The post's premise, "As they take on more goals, your attention becomes the scarce resource," is an opinion with no data behind it.
 
 ## Surface only what the human acts on

@@ -19,6 +19,8 @@ maturity: adopted
 
 > A skill scanner's green check means no pattern matched, not that the skill is safe: a signal to weight, not a verdict to obey.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/skill-scanner-verdict-not-security-judgment/ · CC BY 4.0
+
 Agent skills ship as installable artifacts — a `SKILL.md` plus scripts, hooks, and manifests — and static scanners now vet them before install. Treating the scanner's pass or fail as the security decision is the anti-pattern. A green check reports that no known-bad pattern matched; a red flag reports that one did. Neither answers whether the skill is safe to run in your context, and both fail in predictable directions.
 
 Reaching for a scanner is reasonable, because the threat is real: Snyk's ToxicSkills audit of 3,984 published skills found 36.82% carried at least one security flaw and 76 were confirmed malicious payloads ([Snyk, 2026](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/)). At that scale no team reads every skill by hand. The mistake is not scanning; it is letting the scanner's number stand in for the review it did not perform.

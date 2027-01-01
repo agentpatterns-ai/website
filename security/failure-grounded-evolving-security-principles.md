@@ -20,6 +20,8 @@ status: current
 
 > Evolving structured security principles from attributed test failures cuts cross-session vulnerability recurrence on single-function Python benchmarks, but fails on multi-file repositories.
 
+Canonical web edition: https://agentpatterns.ai/security/failure-grounded-evolving-security-principles/ · CC BY 4.0
+
 Coding agents fix vulnerabilities 85.7% of the time when shown a failing security test, yet reintroduce the same CWE class 26.7% of the time in a new session, nearly matching the 27.5% rate of agents that never saw the flaw ([Guo et al., 2026, §I–II](https://arxiv.org/abs/2611.33519v1)). PRECEPT treats that gap as a retention failure and iteratively revises a workspace library of structured secure-coding principles against attributed execution failures, gating every edit on fresh paired tests.
 
 ## When this applies

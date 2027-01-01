@@ -21,6 +21,8 @@ maturity: established
 
 > Agentic-agile imports three agile rituals — eval-threshold-plus-variance done, pass-rate-plus-negative-constraint acceptance, and trace-corpus retros — for teams whose unit of work is a non-deterministic agent.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agentic-agile-rituals/ · CC BY 4.0
+
 Agentic-agile is a narrow workflow: it adapts three specific agile rituals to non-deterministic agent development and drops the rest. The carry-over is not metaphor. The same statistical reason agile retrospectives work for uncertain human-paced work is why trace-corpus retrospectives work for non-deterministic agent work. The cost is real: applied without the preconditions below, the rituals become theater that legitimizes feel-based approval under a new vocabulary.
 
 ## Preconditions

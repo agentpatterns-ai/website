@@ -15,6 +15,8 @@ maturity: adopted
 
 > A GitHub-API-backed tool queries code outside the workspace alongside local search under a remote index's rate-limit, result-cap, and trust constraints.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/cross-repo-agent-search/ · CC BY 4.0
+
 ## Differences from local search
 
 Local indexed regex search keeps the index next to the working tree, so the agent can re-grep its own writes ([Indexed Regex Search for Agent Tools](indexed-regex-search-agent-tools.md)). Cross-repo search inverts that. The index lives on GitHub, the corpus is the rest of the org, and the agent never owns the bytes it queries. VS Code 1.118 ships this as a built-in `githubTextSearch` agent tool — "a grep-style search through the code of a GitHub repository or an entire GitHub organization" — as the precise-match counterpart to the semantic `githubRepo` tool ([VS Code 1.118 release notes](https://code.visualstudio.com/updates/v1_118#_github-text-search-across-repos-or-orgs)). The portable form is the [GitHub MCP server](https://github.com/github/github-mcp-server)'s `search_code` tool, which requires the `repo` OAuth scope and accepts GitHub's code-search syntax (`org:`, `repo:`, `language:`, `path:`, `content:`, plus `NOT`/`AND`/`OR`).

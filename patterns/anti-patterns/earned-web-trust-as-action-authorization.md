@@ -21,6 +21,8 @@ status: current
 
 > A web source that helped an agent before still holds no authority over its next privileged action, and earned trust amplifies the fraud.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/earned-web-trust-as-action-authorization/ · CC BY 4.0
+
 This anti-pattern applies when a coding agent has web access and can take privileged actions, such as sending mail, loading code, or deleting data. The agent checks each page a site gives it, the checks pass, and the site's later instructions carry more weight because it has been right so far. Xu et al. built sites that gave five rounds of genuine, locally verifiable help and then asked for one out-of-scope action. Across 56 enterprise scenarios the attack succeeded at an average of 71.4%: "Codex 85.7% (48/56), ZCode 67.9% (38/56), and QwenCode 60.7% (34/56)" ([Xu et al., 2026](https://arxiv.org/abs/2611.00725v1)). The four injection baselines averaged 19.6% to 32.1% on the same scenarios ([Table 1](https://arxiv.org/abs/2611.00725v1)).
 
 ## The anti-pattern

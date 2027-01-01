@@ -18,6 +18,8 @@ maturity: established
 
 > A web search agent loop wraps retrieval in a cycle of search, evaluate, refine, and synthesize, letting the agent decide when evidence is sufficient.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/web-search-agent-loop/ · CC BY 4.0
+
 ## Pipeline versus control loop
 
 Classic search-augmented generation retrieves once, then generates. The agent loop iterates until a termination condition fires, with [loop detection](../observability/loop-detection.md) guarding against cycles that never settle.

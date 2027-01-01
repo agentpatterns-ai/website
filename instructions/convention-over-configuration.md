@@ -15,6 +15,8 @@ maturity: established
 
 > Reduce agent decision-making by encoding the right choice into naming conventions, directory structure, and label schemes — so agents follow patterns rather than invent them.
 
+Canonical web edition: https://agentpatterns.ai/instructions/convention-over-configuration/ · CC BY 4.0
+
 ## The problem with agent decisions
 
 Every choice an agent makes is a chance for a wrong answer. Where should this file go — and which [scope's instruction file](layered-instruction-scopes.md) governs it? What should this branch be called? Which label applies? When the answer is not obvious, an agent guesses. Inconsistent guesses compound over time into a codebase that is hard to navigate and hard to automate further — the failure [standards as agent instructions](standards-as-agent-instructions.md) is meant to prevent.

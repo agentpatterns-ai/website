@@ -18,6 +18,8 @@ status: current
 
 > A robots.txt group keyed to `__usage_ai-training` states a usage preference, which is independent of whether any crawler may fetch the page.
 
+Canonical web edition: https://agentpatterns.ai/geo/ai-training-preference-signals/ · CC BY 4.0
+
 OpenAI announced on 30 October 2026 that it will honor a shared robots.txt signal for AI training preferences, and said "We aim to implement the signal in the coming months" ([OpenAI](https://openai.com/index/helping-websites-express-ai-training-preferences)). OpenAI has not announced a shipped implementation.
 
 ## Read the conditions before you write the file

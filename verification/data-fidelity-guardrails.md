@@ -15,6 +15,8 @@ maturity: established
 
 > Ensure agents faithfully relay data from APIs, MCP servers, and databases rather than silently summarizing, altering, or fabricating values.
 
+Canonical web edition: https://agentpatterns.ai/verification/data-fidelity-guardrails/ · CC BY 4.0
+
 ## The data relay problem
 
 Agents sit between users and live data sources: APIs, MCP servers, and databases. The failure mode is not hallucination from nothing. It is mutation of real data. The model gets correct data from a tool, then presents an altered version. Financial figures get rounded, query results get summarized, status fields get paraphrased. The user cannot tell faithful relay from subtle fabrication.

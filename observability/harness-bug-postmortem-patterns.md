@@ -19,6 +19,8 @@ maturity: established
 
 > Three detection gaps — idle-state, build parity, per-model ablation — name the axes along which harness-layer bugs evade standard evals.
 
+Canonical web edition: https://agentpatterns.ai/observability/harness-bug-postmortem-patterns/ · CC BY 4.0
+
 ## The case file
 
 Anthropic's [April 23 2026 postmortem](https://www.anthropic.com/engineering/april-23-postmortem) documents three Claude Code harness bugs that each degraded output for days or weeks before detection. Each evaded the existing eval suite through a different structural gap:

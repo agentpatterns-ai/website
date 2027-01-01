@@ -20,6 +20,8 @@ status: current
 
 > A value your sandbox reports is tenant input. Recording it as platform state gives the guest a write into state the host trusts.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/guest-reported-values-as-platform-state/ · CC BY 4.0
+
 Vercel states the rule without qualification: "Anything that crosses the boundary should be derived server-side or signed with a key the guest cannot reach" ([Vercel, 14 Oct 2026](https://vercel.com/blog/findings-from-the-1-million-dollar-vercel-sandbox-challenge)). Read strictly it covers the agent's own work product. What it governs in practice is the boundary value, one something other than the reporting sandbox resolves against later. That covers a storage path, an authorization scope, or a record a second request reads. A number shown back to the same tenant is not one. A rule applied to every crossing value leaves a sandbox that cannot report anything.
 
 Vercel's control plane crossed that line on its snapshot record. Snapshotting a sandbox meant recording where the data landed as `{storage_url, size, checksum}`. Vercel describes the flaw: "that answer came from software running inside the guest, and services running on the host trusted it" ([Vercel, 14 Oct 2026](https://vercel.com/blog/findings-from-the-1-million-dollar-vercel-sandbox-challenge)). A researcher combined a documented container escape with that flaw and intercepted the snapshot response inside their own sandbox. They rewrote it, "swapping the storage objects of two snapshots belonging to two separate accounts they owned". Restoring one snapshot then produced the other account's entire filesystem, readable and writable.

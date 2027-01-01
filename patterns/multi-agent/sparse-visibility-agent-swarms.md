@@ -18,6 +18,8 @@ maturity: emerging
 
 > Sparse visibility shows each swarm agent only a few peers' attempts, which slowed early convergence in one 32-agent study.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/sparse-visibility-agent-swarms/ · CC BY 4.0
+
 Under sparse visibility, parallel agents improving a solution to one problem read their own graded attempts and a few others' instead of a shared leaderboard. The evidence is one study ([Cao et al., 2026](https://arxiv.org/abs/2612.10221v1)). Its main comparison ran 32 OpenCode agents on GLM-5.3-Flash in CORAL on one ALE-Bench task (AHC014), about 1 million output tokens per agent, 3 or 4 runs per condition.
 
 ## Follow graph variants

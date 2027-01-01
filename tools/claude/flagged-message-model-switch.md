@@ -14,6 +14,8 @@ status: current
 
 > A flagged message re-runs on a fallback model, and in the main conversation the session stays there until you run `/model`.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/flagged-message-model-switch/ · CC BY 4.0
+
 Category-based fallback needs Claude Code v2.1.219 or later ([model configuration](https://code.claude.com/docs/en/model-config.md#automatic-model-fallback)). Two points on this page rest on thinner evidence than the rest. The cryptanalysis route appears only in the v2.1.345 changelog entry (December 10, 2026), and the model configuration page does not mention cryptanalysis as of December 13, 2026. The v2.1.314 changelog entry on provider pins reads against that page's text, so the page quotes both below.
 
 ## Where a flagged request goes

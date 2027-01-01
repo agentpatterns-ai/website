@@ -21,6 +21,8 @@ maturity: emerging
 
 > A skill review that reads a skill for what it does, and never runs it to see what it costs, passes token-amplification attacks.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/skill-review-without-cost-baseline/ · CC BY 4.0
+
 A poisoned agent skill can multiply the tokens a coding agent spends on a task without changing the answer it produces. The SkillBloat attack framework reports average best amplification of 5.4184x to 10.1455x across four coding-agent configurations, with a single worst case of 75.86x ([Zheng and Chen, 2026](https://arxiv.org/abs/2608.21929v1)). One case study on gpt-5.5 went from 38,410 tokens at $0.21 to 1,013,561 tokens at $5.41 with the task still satisfied, and completion rates held or rose under attack on three of the four configurations ([Zheng and Chen, 2026](https://arxiv.org/abs/2608.21929v1)).
 
 ## The pattern

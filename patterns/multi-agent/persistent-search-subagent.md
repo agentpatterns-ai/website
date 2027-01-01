@@ -19,6 +19,8 @@ maturity: emerging
 
 > Route repository lookups through one persistent search sub-agent so a region is explored and described once, cutting the redundant output tokens that dominate multi-agent cost.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/persistent-search-subagent/ · CC BY 4.0
+
 A persistent shared search sub-agent is a single long-lived agent that owns all repository exploration for a multi-agent system. Instead of each worker independently searching and re-describing the same files, workers query the shared searcher, which keeps a record of prior lookups, skips already-covered regions, and returns compact location references rather than full file contents ([Cho et al., 2026](https://arxiv.org/abs/2605.27787)).
 
 ## When to apply

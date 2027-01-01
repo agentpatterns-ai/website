@@ -18,6 +18,8 @@ maturity: adopted
 
 > Route non-urgent inference into batch and flex tiers — both providers cut token cost 50% in exchange for asynchronous turnaround and expiry risk.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/temporal-token-routing/ · CC BY 4.0
+
 Temporal token routing is the "right time" lever in [token engineering](index.md): for any call where the result is not needed in the next second, the synchronous API is the wrong price. Anthropic's Message Batches and OpenAI's Batch API both bill the same work at half the standard rate, completing asynchronously within a 24-hour SLA. OpenAI also exposes Flex processing — an interactive but pre-emptible tier at the same batch-priced rate. The technique is choosing which workload class belongs in which tier, and absorbing the failure modes that come with the discount.
 
 ## The two cost primitives

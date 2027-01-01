@@ -19,6 +19,8 @@ status: current
 
 > The Claude Code 2.1.341 sandbox hides saved SSH and cloud logins from sandboxed commands, except in some Desktop sessions; `allowRead` opens one location and `preset` set to `"none"` opens all.
 
+Canonical web edition: https://agentpatterns.ai/security/sandbox-hidden-credential-locations/ · CC BY 4.0
+
 In Claude Code 2.1.341 or later, the Bash sandbox hides a fixed list of credential locations from sandboxed commands on macOS, Linux and WSL2. A command that needs one, such as `git` over SSH or `aws`, fails until you add that exact path to `sandbox.filesystem.allowRead` in your user settings, or turn the whole list off ([sandbox reference](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default)). The 2.1.341 changelog entry reads "Changed sandboxed commands to no longer read saved SSH, cloud and similar logins by default; allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `"none"`" ([changelog 2.1.341](https://code.claude.com/docs/en/changelog#2-1-341)). The reference names macOS, Linux and WSL2 only and says nothing about native Windows, so this page makes no claim there.
 
 ## What is hidden

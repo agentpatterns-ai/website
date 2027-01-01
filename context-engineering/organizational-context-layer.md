@@ -19,6 +19,8 @@ maturity: emerging
 
 > A shared organizational context layer maps many source systems into one governed store that many agents query, at platform-team cost.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/organizational-context-layer/ · CC BY 4.0
+
 !!! info "Also known as"
     Company brain, org-wide context layer
 

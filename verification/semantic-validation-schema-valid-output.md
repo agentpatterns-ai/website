@@ -16,6 +16,8 @@ maturity: adopted
 
 > A schema check proves an agent's output parses and types correctly. It proves nothing about the values, so check those separately.
 
+Canonical web edition: https://agentpatterns.ai/verification/semantic-validation-schema-valid-output/ · CC BY 4.0
+
 Anthropic's structured-outputs documentation states the guarantee in format terms: responses are "Always valid: No more `JSON.parse()` errors" and "Type safe: Guaranteed field types and required fields" ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)). No line claims the values are right, and none could. Constrained decoding shapes the token stream and never consults the world those values describe.
 
 ## When a semantic check pays for itself

@@ -18,6 +18,8 @@ maturity: adopted
 
 > Gate an agent's pull request on the test coverage of its changed lines instead of trusting that the agent tested its own diff.
 
+Canonical web edition: https://agentpatterns.ai/verification/diff-coverage-gate-agent-prs/ · CC BY 4.0
+
 Compute coverage over only the lines a pull request adds or edits, then block the merge when that number falls below a threshold. This makes the agent's own diff the coverage obligation, rather than the whole-repository percentage that a large existing suite already inflates. The gate exists because agents do not reliably test what they change: across 4,882 agent-authored PRs in the AIDev dataset, agents included a test change in only 49.6% of PRs that touched code under test, and existing tests executed 61.5% of changed lines in Java but just 27.0% in Python ([arXiv:2607.18057](https://arxiv.org/abs/2607.18057v1)).
 
 ## The empirical case

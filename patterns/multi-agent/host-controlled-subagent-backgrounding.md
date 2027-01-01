@@ -16,6 +16,8 @@ maturity: emerging
 
 > Host-controlled backgrounding sets how Claude subagent calls return, with different rules for interactive sessions and nested headless work.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/host-controlled-subagent-backgrounding/ · CC BY 4.0
+
 Host-controlled backgrounding makes dispatch mode part of the runtime configuration. Claude Code 2.1.302 made desktop and VS Code main-conversation subagents run in the background, matching the terminal. Nested calls in those hosts, `claude -p`, and the Agent SDK defaulted to foreground execution ([release notes](https://code.claude.com/docs/en/changelog#2-1-302)).
 
 ## Check the host and depth

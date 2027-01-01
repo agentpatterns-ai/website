@@ -19,6 +19,8 @@ maturity: emerging
 
 > Per-agent foresight simulation detects the diversity collapse that signals an infectious jailbreak, then surgically removes the contaminated retrieval entry without homogenizing healthy agent behavior.
 
+Canonical web edition: https://agentpatterns.ai/security/foresight-guided-multi-agent-jailbreak-defense/ · CC BY 4.0
+
 ## The threat model
 
 Infectious jailbreak is a propagation attack on multi-agent systems with shared multimodal retrieval. [Gu et al. (ICML 2024)](https://arxiv.org/abs/2402.08567) showed that a single adversarial image inserted into one agent's memory spreads exponentially through randomized pair-wise chat. Up to one million LLaVA-1.5 agents were compromised without further attacker action. The contagion channel is retrieval: neighbours pull poisoned entries during routine inter-agent communication.

@@ -16,6 +16,8 @@ maturity: established
 
 > Require cryptographic signature verification before an agent loads or invokes a tool, preventing untrusted or tampered modules from entering the execution environment.
 
+Canonical web edition: https://agentpatterns.ai/security/tool-signing-verification/ · CC BY 4.0
+
 ## The supply chain problem
 
 Agents load tools at runtime, and each tool inherits the agent's permissions. A single tampered tool compromises the entire workflow.

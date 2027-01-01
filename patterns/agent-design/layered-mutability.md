@@ -15,6 +15,8 @@ maturity: emerging
 
 > Persistent agents mutate at five layers with very different speed, coupling, reversibility, and observability — most governance failures come from treating them as one surface.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/layered-mutability/ · CC BY 4.0
+
 ## The five layers
 
 [Tallam, 2026](https://arxiv.org/abs/2604.14717) frames a persistent agent as a stack of mutable layers that all influence future behavior, not just the current prompt:

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A security review's coverage belongs to the model that ran it, so a capability jump stales the result while the code sits unchanged.
 
+Canonical web edition: https://agentpatterns.ai/security/capability-pegged-security-rescan/ · CC BY 4.0
+
 Two conditions decide whether re-scanning unchanged code is worth the money. Miss either and the measured false-discovery rates make it net-negative.
 
 ## The two conditions

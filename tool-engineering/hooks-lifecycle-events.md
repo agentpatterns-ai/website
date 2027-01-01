@@ -19,6 +19,8 @@ maturity: established
 
 > Hooks run deterministic code at defined points in an agent's execution — around tool calls and session boundaries — enforcing what instructions cannot guarantee.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/hooks-lifecycle-events/ · CC BY 4.0
+
 Related lesson: [Hooks & Deterministic Lifecycle Enforcement](https://learn.agentpatterns.ai/tool-engineering/hooks-and-deterministic-enforcement/) — this concept features in a hands-on lesson with quizzes.
 
 !!! note "Also known as"

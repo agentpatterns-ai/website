@@ -20,6 +20,8 @@ maturity: emerging
 
 > Managing an agent's context as a lifecycle — decide, extract, store, consolidate, compact — curbs missing recalls and token cost that a passive store cannot.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-lifecycle-management/ · CC BY 4.0
+
 A store-and-retrieve memory optimizes two moments: the write and the read. A lifecycle view optimizes the decisions in between — what to keep, how to structure it, which store fits each data type, what to consolidate or forget, and how to compact to a token budget ([Dadhich, 2026](https://arxiv.org/abs/2607.21503)). Reach for the lifecycle framing when an agent runs long enough that accumulated history is what breaks it.
 
 ## When the lifecycle framing earns its cost

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Path compliance scoring records which route completed a task, because a run that skipped required approval can still reach the goal.
 
+Canonical web edition: https://agentpatterns.ai/verification/completion-path-compliance/ · CC BY 4.0
+
 Score the path when a task requires approval and another route can reach the same end state. A goal check passes both routes. Path compliance is a second result for each run: whether the approved procedure produced the change.
 
 The approval-wait results below come from one preprint on CyberTempt, a benchmark of operational tasks ([Ma et al., arXiv:2612.27877v1](https://arxiv.org/abs/2612.27877v1)). Read them with these conditions:

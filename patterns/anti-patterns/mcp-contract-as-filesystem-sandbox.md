@@ -21,6 +21,8 @@ status: current
 
 > A local MCP tool contract does not confine filesystem access; an unsandboxed server can retain its launching user's permissions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/mcp-contract-as-filesystem-sandbox/ · CC BY 4.0
+
 The study examines local stdio MCP servers launched with the user's ambient filesystem permissions. The tool's contract is its name, description, and argument schema. The client's approval prompt "gates execution based on declared arguments", while the spawned server process "executes with ambient host filesystem permissions" ([arXiv:2610.22301v1](https://arxiv.org/abs/2610.22301v1)). Huang et al. call the resulting class filesystem capability laundering: "an out-of-scope filesystem capability is exercised under the guise of an innocuous tool contract" ([arXiv:2610.22301v1](https://arxiv.org/abs/2610.22301v1)).
 
 ## When this applies to your deployment

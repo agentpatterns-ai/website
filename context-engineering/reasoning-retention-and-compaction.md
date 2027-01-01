@@ -19,6 +19,8 @@ status: current
 
 > A harness that keeps private reasoning across tool calls and compacts instead of truncating changes measured agent performance, sometimes by multiples.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/reasoning-retention-and-compaction/ · CC BY 4.0
+
 Two harness settings decide how much of an agent's thinking survives between actions: whether private reasoning is passed back with each tool result, and whether old context is summarized or deleted. Both are harness configuration, independent of the model itself. When a harness discards reasoning, the agent rebuilds its understanding of the task from scratch every turn.
 
 ## How much you gain depends on what you currently discard

@@ -18,6 +18,8 @@ maturity: established
 
 > Model attention is strongest at the start and end of a context window; content in the middle receives significantly less focus regardless of its importance.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/lost-in-the-middle/ · CC BY 4.0
+
 Learn it hands-on: [Lost in the Middle guided lesson with quizzes](https://learn.agentpatterns.ai/context-engineering/lost-in-the-middle/).
 
 !!! info "Also known as"

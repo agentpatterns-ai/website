@@ -17,6 +17,8 @@ maturity: established
 
 > AI coding tools deliver a velocity burst that fades within months while their quality debt compounds indefinitely, so sustainable speed demands QA investment up front.
 
+Canonical web edition: https://agentpatterns.ai/workflows/velocity-quality-asymmetry/ · CC BY 4.0
+
 Related lesson: [Garbage-Collecting Entropy](https://learn.agentpatterns.ai/workflows/garbage-collecting-entropy/) covers this concept in a hands-on lesson with quizzes.
 
 ## The evidence

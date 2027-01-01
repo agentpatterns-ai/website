@@ -20,6 +20,8 @@ maturity: adopted
 
 > As irrelevant skills grow from 0 to 1,000, implicit routing's recall of the right skill falls from 73.6% to 27.4%. Explicit selection holds at 73.9%.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/skill-loadout-curation/ · CC BY 4.0
+
 A loadout is everything an agent loads before you type a word. It includes the name and description of every installed skill, plus the tools of every connected MCP server ([Breunig, 2026](https://www.dbreunig.com/2026/07/24/manage-your-agent-s-loadout-with-dr-skill.html)). Curating it means choosing what to carry in, beyond what you author. Candidates come from published catalogs too, such as AI Hero's index of its engineering skills ([AI Skills for Real Engineers](https://www.aihero.dev/skills-catalog)). The practice pays above roughly 30 skills. The gain comes from removing descriptions that collide, not from saving tokens.
 
 ## When curation pays

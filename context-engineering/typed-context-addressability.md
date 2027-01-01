@@ -19,6 +19,8 @@ maturity: emerging
 
 > Typed context spends more tokens than the prose it replaces. What you buy is a harness that can prune, validate, and gate the payload.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/typed-context-addressability/ · CC BY 4.0
+
 Typed context stores every item the agent will see as a discrete record carrying a declared type and schema, rather than appending it to one growing string. A tool result enters as `TOOL_OUTPUT` and a retrieved fact as `EVIDENCE`, labels drawn from one practitioner implementation ([Towards Data Science, 2026](https://towardsdatascience.com/ai-agents-dont-need-more-context-they-need-typed-context/)). The harness serializes those records into a prompt at the end of the turn. The usual pitch says this saves tokens. It spends them, and the reason to adopt it anyway is that a program can act on the context before the model ever reads it.
 
 ## The token premium is real

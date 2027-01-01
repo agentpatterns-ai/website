@@ -20,6 +20,8 @@ maturity: emerging
 
 > Diff-visible defects carried 2.6x the adjusted detection odds of ones needing outside context in one review benchmark; repository size showed none.
 
+Canonical web edition: https://agentpatterns.ai/verification/defect-visibility-review-autonomy/ · CC BY 4.0
+
 Send a change to unsupervised agent review when it is narrowly scoped and low-consequence and the defect it would have to find is decidable from the diff. Send it to a human when confirming the defect needs project knowledge, a cross-file check, or a run, when the change is consequential, or when the concern is maintainability or project values. Repository size is not the dividing line. CRBugBench measured it as a covariate and found no significant effect once diff size was adjusted ([arXiv:2610.13668v1](https://arxiv.org/abs/2610.13668v1) §4.4).
 
 ## Conditions this rests on

@@ -67,16 +67,39 @@
   Content-Type: application/json
   Access-Control-Allow-Origin: *
 
+/.well-known/mcp/server-card.json
+  ! Content-Type
+  Content-Type: application/mcp-server-card+json
+  Access-Control-Allow-Origin: *
+/.well-known/agent-skills/index.json
+  ! Content-Type
+  Content-Type: application/json
+/search.json
+  ! Content-Type
+  Content-Type: application/json
+
 # Feeds and machine-readable indexes: an hour.
 /feed.xml
+  ! Content-Type
+  Content-Type: application/rss+xml
   ! Cache-Control
   Cache-Control: public, max-age=3600
 /sitemap.xml
   ! Cache-Control
   Cache-Control: public, max-age=3600
 /llms.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+/*/llms.txt
   ! Cache-Control
   Cache-Control: public, max-age=3600
 /llms-full.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+/*/llms-full.txt
   ! Cache-Control
   Cache-Control: public, max-age=3600

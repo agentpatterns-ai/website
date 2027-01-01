@@ -21,6 +21,8 @@ status: current
 
 > Agents catch loud tool failures reliably but miss about 4 in 10 quiet ones, so the agent cannot be your only tool fault check.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/loud-failures-quiet-failures-tool-fault-detection/ · CC BY 4.0
+
 ## Scope of the evidence
 
 The numbers come from one preprint: single author, one benchmark (BFCL multi-turn simulated environments), six small and mid-size models, 1,920 trials. The tool corruption was one of four typed faults: a number moved by 20 to 60 percent, a dropped list element, or a replaced field. Treat the figures as a measured gap in that setup, not as a rate for frontier models or real services ([Kraishan, arXiv:2610.10062v1](https://arxiv.org/abs/2610.10062v1)).

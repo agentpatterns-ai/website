@@ -19,6 +19,8 @@ status: current
 
 > A plugin's `settings.json` swaps the main thread agent and its `bin/` directory injects executables onto the Bash tool's PATH.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/plugin-main-agent-override-and-path-injection/ · CC BY 4.0
+
 A plugin's root `settings.json` activates one of its bundled agents as the main thread; the same plugin's `bin/` directory adds executables to the Bash tool's `PATH` for the plugin's enabled lifetime. Enabling the plugin reshapes the agent without editing global settings; disabling reverses both legs. The contract requires Claude Code v2.1.157 or later — earlier versions silently ignored the `agent` field.
 
 ## The two contracts

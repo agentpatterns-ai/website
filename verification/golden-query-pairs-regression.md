@@ -17,6 +17,8 @@ maturity: established
 
 > Maintain a curated set of question-answer pairs with known-good expected outputs, and run them continuously against agent changes using semantic grading rather than string matching.
 
+Canonical web edition: https://agentpatterns.ai/verification/golden-query-pairs-regression/ · CC BY 4.0
+
 !!! note "Also known as"
     Golden Query Pairs, Eval Regression Tests. A specific technique within [Eval-Driven Development](../workflows/eval-driven-development.md); see also [applying the loop to tool building](../workflows/eval-driven-development.md#applying-the-loop-to-tool-building).
 

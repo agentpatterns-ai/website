@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > The discipline of designing what information enters a model's context window, how it is structured, and what is excluded — to maximize the quality and reliability of agent output.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/ · CC BY 4.0
+
 ## Fundamentals
 
 Core concepts that define context engineering as a practice and establish the structural patterns every other technique builds on.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Goal-directed agentic architecture separates cognitive reasoning from execution, adds a multi-agent topology taxonomy, and layers an enterprise hardening checklist over the prompt-response baseline.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agentic-ai-architecture-evolution/ · CC BY 4.0
+
 ## The architectural shift
 
 Stateless prompt-response systems are the simplest way to deploy an LLM. Goal-directed systems add autonomous multi-turn execution. The agent takes an objective, breaks it into subtasks, runs tools, reads the results, and repeats until it meets the goal or hits a stopping condition.

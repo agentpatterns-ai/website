@@ -17,6 +17,8 @@ maturity: emerging
 
 > A company coding agent needs team-owned context, build environment, access rules and checks, whether the team builds the agent or adopts one.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/company-coding-agent-ownership/ · CC BY 4.0
+
 A company coding agent is one agent a whole team shares across the company's repositories, acting for the company or for individuals ([LangChain, 22 December 2026](https://www.langchain.com/blog/how-to-build-a-company-coding-agent)). LangChain, which sells LangSmith, names its parts: model and harness, instructions and skills, a sandbox and GitHub access ([guide](https://www.langchain.com/blog/how-to-build-a-company-coding-agent)). It says most of the team's effort should go into what the agent knows and can reach.
 
 ## What stays with the team

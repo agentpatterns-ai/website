@@ -17,6 +17,8 @@ maturity: established
 
 > Comprehensive coverage of a topic domain drives persistent AI citation presence. A site with many interconnected pages on one subject consistently outperforms a site with one excellent page on a subtopic.
 
+Canonical web edition: https://agentpatterns.ai/geo/topical-authority/ · CC BY 4.0
+
 Learn it hands-on with the [guided Topical Authority lesson](https://learn.agentpatterns.ai/geo/topical-authority/), which includes quizzes.
 
 AI systems map sources to topic domains and surface the domain most associated with a subject. Topical authority decides whether AI recognizes your site as the authoritative entity.

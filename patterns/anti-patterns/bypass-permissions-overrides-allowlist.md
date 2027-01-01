@@ -18,6 +18,8 @@ maturity: adopted
 
 > Pairing `allowedTools` with `permissionMode: "bypassPermissions"` does not restrict the agent — the allow list is a no-op below the bypass step.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/bypass-permissions-overrides-allowlist/ · CC BY 4.0
+
 The intuitive composition — allowlist plus bypass-prompts equals locked-down-no-prompts — produces the most permissive runtime instead. `allowedTools` adds allow rules that pre-approve listed tools; it is not a closed set. Unlisted tools fall through to the permission mode, and `bypassPermissions` approves them. Anthropic ships an explicit warning: "Setting `allowed_tools=['Read']` alongside `permission_mode='bypassPermissions'` still approves every tool." ([Configure permissions](https://code.claude.com/docs/en/agent-sdk/permissions)).
 
 ## The anti-pattern

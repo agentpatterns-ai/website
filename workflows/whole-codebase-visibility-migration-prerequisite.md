@@ -18,6 +18,8 @@ maturity: emerging
 
 > A scoping check that decides whether a large-scale agent migration fits in agentic search or needs whole-codebase visibility infrastructure first.
 
+Canonical web edition: https://agentpatterns.ai/workflows/whole-codebase-visibility-migration-prerequisite/ · CC BY 4.0
+
 A locally-correct change that breaks the build globally is the failure shape that defines large-scale agent-driven migration. Sourcegraph frames the bottleneck this way: "the bottleneck in most large-scale migrations is not the engineers or the plan. It is that the tools cannot see the whole codebase" ([Sourcegraph, 2026-06-24](https://sourcegraph.com/blog/why-your-migration-tools-are-failing-your-engineers)). The visibility-as-prerequisite framing is a scoping decision that runs before any agent swarm — not a universal tool requirement.
 
 ## Why the prerequisite exists

@@ -15,6 +15,8 @@ maturity: adopted
 
 > A coding agent fronting the `gh` CLI or GitHub MCP server lets non-engineers author pull requests in plain English — an adoption unlock that holds only when the team already has a PR-review norm, a git-fluent escalation path, and strict attribution policy.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/team-os/natural-language-git/ · CC BY 4.0
+
 ## Why Git's barrier is syntactic, not purely conceptual
 
 Non-engineers are blocked at the verb layer, not at the idea of review-before-merge. They struggle to remember that "propose a change" means `git checkout -b && git commit && git push && gh pr create --reviewer`. The NLI4DB systematic review surveys natural-language interfaces as a way to translate intent into operations against a structured backend, narrowing the novice–expert gap in domain-specific tooling without making users learn the command vocabulary ([arxiv 2503.02435](https://arxiv.org/html/2503.02435v1)). GitLab's engineering blog locates the curve in "the number of Git commands and arguments … [which] complicate the beginner's task" rather than in the idea of branching ([GitLab](https://about.gitlab.com/blog/learning-curve-is-the-biggest-challenge-developers-face-with-git/)). Remove the vocabulary and novice throughput rises, while the PR-and-review mental model stays untouched.

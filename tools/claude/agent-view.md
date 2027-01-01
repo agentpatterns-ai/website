@@ -18,6 +18,8 @@ status: current
 
 > Agent view is one terminal screen for every background session, grouped by what attention each one needs and addressable with one key per direction.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/agent-view/ · CC BY 4.0
+
 Agent view is the surface Claude Code ships for managing N async sessions at once. `claude agents` opens a full-terminal list grouped `Pinned` → `Ready for review` → `Needs input` → `Working` → `Completed`, with a dispatch input at the bottom and a peek panel keyed to the selected row ([Agent view](https://code.claude.com/docs/en/agent-view)). It shipped in Claude Code v2.1.139 as a research preview ([Week 20 changelog](https://code.claude.com/docs/en/whats-new/2026-w20)). It sits apart from the worktree isolation underneath and the cross-tool [editor-and-manager surface convergence](../../patterns/agent-design/editor-manager-surface-separation.md). What it adds is the dispatch-attach-monitor loop itself: per-row spawn config, an elevated blocked-on-input group, and one-key attach-and-return that keeps you in the orchestrator role.
 
 ## Three surfaces in one screen

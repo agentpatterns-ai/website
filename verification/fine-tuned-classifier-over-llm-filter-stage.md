@@ -18,6 +18,8 @@ maturity: emerging
 
 > A fine-tuned classifier can replace the LLM that adjudicates a gate's candidates, and the conditions that make it work are narrow.
 
+Canonical web edition: https://agentpatterns.ai/verification/fine-tuned-classifier-over-llm-filter-stage/ · CC BY 4.0
+
 GitHub shipped a new secret scanner built as two stages, regex candidate generation followed by a fine-tuned ModernBERT classifier, replacing what it calls "the previous LLM pipeline". Against that predecessor it reports higher precision, higher recall, higher owner-weighted customer acceptance, lower median post-push scan execution time, and lower serving cost ([Ozturkler and Fu, 2026](https://github.blog/ai-and-ml/githubs-model-for-secret-detection-finding-more-secrets-with-less-noise/)). The post does not describe how the previous pipeline was structured, so the comparison is pipeline against pipeline. What it does detail is the new adjudicating stage, and that stage is what this page is about: the one in your own gate.
 
 ## When the swap applies

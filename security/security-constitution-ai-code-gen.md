@@ -17,6 +17,8 @@ maturity: adopted
 
 > Formalize security constraints as a versioned, machine-readable document that agents consume at specification time — enforcing security by construction, not post-hoc review.
 
+Canonical web edition: https://agentpatterns.ai/security/security-constitution-ai-code-gen/ · CC BY 4.0
+
 ## The problem
 
 AI coding agents optimize for functional correctness. Without explicit security constraints, they produce code that works but contains vulnerabilities — SQL injection, hardcoded secrets, missing input validation. Veracode's [2025 GenAI Code Security Report](https://www.veracode.com/wp-content/uploads/2025_GenAI_Code_Security_Report_Final.pdf) found 45% of AI-generated samples introduced a known security flaw. Later review catches these at high cost: rework, delays, and growing security debt.
@@ -133,4 +135,5 @@ The 16-hour upfront investment is from a single practitioner. Teams with existin
 - [Deterministic Guardrails](../verification/deterministic-guardrails.md) — Mechanical enforcement layer for constitution MUST principles
 - [Hierarchical Instruction Files](../instructions/hierarchical-claude-md.md) — Where constitution references live in project configuration
 - [Security Knowledge Priming for Code Generation (SPARK)](../instructions/security-knowledge-priming.md) — The inference-time evidence for CWE-cue injection that the constitution operationalizes at specification time
+- [Failure-Grounded Evolving Security Principles](failure-grounded-evolving-security-principles.md) — How to revise security guidance after a failed test
 - [Spec-Driven Development](../workflows/spec-driven-development.md) — Workflow where the constitution becomes a specification input

@@ -18,6 +18,8 @@ maturity: established
 
 > An `npm install` worm harvests developer credentials and pivots into corporate repos. When those repos hold signing material, the compromise reaches the signing channel.
 
+Canonical web edition: https://agentpatterns.ai/security/npm-signing-channel-containment-playbook/ · CC BY 4.0
+
 ## When this playbook applies
 
 All four must hold:

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Task feasibility awareness checks up front whether current tools can satisfy a task at all, halting the impossible before the agent spends a long chain.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/task-feasibility-awareness/ · CC BY 4.0
+
 Task feasibility awareness is the agent capability of judging, before committing compute, whether the tools currently available can in principle complete the requested task — and stopping early when they cannot. It is an environment-grounded predicate: compare what the task requires against what the tool manifest provides. When a critical capability is absent, no amount of reasoning or retrying recovers it, so continuing only wastes tokens.
 
 This is the inverse of [premature completion](../anti-patterns/premature-completion.md): there, an agent stops too early on a feasible task and declares false success. Here, an agent fails to stop on an infeasible task and burns a long chain pursuing an impossible goal. Same calibration family — the continue/halt token — opposite error direction.

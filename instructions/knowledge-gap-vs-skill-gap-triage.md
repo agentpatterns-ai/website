@@ -19,6 +19,8 @@ maturity: emerging
 
 > Classify agent failures as knowledge gaps or skill gaps first — a context file only closes the knowledge half, and only that half.
 
+Canonical web edition: https://agentpatterns.ai/instructions/knowledge-gap-vs-skill-gap-triage/ · CC BY 4.0
+
 ## When this triage applies
 
 Run this triage when the agent is near-missing (patches that fail one to four gold tests, not outright failures) and you are weighing a bigger context file against spending the time elsewhere. It is a routing decision, not a case for deleting AGENTS.md — better-powered work finds guidance does move correctness. Across four trials on 500 SWE-bench Verified instances, a static knowledge base resolved 28.3% against a 25.5% unguided baseline, p = 0.004 ([Shepard and Albrecht, 2026](https://arxiv.org/abs/2606.20512v2)). Keep the file; the question is whether growing it pays.

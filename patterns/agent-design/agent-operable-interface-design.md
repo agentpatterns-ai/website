@@ -19,6 +19,8 @@ maturity: emerging
 
 > Agent success on an interface tracks whether its controls, choices, state, and outcomes stay recoverable from the machine-readable structure the agent reads.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-operable-interface-design/ · CC BY 4.0
+
 Rework a screen for a computer-use agent only where a specific deficit already exists. Across four independently authored applications the gain sat in one task class: targets behind a label that does not predict its contents. There, shadcn-admin moved from 16/71 (23%) to 46/72 (64%) and Ant Design Pro from 12/18 (67%) to 18/18 (100%). Already-visible targets barely moved, 93% to 90% for shadcn-admin and 100% to 100% for Ant Design Pro, and two of the four applications barely moved: 79% to 81%, and 72% to 71% ([Gao, *Affora*, §6.3](https://arxiv.org/abs/2609.19125v1)).
 
 ## Which deficits are worth fixing

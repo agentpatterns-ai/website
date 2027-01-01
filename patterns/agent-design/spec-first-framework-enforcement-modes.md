@@ -18,6 +18,8 @@ maturity: emerging
 
 > Sort a spec-first framework's controls by whether the agent can edit them, then check what that ordering has actually measured.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/spec-first-framework-enforcement-modes/ · CC BY 4.0
+
 Spec-first frameworks all capture intent before the build, so the specification is not what separates them. Kevin Hartman proposes the separating axis: the modes are "distinguished by what the agent is physically able to ignore" ([arXiv:2609.09671v1](https://arxiv.org/abs/2609.09671v1)). Persuasion puts the controls in prose the model reads. Front-loaded structure invests in the specification, then trusts the build. The third mode puts routing, tests, and gates in code outside the agent's write reach.
 
 ## When this is worth checking

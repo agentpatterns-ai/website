@@ -18,6 +18,8 @@ maturity: emerging
 
 > When a rule you cannot score goes unfollowed, nothing tells you, so write rules a transcript can grade and grade them.
 
+Canonical web edition: https://agentpatterns.ai/instructions/transcript-gradable-agent-rules/ · CC BY 4.0
+
 A transcript-gradable rule is an instruction whose compliance you can count from the agent's own output after the fact: a reply-length cap, a required commit trailer, a banned phrase, a step that must appear in the log. Its opposite describes a manner. Be concise, do not over-explain, push back when I am wrong. Those leave nothing behind to count.
 
 Two conditions bound the rewrite. Countability buys an observable failure rather than obedience, so it earns its place only when something downstream reads the count. And the count has to stay close to the thing you wanted, because from then on the number is what gets satisfied.

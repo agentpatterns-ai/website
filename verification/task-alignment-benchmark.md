@@ -21,6 +21,8 @@ maturity: emerging
 
 > Terminal benchmarks reward finishing the task, not ignoring distractor instructions along the way. The Task Alignment Benchmark (TAB) measures that gap, and it is large.
 
+Canonical web edition: https://agentpatterns.ai/verification/task-alignment-benchmark/ · CC BY 4.0
+
 ## The two failure modes capability scores hide
 
 A terminal agent reads instructions from surfaces it did not author: READMEs, code comments, stack traces. Some are necessary cues for an underspecified task. Some are irrelevant or adversarial distractors. Two postures both produce passing-looking scores on standard benchmarks: ([Mavali et al., 2026](https://arxiv.org/abs/2605.12233))

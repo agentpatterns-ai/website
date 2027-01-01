@@ -15,6 +15,8 @@ maturity: adopted
 
 > A Five-Pass Blunder Hunt runs one critique prompt repeatedly over a plan; each pass normalizes its own findings, so later passes reach deeper structural flaws.
 
+Canonical web edition: https://agentpatterns.ai/verification/five-pass-blunder-hunt/ · CC BY 4.0
+
 ## The problem
 
 A single review pass catches surface issues and stops. The model that wrote the content is also the reviewer, so it shares the [same blind spots](chain-of-verification-coding-agents.md): it finds a satisfying number of issues, declares the document fine, and moves on.

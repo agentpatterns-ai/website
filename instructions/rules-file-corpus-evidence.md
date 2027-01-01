@@ -17,6 +17,8 @@ maturity: emerging
 
 > Corpora of public `.cursorrules` files record what developers wrote and when, and carry no measure of whether any of it worked.
 
+Canonical web edition: https://agentpatterns.ai/instructions/rules-file-corpus-evidence/ · CC BY 4.0
+
 Two published corpora describe what project rules files contain. Both answer the question "what did developers write", and neither answers "did it help". Use them for two narrow purposes: auditing your own file against a measured baseline, and refusing the inference that a theme is rare because teams found it unnecessary.
 
 ## What the corpus measures
@@ -65,6 +67,7 @@ Applying the method means asking, of any corpus claim, where the files came from
 
 - [Guardrails Beat Guidance: Rule Design for Coding Agents](guardrails-beat-guidance-coding-agents.md) — the outcome measurement this corpus lacks, and why positive directives underperform
 - [Empirical Baseline: How Developers Configure Agentic AI Coding Tools](empirical-baseline-agentic-config.md) — which configuration mechanisms teams adopt, measured across 2,923 repositories
+- [Counted-Figure Baseline](counted-census-figures-as-baseline.md) — which figures from an instruction file census to use for comparison
 - [Stale AI Configuration Artifacts (Context Rot)](../patterns/anti-patterns/stale-ai-configuration-artifacts.md) — what happens to these files after the 67.3% stop being edited
 - [Project Instruction File Ecosystem](instruction-file-ecosystem.md) — how `.cursorrules`, CLAUDE.md, and AGENTS.md relate
 - [Encoding Values in AGENTS.md: Why Prose Without Verification Fails](encoding-values-in-agents-md.md) — the same gap for ethics and accessibility content, with the pairing rule

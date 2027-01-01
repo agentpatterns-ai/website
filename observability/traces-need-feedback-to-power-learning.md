@@ -19,6 +19,8 @@ maturity: established
 
 > A trace records behavior. Attach feedback with its source and explanation to make that behavior useful for evaluation and learning.
 
+Canonical web edition: https://agentpatterns.ai/observability/traces-need-feedback-to-power-learning/ · CC BY 4.0
+
 ## Connect behavior to a verdict
 
 Harrison Chase describes feedback as the missing input between observing an agent and improving its model, harness, or context. His platform contract has three parts: store traces, attach feedback to the relevant run or thread, and generate feedback through evaluators, rules, or review ([LangChain, May 5](https://www.langchain.com/blog/agent-observability-needs-feedback-to-power-learning)).

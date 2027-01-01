@@ -17,6 +17,8 @@ maturity: adopted
 
 > Credential-free subprocesses start each agent tool without the harness's tokens, so a helper or hook under it cannot find them in its own environment.
 
+Canonical web edition: https://agentpatterns.ai/security/credential-free-agent-subprocesses/ · CC BY 4.0
+
 A credential-free subprocess is a child process started with the harness's tokens and API keys removed from its environment. It protects you only under three conditions. The child must not need the token. The code you fear must read its own environment rather than the parent's. And the secret must be one the filter recognizes. Outside those conditions, it breaks tools or does nothing.
 
 ## What Claude Code strips by default

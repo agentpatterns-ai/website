@@ -15,6 +15,8 @@ maturity: adopted
 
 > Positive directives — what to do — outperform negative instructions — what not to do — in agent compliance, especially as instruction count grows.
 
+Canonical web edition: https://agentpatterns.ai/instructions/instruction-polarity/ · CC BY 4.0
+
 Learn it hands-on with the [Say What To Do guided lesson](https://learn.agentpatterns.ai/prompt-engineering/say-what-to-do/), which includes quizzes.
 
 !!! info "Also known as"

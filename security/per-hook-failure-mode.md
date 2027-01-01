@@ -19,6 +19,8 @@ maturity: emerging
 
 > A gate that breaks renders no verdict, so decide each hook's failure mode rather than inheriting the harness default.
 
+Canonical web edition: https://agentpatterns.ai/security/per-hook-failure-mode/ · CC BY 4.0
+
 A hook allows, denies, or renders no verdict at all because the script is missing, an import throws, the endpoint is unreachable, or the process runs past its timeout. Command, HTTP, and `mcp_tool` hook failures in Claude Code usually let the action through. Cursor also defaults to fail-open for crashes and timeouts. Copilot CLI's answer depends on how the hook is wired. Claude Code states its default in one line: "On most events, when a hook fails or times out, Claude Code still carries out the action" ([Claude Code hooks](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). Leaving the default in place is a decision.
 
 ## When a hook earns fail-closed

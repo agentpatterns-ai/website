@@ -18,6 +18,8 @@ maturity: established
 
 > Agent-first software design architects systems where AI agents are primary consumers — machine-readable APIs and structured outputs replace visual UIs as the default interaction surface.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-first-software-design/ · CC BY 4.0
+
 ## The agent-first inversion
 
 Traditional software design optimizes for human comprehension: dashboards, forms, and visual hierarchies. Agent-first design inverts this. The main consumer is a program that reads structured data, calls APIs, and acts on machine-readable state exposed through interfaces like MCP. Human interfaces become a layer on top, not the foundation.

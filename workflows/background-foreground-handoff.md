@@ -21,6 +21,8 @@ maturity: adopted
 
 > Enable humans to take over from background agents at the ~90% completion mark — using distilled context summaries and durable artifacts — rather than cold-starting from raw output or waiting for full automation to reach 100%.
 
+Canonical web edition: https://agentpatterns.ai/workflows/background-foreground-handoff/ · CC BY 4.0
+
 Learn it hands-on: [Handoffs](https://learn.agentpatterns.ai/workflows/handoffs/) — guided lesson with quizzes.
 
 ## The problem

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Turn every accepted review comment into a persistent rule the agent loads and self-checks, so it stops repeating the same class of mistake.
 
+Canonical web edition: https://agentpatterns.ai/workflows/accumulated-behavioral-rules/ · CC BY 4.0
+
 This workflow converts each accepted code-review comment into a declarative behavioral rule in a version-controlled instruction file, has the agent load that file as context every session, and runs a self-review checklist derived from the rules before the agent submits ([Aggarwal and Farhady Ghalaty, arXiv 2607.13091](https://arxiv.org/abs/2607.13091)). The result is a ratchet: each error class the loop captures is one the agent can detect itself next time, with no change to model weights. It pays off only under specific conditions, so start there.
 
 ## Why agents repeat the same mistakes

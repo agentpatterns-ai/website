@@ -18,6 +18,8 @@ maturity: established
 
 > OpenAI advises a fresh baseline for GPT-5.5 model migration, while Anthropic's Claude 5.6 guides start from existing prompts; test either way.
 
+Canonical web edition: https://agentpatterns.ai/instructions/prompt-rewrite-on-cross-generation-migration/ · CC BY 4.0
+
 ## When to rewrite prompts
 
 OpenAI's GPT-5.5 guide makes this an explicit recommendation for moving to GPT-5.5 from `gpt-5.2` or `gpt-5.4`. The guide states it verbatim:

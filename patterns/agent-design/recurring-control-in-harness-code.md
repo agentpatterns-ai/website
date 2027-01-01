@@ -20,6 +20,8 @@ maturity: emerging
 
 > Put an agent's repeated control into harness code and keep model calls for task-specific judgment, where the family repeats often enough to pay.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/recurring-control-in-harness-code/ · CC BY 4.0
+
 An agent serving one task family rebuilds the same control on every run: refine the query, filter the observation, check progress, recover from the error, stop. A harness that hands those decisions back to the model pays for each one twice, because "every decision incurs another inference call, grows context, and adds prompts, observations, and outputs to a growing execution history" ([Li et al., arXiv:2609.26760v1](https://arxiv.org/abs/2609.26760v1)). Written as code, the same decision is a function call. Across two benchmarks and three deployment models, a harness grown this way "reduces LLM calls by 76.0–91.8% and online cost by 74.4–98.6% across the six settings" against a tool-calling agent ([arXiv:2609.26760v1](https://arxiv.org/abs/2609.26760v1)).
 
 ## When this applies

@@ -21,6 +21,8 @@ maturity: emerging
 
 > Decoupled Search Grounding lifts retrieval out of the reasoning model and into an MCP-compatible gateway so provider, caching, and evidence rendering become independent controls.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/decoupled-search-grounding/ · CC BY 4.0
+
 ## When this pattern pays off
 
 Decoupled Search Grounding (DSG) is a workload-conditional pattern, not a universal default. It pays off when three conditions hold together:

@@ -20,6 +20,8 @@ status: current
 
 > Developers confirm correct LLM-generated assertions well but catch incorrect ones near chance with equal confidence; sign-off is a weak gate.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/generated-assertion-signoff/ · CC BY 4.0
+
 ## The anti-pattern
 
 An agent augments code with generated assertions or postconditions, often with a natural-language comment explaining each one. A developer reads them, they look right, and the reviewer signs off. The team now treats that sign-off as verification that the checks are correct. It is not. Human review of generated assertions catches correct ones far better than it catches wrong ones, and reviewers cannot tell the two situations apart from their own confidence.

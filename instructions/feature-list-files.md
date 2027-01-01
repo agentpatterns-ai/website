@@ -18,6 +18,8 @@ maturity: emerging
 
 > Maintain a JSON feature list with per-feature status and acceptance criteria; agents work it sequentially and cannot mark a feature passing until its criteria pass.
 
+Canonical web edition: https://agentpatterns.ai/instructions/feature-list-files/ · CC BY 4.0
+
 ## The problem with agent self-report
 
 Agents left to self-report progress are optimistic. [Anthropic's harness post](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) documents a specific failure mode: "after some features had already been built, a later agent instance would look around, see that progress had been made, and declare the job done." Without an external contract, an agent marks a feature complete on whether the implementation looks plausible, not whether it passes acceptance criteria. Partially implemented work gets labeled done, and the error compounds across sessions.

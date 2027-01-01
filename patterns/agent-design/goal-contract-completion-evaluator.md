@@ -14,6 +14,8 @@ maturity: adopted
 
 > A goal contract is a user-declared completion condition that a separate evaluator model checks after every turn — completion authority lives outside the doing agent.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/goal-contract-completion-evaluator/ · CC BY 4.0
+
 A goal contract is a user-authored "done-when" condition the harness checks after every turn with a different model than the one writing code; the agent keeps running until it holds. Two harnesses ship it under the name `/goal`: Claude Code from v2.1.139 and Cursor since August 2026 ([Cursor changelog](https://cursor.com/changelog/08-19-26)). In Claude Code, after each turn a small fast model — Haiku by default — reads the conversation and returns yes-or-no plus a one-line reason. A "no" feeds back as next-turn guidance; a "yes" clears the goal ([Claude Code docs: Keep Claude working toward a goal](https://code.claude.com/docs/en/goal)).
 
 ## When this pattern applies

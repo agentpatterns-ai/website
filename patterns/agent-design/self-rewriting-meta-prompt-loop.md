@@ -17,6 +17,8 @@ maturity: adopted
 
 > An agent evaluates its own outputs, drafts a targeted edit to its system prompt, validates the change against a quality gate, and persists the revision — tightening its own instructions without human edits between runs.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/self-rewriting-meta-prompt-loop/ · CC BY 4.0
+
 ## The mechanism
 
 The loop has four steps that repeat across task runs:

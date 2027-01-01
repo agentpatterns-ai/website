@@ -16,6 +16,8 @@ maturity: established
 
 > AGENTS.md is an open standard for a project-level instruction file that gives AI coding agents the context they need to work effectively in a codebase.
 
+Canonical web edition: https://agentpatterns.ai/standards/agents-md/ · CC BY 4.0
+
 ## What AGENTS.md is
 
 [AGENTS.md](https://agents.md) is a markdown file at the root of a repository that gives AI coding agents project-specific guidance. It works as a README for agents: it explains the project, its conventions, its constraints, and how to navigate the codebase.

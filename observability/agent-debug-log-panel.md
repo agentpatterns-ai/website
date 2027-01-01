@@ -18,6 +18,8 @@ maturity: established
 
 > A persistent, chronological event-log surface separate from the user-facing transcript — operators replay and debug past agent sessions from the same events the agent saw.
 
+Canonical web edition: https://agentpatterns.ai/observability/agent-debug-log-panel/ · CC BY 4.0
+
 ## Transcript versus debug log
 
 The chat transcript and the debugging artifact have conflicting requirements. A transcript is rendered for readability: it truncates long tool outputs, hides system prompts, and omits customization-load and skill-discovery messages. Debugging needs the opposite: every event, in order, filterable by type, with full payloads.

@@ -18,6 +18,8 @@ maturity: adopted
 
 > `MessageDisplay` fires on every outbound assistant message and lets a hook transform or hide the text before display.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/messagedisplay-hook-assistant-text-transform/ · CC BY 4.0
+
 ## What changed
 
 Claude Code v2.1.152 ([2026-05-27](https://code.claude.com/docs/en/changelog)) added the `MessageDisplay` hook event. The changelog entry verbatim:

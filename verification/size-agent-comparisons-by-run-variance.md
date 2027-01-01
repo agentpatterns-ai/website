@@ -18,6 +18,8 @@ maturity: emerging
 
 > Measure how much one agent-model pairing varies between its own runs, then size the comparison on that spread before you rank pairings.
 
+Canonical web edition: https://agentpatterns.ai/verification/size-agent-comparisons-by-run-variance/ · CC BY 4.0
+
 This technique applies when you compare agents or models on your own multi-step task with a continuous score, and the gap that would change your decision is near or below one run-to-run standard deviation (SD). Under those conditions a handful of runs cannot separate the candidates. For larger gaps a few runs are enough, and for near-deterministic single-turn tasks the technique does not apply (see [When this backfires](#when-this-backfires)).
 
 ## The evidence

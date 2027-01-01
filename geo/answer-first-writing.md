@@ -18,6 +18,8 @@ maturity: established
 
 > Answer-first writing places a direct 1–2 sentence response under every heading before elaborating, so RAG systems embed a tight, query-relevant signal at the start of each chunk rather than a diluted average of preamble and answer.
 
+Canonical web edition: https://agentpatterns.ai/geo/answer-first-writing/ · CC BY 4.0
+
 Learn it hands-on: [Answer-First, Atomic Pages](https://learn.agentpatterns.ai/geo/answer-first-atomic-pages/) — guided lesson with quizzes.
 
 ## Why the section opening controls retrieval

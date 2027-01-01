@@ -19,6 +19,8 @@ maturity: emerging
 
 > Synthesize training trajectories from tool schemas, fine-tune small models to match frontier performance on domain tasks, and re-train as schemas change.
 
+Canonical web edition: https://agentpatterns.ai/workflows/closed-loop-agent-training/ · CC BY 4.0
+
 ## The problem
 
 Enterprise teams deploying AI agents face a trilemma: frontier models (GPT-4o, Claude) deliver capability but leak data to third parties and cost 8 to 10 times more at inference time ([Agarwal et al., 2026](https://arxiv.org/abs/2603.21630)); small open models preserve sovereignty but lack tool-use competence; and bridging the gap with fine-tuning requires training data that nobody has time to curate manually.
@@ -195,4 +197,5 @@ After validation against a sandboxed HR API, both the trajectory and its task de
 - [MCP Client-Server Architecture](../tool-engineering/mcp-client-server-architecture.md) -- how MCP exposes tools that this pattern uses as training signal
 - [Token-Efficient Tool Design](../token-engineering/token-efficient-tool-design.md) -- designing tool interfaces that minimize token waste, relevant to schema quality for synthesis
 - [Tool Description Quality](../tool-engineering/tool-description-quality.md) -- better descriptions produce better synthetic training data
+- [Fine-Tuning an Open Model on Your Agent's Production Traces](fine-tune-open-model-on-agent-traces.md) -- how to build a training set and a held-out benchmark from production runs
 - [Compound Engineering](compound-engineering.md) -- a related learning loop, but operating at the prompt/instruction level rather than model weights

@@ -16,6 +16,8 @@ maturity: established
 
 > The study that documented AI-driven skill atrophy found the inverse too: *how* developers interacted with AI, not whether they used it, decided the outcome.
 
+Canonical web edition: https://agentpatterns.ai/human/deliberate-ai-learning/ · CC BY 4.0
+
 ## The mechanism: adaptive scaffolding
 
 Vygotsky's Zone of Proximal Development (ZPD) defines the gap between what a learner can do unaided and what they can do with support. AI assistants can act as adaptive scaffolding. They give targeted help at the edge of current ability, then [fade support as competence builds](agentic-education-persona-progression.md).

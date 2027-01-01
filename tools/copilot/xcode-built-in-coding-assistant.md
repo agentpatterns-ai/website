@@ -13,6 +13,8 @@ status: current
 
 > Copilot runs in Xcode's built-in coding assistant through a public preview, alongside the existing separate Copilot extension option.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/xcode-built-in-coding-assistant/ · CC BY 4.0
+
 GitHub Copilot's built-in Xcode integration is a public preview starting with Xcode 27.3 beta. It supports all Copilot plans. The existing GitHub Copilot for Xcode extension remains a separate integration ([GitHub announcement](https://github.blog/changelog/2026-11-04-github-copilot-is-now-available-in-xcodes-coding-assistant/)).
 
 ## Setup and sign-in

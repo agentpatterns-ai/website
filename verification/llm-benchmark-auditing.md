@@ -19,6 +19,8 @@ maturity: emerging
 
 > Have a frontier LLM audit the benchmark's specs, fixtures, and grading scripts before you trust its scores.
 
+Canonical web edition: https://agentpatterns.ai/verification/llm-benchmark-auditing/ · CC BY 4.0
+
 ## Why benchmarks need auditing
 
 Many "agent failures" are benchmark failures: broken specifications, implicit assumptions, and rigid evaluation scripts that penalize valid alternative approaches. BenchGuard frames this directly: agent benchmarks are software artifacts, and like any software they ship with bugs that distort the numbers built on top of them. [Source: [BenchGuard (arxiv 2604.24955)](https://arxiv.org/abs/2604.24955)]

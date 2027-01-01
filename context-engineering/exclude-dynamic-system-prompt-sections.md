@@ -14,6 +14,8 @@ maturity: established
 
 > Strip per-machine context from the Claude Code system prompt so SDK fleets and CI runners share one cached prefix across users and machines.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/exclude-dynamic-system-prompt-sections/ · CC BY 4.0
+
 Related lesson: [The Immutable Prefix](https://learn.agentpatterns.ai/context-engineering/caching-static-first/) covers this concept in a hands-on lesson with quizzes.
 
 The Claude Code `claude_code` preset embeds per-session context — working directory, git-repo flag, platform, active shell, OS version, and auto-memory paths — directly in the system prompt ahead of your `append` text. That makes the byte sequence different on every machine and directory, and Anthropic's prompt cache requires a 100% identical prefix to hit ([Anthropic prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)). Setting `excludeDynamicSections: true` (TypeScript) or `"exclude_dynamic_sections": True` (Python) moves the dynamic block into the first user message, leaving only the static preset and your `append` text in the system prompt so "identical configurations share a cache entry across users and machines" ([Anthropic SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#improve-prompt-caching-across-users-and-machines)).
@@ -35,50 +37,50 @@ The CLI documentation gives a concise rule: "Use with `-p` for scripted, multi-u
 
 The option lives on the preset object form and is silently ignored when `systemPrompt` is a custom string ([Anthropic SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#improve-prompt-caching-across-users-and-machines)).
 
-=== "TypeScript SDK"
+### TypeScript SDK
 
-    ```typescript
-    import { query } from "@anthropic-ai/claude-agent-sdk";
+```typescript
+import { query } from "@anthropic-ai/claude-agent-sdk";
 
-    for await (const message of query({
-      prompt: "Triage the open issues in this repo",
-      options: {
-        systemPrompt: {
-          type: "preset",
-          preset: "claude_code",
-          append: "Label issues by component and severity.",
-          excludeDynamicSections: true
-        }
-      }
-    })) {
-      // ...
+for await (const message of query({
+  prompt: "Triage the open issues in this repo",
+  options: {
+    systemPrompt: {
+      type: "preset",
+      preset: "claude_code",
+      append: "Label issues by component and severity.",
+      excludeDynamicSections: true
     }
-    ```
+  }
+})) {
+  // ...
+}
+```
 
-=== "Python SDK"
+### Python SDK
 
-    ```python
-    from claude_agent_sdk import query, ClaudeAgentOptions
+```python
+from claude_agent_sdk import query, ClaudeAgentOptions
 
-    async for message in query(
-        prompt="Triage the open issues in this repo",
-        options=ClaudeAgentOptions(
-            system_prompt={
-                "type": "preset",
-                "preset": "claude_code",
-                "append": "Label issues by component and severity.",
-                "exclude_dynamic_sections": True,
-            },
-        ),
-    ):
-        ...
-    ```
+async for message in query(
+    prompt="Triage the open issues in this repo",
+    options=ClaudeAgentOptions(
+        system_prompt={
+            "type": "preset",
+            "preset": "claude_code",
+            "append": "Label issues by component and severity.",
+            "exclude_dynamic_sections": True,
+        },
+    ),
+):
+    ...
+```
 
-=== "CLI"
+### CLI
 
-    ```bash
-    claude -p --exclude-dynamic-system-prompt-sections "triage open issues"
-    ```
+```bash
+claude -p --exclude-dynamic-system-prompt-sections "triage open issues"
+```
 
 Version floor: `@anthropic-ai/claude-agent-sdk` v0.2.98+ (TypeScript) or `claude-agent-sdk` v0.1.58+ (Python) ([Anthropic SDK docs](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#improve-prompt-caching-across-users-and-machines)).
 

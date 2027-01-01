@@ -20,6 +20,8 @@ maturity: emerging
 
 > A skill graph built from the retriever's own embedding neighbors can relabel what retrieval found, never extend its reach.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/skill-graph-topology-bound/ · CC BY 4.0
+
 Before you build a typed knowledge graph over a skill library, check where its candidate edges come from. When a model generates edges by inspecting each skill's top-K embedding neighbors, the graph inherits that embedding's topology. The model can name the relation between two skills, but it never sees a pair the retriever failed to surface. Kolluru and Sportsman name this the pre-filter topology bound and measure it over a 690-skill library ([arXiv:2608.06196v1](https://arxiv.org/abs/2608.06196v1)).
 
 ## The two conditions that decide it

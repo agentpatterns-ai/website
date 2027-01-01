@@ -16,6 +16,8 @@ maturity: established
 
 > Reviewer engagement, not iteration count, is the strongest correlate of whether an agent-authored PR merges; force pushes correlate with lower merge odds.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-authored-pr-integration/ · CC BY 4.0
+
 ## The finding
 
 [arXiv:2602.19441](https://arxiv.org/abs/2602.19441v1) — "When AI Teammates Meet Code Review: Collaboration Signals Shaping the Integration of Agent-Authored Pull Requests" (Nachuma & Zibran, MSR 2026) — analyzes 33,596 agent-authored PRs across 2,807 repositories with logistic regression. It covers 5 agents: Claude Code, OpenAI Codex, Devin, GitHub Copilot, and Cursor. The overall merge rate is 71.5% (95% CI: [0.710, 0.720]). Merge rates vary by agent from 43.0% (Copilot) to 82.6% (OpenAI Codex), with Devin at 53.8%.

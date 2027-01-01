@@ -18,6 +18,8 @@ maturity: established
 
 > Assemble system prompts at runtime from modular, priority-ordered sections, toggled by mode and provider, with cacheable content kept separate from dynamic content.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/dynamic-system-prompt-composition/ · CC BY 4.0
+
 Learn it hands-on: [Assembling the Prompt](https://learn.agentpatterns.ai/context-engineering/assembling-the-prompt/), a guided lesson with quizzes.
 
 ## Why static prompts break down
@@ -147,6 +149,7 @@ When the task set is narrow and well-defined, a single authored system prompt is
 ## Related
 
 - [System Prompt Altitude](../instructions/system-prompt-altitude.md)
+- [Agentic Context Description Language (ACDL)](../standards/acdl-context-description-language.md)
 - [Prompt Layering: How Instructions Stack and Override](prompt-layering.md)
 - [Layered Instruction Scopes](../instructions/layered-instruction-scopes.md)
 - [Prompt Caching as Architectural Discipline](prompt-caching-architectural-discipline.md)

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Separate the agent layer that decides from the layer that acts — typed tool interfaces enforce the boundary and make each independently testable.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/cognitive-reasoning-execution-separation/ · CC BY 4.0
+
 ## The split
 
 Production LLM agents mix two concerns that should be separate. This is the same cut as [separation of knowledge and execution](separation-of-knowledge-and-execution.md):

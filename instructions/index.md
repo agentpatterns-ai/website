@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > Patterns for writing, structuring, and governing the instruction files and system prompts that shape agent behavior.
 
+Canonical web edition: https://agentpatterns.ai/instructions/ · CC BY 4.0
+
 ## Instruction Files
 
 Every major AI coding tool ships a project-level instruction file. These pages cover the conventions, ecosystems, and design patterns for authoring them.

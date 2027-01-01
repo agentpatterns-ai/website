@@ -10,6 +10,8 @@ noindex: true
 
 > Natural-language search over the full Agent Patterns corpus — ask a question, get an answer grounded in the site's pages, with links to the sources it drew from.
 
+Canonical web edition: https://agentpatterns.ai/search/ · CC BY 4.0
+
 <!-- Cloudflare AI Search UI snippet (#9917). Version-pinned deliberately —
      the component is early (v0.x); bump the asset path on purpose, not by
      floating on latest. -->

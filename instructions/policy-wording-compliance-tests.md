@@ -15,6 +15,8 @@ maturity: emerging
 
 > Policy wording tests compare compliance on the same tasks, so teams can evaluate instruction phrasing without assuming one style works across agents.
 
+Canonical web edition: https://agentpatterns.ai/instructions/policy-wording-compliance-tests/ · CC BY 4.0
+
 Policy wording is an experimental input when testing an agent instruction file. A study appended four versions of one marker-comment rule to repository context files. It held placement and surrounding text fixed ([Tsuchida et al., v1](https://arxiv.org/abs/2611.04367v1)).
 
 ## What the experiment establishes

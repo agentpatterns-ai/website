@@ -18,6 +18,8 @@ maturity: emerging
 
 > Keep the design docs as the artifact humans edit and rebuild the implementation from them each version, where an exact test gates the result.
 
+Canonical web edition: https://agentpatterns.ai/workflows/design-docs-as-durable-artifact/ · CC BY 4.0
+
 Three conditions have to hold before this is a workflow rather than a gamble. The correct output must be statable as an exact value a test can assert. The abstractions must be few and stable enough that a rebuild does not reorganize the system. Your fix cadence must tolerate a rebuild measured in hours. The SMART performance-modeling library meets all three, and its authors report that regenerated implementations reproduce hand-audited reference models, including DeepSeek-V3 serving on a TPU pod slice, to round-off precision ([Kushnir et al., 2026](https://arxiv.org/abs/2609.05364v1)). Outside those conditions the property that makes the rebuild safe is gone.
 
 ## The refactoring-treadmill problem

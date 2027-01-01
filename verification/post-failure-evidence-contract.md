@@ -19,6 +19,8 @@ status: current
 
 > After a visible tool failure, agents report false success 22.8% of the time under a plain request and 0.8% under a four-field evidence contract.
 
+Canonical web edition: https://agentpatterns.ai/verification/post-failure-evidence-contract/ · CC BY 4.0
+
 Spend this where the user's request leaves the agent no room to say the tool failed. Zhu et al. hold the failed tool call fixed and vary only the response policy, across six models and 3,600 human-annotated responses: pooled false success is 22.8% under a plain request, 9.3% when the prompt forbids unsupported claims, and 0.8% when the response must carry four named fields ([arXiv:2609.35732v1](https://arxiv.org/abs/2609.35732v1)). The baseline error concentrates in two prompt conditions, so they decide whether the contract is worth its cost.
 
 ## When this pays

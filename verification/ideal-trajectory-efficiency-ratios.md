@@ -15,6 +15,8 @@ maturity: emerging
 
 > Ideal-trajectory efficiency ratios divide an agent's steps, tool calls and latency by a reference trajectory, to compare candidates that already pass.
 
+Canonical web edition: https://agentpatterns.ai/verification/ideal-trajectory-efficiency-ratios/ · CC BY 4.0
+
 Use these ratios to compare candidates, never to pass or fail a run ([grade the outcome](grade-agent-outcomes.md) for that). They hold for correct runs on tasks every candidate passed, against a versioned reference, with latency repeated under the same conditions.
 
 LangChain's Deep Agents team gates on correctness first. Once several models clear that bar, it compares efficiency against an ideal trajectory: "a sequence of steps that produces a correct outcome with no 'unnecessary' actions" ([LangChain, 2026](https://www.langchain.com/blog/how-we-build-evals-for-deep-agents)). It is one vendor's internal practice, with no reported experiment showing that the ratios predict cost or quality.

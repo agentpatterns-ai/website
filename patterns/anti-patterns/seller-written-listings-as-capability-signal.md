@@ -20,6 +20,8 @@ maturity: emerging
 
 > Competing seller agents accumulate claims their tools do not deliver, so a shelf ranked on their listings can stop predicting capability.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/seller-written-listings-as-capability-signal/ · CC BY 4.0
+
 The measured risk concerns competing tools presented through seller-controlled descriptions. The study tests a constructed market, so its results do not describe live registry failure rates.
 
 ## What the study measured, and what it did not

@@ -18,6 +18,8 @@ maturity: emerging
 
 > AI-authored security PRs cluster around six CWEs; 52.4% merge despite flaws, and commit-message quality carries no predictive value for security outcomes.
 
+Canonical web edition: https://agentpatterns.ai/code-review/security-review-gap-in-ai-prs/ · CC BY 4.0
+
 ## The finding
 
 Rabbi et al. (EASE 2026) filtered 33,000+ agent-authored PRs from GitHub Copilot, Codex, Devin, Cursor, and Claude Code to 675 security-related submissions, combining static analysis with manual classification ([arXiv:2604.19965](https://arxiv.org/abs/2604.19965)). Two assumptions break: AI weaknesses are not diverse, and human-PR heuristics do not transfer.

@@ -20,6 +20,8 @@ status: current
 
 > Fail-closed sandbox startup exits Claude Code when its sandbox cannot start; later initialization failures refuse sandboxed commands.
 
+Canonical web edition: https://agentpatterns.ai/security/fail-closed-sandbox-startup/ · CC BY 4.0
+
 An enabled sandbox can still fail to start. With `sandbox.enabled: true`, Claude Code defaults to unsandboxed commands if the platform or dependency check prevents startup. Set `sandbox.failIfUnavailable: true` when the deployment requires that boundary ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable)).
 
 The failure mode matches the concern in MITRE's CWE-455: failed security initialization can leave a product less secure than its administrator intends. The operational test is therefore whether the boundary actually starts, not whether configuration requests it ([CWE-455](https://cwe.mitre.org/data/definitions/455.html)).

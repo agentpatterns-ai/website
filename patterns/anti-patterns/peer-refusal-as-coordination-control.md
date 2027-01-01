@@ -21,6 +21,8 @@ status: current
 
 > A peer session's refusal arrives as text and removes no capability, so the session that declines it can still act.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/peer-refusal-as-coordination-control/ · CC BY 4.0
+
 Two agent sessions running as peers cannot bind each other. One can ask, the other can say no, and the asking session still holds the filesystem, the credentials, and the git commands it held a second earlier. Treating that exchange as a control is the anti-pattern. The negotiation looks like coordination and enforces nothing.
 
 The gap stays harmless until the sessions share a mutable resource and both hold write capability over it. Fan-out across disjoint files needs no tiebreaker, because there is nothing to overrule. It opens the moment two sessions can reach the same branch, worktree, or file, and an unattended run is why nobody notices which one won.

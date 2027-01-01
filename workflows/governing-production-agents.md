@@ -19,6 +19,8 @@ maturity: emerging
 
 > Govern production agents on three axes at once — cost, control, and compliance — as one enforced system, not per-incident fixes.
 
+Canonical web edition: https://agentpatterns.ai/workflows/governing-production-agents/ · CC BY 4.0
+
 Production agent governance designs cost, control, and compliance rules as one enforced system that applies to every model, tool, and agent call, rather than adding controls one incident at a time. The framework comes from LangChain's model for running agents in production, which organizes the problem on those three axes ([LangChain: Building Governed Agents](https://www.langchain.com/blog/building-governed-agents-a-framework-for-cost-control-and-compliance)).
 
 This is a way to think about governance, not a product setting. It differs from vendor policy toggles such as [agent governance policies](agent-governance-policies.md), which configure one tool's controls. The three axes describe what any production agent deployment must cover, whatever tools enforce it.

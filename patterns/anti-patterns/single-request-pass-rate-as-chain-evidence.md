@@ -18,6 +18,8 @@ maturity: emerging
 
 > On average, ten coding agents completed 95% of requests one at a time and 51% chained, because later requests built on mistakes nobody checked.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/single-request-pass-rate-as-chain-evidence/ · CC BY 4.0
+
 The anti-pattern is reading a per-request pass rate as evidence that an agent can run a chain of dependent requests unattended. It applies when no external check sits between one request and the next. Cuadron and Gupta built 280 chains of 20 consecutive requests from 140 Python repositories and ran ten agents on them ([Cuadron and Gupta, 2026](https://arxiv.org/abs/2611.02207v1)). They report that "On average, they complete 95% of requests taken one at a time, but when requests are chained together, they complete 51%."
 
 Inside the chains, the same agents complete 66–84% of individual requests at the step they are issued. Only 39% of chains finish with no request missed and no earlier test broken ([Cuadron and Gupta, 2026](https://arxiv.org/abs/2611.02207v1)).

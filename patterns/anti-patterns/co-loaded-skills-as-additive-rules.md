@@ -20,6 +20,8 @@ maturity: emerging
 
 > With two same-job skills in context, 45 to 78% of outputs follow one skill's exclusive rules and drop the other's entirely.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/co-loaded-skills-as-additive-rules/ · CC BY 4.0
+
 Skill takeover is the loss of a co-loaded skill's exclusive rules when a second skill for the same job sits beside it in the same context. On a benchmark of 16 same-job skill pairs, a skill's six rules were followed 93 to 99% of the time alone and 61 to 62% with a same-job skill loaded next to it ([arXiv:2610.25064v1](https://arxiv.org/abs/2610.25064v1)). The readers were five open models (Qwen3-4B, Qwen2.5-7B, Mistral-7B, Llama-3.1-8B and Phi-4-mini) and two stronger models called through an API, Qwen3-235B and GPT-4.1. Most of what is lost conflicts with nothing in the other skill ([arXiv:2610.25064v1](https://arxiv.org/abs/2610.25064v1)).
 
 The loss is close to all or nothing. "The outputs are rarely blends: in 45 to 78% of outputs, one skill's exclusive rules are all followed and the other skill's are all dropped" ([arXiv:2610.25064v1](https://arxiv.org/abs/2610.25064v1)). One side of a genuine contradiction has to lose, and that explains little of it: on the five rules per skill that can always hold together, the drop was still 28 to 35 points.

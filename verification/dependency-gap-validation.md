@@ -14,6 +14,8 @@ maturity: adopted
 
 > AI coding agents declare a fraction of the dependencies their code actually needs at runtime — validate in clean environments before trusting the manifest.
 
+Canonical web edition: https://agentpatterns.ai/verification/dependency-gap-validation/ · CC BY 4.0
+
 ## The problem
 
 When an LLM generates a project, it writes a dependency file — `requirements.txt`, `package.json`, `pom.xml`. That file is incomplete. An [empirical study of 300 projects](https://arxiv.org/abs/2512.22387v3) across Claude Code, OpenAI Codex, and Gemini found a 13.5x average expansion from declared dependencies to actual runtime dependencies. A Python project declaring 3 packages (scikit-learn, pandas, matplotlib) needed 52 at runtime.

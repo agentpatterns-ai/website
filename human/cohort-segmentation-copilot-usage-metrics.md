@@ -18,6 +18,8 @@ status: current
 
 > The Copilot Usage Metrics API now sorts each engaged user into one of four AI-adoption phases, recovering the segmented shape aggregate utilization hides.
 
+Canonical web edition: https://agentpatterns.ai/human/cohort-segmentation-copilot-usage-metrics/ · CC BY 4.0
+
 On 29 May 2026 the Copilot Usage Metrics API gained `ai_adoption_phase` (user-level) and `totals_by_ai_adoption_phase` (enterprise/org-level), keyed to a four-phase classification over a rolling 28-day window ([GitHub Changelog, 2026-05-29](https://github.blog/changelog/2026-05-29-copilot-usage-metrics-api-adds-cohorts-for-ai-adoption)).
 
 ## The four phases

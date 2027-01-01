@@ -20,6 +20,8 @@ status: current
 
 > Compaction summarizes a safety rule at the same rate as a chat log; pin the rules out of reach before setting per-type fidelity.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/per-type-retention-under-compaction/ · CC BY 4.0
+
 Check the cheap fix first. Most agents carry a handful of standing rules, and the answer there is to keep them out of the summarizer's reach rather than classify anything. Per-type retention earns its cost once the rules outgrow what you can pin.
 
 ## Measure the decay before you fix it

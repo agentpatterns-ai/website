@@ -14,6 +14,8 @@ maturity: emerging
 
 > A merged flaky-test fix is confirmed once enough later runs, sized from the old failure rate, pass and the original error stays away.
 
+Canonical web edition: https://agentpatterns.ai/verification/confirm-flaky-test-fix-later-runs/ · CC BY 4.0
+
 Flaky-test fix confirmation decides from later CI runs whether a merged fix stopped an intermittent error. One pass is not enough. In the 30 days to 11 October 2026, the end-to-end suite at the company Eon had 487 tests that ran at least 200 times and both passed and failed. Half of them failed at most twice, so they passed at least 99% of their runs ([Atlow et al., 2026](https://arxiv.org/abs/2612.14604v1)). The rule below comes from that preprint, whose authors are at Eon and built and run the repair system they evaluate.
 
 ## When this applies

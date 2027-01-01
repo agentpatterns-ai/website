@@ -13,6 +13,8 @@ maturity: adopted
 
 > Constrain agent output with templates and schemas to reduce the degrees of freedom available for error.
 
+Canonical web edition: https://agentpatterns.ai/verification/structured-output-constraints/ · CC BY 4.0
+
 Related lesson: [Guardrails Beat Guidance](https://learn.agentpatterns.ai/verification/guardrails-beat-guidance/) — this concept features in a hands-on lesson with quizzes.
 
 ## The problem with blank pages

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Across 32 models in seven families, no family closed the gap between code that passes functional tests and code that also passes security tests.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/model-upgrade-as-security-improvement/ · CC BY 4.0
+
 A model version change is a security-relevant event. Functionality and security are scored by separate oracles, so "a sample can be functionally plausible but insecure", and a security gain "narrows the gap only when it outpaces the gain in functional plausibility". Following 32 LLMs across seven families over three successive releases each, [de Moura et al. (2026)](https://arxiv.org/abs/2610.08240v1) report that "Every family also narrows the gap significantly by its newest stage for at least one number of attempts per task, but none closes it". At the newest release, with one attempt per task, that gap "ranges from 0.13 (GPT-5.6 Sol) to 0.28 (Gemini 3.1 Pro)".
 
 ## What the trajectory licenses, and what it does not

@@ -19,6 +19,8 @@ maturity: emerging
 
 > A critic given only the transcript rejected 60% of passing candidate states; one that could run commands in a fork rejected 22%.
 
+Canonical web edition: https://agentpatterns.ai/verification/completion-claim-probe/ · CC BY 4.0
+
 A completion-claim probe calls the critic at the moment the actor says it has finished, and hands it execute access to a throwaway fork of that state plus a fork of the initial environment. The critic lists the task's requirements, runs whatever programs it needs to check each one, then either submits the state or sends the actor "the failures, the rationale for why they failed, and how the critic checked", and the actor resumes from the state it claimed ([arXiv:2610.21088v1](https://arxiv.org/abs/2610.21088v1)).
 
 ## Four conditions before you build this

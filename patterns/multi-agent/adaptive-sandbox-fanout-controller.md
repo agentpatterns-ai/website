@@ -21,6 +21,8 @@ maturity: emerging
 
 > Adaptively size the fan-out: launch a small batch, read four quality signals, then scale up, stop early, refine, or decompose instead of fixing N.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/adaptive-sandbox-fanout-controller/ · CC BY 4.0
+
 ## The problem with static N
 
 Static best-of-N policies ("always run 10 sandboxes") break in two ways.

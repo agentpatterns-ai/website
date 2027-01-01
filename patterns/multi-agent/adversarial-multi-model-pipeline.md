@@ -18,6 +18,8 @@ maturity: adopted
 
 > A six-phase AI-orchestrated pipeline that assigns a fresh-context adversary model to attack builder output until convergence, combining spec-driven development, TDD, and formal verification.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/adversarial-multi-model-pipeline/ · CC BY 4.0
+
 ## Roles
 
 The pipeline splits two opposing roles across different model instances, ideally different providers:

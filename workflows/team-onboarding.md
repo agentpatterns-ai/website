@@ -15,6 +15,8 @@ maturity: adopted
 
 > Team onboarding for agent workflows aligns a team on shared infrastructure, trust calibration, and vocabulary before individual adoption diverges.
 
+Canonical web edition: https://agentpatterns.ai/workflows/team-onboarding/ · CC BY 4.0
+
 ## Why teams stall
 
 You can adopt agent workflows on your own through experimentation. Teams need coordination. Without [shared conventions](central-repo-shared-agent-standards.md), team members build incompatible habits: different prompt styles, conflicting agent configurations, and no agreement on when to trust output. Quality stays inconsistent and improvements never compound, because each person relearns the same lessons.

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Re-approve a tool when its updated input schema admits new values that can change the target, destination, identity, or execution mode of a call.
 
+Canonical web edition: https://agentpatterns.ai/security/schema-widening-tool-reapproval/ · CC BY 4.0
+
 Schema-widening re-approval is a client-side rule for tool updates, which the paper calls SchemaCaps. "A delegation should survive a schema change only if the change admits no new value on any authority-bearing coordinate visible in the schema" ([Ameur et al., 2026](https://arxiv.org/abs/2611.30750v1), §1). A coordinate is a declared argument, or the undeclared fields an object accepts. Unlabeled arguments count as authority-bearing, and an undecided check asks the user (§2, §4).
 
 ## Compatible updates can widen authority

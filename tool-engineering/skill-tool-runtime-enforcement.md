@@ -19,6 +19,8 @@ maturity: established
 
 > Use the Skill tool to load command prompts at invocation time rather than telling agents to "read the file" -- this eliminates stale instructions, truncation, and path drift by using the canonical invocation path.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-tool-runtime-enforcement/ · CC BY 4.0
+
 !!! note "Also known as"
     Runtime skill loading, canonical invocation path. For the skill format itself, see [Agent Skills: Cross-Tool Task Knowledge Standard](../standards/agent-skills-standard.md). For authoring guidance, see [Skill Authoring Patterns](skill-authoring-patterns.md).
 

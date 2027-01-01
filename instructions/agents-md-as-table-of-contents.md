@@ -17,6 +17,8 @@ maturity: established
 
 > Keep AGENTS.md to ~100 lines as a pointer map into a versioned docs/ directory, and tag each terminal rule with source, applicability, and expiry.
 
+Canonical web edition: https://agentpatterns.ai/instructions/agents-md-as-table-of-contents/ · CC BY 4.0
+
 Learn it hands-on: [Instruction Files and Altitude](https://learn.agentpatterns.ai/harness-engineering/instruction-files-and-altitude/) — guided lesson with quizzes.
 
 !!! info "Also known as"

@@ -14,6 +14,8 @@ maturity: adopted
 
 > Package agents, skills, MCP servers, and hooks into installable bundles — plugins solve the distribution problem for agent capabilities beyond the single project.
 
+Canonical web edition: https://agentpatterns.ai/standards/plugin-packaging/ · CC BY 4.0
+
 ## The distribution problem
 
 Useful agent configurations — research agents, writing skills, internal-API MCP servers, convention-enforcing hooks — otherwise live in one repo, and you have to copy them by hand to every consumer. Plugin packaging bundles them into a versioned, installable unit.

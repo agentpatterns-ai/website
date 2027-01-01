@@ -18,6 +18,8 @@ maturity: adopted
 
 > An agent synthesizes a teammate onboarding guide from the repository; you version-control that artifact and regenerate it on architectural change rather than on a calendar.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-generated-onboarding-guide/ · CC BY 4.0
+
 ## Artifact, not conversation
 
 An agent that reads a codebase can answer onboarding questions live — see [Agent-Powered Codebase Q&A and Onboarding](codebase-qa-onboarding.md). The artifact variant is the complement. A live Q&A session disappears when the newcomer closes the terminal. The artifact is instead a single structured document that you review, commit, and reuse.

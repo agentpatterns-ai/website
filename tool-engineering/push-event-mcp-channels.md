@@ -18,6 +18,8 @@ maturity: adopted
 
 > MCP channels invert pull-tool polarity — the server pushes events into a running session through one capability declaration, gated by a sender allowlist.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/push-event-mcp-channels/ · CC BY 4.0
+
 A push-event MCP channel is an MCP server that declares `claude/channel` under `capabilities.experimental`, so the host registers a notification listener. The server then emits `notifications/claude/channel` events that arrive in context as `<channel source="...">` tags between turns ([Channels reference](https://code.claude.com/docs/en/channels-reference)). Claude queries a standard MCP server during a task or [subscribes to its events](mcp-event-subscriptions.md) ([how channels compare](https://code.claude.com/docs/en/channels#how-channels-compare)). Channels flip that polarity so the agent reacts to webhooks, chat messages, and monitoring alerts in the session it already has open, with files still in context.
 
 ## The polarity flip

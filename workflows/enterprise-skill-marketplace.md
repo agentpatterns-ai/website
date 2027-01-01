@@ -17,6 +17,8 @@ maturity: adopted
 
 > At 50+ engineers, a shared GitHub repo is no longer sufficient. Skills need managed distribution, usage instrumentation, and a quality maintenance process.
 
+Canonical web edition: https://agentpatterns.ai/workflows/enterprise-skill-marketplace/ · CC BY 4.0
+
 A central repo solves the canonical-source problem — see [Architecting a Central Repo for Shared Agent Standards](central-repo-shared-agent-standards.md). At scale it raises new concerns: how do skills reach every developer machine reliably, which skills do people actually use, and how do high-traffic skills stay correct over time?
 
 These are operational concerns, not authoring concerns. They require platform infrastructure.

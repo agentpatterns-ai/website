@@ -19,6 +19,8 @@ maturity: emerging
 
 > Declare every capability an agent may invoke: who may call it, what must hold when it acts, and how badly it can go wrong.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/capability-declarations-for-agent-actions/ · CC BY 4.0
+
 A capability declaration records one action an agent may perform, written in version control before the agent runs. Pramod Sadalage and Prem Chandrasekaran place it as the third body of definition in a context layer, next to a domain model of entities and a semantic model of metrics: the capability model "says what the agent may do". Every capability carries permissions and an owner; the ones that act carry preconditions and a reversibility class too ([Sadalage & Chandrasekaran, Thoughtworks](https://martinfowler.com/articles/making-data-ready-for-agentic-ai.html)).
 
 ## When it pays

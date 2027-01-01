@@ -22,6 +22,8 @@ status: current
 
 > A subagent's auto-compact trigger can now be set in its own frontmatter field, so a worker and its orchestrator need no longer share one threshold.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/per-agent-compaction-window/ · CC BY 4.0
+
 A per-agent compaction window is an auto-compact threshold declared on one subagent instead of on the session. Claude Code 2.1.296, dated October 9, 2026, "Added `autoCompactWindow` to subagent frontmatter and `--agents` definitions, so a subagent can auto-compact earlier than the main conversation's window" ([Claude Code changelog 2.1.296](https://code.claude.com/docs/en/changelog#2-1-296)). The percentage override stays shared: "`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` applies to subagents as well" ([Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents)).
 
 ## When a tighter worker window pays

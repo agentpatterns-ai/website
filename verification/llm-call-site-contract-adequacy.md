@@ -19,6 +19,8 @@ maturity: emerging
 
 > Write down what an LLM call site's reply must satisfy, then diff that against what the code checks. Counting guards answers a different question.
 
+Canonical web edition: https://agentpatterns.ai/verification/llm-call-site-contract-adequacy/ · CC BY 4.0
+
 A call-site contract audit enumerates a system's LLM calls and ranks them by where their output goes. For the call sites that rank, it derives from the call's job what its reply must satisfy, then diffs that against the checks the code runs. The two measures separate hard. Weng et al. examined 496 LLM call sites across 40 open-source agentic systems in four languages and 13.4 MLOC, and found that "82% of call sites check in code before and after the call, yet only 5.3% satisfy their whole expected contract, and the median call site satisfies one third" ([arXiv:2610.24545v1](https://arxiv.org/abs/2610.24545v1)). The authors call that distance the study's central result.
 
 ## When the audit pays, and when to stop

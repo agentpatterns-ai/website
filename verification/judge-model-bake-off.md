@@ -20,6 +20,8 @@ maturity: emerging
 
 > Replay frozen traces past every candidate judge and score them against human labels. Cost separates on five examples. Accuracy does not.
 
+Canonical web edition: https://agentpatterns.ai/verification/judge-model-bake-off/ · CC BY 4.0
+
 A judge bake-off is a controlled comparison. You capture a set of agent runs once, freeze them, and have every candidate judge score that identical set against labels a human wrote. The output tells you which judge to adopt, but only along the dimensions the design isolated. A small oracle isolates fewer of them than a results table suggests.
 
 ## When to run one, and when not to

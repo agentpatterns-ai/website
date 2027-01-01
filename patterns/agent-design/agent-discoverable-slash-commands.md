@@ -17,6 +17,8 @@ maturity: adopted
 
 > Slash commands become model-callable primitives when the planner reads their descriptions and invokes them mid-loop, collapsing the boundary between user-invoked shortcuts and agent tools.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-discoverable-slash-commands/ · CC BY 4.0
+
 ## The shift
 
 Slash commands were a human surface — typed in the prompt bar, invisible to the planner. Treating them as model-discoverable turns `/review`, `/refresh-context`, or `/commit` into callable nodes in the planner's tool graph.

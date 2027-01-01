@@ -20,6 +20,8 @@ maturity: emerging
 
 > Pre-filter long agent trajectories with pattern matching and seed an investigator LLM with a test-report-derived preliminary diagnosis so long-context attention concentrates on failure-relevant spans.
 
+Canonical web edition: https://agentpatterns.ai/observability/trajectory-prefilter-failure-diagnosis/ · CC BY 4.0
+
 Two pre-filters wrap the investigator LLM after a coding agent has failed a repository-scale task: a pattern-matching noise filter that strips redundant program structure and verbose code context, and a preliminary diagnosis module that converts the test-failure report into prior hypotheses the investigator consults before traversing the trajectory ([TrajAudit, arxiv 2605.26563](https://arxiv.org/abs/2605.26563)).
 
 ## When this applies

@@ -18,6 +18,8 @@ maturity: emerging
 
 > An LLM judge at the model-response gateway checks each proposed tool call against the user's request before the call runs.
 
+Canonical web edition: https://agentpatterns.ai/security/judge-gated-tool-calls-gateway-intent-check/ · CC BY 4.0
+
 Google's Semantic governance policies, in Preview on Google Cloud, place this check in Agent Gateway, the only enforcement point they support today ([Google announcement, 2026-11-20](https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/)). The product runs on Google Cloud only, so the numbers below describe it alone.
 
 ## Where the check sits

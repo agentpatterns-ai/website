@@ -20,6 +20,8 @@ maturity: emerging
 
 > Adding or removing context can raise or cut an agent's bill depending on the cache-read price, so price each change at both ends.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/cache-price-range-context-evaluation/ · CC BY 4.0
+
 Rolling observation masking (keep the latest ten observations, mask the rest) raised cost by 116% when a cached input token costs a tenth of an uncached one (c=0.1) and cut it by 19% with no discount (c=1). That is Qwen3.6-27B in mini-SWE-agent on 201 fresh SWE-bench Verified tasks, with output priced at 4 times uncached input (p=4) ([Yang et al., 2026](https://arxiv.org/abs/2611.22238v1), §5, Table 1).
 
 Limits:

@@ -15,6 +15,8 @@ maturity: adopted
 
 > A `PostToolUse` or `PostToolUseFailure` hook can catch "command not found" and BSD/GNU incompatibility errors the moment they occur, feed the fix back to the agent via `additionalContext`, and optionally update CLAUDE.md for the next session.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/posttooluse-bsd-gnu-detection/ · CC BY 4.0
+
 ## The problem
 
 macOS ships BSD versions of core utilities. GNU and BSD implementations diverge in ways that silently break agent-generated shell commands:

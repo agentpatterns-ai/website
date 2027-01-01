@@ -19,6 +19,8 @@ maturity: emerging
 
 > An agent governance plane answers what the agents did only for traffic that reaches the vendor's boundary; other routes leave no record in it.
 
+Canonical web edition: https://agentpatterns.ai/security/agent-governance-plane/ · CC BY 4.0
+
 Two conditions decide whether a vendor governance plane can reconstruct agent activity: whether your agents reach the vendor's API directly, and whether retention outlasts the interval to detection. Where either fails the plane still returns data, and nothing in the response marks what is missing.
 
 Two vendors now ship the same four parts. Replit's August 2026 enterprise release has audit logs adding "more than 50 new events across deployments, access and identity, workspace administration, project activity, secrets, connectors, domains, and agent activity", an Admin API in beta, Workspace Settings, and a Compliance API to "fetch the full contents of user messages for auditing & compliance" ([Replit: Govern Replit at scale](https://replit.com/blog/new-enterprise-governance-tools)). Anthropic ships the same four parts as an Activity Feed, an Admin and Analytics API, organization settings, and session-transcript endpoints ([Anthropic: Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api)).

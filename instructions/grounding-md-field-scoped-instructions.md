@@ -16,6 +16,8 @@ maturity: emerging
 
 > GROUNDING.md splits rules into hard constraints that override user intent and convention parameters that supply defaults — scoped to a field, not a project.
 
+Canonical web edition: https://agentpatterns.ai/instructions/grounding-md-field-scoped-instructions/ · CC BY 4.0
+
 ## The field scope gap
 
 [Existing instruction file scopes](layered-instruction-scopes.md) cover global, project, and directory — none covers the field, the body of community-agreed correctness rules a domain depends on. A finance project's `AGENTS.md` carries build commands. Nothing in the standard hierarchy carries "revenue must be recognized under ASC 606."

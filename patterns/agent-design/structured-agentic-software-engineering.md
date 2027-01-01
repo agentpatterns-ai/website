@@ -17,6 +17,8 @@ maturity: emerging
 
 > Structured agentic software engineering closes the gap between agent speed and human trust with durable artifacts — not faster models.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/structured-agentic-software-engineering/ · CC BY 4.0
+
 ## The speed-vs-trust gap
 
 Agents are fast but unreliable where code meets review.

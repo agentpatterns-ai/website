@@ -18,6 +18,8 @@ maturity: established
 
 > Expose review depth as a per-PR dial backed by a published bug-discovery curve, so reviewers and routing policies trade thoroughness against cost where it matters.
 
+Canonical web edition: https://agentpatterns.ai/code-review/tunable-review-effort/ · CC BY 4.0
+
 ## The primitive
 
 A tunable code-review agent ships with named effort levels. Each level pins a point on a published bug-discovery curve. A reviewer or routing policy picks one per PR.

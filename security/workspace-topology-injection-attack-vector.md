@@ -19,6 +19,8 @@ status: current
 
 > Repository layout — its modularity, nesting depth, and in-file position — moves indirect-injection attack success rate on one coding agent, not on every model.
 
+Canonical web edition: https://agentpatterns.ai/security/workspace-topology-injection-attack-vector/ · CC BY 4.0
+
 Workspace topology is a variable in the indirect-injection threat model, not a defense. A single-model study across 100 open-source repositories reports 44.0% attack success rate (ASR) in low-modularity codebases against 26.5% in highly modular ones, and a defensive `AGENTS.md` line dropping ASR from 25.7% to 10.2% ([Day et al., 2026v1](https://arxiv.org/abs/2608.14876v1)). The levers are cheap to apply. They are measured on one model (`gpt-oss-120b`) on one harness (`opencode 1.14.46`) with one payload action, so the numbers set direction and rough magnitude, not a claim that layout replaces capability restriction.
 
 ## What the paper measured

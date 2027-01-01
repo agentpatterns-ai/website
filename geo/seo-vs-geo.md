@@ -1,6 +1,6 @@
 ---
 title: "SEO vs GEO — How Signals and Metrics Differ"
-description: "Side-by-side comparison of traditional SEO signals versus GEO signals, showing where content effort should be reallocated."
+description: "Compare SEO vs GEO by tracking search position and citation frequency. High rankings tell you little about how often AI answers cite a page."
 term: "SEO vs GEO"
 tags:
   - geo
@@ -15,6 +15,8 @@ maturity: established
 # SEO vs GEO — How Signals and Metrics Differ
 
 > SEO optimizes for rank position in a list of links; GEO optimizes for citation share inside synthesized answers — and the signals driving each differ.
+
+Canonical web edition: https://agentpatterns.ai/geo/seo-vs-geo/ · CC BY 4.0
 
 Related lesson: [The Citation Economy](https://learn.agentpatterns.ai/geo/the-citation-economy/) covers this concept in a hands-on lesson with quizzes.
 
@@ -54,7 +56,9 @@ Most AI citations come from third-party earned media, not brand-owned content: f
 
 Content structure decides extractability. AI systems pull isolated passages, not pages — self-contained paragraphs, data tables, and FAQ sections extract well; long-form narrative guides do not.
 
-## Metric comparison
+## Which KPIs should I track for GEO vs SEO?
+
+Track citation frequency for GEO and organic click-through rate for SEO. To measure citation frequency, count how often AI answers cite your site across a set of prompts. The table pairs each SEO metric with its GEO equivalent.
 
 | Dimension | SEO Metric | GEO Equivalent |
 |-----------|-----------|----------------|

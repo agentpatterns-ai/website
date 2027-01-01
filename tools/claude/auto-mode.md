@@ -18,6 +18,8 @@ status: current
 
 > Auto mode replaces routine permission prompts with a classifier. When that check is missing, Claude Code denies some actions and asks you about others.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/auto-mode/ · CC BY 4.0
+
 Related lesson: [Permissions and Safety Boundaries](https://learn.agentpatterns.ai/harness-engineering/permissions-and-safety-boundaries/) — a hands-on lesson with quizzes that covers this concept.
 
 With Claude Code v2.1.283 or later, auto mode is the built-in starting mode for interactive terminal and VS Code sessions on every plan and provider ([permission modes](https://code.claude.com/docs/en/permission-modes)). In a terminal, a `--permission-mode` flag or a `permissions.defaultMode` setting takes precedence. The VS Code extension follows [its own list](https://code.claude.com/docs/en/permission-modes#switch-permission-modes). From v2.1.302, `claude -p` and Agent SDK runs with no mode set start in Manual. Older models, such as Sonnet 4.5, Opus 4.5 and Haiku 4.5, cannot use auto mode.

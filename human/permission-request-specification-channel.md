@@ -14,6 +14,8 @@ status: current
 
 > Automating a permission request also removes a moment where developers added requirements to a step before it ran.
 
+Canonical web edition: https://agentpatterns.ai/human/permission-request-specification-channel/ · CC BY 4.0
+
 A permission request asks whether a step may run. Developers also use it to say how the step should be done. A classifier or an allow rule can take over only the first job. Plan for the second if you review actions singly, your briefs leave choices open, and someone is there to answer.
 
 ## What developers typed

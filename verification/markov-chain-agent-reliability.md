@@ -19,6 +19,8 @@ maturity: established
 
 > pass@k, pass^k, and the reliability decay curve are projections of one Markov chain fit to agent traces — defensible only with a goodness-of-fit certificate.
 
+Canonical web edition: https://agentpatterns.ai/verification/markov-chain-agent-reliability/ · CC BY 4.0
+
 ## Why a single pass rate is underspecified
 
 [pass@k and pass^k](pass-at-k-metrics.md) summarize non-deterministic agent behavior, but they do not identify the success-time distribution they estimate, test whether traces support that distribution, or quantify finite-trace uncertainty [Source: [Tran-Truong & Le, *Measuring the Unmeasurable*](https://arxiv.org/abs/2604.24579)]. Reporting pass@k=0.62 with no fit diagnostic is a point estimate of an unvalidated model.

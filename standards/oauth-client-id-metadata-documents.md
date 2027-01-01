@@ -17,6 +17,8 @@ maturity: adopted
 
 > CIMD makes an OAuth `client_id` a URL for a JSON metadata document, so MCP clients need no prior registration with supporting authorization servers.
 
+Canonical web edition: https://agentpatterns.ai/standards/oauth-client-id-metadata-documents/ · CC BY 4.0
+
 ## The M×N registration problem
 
 Production MCP servers expose databases, APIs, and infrastructure, and they use OAuth to control access ([Anthropic: Building agents that reach production systems with MCP](https://claude.com/blog/building-agents-that-reach-production-systems-with-mcp)). Traditional OAuth requires each client to register with each authorization server, either manually or through Dynamic Client Registration (DCR, [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591)). As MCP adoption grows, DCR forces every authorization server to persist, lifecycle, and invalidate an unbounded registry of clients it may never see again ([MCP blog: Evolving OAuth Client Registration](https://blog.modelcontextprotocol.io/posts/client_registration/)).

@@ -16,6 +16,8 @@ maturity: emerging
 
 > Inject targeted guidance at specific points during agent execution to combat instruction fade-out and reinforce safety constraints without bloating the static system prompt.
 
+Canonical web edition: https://agentpatterns.ai/instructions/event-driven-system-reminders/ · CC BY 4.0
+
 Learn it hands-on with [When the Prompt Fades](https://learn.agentpatterns.ai/prompt-engineering/when-the-prompt-fades/) — a guided lesson with quizzes.
 
 ## The problem: instruction fade-out

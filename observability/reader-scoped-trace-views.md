@@ -18,6 +18,8 @@ maturity: emerging
 
 > Build a second interface over trace data when one reader's question repeats and the backend's own customization cannot express it. You then own it.
 
+Canonical web edition: https://agentpatterns.ai/observability/reader-scoped-trace-views/ · CC BY 4.0
+
 A reader-scoped trace view is an interface you build over a tracing backend's API, shaped for one reader and one recurring question. It runs beside the dashboard the vendor ships. One trace answers different questions for different people. LangSmith states the split directly: "An engineer may need the full trace, including tool calls, metadata, and intermediate steps. A subject matter expert (SME) may only need the user request, the model response, relevant context, and a clear rubric" ([LangChain, September 24 2026](https://www.langchain.com/blog/langsmith-custom-apps)).
 
 ## Three rungs over the same data

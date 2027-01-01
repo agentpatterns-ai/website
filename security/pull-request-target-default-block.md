@@ -18,6 +18,8 @@ status: current
 
 > GitHub blocks `pull_request_target` by default in public repositories from 2 December 2026. Audit fork checkouts and the steps that execute them.
 
+Canonical web edition: https://agentpatterns.ai/security/pull-request-target-default-block/ · CC BY 4.0
+
 GitHub Actions will block `pull_request_target` by default in public repositories from 2 December 2026, "unless an applicable Actions event policy explicitly allows them" ([GitHub Changelog, 2 November 2026](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2)). Two brownouts land first: 9 and 16 November 2026, both 16:00 to 18:00 UTC. Inside a window, blocked attempts "will create failed runs with an error annotation; the workflows won't execute". Between them the rule returns to evaluate mode, where runs continue with warnings.
 
 ## Check whether you have a deadline

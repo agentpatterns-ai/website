@@ -20,6 +20,8 @@ maturity: emerging
 
 > In one agent-built system, an automated test surfaced 6 of the 95 defects that reached human-directed correction.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/passing-tests-as-system-correctness-evidence/ · CC BY 4.0
+
 Reading a green test suite as proof that an agent-built system works leaves out the defects people find by running it. One study mined a deployed AI tutoring system for human-directed corrections of agent code and linked 95 defects to 57 of 246 agent commits ([Lee et al., arXiv:2612.04234v1](https://arxiv.org/abs/2612.04234v1)). A pytest suite existed when the commits behind 93 of the 95 defects were made, and it reached 1,238 tests. Tests surfaced 6 of the 95.
 
 ## Conditions that bound the finding

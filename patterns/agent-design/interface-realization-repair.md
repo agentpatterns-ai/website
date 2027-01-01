@@ -21,6 +21,8 @@ staleness_risk: true
 
 > Interface realization repair has reported benefits under matched conditions; the verified abstract leaves its implementation and diagnostic procedure unresolved.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/interface-realization-repair/ · CC BY 4.0
+
 Shi et al. report differences in task performance and interaction cost across six models and three interactive environments. Their MICA comparison renders MCP and CLI interfaces from a shared semantic action contract and routes decoded actions through the same runtime ([arXiv:2610.34298v1, abstract](https://arxiv.org/abs/2610.34298v1)). These controls support studying interface effects. The abstract does not establish that every measured gap is a realization fault.
 
 ## What the repair study reports

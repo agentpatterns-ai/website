@@ -15,6 +15,8 @@ maturity: adopted
 
 > Emit a structured provenance record alongside each output sentence so a mechanical verifier can check claim-level grounding before the answer leaves the loop.
 
+Canonical web edition: https://agentpatterns.ai/verification/generative-provenance-records/ · CC BY 4.0
+
 ## The provenance gap
 
 Tool-using agents expose their tool trajectory (the sequence of calls) and the final answer, but rarely specify which tool observation supports each generated claim. [Yu et al. (2026)](https://arxiv.org/abs/2605.09934) call this the provenance gap. Useful evidence, redundant exploration, and unsupported reasoning are mixed in the same trajectory, so a downstream reviewer cannot tell which sentence was grounded in which tool turn.

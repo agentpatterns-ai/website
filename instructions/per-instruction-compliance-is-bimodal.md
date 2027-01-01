@@ -17,6 +17,8 @@ maturity: emerging
 
 > Most rules in agent context files were followed in every checked commit or in none, so sampling a few rules misses the ignored ones.
 
+Canonical web edition: https://agentpatterns.ai/instructions/per-instruction-compliance-is-bimodal/ · CC BY 4.0
+
 Compliance with a context-file rule is usually all or nothing. Voria et al. checked 2,053 instructions from files such as AGENTS.md against agent commits. 54.4% were followed in every applicable commit, 37.3% in none, and 8.3% fell in between ([Voria et al., 2026, §4.3.2](https://arxiv.org/abs/2611.13709v1)). The 59.8% mean hides that split, because the median is 100%.
 
 Limits:

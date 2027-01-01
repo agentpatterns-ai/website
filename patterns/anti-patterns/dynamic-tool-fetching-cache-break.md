@@ -15,6 +15,8 @@ maturity: established
 
 > Loading tool definitions dynamically per step seems like good context management but destroys the single most impactful cost optimization available: prompt caching.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/dynamic-tool-fetching-cache-break/ · CC BY 4.0
+
 ## The intuition trap
 
 Fewer tools means fewer tokens, so fetching only the needed tools per step seems best. It is not. The savings from removing tools are far smaller than the cost of breaking prompt cache continuity.

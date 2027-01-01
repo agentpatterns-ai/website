@@ -21,6 +21,8 @@ status: current
 
 > A permission gate names its approver, the dialog or a host callback, and refuses the call where nobody can be asked.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/approver-named-permission-answers/ · CC BY 4.0
+
 Reach for this when the gated call set is computed rather than enumerable. The same gate must work on a laptop and in an unattended run. Where you can write the pattern down, a managed `ask` rule is the stronger control: Claude Code "doesn't auto-approve the following in any mode, including `bypassPermissions`", and explicit ask rules head that list ([Choose a permission mode](https://code.claude.com/docs/en/permission-modes#actions-no-mode-auto-approves)).
 
 Claude Code 2.1.304 added the answer on 19 October 2026: "Added `decider: \"person\"` to a mod's `tool.check` answer: only the permission dialog or a host's callback can approve the ask, and it is refused with the mod's reason where nobody can be asked" ([changelog 2.1.304](https://code.claude.com/docs/en/changelog#2-1-304)). A separate fix in that release concerns scheduled Cowork cloud sessions "waiting five minutes again for each subagent whose WebFetch needed a URL approval that nobody was there to give".

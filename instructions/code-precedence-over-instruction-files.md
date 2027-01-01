@@ -20,6 +20,8 @@ status: current
 
 > A sentence in your user-level instruction file giving existing code precedence moved agent convention choices from 4.2% to 91.4% code-matching.
 
+Canonical web edition: https://agentpatterns.ai/instructions/code-precedence-over-instruction-files/ · CC BY 4.0
+
 A user-level precedence sentence reduced how often two tested agents followed stale project instructions when those instructions contradicted existing code. Across 40 Python projects and 320 runs, the share of convention choices matching the existing code rose "from 7.5% to 94.4% for Claude Code and from 0.8% to 88.3% for Codex CLI" ([Xu & Wu, 2026, arXiv:2610.30571v1](https://arxiv.org/abs/2610.30571v1)). Nobody has to find the stale line first.
 
 ## The condition that decides whether this helps

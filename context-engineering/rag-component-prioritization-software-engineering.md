@@ -20,6 +20,8 @@ maturity: emerging
 
 > For software engineering RAG, retriever choice influences quality more than generator choice, and BM25 is the robust default on identifier-heavy code corpora.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/rag-component-prioritization-software-engineering/ · CC BY 4.0
+
 ## The counter-intuitive result
 
 When a RAG pipeline underperforms, the reflex is to upgrade the generator. A component-wise study of 21+ models across the RAG pipeline reports the opposite priority for software engineering workloads: retriever choice shapes performance more than generator choice across code generation, summarization, and program repair ([Ke et al., 2026](https://arxiv.org/abs/2605.14503)).

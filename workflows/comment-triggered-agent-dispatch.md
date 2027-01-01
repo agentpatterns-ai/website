@@ -20,6 +20,8 @@ maturity: emerging
 
 > Comment-triggered dispatch starts an agent from a phrase typed in an issue or pull request thread, gated only by repository write access.
 
+Canonical web edition: https://agentpatterns.ai/workflows/comment-triggered-agent-dispatch/ · CC BY 4.0
+
 Comment-triggered dispatch turns the comment box into a dispatch surface. You configure an automation with a text phrase, and any matching comment on an issue or pull request starts an agent session on that thread. GitHub shipped this for Copilot cloud agent automations on 3 August 2026: "You can now create Copilot cloud agent automations that run when an issue comment or pull request comment is created," configured by specifying "the comment text that should trigger it" ([GitHub Changelog](https://github.blog/changelog/2026-08-03-trigger-copilot-automations-with-comments)).
 
 ## Why comment triggers need their own policy

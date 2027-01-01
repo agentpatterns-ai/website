@@ -18,6 +18,8 @@ maturity: emerging
 
 > `omitClaudeMd` makes instruction inheritance per-subagent. It drops the user, project, and local CLAUDE.md layer; managed policy survives unless the subagent itself is managed.
 
+Canonical web edition: https://agentpatterns.ai/instructions/per-subagent-instruction-inheritance/ · CC BY 4.0
+
 `omitClaudeMd: true` in a subagent's frontmatter or `--agents` JSON launches that subagent without the user, project, and local CLAUDE.md files. Managed policy files still load, except when the subagent's own definition comes from managed settings. The field requires Claude Code v2.1.271 or later, and it is ignored when the definition runs as the main session agent via `--agent` or the `agent` setting ([sub-agents reference, frontmatter fields](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields)). It shipped on 14 September 2026 ([changelog 2.1.271](https://code.claude.com/docs/en/changelog#2-1-271)).
 
 Each of those three conditions narrows the carve-out that makes the field look safe.

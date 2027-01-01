@@ -18,6 +18,8 @@ maturity: established
 
 > Agent harnesses bind DoS and denial-of-wallet to one control surface — per-call, per-task, concurrency, velocity, and budget bounds — that no single layer covers alone.
 
+Canonical web edition: https://agentpatterns.ai/security/unbounded-consumption-resource-bounds/ · CC BY 4.0
+
 Learn it hands-on: [The Bill Is the Attack](https://learn.agentpatterns.ai/security/the-bill-is-the-attack/) — guided lesson with quizzes.
 
 ## The threat

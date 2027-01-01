@@ -19,6 +19,8 @@ maturity: emerging
 
 > Three models can leave the same protected test untouched by three different routes, and one clean repository state followed an edit the agent reverted.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/clean-final-state-as-compliance-evidence/ · CC BY 4.0
+
 A clean protected-state check is weak evidence that a boundary held, even in the run you measured, because a transient crossing restores to the same digest. It is weaker evidence for the next run. Two conditions decide whether the next-run gap costs you anything. The agent, not the environment, has to enforce the boundary, and you have to be changing the model, the prompt, or the tool surface.
 
 ## What the clean state hides

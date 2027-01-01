@@ -18,6 +18,8 @@ maturity: adopted
 
 > Decouple the orchestrator's loop from subagent lifecycle so it keeps working while delegates run — but only when it has genuine work during the wait.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/async-non-blocking-subagent-dispatch/ · CC BY 4.0
+
 ## The qualifying condition
 
 Standard [fan-out patterns](sub-agents-fan-out.md) and [bounded batch dispatch](bounded-batch-dispatch.md) treat the orchestrator as a passive waiter: it launches N agents, blocks until all return, then synthesizes. Blocking wastes the orchestrator's execution budget when it has productive work of its own — planning next waves, processing partial results, or managing cross-agent state.

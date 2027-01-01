@@ -17,6 +17,8 @@ maturity: adopted
 
 > The VS Code Agents app runs multiple agent sessions in parallel across projects, each inheriting workspace custom instructions and MCP servers automatically.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/vscode-agents-parallel-tasks/ · CC BY 4.0
+
 ## Agent-native vs chat-native
 
 Chat-native IDEs attach agents to the editor's conversation panel. You run one task at a time and wait for it to finish before you start the next. This creates a bottleneck for compound tasks that hold independent subtasks.

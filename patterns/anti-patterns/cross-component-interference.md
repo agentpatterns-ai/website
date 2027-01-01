@@ -20,6 +20,8 @@ maturity: emerging
 
 > Stacking planning, memory, retrieval, self-reflection on tool use rarely wins: a full-factorial study shows the maximally-equipped agent losing to smaller subsets, planning and memory worst.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cross-component-interference/ · CC BY 4.0
+
 ## The default that loses
 
 [Liu (2026)](https://arxiv.org/abs/2605.05716) ran a full factorial over all 32 subsets of {Planning, Tools, Memory, Self-Reflection, Retrieval} on HotpotQA, GSM8K, and SWE-bench Lite. The "All-In" agent bundling every component is consistently suboptimal:

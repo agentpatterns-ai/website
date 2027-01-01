@@ -20,6 +20,8 @@ status: current
 
 > One wrong reading of the task survives plan, code and tests, so revising against them turns the suite green and leaves the code unchecked.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/interpretive-lock-in-revision-loops/ · CC BY 4.0
+
 Interpretive lock-in is a mistaken reading of the task that persists through the plan, the implementation and the self-generated tests. The suite then agrees with the code while neither agrees with the task. Three conditions held in the study. The output contract covers more than a return value, reaching column names, numeric widths, grouping grain and null handling. An authoritative reference exists but the agent never sees it. And the loop's feedback comes from the agent's own suite, plus, in the third pipeline, an audit against prompt-derived obligations. All three held across 30 DataFrame tasks derived from TPC Benchmark DS, where "No candidate matched the reference (0/30 per condition), although test-pass rates rose from 22/30 to 29/30 and 30/30" ([Liu et al., 2026](https://arxiv.org/abs/2610.15797v1)).
 
 ## The anti-pattern

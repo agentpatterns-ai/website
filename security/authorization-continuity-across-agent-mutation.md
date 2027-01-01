@@ -19,6 +19,8 @@ maturity: emerging
 
 > A grant names a subject, not just an effect — when the agent mutates, the authorization can lapse even though the effect is unchanged.
 
+Canonical web edition: https://agentpatterns.ai/security/authorization-continuity-across-agent-mutation/ · CC BY 4.0
+
 Authorization continuity asks whether a grant still applies after the agent holding it has changed. Two separate controls answer two separate questions. A transition envelope lists the mutation classes a grant may survive and suspends the grant when the agent changes in a way outside that list. An immutable effect ceiling, fixed when the grant is issued, bounds what authority can ever become active, so no evidence the agent produces can widen it ([Zhang and Zhang, 2026](https://arxiv.org/abs/2607.23586)).
 
 ## When this recommendation applies

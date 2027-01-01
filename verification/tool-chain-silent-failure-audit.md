@@ -19,6 +19,8 @@ maturity: emerging
 
 > A tool call can return success with most of the answer missing, and nothing in the response says so.
 
+Canonical web edition: https://agentpatterns.ai/verification/tool-chain-silent-failure-audit/ · CC BY 4.0
+
 Audit a tool integration for silent partial success when two conditions hold together. The tool exposes a richer surface than the one your agent calls, such as a web interface or a documented API the wrapper only partly covers. And a downstream claim depends on having retrieved everything. Where both hold, compare the surfaces and record what each layer drops. An audit of 15 scientific tools inside ToolUniverse validated 91 such failures, defining one as an interaction where "(1) the tool invocation appears successful, (2) the returned information is incomplete, transformed, ambiguous, or otherwise insufficient for the intended task, and (3) the limitation is not adequately disclosed to the downstream user or agent" ([Gopalan et al., arXiv:2609.26836v1](https://arxiv.org/abs/2609.26836v1)).
 
 ## Where to look

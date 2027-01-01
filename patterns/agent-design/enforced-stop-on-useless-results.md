@@ -21,6 +21,8 @@ status: current
 
 > An agent that judges its results useless and keeps querying will not stop on that judgment until the harness counts the run and acts.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/enforced-stop-on-useless-results/ · CC BY 4.0
+
 Count the consecutive results the agent judges useless, and when the count hits your threshold, remove every action except finish. Across seven agents in a retrieval environment with injected source failures, letting the harness take that step was the only tested condition under which stopping tracked the evidence for every model ([Zhang et al., arxiv:2610.06191v1](https://arxiv.org/abs/2610.06191v1)). Writing the same rule into the prompt does not substitute. Stated in words, "only Llama-3.1-8B and Qwen3-32B follow it, and only partly".
 
 Two routes get the judgment to the harness. The paper's instrument asks the agent a one-word question, USEFUL or USELESS, "on a scratch copy of the conversation that the agent never sees again", so the trajectory is untouched. The cheaper route reads the judgment out of the reasoning the agent already writes, with a keyword reader ([2610.06191v1](https://arxiv.org/abs/2610.06191v1)). Either way the counter lives in your code, not in the model's head.

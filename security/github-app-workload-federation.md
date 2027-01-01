@@ -18,6 +18,8 @@ maturity: emerging
 
 > GitHub App workload federation replaces the stored private key with OIDC, so omit `id-token: write` from agent jobs.
 
+Canonical web edition: https://agentpatterns.ai/security/github-app-workload-federation/ · CC BY 4.0
+
 A private, organization-owned GitHub App can trust a GitHub Actions workflow as its credential ([public preview since 2026-12-18](https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials)). The workflow presents an OpenID Connect (OIDC) token instead of a JSON web token (JWT) signed with the app's private key. To use it with an agent:
 
 1. Add a workload federation policy to the App.

@@ -18,6 +18,8 @@ maturity: established
 
 > Tinkering endlessly with a prompt to prevent errors that structural controls would eliminate deterministically.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/prompt-tinkerer/ · CC BY 4.0
+
 ## The pattern
 
 Each time an agent makes a recurring mistake, the prompt grows: another sentence, another rule, another "IMPORTANT:" prefix. The prompt becomes a long list of prohibitions, and the agent still violates some of them. This is the Prompt Tinkerer anti-pattern — using probabilistic tools (instructions) to enforce things that need deterministic tools (structure).

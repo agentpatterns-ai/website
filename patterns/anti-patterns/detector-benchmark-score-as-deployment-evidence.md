@@ -21,6 +21,8 @@ maturity: emerging
 
 > Across fifteen detectors, detection rank on one prompt-injection benchmark barely predicted rank on another, because a score mostly measures resemblance to training inputs.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/detector-benchmark-score-as-deployment-evidence/ · CC BY 4.0
+
 This applies wherever the inputs a detector was trained or scored on differ in form from the inputs it will screen. The paper's cases run from BIPIA prose against tool output to AgentDojo against tau-bench, where both are tool output ([Liu, 2026 §5.3](https://arxiv.org/abs/2610.03448v1)). The gap is also confined to the detection rate. False alarms on benign tool outputs rank consistently across unrelated agent benchmarks ([Liu, 2026 §5.1](https://arxiv.org/abs/2610.03448v1)), so that column still earns its place.
 
 ## Detection rank does not transfer

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Let subject-matter experts define good agent behavior, have engineers build the evaluators, and keep the experts grading.
 
+Canonical web edition: https://agentpatterns.ai/verification/sme-defined-engineer-built-evals/ · CC BY 4.0
+
 Use this split when the person who can judge an output is not on the engineering team and will keep grading after the first definition. LangChain calls that person the Citizen Evaluator. It writes that the best agent evals come from subject-matter experts (SMEs) who know what good looks like and "build them alongside engineers" ([LangChain](https://www.langchain.com/blog/citizen-evaluator-developer)). LangChain sells annotation tooling, and its post gives no quality figures for the split.
 
 ## Who does what

@@ -19,6 +19,8 @@ maturity: emerging
 
 > A blended price-per-token index tracks where a market routes its work, so a flat reading tells you nothing about what models cost.
 
+Canonical web edition: https://agentpatterns.ai/fallacies/token-price-index-fallacy/ · CC BY 4.0
+
 The token price index fallacy is the belief that a published price-per-token figure reports what models charge. Every such index is an average over a basket of models, so its value moves when the basket weights move and not only when prices do. A team that reads a flat or rising index as a statement about vendor pricing ends up planning its budget against a number that mostly describes other companies' routing decisions.
 
 ## The belief

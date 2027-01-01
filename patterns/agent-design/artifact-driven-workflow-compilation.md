@@ -19,6 +19,8 @@ maturity: emerging
 
 > A compiled workflow makes every step declare the artifacts it reads and writes, so the executor looks up its inputs instead of inferring them.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/artifact-driven-workflow-compilation/ · CC BY 4.0
+
 An artifact-driven workflow names, for each step, the artifacts it reads, the artifacts it writes, and the constraints those outputs must satisfy. Xu and colleagues compile prose procedures into that shape with a tool called Artic and report that "it improves task resolve rate by 28 percentage points over the original text workflow" across 488 problem instances from 11 real-world domain workflows ([Xu et al. 2026 — arXiv:2608.21341v1](https://arxiv.org/abs/2608.21341v1)). The gain is conditional, and the conditions matter more than the number.
 
 ## When compilation pays back

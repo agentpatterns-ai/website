@@ -19,6 +19,8 @@ maturity: emerging
 
 > Burying the source of a correct argument drops AUROC from 91.89-99.88 to 39.80-49.03 across four judges, which then prefer the visible wrong value.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/derivation-gap-tool-call-judges/ · CC BY 4.0
+
 A tool-call judge's rejection is a fact about what its input contained. Ma and colleagues scored seven argument judges across three tool-calling benchmarks and found that a correct value is accepted less often when no text in the judge's input says what that value should be. They name the drop the derivation gap, and scaling the judge from 4B to 27B parameters does not remove it ([Ma et al., 2026](https://arxiv.org/abs/2610.18497v1)).
 
 ## When the gap bites

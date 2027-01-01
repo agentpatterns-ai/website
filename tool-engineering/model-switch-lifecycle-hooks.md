@@ -20,6 +20,8 @@ maturity: emerging
 
 > `PreModelSwitch` blocks or annotates a requested model switch before it forfeits the prompt cache; `PostModelSwitch` reports the ones nobody requested.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/model-switch-lifecycle-hooks/ · CC BY 4.0
+
 Claude Code v2.1.251 added both events ([changelog](https://code.claude.com/docs/en/changelog#2-1-251)). `PreModelSwitch` "Runs before Claude Code applies a model switch that you or a client requested" and can cancel it; `PostModelSwitch` "Runs after the session's model changes" and cannot ([hooks reference](https://code.claude.com/docs/en/hooks#premodelswitch)). The pre-hook also receives a dollar estimate of what the switch costs, so a policy can be decided rather than guessed.
 
 ## When gating beats avoiding

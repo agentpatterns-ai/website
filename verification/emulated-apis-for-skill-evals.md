@@ -18,6 +18,8 @@ maturity: emerging
 
 > Run an API-calling skill's evals against a transparent emulator at the real URL — deterministic, free, and non-mutating — instead of the live service.
 
+Canonical web edition: https://agentpatterns.ai/verification/emulated-apis-for-skill-evals/ · CC BY 4.0
+
 When a skill wraps an external API, evaluating it against the live service contaminates the measurement. [Skill evals](skill-evals.md) design the dataset, assertions, and trigger cases; this technique controls what the skill's HTTP calls actually hit while those cases run. It is the environment-isolation layer beneath the eval, not a substitute for it.
 
 ## Three problems with evaluating against live APIs

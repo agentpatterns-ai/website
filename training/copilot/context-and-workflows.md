@@ -13,6 +13,8 @@ last_reviewed: 2026-05-27
 
 > Context engineering is the discipline of controlling what enters the agent's context window, when, and in what structure. It determines consistent output quality more than any individual prompt.
 
+Canonical web edition: https://agentpatterns.ai/training/copilot/context-and-workflows/ · CC BY 4.0
+
 The difference between a developer who configures Copilot and one who gets consistently good results is context engineering. Knowing which surfaces exist and how to configure them is necessary but not sufficient — you also need to design what goes into each layer, manage the finite context budget, decompose tasks to fit within it, and steer agent sessions when they drift.
 
 ---

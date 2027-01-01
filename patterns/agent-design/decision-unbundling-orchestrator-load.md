@@ -19,6 +19,8 @@ maturity: emerging
 
 > Moving a decision onto a decision model hands the orchestrator the candidate list, the threshold number, and the durability the model drops.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/decision-unbundling-orchestrator-load/ · CC BY 4.0
+
 A decision model answers one bounded question and returns a typed value with a probability. It does not hold the conversation, pick what to ask next, or survive a crash. Those jobs land in your code the moment the decision leaves the driver model. LangChain quotes TypeSafe AI for the split: "code owns the workflow and AI handles narrow, structured decisions" ([Runkle and Lovell, LangChain, 25 September 2026](https://www.langchain.com/blog/building-prod-with-jev-and-langgraph)). OpenAI announced general availability of its Decisions API on 22 October 2026, another instance of this bounded-question shape ([OpenAI, Decisions API](https://openai.com/index/decisions-api)).
 
 ## Conditions before the swap pays

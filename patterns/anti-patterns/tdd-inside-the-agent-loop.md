@@ -19,6 +19,8 @@ maturity: emerging
 
 > Telling an agent to run red-green-refactor inside its own loop bought no measurable design or test-quality gain, at several times the tokens.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/tdd-inside-the-agent-loop/ · CC BY 4.0
+
 Instructing a coding agent to write a failing test, implement against it, and repeat, with no human between the steps, is a process prescription with no measured payoff. An exploratory evaluation by Birgitta Böckeler of Thoughtworks found "no clearly discernable difference based on TDD workflow versus no TDD workflow. On the contrary, more than once Opus ranked the non-TDD workflow solutions slightly higher in design and test quality" ([Böckeler, August 2026](https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html)).
 
 ## The anti-pattern

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Write the default-cheap, escalate-on-evidence effort and model-routing rule into the instruction file so the cheap path is the default, not an operator's per-task choice.
 
+Canonical web edition: https://agentpatterns.ai/instructions/codified-effort-escalation-policy/ · CC BY 4.0
+
 A codified effort policy is a written rule in your instruction file that makes the cheap path the default and escalates only on evidence. The lever is the file, not per-task willpower. When a cheaper, near-flagship model lands, switching the default captures part of the saving; writing the rule into the harness captures the rest, because it then applies on every task without anyone remembering to.
 
 ## What to encode

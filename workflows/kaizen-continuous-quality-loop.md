@@ -19,6 +19,8 @@ maturity: emerging
 
 > Run an agent as a scan-then-repair loop that files small, single-purpose code-quality PRs a reviewer can accept quickly.
 
+Canonical web edition: https://agentpatterns.ai/workflows/kaizen-continuous-quality-loop/ · CC BY 4.0
+
 A Kaizen-style quality loop pairs a Scanning skill that finds and ranks quality tasks with a Repair skill that opens one small pull request at a time. Bloomberg's Pomona tool is the worked example: over a three-month team deployment it opened 39 PRs, 32 merged (82.1%), at a median time-to-close of 2h14m ([Pomona, arXiv:2606.06752](https://arxiv.org/abs/2606.06752v2)). The payoff is reviewer acceptance and trust for autonomous agent work, not raw merge speed — so the loop earns its place only under specific conditions.
 
 ## When this loop pays off

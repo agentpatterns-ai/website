@@ -19,6 +19,8 @@ maturity: emerging
 
 > Check an instruction file's rules in pairs; act on conflicts no choice satisfies and on precedence rules you own.
 
+Canonical web edition: https://agentpatterns.ai/verification/instruction-file-interference-audit/ · CC BY 4.0
+
 An interference audit reads an instruction file as a document rather than as instructions, splits it into blocks, and checks block pairs for rules that cannot both hold. Run it for findings that fail whichever way the model leans: a pair where every available action violates something, or a write path whose destination has no field for what the write produces. Precedence rules you write form a third class. The rest is maintenance work: duplication and drift. The one factorial study that manipulated contradictions and measured compliance found no compliance effect from contradictions ([McMillan, 2026](https://arxiv.org/abs/2605.10039v1)).
 
 The evidence is one preprint on three vendor prompts ([Mason, 2026](https://arxiv.org/abs/2603.08993v2)), with directed analysis on one of them.

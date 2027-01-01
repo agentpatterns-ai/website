@@ -19,6 +19,8 @@ maturity: emerging
 
 > An agent loop that executes whatever it proposed first spends its budget on optional work; choosing among three candidates recovered nearly all the lost success.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/first-proposal-execution/ · CC BY 4.0
+
 Give the loop more than one candidate action per cycle and make it choose. In a synthetic 24,000-episode benchmark under a shared 40,000-token ceiling, a loop that executed its first proposal reached the hard goal 67.42% of the time; the same loop choosing among three pre-generated candidates reached 96.53% ([Xiao et al., 2026, §9.1](https://arxiv.org/abs/2609.30662v1)). No live model was run: the authors call their benchmark "a mechanism-isolation testbed, not a prevalence estimator for real models", and note that "live-model validation remains necessary".
 
 ## What the benchmark isolates

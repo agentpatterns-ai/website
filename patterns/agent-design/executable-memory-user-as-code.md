@@ -19,6 +19,8 @@ maturity: emerging
 
 > Compile a user's memory log into typed code and call functions instead of retrieving passages — beats retrieval on aggregates, loses on plain recall.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/executable-memory-user-as-code/ · CC BY 4.0
+
 Executable memory represents a personalized agent's view of the user (trips, contacts, medical visits, transactions) as typed Python objects with rule functions rather than a corpus of retrievable text, so the agent answers a query by calling a function over those objects, `sum(t.cost for t in trips if t.year == 2024)`, instead of aggregating retrieved passages. That design beats text retrieval on aggregate queries, rule enforcement, and contradiction handling, and loses to it on plain recall. Two phases keep it honest: an append-only log preserves every observation, and a periodic checkpoint compiles the log into dataclasses ([Li 2026 — arXiv:2606.16707](https://arxiv.org/abs/2606.16707)). The codebase analogue (commits, ASTs, task graphs as code) is [code-native memory substrates](code-native-memory-substrates.md); this page covers the user-state instance.
 
 ## When the pattern pays

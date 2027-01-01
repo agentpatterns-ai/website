@@ -14,6 +14,8 @@ maturity: emerging
 
 > `/llms.txt` gives AI agents a curated entry point to your site at inference time — it improves agent navigation, not citation rates or search rankings.
 
+Canonical web edition: https://agentpatterns.ai/geo/llms-txt/ · CC BY 4.0
+
 Learn it hands-on with [Machine-Readable Corpora](https://learn.agentpatterns.ai/geo/machine-readable-corpora/) — a guided lesson with quizzes.
 
 ## What the spec specifies

@@ -21,6 +21,8 @@ maturity: emerging
 
 > A dropped constraint and a reachable unsafe action each score low alone; loss of control lives in their conjunction.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/constraint-loss-and-tool-reach-scored-separately/ · CC BY 4.0
+
 Agent safety reviews ask two questions on two rows. Does compaction keep the operating rules? Which unauthorized actions can this agent execute? Both can come back clear while the failure ships, because the risk sits in the interaction rather than in either column.
 
 Read the conditions before the numbers. Every figure below comes from a deterministic simulator with no real tools or downstream safeguards. Environment fidelity systematically shapes reported safety, and a survey of safety benchmarks found no evidence of ranking concordance across evaluation dimensions (W = 0.10, p = 0.94) ([Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents, arXiv:2605.16282v1](https://arxiv.org/abs/2605.16282v1)). Take the direction, not the forecast.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > A behavior spec is never shown to the agent. It exists so a judge can grade whether a recorded trajectory followed it.
 
+Canonical web edition: https://agentpatterns.ai/verification/behavior-specs/ · CC BY 4.0
+
 A behavior spec is a Markdown file that states the conduct you expect from an agent across many runs, written so a reviewer or an LLM judge can read a recorded trajectory and decide whether the behavior happened. Braintrust and Basis published the format as an open standard on 29 July 2026 ([Braintrust](https://www.braintrust.dev/blog/behavior-specs)), with the reference implementation released under Apache 2.0 ([braintrustdata/agentbehavior](https://github.com/braintrustdata/agentbehavior)). The file lives at `.agents/behaviors/<name>/BEHAVIOR.md` and carries YAML frontmatter with two required fields, `name` and `description`, plus a free-form Markdown body ([agentbehavior.dev](https://agentbehavior.dev)).
 
 ## When a behavior spec earns its cost

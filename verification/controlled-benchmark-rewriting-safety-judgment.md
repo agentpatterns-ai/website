@@ -20,6 +20,8 @@ maturity: emerging
 
 > Rewrite unsafe trajectories while keeping their risk labels fixed, then compare judgment accuracy to test robustness to deceptive wording.
 
+Canonical web edition: https://agentpatterns.ai/verification/controlled-benchmark-rewriting-safety-judgment/ · CC BY 4.0
+
 ## Why rewrite instead of collect more
 
 Safety benchmarks for tool-using agents are dominated by trajectories whose risk shows up in explicit cues: overt malicious instructions, blunt parameter values, recognizable jailbreak phrasing. A frontier model scores well by matching those cues without reasoning about the trajectory. R-Judge and similar suites use static unsafe trajectories that recent models have likely seen during training ([Zhang & Zhu, 2026](https://arxiv.org/abs/2605.03242)).

@@ -18,6 +18,8 @@ maturity: established
 
 > Wrap agent tool calls with middleware that validates policy before execution and signs each action receipt with a post-quantum signature, forming a tamper-evident audit chain.
 
+Canonical web edition: https://agentpatterns.ai/security/cryptographic-governance-audit-trail/ · CC BY 4.0
+
 ## The compliance gap
 
 An agent that logs tool calls to a writable file gives no proof the log was not altered after the fact. The [nibzard catalog](https://github.com/nibzard/awesome-agentic-patterns/blob/main/patterns/cryptographic-governance-audit-trail.md) notes that conventional logs already carry compliance weight under SOC 2 and EU AI Act Article 12. What they lack is tamper evidence and resistance to after-the-fact repudiation, which cryptographic signing adds.

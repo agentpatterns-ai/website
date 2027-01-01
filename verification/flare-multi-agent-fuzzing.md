@@ -20,6 +20,8 @@ maturity: established
 
 > FLARE applies coverage-guided fuzzing to multi-agent LLM systems, using interaction path coverage as the exploration signal to surface coordination failures behavioral evals miss.
 
+Canonical web edition: https://agentpatterns.ai/verification/flare-multi-agent-fuzzing/ · CC BY 4.0
+
 ## The testing gap in multi-agent systems
 
 Behavioral evals catch regressions on known scenarios but miss failures from unexpected interaction sequences. Multi-agent systems add failure modes single-agent systems lack:

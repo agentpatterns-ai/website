@@ -18,6 +18,8 @@ maturity: emerging
 
 > A worktree decides where an agent's edits land. It does not decide what the agent's process can reach.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/worktree-as-safety-boundary/ · CC BY 4.0
+
 A git worktree gives each agent its own directory and branch, so parallel agents stop overwriting each other's files. That is all it does. The agent still runs as the same operating system user, holds the same credentials, and sees the same filesystem, so a command it composes can name a path outside its tree. VS Code's harness documentation states this without hedging: "A worktree is a Git code-isolation boundary, not a security boundary. It does not restrict commands, network access, or access to files outside the worktree" ([VS Code — Agent harnesses](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses)).
 
 ## When the distinction matters

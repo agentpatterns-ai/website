@@ -21,6 +21,8 @@ status: current
 
 > Untrusted runtime context may inform an agent's reasoning, but it must never authorize a side-effecting action — separate "who suggested" from "who authorized" at dispatch.
 
+Canonical web edition: https://agentpatterns.ai/security/authority-confusion-untrusted-context/ · CC BY 4.0
+
 ## The failure mode
 
 The worst failure of a tool-using agent is rarely an obviously forbidden output. It is an ordinary, allowlisted action whose target or effect was steered by attacker-controlled context against the user's interest. [Qin et al., 2026](https://arxiv.org/abs/2605.28914) name this authority confusion and formalize it as `Suggested(action | History) ⇏ Justified(action | goal, History)`. A step can look reasonable given the conversation yet still not be authorized by the user's task.

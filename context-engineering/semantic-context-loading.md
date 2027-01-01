@@ -20,6 +20,8 @@ maturity: established
 
 > Query codebases through Language Server Protocol semantics — symbol lookup, reference finding, type navigation — rather than reading raw files.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/semantic-context-loading/ · CC BY 4.0
+
 !!! info "Also known as"
     [Retrieval-Augmented Agent Workflows](retrieval-augmented-agent-workflows.md), [Context Hub](context-hub.md), JIT Context, RAG
 

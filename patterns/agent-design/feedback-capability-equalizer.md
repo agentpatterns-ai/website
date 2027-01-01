@@ -19,6 +19,8 @@ maturity: emerging
 
 > Weaker models with high-quality iterative feedback outperform stronger models operating without feedback — feedback loop investment yields higher returns than model upgrades.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/feedback-capability-equalizer/ · CC BY 4.0
+
 ## The evidence
 
 ConvCodeWorld, an ICLR 2025 benchmark for conversational code generation, tested 16 LLMs across 9 feedback combinations. The central finding: DeepSeek-Coder-6.7B with expert verbal feedback achieved 82.8% Recall, exceeding GPT-4o's single-turn 50.8% — a 6.7B parameter model outperforming a frontier model through iterative feedback alone ([Han et al., ICLR 2025](https://arxiv.org/abs/2502.19852v1)).

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Keep a task in chat while intent is forming. Once intent is known, leave chat; repetition, run length, and triggers decide how much setup pays.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-surface-selection/ · CC BY 4.0
+
 A coding agent can run in a chat pane, an inline editor action, a background or cloud agent, a CI job, a comment thread, a hook, or a canvas. Which one fits depends on two facts about the task: whether you already know what you want, and whether the task happens once or keeps happening. Chat wins while intent is unknown. Once intent is known, chat loses, and the second fact sets how far the task moves: a one-off goes to an inline action, while a task that repeats, runs long, or starts from an event earns a surface that costs more to build. GitHub's own case against chat states the boundary directly: "as the user you know what you're going to do with it, and at that point chat is often the wrong UI" ([Burke Holland, GitHub Blog](https://github.blog/ai-and-ml/github-copilot/when-chat-is-the-wrong-ui/)).
 
 ## The two questions that decide it

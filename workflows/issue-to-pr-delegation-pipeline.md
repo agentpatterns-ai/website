@@ -16,6 +16,8 @@ maturity: adopted
 
 > Issue-to-PR delegation connects repeatable analysis, implementation, and review through explicit artifacts and handoffs, with separate execution and merge decisions.
 
+Canonical web edition: https://agentpatterns.ai/workflows/issue-to-pr-delegation-pipeline/ · CC BY 4.0
+
 An issue-to-PR delegation pipeline assigns work to agents and carries their outputs into checks and review. Use explicit stage boundaries when repeated tasks need different context, mandatory checks, or a separate review decision. Stripe mixes deterministic operations with agent work; Vercel assigns dedicated agents to specific tasks. These are different implementations of staged delivery ([Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), [Vercel](https://vercel.com/blog/building-a-software-factory-for-ai-sdk)).
 
 This workflow is tool-agnostic and belongs to [Factory Engineering](../factory-engineering/index.md). Choose boundaries around the work and its evidence; neither account establishes an optimal number of stages or agents.

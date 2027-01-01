@@ -18,6 +18,8 @@ maturity: established
 
 > A new tokenizer maps the same input to a different token count, so cost, context window, and rate limits shift while per-token pricing holds flat.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/tokenizer-swap-tax/ · CC BY 4.0
+
 Related lesson: [Measure Before You Optimize](https://learn.agentpatterns.ai/context-engineering/measure-before-you-optimize/) — this concept features in a hands-on lesson with quizzes.
 
 A tokenizer change is a hidden migration variable. Flat per-token pricing and an unchanged nominal context window make the upgrade look cost-neutral on the pricing page. The same text now maps to a different count, and that difference flows straight into spend forecasts, compaction triggers, and rate-limit planning.

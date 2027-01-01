@@ -20,6 +20,8 @@ status: current
 
 > An agent may propose actions and completion, but only validated evidence may write the specification state that decides whether it is done.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/specification-authority-boundary/ · CC BY 4.0
+
 A specification authority boundary separates two jobs most agent loops merge: proposing work, and recording that a requirement is satisfied. The agent keeps planning, tool selection, code generation, and repair, and loses exactly one capability. Under the SpecHarness runtime the agent "cannot modify the ledger, inject validator outcomes, mark obligations satisfied, or authorize finalization" ([Li et al., arXiv:2609.29921v1](https://arxiv.org/abs/2609.29921v1)).
 
 The failure it targets is measured. Across seven models on 87 SkillsBench tasks every valid run ended in a completion claim, and the held-out verifier rejected 28.7% to 37.9% of them. Agents satisfied only 79.6% to 86.4% of the 509 requirements extracted from their own prompts, workspace, and skill files ([arXiv:2609.29921v1](https://arxiv.org/abs/2609.29921v1)).

@@ -19,6 +19,8 @@ maturity: emerging
 
 > JIT compilation turns tasks into contract-validated code and replaces per-step screenshot-inference-act loops with one planning round and parallel execution.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-jit-compilation/ · CC BY 4.0
+
 Agent JIT compilation translates a natural-language task into code the runtime executes directly, with LLM and tool calls as first-class statements ([Winston et al., ICML 2026 — arXiv:2605.21470](https://arxiv.org/abs/2605.21470)). It pays off only when all four conditions hold. Otherwise, a sequential ReAct loop wins.
 
 ## Conditions for JIT compilation

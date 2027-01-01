@@ -18,6 +18,8 @@ maturity: emerging
 
 > A HUMANS.md profile is a draft personal file that tells agents how to write to you, when to ask, and when to interrupt.
 
+Canonical web edition: https://agentpatterns.ai/instructions/humans-md-personal-collaboration-profile/ · CC BY 4.0
+
 HUMANS.md is a draft format from cmdAI for one file per person, `~/.humans/HUMANS.md`, that coding agents read at session start. It holds preferences you approve about how an agent writes to you, asks you to decide, and interrupts you ([HUMANS.md](https://humansmd.dev/)). A repository's AGENTS.md describes the codebase. A profile follows the person across repositories ([specification](https://humansmd.dev/spec)).
 
 The specification is version 0.3 and says it is "not a stable release" ([specification](https://humansmd.dev/spec)). Every test result on this page comes from the project's own pages. Treat the format as a design to evaluate, not a standard to adopt.

@@ -16,6 +16,8 @@ status: current
 
 > A background layer that rewrites Copilot's memories and proposes instruction-file changes, with only one of its three write paths behind a review gate.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-dreaming/ · CC BY 4.0
+
 Copilot Dreaming analyzes your past Copilot sessions and merged pull request review feedback, then updates the context Copilot reads on the next task ([GitHub Docs](https://docs.github.com/copilot/concepts/prompting-and-context/copilot-dreaming)). It shipped in public preview on 28 October 2026, alongside Copilot Memory's general availability, and "Dreaming is opt-in" ([GitHub Changelog](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work)). Enabling it commits you to auditing a store that a second actor now writes to, because the off switch stops future runs and reverses nothing.
 
 ## Before you enable it

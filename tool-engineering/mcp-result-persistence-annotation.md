@@ -15,6 +15,8 @@ maturity: adopted
 
 > Claude Code lets an MCP server raise the size at which one tool's text result is saved to a file, up to 500,000 characters.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-result-persistence-annotation/ · CC BY 4.0
+
 ## What the annotation does
 
 By default, Claude Code saves a successful MCP result with no image content to a file once it is longer than 50,000 characters, and puts a file reference in the conversation. A server raises that threshold for one tool by setting `_meta["anthropic/maxResultSizeChars"]` on the tool, up to a ceiling of 500,000 characters ([Claude Code MCP docs](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)). For text content, `MAX_MCP_OUTPUT_TOKENS` then does not apply. Image data is still subject to that token limit.

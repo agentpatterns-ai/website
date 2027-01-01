@@ -14,6 +14,8 @@ maturity: established
 
 > Classify agent knowledge into three tiers — sourced, unverified, and hallucinated — to preserve useful training knowledge while maintaining accuracy standards.
 
+Canonical web edition: https://agentpatterns.ai/instructions/three-knowledge-tiers/ · CC BY 4.0
+
 ## The problem with binary accuracy rules
 
 Most anti-hallucination guidelines work on a binary: a claim either has a citation or it is rejected. This blurs two different kinds of unsourced knowledge:

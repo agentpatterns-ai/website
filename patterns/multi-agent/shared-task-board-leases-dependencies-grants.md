@@ -13,6 +13,8 @@ maturity: emerging
 
 > A shared task board adds fenced leases, dependency-gated readiness, and per-channel grants to agent claiming, and pays off once file locks stop being enough.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/shared-task-board-leases-dependencies-grants/ · CC BY 4.0
+
 Start with the cheaper mechanisms. Tasks that are independent and roughly uniform get claiming from file locks, with no dedicated orchestration service. A board earns its place when a stalled worker must not overwrite the next holder's result, when one task needs another's output, or when agents on different machines need different access to one backlog. The board described here is Vercel Board, an experimental product. Its only sources are Vercel's launch post and docs ([launch post](https://vercel.com/blog/introducing-vercel-board)).
 
 ## When a cheaper mechanism is enough

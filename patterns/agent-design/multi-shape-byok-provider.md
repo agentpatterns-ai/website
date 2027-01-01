@@ -19,6 +19,8 @@ maturity: adopted
 
 > One BYOK provider that natively speaks Chat Completions, Responses, and Messages — declared per endpoint — replaces one-off "OpenAI-compatible" adapters that silently down-translate capability.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/multi-shape-byok-provider/ · CC BY 4.0
+
 A multi-shape BYOK provider exposes a single configuration surface that supports several LLM API envelope shapes — `chat-completions`, `responses`, `messages` — and lets the operator declare which envelope each configured endpoint speaks. VS Code 1.121 ships this design as the Custom Endpoint provider: "We now ship a new BYOK provider, the Custom Endpoint provider, that lets you plug any Chat Completions, Responses, or Messages-compatible endpoint into Copilot Chat from a single configuration" ([VS Code 1.121 release notes](https://code.visualstudio.com/updates/v1_121)). The provider replaces the legacy single-shape `customoai`, "which only supported Chat Completions and is now marked for deprecation" ([VS Code 1.121 release notes](https://code.visualstudio.com/updates/v1_121)).
 
 ## The three-shape surface

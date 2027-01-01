@@ -20,6 +20,8 @@ maturity: emerging
 
 > A clean merge means the two patches edited different text, and they still broke tests in 105 of 108 constructed Django runs.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/clean-merge-as-compatibility-evidence/ · CC BY 4.0
+
 A merge that reports no conflict tells you the patches touched different lines. It says nothing about whether they still agree on what the code means. Three conditions have to hold together before that gap costs you anything. Two or more agents start from the same base commit and "solve their assigned tasks independently", neither seeing the other's finished edit, and one of them changes a contract the other depends on ([arXiv:2609.25396v1](https://arxiv.org/abs/2609.25396v1)). Miss any one and the risk is not there.
 
 ## The two rates in this paper are not the same number

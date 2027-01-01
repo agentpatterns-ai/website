@@ -17,6 +17,8 @@ status: current
 
 > Event-driven repository automation defined in Markdown and compiled to GitHub Actions, with defense-in-depth security and zero-secret-access agent containers.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/github-agentic-workflows/ · CC BY 4.0
+
 ## Two-file architecture
 
 You write a Markdown file with YAML frontmatter and natural-language instructions. `gh aw compile` produces a `.lock.yml` — the GitHub Actions workflow that runs. You edit only the Markdown file by hand; the lock file is generated and committed alongside it ([GitHub Blog](https://github.blog/ai-and-ml/automate-repository-tasks-with-github-agentic-workflows/)).

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Freeze what the predecessor already committed, then let the successor complete only the residual rather than restarting into duplicate effects.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/residual-completion-stateful-handoffs/ · CC BY 4.0
+
 Before switching models mid-task, ask whether you can replay the predecessor's effects for free. Where progress lives in a working tree, replay costs one more cheap run and restarting wins. Where the predecessor has already charged a card, sent a message, or mutated a shared record, a restart repeats that effect and the switch stops being a cost trade-off at all. Commitment-Frontier Residual Completion (CFRC) is the protocol for that second case. It derives a frozen contract from the accepted trajectory and admits the successor to finish only what remains ([Deng et al., arXiv:2609.13800v2](https://arxiv.org/abs/2609.13800v2)).
 
 ## When this applies, and when the opposite does

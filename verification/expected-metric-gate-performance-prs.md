@@ -20,6 +20,8 @@ status: current
 
 > Half of performance PRs that claim validation report no metric at all, so require the one the optimization is supposed to move.
 
+Canonical web edition: https://agentpatterns.ai/verification/expected-metric-gate-performance-prs/ · CC BY 4.0
+
 An expected-metric gate names two numbers a performance change must report before anyone accepts it: the metric the applied optimization is expected to improve, and the resource that optimization usually spends to get it. Asking instead whether the author validated the change sorts almost nothing, because nearly everyone says yes.
 
 Apply the gate where the change trades one resource for another and the effect cannot be read off the diff. Caching, buffering, request batching, lazy loading, and data-structure swaps all qualify. A dead-code deletion does not.

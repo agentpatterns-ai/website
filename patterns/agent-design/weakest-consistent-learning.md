@@ -18,6 +18,8 @@ maturity: emerging
 
 > Keep the weakest rule still consistent with the evidence when an agent distills learnings from experience, provided three conditions hold.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/weakest-consistent-learning/ · CC BY 4.0
+
 Weakest consistent learning is a selection rule for self-improving agent loops. When a loop writes something back into memory, an instruction file, or a skill, it persists the hypothesis that permits the most future cases while staying consistent with everything the run observed. The criterion comes from Michael Timothy Bennett's argument that a hypothesis's weakness, meaning the number of cases it permits, predicts generalization better than its brevity does ([Bennett, 2023](https://arxiv.org/abs/2301.12987v4)). Bennett studied propositional logic over binary arithmetic rather than coding agents, so applying it to agent memory is an inference that the conditions below have to carry.
 
 ## The three conditions

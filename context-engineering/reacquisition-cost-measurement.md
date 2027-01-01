@@ -19,6 +19,8 @@ maturity: emerging
 
 > Compaction that drops state an agent can only get by asking makes it spend its turn budget asking again, while completion rate stays flat.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/reacquisition-cost-measurement/ · CC BY 4.0
+
 Reacquisition cost is the extra retrieval work an agent does to rebuild state that compaction removed. Measure it by splitting the agent's tool calls into retrieval and execution, then comparing both counts across compression settings at a fixed turn budget. In a controlled study under a 24-turn horizon, retrieval calls rose in all six model and task-regime comparisons at 5x compression while execution calls stayed approximately stable in five of the six, and completion changed significantly in none of them ([Liu, arXiv:2608.16370v1](https://arxiv.org/abs/2608.16370v1)).
 
 ## Check these conditions first

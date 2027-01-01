@@ -18,6 +18,8 @@ maturity: emerging
 
 > Progressive disclosure leaves the model two skill decisions and fixes a third at thread start; a skill file or the application holds each answer.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/skill-disclosure-controller/ · CC BY 4.0
+
 Skill disclosure control is the choice of which component decides that a skill's contents enter the context window. Progressive disclosure answers it one way for every skill. The `name` and `description` "are loaded at startup for all skills", the full `SKILL.md` body "is loaded when the skill is activated", and supporting files load "as needed" ([Agent Skills specification](https://agentskills.io/specification)). The activation judgment is the agent's: a skill is "read only when the agent determines relevance" ([Deep Agents skills](https://docs.langchain.com/oss/python/deepagents/skills)). Three decisions sit inside that default, and each has a controller that already knows the answer.
 
 ## Check this first: the default did not change

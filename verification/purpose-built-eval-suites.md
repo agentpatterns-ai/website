@@ -20,6 +20,8 @@ maturity: emerging
 
 > A purpose-built eval suite scores your model, prompt, and harness together, answering a question no public leaderboard can answer for you.
 
+Canonical web edition: https://agentpatterns.ai/verification/purpose-built-eval-suites/ · CC BY 4.0
+
 A purpose-built eval suite is a small set of tasks taken from your own workload, run against named configurations of model, prompt, and harness, and scored by graders you wrote. Build one when you have a specific swap to decide and the closest public benchmark was measured on someone else's setup. Do not build one to have a scoreboard.
 
 ## Conditions that make it worth building

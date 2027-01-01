@@ -16,6 +16,8 @@ maturity: established
 
 > Output quality degrades as context fills; effective thresholds vary by task type across retrieval, reasoning, and code generation.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-window-dumb-zone/ · CC BY 4.0
+
 Take the [hands-on Dumb Zone lesson](https://learn.agentpatterns.ai/context-engineering/the-dumb-zone/), a guided walkthrough with quizzes.
 
 !!! info "Also known as"

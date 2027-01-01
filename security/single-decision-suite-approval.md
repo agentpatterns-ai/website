@@ -21,6 +21,8 @@ maturity: emerging
 
 > Approving a vendor's skill suite in one decision delegates the review unit to that vendor, and per-skill scanning afterwards cannot recover it.
 
+Canonical web edition: https://agentpatterns.ai/security/single-decision-suite-approval/ · CC BY 4.0
+
 A skill cascading attack distributes one malicious objective across two or more skills ([Zhu et al., 2026](https://arxiv.org/abs/2609.30383v1)). Each modified skill clears review alone, the combined execution produces harm, and reverting any one modification eliminates it. Zhu et al. model it on software supply-chain attacks such as the SolarWinds incident, "in which a malicious objective is distributed across independently trusted components". The delivery channel is ordinary adoption. Users "routinely install domain-specific suites from a single developer through one approval decision", so an attacker "can therefore engineer co-installation by packaging the malicious skills as a coherent suite under one vendor brand". Across 24 agent-and-backbone configurations, the cascades reached a global average attack success rate of 89.4%.
 
 ## When this applies

@@ -20,6 +20,8 @@ maturity: emerging
 
 > A clean static scan means no rule matched, and a runtime exploit stage confirmed vulnerabilities in 83 of 235 clean files it probed.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/static-clean-as-security-evidence/ · CC BY 4.0
+
 Reading a green Bandit and Semgrep run as the security gate for agent-written Python is the mistake. Two conditions set the cost. The code needs an input path an attacker controls, and your scanner configuration needs to be the one you think it is.
 
 ## The rate depends on which corpus you read

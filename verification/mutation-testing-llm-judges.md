@@ -19,6 +19,8 @@ maturity: emerging
 
 > Inject defects you named into inputs your judge should catch, then score kill ratio when the task has no ground truth to score against.
 
+Canonical web edition: https://agentpatterns.ai/verification/mutation-testing-llm-judges/ · CC BY 4.0
+
 You cannot score a judge on correctness when the task has no correct answer. Mutation testing sidesteps that by manufacturing the label: take a pair a human already accepted, apply an operator that breaks it in a way you can name, and ask whether the judge reports that specific defect. Kill ratio is the share of injected defects the judge caught, and it ranks judge configurations without any new human labeling.
 
 ## When this applies

@@ -13,6 +13,8 @@ maturity: adopted
 
 > A third isolation layer — separate from filesystem and network sandboxing — that prevents Bash subprocesses from escaping the agent's execution context through process-level tricks.
 
+Canonical web edition: https://agentpatterns.ai/security/subprocess-pid-namespace-sandboxing/ · CC BY 4.0
+
 ## What this adds
 
 [Dual-boundary sandboxing](dual-boundary-sandboxing.md) restricts what the agent can read, write, and reach over the network — but not the process tree a Bash invocation produces. A subprocess can still:

@@ -13,6 +13,8 @@ status: current
 
 > In VS Code 1.126, Copilot stores review comments on the agent host server, so feedback survives client disconnects and agents can act on it later.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/agent-host-review-comments/ · CC BY 4.0
+
 Server-side review comments change who can act on feedback and when. A background agent running on the agent host can read the comments you left, address them, and mark them resolved — even after your editor client has closed. VS Code 1.126 (released June 24, 2026) ships this transport under the name "Agentic code feedback with agent host harnesses" ([VS Code 1.126 release notes](https://code.visualstudio.com/updates/v1_126)). The value is greatest for async and background-agent workflows; for synchronous local review where the client never disconnects, the transport adds overhead without adding resilience.
 
 ## How it works

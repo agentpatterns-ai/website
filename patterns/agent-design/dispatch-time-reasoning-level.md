@@ -19,6 +19,8 @@ maturity: emerging
 
 > Delegating work to a cloud agent gives you one chance to set the reasoning level, and a mismatch surfaces only at review.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/dispatch-time-reasoning-level/ · CC BY 4.0
+
 Dispatch-time reasoning level is the effort setting you attach to a delegated task at hand-off, when it is the last input you can give before the run leaves your view. GitHub shipped the control for the Copilot cloud agent on 2026-08-03: you pick a reasoning level alongside the model when you start a task, on paid plans, for models that support it ([GitHub Changelog, 2026-08-03](https://github.blog/changelog/2026-08-03-customize-the-reasoning-level-for-copilot-cloud-agent)). Every entrypoint that offers the choice is a task-start entrypoint, such as assigning an issue to Copilot or leaving an `@copilot` pull request comment ([GitHub Docs: changing the AI model](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model)). None of them adjusts a run already under way.
 
 ## When per-dispatch selection earns its cost

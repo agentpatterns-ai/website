@@ -21,6 +21,8 @@ maturity: established
 
 > A three-artifact review cycle — dashboard, custom trace view, ad-hoc query — that makes eval and observability data legible to non-engineers without engineering present.
 
+Canonical web edition: https://agentpatterns.ai/workflows/stakeholder-trust-evals-observability/ · CC BY 4.0
+
 The pattern only earns trust when three preconditions hold: error-analysis narration is already happening, the headline metric is plural rather than a single composite score, and the artifact lives in a surface the audience already opens. Without any of those, the dashboard becomes vanity metrics that destroy trust faster than no artifact at all.
 
 ## Why stakeholder-facing evals and observability

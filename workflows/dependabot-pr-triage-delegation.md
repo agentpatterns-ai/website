@@ -20,6 +20,8 @@ status: current
 
 > Delegate Dependabot triage to a scheduled agent that only produces a digest, and set the boundary with the automation's tool grant.
 
+Canonical web edition: https://agentpatterns.ai/workflows/dependabot-pr-triage-delegation/ · CC BY 4.0
+
 Three conditions decide whether this is worth building. Your CI has to exercise the dependencies it covers, or the agent's central signal means nothing. Grouping and cooldown have to be configured already, because those solve the volume problem deterministically and for free. And the automation has to hold no write tool, because the agent's summary is a claim about risk that nothing in the pipeline verifies. Miss any of the three and you have added a confident narrator to a queue you were already approving too fast.
 
 ## The volume argument, and its limit

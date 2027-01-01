@@ -18,6 +18,8 @@ maturity: adopted
 
 > Oracle poisoning corrupts the knowledge graph an agent queries via tool-use, carrying its payload on the data path rather than the instruction path.
 
+Canonical web edition: https://agentpatterns.ai/security/oracle-poisoning-knowledge-graph/ · CC BY 4.0
+
 Related lesson: [The Payload That Waits](https://learn.agentpatterns.ai/security/the-payload-that-waits/) — this concept features in a hands-on lesson with quizzes.
 
 ## The threat model

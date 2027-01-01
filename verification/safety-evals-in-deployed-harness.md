@@ -18,6 +18,8 @@ maturity: emerging
 
 > A safety eval result covers its tested model and harness until shown to generalize, so test your deployed configuration before claiming anything about it.
 
+Canonical web edition: https://agentpatterns.ai/verification/safety-evals-in-deployed-harness/ · CC BY 4.0
+
 When your claim is about one deployed system, run the safety scenarios through the model, harness, instruction files, and tools that system uses. Menon and colleagues advise: "Evaluating a specific deployed system requires testing its actual model–harness configuration. Making broader claims about a model requires assessing whether those conclusions hold across relevant harnesses" ([Menon et al., arXiv:2612.09954v1](https://arxiv.org/abs/2612.09954v1), Section 5.2). The size and direction of a harness effect vary by model and behavior, and a matched test does not show that the agent is safe.
 
 ## What changing the harness does

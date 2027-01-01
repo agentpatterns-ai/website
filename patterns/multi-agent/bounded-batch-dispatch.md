@@ -19,6 +19,8 @@ maturity: adopted
 
 > Bounded batch dispatch runs large agent workloads as fixed-size sequential batches — one agent per item, N at a time — under API rate limits.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/bounded-batch-dispatch/ · CC BY 4.0
+
 ## The problem
 
 Two naive approaches break at scale.

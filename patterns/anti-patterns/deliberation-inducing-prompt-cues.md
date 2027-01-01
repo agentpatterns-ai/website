@@ -19,6 +19,8 @@ maturity: emerging
 
 > On small, well-specified coding tasks, deliberation cues multiply reasoning tokens several times over without a measured gain in correctness.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/deliberation-inducing-prompt-cues/ · CC BY 4.0
+
 A deliberation-inducing cue is a prompt phrase that asks a coding agent to think, explore, or weigh options instead of telling it what finished looks like. On tasks of four files or fewer, a preregistered benchmark over six reasoning models and two harnesses, totalling 4,643 valid runs across all its phases, found that these cues multiply reasoning tokens with no matching gain in task success ([Weinberger and Hozez, arXiv:2608.01347v1](https://arxiv.org/abs/2608.01347v1)).
 
 ## The pattern

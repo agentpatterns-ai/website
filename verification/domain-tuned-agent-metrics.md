@@ -18,6 +18,8 @@ maturity: emerging
 
 > Pair a generic rater with fixed checks written for your agent's own rules, and calibrate each check on failures caught and passes kept.
 
+Canonical web edition: https://agentpatterns.ai/verification/domain-tuned-agent-metrics/ · CC BY 4.0
+
 A generic rater is useful for triage. Add domain-tuned checks when you need a score change to mean the agent changed.
 
 The evidence is thin, so read every figure below as an illustration. All of them come from one vendor tutorial on one sample agent (travel-concierge, from the Agent Development Kit samples). The grading and calibration figures use 24 simulated sessions. The before-and-after pass rates use separate simulated runs over 13 scenarios. The payment rubric was calibrated on 2 true failures among 19 dev sessions, and the authors labeled the sessions themselves. The post calls its own hill-climb sample small. [Source: [Google, Tuning evaluation metrics to your agent's domain](https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/)]

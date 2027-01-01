@@ -17,6 +17,8 @@ maturity: adopted
 
 > An agent self-review loop runs code review, security scanning, and quality checks on its own output before submitting work for human review.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-self-review-loop/ · CC BY 4.0
+
 !!! info "Also known as"
     Review-Then-Implement Loop, Agent Review Loops
 

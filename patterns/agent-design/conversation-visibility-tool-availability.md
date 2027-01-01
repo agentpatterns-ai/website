@@ -18,6 +18,8 @@ maturity: emerging
 
 > A caller-scoped tool's availability can depend on conversation visibility as well as the asker's identity.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/conversation-visibility-tool-availability/ · CC BY 4.0
+
 Visibility-scoped tool availability shrinks an agent's live tool set when the conversation has more than one reader, whatever the asker is authorized to do. Two conditions have to hold first. The tool's authority or its result must depend on who asked, and the surface must be readable by other people. Where either fails, this audience-based reason for withdrawing the tool does not apply.
 
 LangChain supplies a chat-hosted example, with caller resolution already in place. LangChain's Slack integration "runs the agent as the resolved caller" in a channel exactly as in a direct message ([Connect Managed Deep Agents to Slack, LangChain docs](https://docs.langchain.com/langsmith/python/managed-deep-agents-channels-slack)). The readers are the missing piece, and LangChain treats that audience as a benefit: in channels "others can see how people use it" ([Chase and Broekhuizen, LangChain, 2026-10-24](https://www.langchain.com/blog/components-building-company-harness)).

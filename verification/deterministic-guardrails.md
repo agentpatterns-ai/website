@@ -13,6 +13,8 @@ maturity: established
 
 > Wrap agent output in hard, deterministic checks — linting, schema validation, CI gates — that enforce correctness regardless of what the agent produces.
 
+Canonical web edition: https://agentpatterns.ai/verification/deterministic-guardrails/ · CC BY 4.0
+
 Learn it hands-on with the [Guardrails Beat Guidance guided lesson](https://learn.agentpatterns.ai/verification/guardrails-beat-guidance/), which includes quizzes.
 
 ## The core distinction

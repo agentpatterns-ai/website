@@ -18,6 +18,8 @@ maturity: emerging
 
 > Layered policy resolution applies every matching role policy; deny lists and hook arrays accumulate, while allow lists and blocks follow listing order.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/layered-policy-resolution/ · CC BY 4.0
+
 Layered resolution matters when a developer matches multiple role policies. Claude apps gateway normally selects the first match and merges it with the catch-all base. Setting `managed.policy_mode: layered` includes every matching policy through the first `match: {}` entry ([gateway configuration](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-every-matching-policy)).
 
 The catch-all already supplies baseline settings in default mode. Layering changes how overlapping roles combine; it is unnecessary just to inherit an organization-wide baseline ([managed policy defaults](https://code.claude.com/docs/en/claude-apps-gateway-config#managed)).

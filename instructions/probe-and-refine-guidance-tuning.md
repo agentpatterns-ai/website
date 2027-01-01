@@ -17,6 +17,8 @@ maturity: emerging
 
 > Tune repository guidance by probing the agent with synthetic bug-fix tasks and refining the file on diagnosed failures — the artifact is model-specific calibration.
 
+Canonical web edition: https://agentpatterns.ai/instructions/probe-and-refine-guidance-tuning/ · CC BY 4.0
+
 ## When to reach for it
 
 Reach for probe-and-refine only when the model you ship with is fixed and the repo's code is relatively stable. The technique's largest documented gain on SWE-bench Verified is a 33.0% resolve rate, against 28.3% for static human-written guidance and 25.5% with no guidance file at all (p<0.001). That gain comes with a counterpart finding: guidance tuned on one base model collapses performance on a different one — Qwen-tuned guidance applied to Nemotron drops resolve rate from 27.0% to 13.2% ([Shepard & Albrecht, 2026](https://arxiv.org/abs/2606.20512v2)). Multi-model teams and fast-changing codebases get worse outcomes from a tuned artifact than from the manual practitioner loop in [Anthropic's skill-authoring guide](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills).

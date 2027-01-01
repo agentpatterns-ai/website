@@ -12,6 +12,8 @@ last_reviewed: 2026-05-27
 
 > Tool-specific patterns, workflows, and configuration guidance for the leading AI coding assistants.
 
+Canonical web edition: https://agentpatterns.ai/tools/ · CC BY 4.0
+
 ## [Claude Code](claude/index.md)
 
 Anthropic's CLI agent — hooks lifecycle, sub-agents, batch worktrees, session scheduling, agent SDK, and [extension points](claude/extension-points.md).

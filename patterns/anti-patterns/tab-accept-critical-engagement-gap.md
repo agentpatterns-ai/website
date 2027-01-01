@@ -20,6 +20,8 @@ status: current
 
 > A high tab-accept rate is not a stand-alone quality signal — under thin-verification conditions its correlation with critical engagement inverts.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/tab-accept-critical-engagement-gap/ · CC BY 4.0
+
 Under specific conditions — novice or learning-phase developers, load-bearing (non-boilerplate) completions, and thin downstream verification — a rising tab-accept rate correlates with falling reflective engagement, not with rising productivity. The finding is population- and task-conditional. Treating the raw rate as a stand-alone quality metric hides the second axis needed to interpret it.
 
 ## The conditions under which this bites

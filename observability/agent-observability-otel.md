@@ -20,6 +20,8 @@ maturity: established
 
 > Agent observability combines OpenTelemetry metrics, trajectory tracing, and audit trails to give cost attribution, compliance evidence, and debugging data that survives context resets.
 
+Canonical web edition: https://agentpatterns.ai/observability/agent-observability-otel/ · CC BY 4.0
+
 Learn it hands-on: [Attributing the Context](https://learn.agentpatterns.ai/observability/attributing-the-context/) — guided lesson with quizzes.
 
 !!! info "Also known as"

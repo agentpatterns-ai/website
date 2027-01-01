@@ -20,6 +20,8 @@ maturity: emerging
 
 > Typed signals and named library-time actions repair skill library defects no single-skill eval catches: redundant clones, missing validators, and type mismatches.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-library-technical-debt/ · CC BY 4.0
+
 Per-skill evals catch local defects. They miss interaction defects: overlapping descriptions misroute retrieval, mismatched types break composition, and stale skills produce broken output. SkillOps names this skill technical debt: library-level defects that degrade retrieval, composition, and execution even when each skill passes its eval. [Source: [SkillOps: Managing LLM Agent Skill Libraries as Self-Maintaining Software Ecosystems](https://arxiv.org/abs/2605.13716)]
 
 ## Why task-time repair misses library defects

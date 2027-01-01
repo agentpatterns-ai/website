@@ -14,6 +14,8 @@ status: current
 
 > From 2.1.353, Claude Code's launch trust dialog no longer lists a folder's hooks, so read the clone's settings files before you accept.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/trust-dialog-hook-review/ · CC BY 4.0
+
 From v2.1.353 (released December 18, 2026), the folder trust dialog at launch shows "only the folder or repository being trusted, one warning and a docs link" ([changelog 2.1.353](https://code.claude.com/docs/en/changelog#2-1-353)). It no longer lists the folder's rules, hooks or settings files. A command hook runs shell commands with your full user permissions ([hooks reference](https://code.claude.com/docs/en/hooks)). A cloned repository can commit hooks in `.claude/settings.json`, so read that file before you accept.
 
 ## What the gate holds back

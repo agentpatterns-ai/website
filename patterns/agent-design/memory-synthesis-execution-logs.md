@@ -15,6 +15,8 @@ maturity: established
 
 > Extract causal lessons from agent execution traces -- what worked, what failed, which approaches were abandoned and why -- so future runs improve.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/memory-synthesis-execution-logs/ · CC BY 4.0
+
 ## Recording versus learning
 
 Most agents [save what happened](../../observability/trajectory-logging-progress-files.md) without extracting why outcomes occurred. The gap is between configuration ("this build command works") and knowledge ("approach X fails for file type Y because Z").

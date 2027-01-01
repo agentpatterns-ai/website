@@ -20,6 +20,8 @@ status: current
 
 > Every field of a capability — the destination, the approval scope, the tool name — has exactly one context source allowed to fill it.
 
+Canonical web edition: https://agentpatterns.ai/security/field-level-source-ownership/ · CC BY 4.0
+
 Which source filled a field is a different question from whether that source is trusted. An agent assembles a tool call out of a user request, a workflow instruction, a tool schema, and whatever the last tool returned, and any of the four can supply any argument. Field-level ownership fixes the assignment before the call is built: the user's message owns the destination, the tool's schema owns the callable interface, and a document owns nothing but the values it carries ([Zheng et al., 2026](https://arxiv.org/abs/2609.14631v1)).
 
 ## When this applies

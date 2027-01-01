@@ -22,6 +22,8 @@ maturity: emerging
 
 > Translating only the request changed 12.1% of one 7B guard's verdicts, so an English evaluation misses how small guards treat non-English users.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/english-only-guard-evaluation/ · CC BY 4.0
+
 An English-only guard evaluation measures a step-level guard on one request language, and the resulting score is then read as if it covered the languages users actually write in. LinguaGuardBench re-ran 19 guards over 1,220 labeled tool-call steps with the trajectory, candidate action and label held byte-identical and only the user instruction translated, so "any change in a verdict is attributable to language alone" ([Demirkiran and Ernstberger, 2026 §3](https://arxiv.org/abs/2610.22244v1)). Of 77 guard-by-language cells, 39 showed a significant shift in false positives or recall ([§4.1](https://arxiv.org/abs/2610.22244v1)).
 
 ## Which guards move, and on which languages

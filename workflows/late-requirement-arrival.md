@@ -19,6 +19,8 @@ maturity: emerging
 
 > A requirement that arrives after the agent's first edit is followed by about twice the deletion of prior agent code as an ordinary edit.
 
+Canonical web edition: https://agentpatterns.ai/workflows/late-requirement-arrival/ · CC BY 4.0
+
 Across 3,553 eligible SWE-chat sessions, 18% to 22% of clean-start sessions carry at least one detected requirement that surfaced after implementation had started, and 54.0% of emergence events fall after the session midpoint. In the primary canonical matched analysis, 452 events average 57.5 invalidated lines of prior agent-written code against 29.4 for their set-weighted controls, a ratio of 1.96 (95% repository-bootstrap CI [1.31, 2.82]) or 28.2 additional lines [+10.1, +44.4] ([Jiang et al., 2026](https://arxiv.org/abs/2609.03028v1)).
 
 ## What the finding covers

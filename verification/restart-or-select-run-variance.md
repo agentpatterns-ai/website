@@ -20,6 +20,8 @@ maturity: emerging
 
 > In one replay study, restart schedules did not beat letting runs finish, while LLM judges selecting among finished runs recovered part of the gap.
 
+Canonical web edition: https://agentpatterns.ai/verification/restart-or-select-run-variance/ · CC BY 4.0
+
 A harness can answer run-to-run variance by restarting a run, or by running several and selecting one. A single-author preprint by Shabani compares the two on public leaderboard data with the agent's model held fixed ([arXiv:2612.47484v1](https://arxiv.org/abs/2612.47484v1)). Across two SWE-rebench sets (48 configurations) and Terminal-Bench 2.0 (67), with five runs per configuration and task, pass@5 exceeded [pass@1](pass-at-k-metrics.md) by 13 to 18 points. The data are observational, cover agents of early to mid 2026, and restarts are replayed offline.
 
 ## Restarts on a schedule

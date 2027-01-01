@@ -21,6 +21,8 @@ maturity: emerging
 
 > Restricting a paired with-skill comparison to the runs where the skill fired splits the sample on an event the treatment itself produced.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/trigger-conditioned-skill-comparisons/ · CC BY 4.0
+
 A trigger-conditioned comparison runs each task twice, once with the skill library reachable and once without. It then reports the paired difference over only the tasks where the agent actually retrieved something. That number diagnoses one harness under one protocol. It does not measure the effect of invoking the skill, because the filter that produced the subset sits downstream of the treatment ([arXiv:2609.33153v2](https://arxiv.org/abs/2609.33153v2), §3.5).
 
 ## When this bites

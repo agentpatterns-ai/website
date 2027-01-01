@@ -18,6 +18,8 @@ maturity: emerging
 
 > CoALA's propose -> evaluate -> select -> act loop is a vocabulary for locating where orchestration tactics intervene — not a runtime structure to enforce.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/coala-decision-making-loop/ · CC BY 4.0
+
 CoALA (Sumers et al., TMLR 2024) splits a language agent's decision step into a two-stage cycle. A planning stage runs the propose -> evaluate -> select sub-stages. An execution stage then performs the chosen action and observes the result ([arXiv:2309.02427](https://arxiv.org/abs/2309.02427)). The framework is descriptive: the authors "retrospectively survey and organise" existing agents (ReAct, Voyager, Tree of Thoughts, Reflexion) by which sub-stages each one instantiates ([CoALA §4](https://arxiv.org/html/2309.02427v3)). Used as a lens rather than a build recipe, the four-phase vocabulary makes phase-specific tactics on this site composable.
 
 ## When this lens helps

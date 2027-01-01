@@ -18,6 +18,8 @@ maturity: emerging
 
 > Policy gate rules written as a definition plus examples and counterexamples state the boundary that a one-sentence definition leaves the model to guess.
 
+Canonical web edition: https://agentpatterns.ai/security/policy-gate-rule-examples-counterexamples/ · CC BY 4.0
+
 A model-scored policy gate checks each proposed tool call against a set of rules, and each rule's text decides where the model draws the line. Write every rule as a one-sentence definition, a list of cases it covers, and a list of look-alike cases it does not. On the 23 models still available in one study, that change raised recall by 5.5 to 26.1 percentage points on every model and reduced false positives on 21 ([Beno, 2026](https://arxiv.org/abs/2611.02155v1)).
 
 ## When the boundary needs stating

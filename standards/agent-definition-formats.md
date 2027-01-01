@@ -16,6 +16,8 @@ maturity: established
 
 > Agent definitions control system prompt, tool access, model selection, and permissions — the format varies by tool but the concerns are the same across tools.
 
+Canonical web edition: https://agentpatterns.ai/standards/agent-definition-formats/ · CC BY 4.0
+
 ## What an agent definition controls
 
 Every agent definition answers the same questions, whatever the tool:

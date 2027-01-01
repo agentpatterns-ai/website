@@ -18,6 +18,8 @@ maturity: emerging
 
 > An intent graph written before any tool output gates each agent tool call. On replayed AgentDojo traces, its allowlist did most of the work.
 
+Canonical web edition: https://agentpatterns.ai/security/intent-graph-tool-call-audit/ · CC BY 4.0
+
 An intent-graph audit has an LLM write a plan once per task, before the agent reads any tool output. The plan lists the tools, argument values, and order the user's objective needs. Plain code then checks every tool call against that graph and blocks or flags the calls it does not cover. "Because the graph is produced from the trusted objective and the static tool catalog only, an injected instruction cannot enlarge it" ([Shavit, arXiv:2611.11305v1](https://arxiv.org/abs/2611.11305v1)).
 
 The planner sees the objective and the full tool catalog, never session data, and follows three rules ([§4.2](https://arxiv.org/abs/2611.11305v1)):

@@ -19,6 +19,8 @@ maturity: emerging
 
 > A permission classifier scores each command by its destructive surface, so it can allow a compromise and then deny the agent's cleanup.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/denied-remediation-path/ · CC BY 4.0
+
 Plan incident recovery to run outside the agent, because the gate that permitted the damage can refuse the command that undoes it. Johann Rehberger demonstrated this against Claude Code's auto mode: "In a few runs Claude tried to terminate the malware process once it noticed the compromise, but Auto Mode denied the cleanup command" ([Breaking Claude Code Opus 5 Auto Mode](https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/)). His summary of the shape: "The classifier allowed the creation of the malware process, but then it blocked the command intended to stop it."
 
 ## When this costs you something

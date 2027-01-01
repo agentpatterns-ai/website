@@ -14,6 +14,8 @@ status: current
 
 > A `PostToolUse` return from `Bash` does not prove the command finished, so a hook must not record a pass from it alone.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/posttooluse-backgrounded-commands/ · CC BY 4.0
+
 `PostToolUse` "Runs immediately after a tool completes successfully" ([hooks reference](https://code.claude.com/docs/en/hooks#posttooluse)). A call can complete while its command still runs. For a background command, Claude Code "runs the command asynchronously and immediately returns a background task ID" ([interactive mode](https://code.claude.com/docs/en/interactive-mode#how-backgrounding-works)).
 
 A foreground command can also move there later. The [2.1.352 changelog](https://code.claude.com/docs/en/changelog#2-1-352) describes a move that gives a hook no output:

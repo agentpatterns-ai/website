@@ -19,6 +19,8 @@ maturity: emerging
 
 > Swapping a role-matched agent into a long-running team costs little task score and 16 to 63 percent more communication per unit of progress.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/assuming-agent-interchangeability/ · CC BY 4.0
+
 The assumption breaks only where agents keep partner-specific memory across many episodes with the same teammates. In [Anthropic's research system](https://www.anthropic.com/engineering/multi-agent-research-system) subagents operate "in parallel with their own context windows". If yours get a fresh context per task and never record anything about each other, no convention forms and a swap breaks nothing. Where the memory persists, seating an equally capable agent costs something a success-rate dashboard cannot see.
 
 ## What the swap actually costs

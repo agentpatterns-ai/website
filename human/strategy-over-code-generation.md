@@ -14,6 +14,8 @@ maturity: adopted
 
 > AI accelerates code generation but cannot supply strategy — clear goals predict project success far more than how fast an agent writes code.
 
+Canonical web edition: https://agentpatterns.ai/human/strategy-over-code-generation/ · CC BY 4.0
+
 ## The evidence
 
 Over 80% of ML projects fail to deliver business value — twice the rate of traditional IT projects ([Prause, 2026](https://arxiv.org/abs/2601.01839v1)). This persists despite AI assistants increasing code production speed by 50–55% ([Peng et al., 2023](https://arxiv.org/abs/2302.06590v1)). The bottleneck is not code generation. It is strategic alignment.

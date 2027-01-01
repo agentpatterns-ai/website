@@ -18,6 +18,8 @@ maturity: established
 
 > Crosswalk that maps four agentic pattern vocabularies — Ng's four, Anthropic's five, Gulli's twenty-one, CoALA's three axes — to this site's canonical pages.
 
+Canonical web edition: https://agentpatterns.ai/patterns/pattern-vocabulary-crosswalk/ · CC BY 4.0
+
 External readers and AI agents arrive with whichever vocabulary their source used — "Reflection" from Andrew Ng, "Orchestrator-Workers" from Anthropic, "Goal Setting" from Antonio Gulli, "structured action space" from CoALA. This crosswalk is a navigation aid that resolves each external term to the site's canonical page for the same concept. It is not a second authoritative definition of any pattern: every row leads with the link, and the body lives on the linked page.
 
 For the cross-pattern trade-off view (token cost, latency, blast radius, verification cost), use the sibling [Pattern Selection Map](selection-map.md). For the broader cross-vendor terminology discussion (workflow vs agent vs assistant vs RAG pipeline), see [Agent Terminology Disambiguation](agent-design/agent-terminology-disambiguation.md). For an Anthropic-only mapping with augmented-LLM context, see [Anthropic's Effective Agents Framework](agent-design/anthropic-effective-agents-framework.md).

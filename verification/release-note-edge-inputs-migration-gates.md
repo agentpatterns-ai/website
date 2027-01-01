@@ -18,6 +18,8 @@ maturity: emerging
 
 > When a runtime migration must keep old outputs, gate a model's repair on one release-note edge input whose expected output comes from the old runtime.
 
+Canonical web edition: https://agentpatterns.ai/verification/release-note-edge-inputs-migration-gates/ · CC BY 4.0
+
 A preregistered study of CPython, Node.js and SQLite upgrades measured how many wrong repairs a release gate ships. Over the complete repair space of 52 affected test tasks, an all-assertions gate on typical inputs released 0.410 of wrong repairs. One edge input written from the release note cut that to 0.065, and false rejection stayed at 0.010 ([Chen et al., 2026](https://arxiv.org/abs/2611.08269v2)). Those figures cover choices among author-written fragments. Version 2 adds model-written programs executed in a container sandbox ([free-form addendum, section 6](https://arxiv.org/html/2611.08269v2#S6)).
 
 ## When this applies

@@ -19,6 +19,8 @@ maturity: adopted
 
 > Route the agent's todo-list maintenance to a small background model so the frontier model spends its attention budget on the active sub-task, not bookkeeping.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/background-todo-agent/ · CC BY 4.0
+
 A background todo agent is a separate, smaller model that owns the agent's plan and progress state. The frontier model focuses on the active step; the lightweight model reads partial outputs and updates the todo list out-of-band, keeping the plan out of the main model's prompt.
 
 It is a specialization of [cognitive reasoning vs execution separation](cognitive-reasoning-execution-separation.md) — the brain/hands principle applied to plan maintenance rather than tool execution — and presupposes per-role model routing.

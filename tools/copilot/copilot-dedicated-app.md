@@ -18,6 +18,8 @@ status: current
 
 > The GitHub Copilot dedicated app is a desktop client that makes the agent session the window's primary tenant; backend-held state carries cross-surface continuity.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-dedicated-app/ · CC BY 4.0
+
 The GitHub Copilot app is a [desktop client (Windows, macOS, Linux)](https://github.blog/changelog/2026-05-14-github-copilot-app-is-now-available-in-technical-preview/) in which agent sessions — not file buffers — are the primary unit of the window. Sessions start from issues, pull requests, prompts, or prior sessions; the home view is an inbox of GitHub work where the developer dispatches, monitors, reviews, and runs Agent Merge. It is the agent-first version of the [editor-and-manager surface separation](../../patterns/agent-design/editor-manager-surface-separation.md), taken to a separate OS-level process rather than a panel.
 
 ## What this app is not

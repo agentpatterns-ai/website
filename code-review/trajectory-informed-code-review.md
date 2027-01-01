@@ -18,6 +18,8 @@ maturity: emerging
 
 > Trajectory-informed code review lets an independent reviewer take leads from the author agent's run, then test them against the code.
 
+Canonical web edition: https://agentpatterns.ai/code-review/trajectory-informed-code-review/ · CC BY 4.0
+
 Trajectory-informed code review gives an independent review agent the coding agent's development trajectory beside the final diff and repository. A trajectory records the run that wrote the code: the user request, the agent's messages, its tool calls and their output, and its completion message ([Luo et al., arXiv:2611.31316v1](https://arxiv.org/abs/2611.31316v1)).
 
 ## Why the run can help

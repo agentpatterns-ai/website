@@ -18,6 +18,8 @@ maturity: adopted
 
 > Calibrate when an orchestrator hands work to a sub-agent versus finishes it inline — handoff cost and review tax can swamp the parallelism gain.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/delegation-threshold-calibration/ · CC BY 4.0
+
 The delegation threshold is the orchestrator's standing rule for when a sub-task is worth handing off. Raise it and the orchestrator finishes more work directly; lower it and it fans out earlier. The lever is not a free knob — every handoff carries fixed coordination cost, an [Anthropic-measured 15× token multiplier on true multi-agent topologies](https://www.anthropic.com/engineering/multi-agent-research-system), and a review tax on whatever the sub-agent returns. Delegation pays back only when the parallelism or context-isolation gain exceeds those costs. Calibrating the threshold is a separate concern from dispatch mechanics (see [async non-blocking sub-agent dispatch](../multi-agent/async-non-blocking-subagent-dispatch.md)) and from the prior human-to-agent decision (see [the delegation decision](delegation-decision.md)).
 
 At least one vendor has turned this threshold into a literal product setting rather than leaving it implicit in agent design: OpenAI's Codex CLI 0.142.0 exposes delegation aggressiveness as a `disabled` / `explicit-request-only` / `proactive` config at both thread and turn level ([Codex CLI changelog](https://developers.openai.com/codex/changelog)) — an operator-tunable mode for exactly the delegate-or-inline decision this page covers.

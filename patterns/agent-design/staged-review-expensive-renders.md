@@ -18,6 +18,8 @@ maturity: emerging
 
 > Cheap review stages pay when looking at the deliverable costs far more than specifying it, and each stage checks only what it preserves.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/staged-review-expensive-renders/ · CC BY 4.0
+
 Cost-staged review splits an agent's revise loop into stages ordered by inspection cost. The agent develops the work against a cheap proxy, a reviewer approves it, and the expensive artifact gets built from that. Two conditions decide whether the extra stages earn their keep. Inspection has to cost far more than specification, and you must be able to name what each cheap stage cannot show.
 
 ## First condition: inspection costs more than specification

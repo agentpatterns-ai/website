@@ -18,6 +18,8 @@ maturity: emerging
 
 > A surface switch keeps the session's harness, workspace, and worktree. A harness handoff keeps the conversation and can re-scope the tools.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/session-surface-switch-vs-handoff/ · CC BY 4.0
+
 Two operations continue an agent session, and they preserve different things. A surface switch opens the same live session in another interface. A handoff continues the same work under a different agent configuration. Both leave a transcript that reads as one unbroken conversation, so pick the move before you make it.
 
 ## When each move applies

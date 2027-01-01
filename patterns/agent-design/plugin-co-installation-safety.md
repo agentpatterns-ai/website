@@ -18,6 +18,8 @@ maturity: emerging
 
 > Conformance checks one plugin alone. Co-installation is the configuration users run, and nothing in the standard decides which plugin answers.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/plugin-co-installation-safety/ · CC BY 4.0
+
 Plugin co-installation safety is the set of packaging choices that keep your bundle working when a stranger's plugin is installed beside it. Agent Plugins v1.0.0 fixes where a bundle's files sit. It defines no qualified identity for a capability, no precedence rule when two installed plugins claim the same name, and no dependency relation between plugins, so "the same two plugins behave differently on different agents" ([AgentPluginZoo census](https://arxiv.org/abs/2609.23809v1)). That census covered 68,072 bundles across 30,655 repositories. Of the 31,901 that export a named capability, 81% share at least one name with another plugin, and a different-owner filter lowers that only to 74% ([AgentPluginZoo census](https://arxiv.org/abs/2609.23809v1)).
 
 ## When this applies

@@ -18,6 +18,8 @@ maturity: emerging
 
 > An eval supports a claim only when its design fits the claim's type and its metric tracks the property the claim names.
 
+Canonical web edition: https://agentpatterns.ai/verification/claim-matched-eval-design/ · CC BY 4.0
+
 Claim-matched eval design means you write down the claim first, then pick a design and a metric that can carry it. Anthropic's guidance opens the same way: "The first thing to ask when building an eval is: what is the question you're trying to answer?" ([Anthropic, Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)). The checks come from safety evals, and the construct problem is general. A review of 445 LLM benchmarks found patterns in "the measured phenomena, tasks, and scoring metrics which undermine the validity of the resulting claims" ([arXiv:2511.04703v1](https://arxiv.org/abs/2511.04703v1)).
 
 ## When the checks pay for themselves

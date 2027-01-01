@@ -15,6 +15,8 @@ status: current
 
 > Copilot's VS Code working set excludes terminal edits, so Keep and Undo review needs a separate check against repository changes.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/working-set-review-coverage/ · CC BY 4.0
+
 The working set records Copilot edits made through agent tools. VS Code 1.144 explicitly excludes changes made through terminal commands. Reviewers therefore need another source of changed files before approving the result ([VS Code 1.144 release notes](https://code.visualstudio.com/updates/v1_144#_review-copilot-file-edits-with-the-working-set-experimental)).
 
 ## Coverage of per-edit decisions

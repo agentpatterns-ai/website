@@ -21,6 +21,8 @@ status: current
 
 > Scheduled tasks and `/loop` now ask before running a skill that declares `allowed-tools` or hooks, so an unattended run needs a `Skill(name)` allow rule.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/unattended-skill-allow-rule/ · CC BY 4.0
+
 Claude Code 2.1.325 "Changed scheduled tasks and `/loop` to ask before running a skill that declares `allowed-tools` or hooks; add `Skill(name)` to `permissions.allow` to run it unattended" ([changelog 2.1.325](https://code.claude.com/docs/en/changelog#2-1-325)). A fire that hits this prompt waits for a person who is not there. The entry does not say whether a permission mode skips the prompt. It also does not separate session tasks from Desktop scheduled tasks.
 
 ## When the prompt fires

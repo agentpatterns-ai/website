@@ -19,6 +19,8 @@ maturity: emerging
 
 > Rank agent configs by a judge's best-worst picks fed to a utility model, not by averaging noisy absolute scores.
 
+Canonical web edition: https://agentpatterns.ai/verification/comparative-judging-config-ranking/ · CC BY 4.0
+
 Use comparative judging when the goal is to select the winning config in a bake-off and the quality signal is a noisy judge score. It replaces the mean of per-config absolute scores with two steps: a best-worst elicitation that asks a judge only for the strongest and weakest output in each batch, and a Plackett-Luce utility model that turns those choices into a global ranking ([Towards Data Science](https://towardsdatascience.com/stop-ranking-agent-configs-by-average-score/)). The technique answers "which config wins," not "does this config clear a bar" — pick it for the first question, keep absolute scoring for the second.
 
 ## How the method works

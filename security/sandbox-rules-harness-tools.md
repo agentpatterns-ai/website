@@ -17,6 +17,8 @@ maturity: adopted
 
 > Define sandbox rules only for tools your harness controls, and document explicitly that external tools enforce their own guardrails.
 
+Canonical web edition: https://agentpatterns.ai/security/sandbox-rules-harness-tools/ · CC BY 4.0
+
 ## The boundary problem
 
 Agents now reach tools from many sources: built-in shell tools, MCP servers, and user-provided tools. It is tempting to write one blanket sandbox policy that covers them all. That policy creates a false security assumption. It implies the harness enforces restrictions on tools it does not actually control.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Speculative planning drafts progressive and recovery candidates during tool-wait idle windows, then aggregates against the observation — worth it only when latency dominates dollar cost.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/idle-time-speculative-planning/ · CC BY 4.0
+
 Idle-time speculative planning is a ReAct-loop inference technique. It fills the wall-clock between tool dispatch and observation with K candidate next-steps drafted in parallel. Candidates are sampled from a posterior-updated mixture of two strategies, then aggregated against the real observation when it arrives. This lifts accuracy without lengthening the critical path ([Choi et al., arXiv:2605.22154](https://arxiv.org/abs/2605.22154)).
 
 ## When this applies

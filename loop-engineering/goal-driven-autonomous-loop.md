@@ -15,6 +15,8 @@ maturity: established
 
 > A single-session loop that injects an objective-and-budget prompt each turn, stopping when the agent declares the goal done or the token budget runs out.
 
+Canonical web edition: https://agentpatterns.ai/loop-engineering/goal-driven-autonomous-loop/ · CC BY 4.0
+
 ## The pattern
 
 The agent runs one accumulating conversation across many turns against a stored objective. After each turn, the harness injects a templated message that re-states the objective, reports the remaining budget, and demands a completion audit before the agent can mark the goal done. A second template (`budget_limit.md`) fires at the budget cap to wind the agent down. There are two stop conditions: the agent calls a "goal complete" tool, or the budget fires.

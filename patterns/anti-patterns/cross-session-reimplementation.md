@@ -19,6 +19,8 @@ maturity: emerging
 
 > Fresh agent sessions on one workspace read less repository code and rewrite their own earlier functions, and the tests still pass.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/cross-session-reimplementation/ · CC BY 4.0
+
 Cross-session re-implementation is duplicated logic that builds up when a chain of separate agent sessions extends the same codebase. A later session gets a task, does not call the helper an earlier session wrote, and writes an equivalent one. Each per-turn test run checks behavior, so the copy passes.
 
 ## Conditions

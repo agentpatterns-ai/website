@@ -18,6 +18,8 @@ maturity: established
 
 > Profile training samples by score variance before committing to RL fine-tuning — only the subset where the model sometimes succeeds and sometimes fails offers a real learning signal.
 
+Canonical web edition: https://agentpatterns.ai/verification/variance-based-rl-sample-selection/ · CC BY 4.0
+
 ## Why most training data contributes nothing
 
 Reinforcement learning fine-tuning needs a gradient signal. A sample produces no gradient when the model always gets it right (reward stays at the maximum) or always gets it wrong (reward stays at zero). This zero-variance majority is usually large. In a FinQA benchmark case study, about 85% of samples showed zero variance, so only 15% could contribute to learning. Running RL on the full dataset wastes roughly 6 times the compute that the productive slice alone needs.

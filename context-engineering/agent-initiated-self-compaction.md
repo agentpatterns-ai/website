@@ -18,6 +18,8 @@ maturity: emerging
 
 > Give the agent its own self-compaction tool and a firing rubric so it compacts on trajectory structure, not a fixed token count.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/agent-initiated-self-compaction/ · CC BY 4.0
+
 Agent-initiated self-compaction gives the model both a tool that condenses its own accumulated context and an explicit rubric for when to use it. The condition that makes it work leads the pattern: ship the two together. On its own the compaction tool is used unevenly across models and does not reliably help; the rubric supplies the firing signal the model cannot generate for itself ([Self-Compacting Language Model Agents, arxiv 2606.23525](https://arxiv.org/abs/2606.23525v2)).
 
 ## The two elements

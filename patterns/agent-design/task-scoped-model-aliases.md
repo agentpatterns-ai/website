@@ -19,6 +19,8 @@ maturity: emerging
 
 > A task-scoped model alias moves model choice from code into gateway configuration, so a model swap needs no redeploy.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/task-scoped-model-aliases/ · CC BY 4.0
+
 A task-scoped model alias is a name for a job, such as `vmc/coding-agent`, that the caller passes where a model string would go. A gateway resolves the name to a model and its settings. The team edits that mapping in one place.
 
 Vercel shipped this as Virtual Models on AI Gateway on 28 October 2026 ([Vercel](https://vercel.com/blog/ai-gateway-virtual-models)). This page rests on that one vendor post, so the precedence rules and swap timing below are Vercel's behavior, not a standard.

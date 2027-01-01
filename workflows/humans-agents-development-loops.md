@@ -15,6 +15,8 @@ maturity: established
 
 > Position humans to manage the loop, not inspect every artifact — throughput and quality compound when humans engineer the harness rather than gate outputs.
 
+Canonical web edition: https://agentpatterns.ai/workflows/humans-agents-development-loops/ · CC BY 4.0
+
 Learn it hands-on: [Where You Stand](https://learn.agentpatterns.ai/workflows/where-you-stand/) — guided lesson with quizzes.
 
 ## The loop hierarchy

@@ -18,6 +18,8 @@ maturity: emerging
 
 > Compile benign tool-call telemetry into a parameterized DFA, then enforce permitted sequences and parameter bounds at runtime. Unwhitelisted string parameters remain the residual attack surface.
 
+Canonical web edition: https://agentpatterns.ai/security/behavioral-firewall-tool-call-trajectories/ · CC BY 4.0
+
 ## Core concept
 
 A behavioral firewall converts a record of safe tool-call traces into a parameterized deterministic finite automaton (pDFA) that defines permitted tool sequences, sequential contexts, and parameter bounds. Every runtime tool call must traverse a transition the automaton accepts; anything off-path is rejected before reaching the tool ([Dang, 2026](https://arxiv.org/abs/2604.26274v1)).

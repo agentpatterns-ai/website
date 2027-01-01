@@ -19,6 +19,8 @@ maturity: emerging
 
 > Hold an agent's edit until its trajectory shows the repository observations that edit depends on, tracked as machine-checked conditions.
 
+Canonical web edition: https://agentpatterns.ai/verification/evidence-conditioned-execution/ · CC BY 4.0
+
 Evidence-conditioned execution interposes a layer between a coding agent and the repository. Per task, the layer compiles conditions describing what the agent should observe before each type of code modification or patch submission, tracks which the runtime trajectory has satisfied, and postpones any proposed action whose conditions remain unmet. A named implementation is ECLoop, which raised Pass@1 by 4.8 to 11.8 percentage points across two models and two agent scaffolds on all 500 instances of SWE-bench Verified, with no retraining and no scaffold change ([arxiv:2607.28815v1](https://arxiv.org/abs/2607.28815v1)). It gates the edit itself, which places it upstream of every gate that inspects work the agent has already produced.
 
 ## When this earns its cost

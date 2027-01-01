@@ -20,6 +20,8 @@ maturity: emerging
 
 > On large CLIs, a plain-language help search subcommand and thin skill let coding agents discover commands on demand without preloading help trees.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/task-described-cli-command-discovery/ · CC BY 4.0
+
 Task-described CLI command discovery pairs a plain-language search subcommand in a CLI binary with a thin skill that directs coding agents to search first. This applies [progressive disclosure](../patterns/agent-design/progressive-disclosure-agents.md) to command-line interfaces. Anthropic recommends tool search as tool libraries grow ([Anthropic Tool Search Tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)). Direct CLI evidence comes from one vendor release: Vercel CLI's `vercel help search`, announced November 19, 2026 by Software Engineer Melkey Moksyakov ([Vercel Changelog](https://vercel.com/changelog/agents-can-now-find-vercel-cli-commands-by-describing-the-task)). That announcement reports no accuracy, latency, or token benchmarks, so quantitative bounds below come from adjacent tool-search work.
 
 ## When CLI help search applies

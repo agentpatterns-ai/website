@@ -19,6 +19,8 @@ maturity: emerging
 
 > One run before and one after can misjudge a small agent change, so test every task type over repeated runs.
 
+Canonical web edition: https://agentpatterns.ai/verification/per-task-type-change-gate/ · CC BY 4.0
+
 This technique applies when a prompt, tool, or model change could move your score by only a few points. It also applies when a drop in one kind of task matters on its own. If you care only about large swings in the total, one run on each side can be enough.
 
 The numbers below come from one single-author preprint. It covers the τ-bench 2.0 retail domain, 114 tasks, and a gpt-4.1 simulated customer ([Kansal, 2026](https://arxiv.org/abs/2612.45641v1), Sections 3 and 6).

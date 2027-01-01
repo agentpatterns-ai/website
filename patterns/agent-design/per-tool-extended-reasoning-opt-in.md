@@ -19,6 +19,8 @@ maturity: adopted
 
 > A tool-design pattern in which one tool invocation opts itself into deeper reasoning via a per-call parameter, while the surrounding turn keeps its default effort.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-tool-extended-reasoning-opt-in/ · CC BY 4.0
+
 ## The primitive
 
 Per-tool extended reasoning opt-in is a tool-design pattern in which a single tool invocation carries a parameter that asks the runtime to spend more reasoning on this specific call — without raising the turn's global `reasoning_effort`. OpenAI shipped this shape in 2026 with the `return_token_budget` parameter on the Responses API web-search tool: callers opt into longer GPT-5+ reasoning web-search runs "for high-effort research and evaluation workloads" while every other call in the turn keeps its default budget ([OpenAI API changelog](https://platform.openai.com/docs/changelog), [Web search guide](https://platform.openai.com/docs/guides/tools-web-search)).

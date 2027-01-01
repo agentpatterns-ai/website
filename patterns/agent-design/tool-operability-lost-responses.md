@@ -19,6 +19,8 @@ maturity: emerging
 
 > Tool operability is whether a tool interface lets an agent continue safely after a lost response leaves committed and uncommitted state indistinguishable.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/tool-operability-lost-responses/ · CC BY 4.0
+
 Callability is whether the agent can form a valid call. Operability is whether it can decide what to do next once that call has returned, or failed to. The gap opens when an external effect commits and the response never arrives: the world where the payment went through and the world where it did not "may become indistinguishable to the agent even though they require different continuation actions" ([Wang, arXiv:2608.23628v1](https://arxiv.org/abs/2608.23628v1)). Retry and duplicate the charge, or abort and strand it. The schema was fine either way.
 
 ## When this pays

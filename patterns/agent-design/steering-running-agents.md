@@ -18,6 +18,8 @@ maturity: adopted
 
 > Steering a running agent sends a mid-execution message that redirects its tool calls without discarding the context it has already built.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/steering-running-agents/ · CC BY 4.0
+
 Learn it hands-on with the [guided Steering Running Agents lesson](https://learn.agentpatterns.ai/harness-engineering/steering-running-agents/), which includes quizzes.
 
 !!! note "Also known as"

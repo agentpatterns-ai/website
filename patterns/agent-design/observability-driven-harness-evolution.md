@@ -20,6 +20,8 @@ maturity: emerging
 
 > Pair every harness edit with a self-declared prediction, then verify it against the next round's outcome. The mismatch, not the score, drives convergence.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/observability-driven-harness-evolution/ · CC BY 4.0
+
 ## The mechanism
 
 Autonomous harness evolution fails the same way every time. An agent edits prompts, tools, or middleware, scores drop, and no one knows which edit caused the change. Trajectories run into millions of tokens and edits compound. Without per-edit attribution, the loop collapses into trial-and-error.

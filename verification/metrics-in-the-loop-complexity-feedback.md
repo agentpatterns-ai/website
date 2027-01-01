@@ -18,6 +18,8 @@ maturity: emerging
 
 > A short complexity report after each code-changing turn lowered erosion in agent-written code, and the study found no detectable change in held-out correctness.
 
+Canonical web edition: https://agentpatterns.ai/verification/metrics-in-the-loop-complexity-feedback/ · CC BY 4.0
+
 Metrics-in-the-loop (MITL) measures the code an agent has just changed and puts a short report into the agent's context before its next turn. The complexity report names changed functions whose cyclomatic complexity exceeds a limit. The coverage report names changed lines that the agent's own tests skip. The agent can then refactor or add tests before it builds on the weak code. The method needs no training, no reference solution and no access to held-out tests ([arXiv:2611.23817v1](https://arxiv.org/abs/2611.23817v1)).
 
 ## How the loop works

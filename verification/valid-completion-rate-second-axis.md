@@ -21,6 +21,8 @@ maturity: emerging
 
 > Valid Completion Rate counts runs that terminate normally and hand off an evaluable result, separately from whether they solved the task.
 
+Canonical web edition: https://agentpatterns.ai/verification/valid-completion-rate-second-axis/ · CC BY 4.0
+
 Valid Completion Rate (VCR) is the share of scheduled attempts that both stop normally and leave a state the evaluator can consume. Zhang and colleagues define it as the measure of "how often attempts terminate normally with valid evaluator handoff, regardless of task correctness", and they keep correctness out of the handoff test in all six of their benchmarks: "In every benchmark, correctness affects the official task outcome but is never part of the valid-handoff condition" ([Zhang et al., arXiv:2610.32483v1](https://arxiv.org/abs/2610.32483v1)).
 
 The two outcomes can diverge. A run can finish cleanly and solve nothing, and a run that died can still earn credit: "a run may complete validly without solving the task, or earn task credit despite abnormal termination" ([Zhang et al., arXiv:2610.32483v1](https://arxiv.org/abs/2610.32483v1)).

@@ -19,6 +19,8 @@ status: current
 
 > Authorization drift is when mid-run policy updates allow requests the initial policy denied, with no trusted grant behind the change.
 
+Canonical web edition: https://agentpatterns.ai/security/authorization-drift-policy-updates/ · CC BY 4.0
+
 This check applies when a model rewrites your agent's permission policy during a run, as [Progent](https://arxiv.org/abs/2504.11703v3) does after tool results. With fixed allow and deny rules and no runtime writer, there is no update to test. If no new grant can arrive mid-run, turn updates off or allow only narrowing. In one paper's tests on one model, both recorded zero drift ([Li et al., §6.2](https://arxiv.org/abs/2612.29904v1)).
 
 ## The check

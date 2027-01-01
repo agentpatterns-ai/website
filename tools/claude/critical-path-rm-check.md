@@ -14,6 +14,8 @@ status: current
 
 > Claude Code asks before an `rm` or `rmdir` aims at a critical path, and denies it where nobody can answer.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/critical-path-rm-check/ · CC BY 4.0
+
 Claude Code treats the filesystem root, your home directory and your working directory as critical paths. An `rm` or `rmdir` that targets one gets a prompt or a denial, and no allow rule or `PreToolUse` hook that returns `"allow"` approves it ([permission modes](https://code.claude.com/docs/en/permission-modes#critical-paths)). Release 2.1.330 (November 20, 2026) "Changed more `rm` commands aimed at the root, home, a top-level folder or the working folder to ask for approval; where nobody can answer, they're refused" ([changelog](https://code.claude.com/docs/en/changelog#2-1-330)). The entry does not list the added commands, so this page follows the current permission modes reference.
 
 ## What counts as a critical path

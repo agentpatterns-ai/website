@@ -18,6 +18,8 @@ status: current
 
 > A chat-window registry that aggregates CLI agent, agent mode, custom agent, and sub-agent runs into one filterable list, keyed by agent type plus session ID.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/unified-sessions-view/ · CC BY 4.0
+
 The unified sessions view is the JetBrains chat window's per-agent-type registry, surfaced alongside a locally-running Copilot CLI agent the IDE can dispatch into a worktree or workspace ([GitHub Changelog 2026-05-13](https://github.blog/changelog/2026-05-13-introducing-copilot-cli-agent-and-unified-sessions-view-in-github-copilot-for-jetbrains-ides)). Each row shows title, agent type, elapsed time, and status, filterable by either. The two features shipped together: the CLI agent is the new invocation surface, and the sessions view is the registry that catches its runs alongside agent mode, inline agent mode, custom agents, and sub-agents.
 
 ## When this pattern applies

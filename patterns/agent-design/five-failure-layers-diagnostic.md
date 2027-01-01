@@ -20,6 +20,8 @@ maturity: established
 
 > The Five-Failure-Layers Diagnostic checks each observed agent failure against five harness layers before a model swap.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/five-failure-layers-diagnostic/ · CC BY 4.0
+
 ## Attribution before model swaps
 
 When a coding agent fails, the default reaction is to suspect the model. The discipline inverts that: name the harness layer responsible first, then swap the model only after you have audited and ruled out every layer. A fixed enumeration enforces this. Open-ended root-cause exploration lets teams gravitate to "try a bigger model" because that conclusion is easier than fixing the actual gap.

@@ -20,6 +20,8 @@ status: archived
 
 > From Claude Code 2.1.284 up to 2.1.339, a one-shot permission answer in auto mode allowed one read outside the working directories.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/one-shot-permission-answers/ · CC BY 4.0
+
 Claude Code 2.1.339 removed the question this answer belonged to. The [changelog](https://code.claude.com/docs/en/changelog#2-1-339) reads: "Removed auto mode's one-time question before its first read outside the working directories; `permissions.blockReadsOutsideWorkingDirectories` still blocks such reads".
 
 ## History

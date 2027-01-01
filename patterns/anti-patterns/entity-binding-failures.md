@@ -19,6 +19,8 @@ status: current
 
 > An agent picks the right tool but binds it to the wrong real-world entity — the wrong Alex, the wrong thread, the wrong customer account.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/entity-binding-failures/ · CC BY 4.0
+
 ## The anti-pattern
 
 You evaluate an agent on whether it selects the correct tool and produces valid arguments, and you treat a green tool-selection score as proof the action was correct. It is not. "Email Alex about the launch" can select `send_email` flawlessly and still reach the wrong Alex, attach the wrong launch doc, or land in the wrong thread. Tool correctness and entity correctness are separate axes, and only one of them is on your dashboard.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Bind every test result to the code state that produced it, and preserve the last verified candidate, so revision cannot destroy a correct patch.
 
+Canonical web edition: https://agentpatterns.ai/verification/state-bound-repair-evidence/ · CC BY 4.0
+
 A generate-test-revise loop can find a correct patch and then throw it away. Across 900 forced-revision trajectories over 30 HumanEval repairs, current correctness fell from 0.820 after one revision to 0.673 after two while cumulative ever-correct rose to 0.847; 16.0% of trajectories held a correct patch and lost it by revision three ([Gao et al., 2026](https://arxiv.org/abs/2607.24604v1)). Finding the answer, retaining it, verifying it, and submitting it are four separate obligations. A bare loop implements only the first.
 
 ## When this earns its cost

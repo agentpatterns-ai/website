@@ -19,6 +19,8 @@ maturity: established
 
 > A large orchestrator agent invokes a tool that internally runs a small fine-tuned model. The SLM absorbs verbose intermediate context (file contents, terminal output, search results) and returns a compact answer — the orchestrator never sees the raw bytes.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/specialized-slm-as-agent-tool/ · CC BY 4.0
+
 A specialized-SLM-as-tool is nested model invocation hidden behind a tool-call interface. The orchestrator issues one tool call. Inside the tool, a smaller model runs its own loop over the underlying primitives (grep, file read, shell) and returns a summarized result. VS Code 1.118 ships two production examples — an "agentic search tool" and an "agentic execution tool" — and reports up to 20% token savings from the combination ([VS Code 1.118 release notes](https://code.visualstudio.com/updates/v1_118)).
 
 ## What makes this structurally different

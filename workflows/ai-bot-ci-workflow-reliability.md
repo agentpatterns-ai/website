@@ -19,6 +19,8 @@ maturity: emerging
 
 > Per-agent GitHub Actions workflow success rates span 29 points — 64.86% (Claude) to 94.44% (Codex) — but uneven samples and public-repo selection bound the reading.
 
+Canonical web edition: https://agentpatterns.ai/workflows/ai-bot-ci-workflow-reliability/ · CC BY 4.0
+
 ## The measurement
 
 A 2026 MSR Mining Challenge study analyzed 61,837 GitHub Actions workflow runs from 2,355 public repositories. It linked each run to a pull request authored by one of five agents: Claude, Devin, Cursor, Copilot, or Codex ([arXiv:2604.18334](https://arxiv.org/abs/2604.18334v1)). The runs come from the AIDev dataset ([arXiv:2602.09185](https://arxiv.org/abs/2602.09185v1)), which aggregates 932,791 agentic PRs across 116,211 repositories.

@@ -17,6 +17,8 @@ maturity: established
 
 > The same harness behaves differently on different backing models — treat the model as a first-class harness variable, not one generic configuration for all.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/per-model-harness-tuning/ · CC BY 4.0
+
 ## The pattern
 
 Frontier vendors train models on provider-specific prompt and tool conventions. A harness shaped for one violates the other's training distribution. Declare per-model overrides — system-prompt prefix and suffix, tool inclusion and naming, middleware, subagent configuration — that the harness applies whenever you select a particular model.

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Agent rewrites can broaden the claims you made, so the ownership rule holds: you answer for every sentence you ship.
 
+Canonical web edition: https://agentpatterns.ai/human/agent-rewrite-ownership-rule/ · CC BY 4.0
+
 Ask an agent to polish a design doc and it hands back claims slightly broader than the ones you made. Sophie Alpert's internal engineering policy at Clay names the reason: "There are no lossless transformations of natural-language text — every rewrite and rephrase changes the meaning of your writing, and if this is done by an entity that doesn't have the most detailed mental representation of what you personally were trying to communicate, information will be lost" ([Alpert, 2026](https://sophiebits.com/2026/06/25/there-are-no-lossless-transformations-of-natural-language-text)). The policy that follows still permits AI, and it makes the author answerable for the result.
 
 ## Where the loss is large enough to matter

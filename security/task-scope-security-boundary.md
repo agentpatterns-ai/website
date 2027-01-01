@@ -18,6 +18,8 @@ maturity: adopted
 
 > The breadth of an agent's task description is also the breadth of its attack surface. Narrowing scope is a security decision, not a UX detail.
 
+Canonical web edition: https://agentpatterns.ai/security/task-scope-security-boundary/ · CC BY 4.0
+
 ## Why scope is a security property
 
 With broad latitude — "review my emails and handle them" — injected instructions can plausibly extend that task without contradicting anything. No stated boundary exists to defend.

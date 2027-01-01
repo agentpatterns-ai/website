@@ -20,6 +20,8 @@ maturity: adopted
 
 > Three fields can say who is behind an agent's commit: the author string, a signature, and, where the platform records it, the authenticated pusher.
 
+Canonical web edition: https://agentpatterns.ai/workflows/agent-commit-attribution/ · CC BY 4.0
+
 ## Why attribution matters
 
 When an agent commits code, git records an author name and email. But without extra verification, any commit can claim any identity. As agents become regular contributors, three governance needs emerge:

@@ -14,6 +14,8 @@ status: current
 
 > Two independent controls decide what an embedded Copilot agent can reach, and a handoff framework adds tools to that set at invocation.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-sdk-tool-scoping/ · CC BY 4.0
+
 An application that embeds the Copilot SDK for non-coding work has to take tools away from the runtime as well as add them. `SessionConfig.AvailableTools` decides which tool names exist for a session. `OnPermissionRequest` decides whether a call proceeds. Setting one does nothing to the other, and the Interview Coach sample sets them in opposite directions: it narrows `AvailableTools` to host-supplied tools while handing the permission hook `PermissionHandler.ApproveAll` ([AgentDelegateFactory.cs](https://github.com/Azure-Samples/interview-coach-agent-framework/blob/main/src/InterviewCoach.Agent/AgentDelegateFactory.cs)).
 
 ## When this applies

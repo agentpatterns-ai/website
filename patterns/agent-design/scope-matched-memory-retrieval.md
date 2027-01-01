@@ -19,6 +19,8 @@ maturity: emerging
 
 > Retrieve a persisted skill only for the task family whose evidence certified it. Deploying a certified edit everywhere scored worse than learning nothing.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/scope-matched-memory-retrieval/ · CC BY 4.0
+
 Scope matching splits one persistence decision into two. The gate that tested an edit settles whether it is supported; retrieval scope settles where it may be used. [Cheng et al. (2026)](https://arxiv.org/abs/2609.29144v1) measure the second decision on a 12-round code-repair stream over nine task families, holding the proposals and the acceptance decisions fixed and changing nothing but which tasks read the stored skill.
 
 ## When it applies

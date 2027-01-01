@@ -20,6 +20,8 @@ maturity: emerging
 
 > Once an admin enables agent approval, it counts toward the required-approvals rule; scope what agents may clear first.
 
+Canonical web edition: https://agentpatterns.ai/code-review/agent-approval-authority/ · CC BY 4.0
+
 Commenting reviewers signal a human reader; approving reviewers discharge a merge precondition. GitHub moved Copilot code review across that line on 1 September 2026. The setting stays off until an admin enables it.
 
 ## What GitHub Copilot shipped

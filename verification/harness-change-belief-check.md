@@ -20,6 +20,8 @@ maturity: emerging
 
 > Changing one harness component can move what the agent believes about the task state while terminal success shows nothing, so diff the beliefs.
 
+Canonical web edition: https://agentpatterns.ai/verification/harness-change-belief-check/ · CC BY 4.0
+
 A harness belief check compares what the agent takes the task state to be under two harnesses. The harnesses differ in exactly one component, and the task, the model and the seed stay fixed. The output is a difference between two configurations. One run on its own produces no score. You elicit a structured reading of task state, failure mode, known constraints and recommended next action from each side, then compare those fields one at a time.
 
 Terminal success can be blind to the change. One study fixed the task, environment, base LLM, elicitation procedure, initial interaction record and random seed, and varied only the harness. It reports "substantial cross-harness belief divergence that is often invisible from terminal success alone and can propagate into different downstream actions" ([Yi and Song, arXiv:2607.04528v2](https://arxiv.org/abs/2607.04528v2)).

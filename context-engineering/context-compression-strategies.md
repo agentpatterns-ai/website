@@ -19,6 +19,8 @@ maturity: established
 
 > Tiered compression (offloading large payloads and summarizing history) keeps long-running agents within the context window without losing task continuity.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-compression-strategies/ · CC BY 4.0
+
 Learn it hands-on: [Offload vs Summarize](https://learn.agentpatterns.ai/context-engineering/context-compression/), a guided lesson with quizzes.
 
 ## The problem

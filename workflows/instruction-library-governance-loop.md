@@ -20,6 +20,8 @@ maturity: emerging
 
 > Govern instruction rules as a running loop: classify each recurrence as novelty or drift, then retire the rule into a mechanized check.
 
+Canonical web edition: https://agentpatterns.ai/workflows/instruction-library-governance-loop/ · CC BY 4.0
+
 An error-class governance loop is the operating cycle that runs after a correction has already been written into an instruction file. It watches for the corrected error class coming back and moves every rule along a fixed path from prose to a mechanized check to an archive. George Andrikopoulos argues that persistence mechanisms for corrections already ship while the discipline for governing them does not, and names the missing pieces as versioning with provenance, recurrence monitoring, counter-metrics, and retirement of stale rules ([arXiv 2608.19125v1](https://arxiv.org/abs/2608.19125v1)). His paper is a proposed operating model drawn from his own practice, with no control group and no measured results. The loop earns its cost only above a threshold, so start with the conditions.
 
 ## When this loop pays off

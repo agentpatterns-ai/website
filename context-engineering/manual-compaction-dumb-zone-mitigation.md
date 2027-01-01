@@ -14,6 +14,8 @@ maturity: established
 
 > Manual compaction reframes context management from memory cleanup to reasoning quality preservation, ahead of the auto-compaction trigger.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/manual-compaction-dumb-zone-mitigation/ · CC BY 4.0
+
 Learn it hands-on in [Compaction](https://learn.agentpatterns.ai/harness-engineering/compaction/), a guided lesson with quizzes.
 
 ## The gap

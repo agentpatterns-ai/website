@@ -21,6 +21,8 @@ maturity: emerging
 
 > A claim-to-evidence trace graph reorganizes a finished agent session so a reviewer starts at a claim and walks back to its evidence.
 
+Canonical web edition: https://agentpatterns.ai/verification/claim-to-evidence-trace-graphs/ · CC BY 4.0
+
 A claim-to-evidence trace graph is a review layer built over an agent session after it ends. It preserves the raw execution records, groups them into evidence units and workflow phases, turns artifacts into nodes, and joins those nodes with typed edges. A reviewer starts at a reported conclusion and follows support edges back to the work behind it ([Kim, Miao and Liu, 2026](https://arxiv.org/abs/2608.18398v1)).
 
 ## When this is worth building

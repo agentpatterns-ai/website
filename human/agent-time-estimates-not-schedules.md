@@ -16,6 +16,8 @@ status: current
 
 > Agent duration estimates reproduce the human timeline in the training data, so read them as a scope signal and bound the run separately.
 
+Canonical web edition: https://agentpatterns.ai/human/agent-time-estimates-not-schedules/ · CC BY 4.0
+
 Ask Claude Code how long a task will take and you get generated text, not a measurement. The model holds no clock, no record of its last comparable run, and no advance count of the tool calls the work needs. Eivind Kjosbakken puts the cause in the training distribution: "Claude has essentially been trained on human estimates of time" ([Kjosbakken, 2026-08-28](https://towardsdatascience.com/why-claude-code-time-estimates-are-poor/)). His worked case is a feature Claude scoped at "3-4 weeks of work" for a single engineer that "will typically be done within a single day, especially if you set up Claude in the correct way."
 
 Note the direction. The one practitioner report describes over-estimation by roughly an order of magnitude, because the model returns the human reference class for work an agent will execute. Teams brace for the overrun; the documented failure is the idle window.

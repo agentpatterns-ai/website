@@ -19,6 +19,8 @@ maturity: adopted
 
 > Claude Code hooks can call MCP tools. With `onFailure` unset, a lost server connection or session blocks the action in some cases (v2.1.353 or later).
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/hooks-invoking-mcp-tools/ · CC BY 4.0
+
 ## What the primitive is
 
 Claude Code v2.1.118 (2026-04-23) added `mcp_tool` as a hook handler kind ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-118)). A hook record names a configured MCP server and a tool on it, and can pass an `input` map with `${path}` substitution ([hooks reference](https://code.claude.com/docs/en/hooks#mcp-tool-hook-fields)).

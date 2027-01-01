@@ -19,6 +19,8 @@ maturity: emerging
 
 > Two LLM judges over 560 block-labeled agent actions composed to 1.2 to 1.4 independent layers. A rule layer plus one judge reached 1.9 to 2.1.
 
+Canonical web edition: https://agentpatterns.ai/verification/mechanism-class-gate-stacking/ · CC BY 4.0
+
 Stacked runtime gates for agent tool calls multiply their error rates only when their layers fail on different properties of the input. Four LLM judges reading the same action text do not, so a second judge behind the first cuts the joint leak by much less than multiplication predicts. A rule layer paired with one judge came close to the prediction on the same cases. Both readings come from 1,119 labeled agent actions across three corpora, 560 labeled block, with no adaptive adversary ([Yang, 2026, arXiv:2610.07359v1](https://arxiv.org/abs/2610.07359v1)).
 
 ## The conditions that bound the rule

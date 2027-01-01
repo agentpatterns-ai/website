@@ -17,6 +17,8 @@ last_reviewed: 2026-05-27
 
 > Team OS is a single git repository — curated by and for a coding agent — that acts as the shared cognitive substrate for a cross-functional team. Version control plus structured context files plus a natural-language git interface turns the repo into a queryable, auditable brain every role can read and write.
 
+Canonical web edition: https://agentpatterns.ai/frameworks/team-os/ · CC BY 4.0
+
 Most coding-agent patterns assume an engineer is driving. Team OS inverts the default: PMs, analysts, designers, and operators check structured knowledge into the repo and consume each other's expertise through the agent. The mechanism is specific — nested `CLAUDE.md` files deliver progressively-disclosed context, functional folders bound ownership, and the GitHub CLI or GitHub MCP collapses the git learning curve to natural language. The agent is the shared interface; the repo is the source of truth.
 
 The pattern is documented in Aakash Gupta's interview with Hannah Stulberg, a Product Manager at DoorDash and author of the *In the Weeds* Substack. Stulberg describes operating at a scale where "engineers are building product, designers are building product, PMs are shipping code" — roughly twenty people across functions collaborating through a single coding-agent-managed repo ([transcript](https://www.aakashg.com/hannah-stulberg-podcast/)). A [reference implementation](https://github.com/in-the-weeds-hannah-stulberg/team-os-example-repo) is published under CC BY-NC 4.0.

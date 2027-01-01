@@ -20,6 +20,8 @@ maturity: emerging
 
 > Collaboration between agents buys almost nothing on easy tasks and about twenty points on hard ones, at the same tenfold price.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/difficulty-aware-topology-selection/ · CC BY 4.0
+
 Choose the collaboration structure per task instead of fixing one for the whole system, under two conditions. Difficulty has to be estimable from the request before anything runs, and you need each structure's measured hit rate on your own workload to estimate from. The second condition is where most teams should stop and keep their single agent.
 
 ## What the payoff curve looks like

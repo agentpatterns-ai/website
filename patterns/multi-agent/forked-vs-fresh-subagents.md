@@ -18,6 +18,8 @@ maturity: emerging
 
 > Fork when the parent's mental model helps; start fresh when bias, trifecta exposure, or token budget makes inherited context a liability.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/forked-vs-fresh-subagents/ · CC BY 4.0
+
 Take the hands-on [Forked vs Fresh Subagents guided lesson](https://learn.agentpatterns.ai/multi-agent/forked-vs-fresh/) with quizzes.
 
 A forked subagent inherits the parent's entire system prompt, tools, and message history; a fresh subagent starts with only the task brief the orchestrator constructs. Claude Code first exposed the choice through `CLAUDE_CODE_FORK_SUBAGENT=1` and `/fork`, available since v2.1.117 ([Claude docs](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation)). Since v2.1.232 fork *mode* is on by default in interactive sessions and stays off by default under `-p` and in the Agent SDK ([Claude Code changelog](https://code.claude.com/docs/en/changelog#2-1-232), [Claude docs](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation)). Mode on means the option is available without the variable or `/fork`: a spawn is a fork only when it asks for `subagent_type: "fork"`, and that fork then inherits the full conversation and prompt cache. The same axis exists implicitly in every harness that spawns child agents — and the choice is per-task, not global: one orchestrator can fork for one delegation and start fresh for the next.

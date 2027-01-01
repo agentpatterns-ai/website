@@ -18,6 +18,8 @@ maturity: emerging
 
 > On scripted two-lookup tasks, a completed-check cue with an instruction to write raised both correct first writes and missed ones.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/completed-check-cue/ · CC BY 4.0
+
 A completed-check cue is a short note in context that names which required lookups have succeeded and shows their result versions. A preprint tests it at the point where an agent has both results and must now change state: an order exchange or a flight rebooking ([Zhang et al., arXiv:2612.34054v1](https://arxiv.org/abs/2612.34054v1)). In the study the cue brought writes forward, including wrong ones.
 
 ## What the controlled test found

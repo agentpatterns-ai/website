@@ -18,6 +18,8 @@ maturity: emerging
 
 > A four-stage agent pipeline runs system-level optimization across summarize, analyze, optimize, and verify roles so agents catch bottlenecks that span component boundaries.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/system-level-optimization-pipeline/ · CC BY 4.0
+
 !!! info "Also known as"
     Multi-Agent Performance Optimization, System-Wide Optimization Pipeline
 

@@ -16,6 +16,8 @@ maturity: established
 
 > The system prompt is recoverable input — putting secrets, credentials, or security-critical logic there is the vulnerability, not the leak that follows.
 
+Canonical web edition: https://agentpatterns.ai/security/system-prompt-not-a-secret-store/ · CC BY 4.0
+
 ## The anti-pattern
 
 Agent and harness builders stuff API keys, internal URLs, role rules, transaction limits, and guardrail logic into system prompts and treat the prompt as confidential. OWASP names this LLM07:2025 System Prompt Leakage and reframes the risk explicitly: "the system prompt should not be considered a secret, nor should it be used as a security control" ([OWASP LLM07:2025](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/)). The bug is not that prompts leak — it is the design choice to rely on their confidentiality.

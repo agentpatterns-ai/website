@@ -19,6 +19,8 @@ maturity: emerging
 
 > Where the runtime reuses prefixes, a policy that rewrites sent history can cut prompt volume 33.3% and raise executed prefill 608.5%.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/executed-prefill-accounting/ · CC BY 4.0
+
 Executed-prefill accounting scores a context policy on the input tokens the server actually processes, which is the logical prompt minus the tokens served from a reusable prefix ([Yu et al., arXiv:2610.34763v1](https://arxiv.org/abs/2610.34763v1)). Record it beside the request count instead of reporting prompt volume alone. Prompt volume misorders policies in one specific direction: "Prompt savings therefore increase executed prefill when a policy loses more reusable tokens than it removes" ([arXiv:2610.34763v1](https://arxiv.org/abs/2610.34763v1)).
 
 ## Check these conditions first

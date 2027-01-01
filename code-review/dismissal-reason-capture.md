@@ -18,6 +18,8 @@ maturity: emerging
 
 > A dismissal reason pays only where you can read it back per rule and the vocabulary separates "the finding is wrong" from "right, not here".
 
+Canonical web edition: https://agentpatterns.ai/code-review/dismissal-reason-capture/ · CC BY 4.0
+
 An agent reviewer's precision is invisible in the PR timeline, because a comment someone fixed and a comment someone rejected both end up resolved. Recording which one it was turns that into data, at the cost of one dropdown on an action people already take. Two things have to be true before the record is worth the click. You must be able to read the reason back through an API, grouped by the rule that fired. And the vocabulary must distinguish an incorrect finding from a correct one the team declined.
 
 ## What GitHub shipped, and where it goes

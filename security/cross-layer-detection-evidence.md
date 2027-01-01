@@ -20,6 +20,8 @@ maturity: emerging
 
 > Pair kernel and application telemetry when one session bounds both, you train your own detector, and post-hoc verdicts suffice; the attack mechanic fixes the layer.
 
+Canonical web edition: https://agentpatterns.ai/security/cross-layer-detection-evidence/ · CC BY 4.0
+
 Cross-layer evidence means scoring an agent session on two feature sets at once: the in-container syscall trace of the tool process tree, and the served tool manifest plus the agent transcript. On ACE, a corpus of 4,047 paired sessions across 17 threat models, composing the two gave the highest AUROC for all 10 detectors in distribution and for seven of 10 on held-out attack families ([King et al., 2026](https://arxiv.org/abs/2609.28915v1)). This is narrower than "collect more telemetry". An attack's effect lands in one channel or the other depending on what the attack does, and a detector reading one channel drops below the paper's 0.75 discrimination threshold on the mechanics that land in the other ([King et al., 2026](https://arxiv.org/abs/2609.28915v1)).
 
 ## When this applies

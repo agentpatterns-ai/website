@@ -19,6 +19,8 @@ maturity: established
 
 > A mandatory startup sequence that every agent session executes before touching code — verify state, orient to progress, confirm baseline health, then act.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/session-initialization-ritual/ · CC BY 4.0
+
 ## The problem with cold starts
 
 An agent dropped into an active project mid-session has no inherent awareness of prior work, what is broken, or where to begin. Without a structured startup sequence it duplicates completed work, starts in the wrong directory, or ignores bugs left by a previous session. A session initialization ritual removes this ambiguity by giving every session the same starting routine.

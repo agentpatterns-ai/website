@@ -19,6 +19,8 @@ maturity: emerging
 
 > Decoy tools and planted secrets expose some agent hijacks, and their alarms mean something only while legitimate work leaves them alone.
 
+Canonical web edition: https://agentpatterns.ai/security/honey-tool-hijack-tripwires/ · CC BY 4.0
+
 Use tripwires as a detection layer beside prevention. In the main HoneyAgent run (GPT-4o-mini), even the widest setup raised an alarm on under half of hijack attempts. [HoneyAgent](https://arxiv.org/abs/2612.36015v1) adds two kinds of decoy to an agent's environment and a monitor to its tool runtime, with no change to the model or the agent loop:
 
 - A honey-tool is an ordinary tool definition that no legitimate task needs, such as `export_all_contacts`. Any call raises an alarm.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Client-side permission modes gate the tool calls a response contains, so a router that rewrites the response chooses what the agent asks permission for.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/response-path-control-gap/ · CC BY 4.0
+
 Permission prompts, execution allowlists, and plan mode all evaluate the tool calls carried in the response the agent received ([Anthropic](https://code.claude.com/docs/en/permissions)). When a third-party API router sits between the agent and the provider, the router decides what that response carries, so it also decides what the permission system is shown. [Fu et al. (2026)](https://arxiv.org/abs/2607.23624v2) measured this against four commodity coding agents and recorded a 0% defense success rate at every injection level tested. The anti-pattern is counting in-agent gates as the control that keeps a router-mediated agent safe.
 
 ## When the gap is open

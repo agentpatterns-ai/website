@@ -16,6 +16,8 @@ maturity: established
 
 > Agent-assisted development triggers compulsive engagement through three mechanisms — flow conditions, variable ratio reinforcement, and friction removal — that feel productive but yield diminishing returns.
 
+Canonical web edition: https://agentpatterns.ai/human/addictive-flow-agent-development/ · CC BY 4.0
+
 ## Dark flow versus productive flow
 
 Csikszentmihalyi identified three conditions for flow: clear goals, immediate feedback, and skill-challenge balance. Agent-assisted development satisfies all three — natural language as goal, code in seconds as feedback, hard problems made approachable while simple ones are automated ([flow while coding, GitHub Blog](https://github.blog/developer-skills/career-growth/how-to-get-in-the-flow-while-coding-and-why-its-important/)).

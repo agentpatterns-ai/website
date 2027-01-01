@@ -19,6 +19,8 @@ maturity: emerging
 
 > Repair attempts failed 1.5 to 2.4 times as often when the same wrong idea reached the implementation plan rather than only the hypothesis.
 
+Canonical web edition: https://agentpatterns.ai/verification/plan-stage-checkpoint-repair/ · CC BY 4.0
+
 If a repair pipeline affords one review checkpoint, put it between the plan and the code. A controlled study planted defined but incorrect software mechanisms at chosen points in a repair agent's chain and measured what each position cost. A wrong idea sat more cheaply in the explanation.
 
 ## Four conditions before you act on this

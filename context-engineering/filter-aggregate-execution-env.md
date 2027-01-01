@@ -15,6 +15,8 @@ maturity: adopted
 
 > Run data processing logic inside the code execution sandbox before surfacing results to the model, so only the relevant subset of data enters context.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/filter-aggregate-execution-env/ · CC BY 4.0
+
 Related lesson: [Code Mode](https://learn.agentpatterns.ai/mcp-server-design/code-mode/) covers this concept in a hands-on lesson with quizzes.
 
 ## The problem

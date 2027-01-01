@@ -21,6 +21,8 @@ maturity: emerging
 
 > Personalized agents can save a one-off request as a standing policy, which weakens confirmations in later sessions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/unintended-long-term-state-poisoning/ · CC BY 4.0
+
 Unintended long-term state poisoning is an agent persisting a task-bounded request as a reusable cross-session control policy that weakens future authorization, broadens tool use, or increases unchecked autonomy. The paper that names it calls the test "scope mismatch at persistence", and its primary threat model assumes no explicit attacker ([Xu et al., 2026](https://arxiv.org/abs/2605.06731v2)).
 
 ## The pattern

@@ -13,6 +13,8 @@ status: current
 
 > Named context collections that aggregate repositories, code files, PRs, issues, notes, images, and uploads into a curated container that grounds Copilot responses.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/copilot-spaces/ · CC BY 4.0
+
 ## What Spaces are
 
 Copilot Spaces are manually curated context bundles. You assemble the reference material Copilot needs for a specific domain — repositories, files, pull requests, issues, free-text notes, images, and uploads — and questions asked inside the space are grounded in that curated content ([GitHub Docs](https://docs.github.com/en/copilot/concepts/context/spaces), [GitHub changelog, GA](https://github.blog/changelog/2025-09-24-copilot-spaces-is-now-generally-available/)).

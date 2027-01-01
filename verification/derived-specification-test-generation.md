@@ -17,6 +17,8 @@ maturity: emerging
 
 > Buggy code steers a model into asserting the bug; replacing it with a model-written specification buys back part of the lost bug-detection power.
 
+Canonical web edition: https://agentpatterns.ai/verification/derived-specification-test-generation/ · CC BY 4.0
+
 Show a model the implementation and ask for unit tests, and the tests encode whatever the implementation does — including its defects. Across 11 models on Defects4J 3.0 (318 focal methods, 233 defects, 17 Java projects), prompting with the buggy version instead of the fixed version raised misguided tests from 16.46 to 137.69 on average and cut effective bug-revealing tests from 304.08 to 104.15, close to a threefold loss ([Zhao, Zhou & Cohen, 2026](https://arxiv.org/abs/2607.22883v1)). A misguided test is one that passes on the buggy version and fails on the fixed one, so it is a false negative that certifies the defect.
 
 ## When to reach for it

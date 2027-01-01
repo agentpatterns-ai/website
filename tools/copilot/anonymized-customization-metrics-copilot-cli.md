@@ -20,6 +20,8 @@ status: current
 
 > Before the 22 October 2026 release the Copilot usage metrics API counted how often CLI customizations ran without naming any customization your organization wrote.
 
+Canonical web edition: https://agentpatterns.ai/tools/copilot/anonymized-customization-metrics-copilot-cli/ · CC BY 4.0
+
 On 22 October 2026 the five `totals_by_*` arrays began to "show the configured name of a customer-defined item instead of `other` or `custom`" ([GitHub Changelog, 2026-10-22](https://github.blog/changelog/2026-10-22-custom-skills-agents-and-mcp-servers-in-usage-metrics-api)). The anonymization below holds for earlier report days, and later only where a documented condition still groups an item (see [named customization metrics](named-customization-metrics-copilot.md)). The counts "are calculated the same way as before" (same source).
 
 On 17 September 2026 the Copilot usage metrics API gained ten fields for Copilot CLI customizations: five arrays listing "up to five items with the most recorded activity" with an `interaction_count` each, and five fields that "count the number of different items used" ([GitHub Changelog, 2026-09-17](https://github.blog/changelog/2026-09-17-agentic-cli-customizations-now-in-the-usage-metrics-api)). Neither half named anything your team wrote. "To protect privacy, customer-defined names are not shown. Skills, custom agents, MCP servers, and plugins are grouped under `other`", and customer-defined slash commands appeared under `custom` (same source). For that period the payload said how much customization happened and how varied it was, never which of your files earned its maintenance.

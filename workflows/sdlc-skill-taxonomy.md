@@ -18,6 +18,8 @@ maturity: adopted
 
 > Organize a skill library around SDLC phases so phase-entry commands activate only the relevant skills — keeping selection deterministic as the library grows past the five-skill personal scale.
 
+Canonical web edition: https://agentpatterns.ai/workflows/sdlc-skill-taxonomy/ · CC BY 4.0
+
 ## The selection problem at project scale
 
 A personal skill library of five focused skills works because the descriptions stay distinct. As the library grows, overlapping descriptions make selection unreliable: the model cannot tell `code-review-and-quality` from `debugging-and-error-recovery` when both apply to a broken build. Anthropic's tool-authoring guidance notes that "when tools overlap in function or have a vague purpose, agents can get confused about which ones to use," and that "too many tools or overlapping tools can also distract agents from pursuing efficient strategies" ([Anthropic guidance on writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)). The fix is structural, not editorial: partition skills by lifecycle phase so the active set stays small and distinct.

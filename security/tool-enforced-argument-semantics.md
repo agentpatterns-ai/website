@@ -21,6 +21,8 @@ status: current
 
 > A tool call that satisfies the schema can still break what the tool's description promised, and the schema is all the orchestrator checked.
 
+Canonical web edition: https://agentpatterns.ai/security/tool-enforced-argument-semantics/ · CC BY 4.0
+
 Tool-enforced argument semantics means checking, inside a tool's own code, every security property the tool's documentation implies about its arguments. That property is normally absent from the schema: a string described as a path inside the workspace implies containment that `"type": "string"` cannot express. A call that breaks such a property while passing the schema is a semantic security bug, one of the "executions that satisfy a tool's syntactic interface but violate a security property implied by its documented semantics" ([ToFu, arXiv:2610.13651v1](https://arxiv.org/abs/2610.13651v1)).
 
 ## Two conditions before this applies to you

@@ -17,6 +17,8 @@ maturity: established
 
 > The runtime is the layer beneath the harness — durable execution, lifecycle controls, streaming, versioned APIs. Long-horizon agents fail at the runtime layer first.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/deep-agent-runtime/ · CC BY 4.0
+
 ## Harness vs runtime
 
 The harness gives the agent prompts, tools, and skills inside the loop. The runtime keeps the loop running across crashes, deploys, pauses, and concurrent inputs. LangChain: "To build a good agent, you need a good harness. To deploy that agent, you need a good runtime. The runtime is everything underneath: durable execution, memory, multi-tenancy, observability, the machinery that keeps an agent running in production" ([Runkle & Trivedy, LangChain, 2026-04-20](https://www.langchain.com/blog/runtime-behind-production-deep-agents)).

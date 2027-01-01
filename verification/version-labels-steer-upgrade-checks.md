@@ -14,6 +14,8 @@ maturity: emerging
 
 > In one vendor test, the version label changed how hard some agents checked a breaking upgrade; others checked every time.
 
+Canonical web edition: https://agentpatterns.ai/verification/version-labels-steer-upgrade-checks/ · CC BY 4.0
+
 Some models let the version label set how hard they check a dependency upgrade. Microsoft ran one breaking change under a patch label and a major label with byte-identical library code ([Mastykarz, 2026](https://devblogs.microsoft.com/blog/do-ai-coding-agents-care-about-semver/), "Same code, different version number"). Claude Sonnet 5.5 ran the tests or read the new code in 2 of 10 runs under the patch label and 10 of 10 under the major label. That is n=10 per label. In the post's second experiment the same model's gap, 4 of 30 unchecked merges against 0 of 30, is rated "Inconclusive, leaning toward an effect". The evidence is one vendor blog post: a made-up library, a deliberately mislabeled break, small apps, no release notes, and no published fixtures or trajectories. The page cites no independent replication of the label result.
 
 ## What the two experiments found

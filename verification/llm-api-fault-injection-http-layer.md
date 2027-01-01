@@ -20,6 +20,8 @@ maturity: emerging
 
 > Fault injection at the HTTP layer corrupts named LLM response fields to yield a robustness score that tracks agent architecture more than model choice.
 
+Canonical web edition: https://agentpatterns.ai/verification/llm-api-fault-injection-http-layer/ · CC BY 4.0
+
 HTTP-layer fault injection wraps the agent's HTTP client, forwards each LLM request to the real provider, then mutates a named field of the response before the agent reads it. AgentChaos implements this by monkey-patching `httpx.AsyncClient` and matching outgoing requests to LLM endpoints such as `/chat/completions`, so no agent source code changes ([Tan et al., 2026](https://arxiv.org/abs/2608.06790v1)).
 
 ## When this technique pays off
@@ -76,6 +78,7 @@ A single configuration names four things: the fault type, the target field, the 
 - [Tool-Use Sim-to-Real Perturbation Taxonomy](tool-use-sim-to-real-perturbation-taxonomy.md) — perturbs tool observations and actions rather than the model's own response
 - [FLARE: Coverage-Guided Fuzzing for Multi-Agent LLM Systems](flare-multi-agent-fuzzing.md) — explores the input space instead of corrupting a fixed response field
 - [Handoff-Boundary Fault Injection (llmmas-otel)](handoff-boundary-fault-injection.md) — injects at the agent-to-agent message boundary this transport-layer wrapper cannot reach, and scores runtime amplification rather than pass@1
+- [Agent Chaos Loop](agent-driven-chaos-loop.md) — a staging example that pairs fault injection with fixes based on telemetry
 - [Planted-Bug Methodology: Deliberate Bugs as Observability Calibration](planted-bug-observability-calibration.md) — the same inject-then-check-detection loop applied to instrumentation
 - [Trajectory Decomposition: Diagnose Where Coding Agents Fail](trajectory-decomposition-diagnosis.md) — per-stage attribution for the runs an injection campaign flags
 - [Agent Circuit Breaker](../patterns/agent-design/agent-circuit-breaker.md) — the runtime mitigation for the crash faults this technique simulates

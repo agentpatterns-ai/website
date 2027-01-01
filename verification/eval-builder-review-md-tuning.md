@@ -16,6 +16,8 @@ status: current
 
 > `/eval-builder` replays `/code-review` on past pull requests that introduced a bug, so you can compare recall and noise before and after a `REVIEW.md` rule.
 
+Canonical web edition: https://agentpatterns.ai/verification/eval-builder-review-md-tuning/ · CC BY 4.0
+
 Treat the scores as a beta signal from a small sample. `/eval-builder` "is in public beta", needs a subscription and telemetry, and scores the local `/code-review` command, not the managed Code Review service. The first test set holds "up to three" pull requests that introduced a bug, while the docs say to aim for "at least 20" ([Claude Code docs](https://code.claude.com/docs/en/eval-builder)).
 
 ## Requirements and limits

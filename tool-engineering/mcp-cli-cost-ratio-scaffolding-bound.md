@@ -20,6 +20,8 @@ maturity: emerging
 
 > A published MCP-versus-CLI cost ratio describes the tested interface and agent scaffolding; changing either can change cost.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/mcp-cli-cost-ratio-scaffolding-bound/ · CC BY 4.0
+
 A cost ratio between MCP tool access and CLI tool access describes the tested pairing of interface and agent scaffolding. Across one fixed software task run on seven scaffoldings and five models, thirteen strictly paired MCP-to-CLI ratios spanned 0.43x to 29x, with outliers on both sides ([Alier Forment et al., arXiv:2608.08654v1](https://arxiv.org/abs/2608.08654v1)). A ratio under 1.0 is a pairing where MCP came out cheaper. Read a quoted multiplier as a report about someone else's harness, and measure the delta in yours before migrating tool access to chase it.
 
 Interface representation can still affect behavior when capabilities and runtime match. In their controlled-study abstract, Shi and colleagues report MICA comparisons across 6 models and 3 interactive environments. MICA renders MCP and CLI from a shared semantic action contract and routes decoded actions through the same runtime. They report substantial differences in task performance and interaction cost, alongside changes in semantic action selection, failure pathways, and recovery. The abstract gives no provider-billed cost ratio. Treat this as abstract-level evidence when comparing matched interfaces. [Shi et al., MICA v1 abstract](https://arxiv.org/abs/2610.34298v1)

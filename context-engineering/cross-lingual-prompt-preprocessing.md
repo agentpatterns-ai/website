@@ -19,6 +19,8 @@ maturity: emerging
 
 > Cross-lingual preprocessing translates non-English prompts to English via a local small model, arbitraging BPE tokenizer asymmetry to cut cloud input tokens 34–47%.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/cross-lingual-prompt-preprocessing/ · CC BY 4.0
+
 Cross-lingual prompt preprocessing inserts a small local model (for example, Llama 3.2 3B) between the developer and a cloud coding agent. The local model translates the prompt to English and rewrites it into a compact task-oriented form. A regex-validated fallback ensures the rewrite never exceeds the original size, so the cloud LLM bills against the rewritten version ([Colak, 2026](https://arxiv.org/abs/2606.03618v2)). The arbitrage is flat per-token cloud pricing applied to languages that tokenize 2–6× more expensively than English in standard BPE vocabularies ([Tokenization Is Killing Our Multilingual LLM Dream](https://huggingface.co/blog/omarkamali/tokenization)).
 
 ## When this pattern applies

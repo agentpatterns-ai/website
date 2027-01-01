@@ -16,6 +16,8 @@ maturity: established
 
 > Verification-centric development moves the developer's value from writing code to proving generated code is correct.
 
+Canonical web edition: https://agentpatterns.ai/workflows/verification-centric-development/ · CC BY 4.0
+
 Related lesson: [Becoming a Tech Lead](https://learn.agentpatterns.ai/workflows/becoming-a-tech-lead/) covers this concept in a hands-on lesson with quizzes.
 
 LLMs generate implementation code faster than developers can write it. The bottleneck is no longer authorship. It is verification. As the framing goes: Software 1.0 is software you specify; Software 2.0 is software you verify. Production-grade AI-assisted development invests in planning, architecture, and layered automated checks rather than manual code creation.

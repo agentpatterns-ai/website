@@ -18,6 +18,8 @@ maturity: emerging
 
 > In agentic tool-calling workflows, guardrail efficacy tracks structured-data competence more than safety training — select guard models on JSON-parsing capability, not safety benchmarks.
 
+Canonical web edition: https://agentpatterns.ai/security/mid-trajectory-guardrail-selection/ · CC BY 4.0
+
 ## The mid-trajectory gap
 
 Most safety benchmarks evaluate guardrails on single-turn outputs. Agentic systems expose a different surface: a sequence of tool calls. Harmful intent can spread across steps, each one benign on its own.

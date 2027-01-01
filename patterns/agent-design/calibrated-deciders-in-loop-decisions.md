@@ -18,6 +18,8 @@ maturity: emerging
 
 > A calibrated decider earns automation only when its confidence ranks its correct answers above its wrong ones, and often not even then.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/calibrated-deciders-in-loop-decisions/ · CC BY 4.0
+
 Moving a decision off the driver model and onto something smaller replaces a sentence with a number. Your harness can act on that number only if a cutoff exists above which acting alone is safe, and that cutoff exists when the decider's confidence separates the answers it got right from the ones it got wrong. Accuracy does not supply it. TypeSafe AI puts the problem plainly: "If a model can do a task 95% of the time but doesn't say when it's in the 5%, it can't automate that task" ([TypeSafe AI, Introducing System One Models and Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev)).
 
 ## Conditions before you move the decision

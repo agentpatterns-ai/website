@@ -20,6 +20,8 @@ status: current
 
 > Verify an agent's diagnosis or fix proposal before you act on it, since it is a prediction and not a settled fact.
 
+Canonical web edition: https://agentpatterns.ai/verification/predictive-claim-gate/ · CC BY 4.0
+
 A checkable fact can be settled by reading the code the agent already wrote. A root-cause diagnosis or a design-fix proposal describes something that has not happened yet, so nothing in the current repository confirms it. A study of a 21,000-line Python codebase built entirely by Claude found that gap in the numbers: design-fix proposals were accurate 79.4% of the time against 94.3% for checkable facts, and the gap narrowed to 93.4% once proposals the developer had already turned down were excluded from the count ([Leith, arXiv:2609.29744v1](https://arxiv.org/abs/2609.29744v1)).
 
 ## What the data covers

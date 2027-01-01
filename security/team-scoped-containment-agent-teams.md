@@ -17,6 +17,8 @@ maturity: emerging
 
 > Team-scoped containment adds externally stamped identity and cross-agent monitoring; Anthropic’s stated team-wide halt policy is broader than its demonstrated run.
 
+Canonical web edition: https://agentpatterns.ai/security/team-scoped-containment-agent-teams/ · CC BY 4.0
+
 Team-scoped containment is the set of controls aimed at risks that exist only when many agents share one project: one agent posing as another, a peer carrying out an action that was blocked, and many agents exhausting one host. The evidence is one documented run. Anthropic had 1,000 agents on an early Claude Fable 5.2 reproduce a formal proof of Fermat's Last Theorem, and the team "took 28.7 hours" ([Anthropic, 2026](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)). Per-agent isolation is covered in [dual-boundary sandboxing](dual-boundary-sandboxing.md) and [blast radius containment](blast-radius-containment.md). This page covers what the team adds on top.
 
 ## Conditions behind the evidence

@@ -16,6 +16,8 @@ maturity: emerging
 
 > Agents do not reliably execute the phases you instruct. Plan quality, phase alignment, and periodic reminders determine whether the written plan actually runs.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/plan-compliance-in-agents/ · CC BY 4.0
+
 ## The silent gap
 
 Writing a plan into a system prompt does not mean the agent follows it. A 21,120-trajectory study of SWE-agent gave the first systematic measurement of plan compliance in programming agents ([Liu et al., 2026](https://arxiv.org/abs/2604.12147v3)). It ran four LLMs on SWE-bench Verified and SWE-bench Pro under eight plan variations. The core finding: "without an explicit plan, agents fall back on workflows internalized during training, which are often incomplete, overfit, or inconsistently applied."

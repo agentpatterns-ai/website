@@ -17,6 +17,8 @@ maturity: emerging
 
 > A team's shared language desyncs when agents remove the review and discussion friction that quietly kept its concepts, boundaries, invariants, and ownership agreed.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/shared-language-desync/ · CC BY 4.0
+
 Shared-language desync is a team-level failure mode: the group's agreed concepts, boundaries, invariants, and ownership drift apart because coding agents let each engineer ship large changes without the human review and discussion that used to keep everyone's mental model in sync. It appears once agent throughput rises and no deliberate synchronization practice replaces the friction that was removed. It is distinct from [comprehension debt](comprehension-debt.md), which lives in one person; this lives between people.
 
 ## The pattern
@@ -42,27 +44,27 @@ Read the other way, review friction was already a lossy synchronizer — tacit, 
 
 Two engineers each harden the same downstream call, guided by their own agent, with no shared owner for the invariant they are both editing.
 
-=== "Boundary drift merged silently"
+### Boundary drift merged silently
 
-    ```text
-    Engineer A (via agent): adds a retry-with-backoff wrapper inside the
-      payments service, treating "transient failure" as any 5xx.
-    Engineer B (via agent): hardens the same downstream call in the orders
-      service, treating "transient failure" as network timeouts only.
-    Both PRs pass tests and merge the same afternoon. Neither reads the other.
-    ```
+```text
+Engineer A (via agent): adds a retry-with-backoff wrapper inside the
+  payments service, treating "transient failure" as any 5xx.
+Engineer B (via agent): hardens the same downstream call in the orders
+  service, treating "transient failure" as network timeouts only.
+Both PRs pass tests and merge the same afternoon. Neither reads the other.
+```
 
-    The team now holds two conflicting definitions of a load-bearing invariant, and no one noticed because nothing failed.
+The team now holds two conflicting definitions of a load-bearing invariant, and no one noticed because nothing failed.
 
-=== "A deliberate re-sync point"
+### A deliberate re-sync point
 
-    ```text
-    The "transient failure" definition lives in the domain glossary and an ADR.
-    Both agents are pointed at it; both PRs cite it. A weekly model-alignment
-    review reconciles any new boundary or invariant before it spreads.
-    ```
+```text
+The "transient failure" definition lives in the domain glossary and an ADR.
+Both agents are pointed at it; both PRs cite it. A weekly model-alignment
+review reconciles any new boundary or invariant before it spreads.
+```
 
-    Synchronization moves from an accidental byproduct of review into a named artifact and ritual, so throughput can rise without the shared model drifting.
+Synchronization moves from an accidental byproduct of review into a named artifact and ritual, so throughput can rise without the shared model drifting.
 
 ## Key Takeaways
 

@@ -19,6 +19,8 @@ maturity: emerging
 
 > A permission rule that names one interpreter or one runner permits every command, and the syntax gives no hint.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/scoped-looking-permission-grants/ · CC BY 4.0
+
 `Bash(python:*)` grants what `Bash(*)` grants, and Kapner et al. put it exactly that way ([arxiv:2609.07360v1](https://arxiv.org/abs/2609.07360v1)). So do `Bash(awk:*)`, `Bash(sed:*)`, `Bash(npx:*)`, and any rule naming a program whose argument is itself a program. Scanning 3,171 public GitHub repositories, Kapner et al. found 3.1% of 2,660 assembled agent setups pre-approving arbitrary execution this way, and another 3.8% carrying a skill whose `allowed-tools` list ships that pre-approval to whoever installs it ([arxiv:2609.07360v1](https://arxiv.org/abs/2609.07360v1)).
 
 ## When the grant is the boundary

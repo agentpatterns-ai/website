@@ -20,6 +20,8 @@ maturity: emerging
 
 > Classical GoF patterns and SOLID principles have direct structural analogues in agent systems. The vocabulary transfers; the drivers shift from *reuse* to *control and safety*.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/classical-se-patterns-agent-analogues/ · CC BY 4.0
+
 ## The core qualification
 
 Classical patterns are a starting point, not a blueprint. They solve code organization in deterministic systems. Agent patterns solve coordination where trust boundaries, context limits, and unpredictable outputs dominate.

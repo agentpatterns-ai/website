@@ -18,6 +18,8 @@ maturity: emerging
 
 > A two-tier memory store whose pipeline promotes episodic facts into a semantic tier on re-use — improving long-window retrieval only for long, recurring sessions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/tiered-memory-architecture/ · CC BY 4.0
+
 ## The architecture
 
 A flat-file memory store keeps growing. Every episode lands in the same JSONL or vector index, and signal dilutes as the corpus expands. Tiered architectures separate raw episodes from generalized facts and run a promotion pipeline between them.

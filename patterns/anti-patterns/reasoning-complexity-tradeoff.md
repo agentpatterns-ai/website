@@ -18,6 +18,8 @@ maturity: emerging
 
 > The reasoning-complexity trade-off: more capable models produce more bloated, coupled code, not cleaner architecture — and output volume predicts the decay.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/reasoning-complexity-tradeoff/ · CC BY 4.0
+
 ## The finding
 
 [Zhu, Tsantalis, and Rigby (2026)](https://arxiv.org/abs/2605.02741) audited technical debt in AI-generated software across single-file tasks and agent-generated systems. They report three findings:

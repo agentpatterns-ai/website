@@ -19,6 +19,8 @@ maturity: established
 
 > Deterministic checks at the agent-tool layer cover structural attacks; a semantic task-to-tool matcher covers intent drift. The two attack classes are orthogonal.
 
+Canonical web edition: https://agentpatterns.ai/security/hybrid-deterministic-semantic-tool-authorization/ · CC BY 4.0
+
 ## Two orthogonal attack classes
 
 A compromised agent attacks tool calls along two independent dimensions:

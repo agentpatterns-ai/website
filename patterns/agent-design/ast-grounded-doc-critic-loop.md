@@ -18,6 +18,8 @@ maturity: emerging
 
 > Constrain documentation generation to the Abstract Syntax Tree, retrieve only the dependency neighborhood, and loop a separate critic over structural diffs until convergence.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/ast-grounded-doc-critic-loop/ · CC BY 4.0
+
 ## How the AST-grounded loop works
 
 The technique stacks three components that each work as standalone patterns. The novelty is the wiring, not any single piece:

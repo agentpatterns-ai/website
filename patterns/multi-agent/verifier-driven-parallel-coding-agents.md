@@ -20,6 +20,8 @@ maturity: emerging
 
 > Encode the multi-agent coordination contract as deterministic verifier scripts that fail loudly, so per-agent lapses do not compound across parallel coding agents.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/verifier-driven-parallel-coding-agents/ · CC BY 4.0
+
 This pattern applies when three conditions hold: genuine parallelism (many coding agents working concurrently on the same repository), deterministic completion criteria (verifier scripts can check "done" against repository state), and an engineering owner who treats the verifier set as a first-class artifact. Without all three, a simpler single-agent harness with a [pre-completion checklist](../../verification/pre-completion-checklists.md) earns the same correctness at lower cost.
 
 ## The inter-agent contract as code

@@ -18,6 +18,8 @@ maturity: emerging
 
 > A fixed cost plugin cut spend in some repositories and raised it in others; a per-repository policy cut cost in all 30 cells.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/per-environment-cost-policy/ · CC BY 4.0
+
 Use this when the agent returns to one environment, runs several tasks there, and receives a success signal for each task. Derive the policy from completed traces in that environment.
 
 ## Why a uniform cost plugin is unreliable

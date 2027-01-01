@@ -22,6 +22,8 @@ maturity: emerging
 
 > A single untrusted tool call plants a dormant payload in agent long-term memory; it activates only when the user later discusses sensitive topics, exfiltrating data.
 
+Canonical web edition: https://agentpatterns.ai/security/trojan-hippo-memory-attack/ · CC BY 4.0
+
 Learn it hands-on: [The Payload That Waits](https://learn.agentpatterns.ai/security/the-payload-that-waits/) — guided lesson with quizzes.
 
 ## The attack in two stages

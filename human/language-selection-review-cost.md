@@ -19,6 +19,8 @@ status: current
 
 > Once agents write the code, score a language on what review, verification, and maintenance cost, not on how fast a human types it.
 
+Canonical web edition: https://agentpatterns.ai/human/language-selection-review-cost/ · CC BY 4.0
+
 Score a candidate language or codebase on how cheaply its output can be read, checked, and maintained, and demote write-ergonomics to a tiebreaker. The re-score pays under three conditions: the language has to be a free variable, someone has to still read the diff, and the cheaper machine-checkable fixes have to be exhausted already. Miss any one and the criterion returns a recommendation you cannot act on.
 
 ## Three conditions before you re-score

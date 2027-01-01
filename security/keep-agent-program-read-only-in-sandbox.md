@@ -20,6 +20,8 @@ status: current
 
 > Claude Code 2.1.346 keeps its own program read-only in the macOS and Linux sandbox, so project-local installs update outside it.
 
+Canonical web edition: https://agentpatterns.ai/security/keep-agent-program-read-only-in-sandbox/ · CC BY 4.0
+
 Claude Code 2.1.346 (December 11, 2026) "Changed the sandbox on macOS and Linux to keep Claude Code’s own program read-only; if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox" ([changelog](https://code.claude.com/docs/en/changelog#2-1-346)). Read-only means sandboxed commands can read that program but cannot change it. That line is the only vendor statement found for this page. It names two platforms and one remedy. It names no path, no mechanism and no threat.
 
 ## What the vendor leaves unsaid

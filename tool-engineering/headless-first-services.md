@@ -17,6 +17,8 @@ maturity: established
 
 > Headless-first services expose the full product surface through APIs, MCP, and CLI so an agent can complete any flow the GUI supports.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/headless-first-services/ · CC BY 4.0
+
 ## The shift
 
 The first wave of public APIs, around 2010, targeted third-party developers and mostly retreated behind walls. The second wave lets agents act on behalf of the authenticated user, with the same permissions and data visibility as that user inside the first-party app ([Brandur Leach, 2026](https://brandur.org/second-wave-api-first)).

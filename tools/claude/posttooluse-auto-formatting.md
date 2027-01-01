@@ -13,6 +13,8 @@ last_reviewed: 2026-06-13
 
 > A `PostToolUse` hook runs formatting and linting automatically after every file Claude edits, removing the round-trip cost of prompting for style fixes.
 
+Canonical web edition: https://agentpatterns.ai/tools/claude/posttooluse-auto-formatting/ · CC BY 4.0
+
 ## The problem
 
 Claude does not automatically reformat files to match project style after writing them. The usual responses:

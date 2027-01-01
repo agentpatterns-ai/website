@@ -21,6 +21,8 @@ status: current
 
 > Circular CI verification supplies no independent assurance when an agent PR edits its own workflow; require non-author human approval on those paths.
 
+Canonical web edition: https://agentpatterns.ai/verification/circular-ci-verification-agent-prs/ · CC BY 4.0
+
 Require one explicit non-author human approval when an agent pull request touches the deployment paths your own verification runs on, such as `.github/workflows/**`, `terraform/**`, or `k8s/**`. The key is the path intersection, not the rest of the diff. Soualhi and Suleiman recommend path-based CODEOWNERS entries "coupled with repository rulesets that categorically disable auto-merge capabilities whenever a PR intersects with sensitive infrastructure directories" ([arXiv:2610.12849v1](https://arxiv.org/abs/2610.12849v1)). Application-only PRs stay ungated.
 
 The rule gates a small share of agent PRs, about 9% to 10% once infrastructure-only PRs count. Across 26,999 pull requests in two datasets, dual-scope PRs were 4.48% of agent PRs in AIDev v5 and 4.55% in MOSAIC-3M. Infrastructure-only PRs were 4.43% in AIDev v5 and 5.29% in MOSAIC-3M. The paper's merge-latency figures cover dual-scope PRs only, so the cost of gating infrastructure-only PRs is unmeasured. Where an agent touched a single infrastructure file, it was a CI/CD manifest in 74.1% of AIDev v5 cases ([arXiv:2610.12849v1](https://arxiv.org/abs/2610.12849v1)).

@@ -15,6 +15,8 @@ maturity: adopted
 
 > AI tools should skip tedious work while preserving your autonomy over architectural decisions, domain logic, and creative choices — you always own the merge button.
 
+Canonical web edition: https://agentpatterns.ai/human/empowerment-over-automation/ · CC BY 4.0
+
 ## The principle
 
 Good AI coding tools extend your capability without replacing your judgment. The design goal is empowerment: the tool handles mechanical work so you can focus on decisions that need experience, context, and accountability. GitHub's developer research puts it: "effective AI empowers developers, but doesn't replace their judgment" ([GitHub Blog: What AI Is Actually Good For](https://github.blog/ai-and-ml/generative-ai/what-ai-is-actually-good-for-according-to-developers/)).

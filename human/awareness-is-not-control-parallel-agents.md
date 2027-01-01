@@ -20,6 +20,8 @@ status: current
 
 > Knowing which parallel agent needs you is not knowing how to steer it; one study raised the first and detected no gain in the second.
 
+Canonical web edition: https://agentpatterns.ai/human/awareness-is-not-control-parallel-agents/ · CC BY 4.0
+
 A supervision surface for parallel agents (plan view, run logs, status dashboard) buys attention routing. It tells you which session finished, hit an error, is waiting on a question, or is stuck — the four intervention cues one such prototype surfaced ([Long et al., 2026](https://arxiv.org/abs/2609.33113v1)). It does not thereby hand you the implementation-level picture you need to judge whether a running agent is doing the right thing. One controlled study separated the two and found the first moved sharply while the second did not move detectably.
 
 ## The conditions behind the finding

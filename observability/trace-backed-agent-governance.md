@@ -18,6 +18,8 @@ maturity: emerging
 
 > Preventive agent controls need traces to prove they held, and detective controls run on those traces.
 
+Canonical web edition: https://agentpatterns.ai/observability/trace-backed-agent-governance/ · CC BY 4.0
+
 Trace-backed agent governance treats observability, the record of every step an agent takes, as the layer that both kinds of governance control depend on. LangChain, which sells the LangSmith observability platform, reports two habits among teams that ship agents under governing standards: a central view of every agent running across the company, and the full trajectory of each run ([LangChain](https://www.langchain.com/blog/agent-governance-observability)). The second habit exists because an agent can take different paths and call different tools on the same input.
 
 ## Two control types, one dependency

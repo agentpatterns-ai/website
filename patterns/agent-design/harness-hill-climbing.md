@@ -15,6 +15,8 @@ maturity: adopted
 
 > Use eval scores as the optimization signal to systematically improve agent harness configuration, replacing ad-hoc prompt tweaking with a structured feedback loop.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/harness-hill-climbing/ · CC BY 4.0
+
 Learn it hands-on: [Eval-Driven Harness Improvement](https://learn.agentpatterns.ai/harness-engineering/eval-driven-harness-improvement/) — guided lesson with quizzes.
 
 ## The loop

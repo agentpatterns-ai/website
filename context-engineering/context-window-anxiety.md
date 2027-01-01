@@ -18,6 +18,8 @@ maturity: established
 
 > Advanced models exhibit behavioral shortcuts as context limits approach — counter-prompting and token budget transparency counteract premature task closure.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/context-window-anxiety/ · CC BY 4.0
+
 Learn it hands-on: [The Anxious Agent](https://learn.agentpatterns.ai/context-engineering/the-anxious-agent/) — guided lesson with quizzes.
 
 ## The behavior

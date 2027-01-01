@@ -19,6 +19,8 @@ status: current
 
 > A saturated verification station admits exactly three responses, and declining to choose picks the third whenever the gate degrades instead of blocking.
 
+Canonical web edition: https://agentpatterns.ai/verification/verification-capacity-saturation/ · CC BY 4.0
+
 Verification capacity saturation is the state where changes reach a gate faster than the gate clears them, so a queue forms and delivery falls back to the speed of the slowest checker in the chain. Addy Osmani names the response set: scale the verification system, reduce the rate at which agents generate changes, or lower the quality bar, and "from a scaling perspective, we need to be ready to do all of these things" ([Osmani, "Agentic Code Quality", 2026](https://addyo.substack.com/p/agentic-code-quality)). Two conditions decide whether that framing fits your pipeline, and both are cheap to check first.
 
 ## Condition one: saturated, not merely congested

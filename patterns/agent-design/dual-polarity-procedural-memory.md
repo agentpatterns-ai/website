@@ -20,6 +20,8 @@ maturity: emerging
 
 > Maintain separate failure and success procedural memory pools under periodic maintenance when recurring tool-use streams justify extra token cost for broader coverage.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/dual-polarity-procedural-memory/ · CC BY 4.0
+
 Dual-polarity procedural memory separates lessons from local failures and local successes into two capacity-bounded pools updated in periodic batches ([Tianmai M. Zhang et al., 2026](https://arxiv.org/abs/2611.33612v1)). Use both pools only when recurring multi-step tool-use tasks fit inside a small injected context and broader tool coverage justifies 2.31 times the weighted token cost of running without memory. Choose success-only memory when execution efficiency and cost matter more than marginal recall, where final-answer accuracy did not differ significantly among memory-on modes (all `p >= .17`). On longer streams, retain raw episodes and gate consolidation to limit rewrite erosion ([Dylan Zhang et al., 2026](https://arxiv.org/abs/2605.12978v2)).
 
 ## How the workflow runs

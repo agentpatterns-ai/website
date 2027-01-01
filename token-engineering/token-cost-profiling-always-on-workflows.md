@@ -15,6 +15,8 @@ maturity: established
 
 > An instrument-attribute-fix-verify loop measures and reduces recurring agentic workflow costs with named levers under frequency-weighted preconditions.
 
+Canonical web edition: https://agentpatterns.ai/token-engineering/token-cost-profiling-always-on-workflows/ · CC BY 4.0
+
 ## When profiling pays back
 
 The instrument-attribute-fix-verify loop is worth the engineering hours under three preconditions. Outside them, "accept the API bill" is the rational default.

@@ -20,6 +20,8 @@ maturity: emerging
 
 > RAG over thinking traces indexes prior reasoning trajectories instead of documents; on reasoning tasks, the same retrieve-then-generate pipeline beats both no-RAG and document-RAG.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/rag-over-thinking-traces/ · CC BY 4.0
+
 ## The corpus is the lever
 
 Most teams treat document RAG as ineffective for reasoning-intensive tasks: a textbook chunk does not close the gap between problem and solution. The limitation is the corpus, not retrieval. When the index holds thinking traces (intermediate trajectories from a model attempting similar problems), retrieve-then-generate consistently lifts reasoning performance — beating both no-RAG and retrieval over standard web corpora ([Arabzadeh et al., 2026](https://arxiv.org/abs/2605.03344)).

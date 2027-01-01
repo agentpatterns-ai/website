@@ -20,6 +20,8 @@ maturity: emerging
 
 > A trajectory judge flags spans where the agent acknowledges a conflict then acts against it — a late-stage triage signal, not an early-warning abort trigger.
 
+Canonical web edition: https://agentpatterns.ai/observability/strained-coherence-pre-failure-signal/ · CC BY 4.0
+
 Related lesson: [Breaking the Loop](https://learn.agentpatterns.ai/observability/breaking-the-loop/) covers this concept in a hands-on lesson with quizzes.
 
 A coding agent's trajectory carries a structural failure signature: the agent quotes a fact that should change its next action, then issues the action the fact contradicts. The strained-coherence detector reads a full trajectory and flags those spans ([Pandya, Zhang, Lyu 2026, arxiv 2606.07889](https://arxiv.org/abs/2606.07889v1)). Flagged Terminal-bench-2 runs fail 94% against a 46% baseline — a 47-point gap at p=0.003 — but only when the agent verbalizes and the judge is not the optimization target.

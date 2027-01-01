@@ -19,6 +19,8 @@ maturity: emerging
 
 > Settle the compression policy on the large model, then move the context step down; a compressor distilled from it kept over 95% of teacher performance.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/context-step-model-split/ · CC BY 4.0
+
 A long-running agent makes two kinds of model call. Reasoning calls return arbitrary text: a plan, a patch, a reply. Context calls return a selection: a summary of old history, the relevant part of a tool result, a field copied out of a message, a label for the trajectory. Only the second kind can move to a small model, and it moves safely in one order. Optimize the compression policy on the large model, then change the model that runs it.
 
 ## Two conditions before you swap

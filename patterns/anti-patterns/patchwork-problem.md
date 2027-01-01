@@ -19,6 +19,8 @@ maturity: emerging
 
 > LLM-generated code can compile, pass tests, and clear SAST yet be structurally incoherent — each patch locally valid, the whole globally broken.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/patchwork-problem/ · CC BY 4.0
+
 The patchwork problem is single-artifact structural incoherence: an LLM emits a change that is locally correct but violates a consistency invariant the rest of the repository already holds. A generated endpoint reads a config key nobody declared. An import targets a package that exists in no registry. A new route drops the authentication guard every sibling endpoint carries. Each patch is plausible on its own, so it passes review that reads it in isolation ([Mothukuri & Parizi, arXiv:2607.08981](https://arxiv.org/abs/2607.08981)).
 
 ## What it looks like

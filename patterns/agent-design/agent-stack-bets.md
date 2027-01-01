@@ -17,6 +17,8 @@ maturity: established
 
 > Production agents hit a stack ceiling that prompting cannot solve: identity, context, durability, and orchestration must move into the platform layer.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/agent-stack-bets/ · CC BY 4.0
+
 ## The stack ceiling
 
 Once models and prompts stop being the bottleneck, the failures that remain are governance debt, context siloing, and session-lifetime durability. You cannot prompt any of them away ([Addy Osmani: The Agent Stack Bet](https://addyo.substack.com/p/the-agent-stack-bet)). This failure class has a standard name. OWASP's LLM06:2025 Excessive Agency traces damaging actions to too much functionality, too many permissions, and too much autonomy ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).

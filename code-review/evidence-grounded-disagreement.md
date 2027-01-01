@@ -21,6 +21,8 @@ maturity: emerging
 
 > Two review agents told to converge tend to agree with each other; only requiring every objection to cite code makes the second reviewer worth it.
 
+Canonical web edition: https://agentpatterns.ai/code-review/evidence-grounded-disagreement/ · CC BY 4.0
+
 Adding a critic that audits the reviewer improves review quality only when the protocol forbids ungrounded agreement. Without that constraint the pair scored F1 0.457 on 100 real GitHub pull-request diffs, below a single reviewer at 0.495, two independent reviewers at 0.503, and the paper's MARS reviewer panel at 0.501. One prompt change, holding the agent count and wiring fixed, moved the same pair to 0.533 ([Qiu and Gill, 2026](https://arxiv.org/abs/2608.18167v1)). Treat the constraint as the pattern and the second agent as the delivery mechanism.
 
 ## The protocol

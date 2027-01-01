@@ -19,6 +19,8 @@ maturity: emerging
 
 > A published cutoff date does not tell you which product versions a model knows, so it cannot decide which documentation to load.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/knowledge-cutoff-as-documentation-boundary/ · CC BY 4.0
+
 Deriving a documentation budget from a cutoff date fails at the first step: the date is not a version. Waldek Mastykarz tested GPT-5.6 Luna against Dev Proxy and SharePoint Framework with documentation and web search removed, one graded task per suitable product change. OpenAI lists that model's cutoff as February 16, 2026; asked where its Dev Proxy knowledge ended, the model named 0.29.0, which shipped on June 25, 2025 ([Mastykarz, 2026](https://devblogs.microsoft.com/blog/knowledge-cutoff-is-a-poor-proxy-for-model-capability/)).
 
 ## What the results look like

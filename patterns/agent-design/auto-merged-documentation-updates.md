@@ -20,6 +20,8 @@ maturity: emerging
 
 > Auto-merging a doc agent's pull requests keeps a codebase wiki current and removes the last point where a person could check it against code.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/auto-merged-documentation-updates/ · CC BY 4.0
+
 Credit Genie, "a mobile-first financial wellness platform," runs LangChain's OpenWiki across its repositories and lets the output merge unreviewed ([LangChain, 2026](https://www.langchain.com/blog/how-credit-genie-uses-openwiki-to-keep-codebase-knowledge-fresh-searchable-and-automated)). Documentation lives in an `openwiki/` folder inside each repository, and OpenWiki "runs nightly, checks for commit changes, and generates documentation updates when it finds meaningful differences, opening a pull request in the repo." Credit Genie then took the review step out: "To eliminate merge bottlenecks, Credit Genie added an action to automatically approve and merge OpenWiki update PRs." A sweep job runs daily across every onboarded repository, merges what is pending, and rebuilds a GitHub Pages portal.
 
 Two audiences read the result. Engineers and non-technical stakeholders search the portal. Coding agents "are instructed to check the openwiki/ folder in a repository before taking action" ([LangChain, 2026](https://www.langchain.com/blog/how-credit-genie-uses-openwiki-to-keep-codebase-knowledge-fresh-searchable-and-automated)).

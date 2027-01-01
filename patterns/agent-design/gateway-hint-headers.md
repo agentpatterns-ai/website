@@ -19,6 +19,8 @@ maturity: emerging
 
 > Let the client declare per-request facts in headers so the gateway routes and attributes without reading the prompt.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/gateway-hint-headers/ · CC BY 4.0
+
 A gateway hint header is a request header the agent client sets to describe the call it is making: what class of request this is, which subagent issued it, how long the previous tools ran, whether a compaction just happened. The gateway reads those values and decides where to send the request and whose budget to charge, with no prompt content in scope. Two conditions bound it. The values are client-asserted, so they are a routing and accounting input and never an authorization input. And on the connection a gateway uses, they are off until someone turns them on.
 
 ## What the headers carry

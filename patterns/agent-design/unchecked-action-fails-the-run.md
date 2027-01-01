@@ -20,6 +20,8 @@ status: current
 
 > Claude Code 2.1.337 ends a `claude -p` or SDK run with `is_error: true` and exit 1 when auto mode could not check an action.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/unchecked-action-fails-the-run/ · CC BY 4.0
+
 The flag applies to `claude -p` and Agent SDK runs on Claude Code 2.1.337 or later (December 4, 2026). The opt-out keeps `is_error` false but does not always keep the exit code at 0. The changelog entry is one line: "Changed `claude -p` and SDK runs to end with `is_error: true` and exit 1 when auto mode could not check an action; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out" ([changelog 2.1.337](https://code.claude.com/docs/en/changelog#2-1-337)).
 
 ## What changed

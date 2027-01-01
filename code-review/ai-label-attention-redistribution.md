@@ -19,6 +19,8 @@ maturity: emerging
 
 > Labeling code as LLM-generated raises reviewer fixation time +33–60% and shifts strategy toward criteria or prompt-guided review, but measured scanning thoroughness stays flat.
 
+Canonical web edition: https://agentpatterns.ai/code-review/ai-label-attention-redistribution/ · CC BY 4.0
+
 ## When this technique applies
 
 The label-and-prompt effect lands cleanly in three conditions: reviewers see one labeled PR at a time (not a sustained queue), the originating prompt is surfaced alongside the code, and the reviewer pool has not yet habituated to agent PRs. Outside those conditions — high agent-PR volume, repeat within-reviewer exposure, or trusting priors — the attention shift compresses or inverts ([Reviewer Habituation in Agent PR Review](reviewer-habituation-decay.md)). The habituation boundary comes from that longitudinal within-reviewer data. The eye-tracking study measured a single session and found no credible carryover effect from prior exposure to labeled code; the two findings cover different timescales.

@@ -20,6 +20,8 @@ maturity: emerging
 
 > One judge agreed with itself on 98.2% of agent episodes but with state scoring on 56.2%; a write check caught all 11 forbidden writes.
 
+Canonical web edition: https://agentpatterns.ai/verification/judge-agreement-is-not-correctness/ · CC BY 4.0
+
 A judge that repeats its verdict shows reliability, not validity (§2.4). In 2,160 tau2-bench episodes (90 airline and retail tasks, two agent models, four gate conditions, three repetitions), a gpt-4.1-mini judge returned the same verdict on 98.2% of episodes when it judged them twice, and agreed with native state scoring on 56.2% ([Im, 2026](https://arxiv.org/abs/2611.14581v1), §4.4, §5.1, Table 4). Of the 1,007 episodes native scoring failed, the judge passed 929 (92.3%). Agreement alone cannot say which side is wrong. Human labels on 120 episodes can: the humans confirmed 11 premature commitments, the judge passed 10 to 11 of them, and a model-free boundary check caught all 11 (§5.2).
 
 Read that last figure with its limits. It is n=11, from one benchmark commit, two customer-service domains, and one model family. A single author and a second annotator at the same organization produced the labels (§4.6, §8.3). The paper says its specific figures are not expected to transfer outside this setting.

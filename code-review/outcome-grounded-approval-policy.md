@@ -18,6 +18,8 @@ maturity: emerging
 
 > Test which pull requests need a human against labeled incidents and reverts, then recheck the policy against outcomes daily.
 
+Canonical web edition: https://agentpatterns.ai/code-review/outcome-grounded-approval-policy/ · CC BY 4.0
+
 An outcome-grounded approval policy tests its rules against what broke before, then rechecks them against new outcomes every day. Two conditions come first. You need a labeled history that ties incidents to the changes that caused them, because the team in the post tracked every incident that impacted users down to the changes that caused it ([Hegazy, claude.dev, 8 December 2026](https://claude.dev/blog/our-prs-doubled-every-45-days/)). And every figure below from the post comes from the team that built the tools.
 
 ## The load that forced the change

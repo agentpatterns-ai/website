@@ -19,6 +19,8 @@ maturity: emerging
 
 > On SWE-bench with Qwen, compaction policies using about 0.6x the tokens of full context still billed 0.71 to 0.95x the cost.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/compaction-policy-latency-and-cost/ · CC BY 4.0
+
 Compaction policy scoring is judging a trajectory-compaction setting by the latency and the bill it produces rather than by the tokens it removes. A harness that compacts picks what gets removed or rewritten, when that fires, and how much goes ([Satish et al., arXiv:2609.32961v1](https://arxiv.org/abs/2609.32961v1)). The evidence is a 65-policy sweep across three open-weight models, two coding benchmarks, and "nearly 35,000 agent executions" ([arXiv:2609.32961v1](https://arxiv.org/abs/2609.32961v1)). Every cost figure from that paper is an estimated billed input cost, not a provider invoice.
 
 ## Check these conditions first

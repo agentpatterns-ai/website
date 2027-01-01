@@ -18,6 +18,8 @@ maturity: established
 
 > When code generation is cheap, engineering leverage moves from authorship to specifying intent and governing humans, agents, tools, and evidence gates.
 
+Canonical web edition: https://agentpatterns.ai/human/intent-centric-engineering/ · CC BY 4.0
+
 Intent-centric engineering is the operating model where the engineer's primary work is specifying what the system should do, designing the evidence gates that prove it does, and governing the socio-technical system — humans plus agents plus tools — that produces and verifies the code. Authorship is delegated; intent and oversight are not. The framing comes from De La Cruz's thematic analysis of GenAI software engineering: GenAI's paradoxical effect is to raise the value of intent specification, context curation, architectural judgment, and verification as it lowers the cost of code production ([De La Cruz, arXiv:2605.11027](https://arxiv.org/abs/2605.11027)).
 
 It is a destination, not a default. Read [when this backfires](#when-this-backfires) before adopting it as a generic prescription.

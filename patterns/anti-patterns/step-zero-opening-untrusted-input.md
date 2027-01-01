@@ -18,6 +18,8 @@ last_reviewed: 2026-11-05
 
 > Extracting an untrusted archive can overrun a disk budget before the model sees a single file, so a guard on model content arrives too late.
 
+Canonical web edition: https://agentpatterns.ai/patterns/anti-patterns/step-zero-opening-untrusted-input/ · CC BY 4.0
+
 A Step-Zero attack is harm done by the first call that processes an opaque input, such as unpacking an archive or saving a fetched response, before the model has read any of its content. The anti-pattern is treating that first call as a harmless preliminary to the real decision. It applies when the opening call writes while it reads. When the call only returns content to the model, a content check can still act before the harm.
 
 ## The anti-pattern

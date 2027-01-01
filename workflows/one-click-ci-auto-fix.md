@@ -15,6 +15,8 @@ maturity: adopted
 
 > One-click CI auto-fix hands a failing GitHub Actions run to a cloud agent that pushes a fix, bounded by three human confirmation gates.
 
+Canonical web edition: https://agentpatterns.ai/workflows/one-click-ci-auto-fix/ · CC BY 4.0
+
 ## When it applies
 
 One-click CI auto-fix is a bounded-autonomy variant of automated CI remediation: the trigger is a human button-press, the agent works inside a sandboxed cloud environment, and the output is a commit on the existing PR branch — not an autonomous merge. The pattern is worth adopting only under three conditions:

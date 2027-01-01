@@ -17,6 +17,8 @@ maturity: adopted
 
 > For multi-step agents taking real actions, failure is a property of the run, so the monitoring unit moves from prediction to trajectory.
 
+Canonical web edition: https://agentpatterns.ai/observability/trajectory-as-monitoring-unit/ · CC BY 4.0
+
 An MLOps monitoring stack watches one prediction at a time. Amazon SageMaker Model Monitor "automatically detects data, concept, bias, and feature attribution drift in models in real-time" ([Nigenda et al., arxiv 2111.13657v3](https://arxiv.org/abs/2111.13657v3)), and each of those four is defined over a model's inputs and outputs rather than over a sequence of steps. Point that stack at an agent and every collector keeps working. What stops working is the conclusion you draw from a green dashboard.
 
 ## When this applies

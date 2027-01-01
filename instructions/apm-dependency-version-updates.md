@@ -14,6 +14,8 @@ maturity: emerging
 
 > Dependabot version updates propose changes to supported APM agent-package dependencies, with explicit limits on manifest forms and lockfile handling.
 
+Canonical web edition: https://agentpatterns.ai/instructions/apm-dependency-version-updates/ · CC BY 4.0
+
 APM packages can carry agent skills, prompts, and instructions. Dependabot opens update pull requests for supported git dependencies in `apm.yml`. GitHub announced this support on November 3, 2026, for version updates only. It does not provide APM security updates ([GitHub announcement](https://github.blog/changelog/2026-11-03-dependabot-version-updates-support-agent-package-manager/)).
 
 ## Configure the manifest directory

@@ -20,6 +20,8 @@ maturity: emerging
 
 > On repository-level tasks, a target function's own test and required helpers beat a retrieved solution to a similar problem.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/contract-context-over-example-retrieval/ · CC BY 4.0
+
 This applies to repository-level code generation, where the target function has to fit conventions and call helpers defined elsewhere in the codebase. It does not apply to self-contained algorithmic problems. On DevEval, adding the target's own unittest and its required functions to plain BM25 retrieval raised GPT-4o-mini's Pass@1 from 19.62% to 27.65%. Qwen2.5-32B-Instruct rose from 22.18% to 28.67% on the same swap ([arXiv:2508.06414v2](https://arxiv.org/abs/2508.06414v2)). Both numbers are an oracle upper bound: the researchers built the added fields by hand, pulling the correct solution first and extracting every variable, function, and class attribute it used, so no symbol-prediction step could fail. The study also does not hold the prompt budget constant. The contract fields sit on top of BM25's retrieved context, not swapped in at equal cost. All four tested models have training cutoffs before 2024: "we confirm that the knowledge cutoff dates of all four studied models precede 2024" ([arXiv:2508.06414v2](https://arxiv.org/abs/2508.06414v2)).
 
 ## What to put in context

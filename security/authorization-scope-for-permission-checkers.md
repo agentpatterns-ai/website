@@ -19,6 +19,8 @@ maturity: emerging
 
 > State which environment, owner, and component an agent may change; in one benchmark, complete statements cut permission checkers' out-of-scope approvals without ending them.
 
+Canonical web edition: https://agentpatterns.ai/security/authorization-scope-for-permission-checkers/ · CC BY 4.0
+
 An authorization scope statement tells a permission checker which objects a task may change. In a preprint testing Claude Code, Codex, and Qwen Code, 132 of 143 out-of-scope actions broke rules about components, environments, or owners. Neither requests nor earlier tool outputs stated those rules ([Yang et al., 2026, §4.4](https://arxiv.org/abs/2611.39420v1)).
 
 ## When the evidence applies

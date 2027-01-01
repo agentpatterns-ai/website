@@ -15,6 +15,8 @@ maturity: emerging
 
 > Background subagents hand long shell commands back to the runtime before the default cache expires, while command completion remains pending.
 
+Canonical web edition: https://agentpatterns.ai/context-engineering/background-shell-cache-handoff/ · CC BY 4.0
+
 Claude Code 2.1.318 moves a shell command to the background after three minutes when it runs inside a background subagent. The release note applies this change across providers and gives prompt-cache preservation as its purpose ([changelog](https://code.claude.com/docs/en/changelog#2-1-318)). It describes a command handoff, not a three-minute command timeout or a rule for every foreground agent.
 
 ## Keep the two clocks separate

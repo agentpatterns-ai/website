@@ -19,6 +19,8 @@ maturity: emerging
 
 > The agent writes and runs a program against the browser, so the durable artifact is code in a workspace rather than a browser session.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/generated-programs-web-agent-action-space/ · CC BY 4.0
+
 Give the agent a terminal and let it write Playwright code, and the browser becomes disposable while the workspace persists. Microsoft Research's Webwright harness is built this way: the agent "emits bash commands and controls the browser by writing Playwright code", and "the persistent artifact is not the browser session, but the code and logs in the local workspace" ([Microsoft Research](https://www.microsoft.com/en-us/research/articles/webwright-a-terminal-is-all-you-need-for-web-agents/)). With GPT-5.4 it reports 60.1% on the Odysseys long-horizon benchmark against a 33.5% base for the same model. That gain is conditional, so start with the conditions.
 
 ## Three gates before you adopt it

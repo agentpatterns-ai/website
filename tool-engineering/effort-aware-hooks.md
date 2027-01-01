@@ -19,6 +19,8 @@ maturity: adopted
 
 > Claude Code v2.1.133 exposes the active effort level as a first-class hook input, so deterministic gates can branch on the reasoning tier without parsing transcripts.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/effort-aware-hooks/ · CC BY 4.0
+
 ## The signal
 
 Claude Code [v2.1.133, May 7, 2026](https://code.claude.com/docs/en/changelog) added two equivalent surfaces to every hook: an `effort` object in the JSON stdin payload, and a `$CLAUDE_EFFORT` environment variable (also set for Bash tool commands).

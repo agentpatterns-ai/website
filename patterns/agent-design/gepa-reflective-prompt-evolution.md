@@ -18,6 +18,8 @@ maturity: emerging
 
 > GEPA evolves prompts in hundreds of rollouts using natural-language reflection on failure traces and a Pareto frontier of candidates.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/gepa-reflective-prompt-evolution/ · CC BY 4.0
+
 ## When to use GEPA
 
 GEPA pays off when three preconditions hold:

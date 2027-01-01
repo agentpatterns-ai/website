@@ -18,6 +18,8 @@ maturity: adopted
 
 > Rainbow deployments shift agent traffic across versions gradually, not atomically, letting each new version prove itself alongside old ones and preventing broken in-flight sessions.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/rainbow-deployments-agents/ · CC BY 4.0
+
 Learn it hands-on: [Rainbow Deployments guided lesson](https://learn.agentpatterns.ai/multi-agent/rainbow-deployments/), with quizzes.
 
 Rainbow deployment keeps N versions of an agent running at the same time. New sessions route to the latest version. Existing sessions stay on whichever version started them and drain as they complete. There is no forced cutover and no two-version ceiling.

@@ -17,6 +17,8 @@ maturity: emerging
 
 > Prompt structure splits into Specificity, Context, and Verification — each moves a different pull request stage; diagnose the failing stage, then raise that dimension.
 
+Canonical web edition: https://agentpatterns.ai/instructions/stage-targeted-prompt-structure-pr-outcomes/ · CC BY 4.0
+
 A stage-based study of 265 manually validated developer-ChatGPT interactions extracted from self-admitted AI-assisted pull requests found that prompt structure does not have a single "quality" axis — its effects split across three dimensions that each dominate a different stage of the human-LLM-PR pipeline ([Sserunjogi, Ogenrwot & Businge, 2026](https://arxiv.org/abs/2606.19644v1)). Apply this only when the human is driving generation through prompts; in agent-loop mode, the harness mediates context regardless of the initial prompt (see When this backfires below).
 
 ## The three dimensions

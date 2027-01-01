@@ -18,6 +18,8 @@ maturity: emerging
 
 > On breaking dependency upgrades, the most common agent failure label was an incomplete migration, at 36.5% of failed runs.
 
+Canonical web edition: https://agentpatterns.ai/verification/dependency-upgrade-repair-completeness/ · CC BY 4.0
+
 On DepBench, 203 upgrades that needed human source repair, the best of ten agent configurations solved 100 tasks (49.3%, Copilot CLI with GPT-5.5, one trial each). Across 1,262 failed runs, the most common label was incomplete migration (460, 36.5%), then wrong semantic output (397, 31.5%) and wrong root cause (361, 28.6%) ([Luo et al., 2026](https://arxiv.org/abs/2608.30300v2), §IV-E, Table V). Labels overlap. "No upgrade attempted" is 154 of 1,262 (12.2%), and 70 of those come from OpenCode with Gemini 3.5 Flash.
 
 This page covers how completely an agent repairs a break. [Version Labels Steer How Hard Agents Check Upgrades](version-labels-steer-upgrade-checks.md) covers whether it checks at all.

@@ -19,6 +19,8 @@ maturity: emerging
 
 > Estimate a task's scope first, run the smallest path likely to pass verification, and expand only when it fails.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/minimum-sufficient-execution/ · CC BY 4.0
+
 Minimum-sufficient execution is the principle that an agent should gather only the information a task truly needs, then act — instead of reading every file and dependency before making a one-line edit. The operational loop for it is E3 (Estimate, Execute, Expand): judge the task's scope, run the cheapest trajectory that should satisfy the verification check, and widen the search one level at a time only when verification fails ([Yin & Feng, arXiv:2607.13034](https://arxiv.org/abs/2607.13034)).
 
 ## When it applies
@@ -78,4 +80,5 @@ The paper's motivating case is a single-file Gmail-icon swap whose oracle minimu
 - [Heuristic-Based Effort Scaling in Agent System Prompts](heuristic-effort-scaling.md) — sets agent and tool-call budgets by complexity tier across tasks; this page governs context gathering within one task.
 - [Reasoning Budget Allocation](reasoning-budget-allocation.md) — allocates thinking budget by task difficulty, the reasoning-side counterpart to sizing execution scope.
 - [Coding Agent Scope Expansion: When to Extend Beyond the Codebase](coding-agent-scope-expansion.md) — scope across domains, where this page is scope within a single edit.
+- [Multi-Hunk Bug Repair](../../workflows/multi-hunk-bug-repair-with-agents.md) — how to list every edit site before the agent starts a repair.
 - [Cost-Aware Agent Design](../../token-engineering/cost-aware-agent-design.md) — the broader cost discipline that minimum-sufficient execution operationalizes for context gathering.

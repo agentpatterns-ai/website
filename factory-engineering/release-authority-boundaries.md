@@ -13,6 +13,8 @@ maturity: emerging
 
 > Release authority boundaries separate implementation permissions from acceptance and deployment decisions when credentials enforce the separation and evidence identifies the candidate.
 
+Canonical web edition: https://agentpatterns.ai/factory-engineering/release-authority-boundaries/ · CC BY 4.0
+
 Release authority boundaries assign who can advance work and who can change the rules for advancement. Use this model when scoped credentials cover every release route and decisions refer to specific evidence. The combined model is a proposal for [factory engineering](index.md), informed by [GitHub's waiver incident](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/) and [environment controls](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments). Neither source validates the whole design.
 
 ## Assign authority across stages

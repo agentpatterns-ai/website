@@ -17,6 +17,8 @@ maturity: emerging
 
 > Encoded product-design decisions steer agents inside the design space that tokens and lint already enforce — not a replacement for them.
 
+Canonical web edition: https://agentpatterns.ai/instructions/encoding-product-design-taste/ · CC BY 4.0
+
 Coding agents produce functional UI but default to generic styling because the team's product decisions — spacing scales, component choices, copy voice — live in Slack, Figma, and review comments. The fix is to treat product decisions like code: keep them in the repo, review changes against them, and make them available to every agent there ([Vercel, 2026-06-25](https://vercel.com/blog/teaching-agents-product-design-at-vercel)).
 
 ## When This Works — Three Preconditions

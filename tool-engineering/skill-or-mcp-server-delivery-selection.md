@@ -20,6 +20,8 @@ maturity: adopted
 
 > Choose the server when the credential or the guarantee must live outside the agent, and the skill when readable guidance is enough.
 
+Canonical web edition: https://agentpatterns.ai/tool-engineering/skill-or-mcp-server-delivery-selection/ · CC BY 4.0
+
 Credential location and enforcement strength settle most capabilities on their own, usually before anything is measured. Two further inputs are conditional. Standing token cost only bites above a threshold your harness may not have reached, and revocation only matters where someone has to prove a capability was switched off. Run all four per capability rather than once for the team, because one codebase normally produces different answers for different jobs.
 
 ## The four inputs

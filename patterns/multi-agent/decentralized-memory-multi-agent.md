@@ -19,6 +19,8 @@ maturity: emerging
 
 > Decentralized memory gives each agent a private store instead of a shared one, so each specializes on its own task distribution.
 
+Canonical web edition: https://agentpatterns.ai/patterns/multi-agent/decentralized-memory-multi-agent/ · CC BY 4.0
+
 Decentralized memory gives each agent in a multi-agent system its own persistent local store, rather than a shared central repository. Improvement becomes a federated process: each agent builds role-specific expertise without coordinating writes. The trade swaps write contention and central-store staleness for divergence between agents and the loss of the shared-signal benefit a central store provides.
 
 ## When this pattern applies

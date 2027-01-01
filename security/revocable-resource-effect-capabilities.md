@@ -19,6 +19,8 @@ maturity: emerging
 
 > Materialize each subgoal-scoped capability as a revocable epoch-bound handle — closure removes it from the planner and stale replay is rejected.
 
+Canonical web edition: https://agentpatterns.ai/security/revocable-resource-effect-capabilities/ · CC BY 4.0
+
 ## When this recommendation applies
 
 The pattern produces a real security gain only under these conditions ([Santos-Grueiro, 2026](https://arxiv.org/abs/2606.22504)):

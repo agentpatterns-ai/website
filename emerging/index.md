@@ -11,6 +11,8 @@ last_reviewed: 2026-05-27
 
 > Early-stage ideas worth tracking — not yet established patterns, but too important to ignore.
 
+Canonical web edition: https://agentpatterns.ai/emerging/ · CC BY 4.0
+
 ## Editorial Stance
 
 Content in this section differs from the rest of the site. Patterns and techniques pages require sourced claims and proven applicability. Emerging concepts pages document ideas that:

@@ -15,6 +15,8 @@ maturity: established
 
 > Rather than maintaining a domain allow-list, cross-reference URLs against an independent public-web crawl index before allowing automatic fetching — URLs not in the index may encode user-specific data.
 
+Canonical web edition: https://agentpatterns.ai/security/url-fetch-public-index-gate/ · CC BY 4.0
+
 Related lesson: [The URL Is the Leak](https://learn.agentpatterns.ai/security/the-url-is-the-leak/) covers this concept in a hands-on lesson with quizzes.
 
 ## The safety property

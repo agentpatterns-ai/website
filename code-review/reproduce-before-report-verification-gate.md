@@ -18,6 +18,8 @@ maturity: established
 
 > A reproduce-before-report verification gate drops any reviewer finding the verifier cannot reproduce against actual code behavior.
 
+Canonical web edition: https://agentpatterns.ai/code-review/reproduce-before-report-verification-gate/ · CC BY 4.0
+
 The reproduce-before-report gate is a structural step in a multi-agent code review pipeline. A reviewer raises a candidate finding. A fresh-context verifier then tries to build a concrete reproduction against the diff before the finding ships. Findings it cannot reproduce are dropped without a trace. The gate sits at the reporter boundary: the reviewer flags freely, and the verifier turns soft suspicion into hard evidence or discards it.
 
 ## What "reproduce" means at the gate

@@ -227,6 +227,7 @@ nav:
       - security-aware-tool-descriptions-mcp.md
       - mid-trajectory-guardrail-selection.md
       - tool-enforced-argument-semantics.md
+      - guard-executor-argument-parse-differential.md
       - tool-invocation-attack-surface.md
       - vetting-tool-definitions-before-install.md
       - customer-hosted-mcp-tunnel.md

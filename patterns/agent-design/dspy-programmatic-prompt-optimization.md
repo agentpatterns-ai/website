@@ -17,6 +17,8 @@ maturity: adopted
 
 > DSPy treats prompts as learnable parameters: given a metric and training examples, an optimizer searches the prompt and few-shot space automatically, replacing manual tuning.
 
+Canonical web edition: https://agentpatterns.ai/patterns/agent-design/dspy-programmatic-prompt-optimization/ · CC BY 4.0
+
 ## When to apply
 
 Three conditions must hold before DSPy optimization pays off:

@@ -20,6 +20,8 @@ maturity: emerging
 
 > Two noise floors sit under a benchmark score. On greedy single-turn tool calling the rewording floor ran 11 to 58 times the rerun floor.
 
+Canonical web edition: https://agentpatterns.ai/verification/benchmark-noise-floor-audit/ · CC BY 4.0
+
 A noise-floor audit measures two variance arms before you spend on either: repeated runs at a frozen decoding setting, and matched runs across semantics-preserving rewrites of the same prompt. Chen et al. ran both arms over 150 frozen BFCL instances on three native tool-calling endpoints and found the perturbation arm 11 to 58 times wider than the rerun arm ([arXiv:2608.22331v1](https://arxiv.org/abs/2608.22331v1)). A reported gap has to clear the wider floor.
 
 ## The conditions this holds under

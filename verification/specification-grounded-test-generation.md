@@ -18,6 +18,8 @@ maturity: emerging
 
 > Give a test writer the specification as explicit rules, not just a prose ticket, and it catches missing-validation bugs plain tests miss.
 
+Canonical web edition: https://agentpatterns.ai/verification/specification-grounded-test-generation/ · CC BY 4.0
+
 When an agent writes its own tests, a test only catches a bug if the writer knows what the code should do at each edge. Handing the writer the specification as a list of rules — one test per rule — supplies that intent directly. In a controlled study this lifted final correct-code rate from 62% to 100% across three Claude tiers, a +38 percentage-point gain over a strong baseline that was already told to probe invalid inputs and edge cases ([Haeri & Ghelichi, 2026](https://arxiv.org/abs/2607.06636v1)).
 
 ## When to use it
